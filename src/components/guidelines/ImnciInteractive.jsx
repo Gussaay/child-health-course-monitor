@@ -25,6 +25,8 @@ import { toArabic } from '../imnci/nationalProtocolAr';
 import { resolveDoseTag } from '../imnci/engine';
 import { approvedImnciDocs, buildImnciIndex, searchImnci, doseDrugs, fold } from './guidelinesModel';
 
+import PdfVersion from './PdfVersion';
+
 const PhotoBooklet = lazy(() => import('../imnci/PhotoBooklet'));
 const GrowthChartsBox = lazy(() => import('../imnci/OfficialGrowthChart').then((m) => ({ default: m.GrowthChartsBox })));
 
@@ -139,6 +141,7 @@ export default function ImnciInteractive({ place, go }) {
     return (
         <div className="space-y-3" dir={ar ? 'rtl' : 'ltr'} data-testid="imnci-interactive">
             <style>{'::highlight(pg-search){background:#fde047;color:inherit}.pg-hit{outline:3px solid #facc15;outline-offset:2px;border-radius:4px;transition:outline-color .4s}'}</style>
+            <PdfVersion target="IMNCI:protocol" />
             <div className="relative">
                 <Search size={18} className="absolute top-1/2 -translate-y-1/2 start-3 text-slate-400" />
                 <input type="search" value={query} onChange={(e) => typing(e.target.value)} data-testid="pg-search"

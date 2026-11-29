@@ -94,3 +94,31 @@ describe('approval for users', () => {
         expect(approvedAnnexes(list).map((a) => a.id)).toEqual(['a']);
     });
 });
+
+import { interactivePath, interactiveTargetsFor, booksForInteractive, validateLibraryItem } from '../src/components/library/libraryModel';
+
+describe('library book <-> interactive version', () => {
+    it('opens the linked interactive version', () => {
+        expect(interactivePath({ interactive: 'IMNCI:protocol' })).toBe('/protocols-guidelines?div=IMNCI&sec=protocol');
+        expect(interactivePath({ interactive: 'IMNCI:forms' })).toBe('/protocols-guidelines?div=IMNCI&sec=forms');
+        expect(interactivePath({})).toBe('');
+        expect(interactiveTargetsFor('ETAT')).toEqual([]);
+    });
+
+    it('keeps the link only for the book\'s own service', () => {
+        const base = { service: 'IMNCI', category: 'guidelines', name: 'Chart booklet', contentMode: 'link', contentLink: 'example.org/b.pdf', interactive: 'IMNCI:protocol' };
+        expect(validateLibraryItem(base).item.interactive).toBe('IMNCI:protocol');
+        expect(validateLibraryItem({ ...base, service: 'ETAT' }).item.interactive).toBe('');
+        expect(validateLibraryItem({ ...base, interactive: 'nope' }).item.interactive).toBe('');
+    });
+
+    it('offers only final books with a file as the PDF version', () => {
+        const items = [
+            { id: 'a', interactive: 'IMNCI:protocol', linkUrl: 'x.pdf', createdAt: { seconds: 1 } },
+            { id: 'b', interactive: 'IMNCI:protocol', linkUrl: 'y.pdf', status: 'draft' },
+            { id: 'c', interactive: 'IMNCI:forms', linkUrl: 'z.pdf' },
+            { id: 'd', interactive: 'IMNCI:protocol', linkUrl: 'w.pdf', createdAt: { seconds: 5 } },
+        ];
+        expect(booksForInteractive(items, 'IMNCI:protocol').map((b) => b.id)).toEqual(['d', 'a']);
+    });
+});

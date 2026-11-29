@@ -21,6 +21,7 @@ import { openLesson } from '../imnci/FacilitatorGuides';
 import { dropReplacedLeftovers } from '../../utils/replacedLeftovers';
 import { publicBaseUrl } from '../../utils/publicLink';
 import { approvedImnciDocs, approvedAnnexes, placePath } from './guidelinesModel';
+import PdfVersion from './PdfVersion';
 
 /** Prints a part of the page in its own window, so it can also be saved as a PDF. */
 function printNode(title, node) {
@@ -98,6 +99,8 @@ export default function ImnciForms({ place, go }) {
     }
 
     return (
+        <div className="space-y-3">
+        <PdfVersion target="IMNCI:forms" />
         <ul className="grid gap-3 sm:grid-cols-2" data-testid="pg-forms">
             {forms.map((f) => {
                 const Icon = f.icon;
@@ -121,6 +124,7 @@ export default function ImnciForms({ place, go }) {
                 );
             })}
         </ul>
+        </div>
     );
 }
 
