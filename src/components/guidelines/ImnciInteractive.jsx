@@ -132,6 +132,8 @@ export default function ImnciInteractive({ place, go }) {
         const term = query;
         setQuery('');
         setHighlight(term);
+        // A line of the recording form opens that form under Forms.
+        if (r.kind === 'form') { go({ div: 'IMNCI', sec: 'forms', form: r.part }); return; }
         go({ q: '', part: r.part, topic: r.topic || '' }, { keep: true });
     };
 
@@ -322,8 +324,11 @@ function ValuePopup({ action, raw, patient, part, onSave, onClose }) {
                     {on ? t('guidelines.live.sign_present', 'Sign present: circled on the chart.') : t('guidelines.live.sign_absent', 'Sign not present.')}
                 </p>
             )}
-            <button type="button" onClick={() => onSave({ [action.key]: v, ...(action.also || {}), ...(action.flag ? { [action.flag]: on } : {}) }, needAge ? { ageMonths: ageM } : null)}
-                className="mt-4 w-full rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-sky-800" data-testid="pg-value-save">
+            {needAge && !String(ageM).trim() && (
+                <p className="mt-2 text-xs font-semibold text-amber-800">{t('guidelines.live.need_age', 'Enter the age: fast breathing is 50 or more under 12 months, 40 or more from 12 months.')}</p>
+            )}
+            <button type="button" disabled={needAge && !(Number(ageM) > 0)} onClick={() => onSave({ [action.key]: v, ...(action.also || {}), ...(action.flag ? { [action.flag]: on } : {}) }, needAge ? { ageMonths: ageM } : null)}
+                className="disabled:opacity-50 mt-4 w-full rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-sky-800" data-testid="pg-value-save">
                 {t('guidelines.live.done', 'Done')}
             </button>
         </Popup>

@@ -35,6 +35,7 @@ const AR = {
             open_form: 'افتح الاستمارة',
             need_measures: 'أدخل الوزن والطول والعمر أولاً.',
             need_weight: 'أدخل الوزن (أو العمر إذا لم يتوفر ميزان) أولاً.',
+            need_age: 'أدخل العمر: التنفس السريع 50 مرة أو أكثر لمن هم دون 12 شهراً، و40 مرة أو أكثر من 12 شهراً.',
             value: { breathRate: 'عدد مرات التنفس في الدقيقة', diarrheaDays: 'منذ كم يوماً؟', earDischargeDays: 'الإفرازات منذ كم يوماً؟', breastfeedTimes: 'عدد الرضعات في 24 ساعة' },
             unit: { breathRate: 'نفس / دقيقة', diarrheaDays: 'أيام', earDischargeDays: 'أيام', breastfeedTimes: 'مرات' },
         },

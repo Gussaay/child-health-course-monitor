@@ -45,6 +45,8 @@ export const DANGER_LABELS = {
 };
 
 const T = (key) => ({ type: 'toggle', key });
+// The fast-breathing cut-off depends on the age: no age, no decision.
+const hasAge = (p) => String(p?.ageMonths ?? '').trim() !== '' && Number(p.ageMonths) > 0;
 const V = (key, opts) => ({ type: 'value', key, ...opts });
 
 // English printed line -> action. `part:page:line` wins over `part:line`
@@ -60,7 +62,7 @@ const MAP = {
     'child:any general danger sign': { type: 'danger' },
     'child:stridor in a calm child': T('stridor'),
     'child:chest indrawing': T('chestIndrawing'),
-    'child:fast breathing': V('breathRate', { unit: 'breaths / minute', label: 'Breaths in one minute', needsAge: true, flag: 'fastBreathing', on: (n, p) => n >= (Number(p.ageMonths) < 12 ? 50 : 40) }),
+    'child:fast breathing': V('breathRate', { unit: 'breaths / minute', label: 'Breaths in one minute', needsAge: true, flag: 'fastBreathing', on: (n, p) => hasAge(p) && n >= (Number(p.ageMonths) < 12 ? 50 : 40) }),
     'child:sunken eyes': T('sunkenEyes'),
     'child:not able to drink or drinking poorly': T('drinkPoorly'),
     'child:skin pinch goes back very slowly': T('pinchVerySlow'),

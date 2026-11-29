@@ -36,6 +36,8 @@ describe('interactive chart: signs', () => {
         const a = signAction('child', 'cough', 'or Fast breathing');
         expect(signIsOn(a, { breathRate: '45' }, { ageMonths: '18' })).toBe(true);
         expect(signIsOn(a, { breathRate: '45' }, { ageMonths: '6' })).toBe(false);
+        // No age, no cut-off: never decided on the under-12-month one.
+        expect(signIsOn(a, { breathRate: '55' }, { ageMonths: '' })).toBe(false);
     });
 
     it('classifies malnutrition from MUAC and the z-score', () => {
@@ -51,6 +53,13 @@ describe('interactive chart: signs', () => {
 });
 
 describe('recording form from the chart', () => {
+    it('classifies with the approved copy', async () => {
+        const { approvedView } = await import('../src/components/imnci/form');
+        const v = approvedView({ child: { v: 'saved' }, approved_child: { v: 'approved' }, infant: { v: 'only saved' } });
+        expect(v.child.v).toBe('approved');
+        expect(v.infant.v).toBe('only saved');
+    });
+
     it('carries the chart into the form', () => {
         const p = prefillFor('child', { sex: 'female', ageMonths: '14', weightKg: '9', lengthCm: '75', muacCm: '12' }, { hasCough: true, chestIndrawing: true }, 'followup');
         expect(p.patientData).toMatchObject({ visitType: 'followup', sex: 'female', weightKg: '9', lengthCm: '75' });

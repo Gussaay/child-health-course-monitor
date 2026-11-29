@@ -235,7 +235,7 @@ export default function RecordFormPopup({ part, topic, patient, raw, onPatient, 
             ) : (
                 <Suspense fallback={<Spinner />}>
                     <Form selectedState={facility.state} selectedLocality={facility.locality} selectedFacility={facility.facilityId}
-                        prefill={prefill} onBack={onClose} onSaveSuccess={() => fetchIMNCIPatientRecords?.(true)} />
+                        prefill={prefill} approved onBack={onClose} onSaveSuccess={() => fetchIMNCIPatientRecords?.(true)} />
                 </Suspense>
             )}
         </Popup>
