@@ -1,36 +1,35 @@
 // Protocols and Guidelines > IMNCI > Interactive protocol.
 //
 // The national IMNCI protocol as the chart booklet prints it, read-only, from
-// the copy approved in Protocol & Course Management (never the working copy):
-//   Sick child / Young infant   one tab per illness: classify, doses,
-//                               treatment, counselling, follow-up
-//   Photograph booklet          the 82 photos
-//   Decision support            assess a child, dose by weight or age,
-//                               growth charts (weight for length / height)
+// the copy approved in Protocols and Guidelines > Manage (never the working
+// copy). It reads like a book: two age groups, each with its chapters (one
+// per illness), a contents list beside the page and previous / next below it.
+// Each chapter: classify, drug doses, treatment, counselling, follow-up.
+// Decision support sits inside the chapter where it is needed:
+//   Classify     start a bedside assessment of a child with this chart
+//   Drug doses   enter the child's weight or age once, and every dose in the
+//                chapter is worked out from the approved tables
+//   Malnutrition the growth charts with their plotter (from the guide boxes)
 // One search box looks through all of it, in English and Arabic, and a result
 // opens the place it is in, highlighted.
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-    Activity, Baby, BookOpen, CalendarClock, Calculator, ClipboardList, Images, ListChecks, MessageCircle, Search,
-    Stethoscope, Syringe, User, X, LineChart,
+    Activity, BookOpen, CalendarClock, ChevronLeft, ChevronRight, ClipboardList, ListChecks, MessageCircle, Search,
+    Stethoscope, Syringe, X,
 } from 'lucide-react';
-import { Card, Spinner } from '../CommonComponents';
+import { Spinner } from '../CommonComponents';
 import { useDataCache } from '../../DataContext';
 import { BookletProtocolView, BookletDoseView } from '../imnci/bookletView';
 import { GuideBlock } from '../imnci/treatmentGuideView';
 import { GENERAL, FORM, topicsFor, drugsForTopic, guideForTopic } from '../imnci/topics';
-import { PHOTOS } from '../imnci/PhotoBooklet';
 import { toArabic } from '../imnci/nationalProtocolAr';
 import { resolveDoseTag } from '../imnci/engine';
-import { approvedImnciDocs, buildImnciIndex, searchImnci, doseDrugs, fold } from './guidelinesModel';
+import { approvedImnciDocs, buildImnciIndex, searchImnci, fold } from './guidelinesModel';
 
 import PdfVersion from './PdfVersion';
 
-const PhotoBooklet = lazy(() => import('../imnci/PhotoBooklet'));
-const GrowthChartsBox = lazy(() => import('../imnci/OfficialGrowthChart').then((m) => ({ default: m.GrowthChartsBox })));
-
-const PARTS = ['child', 'infant', 'photos', 'tools'];
+const PARTS = ['child', 'infant'];
 const TOPIC_LABELS = {
     danger: 'Danger signs', cough: 'Pneumonia / cough', diarrhea: 'Diarrhoea', fever: 'Fever, malaria & measles',
     ear: 'Ear problem', malnutrition: 'Malnutrition', anemia: 'Anaemia',
@@ -39,7 +38,7 @@ const TOPIC_LABELS = {
 };
 const KIND_LABELS = {
     classify: 'Classify', drugs: 'Drug doses', treat: 'Treatment', counsel: 'Counsel the mother',
-    followup: 'Follow-up', form: 'Recording form', photo: 'Photograph booklet',
+    followup: 'Follow-up', form: 'Recording form',
 };
 
 // Marks the searched words on the page without touching React's DOM: the CSS
@@ -93,11 +92,14 @@ export default function ImnciInteractive({ place, go }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     const docs = useMemo(() => approvedImnciDocs(protocols), [protocols]);
-    const index = useMemo(() => buildImnciIndex(docs, { photos: PHOTOS, toArabic: (s) => toArabic(s) || '' }), [docs]);
+    const index = useMemo(() => buildImnciIndex(docs, { toArabic: (s) => toArabic(s) || '' }), [docs]);
     const [query, setQuery] = useState(place.q || '');
     const [highlight, setHighlight] = useState('');
     const results = useMemo(() => searchImnci(index, query, { ar }), [index, query, ar]);
     const bodyRef = useRef(null);
+    // The child in front of the health worker: kept while they move between
+    // chapters, so every dose table is worked out for the same child.
+    const [patient, setPatient] = useState({ weight: '', age: '' });
 
     const part = PARTS.includes(place.part) ? place.part : 'child';
     useHighlight(bodyRef, highlight, [part, place.topic]);
@@ -117,7 +119,7 @@ export default function ImnciInteractive({ place, go }) {
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600" data-testid="pg-not-approved">
                 {failed && !protocols
                     ? t('guidelines.load_failed', 'The protocol could not be loaded. Check the connection and open this page again.')
-                    : t('guidelines.not_approved', 'The IMNCI protocol has not been approved for users yet. It appears here once it is approved in Protocol & Course Management.')}
+                    : t('guidelines.not_approved', 'The IMNCI protocol has not been approved for users yet. It appears here once it is approved in Protocols and Guidelines > Manage.')}
             </div>
         );
     }
@@ -125,14 +127,12 @@ export default function ImnciInteractive({ place, go }) {
     const partLabel = (p) => ({
         child: t('clinical_ui.protocol.parts.child', 'Sick child (2 months – 5 years)'),
         infant: t('clinical_ui.protocol.parts.infant', 'Young infant (up to 2 months)'),
-        photos: t('clinical_ui.protocol.parts.photos', 'Photograph booklet'),
-        tools: t('guidelines.tools.tab', 'Decision support'),
     }[p]);
-    const partIcon = { child: User, infant: Baby, photos: Images, tools: Calculator };
+    const partName = (p) => (p === 'child' ? t('guidelines.part_child', 'Sick child') : t('guidelines.part_infant', 'Young infant'));
+    const partAge = (p) => (p === 'child' ? t('guidelines.tools.child', '2 months – 5 years') : t('guidelines.tools.infant', 'Under 2 months'));
     const kindLabel = (k) => t(`guidelines.kind.${k}`, KIND_LABELS[k] || k);
     const topicLabel = (tp, classDoc) => t(`clinical_ui.protocol.topics.${tp.id}`, TOPIC_LABELS[tp.id] || (ar ? classDoc?.categories?.[tp.id]?.titleAr : null) || tp.title || tp.id);
     const whereOf = (r) => {
-        if (r.part === 'photos') return partLabel('photos');
         const classDoc = docs[r.part];
         const tp = { id: r.topic, title: classDoc?.categories?.[r.topic]?.title };
         return [partLabel(r.part), r.topic ? topicLabel(tp, classDoc) : null, kindLabel(r.kind)].filter(Boolean).join(' › ');
@@ -142,44 +142,41 @@ export default function ImnciInteractive({ place, go }) {
         <div className="space-y-3" dir={ar ? 'rtl' : 'ltr'} data-testid="imnci-interactive">
             <style>{'::highlight(pg-search){background:#fde047;color:inherit}.pg-hit{outline:3px solid #facc15;outline-offset:2px;border-radius:4px;transition:outline-color .4s}'}</style>
             <PdfVersion target="IMNCI:protocol" />
-            <div className="relative">
-                <Search size={18} className="absolute top-1/2 -translate-y-1/2 start-3 text-slate-400" />
-                <input type="search" value={query} onChange={(e) => typing(e.target.value)} data-testid="pg-search"
-                    placeholder={t('guidelines.search', 'Search the whole protocol: a sign, classification, drug, dose, advice...')}
-                    className="w-full rounded-xl border border-slate-300 bg-white py-3 ps-10 pe-10 text-base focus:ring-2 focus:ring-sky-500 focus:outline-none" />
-                {query && (
-                    <button type="button" onClick={() => typing('')} aria-label={t('guidelines.clear', 'Clear')} className="absolute top-1/2 -translate-y-1/2 end-3 text-slate-400 hover:text-slate-700"><X size={18} /></button>
-                )}
+            <div className="flex flex-col gap-3 md:flex-row md:items-center">
+                <div className="inline-flex w-full md:w-auto rounded-xl bg-slate-200/70 p-1" role="tablist" aria-label={t('clinical_ui.protocol.parts.label', 'Age group')} data-testid="pg-age">
+                    {PARTS.map((p) => {
+                        const on = part === p;
+                        return (
+                            <button key={p} type="button" role="tab" aria-selected={on}
+                                onClick={() => { setHighlight(''); go({ part: p, topic: '' }, { keep: true }); }}
+                                className={`flex-1 md:flex-none rounded-lg px-4 py-1.5 text-center transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
+                                <span className="block text-sm font-semibold leading-tight">{partName(p)}</span>
+                                <span className="block text-[11px] leading-tight text-slate-500">{partAge(p)}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+                <div className="relative flex-1">
+                    <Search size={18} className="absolute top-1/2 -translate-y-1/2 start-3 text-slate-400" />
+                    <input type="search" value={query} onChange={(e) => typing(e.target.value)} data-testid="pg-search"
+                        placeholder={t('guidelines.search', 'Search the whole protocol: a sign, classification, drug, dose, advice...')}
+                        className="w-full rounded-xl border border-slate-300 bg-white py-2.5 ps-10 pe-10 text-base focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+                    {query && (
+                        <button type="button" onClick={() => typing('')} aria-label={t('guidelines.clear', 'Clear')} className="absolute top-1/2 -translate-y-1/2 end-3 text-slate-400 hover:text-slate-700"><X size={18} /></button>
+                    )}
+                </div>
             </div>
 
             {query.trim() ? (
                 <SearchResults results={results} ar={ar} whereOf={whereOf} onOpen={openResult} />
             ) : (
-                <>
-                    <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('clinical_ui.protocol.parts.label', 'Age group')}>
-                        {PARTS.map((p) => {
-                            const Icon = partIcon[p];
-                            const on = part === p;
-                            return (
-                                <button key={p} type="button" role="tab" aria-selected={on} onClick={() => { setHighlight(''); go({ part: p, topic: '' }, { keep: true }); }}
-                                    className={`px-3 py-2 rounded-lg text-sm font-bold flex items-center gap-2 border ${on ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>
-                                    <Icon size={16} /> {partLabel(p)}
-                                </button>
-                            );
-                        })}
-                    </div>
-                    <div ref={bodyRef}>
-                        {(part === 'child' || part === 'infant') && (
-                            <PartView part={part} docs={docs} topicId={place.topic} ar={ar} topicLabel={topicLabel}
-                                onTopic={(id) => { setHighlight(''); go({ topic: id }, { keep: true }); }}
-                                onForms={() => go({ div: 'IMNCI', sec: 'forms' })} />
-                        )}
-                        {part === 'photos' && (
-                            <Card><div className="p-3 sm:p-4 bg-slate-50"><Suspense fallback={<Spinner />}><PhotoBooklet /></Suspense></div></Card>
-                        )}
-                        {part === 'tools' && <DecisionSupport docs={docs} ar={ar} go={go} />}
-                    </div>
-                </>
+                <div ref={bodyRef}>
+                    <PartView part={part} docs={docs} topicId={place.topic} ar={ar} topicLabel={topicLabel}
+                        patient={patient} setPatient={setPatient}
+                        onTopic={(id) => { setHighlight(''); go({ topic: id }, { keep: true }); }}
+                        onAssess={() => go({ div: 'IMNCI', sec: 'records', part: 'patients' })}
+                        onForms={() => go({ div: 'IMNCI', sec: 'forms' })} />
+                </div>
             )}
         </div>
     );
@@ -208,7 +205,7 @@ function SearchResults({ results, ar, whereOf, onOpen }) {
     );
 }
 
-function PartView({ part, docs, topicId, ar, topicLabel, onTopic, onForms }) {
+function PartView({ part, docs, topicId, ar, topicLabel, patient, setPatient, onTopic, onAssess, onForms }) {
     const { t } = useTranslation();
     const classDoc = docs[part];
     const doseDoc = docs[`dosages_${part}`];
@@ -217,21 +214,36 @@ function PartView({ part, docs, topicId, ar, topicLabel, onTopic, onForms }) {
         return <p className="text-sm text-slate-500 p-4">{t('guidelines.part_not_approved', 'This age group has not been approved for users yet.')}</p>;
     }
     const topics = topicsFor(part, classDoc);
-    const topic = topics.some((tp) => tp.id === topicId) ? topicId : (topics[0]?.id || GENERAL);
-    const entry = topics.find((tp) => tp.id === topic);
+    const at = Math.max(0, topics.findIndex((tp) => tp.id === topicId));
+    const entry = topics[at];
+    const topic = entry?.id || GENERAL;
     const known = topics.map((tp) => tp.id);
     const lang = ar ? 'ar' : 'en';
+    const prev = topics[at - 1];
+    const next = topics[at + 1];
+    const iconOf = (id) => (id === FORM ? ClipboardList : id === GENERAL ? BookOpen : Stethoscope);
 
     const steps = [];
     if (topic !== FORM) {
         if ((entry?.page?.categories || []).length) {
             steps.push({ key: 'classify', icon: Activity, title: t('clinical_ui.protocol.steps.classify', 'Classify'),
+                action: (
+                    <button type="button" onClick={onAssess} data-testid="pg-assess"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100">
+                        <Stethoscope size={14} /> {t('guidelines.assess_child', 'Assess a child with this chart')}
+                    </button>
+                ),
                 body: <BookletProtocolView formType={part} protocol={classDoc} doses={doseDoc?.drugs || []} pageIds={[topic]} heading={false} /> });
         }
         const drugIdx = doseDoc ? drugsForTopic(part, topic, classDoc, doseDoc) : [];
         if (drugIdx.length) {
             steps.push({ key: 'drugs', icon: Syringe, title: t('clinical_ui.protocol.steps.drugs', 'Drug doses'),
-                body: <BookletDoseView protocol={doseDoc} only={drugIdx} /> });
+                body: (
+                    <div className="space-y-3">
+                        <DoseForChild doseDoc={doseDoc} drugIdx={drugIdx} ar={ar} patient={patient} setPatient={setPatient} />
+                        <BookletDoseView protocol={doseDoc} only={drugIdx} />
+                    </div>
+                ) });
         }
         const guide = guideDoc ? guideForTopic(part, topic, guideDoc, known) : { treat: [], counsel: [], followup: [] };
         [['treat', ListChecks, t('clinical_ui.protocol.steps.treat', 'Treatment')],
@@ -248,113 +260,130 @@ function PartView({ part, docs, topicId, ar, topicLabel, onTopic, onForms }) {
         });
     }
 
+    const chapterOf = t('guidelines.chapter_of', 'Chapter {{n}} of {{total}}', { n: at + 1, total: topics.length });
+    const Prev = ar ? ChevronRight : ChevronLeft;
+    const Next = ar ? ChevronLeft : ChevronRight;
+
     return (
-        <div className="space-y-3">
-            <div className="flex flex-wrap border-b border-slate-300" role="tablist" aria-label={t('clinical_ui.protocol.topics.label', 'Illness')}>
-                {topics.map((tp) => {
-                    const Icon = tp.id === FORM ? ClipboardList : tp.id === GENERAL ? BookOpen : Stethoscope;
-                    return (
-                        <button key={tp.id} type="button" role="tab" aria-selected={topic === tp.id} onClick={() => onTopic(tp.id)}
-                            className={`px-3 py-2 text-sm font-bold flex items-center gap-1.5 border-b-2 -mb-px ${topic === tp.id ? 'border-sky-700 text-sky-800' : 'border-transparent text-slate-600 hover:text-slate-900'}`}>
-                            <Icon size={15} /> {topicLabel(tp, classDoc)}
-                        </button>
-                    );
-                })}
-            </div>
-            {topic === FORM ? (
-                <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
-                    {t('guidelines.form_in_forms', 'The recording form is under Forms, where it can be filled in, printed or shared.')}{' '}
-                    <button type="button" onClick={onForms} className="font-semibold text-sky-700 hover:underline">{t('guidelines.open_forms', 'Open Forms')}</button>
-                </div>
-            ) : steps.length === 0 ? (
-                <p className="text-sm text-slate-500 p-4">{t('guidelines.topic_empty', 'Nothing on this tab yet.')}</p>
-            ) : (
-                <ol className="space-y-4">
-                    {steps.map((s, i) => {
-                        const Icon = s.icon;
+        <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)] items-start">
+            {/* Contents: beside the page on a wide screen, a list to pick from on a phone. */}
+            <nav className="hidden lg:block sticky top-2 rounded-2xl border border-slate-200 bg-white p-2" aria-label={t('guidelines.contents', 'Contents')} data-testid="pg-contents">
+                <p className="px-2 pt-1 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">{t('guidelines.contents', 'Contents')}</p>
+                <ol className="space-y-0.5">
+                    {topics.map((tp, i) => {
+                        const on = i === at;
                         return (
-                            <li key={s.key} className="space-y-2" data-step={s.key}>
-                                <h3 className="flex items-center gap-2 font-bold text-slate-900">
-                                    <span className="w-7 h-7 rounded-full bg-sky-700 text-white grid place-items-center text-xs">{i + 1}</span>
-                                    <Icon size={16} className="text-sky-700" /> {s.title}
-                                </h3>
-                                {s.body}
+                            <li key={tp.id}>
+                                <button type="button" onClick={() => onTopic(tp.id)} aria-current={on ? 'page' : undefined}
+                                    className={`w-full flex items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm border-s-[3px] ${on ? 'border-sky-700 bg-sky-50 font-semibold text-sky-900' : 'border-transparent text-slate-700 hover:bg-slate-50'}`}>
+                                    <span className={`w-5 shrink-0 text-xs tabular-nums ${on ? 'text-sky-700' : 'text-slate-400'}`}>{i + 1}</span>
+                                    <span className="min-w-0">{topicLabel(tp, classDoc)}</span>
+                                </button>
                             </li>
                         );
                     })}
                 </ol>
+            </nav>
+
+            <article className="min-w-0 space-y-4">
+                <label className="lg:hidden block">
+                    <span className="sr-only">{t('guidelines.contents', 'Contents')}</span>
+                    <select value={topic} onChange={(e) => onTopic(e.target.value)} data-testid="pg-chapter-select"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        {topics.map((tp, i) => <option key={tp.id} value={tp.id}>{`${i + 1}. ${topicLabel(tp, classDoc)}`}</option>)}
+                    </select>
+                </label>
+
+                <header className="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex items-center gap-3">
+                    {React.createElement(iconOf(topic), { size: 22, className: 'text-sky-700 shrink-0' })}
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{chapterOf}</p>
+                        <h2 className="text-lg font-bold text-slate-900 leading-tight" data-testid="pg-chapter-title">{entry ? topicLabel(entry, classDoc) : ''}</h2>
+                    </div>
+                </header>
+
+                {topic === FORM ? (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+                        {t('guidelines.form_in_forms', 'The recording form is under Forms, where it can be filled in, printed or shared.')}{' '}
+                        <button type="button" onClick={onForms} className="font-semibold text-sky-700 hover:underline">{t('guidelines.open_forms', 'Open Forms')}</button>
+                    </div>
+                ) : steps.length === 0 ? (
+                    <p className="text-sm text-slate-500 p-4">{t('guidelines.topic_empty', 'Nothing on this tab yet.')}</p>
+                ) : (
+                    <ol className="space-y-5">
+                        {steps.map((s, i) => {
+                            const Icon = s.icon;
+                            return (
+                                <li key={s.key} className="space-y-2" data-step={s.key}>
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-1.5">
+                                        <h3 className="flex items-center gap-2 font-bold text-slate-900">
+                                            <span className="w-6 h-6 rounded-full bg-sky-700 text-white grid place-items-center text-xs">{i + 1}</span>
+                                            <Icon size={16} className="text-sky-700" /> {s.title}
+                                        </h3>
+                                        {s.action}
+                                    </div>
+                                    {s.body}
+                                </li>
+                            );
+                        })}
+                    </ol>
+                )}
+
+                <footer className="grid grid-cols-2 gap-3 pt-2" data-testid="pg-pager">
+                    {prev ? (
+                        <button type="button" onClick={() => onTopic(prev.id)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-start hover:border-sky-400">
+                            <Prev size={18} className="text-slate-400 shrink-0" />
+                            <span className="min-w-0"><span className="block text-[11px] text-slate-500">{t('guidelines.previous', 'Previous')}</span><span className="block text-sm font-semibold text-slate-800 truncate">{topicLabel(prev, classDoc)}</span></span>
+                        </button>
+                    ) : <span />}
+                    {next ? (
+                        <button type="button" onClick={() => onTopic(next.id)} className="flex items-center justify-end gap-2 rounded-xl border border-slate-200 bg-white p-3 text-end hover:border-sky-400">
+                            <span className="min-w-0"><span className="block text-[11px] text-slate-500">{t('guidelines.next', 'Next')}</span><span className="block text-sm font-semibold text-slate-800 truncate">{topicLabel(next, classDoc)}</span></span>
+                            <Next size={18} className="text-slate-400 shrink-0" />
+                        </button>
+                    ) : <span />}
+                </footer>
+            </article>
+        </div>
+    );
+}
+
+// Inside a chapter's Drug doses: the child's weight (or age, with no scale)
+// once, and the dose of every drug in the chapter from the approved tables.
+function DoseForChild({ doseDoc, drugIdx, ar, patient, setPatient }) {
+    const { t } = useTranslation();
+    const drugs = drugIdx.map((i) => doseDoc.drugs[i]).filter((d) => d && (d.rules || []).length);
+    if (!drugs.length) return null;
+    const { weight, age } = patient;
+    const label = (d) => (ar && (d.labelAr || toArabic(d.label))) || d.label || d.id;
+    const inputCls = 'w-full rounded-lg border border-slate-300 bg-white p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none';
+    const ageLabel = t('guidelines.tools.age', 'Age (months)');
+    return (
+        <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3 space-y-3" data-testid="pg-dose">
+            <div className="flex flex-wrap items-end gap-3">
+                <p className="w-full sm:w-auto sm:flex-1 text-sm font-semibold text-sky-900">{t('guidelines.tools.dose_for_child', 'Doses for this child')}</p>
+                <label className="block text-xs font-semibold text-slate-700 w-32">{t('guidelines.tools.weight', 'Weight (kg)')}
+                    <input type="number" inputMode="decimal" min="0" step="0.1" value={weight} onChange={(e) => setPatient((p) => ({ ...p, weight: e.target.value }))} className={inputCls} />
+                </label>
+                <label className="block text-xs font-semibold text-slate-700 w-32">{ageLabel}
+                    <input type="number" inputMode="decimal" min="0" step="0.5" value={age} onChange={(e) => setPatient((p) => ({ ...p, age: e.target.value }))} className={inputCls} />
+                </label>
+            </div>
+            {(weight || age) ? (
+                <ul className="divide-y divide-sky-100 rounded-lg bg-white border border-sky-100" aria-live="polite">
+                    {drugs.map((d) => {
+                        const dose = resolveDoseTag(d.id, weight, age, doseDoc, ar ? 'ar' : 'en');
+                        return (
+                            <li key={d.id} className="px-3 py-2 text-sm flex flex-wrap gap-x-3">
+                                <span className="font-semibold text-slate-700 min-w-[10rem]">{label(d)}</span>
+                                <span className={dose ? 'font-bold text-slate-900' : 'text-slate-500'}>{dose || t('guidelines.tools.no_row', 'Not in the table for this weight / age')}</span>
+                            </li>
+                        );
+                    })}
+                </ul>
+            ) : (
+                <p className="text-xs text-slate-600">{t('guidelines.tools.dose_hint_inline', 'Enter the weight (or the age if there is no scale) to see each dose below worked out. It stays while you move between chapters.')}</p>
             )}
         </div>
     );
 }
-
-// Decision support: open the bedside assessment, find a dose, plot growth.
-function DecisionSupport({ docs, ar, go }) {
-    const { t } = useTranslation();
-    const [part, setPart] = useState('child');
-    const doseDoc = docs[`dosages_${part}`];
-    const drugs = doseDrugs(doseDoc);
-    const [drugId, setDrugId] = useState('');
-    const [weight, setWeight] = useState('');
-    const [age, setAge] = useState('');
-    const drug = drugs.find((d) => d.id === drugId) || drugs[0] || null;
-    const dose = drug && (weight || age) ? resolveDoseTag(drug.id, weight, age, doseDoc, ar ? 'ar' : 'en') : '';
-    const label = (d) => (ar && (d.labelAr || toArabic(d.label))) || d.label || d.id;
-    const inputCls = 'w-full rounded-lg border border-slate-300 p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none';
-
-    return (
-        <div className="grid gap-4 lg:grid-cols-2 items-start" data-testid="pg-tools">
-            <Card className="p-4 space-y-3 lg:col-span-2">
-                <h3 className="font-bold text-slate-900 flex items-center gap-2"><Stethoscope size={18} className="text-sky-700" /> {t('guidelines.tools.assess', 'Assess a child')}</h3>
-                <p className="text-sm text-slate-600">{t('guidelines.tools.assess_desc', 'Enter what you find at the bedside. The app classifies with the protocol and shows the treatment with doses for the child\'s weight and age. The visit is saved to your facility\'s records.')}</p>
-                <button type="button" onClick={() => go({ div: 'IMNCI', sec: 'records', part: 'patients' })} data-testid="pg-assess"
-                    className="rounded-lg bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-800">
-                    {t('guidelines.tools.assess_btn', 'Start an assessment')}
-                </button>
-            </Card>
-
-            <Card className="p-4 space-y-3" data-testid="pg-dose-finder">
-                <h3 className="font-bold text-slate-900 flex items-center gap-2"><Syringe size={18} className="text-sky-700" /> {t('guidelines.tools.dose', 'Dose by weight or age')}</h3>
-                <div className="flex gap-1.5">
-                    {['child', 'infant'].map((p) => (
-                        <button key={p} type="button" onClick={() => { setPart(p); setDrugId(''); }}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${part === p ? 'bg-sky-700 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300'}`}>
-                            {p === 'child' ? t('guidelines.tools.child', '2 months – 5 years') : t('guidelines.tools.infant', 'Under 2 months')}
-                        </button>
-                    ))}
-                </div>
-                {drugs.length === 0 ? (
-                    <p className="text-sm text-slate-500">{t('guidelines.tools.no_drugs', 'No dose tables approved for this age group yet.')}</p>
-                ) : (
-                    <>
-                        <label className="block text-sm font-semibold text-slate-700">{t('guidelines.tools.drug', 'Drug')}
-                            <select value={drug?.id || ''} onChange={(e) => setDrugId(e.target.value)} className={inputCls}>
-                                {drugs.map((d) => <option key={d.id} value={d.id}>{label(d)}</option>)}
-                            </select>
-                        </label>
-                        <div className="grid grid-cols-2 gap-2">
-                            <label className="block text-sm font-semibold text-slate-700">{t('guidelines.tools.weight', 'Weight (kg)')}
-                                <input type="number" inputMode="decimal" min="0" step="0.1" value={weight} onChange={(e) => setWeight(e.target.value)} className={inputCls} />
-                            </label>
-                            <label className="block text-sm font-semibold text-slate-700">{t('guidelines.tools.age', 'Age (months)')}
-                                <input type="number" inputMode="decimal" min="0" step="0.5" value={age} onChange={(e) => setAge(e.target.value)} className={inputCls} />
-                            </label>
-                        </div>
-                        <div className="rounded-lg border border-sky-200 bg-sky-50 p-3 min-h-[3rem]" aria-live="polite" data-testid="pg-dose">
-                            {dose
-                                ? <><span className="block text-xs font-semibold text-sky-700">{label(drug)}</span><span className="font-bold text-slate-900">{dose}</span></>
-                                : <span className="text-sm text-slate-500">{t('guidelines.tools.dose_hint', 'Enter the weight (or the age if there is no scale).')}</span>}
-                        </div>
-                        <p className="text-xs text-slate-500">{t('guidelines.tools.dose_note', 'From the approved dose tables. Check against the classification and the full treatment box.')}</p>
-                    </>
-                )}
-            </Card>
-
-            <Card className="p-4 space-y-3">
-                <h3 className="font-bold text-slate-900 flex items-center gap-2"><LineChart size={18} className="text-sky-700" /> {t('guidelines.tools.growth', 'Growth: weight for length / height')}</h3>
-                <Suspense fallback={<Spinner />}><GrowthChartsBox kinds={['wfl', 'wfh', 'wfa']} lang={ar ? 'ar' : 'en'} /></Suspense>
-            </Card>
-        </div>
-    );
-}
-

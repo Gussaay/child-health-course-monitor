@@ -7,7 +7,6 @@ import { NATIONAL_PROTOCOLS } from '../src/components/imnci/nationalProtocol';
 import { NATIONAL_FORMS } from '../src/components/imnci/recordingForms';
 import { NATIONAL_GUIDES } from '../src/components/imnci/treatmentGuides';
 import { LIBRARY_SERVICES } from '../src/components/library/libraryModel';
-import { PHOTOS } from '../src/components/imnci/PhotoBooklet';
 
 const NATIONAL = { ...NATIONAL_PROTOCOLS, ...NATIONAL_FORMS, ...NATIONAL_GUIDES };
 
@@ -28,11 +27,12 @@ describe('Protocols and Guidelines: divisions and address', () => {
 });
 
 describe('IMNCI protocol search', () => {
-    const index = buildImnciIndex(NATIONAL, { photos: PHOTOS });
+    const index = buildImnciIndex(NATIONAL);
 
-    it('indexes classifications, doses, boxes, the forms and the photos', () => {
+    it('indexes classifications, doses, boxes, the forms, not the course photos', () => {
         const kinds = new Set(index.map((e) => e.kind));
-        ['classify', 'drugs', 'form', 'photo'].forEach((k) => expect(kinds).toContain(k));
+        ['classify', 'drugs', 'form'].forEach((k) => expect(kinds).toContain(k));
+        expect(kinds).not.toContain('photo');
         expect(index.some((e) => ['treat', 'counsel', 'followup'].includes(e.kind))).toBe(true);
         expect(index.some((e) => e.part === 'infant')).toBe(true);
     });

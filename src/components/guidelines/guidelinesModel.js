@@ -60,7 +60,7 @@ export function placePath(place = {}) {
 // ---- IMNCI protocol search -------------------------------------------------
 // One entry per thing a health worker looks for: a classification row, a
 // dose table, a treatment / counselling / follow-up box, a line of the
-// recording form, a photograph. Each says where it lives (part, topic, kind)
+// recording form. Each says where it lives (part, topic, kind)
 // so a result opens that spot.
 
 export const IMNCI_PARTS = ['child', 'infant'];
@@ -86,10 +86,10 @@ export function fold(text) {
  * Every searchable entry of the IMNCI protocol.
  * `docs`: the protocol documents by formType (child, dosages_child,
  * guide_child, form_child, and the same for infant), as Protocol management
- * saved them. `photos`: the photograph booklet's photos. `toArabic`: the
+ * saved them. `toArabic`: the
  * national Arabic wording of an English line, when the protocol has none.
  */
-export function buildImnciIndex(docs = {}, { photos = [], toArabic = () => '' } = {}) {
+export function buildImnciIndex(docs = {}, { toArabic = () => '' } = {}) {
     const out = [];
     const add = (entry) => {
         const lines = join(entry.lines);
@@ -173,11 +173,6 @@ export function buildImnciIndex(docs = {}, { photos = [], toArabic = () => '' } 
         });
     });
 
-    photos.forEach((ph) => add({
-        id: `photos:${ph.n}`,
-        part: 'photos', topic: '', kind: 'photo',
-        title: `${ph.n}. ${clean(ph.caption)}`, lines: [ph.use], n: ph.n,
-    }));
     return out;
 }
 

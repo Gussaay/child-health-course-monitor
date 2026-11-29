@@ -48,11 +48,32 @@ describe('Protocols and Guidelines pages', () => {
         expect(html).not.toContain('<textarea');
     });
 
-    it('has decision support: assess, dose finder, growth', () => {
+    it('reads like a book: age groups, contents, previous / next', () => {
         approveAll();
-        const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'tools' })} go={go} />);
+        const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: 'cough' })} go={go} />);
+        ['pg-age', 'pg-contents', 'pg-chapter-select', 'pg-pager'].forEach((id) => expect(html).toContain(id));
+        expect(html).not.toContain('Photograph booklet');
+        expect(html).not.toContain('Decision support');
+    });
+
+    it('embeds decision support in the chapter: assess in Classify, doses in Drug doses', () => {
+        approveAll();
+        const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: 'cough' })} go={go} />);
         expect(html).toContain('pg-assess');
         expect(html).toContain('pg-dose');
+    });
+
+    it('shows the growth charts inside the malnutrition chapter', () => {
+        approveAll();
+        const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: 'malnutrition' })} go={go} />);
+        expect(html).toContain('pg-chapter-title');
+        expect(html.toLowerCase()).toContain('malnutrition');
+    });
+
+    it('falls back to the sick child for an old photos / tools link', () => {
+        approveAll();
+        const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'tools' })} go={go} />);
+        expect(html).toContain('pg-contents');
     });
 
     it('lists both register forms and only approved annexes', () => {
