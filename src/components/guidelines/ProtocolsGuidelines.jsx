@@ -23,12 +23,11 @@ import { MenuGrid, MenuTile, PageHeader, Spinner } from '../CommonComponents';
 import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library/libraryModel';
 import { listLibraryItems } from '../library/libraryData';
 import { readPlace, PLACE_KEYS, hasInteractive } from './guidelinesModel';
-import { isFacilitatorRole } from '../imnci/onlineCourses/audience';
 
 const ImnciInteractive = lazy(() => import('./ImnciInteractive'));
 const ImnciForms = lazy(() => import('./ImnciForms'));
 const IMNCIRecordingForm = lazy(() => import('../imnci/form'));
-const ProtocolEditor = lazy(() => import('../imnci/protocol'));
+const ManageDivision = lazy(() => import('./ManageDivision'));
 
 // The same icons as the Child Health Library's divisions.
 const DIVISION_ICONS = {
@@ -67,13 +66,17 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
     const division = LIBRARY_SERVICES.find((d) => d.key === place.div) || null;
     const divShort = (d) => t(`library.services.short.${d.titleKey}`, d.short);
     const divTitle = (d) => t(`library.services.${d.titleKey}`, d.title);
-    const canManage = !!permissions.canManageProtocols || isFacilitatorRole(userRoles);
+    // Manage is for editors only: the protocol's working copy needs
+    // canManageProtocols, the annexes (forms, checklists, SOPs) need
+    // canManageOnlineCourses. Course managers and facilitators get nothing
+    // here; their tools are in Online Courses.
+    const canManage = !!permissions.canManageProtocols || !!permissions.canManageOnlineCourses;
 
     const secName = (s) => ({
         protocol: t('guidelines.sections.protocol', 'Interactive protocol'),
         forms: t('guidelines.sections.forms', 'Forms'),
         records: t('guidelines.records.title', 'Patient records & reports'),
-        manage: t('guidelines.sections.manage', 'Protocol management'),
+        manage: t('guidelines.sections.manage', 'Manage'),
     }[s] || s);
 
     const crumbs = [{ label: title, to: {} }];
@@ -107,7 +110,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
                         <IMNCIRecordingForm permissions={permissions} userRoles={userRoles} embedded startView={place.part === 'patients' ? 'patients' : 'hub'} />
                     )}
                     {place.sec === 'manage' && (canManage
-                        ? <ProtocolEditor canEdit={!!permissions.canManageProtocols} />
+                        ? <ManageDivision division={division.key} permissions={permissions} place={place} go={go} />
                         : <NotYet division={division} what="protocol" />)}
                 </div>
             </Suspense>
@@ -176,11 +179,13 @@ function DivisionHome({ division, canManage, onOpen }) {
                     <SectionCard icon={ClipboardCheck} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-records" onClick={() => onOpen('records')}
                         title={t('guidelines.records.title', 'Patient records & reports')}
                         desc={t('guidelines.records.desc', 'Record a sick child or young infant at your facility, and IMNCI statistics and reports.')} />
-                    {canManage && (
-                        <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
-                            title={t('guidelines.sections.manage', 'Protocol management')}
-                            desc={t('guidelines.sections.manage_desc', 'For editors and facilitators: the working copy of the protocol, facilitator guides, and Approve for users.')} />
-                    )}
+                </div>
+            )}
+            {canManage && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                    <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
+                        title={t('guidelines.sections.manage', 'Manage')}
+                        desc={t('guidelines.sections.manage_desc', 'Editors only: the working copy of the protocol, the annexes (forms, checklists, SOPs), and Approve for users.')} />
                 </div>
             )}
         </div>

@@ -461,7 +461,8 @@ function allModules(t, permissions) {
         { label: t('landing.modules.online_courses', 'Online Courses'), tagline: tile('online_courses', 'Learn and practise online'), view: 'onlineCourses', group: 'training', icon: BookOpen, permission: permissions.canViewOnlineCourses },
         // No Course Manager tile: everything in it is under Protocol & Course Management > a service > Online courses.
         // The page itself (/online-courses-manage) stays, for links and the Learner view switch.
-        { label: t('landing.modules.protocol_manager', 'Protocol & Course Management'), tagline: tile('protocol_manager', 'Protocols, facilitator guides and online courses by service'), view: 'protocolManager', group: 'training', icon: ClipboardCheck, permission: permissions.canManageOnlineLearners },
+        // No Protocol & Course Management tile: protocol management is in Protocols and Guidelines > a division > Manage,
+        // course management in Online Courses > Manage. The old page stays for old links.
         { label: t('landing.modules.supervision', 'Supervision'), tagline: tile('supervision', 'Supervision checklists'), view: 'supervision', group: 'services', icon: ClipboardCheck, permission: permissions.canViewSupervision },
         { label: t('landing.modules.survey', 'Surveys'), tagline: tile('survey', 'Field surveys and mapping'), view: 'survey', group: 'services', icon: MapPin, permission: permissions.canViewSupervision },
         { label: t('landing.modules.supply', 'Supply Management'), tagline: tile('supply', 'Stock and distribution'), view: 'supplyManagement', group: 'services', icon: Package, permission: permissions.canViewSupplyChain },

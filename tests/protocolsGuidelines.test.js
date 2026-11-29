@@ -138,3 +138,20 @@ describe('protocol documents with tables (rows of cells)', () => {
         expect(packNestedArrays(NATIONAL.child)).toEqual(NATIONAL.child);
     });
 });
+
+import { protocolManagerTarget } from '../src/components/imnci/ProtocolManager';
+
+describe('old Protocol & Course Management links', () => {
+    it('open where each part now lives', () => {
+        expect(protocolManagerTarget('?svc=IMNCI&part=protocol')).toBe('/protocols-guidelines?div=IMNCI&sec=manage&part=protocol');
+        expect(protocolManagerTarget('?svc=ETAT&part=annexes')).toBe('/protocols-guidelines?div=ETAT&sec=manage&part=annexes');
+        expect(protocolManagerTarget('?svc=IMNCI&part=guide')).toBe('/online-courses');
+        expect(protocolManagerTarget('?svc=IMNCI&part=courses')).toBe('/online-courses-manage');
+        expect(protocolManagerTarget('')).toBe('/online-courses-manage');
+    });
+
+    it('lets every division have Manage, and patient records only IMNCI', () => {
+        expect(readPlace('?div=ETAT&sec=manage').sec).toBe('manage');
+        expect(readPlace('?div=ETAT&sec=records').sec).toBe('');
+    });
+});

@@ -17,8 +17,9 @@ import { ruleSigns } from '../imnci/bookletLayout';
 export const DIVISIONS = LIBRARY_SERVICES;
 export const SECTIONS = ['protocol', 'forms'];
 // IMNCI also keeps its patient records and reports (the old IMNCI Protocol
-// page) and, for editors and facilitators, Protocol management.
-export const IMNCI_EXTRA_SECTIONS = ['records', 'manage'];
+// page). Every division has Manage, for its editors only.
+export const IMNCI_EXTRA_SECTIONS = ['records'];
+export const MANAGE_SECTION = 'manage';
 
 // Divisions whose interactive protocol and forms are in the app so far.
 export const INTERACTIVE_DIVISIONS = ['IMNCI'];
@@ -26,14 +27,14 @@ export const INTERACTIVE_DIVISIONS = ['IMNCI'];
 export const isDivision = (key) => DIVISIONS.some((d) => d.key === key);
 export const hasInteractive = (key) => INTERACTIVE_DIVISIONS.includes(key);
 
-const ALL_SECTIONS = [...SECTIONS, ...IMNCI_EXTRA_SECTIONS];
+const ALL_SECTIONS = [...SECTIONS, ...IMNCI_EXTRA_SECTIONS, MANAGE_SECTION];
 
 /** The place in the address: ?div=IMNCI&sec=protocol&part=child&topic=cough&q=... */
 export function readPlace(search = '') {
     const p = new URLSearchParams(search);
     const div = isDivision(p.get('div')) ? p.get('div') : '';
     const rawSec = p.get('sec') || '';
-    const sec = div && ALL_SECTIONS.includes(rawSec) && (SECTIONS.includes(rawSec) || div === 'IMNCI') ? rawSec : '';
+    const sec = div && ALL_SECTIONS.includes(rawSec) && (!IMNCI_EXTRA_SECTIONS.includes(rawSec) || div === 'IMNCI') ? rawSec : '';
     return {
         div,
         sec,

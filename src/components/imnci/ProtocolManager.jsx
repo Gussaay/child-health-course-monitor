@@ -82,7 +82,31 @@ function usePlace() {
     return [place, go];
 }
 
-export default function ProtocolManager({ permissions = {}, userRoles = [] }) {
+// The old Protocol & Course Management address now opens where each part
+// lives: protocol and annexes in Protocols and Guidelines > the division >
+// Manage, facilitator guides and courses in Online Courses.
+export function protocolManagerTarget(search = '') {
+    const p = new URLSearchParams(search);
+    const svc = p.get('svc') || '';
+    const part = p.get('part') || '';
+    if ((part === 'protocol' || part === 'annexes') && svc) {
+        return `/protocols-guidelines?div=${encodeURIComponent(svc)}&sec=manage&part=${part}`;
+    }
+    if (part === 'guide') return '/online-courses';
+    if (part === 'courses' || !svc) return '/online-courses-manage';
+    return `/protocols-guidelines?div=${encodeURIComponent(svc)}&sec=manage`;
+}
+
+export default function ProtocolManager() {
+    useEffect(() => {
+        window.history.replaceState(window.history.state || {}, '', protocolManagerTarget(window.location.search));
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    }, []);
+    return <Spinner />;
+}
+
+/** The former Protocol & Course Management page (no longer opened from the home screen). */
+export function ProtocolManagerPage({ permissions = {}, userRoles = [] }) {
     const { t } = useTranslation();
     const [place, go] = usePlace();
     const { onlineCourses, fetchOnlineCourses } = useDataCache();
