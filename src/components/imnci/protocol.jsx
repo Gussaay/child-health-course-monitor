@@ -543,7 +543,11 @@ export default function ProtocolEditor({ canEdit = true, showGuides = true }) {
         )) return;
         setApproving(true);
         try {
-            const saved = (protocols && !Array.isArray(protocols)) ? protocols : {};
+            // The server's latest saved copy, not this device's cache: another
+            // editor may have saved since it was last synced.
+            const fresh = await fetchProtocols(true);
+            if (!fresh || Array.isArray(fresh)) throw new Error('The saved protocol could not be read from the server.');
+            const saved = fresh;
             const toApprove = {};
             ALL_TYPES.forEach((ft) => {
                 if (saved[ft]) toApprove[ft] = saved[ft];

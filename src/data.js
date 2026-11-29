@@ -3332,10 +3332,12 @@ export async function approveIMNCIProtocols(docsByType, approvedBy = null) {
         throw new Error('You appear to be offline. Connect to the internet and approve again — nothing was approved.');
     }
     const approvedAt = new Date().toISOString();
+    // One batch: users never see half of one approval and half of another.
+    const batch = writeBatch(db);
     for (const [formType, data] of Object.entries(docsByType || {})) {
         if (!data) continue;
         const { lastUpdatedAt, ...rest } = data;
-        await fbSetDoc(doc(db, "imnciProtocols", `${APPROVED_PREFIX}${formType}`), {
+        batch.set(doc(db, "imnciProtocols", `${APPROVED_PREFIX}${formType}`), {
             ...rest,
             formType: `${APPROVED_PREFIX}${formType}`,
             sourceFormType: formType,
@@ -3344,6 +3346,7 @@ export async function approveIMNCIProtocols(docsByType, approvedBy = null) {
             lastUpdatedAt: serverTimestamp(),
         });
     }
+    await batch.commit();
     return approvedAt;
 }
 
