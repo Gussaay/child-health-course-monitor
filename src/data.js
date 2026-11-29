@@ -3319,6 +3319,47 @@ export async function saveIMNCIProtocol(formType, protocolData) {
     return true;
 }
 
+// --- Approval for users ------------------------------------------------------
+// Saving in Protocol management changes the working copy. What users read in
+// Protocols and Guidelines is the APPROVED copy: approved_<formType> in the
+// same collection (so the same rules cover it), written only when an editor
+// presses "Approve for users". It is a full copy of the saved document, with
+// who approved it and when.
+export const APPROVED_PREFIX = 'approved_';
+
+export async function approveIMNCIProtocols(docsByType, approvedBy = null) {
+    if (!isOnline()) {
+        throw new Error('You appear to be offline. Connect to the internet and approve again — nothing was approved.');
+    }
+    const approvedAt = new Date().toISOString();
+    for (const [formType, data] of Object.entries(docsByType || {})) {
+        if (!data) continue;
+        const { lastUpdatedAt, ...rest } = data;
+        await fbSetDoc(doc(db, "imnciProtocols", `${APPROVED_PREFIX}${formType}`), {
+            ...rest,
+            formType: `${APPROVED_PREFIX}${formType}`,
+            sourceFormType: formType,
+            approvedAt,
+            approvedBy,
+            lastUpdatedAt: serverTimestamp(),
+        });
+    }
+    return approvedAt;
+}
+
+/** Marks a course annex (a form, checklist or SOP) approved for users, or withdraws it. */
+export async function setOnlineCourseApproval(courseId, approved, approvedBy = null) {
+    await executeOfflineSafeWrite(
+        fbSetDoc(doc(db, "onlineCourses", courseId), {
+            approvedForUsers: !!approved,
+            approvedAt: approved ? new Date().toISOString() : null,
+            approvedBy: approved ? approvedBy : null,
+            lastUpdatedAt: serverTimestamp(),
+        }, { merge: true }),
+        'Annex approval');
+    return true;
+}
+
 // --- Change history ---------------------------------------------------------
 // Every save in Protocol management records who changed what: one document per
 // month in the same collection, each holding a list of entries. Same security

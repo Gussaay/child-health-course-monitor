@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 
 import {
-    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Settings2, Share2, Library
+    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library
 } from 'lucide-react';
 
 import { Capacitor } from '@capacitor/core';
@@ -74,7 +74,7 @@ const ProgramTeamView = lazy(() => import('./components/ProgramTeamView.jsx'));
 const PublicTeamMemberProfileView = lazy(() => import('./components/ProgramTeamView.jsx').then(module => ({ default: module.PublicTeamMemberProfileView })));
 const TeamMemberApplicationForm = lazy(() => import('./components/ProgramTeamView.jsx').then(module => ({ default: module.TeamMemberApplicationForm })));
 
-const IMNCIRecordingForm = lazy(() => import('./components/imnci').then(m => ({ default: m.IMNCIRecordingForm })));
+const ProtocolsGuidelines = lazy(() => import('./components/guidelines/ProtocolsGuidelines'));
 
 const CertificateVerificationView = lazy(() => import('./components/CertificateGenerator').then(module => ({ default: module.CertificateVerificationView })));
 const PublicCertificateDownloadView = lazy(() => import('./components/CertificateGenerator').then(module => ({ default: module.PublicCertificateDownloadView })));
@@ -427,7 +427,7 @@ function pageTitles(t) {
     return {
     dashboard: t('landing.modules.dashboard', 'Dashboard'), courses: t('landing.modules.courses', 'Courses'),
     humanResources: t('landing.modules.human_resources', 'Human Resources'), childHealthServices: t('landing.modules.facilities', 'Child Health Services'),
-    skillsMentorship: t('landing.modules.mentorship', 'Skills Mentorship'), mentorshipDashboard: t('landing.modules.mentorship_dashboard', 'Mentorship Dashboard'), imciForm: t('landing.modules.imci', 'IMNCI Protocol'),
+    skillsMentorship: t('landing.modules.mentorship', 'Skills Mentorship'), mentorshipDashboard: t('landing.modules.mentorship_dashboard', 'Mentorship Dashboard'), imciForm: t('landing.modules.imci', 'Protocols and Guidelines'),
     projects: t('landing.modules.projects', 'Project Tracker'), meetings: t('landing.modules.meetings', 'Meeting Tracker'),
     planning: t('landing.modules.planning', 'Master Plan'), localityPlan: t('landing.modules.locality_plan', 'Bottom-up Planning'),
     supplyManagement: t('landing.modules.supply', 'Supply Management'), supervision: t('landing.modules.supervision', 'Supervision'), survey: t('landing.modules.survey', 'Surveys'),
@@ -456,10 +456,11 @@ function allModules(t, permissions) {
         { label: t('landing.modules.human_resources', 'Human Resources'), tagline: tile('human_resources', 'Facilitators, teams and partners'), view: 'humanResources', group: 'training', icon: Users, permission: permissions.canViewHumanResource },
         { label: t('landing.modules.facilities', 'Child Health Services'), tagline: tile('facilities', 'Facilities and service coverage'), view: 'childHealthServices', group: 'services', icon: Hospital, permission: permissions.canViewFacilities },
         { label: t('landing.modules.mentorship', 'Skills Mentorship'), tagline: tile('mentorship', 'Mentorship visits and skills'), view: 'skillsMentorship', group: 'services', icon: ClipboardCheck, permission: permissions.canViewSkillsMentorship },
-        { label: t('landing.modules.imci', 'IMNCI Protocol'), tagline: tile('imci', 'Assess and classify a sick child'), view: 'imciForm', group: 'training', icon: Activity, permission: permissions.canViewCourse },
+        { label: t('landing.modules.imci', 'Protocols and Guidelines'), tagline: tile('imci', 'Interactive protocols, decision support and forms'), view: 'imciForm', group: 'training', icon: Activity, permission: permissions.canViewCourse },
         { label: t('landing.modules.library', 'Child Health Library'), tagline: tile('library', 'Training, guidelines, protocols and SOPs'), view: 'library', group: 'training', icon: Library, permission: true },
         { label: t('landing.modules.online_courses', 'Online Courses'), tagline: tile('online_courses', 'Learn and practise online'), view: 'onlineCourses', group: 'training', icon: BookOpen, permission: permissions.canViewOnlineCourses },
-        { label: t('landing.modules.online_courses_manage', 'Course Manager'), tagline: tile('online_courses_manage', 'Courses, enrolment, groups and progress'), view: 'onlineCoursesManage', group: 'training', icon: Settings2, permission: permissions.canManageOnlineLearners },
+        // No Course Manager tile: everything in it is under Protocol & Course Management > a service > Online courses.
+        // The page itself (/online-courses-manage) stays, for links and the Learner view switch.
         { label: t('landing.modules.protocol_manager', 'Protocol & Course Management'), tagline: tile('protocol_manager', 'Protocols, facilitator guides and online courses by service'), view: 'protocolManager', group: 'training', icon: ClipboardCheck, permission: permissions.canManageOnlineLearners },
         { label: t('landing.modules.supervision', 'Supervision'), tagline: tile('supervision', 'Supervision checklists'), view: 'supervision', group: 'services', icon: ClipboardCheck, permission: permissions.canViewSupervision },
         { label: t('landing.modules.survey', 'Surveys'), tagline: tile('survey', 'Field surveys and mapping'), view: 'survey', group: 'services', icon: MapPin, permission: permissions.canViewSupervision },
@@ -2728,7 +2729,7 @@ export default function App() {
             case 'admin': return <AdminDashboard appRoles={userRoles} />;
             case 'about': return <AboutDeveloperPage permissions={permissions} />;
             case 'imciForm': 
-                return permissions.canViewCourse ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><IMNCIRecordingForm permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
+                return permissions.canViewCourse ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
 
             case 'humanResources': return <HumanResourcesPage
                 activeTab={activeHRTab} setActiveTab={setActiveHRTab}

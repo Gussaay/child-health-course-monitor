@@ -111,7 +111,7 @@ export const SITE_MODULES = [
     { id: 'humanResources', label: 'Human Resources', views: ['humanResources', 'facilitators', 'programTeams', 'partnersPage', 'facilitatorForm', 'facilitatorReport'] },
     { id: 'childHealthServices', label: 'Child Health Services', views: ['childHealthServices'] },
     { id: 'skillsMentorship', label: 'Skills Mentorship', views: ['skillsMentorship'] },
-    { id: 'imciForm', label: 'IMNCI Protocol', views: ['imciForm'] },
+    { id: 'imciForm', label: 'Protocols and Guidelines (was IMNCI Protocol)', views: ['imciForm'] },
     { id: 'library', label: 'Child Health Library', views: ['library'] },
     { id: 'onlineCourses', label: 'Online Courses (online training)', views: ['onlineCourses'] },
     { id: 'supervision', label: 'Supervision', views: ['supervision'] },

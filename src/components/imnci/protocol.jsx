@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, PageHeader, Button, Spinner } from '../CommonComponents';
 import { useDataCache } from '../../DataContext';
-import { saveIMNCIProtocol, appendIMNCIProtocolHistory, getIMNCIProtocolHistory } from '../../data';
+import { saveIMNCIProtocol, appendIMNCIProtocolHistory, getIMNCIProtocolHistory, approveIMNCIProtocols } from '../../data';
+import { approvalState } from '../guidelines/guidelinesModel';
 import { auth } from '../../firebase';
 import { notify, confirmDialog, promptDialog } from '../dialogs';
 // The same four severities the online course books colour their classification
@@ -20,7 +21,7 @@ import { diffProtocol, currentEditor } from './protocolHistory';
 import PhotoBooklet from './PhotoBooklet';
 import FacilitatorGuides from './FacilitatorGuides';
 import { useTranslation } from 'react-i18next';
-import { Save, Plus, Trash2, DownloadCloud, FolderPlus, Globe, Syringe, Activity, ChevronDown, ChevronRight, Lock, X, Pencil, Settings2, History, ClipboardList, Baby, User, ListChecks, MessageCircle, CalendarClock, Stethoscope, BookOpen, Images, Users } from 'lucide-react';
+import { Save, Plus, Trash2, DownloadCloud, FolderPlus, Globe, Syringe, Activity, ChevronDown, ChevronRight, Lock, X, Pencil, Settings2, History, ClipboardList, Baby, User, ListChecks, MessageCircle, CalendarClock, Stethoscope, BookOpen, Images, Users, BadgeCheck, Eye } from 'lucide-react';
 
 // --- Predefined Conditions Mapping for Dropdowns ---
 const CHILD_CONDITIONS = [
@@ -529,6 +530,43 @@ export default function ProtocolEditor({ canEdit = true, showGuides = true }) {
             setHistory([]);
         } finally { setHistoryLoading(false); }
     };
+    // Approval for users: Protocols and Guidelines shows only the approved
+    // copy. Approving copies what is SAVED (never unsaved edits); a recording
+    // form or treatment table nobody saved yet is approved as the national text.
+    const approval = approvalState(protocols);
+    const [approving, setApproving] = useState(false);
+    const handleApprove = async () => {
+        if (isDirty) { notify(t('clinical_ui.protocol.approve.save_first', 'Save or cancel your changes first: only saved content can be approved.'), 'warning'); return; }
+        if (!await confirmDialog(
+            t('clinical_ui.protocol.approve.confirm_msg', 'Everyone who opens Protocols and Guidelines will see the protocol exactly as it is saved now: classification, doses, treatment boxes and recording forms of both age groups. Approve it for users?'),
+            { title: t('clinical_ui.protocol.approve.confirm_title', 'Approve for users'), confirmLabel: t('clinical_ui.protocol.approve.btn', 'Approve for users') }
+        )) return;
+        setApproving(true);
+        try {
+            const saved = (protocols && !Array.isArray(protocols)) ? protocols : {};
+            const toApprove = {};
+            ALL_TYPES.forEach((ft) => {
+                if (saved[ft]) toApprove[ft] = saved[ft];
+                else if (isTextType(ft)) toApprove[ft] = defaultDoc(ft);
+            });
+            const who = currentEditor(auth?.currentUser);
+            await approveIMNCIProtocols(toApprove, who?.email || who?.name || null);
+            await recordHistory('approved', [], t('clinical_ui.protocol.approve.history', 'Approved for users in Protocols and Guidelines'));
+            notify(t('clinical_ui.protocol.approve.done', 'Approved. Users now see this version in Protocols and Guidelines.'), 'success');
+            await fetchProtocols(true);
+        } catch (error) {
+            console.error('Approve failed:', error);
+            notify(`${t('clinical_ui.protocol.approve.failed', 'Could not approve the protocol.')} ${error?.message || ''}`.trim(), 'error');
+        } finally {
+            setApproving(false);
+        }
+    };
+    const openUserView = () => {
+        window.history.pushState({}, '', '/protocols-guidelines?div=IMNCI&sec=protocol');
+        window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+        window.scrollTo(0, 0);
+    };
+
     const toggleHistory = async () => {
         const next = !showHistory;
         setShowHistory(next);
@@ -950,6 +988,10 @@ export default function ProtocolEditor({ canEdit = true, showGuides = true }) {
                             <>
                                 <Button onClick={startEditing} className="flex items-center gap-1.5 text-sm"><Pencil size={16} /> {t('clinical_ui.protocol.btn.edit', 'Edit')}</Button>
                                 <Button onClick={toggleHistory} variant="secondary" className="flex items-center gap-1.5 text-sm"><History size={16} /> {t('clinical_ui.protocol.btn.history', 'History')}</Button>
+                                <Button onClick={handleApprove} disabled={approving || nothingSaved} variant="secondary" className="flex items-center gap-1.5 text-sm border-emerald-400 text-emerald-800" data-testid="approve-protocol">
+                                    <BadgeCheck size={16} /> {approving ? t('clinical_ui.protocol.approve.busy', 'Approving...') : t('clinical_ui.protocol.approve.btn', 'Approve for users')}
+                                </Button>
+                                <Button onClick={openUserView} variant="secondary" className="flex items-center gap-1.5 text-sm"><Eye size={16} /> {t('clinical_ui.protocol.approve.user_view', 'See as users see it')}</Button>
                             </>
                         ) : (
                             <>
@@ -966,6 +1008,16 @@ export default function ProtocolEditor({ canEdit = true, showGuides = true }) {
                         )}
                     </div>}
                 </div>
+
+                {!photos && canEdit && !nothingSaved && (
+                    <p className={`text-xs rounded px-2 py-1 border ${approval.pending.length ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-emerald-50 border-emerald-300 text-emerald-900'}`} data-testid="approval-status">
+                        {!approval.anyApproved
+                            ? t('clinical_ui.protocol.approve.never', 'Not approved yet: users of Protocols and Guidelines do not see this protocol until it is approved.')
+                            : approval.pending.length
+                                ? t('clinical_ui.protocol.approve.pending', 'Saved changes not yet approved ({{count}} part(s)). Users still see the version approved on {{date}}.', { count: approval.pending.length, date: String(approval.approvedAt).slice(0, 10) })
+                                : t('clinical_ui.protocol.approve.current', 'Users see this version (approved on {{date}}).', { date: String(approval.approvedAt).slice(0, 10) })}
+                    </p>
+                )}
 
                 {!photos && <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300">
                     <div className="flex flex-wrap" role="tablist" aria-label={t('clinical_ui.protocol.topics.label', 'Illness')}>

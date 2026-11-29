@@ -1,0 +1,96 @@
+import { describe, it, expect } from 'vitest';
+import {
+    DIVISIONS, readPlace, placePath, buildImnciIndex, searchImnci, fold,
+    approvedImnciDocs, approvalState, approvedAnnexes, contentOf, IMNCI_DOC_TYPES,
+} from '../src/components/guidelines/guidelinesModel';
+import { NATIONAL_PROTOCOLS } from '../src/components/imnci/nationalProtocol';
+import { NATIONAL_FORMS } from '../src/components/imnci/recordingForms';
+import { NATIONAL_GUIDES } from '../src/components/imnci/treatmentGuides';
+import { LIBRARY_SERVICES } from '../src/components/library/libraryModel';
+import { PHOTOS } from '../src/components/imnci/PhotoBooklet';
+
+const NATIONAL = { ...NATIONAL_PROTOCOLS, ...NATIONAL_FORMS, ...NATIONAL_GUIDES };
+
+describe('Protocols and Guidelines: divisions and address', () => {
+    it('has the same divisions as the Child Health Library', () => {
+        expect(DIVISIONS.map((d) => d.key)).toEqual(LIBRARY_SERVICES.map((s) => s.key));
+    });
+
+    it('reads and writes the place in the address', () => {
+        expect(readPlace('?div=IMNCI&sec=forms&form=child')).toMatchObject({ div: 'IMNCI', sec: 'forms', form: 'child' });
+        expect(readPlace('?div=Nope&sec=forms')).toMatchObject({ div: '', sec: '' });
+        // Patient records belong to IMNCI only.
+        expect(readPlace('?div=ETAT&sec=records').sec).toBe('');
+        expect(readPlace('?div=IMNCI&sec=records').sec).toBe('records');
+        expect(placePath({ div: 'IMNCI', sec: 'protocol', topic: 'cough' })).toBe('/protocols-guidelines?div=IMNCI&sec=protocol&topic=cough');
+        expect(placePath({})).toBe('/protocols-guidelines');
+    });
+});
+
+describe('IMNCI protocol search', () => {
+    const index = buildImnciIndex(NATIONAL, { photos: PHOTOS });
+
+    it('indexes classifications, doses, boxes, the forms and the photos', () => {
+        const kinds = new Set(index.map((e) => e.kind));
+        ['classify', 'drugs', 'form', 'photo'].forEach((k) => expect(kinds).toContain(k));
+        expect(index.some((e) => ['treat', 'counsel', 'followup'].includes(e.kind))).toBe(true);
+        expect(index.some((e) => e.part === 'infant')).toBe(true);
+    });
+
+    it('finds a classification and says where it is', () => {
+        const r = searchImnci(index, 'severe pneumonia');
+        expect(r.length).toBeGreaterThan(0);
+        expect(r[0].part).toBe('child');
+        expect(r[0].topic).toBe('cough');
+    });
+
+    it('finds a drug dose by name', () => {
+        const r = searchImnci(index, 'amoxicillin');
+        expect(r.some((e) => e.kind === 'drugs' && e.id === 'child:drugs:amoxicillin')).toBe(true);
+    });
+
+    it('searches Arabic however it is spelt', () => {
+        expect(fold('أُذن')).toBe(fold('اذن'));
+        expect(fold('الرئة')).toBe('الرئه');
+        const r = searchImnci(index, 'الإسهال');
+        expect(r.length).toBeGreaterThan(0);
+    });
+
+    it('needs every word and ignores an empty search', () => {
+        expect(searchImnci(index, '')).toEqual([]);
+        expect(searchImnci(index, 'amoxicillin zzzzqq')).toEqual([]);
+    });
+});
+
+describe('approval for users', () => {
+    const child = { ...NATIONAL.child, lastUpdatedAt: { seconds: 1 } };
+    it('shows only approved copies', () => {
+        expect(approvedImnciDocs({ child })).toEqual({});
+        const approved = approvedImnciDocs({ child, approved_child: { ...child, formType: 'approved_child', approvedAt: '2026-11-29T00:00:00Z' } });
+        expect(Object.keys(approved)).toEqual(['child']);
+    });
+
+    it('tells which saved parts are not approved yet', () => {
+        const fresh = approvalState({ child });
+        expect(fresh.anyApproved).toBe(false);
+        expect(fresh.pending).toEqual(['child']);
+
+        const same = approvalState({ child, approved_child: { ...child, formType: 'approved_child', approvedAt: '2026-11-29T08:00:00Z', approvedBy: 'q@x' } });
+        expect(same.pending).toEqual([]);
+        expect(same.approvedAt).toBe('2026-11-29T08:00:00Z');
+        expect(same.approvedBy).toBe('q@x');
+
+        const edited = { ...child, version: 'changed' };
+        expect(approvalState({ child: edited, approved_child: { ...child, approvedAt: 'x' } }).pending).toEqual(['child']);
+    });
+
+    it('ignores key order and who saved it when comparing', () => {
+        expect(contentOf({ a: 1, b: { d: 2, c: 3 }, lastUpdatedAt: 5 })).toBe(contentOf({ b: { c: 3, d: 2 }, a: 1, approvedAt: 'z' }));
+        expect(IMNCI_DOC_TYPES).toHaveLength(8);
+    });
+
+    it('lists only approved, live annexes', () => {
+        const list = [{ id: 'a', approvedForUsers: true }, { id: 'b' }, { id: 'c', approvedForUsers: true, isDeleted: true }];
+        expect(approvedAnnexes(list).map((a) => a.id)).toEqual(['a']);
+    });
+});

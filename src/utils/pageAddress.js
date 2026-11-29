@@ -18,7 +18,7 @@ const VIEW_SLUGS = {
     admin: 'admin',
     about: 'about',
     library: 'library',
-    imciForm: 'imnci-protocol',
+    imciForm: 'protocols-guidelines',
     childHealthServices: 'child-health-services',
     skillsMentorship: 'skills-mentorship',
     mentorshipDashboard: 'mentorship-dashboard',
@@ -45,6 +45,8 @@ const VIEW_SLUGS = {
 const SLUG_VIEWS = Object.fromEntries(
     Object.entries(VIEW_SLUGS).filter(([view]) => view !== 'monitoring').map(([view, slug]) => [slug, view])
 );
+// Old addresses that still open their page (IMNCI Protocol is now Protocols and Guidelines).
+SLUG_VIEWS['imnci-protocol'] = 'imciForm';
 
 // Pages that hold half-entered data only in memory. Reopening one from an
 // address would show an empty form, so it opens its parent page instead, and

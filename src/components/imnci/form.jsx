@@ -1183,16 +1183,20 @@ const TONES = {
     amber: { border: 'border-t-amber-500', bg: 'bg-amber-100', text: 'text-amber-600', title: 'text-amber-900' },
 };
 
-export default function IMNCIRecordingForm({ permissions = {}, userRoles = [] }) {
+// `embedded`: shown inside Protocols and Guidelines > IMNCI > Patient records
+// and reports. The protocol tile is left out there (the protocol has its own
+// sections) and the page is named for what it holds. `startView` opens a
+// level straight away ('patients' for "Assess a child").
+export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], embedded = false, startView = 'hub' }) {
     // Facilitators open Protocol management to read the facilitator guides
     // (and the protocol and photograph booklet); only editors can change it.
-    const canOpenProtocol = !!permissions.canManageProtocols || isFacilitatorRole(userRoles);
+    const canOpenProtocol = !embedded && (!!permissions.canManageProtocols || isFacilitatorRole(userRoles));
     const { t, i18n } = useTranslation();
     const dir = i18n.dir();
     const isAr = dir === 'rtl';
     // 'hub' is the three-way entry: protocol, reports, patients. 'patients' is
     // the age split that used to be the entry point.
-    const [activeView, setActiveView] = useState('hub');
+    const [activeView, setActiveView] = useState(startView);
     // Phones: once a facility is picked, the picker folds to one line.
     const [facilityPickerOpen, setFacilityPickerOpen] = useState(false);
     // Android app: the top-bar arrow steps back inside the protocol (form -> patients -> hub).
@@ -1241,7 +1245,9 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [] })
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-12">
-            {activeView === 'hub' && <PageHeader title={t('imci.ui.hub_title', 'IMNCI Protocol')} subtitle={t('imci.ui.hub_subtitle', 'Protocol, reports and patient records')} />}
+            {activeView === 'hub' && (embedded
+                ? <PageHeader title={t('guidelines.records.title', 'Patient records & reports')} subtitle={t('guidelines.records.subtitle', 'Record a sick child or young infant, and IMNCI statistics')} />
+                : <PageHeader title={t('imci.ui.hub_title', 'IMNCI Protocol')} subtitle={t('imci.ui.hub_subtitle', 'Protocol, reports and patient records')} />)}
             {activeView === 'patients' && <PageHeader title={t('imci.ui.patients_title', 'Patient management')} subtitle={t('imci.ui.patients_subtitle', 'Choose the age group to start recording')} />}
             {activeView === 'reports' && <PageHeader title={t('imci.ui.reports_title', 'Reports management')} subtitle={t('imci.ui.reports_subtitle', 'IMNCI statistics and reports')} />}
             {(activeView === 'infant' || activeView === 'child') && <PageHeader title={t('imci.form_title')} subtitle={activeFacilities.find(f => f.id === selectedFacility)?.['اسم_المؤسسة'] || t('imci.ui.data_entry', 'Data entry')} />}
