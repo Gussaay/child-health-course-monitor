@@ -95,7 +95,8 @@ describe('approval for users', () => {
     });
 });
 
-import { interactivePath, interactiveTargetsFor, booksForInteractive, validateLibraryItem } from '../src/components/library/libraryModel';
+import { interactiveTargetsFor, validateLibraryItem } from '../src/components/library/libraryModel';
+import { interactivePath, booksForInteractive } from '../src/components/library/libraryInteractive';
 
 describe('library book <-> interactive version', () => {
     it('opens the linked interactive version', () => {

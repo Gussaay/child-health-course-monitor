@@ -60,7 +60,19 @@ describe('Protocols and Guidelines pages', () => {
         approveAll();
         const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: 'cough' })} go={go} />);
         expect(html).toContain('pg-assess');
+        expect(html).toContain('Fill recording form for this chart');
         expect(html).toContain('pg-dose');
+        expect(html).toContain('pg-this-child');
+        expect(html).toContain('data-testid="pg-sign"');
+        expect(html).toContain('pg-question');
+    });
+
+    it('has Counsel the mother and Follow-up care chapters', () => {
+        approveAll();
+        const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: '__counsel' })} go={go} />);
+        expect(html).toContain('Counsel the mother');
+        expect(html).toContain('Follow-up care');
+        expect(html).toContain('data-step="counsel"');
     });
 
     it('shows the growth charts inside the malnutrition chapter', () => {

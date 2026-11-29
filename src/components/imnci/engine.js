@@ -79,7 +79,7 @@ export const resolveDoseTag = (drugKey, weight, ageInMonths, dosagesProtocol, la
     return fallback || 'Check manual chart (Out of range)';
 };
 
-const ruleMatches = (rule, findings) => {
+export const ruleMatches = (rule, findings) => {
     // "Only when": the box's own question, e.g. severe pneumonia only for a
     // child with cough. Without it a danger sign alone classified a child with
     // no cough as Severe Pneumonia.

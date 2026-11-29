@@ -603,7 +603,7 @@ const TrainingShell = ({ trainingCase, trainingMarks, trainingLocked, children }
     </div>
 );
 
-export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
     const { protocols } = useDataCache();
     const [isSaving, setIsSaving] = useState(false);
@@ -631,8 +631,10 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
         hasOtherProblems: null, otherProblemsText: '', followUpDays: ''
     };
 
-    const [infantData, setInfantData] = useState({ ...initialInfantData });
-    const [assessments, setAssessments] = useState({ ...initialAssessments });
+    // `prefill`: what was already found on the interactive chart
+    // (Protocols and Guidelines), so it is not asked again.
+    const [infantData, setInfantData] = useState({ ...initialInfantData, ...(prefill?.patientData || {}) });
+    const [assessments, setAssessments] = useState({ ...initialAssessments, ...(prefill?.assessments || {}) });
 
     const handleDataChange = (e) => setInfantData(prev => ({ ...prev, [e.target.name]: e.target.value }));
     const handleCheckboxChange = (e) => setAssessments(prev => ({ ...prev, [e.target.name]: e.target.checked }));
@@ -697,7 +699,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
     return (
         <TrainingShell trainingCase={trainingCase} trainingMarks={trainingMarks} trainingLocked={trainingLocked}>
             <SaveStatusPopup status={statusModal} onClose={() => setStatusModal(null)} onBack={onBack} />
-            {!IS_NATIVE && !trainingCase && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
+            {!IS_NATIVE && !trainingCase && !prefill && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
             
             <Card>
                 {trainingHeader}
@@ -842,7 +844,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
 // ============================================================================
 // FORM 2: SICK CHILD (2 MONTHS UP TO 5 YEARS)
 // ============================================================================
-export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
     const { protocols } = useDataCache();
     const [isSaving, setIsSaving] = useState(false);
@@ -873,8 +875,8 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
         followUpDays: ''
     };
 
-    const [childData, setChildData] = useState({ ...initialChildData });
-    const [assessments, setAssessments] = useState({ ...initialAssessments });
+    const [childData, setChildData] = useState({ ...initialChildData, ...(prefill?.patientData || {}) });
+    const [assessments, setAssessments] = useState({ ...initialAssessments, ...(prefill?.assessments || {}) });
 
     const handleChildDataChange = (e) => setChildData(prev => ({ ...prev, [e.target.name]: e.target.value }));
     const handleCheckboxChange = (e) => setAssessments(prev => ({ ...prev, [e.target.name]: e.target.checked }));
@@ -943,7 +945,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
     return (
         <TrainingShell trainingCase={trainingCase} trainingMarks={trainingMarks} trainingLocked={trainingLocked}>
             <SaveStatusPopup status={statusModal} onClose={() => setStatusModal(null)} onBack={onBack} />
-            {!IS_NATIVE && !trainingCase && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
+            {!IS_NATIVE && !trainingCase && !prefill && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
             
             <Card>
                 {trainingHeader}
