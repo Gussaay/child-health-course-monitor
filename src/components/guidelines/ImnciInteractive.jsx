@@ -382,7 +382,7 @@ function DoseForChild({ doseDoc, drugIdx, ar, patient, setPatient }) {
                     })}
                 </ul>
             ) : (
-                <p className="text-xs text-slate-600">{t('guidelines.tools.dose_hint_inline', 'Enter the weight (or the age if there is no scale) to see each dose below worked out. It stays while you move between chapters.')}</p>
+                <p className="text-xs text-slate-600">{t('guidelines.tools.dose_hint_inline', 'Enter the weight (or the age if there is no scale) to see each dose worked out.')}</p>
             )}
         </div>
     );
