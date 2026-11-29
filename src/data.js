@@ -3299,6 +3299,30 @@ export async function setOnlineSectionActivities(uid, sectionId, keys) {
 // read by every clinician and written only from the Protocol Builder.
 // ============================================================================
 
+// Firestore rejects an array directly inside an array, and the treatment and
+// counselling tables (guide_child, guide_infant) are rows of cells. On the
+// way in, an inner array becomes { _a: [...] }; on the way out it is turned
+// back. Documents saved before this have no inner arrays, so they read as before.
+export function packNestedArrays(value, inArray = false) {
+    if (Array.isArray(value)) {
+        const arr = value.map((v) => packNestedArrays(v, true));
+        return inArray ? { _a: arr } : arr;
+    }
+    if (value && typeof value === 'object' && value.constructor === Object) {
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, packNestedArrays(v, false)]));
+    }
+    return value;
+}
+export function unpackNestedArrays(value) {
+    if (Array.isArray(value)) return value.map(unpackNestedArrays);
+    if (value && typeof value === 'object' && value.constructor === Object) {
+        const keys = Object.keys(value);
+        if (keys.length === 1 && keys[0] === '_a' && Array.isArray(value._a)) return value._a.map(unpackNestedArrays);
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, unpackNestedArrays(v)]));
+    }
+    return value;
+}
+
 export async function saveIMNCIProtocol(formType, protocolData) {
     if (!formType) throw new Error("A form type is required to save a protocol.");
 
@@ -3312,7 +3336,7 @@ export async function saveIMNCIProtocol(formType, protocolData) {
     }
 
     await fbSetDoc(doc(db, "imnciProtocols", formType), {
-        ...protocolData,
+        ...packNestedArrays(protocolData),
         formType,
         lastUpdatedAt: serverTimestamp(),
     });
@@ -3338,7 +3362,7 @@ export async function approveIMNCIProtocols(docsByType, approvedBy = null) {
         if (!data) continue;
         const { lastUpdatedAt, ...rest } = data;
         batch.set(doc(db, "imnciProtocols", `${APPROVED_PREFIX}${formType}`), {
-            ...rest,
+            ...packNestedArrays(rest),
             formType: `${APPROVED_PREFIX}${formType}`,
             sourceFormType: formType,
             approvedAt,
@@ -3400,7 +3424,7 @@ export async function getIMNCIProtocols(sourceOptions = {}, lastSync = 0) {
         const protocols = {};
         // The change history lives in the same collection (history_YYYY_MM) so
         // it is covered by the same rules; it is read only when asked for.
-        snapshot.docs.forEach(d => { if (!d.id.startsWith(PROTOCOL_HISTORY_PREFIX)) protocols[d.id] = d.data(); });
+        snapshot.docs.forEach(d => { if (!d.id.startsWith(PROTOCOL_HISTORY_PREFIX)) protocols[d.id] = unpackNestedArrays(d.data()); });
         // The newest server time of every document read, history included, so
         // the delta mark moves past a history entry instead of re-reading it on
         // each sync. Not enumerable: it never reaches the protocol list itself.

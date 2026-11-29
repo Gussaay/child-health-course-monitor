@@ -122,3 +122,19 @@ describe('library book <-> interactive version', () => {
         expect(booksForInteractive(items, 'IMNCI:protocol').map((b) => b.id)).toEqual(['d', 'a']);
     });
 });
+
+import { packNestedArrays, unpackNestedArrays } from '../src/data';
+
+describe('protocol documents with tables (rows of cells)', () => {
+    it('stores no array directly inside an array, and reads back the same', () => {
+        const guide = NATIONAL.guide_child;
+        const packed = packNestedArrays(guide);
+        const hasNested = (v) => Array.isArray(v) ? v.some((x) => Array.isArray(x) || hasNested(x))
+            : (v && typeof v === 'object' ? Object.values(v).some(hasNested) : false);
+        expect(hasNested(guide)).toBe(true);
+        expect(hasNested(packed)).toBe(false);
+        expect(unpackNestedArrays(packed)).toEqual(guide);
+        // Documents without tables are unchanged.
+        expect(packNestedArrays(NATIONAL.child)).toEqual(NATIONAL.child);
+    });
+});
