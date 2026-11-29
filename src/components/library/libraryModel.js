@@ -34,6 +34,24 @@ export const LIBRARY_CATEGORIES = [
     { key: 'operational', label: 'Operational Guides & SOP', hint: 'Operational guides and standard operating procedures' },
 ];
 
+// ---- Interactive versions ------------------------------------------------------
+// A library book can be linked to its interactive version in Protocols and
+// Guidelines (`item.interactive`, one of the keys below). The book's
+// "Open interactive version" opens it, and the interactive version offers
+// the linked book's PDF for download. Kept here, without importing the
+// module, so the public library stays light.
+export const INTERACTIVE_TARGETS = [
+    { key: 'IMNCI:protocol', service: 'IMNCI', label: 'IMNCI interactive protocol', path: '/protocols-guidelines?div=IMNCI&sec=protocol' },
+    { key: 'IMNCI:forms', service: 'IMNCI', label: 'IMNCI forms', path: '/protocols-guidelines?div=IMNCI&sec=forms' },
+];
+export const interactiveTargetsFor = (service) => INTERACTIVE_TARGETS.filter((x) => x.service === service);
+/** Where a book's interactive version opens, or '' when it has none. */
+export const interactivePath = (item) => INTERACTIVE_TARGETS.find((x) => x.key === item?.interactive)?.path || '';
+/** The final books linked to one interactive version (newest first). */
+export const booksForInteractive = (items = [], key = '') => (items || [])
+    .filter((it) => it && it.interactive === key && !isDraftItem(it) && it.linkUrl)
+    .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+
 export const LIBRARY_COLLECTION = 'libraryItems';
 export const LIBRARY_REQUESTS_COLLECTION = 'libraryRequests';
 
@@ -202,7 +220,11 @@ export function validateLibraryItem(form) {
 
     return {
         errors,
-        item: { service: form?.service, category: form?.category, name, description, imageUrl: imageUrl || '', linkUrl: linkUrl || '', status },
+        item: {
+            service: form?.service, category: form?.category, name, description, imageUrl: imageUrl || '', linkUrl: linkUrl || '', status,
+            // Only a version of the book's own service can be linked.
+            interactive: interactiveTargetsFor(form?.service).some((x) => x.key === form?.interactive) ? form.interactive : '',
+        },
     };
 }
 

@@ -7,7 +7,7 @@
 import React, { Suspense, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-    BookOpen, GraduationCap, Layers, TrendingUp, Lock, Clock, Unlock, Users, Settings2, ArrowLeft, ChevronRight,
+    BookOpen, GraduationCap, Layers, TrendingUp, Lock, Clock, Unlock, Users, ArrowLeft, ChevronRight,
 } from 'lucide-react';
 import { Card, CardBody, PageHeader, Button, Spinner, PageTabs, IS_NATIVE, useInPageBack } from '../../CommonComponents';
 import { useFormTitle } from '../../../utils/pageChrome';
@@ -18,33 +18,33 @@ import { groupCourses } from './categories';
 import { areaOf, coursesByArea } from './areas';
 import { canStudy, groupName } from './enrolment';
 import { IS_CH_SITE } from '../../../siteMode';
+import AreaSwitch from './AreaSwitch';
+import { isFacilitatorRole } from './audience';
+
+const FacilitatorGuides = React.lazy(() => import('../FacilitatorGuides'));
 
 export function CourseList() {
     const { t } = useTranslation();
-    const { courses, openOtherArea, permissions, setTopTab, topTab } = useCourseScreen();
-    const shownTab = topTab === 'mine' ? 'mine' : 'courses';
+    const { courses, openOtherArea, permissions, setTopTab, topTab, userRoles } = useCourseScreen();
+    // Facilitator guides (how to run a course) are for facilitators and course managers.
+    const seesGuides = isFacilitatorRole(userRoles) || !!permissions.canManageOnlineLearners;
+    const shownTab = topTab === 'mine' ? 'mine' : (topTab === 'guides' && seesGuides ? 'guides' : 'courses');
     return (
         <div className="space-y-4">
             {IS_CH_SITE && (<Suspense fallback={null}><ChHomeHero /></Suspense>)}
             <PageHeader
                 title={t('imnci_ui.courses.main.page_title', 'Online Courses')}
                 subtitle={t('imnci_ui.courses.main.page_subtitle', 'Self-paced training')}
-                actions={permissions.canManageOnlineLearners && openOtherArea ? (
-                    <div className="flex flex-wrap gap-2 items-center">
-                        {permissions.canManageOnlineLearners && openOtherArea && (
-                            <Button variant="secondary" onClick={openOtherArea}
-                                title={t('imnci_ui.manage.open', 'Manage online courses')}>
-                                <Settings2 size={16} /> <span className="hidden sm:inline">{t('imnci_ui.manage.open_short', 'Manage')}</span>
-                            </Button>
-                        )}
-                    </div>
-                ) : null}
+                actions={permissions.canManageOnlineLearners && openOtherArea ? <AreaSwitch area="learn" onSwitch={openOtherArea} /> : null}
             />
             <PageTabs active={shownTab} onChange={setTopTab} tabs={[
                 { id: 'courses', label: t('imnci_ui.courses.main.tab_courses', 'Courses'), icon: GraduationCap },
                 { id: 'mine', label: t('imnci_ui.my_progress.tab', 'My progress'), short: t('imnci_ui.my_progress.tab_short', 'Mine'), icon: TrendingUp },
+                seesGuides && { id: 'guides', label: t('imnci_ui.guides_tab', 'Facilitator guides'), short: t('imnci_ui.guides_tab_short', 'Guides'), icon: BookOpen },
             ]} />
-            {shownTab === 'mine'
+            {shownTab === 'guides'
+                ? <Suspense fallback={<Spinner />}><FacilitatorGuides /></Suspense>
+                : shownTab === 'mine'
                 ? <Suspense fallback={<Spinner />}><MyProgress /></Suspense>
                 : courses.length === 0 ? (
                     <Card><CardBody className="text-center py-12 text-slate-500">

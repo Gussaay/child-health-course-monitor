@@ -21,7 +21,7 @@ import {
 import { notify, confirmDialog } from '../dialogs';
 import {
     LIBRARY_CATEGORIES, LIBRARY_SERVICES, LIBRARY_FILE_TYPES, LIBRARY_IMAGE_TYPES,
-    LIBRARY_ERROR_TEXT, canManageLibrary, countBy, isDownloadableBook, isDraftItem, itemsFor, libraryPath, validateLibraryFile, validateLibraryItem,
+    LIBRARY_ERROR_TEXT, canManageLibrary, countBy, interactivePath, interactiveTargetsFor, isDownloadableBook, isDraftItem, itemsFor, libraryPath, validateLibraryFile, validateLibraryItem,
 } from './libraryModel';
 import { downloadBook, downloadedBook, openDownloadedBook, removeDownloadedBook, shareDownloadedBook } from './libraryDownload';
 
@@ -410,7 +410,13 @@ function LibraryCard({ item, canManage, onOpened, onRead, onShare, onEdit, onDel
         notify(t('library.download.already', 'This book is already downloaded on this device.'), 'info');
         setActionsOpen(true);
     };
-    const interactive = () => notify(t('library.interactive_soon', 'The interactive version of this book is coming soon.'), 'info');
+    // A book linked to its interactive version (Protocols and Guidelines)
+    // opens it; the others say it is coming. Signing in may be asked first.
+    const interactiveAt = interactivePath(item);
+    const interactive = () => {
+        if (interactiveAt) { window.location.assign(interactiveAt); return; }
+        notify(t('library.interactive_soon', 'The interactive version of this book is coming soon.'), 'info');
+    };
     // One fixed thumbnail size for every book, in every card, so the list
     // lines up whatever shape the photo is. The single-item card's is bigger,
     // but just as fixed.
@@ -652,6 +658,7 @@ function LibraryItemForm({ item, defaults, user, onClose, onSaved }) {
         imageLink: item?.imagePath ? '' : (item?.imageUrl || ''),
         contentMode: item?.linkUrl && !item?.filePath ? 'link' : 'upload',
         contentLink: item?.filePath ? '' : (item?.linkUrl || ''),
+        interactive: item?.interactive || '',
     };
     const compareBase = useRef(wip?.form || baseFields);
     const [wipRestored, setWipRestored] = useState(() => !!wip
@@ -881,6 +888,17 @@ function LibraryItemForm({ item, defaults, user, onClose, onSaved }) {
                     <textarea id="lib-description" className={field} rows={4} value={form.description} onChange={set('description')} maxLength={3000} />
                     {err('description')}
                 </div>
+
+                {interactiveTargetsFor(form.service).length > 0 && (
+                    <div>
+                        <label className={label} htmlFor="lib-interactive">{t('library.form.interactive', 'Interactive version')}</label>
+                        <select id="lib-interactive" className={field} value={form.interactive || ''} onChange={set('interactive')}>
+                            <option value="">{t('library.form.interactive_none', 'None yet')}</option>
+                            {interactiveTargetsFor(form.service).map((x) => <option key={x.key} value={x.key}>{t(`library.form.interactive_${x.key.replace(/[^A-Za-z]/g, '_')}`, x.label)}</option>)}
+                        </select>
+                        <p className="mt-1 text-xs text-slate-500">{t('library.form.interactive_hint', '"Open interactive version" opens it in Protocols and Guidelines, and the interactive version offers this file as its PDF to download.')}</p>
+                    </div>
+                )}
 
                 <div>
                     <label className={label} htmlFor="lib-status">{t('library.form.status', 'Status')}</label>
