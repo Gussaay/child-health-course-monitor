@@ -70,6 +70,14 @@ const DOSE_TAG = /{{dose:(.*?)}}/;
 // The part's drugs by id, so a dose named in a treatment line can open its table.
 const DoseContext = createContext(null);
 
+// The interactive chart (Protocols and Guidelines): signs that can be tapped
+// and circled, the classification picked out, and each dose worked out for
+// the child. Null in Protocol management, where the chart reads as printed.
+//   { signAction(pageId, line) -> action|null, isOn(action) -> bool,
+//     onSign(action, pageId), gateOn(pageId), onGate(pageId),
+//     matched: { catKey: ruleIndex }, dose(drugId) -> text|'', onNeedDose() }
+export const InteractiveChart = createContext(null);
+
 /**
  * One treatment line: the words, then the dose it points to as a small tag.
  * Tapping the tag opens that drug's dose table under the line.
@@ -83,6 +91,8 @@ const TreatmentLine = ({ line, drugLabels }) => {
     const words = m ? text.replace(DOSE_TAG, '').replace(/[\s:—-]+$/, '') : text;
     const drugId = m ? m[1].trim() : null;
     const drug = drugId && doses ? doses.byId[drugId] : null;
+    const live = useContext(InteractiveChart);
+    const childDose = live && drugId ? live.dose(drugId) : '';
     const tagCls = 'ms-1 inline-block align-middle text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/80 border border-slate-500 text-slate-800 whitespace-nowrap';
     return (
         <li className="leading-snug">
@@ -91,7 +101,7 @@ const TreatmentLine = ({ line, drugLabels }) => {
                 <span>
                     {words}
                     {drugId && (drug ? (
-                        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} data-testid="dose-tag"
+                        <button type="button" onClick={() => { if (live && !childDose && !open) live.onNeedDose(); setOpen(!open); }} aria-expanded={open} data-testid="dose-tag"
                             title={t('clinical_ui.protocol.booklet.show_dose', 'Show the dose table')}
                             className={`${tagCls} underline underline-offset-2 hover:bg-sky-50 hover:border-sky-400`}>
                             {drugLabels[drugId] || drugId} {open ? '▴' : '▾'}
@@ -99,6 +109,11 @@ const TreatmentLine = ({ line, drugLabels }) => {
                     ) : (
                         <span className={tagCls}>{drugLabels[drugId] || drugId}</span>
                     ))}
+                    {childDose && (
+                        <span className="mt-0.5 block w-fit rounded border border-sky-700 bg-sky-50 px-1.5 py-0.5 text-[12px] font-bold text-sky-900" data-testid="child-dose">
+                            {childDose}
+                        </span>
+                    )}
                 </span>
             </span>
             {open && drug && (
@@ -317,13 +332,31 @@ const TreatmentEditor = ({ rule, catKey, index, edit, drugs, listId, suggestions
     );
 };
 
-const RuleCells = ({ rule, edit, catKey, index, drugLabels, t, ar, ctx }) => {
+// One printed sign, on the interactive chart: tap to circle it (or answer
+// the pop-up it opens); circled when present for this child.
+const SignLine = ({ text, action, live, pageId }) => {
+    if (!action) return <li>{text}</li>;
+    const on = live.isOn(action);
+    return (
+        <li>
+            <button type="button" onClick={() => live.onSign(action, pageId)} aria-pressed={on} data-testid="pg-sign"
+                className={`-mx-1 px-1 text-start rounded-full transition hover:bg-white/60 underline decoration-dotted decoration-slate-500 underline-offset-2 ${on ? 'pg-sign-on' : ''}`}>
+                {text}
+            </button>
+        </li>
+    );
+};
+
+const RuleCells = ({ rule, edit, catKey, index, drugLabels, t, ar, ctx, live = null, pageId = '' }) => {
     const text = ruleText(rule, ar);
     const { signs, label } = text;
     if (!edit) {
+        const english = live ? ruleSigns(rule) : [];
         return {
             signs: signs.length
-                ? <ul className="space-y-0.5">{signs.map((sg, k) => <li key={k}>{sg}</li>)}</ul>
+                ? <ul className="space-y-0.5">{signs.map((sg, k) => (live
+                    ? <SignLine key={k} text={sg} live={live} pageId={pageId} action={live.signAction(pageId, english[k] ?? sg)} />
+                    : <li key={k}>{sg}</li>))}</ul>
                 : <span className="italic font-normal">—</span>,
             label,
             treat: <ul className="space-y-1">{text.treatments.map((line, k) => <TreatmentLine key={k} line={line} drugLabels={drugLabels} />)}</ul>,
@@ -337,7 +370,7 @@ const RuleCells = ({ rule, edit, catKey, index, drugLabels, t, ar, ctx }) => {
     };
 };
 
-const AssessPanel = ({ page, t, setPage }) => {
+const AssessPanel = ({ page, t, setPage, live = null }) => {
     if (setPage) {
         return (
             <div className="space-y-2 border-2 border-dashed border-slate-500 bg-white/60 p-2 text-[13px]">
@@ -360,9 +393,16 @@ const AssessPanel = ({ page, t, setPage }) => {
         <div className="space-y-3">
             {page.question && (
                 <div className="flex flex-col items-center">
-                    <div className="w-full border-2 border-slate-800 bg-white px-3 py-2 text-center font-bold uppercase text-[13px] text-slate-900">
-                        {page.question}
-                    </div>
+                    {live && live.hasGate(page.id) ? (
+                        <button type="button" onClick={() => live.onGate(page.id)} aria-pressed={live.gateOn(page.id)} data-testid="pg-question"
+                            className={`w-full border-2 border-slate-800 bg-white px-3 py-2 text-center font-bold uppercase text-[13px] text-slate-900 hover:bg-sky-50 ${live.gateOn(page.id) ? 'ring-4 ring-sky-600/60' : ''}`}>
+                            {page.question} {live.gateOn(page.id) ? '✓' : ''}
+                        </button>
+                    ) : (
+                        <div className="w-full border-2 border-slate-800 bg-white px-3 py-2 text-center font-bold uppercase text-[13px] text-slate-900">
+                            {page.question}
+                        </div>
+                    )}
                     <div className="border-x-2 border-b-2 border-slate-800 bg-white px-3 py-0.5 text-xs font-bold">
                         {t('clinical_ui.protocol.booklet.if_yes', 'IF YES')}
                     </div>
@@ -392,6 +432,13 @@ const AssessPanel = ({ page, t, setPage }) => {
 };
 
 const ClassifyTable = ({ page, categories, drugLabels, edit, t, ar, ctx, setSide }) => {
+    const live = useContext(InteractiveChart);
+    const picked = (catKey, i) => !!live && live.matched?.[catKey] === i;
+    const pickedBadge = (
+        <span className="mt-1 block w-fit mx-auto rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-bold not-italic normal-case text-white" data-testid="pg-classified">
+            ✓ {t('guidelines.live.classified', 'This child')}
+        </span>
+    );
     const withSide = page.categories.length > 1;
     const sideLabel = (catKey) => page.sideLabels?.[catKey] || (ar ? categories[catKey]?.titleAr || arOf(categories[catKey]?.title || '') : categories[catKey]?.title) || catKey;
     const side = (catKey) => (edit
@@ -411,10 +458,11 @@ const ClassifyTable = ({ page, categories, drugLabels, edit, t, ar, ctx, setSide
                         )}
                         {rules.map((rule, i) => {
                             const c = rowColor(rule.classification?.color);
-                            const cells = RuleCells({ rule, edit, catKey, index: i, drugLabels, t, ar, ctx });
+                            const cells = RuleCells({ rule, edit, catKey, index: i, drugLabels, t, ar, ctx, live: edit ? null : live, pageId: page.id });
+                            const on = picked(catKey, i);
                             return (
-                                <div key={rule.id || i} className="border-2 text-[13px] text-slate-900" style={{ background: c.background, borderColor: c.border }}>
-                                    <div className="px-2.5 py-1.5 font-bold italic uppercase text-center border-b" style={{ borderColor: c.border }}>{cells.label}</div>
+                                <div key={rule.id || i} className={`border-2 text-[13px] text-slate-900 ${on ? 'outline outline-4 outline-slate-900' : ''}`} style={{ background: c.background, borderColor: c.border }}>
+                                    <div className="px-2.5 py-1.5 font-bold italic uppercase text-center border-b" style={{ borderColor: c.border }}>{cells.label}{on && pickedBadge}</div>
                                     <div className="px-2.5 py-1.5 font-bold border-b" style={{ borderColor: c.border }}>{cells.signs}</div>
                                     <div className="px-2.5 py-1.5">{cells.treat}</div>
                                 </div>
@@ -441,14 +489,15 @@ const ClassifyTable = ({ page, categories, drugLabels, edit, t, ar, ctx, setSide
                         return rules.map((rule, i) => {
                             const c = rowColor(rule.classification?.color);
                             const cell = { background: c.background, borderColor: c.border };
-                            const cells = RuleCells({ rule, edit, catKey, index: i, drugLabels, t, ar, ctx });
+                            const cells = RuleCells({ rule, edit, catKey, index: i, drugLabels, t, ar, ctx, live: edit ? null : live, pageId: page.id });
+                            const on = picked(catKey, i);
                             return (
-                                <tr key={`${catKey}-${rule.id || i}`}>
+                                <tr key={`${catKey}-${rule.id || i}`} className={on ? 'outline outline-4 outline-slate-900 -outline-offset-2' : ''}>
                                     {withSide && i === 0 && (
                                         <td rowSpan={rules.length} className="border-2 border-slate-800 bg-white p-1.5 text-center text-xs font-bold align-middle">{side(catKey)}</td>
                                     )}
                                     <td className="border-2 p-2 align-top font-bold" style={cell}>{cells.signs}</td>
-                                    <td className="border-2 p-2 align-middle text-center font-bold italic uppercase" style={cell}>{cells.label}</td>
+                                    <td className="border-2 p-2 align-middle text-center font-bold italic uppercase" style={cell}>{cells.label}{on && pickedBadge}</td>
                                     <td className="border-2 p-2 align-top" style={cell}>{cells.treat}</td>
                                 </tr>
                             );
@@ -477,6 +526,7 @@ export const bookletPagesFor = (formType, categories = {}) => {
 // `heading` is the part's banner, left off when only one page is shown.
 export const BookletProtocolView = ({ formType, protocol, doses = [], edit = null, pageIds = null, heading = true }) => {
     const { t, i18n } = useTranslation();
+    const live = useContext(InteractiveChart);
     const ar = i18n.language === 'ar';
     const categories = protocol?.categories || {};
     const drugLabels = Object.fromEntries((doses || []).map((d) => [d.id, drugText(d, 'label', ar) || d.id]));
@@ -537,7 +587,7 @@ export const BookletProtocolView = ({ formType, protocol, doses = [], edit = nul
                             </h3>
                         )}
                         <div className={`grid gap-4 ${hasPanel ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' : ''}`}>
-                            {hasPanel && <AssessPanel page={page} t={t} setPage={edit ? setPage(page) : null} />}
+                            {hasPanel && <AssessPanel page={page} t={t} setPage={edit ? setPage(page) : null} live={edit ? null : live} />}
                             <ClassifyTable page={page} categories={categories} drugLabels={drugLabels} edit={edit} t={t} ar={ar} ctx={ctx} setSide={edit ? setSide(page) : null} />
                         </div>
                     </section>

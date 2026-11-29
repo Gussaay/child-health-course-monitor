@@ -21,8 +21,9 @@ import {
 import { notify, confirmDialog } from '../dialogs';
 import {
     LIBRARY_CATEGORIES, LIBRARY_SERVICES, LIBRARY_FILE_TYPES, LIBRARY_IMAGE_TYPES,
-    LIBRARY_ERROR_TEXT, canManageLibrary, countBy, interactivePath, interactiveTargetsFor, isDownloadableBook, isDraftItem, itemsFor, libraryPath, validateLibraryFile, validateLibraryItem,
+    LIBRARY_ERROR_TEXT, canManageLibrary, countBy, interactiveTargetsFor, isDownloadableBook, isDraftItem, itemsFor, libraryPath, validateLibraryFile, validateLibraryItem,
 } from './libraryModel';
+import { interactivePath } from './libraryInteractive';
 import { downloadBook, downloadedBook, openDownloadedBook, removeDownloadedBook, shareDownloadedBook } from './libraryDownload';
 
 // The in-app PDF reader, loaded only when a book is actually read, so its

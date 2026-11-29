@@ -19,6 +19,15 @@ import { saveIMNCIPatientRecord } from '../../data';
 import { evaluateProtocol, mergeCategories, computeChildFindings, computeInfantFindings, infantAgeInMonths } from './engine';
 
 // Back arrow that points the way the page reads: right in Arabic, left in English.
+// In Protocols and Guidelines a visit is classified with the protocol users
+// read there (the approved copy, approved_<formType>), not the working copy.
+export const approvedView = (p) => {
+    if (!p || Array.isArray(p)) return p;
+    const out = { ...p };
+    Object.keys(p).forEach((k) => { if (k.startsWith('approved_')) out[k.slice('approved_'.length)] = p[k]; });
+    return out;
+};
+
 const BackArrow = (props) => {
     const { i18n } = useTranslation();
     return i18n.dir() === 'rtl' ? <ArrowRight {...props} /> : <ArrowLeft {...props} />;
@@ -603,9 +612,10 @@ const TrainingShell = ({ trainingCase, trainingMarks, trainingLocked, children }
     </div>
 );
 
-export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
-    const { protocols } = useDataCache();
+    const { protocols: allProtocols } = useDataCache();
+    const protocols = useMemo(() => (approved ? approvedView(allProtocols) : allProtocols), [approved, allProtocols]);
     const [isSaving, setIsSaving] = useState(false);
     const [statusModal, setStatusModal] = useState(null);
     const [selectedTreatments, setSelectedTreatments] = useState({});
@@ -631,8 +641,10 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
         hasOtherProblems: null, otherProblemsText: '', followUpDays: ''
     };
 
-    const [infantData, setInfantData] = useState({ ...initialInfantData });
-    const [assessments, setAssessments] = useState({ ...initialAssessments });
+    // `prefill`: what was already found on the interactive chart
+    // (Protocols and Guidelines), so it is not asked again.
+    const [infantData, setInfantData] = useState({ ...initialInfantData, ...(prefill?.patientData || {}) });
+    const [assessments, setAssessments] = useState({ ...initialAssessments, ...(prefill?.assessments || {}) });
 
     const handleDataChange = (e) => setInfantData(prev => ({ ...prev, [e.target.name]: e.target.value }));
     const handleCheckboxChange = (e) => setAssessments(prev => ({ ...prev, [e.target.name]: e.target.checked }));
@@ -697,7 +709,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
     return (
         <TrainingShell trainingCase={trainingCase} trainingMarks={trainingMarks} trainingLocked={trainingLocked}>
             <SaveStatusPopup status={statusModal} onClose={() => setStatusModal(null)} onBack={onBack} />
-            {!IS_NATIVE && !trainingCase && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
+            {!IS_NATIVE && !trainingCase && !prefill && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
             
             <Card>
                 {trainingHeader}
@@ -842,9 +854,10 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
 // ============================================================================
 // FORM 2: SICK CHILD (2 MONTHS UP TO 5 YEARS)
 // ============================================================================
-export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
-    const { protocols } = useDataCache();
+    const { protocols: allProtocols } = useDataCache();
+    const protocols = useMemo(() => (approved ? approvedView(allProtocols) : allProtocols), [approved, allProtocols]);
     const [isSaving, setIsSaving] = useState(false);
     const [statusModal, setStatusModal] = useState(null);
     const [selectedTreatments, setSelectedTreatments] = useState({});
@@ -873,8 +886,8 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
         followUpDays: ''
     };
 
-    const [childData, setChildData] = useState({ ...initialChildData });
-    const [assessments, setAssessments] = useState({ ...initialAssessments });
+    const [childData, setChildData] = useState({ ...initialChildData, ...(prefill?.patientData || {}) });
+    const [assessments, setAssessments] = useState({ ...initialAssessments, ...(prefill?.assessments || {}) });
 
     const handleChildDataChange = (e) => setChildData(prev => ({ ...prev, [e.target.name]: e.target.value }));
     const handleCheckboxChange = (e) => setAssessments(prev => ({ ...prev, [e.target.name]: e.target.checked }));
@@ -943,7 +956,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
     return (
         <TrainingShell trainingCase={trainingCase} trainingMarks={trainingMarks} trainingLocked={trainingLocked}>
             <SaveStatusPopup status={statusModal} onClose={() => setStatusModal(null)} onBack={onBack} />
-            {!IS_NATIVE && !trainingCase && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
+            {!IS_NATIVE && !trainingCase && !prefill && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
             
             <Card>
                 {trainingHeader}
@@ -1348,8 +1361,8 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], e
             )}
 
             {activeView === 'reports' && <IMNCIDashboard onNavigate={(view) => setActiveView(view)} records={filteredRecords} isLoading={isLoading?.imnciPatientRecords} />}
-            {activeView === 'infant' && <InfantForm selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
-            {activeView === 'child' && <ChildForm selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
+            {activeView === 'infant' && <InfantForm approved={embedded} selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
+            {activeView === 'child' && <ChildForm approved={embedded} selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
         </div>
     );
 }

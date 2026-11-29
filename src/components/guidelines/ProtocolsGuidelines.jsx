@@ -25,6 +25,7 @@ import { listLibraryItems } from '../library/libraryData';
 import { readPlace, PLACE_KEYS, hasInteractive } from './guidelinesModel';
 
 const ImnciInteractive = lazy(() => import('./ImnciInteractive'));
+const PdfVersion = lazy(() => import('./PdfVersion'));
 const ImnciForms = lazy(() => import('./ImnciForms'));
 const IMNCIRecordingForm = lazy(() => import('../imnci/form'));
 const ManageDivision = lazy(() => import('./ManageDivision'));
@@ -124,6 +125,8 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
                 subtitle={division
                     ? (place.sec ? divShort(division) : t('guidelines.division_sub', 'The protocol to read and search, and the forms to use, print or share.'))
                     : t('guidelines.subtitle', 'National protocols and guidelines by division: read, search, decide and use the forms.')}
+                actions={division && hasInteractive(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
+                    ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null}
                 onBack={division ? () => go(place.sec ? { div: division.key } : {}) : undefined}
                 backLabel={place.sec ? divShort(division) : title} />
 

@@ -45,12 +45,8 @@ export const INTERACTIVE_TARGETS = [
     { key: 'IMNCI:forms', service: 'IMNCI', label: 'IMNCI forms', path: '/protocols-guidelines?div=IMNCI&sec=forms' },
 ];
 export const interactiveTargetsFor = (service) => INTERACTIVE_TARGETS.filter((x) => x.service === service);
-/** Where a book's interactive version opens, or '' when it has none. */
-export const interactivePath = (item) => INTERACTIVE_TARGETS.find((x) => x.key === item?.interactive)?.path || '';
-/** The final books linked to one interactive version (newest first). */
-export const booksForInteractive = (items = [], key = '') => (items || [])
-    .filter((it) => it && it.interactive === key && !isDraftItem(it) && it.linkUrl)
-    .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+// interactivePath / booksForInteractive: libraryInteractive.js (kept out of
+// the first load).
 
 export const LIBRARY_COLLECTION = 'libraryItems';
 export const LIBRARY_REQUESTS_COLLECTION = 'libraryRequests';
@@ -248,7 +244,7 @@ export function countBy(items, field, service) {
     return out;
 }
 
-function toMillis(value) {
+export function toMillis(value) {
     if (!value) return 0;
     if (typeof value.toMillis === 'function') return value.toMillis();
     if (typeof value.seconds === 'number') return value.seconds * 1000;
