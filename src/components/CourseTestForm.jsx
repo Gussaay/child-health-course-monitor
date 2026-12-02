@@ -555,8 +555,16 @@ const MODULE_TEST_TYPE_SUFFIX = {
     [EENC_ONLY_MODULE]: 'eenc',
 };
 
+// Small & Sick Newborn: each module (warmer, CPAP, KMC, sepsis) has its own pre and post slot.
+// Portable warmer keeps the plain 'pre-test' / 'post-test' type, so records saved before stay valid.
+const SSNB_TEST_TYPE_SUFFIX = {
+    'CPAP training': 'cpap',
+    'Kangaroo mother Care': 'kmc',
+    'Sepsis surveillance and management': 'sepsis',
+};
+
 export const getStoredTestType = (baseType, module) => {
-    const suffix = module ? MODULE_TEST_TYPE_SUFFIX[module] : null;
+    const suffix = module ? (MODULE_TEST_TYPE_SUFFIX[module] || SSNB_TEST_TYPE_SUFFIX[module]) : null;
     return suffix ? `${baseType}-${suffix}` : baseType;
 };
 
@@ -578,13 +586,27 @@ export const getTestRecordModule = (test, courseType) => {
     return EMONC_DEFAULT_MODULE;
 };
 
+// Module an SSNB result belongs to. Older records have no module field: the slot and the
+// question ids say which test was answered, and plain sepsis-free records are the warmer test.
+export const getSsnbRecordModule = (test) => {
+    if (!test) return null;
+    if (SSNB_TEST_MODULES.includes(test.module)) return test.module;
+    const slot = typeof test.testType === 'string' ? test.testType.replace(/^(pre|post)-test-?/, '') : '';
+    const bySuffix = Object.keys(SSNB_TEST_TYPE_SUFFIX).find(m => SSNB_TEST_TYPE_SUFFIX[m] === slot);
+    if (bySuffix) return bySuffix;
+    const ids = Object.keys(test.answers || {});
+    if (ids.some(id => id.startsWith('sep_'))) return 'Sepsis surveillance and management';
+    if (ids.some(id => id.startsWith('cpap_'))) return 'CPAP training';
+    return 'Portable warmer training';
+};
+
 export const findParticipantTest = (tests, participantId, baseType, module, courseType) => {
     if (!participantId || !Array.isArray(tests)) return null;
     return tests.find(t =>
         t.isDeleted !== true && t.isDeleted !== 'true' &&
         t.participantId === participantId &&
         getBaseTestType(t.testType) === baseType &&
-        (!module || getTestRecordModule(t, courseType) === module)
+        (!module || (isSsnbCourseType(courseType) ? getSsnbRecordModule(t) : getTestRecordModule(t, courseType)) === module)
     ) || null;
 };
 
@@ -1730,7 +1752,8 @@ export function CourseTestForm({
     const activeEmoncModule = effectiveLockedModule && EMONC_TEST_MODULES.includes(effectiveLockedModule)
         ? effectiveLockedModule
         : emoncSubCourse;
-    const currentModule = separatelyStoredModules.length ? activeEmoncModule : null;
+    // SSNB: results are looked up and saved per module too (warmer, CPAP, KMC, sepsis).
+    const currentModule = separatelyStoredModules.length ? activeEmoncModule : (isSsnbCourseType(courseType) ? ssnbSubCourse : null);
 
     const isProgramManagement = course?.course_type === 'Program Management';
 
@@ -2097,7 +2120,7 @@ export function CourseTestForm({
                 department: isProgramManagement ? newParticipantDepartment.trim() : null,
                 courseId: course.id,
                 // EmONC: remember which module this participant takes, so they are listed under it.
-                ...(currentModule ? { imci_sub_type: currentModule } : {}),
+                ...(currentModule && isEmoncCourseType(courseType) ? { imci_sub_type: currentModule } : {}),
                 facilityId: place.facilityId,
                 ...(isIccm && { trained_before: false, last_imci_training: null, nearest_health_facility: null, hours_to_facility: null })
             };
@@ -2248,7 +2271,7 @@ export function CourseTestForm({
             // this submission does not overwrite it.
             if (!existingResult && currentModule && onSaveTest) {
                 const occupying = (participantTests || []).find(t => t.participantId === selectedParticipantId && t.testType === storedTestType);
-                const occupyingModule = getTestRecordModule(occupying, courseType);
+                const occupyingModule = isSsnbCourseType(courseType) ? getSsnbRecordModule(occupying) : getTestRecordModule(occupying, courseType);
                 if (occupying && occupyingModule && occupyingModule !== currentModule) {
                     const { id: _ignoredId, ...occupyingData } = occupying;
                     await onSaveTest({
