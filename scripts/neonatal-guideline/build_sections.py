@@ -312,6 +312,11 @@ def build_section(pdf, sid):
             pics = b.pop('pics', {}) or {}
             pdf_page = b.pop('pdf_page', None)
             def pic_token(line):
+                d = re.match(r'\{\{dot:([\d.,]+)\}\}(.*)$', line)
+                if d:   # a small picture (coloured dot) starting the line, cut from the page
+                    box = [float(v) for v in d[1].split(',')]
+                    name = f"dot-{b['page']}-{round(box[0])}-{round(box[1])}"
+                    return '{{dot:' + crop(pdf, pdf_page, box, name, dpi=200, max_w=60) + '}}' + d[2]
                 m = re.fullmatch(r'\{\{pic:(\d+)\}\}', line)
                 if not m: return line
                 n = int(m[1])

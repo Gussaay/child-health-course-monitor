@@ -465,7 +465,7 @@
   {
    "type": "p",
    "page": 89,
-   "text": "***Note**: Babies who are still apnoeic 30-60 seconds of tactile stimulation, adjustment of position and provision of oxygen requires **PPV**.",
+   "text": "\\***Note**: Babies who are still apnoeic 30-60 seconds of tactile stimulation, adjustment of position and provision of oxygen requires **PPV**.",
    "id": "2.6-28"
   },
   {
@@ -970,16 +970,20 @@
     "Consider increasing or starting **LFNC**, **CPAP** or **HFNC** in babies with frequent desaturations.",
     "Arrange blood gas analysis in babies with frequent apnoeas or desaturations.",
     "Consider Ventilation for babies who require ≥ 2 PPV in any 12 hours period.",
-    "S L H r L Description fe R *Action, Comments and",
+    "Description \\*Action, Comments and",
+    "S L H r L f e R",
     "a o e e o e e",
-    "D T se D A t w a co w d l",
-    "at im c u p ur e r r e of Events at Name of Observant",
+    "D T s e D A t w a c w d l",
+    "a i c u p u o of Events a Name of Observant",
+    "t m r e r r e t",
     "e o r n a s t d s i",
-    "e nd at oe ti t R ed t on",
-    "s io a o at",
-    "n n e",
-    "in O2 to",
-    "***Action Comment Glossary**: **TS**: Tactile Stimulation, **P**: Positioning, **S**: Suction, **FFO**: Free Flow",
+    "e n a o t t R e t o",
+    "d t i e i d n",
+    "s o a o a",
+    "n n t e",
+    "O",
+    "i n 2 t o",
+    "**\\*Action Comment Glossary**: **TS**: Tactile Stimulation, **P**: Positioning, **S**: Suction, **FFO**: Free Flow",
     "Oxygen, **IO**: Increased O2"
    ]
   }

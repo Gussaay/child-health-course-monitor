@@ -21,10 +21,39 @@ def fix_glyphs(text):
     return ''.join(GLYPHS.get(ch, ch) for ch in text)
 
 
+# Colour emoji (Segoe UI Emoji) the PDF keeps as blank characters: told apart by
+# their colour layers at one spot (checked against the page images).
+def emoji_of(colours):
+    cs = {tuple(round(v, 2) for v in (c or ())) for c in colours}
+    has = lambda rgb: any(len(c) == 3 and all(abs(a - b) < 0.05 for a, b in zip(c, rgb)) for c in cs)
+    if has((1.0, 0.69, 0.18)): return '⚠️'
+    if has((0.0, 0.82, 0.42)): return '✅' if any(len(c) == 1 and c[0] > 0.9 for c in cs) else '🟢'
+    if has((0.99, 0.84, 0.25)): return '🟡'
+    if has((0.97, 0.19, 0.18)): return '🔴'
+    if has((0.98, 0.18, 0.38)): return '❌'
+    return None
+
+
+def emoji_words(page):
+    spots = {}
+    for c in page.chars:
+        if 'Emoji' in c['fontname']:
+            spots.setdefault((round(c['x0']), round(c['top'])), []).append(c)
+    out = []
+    for cs in spots.values():
+        e = emoji_of([c.get('non_stroking_color') for c in cs])
+        if e:
+            c = cs[0]
+            out.append({'text': e, 'x0': c['x0'], 'x1': c['x1'], 'top': c['top'], 'bottom': c['bottom'], 'fontname': 'Emoji',
+                        'size': c['size'], 'non_stroking_color': (0.0,), 'upright': True})
+    return out
+
+
 def page_words(page):
     words = page.extract_words(extra_attrs=['fontname', 'size', 'non_stroking_color'], keep_blank_chars=False, x_tolerance=XTOL, use_text_flow=False)
     # an asterisk the page prints is kept as \* (a pair of * marks bold in the content)
     for w in words: w['text'] = fix_glyphs(w['text']).replace('*', '\\*')
+    words += emoji_words(page)
     return [w for w in words if 40 < w['top'] < 775 and w['text'].strip()]
 
 
@@ -74,6 +103,13 @@ def table_block(page, box, words, pics=()):
     # columns: thin vertical rulings inside the table
     xs = merge([(r['x0'] + r['x1']) / 2 for r in page.rects if r['width'] < 2 and r['height'] > 3 and top - 2 <= r['top'] <= bot + 2 and x0 + 4 < (r['x0'] + r['x1']) / 2 < x1 - 4], 3)
     cols = [x0] + xs + [x1]
+    # small pictures in cells: coloured dots and marks that carry meaning
+    dots = []
+    for im in page.images:
+        b = (im['x0'], im['top'], im['x1'], im['bottom'])
+        if b[2] - b[0] < 25 and b[3] - b[1] < 25 and x0 - 1 <= b[0] and b[2] <= x1 + 1 and top - 1 <= b[1] and b[3] <= bot + 1 \
+                and not any(abs(b[0] - d[0]) < 1 and abs(b[1] - d[1]) < 1 for d in dots):
+            dots.append(b)
     # text printed turned a quarter anticlockwise (read bottom to top), as in some label columns
     rot = [c for c in page.chars if abs(c['matrix'][1] - 1) < 0.02 and abs(c['matrix'][2] + 1) < 0.02
            and x0 - 1 <= c['x0'] <= x1 + 1 and top - 1 <= c['top'] <= bot + 1]
@@ -114,7 +150,8 @@ def table_block(page, box, words, pics=()):
         for ci, (xa, xb) in enumerate(zip(cols, cols[1:])):
             cw = [w for w in words if inside(w, (xa, ya, xb, yb), 0) and not (rot and on_rot(w))]
             sideways = [l for t, ls in phrases.get(ci, []) if ya - 2 <= block_start(ci, t) < yb - 2 for l in ls]
-            lines = cell_lines(cw, xb) + sideways
+            cell_dots = [(d, f'{{{{dot:{",".join(str(round(v, 1)) for v in d)}}}}}') for d in dots if within(d, (xa, ya, xb, yb), 1)]
+            lines = cell_lines(cw, xb, cell_dots) + sideways
             # pictures printed in this cell, in order, as {{pic:n}} (n: the picture's number on the page)
             cell_pics = [n for n, b in pics if within(b, (xa, ya, xb, yb))]
             lines = [f'{{{{pic:{n}}}}}' for n in cell_pics] + lines if cell_pics else lines
@@ -126,21 +163,34 @@ def table_block(page, box, words, pics=()):
     return {'header': rows[0], 'rows': rows[1:]} if rows else None
 
 
-def cell_lines(ws, right):
-    """The lines of a table cell: a wrapped line joins the one before, a bullet starts a new one."""
+def cell_lines(ws, right, dots=()):
+    """The lines of a table cell: a wrapped line joins the one before, a bullet starts a new one.
+    `dots`: small pictures in the cell (coloured dots), (box, token): each starts the line beside it."""
     out = []
     prev_end = None
-    for ln in line_texts(ws):
+    lines = line_texts(ws)
+    used = set()
+    for ln in lines:
         t = f"**{ln['text']}**" if ln['bold'] else ln['text']
-        bullet = ln['marker'] in ('disc', 'square', 'circle', 'dash')
+        bullet = ln['marker'] in ('disc', 'square', 'circle')
+        dash = ln['marker'] == 'dash'
         if ln['marker'] == 'num': t = f"{ln['num']} {t}"
         if bullet: t = '• ' + t
+        if dash: t = '- ' + t
+        dot = next((tok for b, tok in dots if tok not in used and abs((b[1] + b[3]) / 2 - (ln['top'] + 5)) < 8), None)
+        if dot:
+            used.add(dot)
+            out.append(f'{dot} {t}')
+            prev_end = ln['x1']
+            continue
         # wrapped: the first word would not have fitted at the end of the line above
-        if out and not bullet and ln['marker'] != 'num' and prev_end is not None and prev_end + 3 + ln['w0'] > right - 4:
+        starts_emoji = ln['text'][:1] in ('⚠', '✅', '❌', '🟢', '🟡', '🔴')
+        if out and not bullet and not dash and not starts_emoji and ln['marker'] != 'num' and prev_end is not None and prev_end + 3 + ln['w0'] > right - 4:
             out[-1] = join(out[-1], t)
         else:
             out.append(t)
         prev_end = ln['x1']
+    out += [tok for b, tok in dots if tok not in used]   # a dot with no text beside it
     return out
 
 
@@ -176,22 +226,24 @@ def line_texts(words):
             num = ws[0]['text']; marker = ws[0]; ws = ws[1:]
         textw = [w for w in ws if w['text'].strip()]
         if not textw: continue
-        bold_all = all(is_bold(w['fontname']) for w in textw)
+        bold_all = all(is_bold(w['fontname']) for w in textw if w['fontname'] != 'Emoji') and any(w['fontname'] != 'Emoji' for w in textw)
         parts = []
         cur_b = None
         prev_x1 = None
+        prev_emoji = False
         for w in textw:
-            b = is_bold(w['fontname']) and not bold_all
+            b = is_bold(w['fontname']) and not bold_all if w['fontname'] != 'Emoji' else cur_b
             if b != cur_b:
-                glued = prev_x1 is not None and w['x0'] - prev_x1 < 0.8
+                glued = prev_x1 is not None and -1.0 < w['x0'] - prev_x1 < 0.8 and not prev_emoji and w['fontname'] != 'Emoji'
                 if cur_b: parts.append('**')
                 if b: parts.append(('' if glued else ' ') + '**' if parts else '**')
                 else: parts.append(('' if glued else ' ') if parts else '')
                 cur_b = b
             else:
-                parts.append('' if (prev_x1 is not None and w['x0'] - prev_x1 < 0.8) else ' ')
+                parts.append('' if (prev_x1 is not None and -1.0 < w['x0'] - prev_x1 < 0.8 and not prev_emoji and w['fontname'] != 'Emoji') else ' ')
             parts.append(w['text'])
             prev_x1 = w['x1']
+            prev_emoji = w['fontname'] == 'Emoji'
         if cur_b: parts.append('**')
         text = re.sub(r'\s+', ' ', ''.join(parts)).strip().replace('** **', ' ').replace('****', '')
         text = re.sub(r'\*\* ([.,:;)])', r'**\1', text)
@@ -237,7 +289,8 @@ def build(pdf_path, first, last, offset, label=None, regions=None, auto_pictures
             if tb: items.append({'kind': 'table', 'top': t[1], 'box': t, **tb})
         for a in areas:
             aw = [w for w in words if inside(w, a['box'])]
-            items.append({'kind': 'region', 'top': a['box'][1], 'region': a, 'lines': [ln['text'] for ln in page_lines(page, aw)],
+            items.append({'kind': 'region', 'top': a['box'][1], 'region': a,
+                          'lines': [('- ' if ln['marker'] == 'dash' else '') + ln['text'] for ln in page_lines(page, aw)],
                           'words': [[w['x0'], w['top'], w['x1'], w['text'], is_bold(w['fontname'])] for w in aw]})
         items.sort(key=lambda it: it['top'])
         for ln in items:

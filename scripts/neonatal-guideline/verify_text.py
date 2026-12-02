@@ -67,7 +67,8 @@ def words_of_page(pdf, plumber, page, areas=()):
         toks = [unicodedata.normalize('NFKC', PUA.sub('▪', t)) for _, _, t in ws]
         if inreg:
             i = inreg[0]
-            toks = [t for t in toks if t not in MARK]
+            if toks and toks[0] in MARK and toks[0] != '-': toks = toks[1:]   # a bullet starting the cell line
+            toks = [t for t in toks if t not in ('•', '▪', '●', '')]
             tw = tablewords[i]
             # a word broken at a line end in the same cell (lines start at the same x)
             if toks and tw and len(tw[-1]) > 1 and tw[-1].endswith('-') and toks[0][:1].isalpha() and abs(ws[0][0] - laststart.get(i, -99)) < 15:
@@ -85,8 +86,9 @@ def words_of_page(pdf, plumber, page, areas=()):
 
 
 def split(text):
-    text = re.sub(r'\{\{img:[^}]*\}\}', ' ', text)            # a picture in a table cell has no text
-    return [w for w in unicodedata.normalize('NFKC', text.replace('**', '').replace('\\*', '*')).split() if w not in ('•',)]
+    text = re.sub(r'\{\{(?:img|dot):[^}]*\}\}', ' ', text)    # a picture in a table cell has no text
+    # colour emoji the PDF keeps as blank characters (restored from their colours) have no text there
+    return [w for w in unicodedata.normalize('NFKC', text.replace('**', '').replace('\\*', '*')).split() if w not in ('•', '⚠️', '⚠', '✅', '❌', '🟢', '🟡', '🔴')]
 
 
 def areas_of(sec):

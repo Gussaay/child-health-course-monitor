@@ -158,19 +158,19 @@
     [
      [],
      [
-      "• FMAIT"
+      "- FMAIT"
      ],
      [
-      "• Severe Rhesus Disease."
+      "- Severe Rhesus Disease."
      ]
     ],
     [
      [],
      [
-      "• IUGR"
+      "- IUGR"
      ],
      [
-      "• Congenital/inherited (e.g."
+      "- Congenital/inherited (e.g."
      ]
     ],
     [
@@ -178,7 +178,7 @@
       "**Foetal**"
      ],
      [
-      "• Congenital infection (e.g.CMV,"
+      "- Congenital infection (e.g.CMV,"
      ],
      [
       "Wiskott-Aldrich Syndrome)"
@@ -188,18 +188,18 @@
      [],
      [
       "Toxoplasma, Rubella)",
-      "• Aneuploidy (Trisomy’s 18, 13, 21, or triploidy)",
-      "• Autoimmune (e.g. ITP, SLE)"
+      "- Aneuploidy (Trisomy’s 18, 13, 21, or triploidy)",
+      "- Autoimmune (e.g. ITP, SLE)"
      ],
      []
     ],
     [
      [],
      [
-      "• Placental insufficiency (e.g."
+      "- Placental insufficiency (e.g."
      ],
      [
-      "• Congenital Infections (e.g. CMV,"
+      "- Congenital Infections (e.g. CMV,"
      ]
     ],
     [
@@ -214,10 +214,10 @@
     [
      [],
      [
-      "• Perinatal asphyxia"
+      "- Perinatal asphyxia"
      ],
      [
-      "• Thrombosis (e.g. Aortic, Renal"
+      "- Thrombosis (e.g. Aortic, Renal"
      ]
     ],
     [
@@ -225,7 +225,7 @@
       "**Early-Onset**"
      ],
      [
-      "• Perinatal infection with or"
+      "- Perinatal infection with or"
      ],
      [
       "Vein)"
@@ -239,7 +239,7 @@
       "without DIC (e.g. E. Coli, GBS)."
      ],
      [
-      "• Bone marrow replacement (e.g."
+      "- Bone marrow replacement (e.g."
      ]
     ],
     [
@@ -247,7 +247,7 @@
       "(<72 hours)"
      ],
      [
-      "• FMAIT."
+      "- FMAIT."
      ],
      [
       "Congenital Leukaemia,"
@@ -256,29 +256,29 @@
     [
      [],
      [
-      "• Autoimmune",
-      "• Chromosome abnormalities"
+      "- Autoimmune",
+      "- Chromosome abnormalities"
      ],
      [
       "Osteopetrosis, HLH)",
-      "• Kasabach-Merritt syndrome",
-      "• Metabolic Disease (e.g. Propionic and Methylmalonic Acidaemia)",
-      "• Congenital/Inherited (e.g. TAR, Congenital Amegakaryocytic Thrombocytopenia [CAMT])"
+      "- Kasabach-Merritt syndrome",
+      "- Metabolic Disease (e.g. Propionic and Methylmalonic Acidaemia)",
+      "- Congenital/Inherited (e.g. TAR, Congenital Amegakaryocytic Thrombocytopenia [CAMT])"
      ]
     ],
     [
      [],
      [
-      "• Late-onset sepsis"
+      "- Late-onset sepsis"
      ],
      [
-      "• Congenital Infections (e.g. CMV,"
+      "- Congenital Infections (e.g. CMV,"
      ]
     ],
     [
      [],
      [
-      "• NEC"
+      "- NEC"
      ],
      [
       "Toxoplasma, Rubella)"
@@ -290,7 +290,7 @@
      ],
      [],
      [
-      "• Autoimmune"
+      "- Autoimmune"
      ]
     ],
     [
@@ -299,7 +299,7 @@
      ],
      [],
      [
-      "• Kasabach-Merritt Phenomenon"
+      "- Kasabach-Merritt Phenomenon"
      ]
     ],
     [
@@ -308,7 +308,7 @@
      ],
      [],
      [
-      "• Metabolic Disease (e.g. Propionic"
+      "- Metabolic Disease (e.g. Propionic"
      ]
     ],
     [
@@ -316,8 +316,8 @@
      [],
      [
       "and Methylmalonic Acidaemia)",
-      "• Neonatal Lupus",
-      "• Congenital/inherited (e.g. TAR, CAMT)"
+      "- Neonatal Lupus",
+      "- Congenital/inherited (e.g. TAR, CAMT)"
      ]
     ]
    ],
@@ -814,8 +814,8 @@
     "No further work up",
     "Congenital Infections.",
     "Drug Induced.",
-    "\\*NB Well Babies with Platelet count> 100,000 but <150,000 /microLFamilialrequiresThrombocytopeniafollow up",
-    "CBC within 72 hours to ensure the platelets are rising towards normalChromosomalvalues. Anomalies/**TAR**."
+    "\\*NB Well Babies with Platelet count> 100,000 but <150,000 /microL Familialrequires Thrombocytopenia follow up",
+    "CBC within 72 hours to ensure the platelets are rising towards normal Chromosomal values. Anomalies/**TAR**."
    ],
    "text": [
     "> Thrombocytopenia (Platelet count < 150,000 /Microliter)",

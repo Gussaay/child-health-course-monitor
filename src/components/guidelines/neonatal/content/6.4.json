@@ -169,7 +169,7 @@
       "**Umbilical Venous Catheter (UVC)**"
      ],
      [
-      "Safe"
+      "✅ Safe"
      ],
      [
       "**Direct access to central venous circulation; low risk of vascular complications**"
@@ -180,7 +180,7 @@
       "**Peripheral IV Line**"
      ],
      [
-      "Safe"
+      "✅ Safe"
      ],
      [
       "**Commonly used; platelets reach systemic circulation effectively**"
@@ -191,7 +191,7 @@
       "**Central Venous Catheter (CVC)**"
      ],
      [
-      "Safe"
+      "✅ Safe"
      ],
      [
       "**Appropriate for transfusion; designed for venous access**"
@@ -202,7 +202,7 @@
       "**Peripherally Inserted Central Catheter (PICC)**"
      ],
      [
-      "Unsafe"
+      "❌ Unsafe"
      ],
      [
       "**Risk of thrombosis and line occlusion; not ideal for viscous products like platelets**"
@@ -213,7 +213,7 @@
       "**Umbilical Arterial Catheter (UAC)**"
      ],
      [
-      "Unsafe"
+      "❌ Unsafe"
      ],
      [
       "**Arterial infusion risks: vasospasm, thrombosis, ischemia**"
@@ -224,7 +224,7 @@
       "**Other Arterial Lines**"
      ],
      [
-      "**Unsafe**"
+      "**❌ Unsafe**"
      ],
      [
       "**Platelets may obstruct small arteries; risk of embolism and tissue damage**"

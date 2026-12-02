@@ -29,14 +29,18 @@ REGIONS = {
     315: [{'box': (88, 58, 548, 500), 'kind': 'drawn', 'id': 'hypoglycaemia-management'}],      # p.291 (drawn as outlines: no text layer)
     316: [{'box': (60, 68, 548, 712), 'kind': 'drawn', 'id': 'hypoglycaemia-flowchart-2'}],     # p.292
     322: [{'box': (40, 52, 522, 722), 'kind': 'drawn', 'id': 'hyperglycaemia-guideline'}],      # p.298
+    477: [{'box': (95, 286, 522, 630), 'kind': 'drawn', 'id': 'tsh-screening'}],                 # p.453
     392: [{'box': (45, 92, 557, 758), 'kind': 'drawn', 'id': 'thrombocytopenia-evaluation'}],   # p.368
     469: [{'box': (70, 134, 575, 588), 'kind': 'drawn', 'id': 'dose-conversion-iv-enteral'}],   # p.445
+    471: [{'box': (70, 91, 545, 736), 'kind': 'form', 'id': 'wat-1'}],                             # p.447 (a picture)
 }
 
 PICTURES = {
     # ---- 2.2 -------------------------------------------------------------
     # photos and X-rays (no printed title: 'title' is only their description for screen readers)
     'fig-63-1': {'title': 'Nasal Oxygen Catheter', 'group': 'figure'},
+    'fig-417-1': {'title': 'Therapeutic hypothermia: (A) head cooling, (B) whole-body cooling', 'group': 'figure'},
+    'fig-418-1': {'title': 'Cold gel pack', 'group': 'figure'},
     'fig-105-1': {'title': 'Chest X-ray: typical radiographic evidence of RDS', 'group': 'figure'},
     'fig-161-1': {'title': 'Trans-illuminator', 'group': 'figure'},
     'fig-162-1': {'title': 'Transillumination of the chest', 'group': 'figure'},
@@ -645,6 +649,123 @@ PICTURES = {
         '→ ✓ **Recovery**: Resolution of acute episode — ongoing renal surveillance',
         '~ Source: Sudan National Neonatal Guideline',
     ]},
+    # ---- 5.2 -------------------------------------------------------------
+    'fig-283-1': {'title': 'Neonatal Vomiting & Regurgitation: Stepwise Management Algorithm', 'group': 'chart', 'text': [
+        '# Neonatal Vomiting & Regurgitation',
+        'Stepwise Management Algorithm',
+        '> **Neonate with Vomiting or Regurgitation**',
+        '> **Assess History & Examination**',
+        '# Red flags present',
+        '> **Urgent Referral & Investigation**',
+        '- Bilious vomiting or blood in vomit', '- Forceful projectile vomiting', '- Failure to thrive or weight loss', '- Fever or abdominal distension',
+        '# No red flags',
+        '> **Likely Physiological Gastro-Oesophageal Reflux (GOR)**',
+        '> **Conservative Management**',
+        '- Reassure parents', '- Small and frequent feeds', '- Upright positioning after feeds', '- Supine for sleep',
+        '- Continue breastfeeding — thickeners if bottle-fed',
+        '> **? Persistent symptoms or suspected GERD?** — **No** → Continue Monitoring — review if symptoms change · **Yes** ↓',
+        '> **Feeding Modifications**',
+        '- Thickened feeds', '- Cow’s milk protein elimination if allergy suspected', '- Short course of alginate therapy',
+        '> **? Severe or complicated GERD?** — **No** → Reassure and Monitor · **Yes** ↓',
+        '> **Pharmacological Therapy**',
+        '- Proton Pump Inhibitor (PPI): Omeprazole — first line', '- Histamine-2 Receptor Antagonist (H2RA): if PPI unsuitable',
+        '- Use minimum effective dose', '- Review therapy regularly',
+        '> **Refractory or Severe Disease — escalate**',
+        '> **Specialist Referral and Investigation**',
+        '- pH-impedance monitoring', '- Upper gastrointestinal (GI) contrast study', '- Endoscopy', '- Consider surgical fundoplication if indicated',
+        '~ Source: Sudan National Neonatal Guideline',
+    ]},
+    # ---- 5.5 -------------------------------------------------------------
+    # box text runs under the next box on the picture ("Thresh", "Threshol"): typed in full, as the boxes mean
+    'fig-306-1': {'title': 'Flowchart: Neonatal Jaundice Management (Step-by-Step)', 'group': 'chart', 'misprints': True, 'text': [
+        '# Flowchart: Neonatal Jaundice Management (Step-by-Step)',
+        '> **Any Neonate with Jaundice?**',
+        '> Assess Onset Time, Severity, Risk Factors',
+        '# <24 hrs onset OR Sick Baby',
+        '> → URGENT REFERRAL (Secondary/Tertiary Care)',
+        '# ≥24 hrs onset, Feeding Well',
+        '> → MONITOR + SUPPORT (Primary Care)',
+        '> At Hospital: Check TSB, Risk Stratify',
+        '- Bilirubin < Phototherapy Threshold → Observe + Support',
+        '- Bilirubin ≥ Phototherapy Threshold → Start Phototherapy',
+        '- Bilirubin ≥ Exchange Threshold → NICU Referral for Exchange',
+        '> Recheck TSB every 6–12 hrs',
+        '- Responds to Phototherapy → Continue until safe',
+        '- No Response to Phototherapy → Refer to NICU (Exchange ± IVIG)',
+    ]},
+    # a plotted graph: kept as the picture, with its printed labels (no values read off the curves)
+    'fig-308-1': {'title': 'Example: Hour-specific Bilirubin Nomogram (Bhutani-style)', 'group': 'chart', 'text': [
+        '# Example: Hour-specific Bilirubin Nomogram (Bhutani-style)',
+        'Total Serum Bilirubin (mg/dL): 0.0 to 20.0 · Postnatal Age (hours): 0 to 80',
+        '- 95th percentile (High risk)',
+        '- 75th percentile (High-intermediate)',
+        '- 40th percentile (Low-intermediate)',
+        '- 5th percentile (Low risk)',
+    ]},
+    # ---- 5.8 -------------------------------------------------------------
+    'fig-319-1': {'title': 'Hydrops Fetalis', 'group': 'chart', 'text': [
+        '# HYDROPS FETALIS',
+        '# Immune Hydrops Fetalis',
+        '> **Causes**', 'Rh incompatibility',
+        '> **Pathophysiology**', 'Maternal-fetal blood group incompatibility',
+        '> **Diagnosis**', 'Ultrasound, Fetal blood tests',
+        '# Non-immune Hydrops Fetalis',
+        '> **Causes**', 'Cardiac, Chromosomal, Infections',
+        '> **Diagnosis**', 'Ultrasound, Fetal blood testing',
+        '> **Management**', 'Treat underlying conditions',
+    ]},
+    # ---- 5.9 -------------------------------------------------------------
+    'fig-324-1': {'title': 'Workup of Neonatal Cholestatic Jaundice', 'group': 'chart', 'misprints': True, 'text': [
+        '# WORKUP OF NEONATAL CHOLESTATIC JAUNDICE',
+        '> **Neonate with jaundice > 14 days**',
+        '> **Confirm conjugated hyperbilirubinemia**',
+        'Direct bilirubin > 1 mg/dL (if TSB < 5) OR > 20% of TSB (if TSB > 5)',
+        '> **Initial Clinical Clues** History & Exam',
+        '- Dark urine? Acholic stools?', '- Dysmorphic features (e.g. Alagille syndrome)', '- Hepatosplenomegaly', '- Growth fallure, bleeding, infection',
+        '# Laboratory Evaluation',
+        '**Liver Function & Synthetic Tests**', '- AST, ALT, ALP, GGT', '- Albumin, PT/INR', '- CBC (anemia, Infection)',
+        '**Metabolic & Endocrine Screen**', '- Galactosemia screen, tyrosinemia, aminolognic acids', '- TSH, cortisol, ACTH',
+        '**Infection Workup**', '- TORCH (esp, CMV, HSV)', '- Blood/urine cultures',
+        '# Specialized Tests',
+        '**Liver Biopsy**', '- Differentiates biliary atresia vs neonatal hepatifis/ metabolic disease',
+        '**Intreoperative Cholangiogram**', '- Gold standard for biliary atresia diagnosis',
+    ]},
+    'fig-325-1': {'title': 'Management of Cholestatic Jaundice', 'group': 'chart', 'text': [
+        '# MANAGEMENT OF CHOLESTATIC JAUNDICE',
+        '> **Cholestatic Jaundice**', '> **Liver Function Tests**', '> **Diagnose**',
+        '# Biliary Obstruction', '> **Investigate Cause**', '> **Manage**',
+        '# Hepatocellular Disease', '> **Investigate Cause**', '> **Manage**',
+    ]},
+    'fig-326-1': {'title': 'Stool Color', 'group': 'chart', 'text': ['# STOOL COLOR', 'Normal · Pale · White · Gray']},
+    # ---- 6.1 -------------------------------------------------------------
+    'fig-333-1': {'title': 'Management of Established Anaemia of Prematurity', 'group': 'chart', 'text': [
+        '# Management of Established Anaemia of Prematurity',
+        '# Haemoglobin ≤ 10 g/dl — Ventilated Infant',
+        '- Transfuse 15 ml/kg Packed Red Blood Cells (RBCs) per transfusion',
+        '- Check Complete Blood Count (CBC) 48 hours post-transfusion then weekly',
+        '- Check Serum Ferritin one week after transfusion',
+        '**Ferritin < 200 ng/ml** → Start therapeutic iron dose',
+        '**Ferritin 200–800 ng/ml** → Start prophylactic iron dose',
+        '**Ferritin > 800 ng/ml** → Withhold iron therapy — check levels weekly',
+        '# Haemoglobin 7.51–9 g/dl — Non-Ventilated Infant',
+        '- Start or increase oral elemental iron: 3 mg/kg/dose, 12-hourly',
+        '- Check CBC and reticulocyte count after 3 days to confirm upward trend',
+        '- Continue weekly CBC monitoring for infants responding to therapy',
+        '- Maintain therapeutic dose for 2 months, then switch to prophylactic dose: 1–2 mg/kg/dose once daily',
+        '# Haemoglobin ≤ 7.5 g/dl — Non-Ventilated Infant',
+        '- Transfuse 15 ml/kg Packed Red Blood Cells (RBCs) per transfusion',
+        '- Check Complete Blood Count (CBC) 48 hours post-transfusion then weekly',
+        '- Check Serum Ferritin one week after transfusion',
+        '**Ferritin < 200 ng/ml** → Start therapeutic iron dose',
+        '**Ferritin 200–800 ng/ml** → Start prophylactic iron dose',
+        '**Ferritin > 800 ng/ml** → Withhold iron therapy — check levels weekly',
+        '# Special Consideration — Haemoglobin 7.0–7.49 g/dl (Asymptomatic)',
+        '- Transfusion may be withheld if: asymptomatic, good weight gain, reticulocyte count > 5%',
+        '- Prescribe therapeutic elemental iron: 3 mg/kg/dose oral 12-hourly',
+        '- Check CBC after 3–4 days to confirm upward trend',
+        '- **Note:** Serum Ferritin may be falsely elevated in acutely unwell infants — it is an acute phase reactant',
+        '~ Source: Sudan National Neonatal Guideline',
+    ]},
     # ---- 5.3 -------------------------------------------------------------
     'hypoglycaemia-management': {'title': 'Management of Neonatal Hypoglycaemia (August 2025)', 'group': 'chart', 'text': [
         '# MANAGEMENT OF NEONATAL HYPOGLYCAEMIA',
@@ -756,7 +877,39 @@ PICTURES = {
         '- **Thrombocytopenic Day 10** → FMAIT. · Maternal Auto Immune Disease. · Congenital Infections. · Drug Induced.',
         '~ *NB Well Babies with Platelet count> 100,000 but <150,000 /microL requires follow up CBC within 72 hours to ensure the platelets are rising towards normal values.',
     ]},
+    # ---- 8.1 -------------------------------------------------------------
+    'tsh-screening': {'title': 'TSH Capillry Blood (48-72 hrs)', 'group': 'chart', 'misprints': True, 'text': [
+        '# TSH Capillry Blood (48-72 hrs)',
+        '- **<20 mIU/L Normal**',
+        '- **20-60 Borderline** → **Do FT₄ on same sample**',
+        '-- **FT₄ >80 mmol/L (Normal)**',
+        '-- **FT₄ <80 mmol/L** → Call for Confirmatory Test',
+        '- **>60mIU/L** → Call for Confirmatory Test',
+        '> **Call for Confirmatory Test FT₄, TSH**',
+        '- **Normal**',
+        '- **Abnoraml Treat, Thyroid scan or U/S**',
+    ]},
     # ---- 7.4 -------------------------------------------------------------
+    'fig-446-1': {'title': 'Weaning Analgesics and Sedatives: Opioid and Benzodiazepine Weaning Algorithm based on Duration of Exposure', 'group': 'chart', 'text': [
+        '# WEANING ANALGESICS AND SEDATIVES',
+        '**Opioid and Benzodiazepine Weaning Algorithm based on Duration of Exposure**',
+        '> Opioid and Benzodiazepine Duration of use',
+        '**Duration of opioid and/or benzodiazepine exposure to be addressed daily on rounds**',
+        '- **1 to 3 days** → No taper necessary. For high dose may wean 20% to 50% of original dose every 6 to 12 hours → Weaning complete',
+        '- **4 to 7 days*** → 15% to 20% of original dose daily',
+        '- **8 to 14 days** → 10% to 15% of original dose daily',
+        '- **15 to 21 days** → 5% to 10% of original dose daily (OR 10% to 15% of original dose every 48 hours)',
+        '- **Greater than 21 days** → 3% to 5% of original dose daily (OR 5% to 10% of original dose every 48 hours',
+        '> N-PASS and WAT-1 scores per guidelines',
+        '# N-PASS pain score greater than 3 AND WAT-1 greater than or equal to 3',
+        '- Hold off on wean for 24 to 48 hours (may give prn dose).',
+        '- Remain at same dose or increase to previous dose until signs and symptoms well controlled and scores acceptable. Then continue recommended daily wean % as above.',
+        '- For infants with discordant scores use clinical judgment.',
+        '# N-PASS pain score less than or equal to 3 AND WAT-1 less than 3',
+        '> Continue recommended daily wean % as above → Weaning complete',
+        '~ "Original Dose" = maximal dose prior to weaning (pre-weaning maximal dose). Refer to "Note 2" for when dose converted IV to Enteral.',
+        '~ *midazolam duration of exposure 4 to 7 days: Doses less than or equal to 60 mcg/kg/hr may be weaned by 10 mcg/kg/hr daily as tolerated',
+    ]},
     'dose-conversion-iv-enteral': {'title': 'Dose Conversion from IV to Enteral Morphine and Lorazepam', 'group': 'chart', 'text': [
         '# DOSE CONVERSION FROM IV TO ENTERAL MORPHINE AND LORAZEPAM',
         '# Conversion of Morphine IV to Morphine enteral:',
