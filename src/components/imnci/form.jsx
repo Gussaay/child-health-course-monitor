@@ -587,7 +587,8 @@ const AssessmentRow = ({ section = null, title, isConditional = false, yesNoValu
 // `focus` opens it at the section of the chart chapter being read; `onState`
 // tells the chart what is filled in (for its red circles, classification and
 // doses); `renderTop` / `renderBottom` add the follow-up chart and the
-// counselling around the form. A strip of the measurements and the visit type
+// counselling around the form; `noSave` leaves out the Save button (the
+// protocol's form is a working aid, not a patient record). A strip of the measurements and the visit type
 // stays at the top of the pop-up while the form scrolls.
 function usePopupForm({ focus, onState, data, assessments }) {
     const ref = useRef(null);
@@ -668,7 +669,7 @@ const TrainingShell = ({ trainingCase, trainingMarks, trainingLocked, children }
     </div>
 );
 
-export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, focus = null, onState = null, renderTop = null, renderBottom = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, noSave = false, focus = null, onState = null, renderTop = null, renderBottom = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
     const { protocols: allProtocols } = useDataCache();
     const protocols = useMemo(() => (approved ? approvedView(allProtocols) : allProtocols), [approved, allProtocols]);
@@ -904,11 +905,11 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
             {trainingFeedback}
             {renderBottom && renderBottom({ data: infantData, assessments, results })}
 
-            <FormActions className="md:pb-8">
+            {!noSave && <FormActions className="md:pb-8">
                 <Button variant="primary" onClick={handleSave} disabled={isSaving || trainingLocked} className="w-full md:w-auto py-3.5 shadow-lg px-12 text-lg font-bold">
                     <ClipboardList className="w-5 h-5 me-2 inline-block"/> {isSaving ? t('imci.common.saving', 'Saving...') : (trainingCase ? (trainingLocked ? t('imci.training.submitted', 'Already submitted') : t('imci.training.submit_form', 'Submit form')) : t('imci.common.save_infant', 'Save Infant Record'))}
                 </Button>
-            </FormActions>
+            </FormActions>}
         </TrainingShell>
     );
 }
@@ -916,7 +917,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
 // ============================================================================
 // FORM 2: SICK CHILD (2 MONTHS UP TO 5 YEARS)
 // ============================================================================
-export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, focus = null, onState = null, renderTop = null, renderBottom = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, noSave = false, focus = null, onState = null, renderTop = null, renderBottom = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
     const { protocols: allProtocols } = useDataCache();
     const protocols = useMemo(() => (approved ? approvedView(allProtocols) : allProtocols), [approved, allProtocols]);
@@ -1226,12 +1227,12 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
             {trainingFeedback}
             {renderBottom && renderBottom({ data: childData, assessments, results })}
 
-            <FormActions className="md:pb-8">
+            {!noSave && <FormActions className="md:pb-8">
                 <Button variant="primary" onClick={handleSave} disabled={isSaving || trainingLocked} className="w-full md:w-auto py-3.5 shadow-lg px-12 text-lg font-bold">
                     <ClipboardList className="w-5 h-5 me-2 inline-block"/> 
                     {isSaving ? t('imci.common.saving', 'Saving...') : (trainingCase ? (trainingLocked ? t('imci.training.submitted', 'Already submitted') : t('imci.training.submit_form', 'Submit form')) : t('imci.common.save_child', 'Save Child Record'))}
                 </Button>
-            </FormActions>
+            </FormActions>}
         </TrainingShell>
     );
 }

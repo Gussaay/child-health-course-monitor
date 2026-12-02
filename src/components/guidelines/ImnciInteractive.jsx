@@ -109,8 +109,8 @@ export default function ImnciInteractive({ place, go }) {
     const part = PARTS.includes(place.part) ? place.part : 'child';
     // What the recording form holds for the child: { data, assessments }, or
     // null before it is opened. Kept when the pop-up closes, so the chart
-    // shows the child and the form opens again where it was; cleared once the
-    // record is saved, and for another age group.
+    // shows the child and the form opens again where it was; cleared for
+    // another age group.
     const [formState, setFormState] = useState(null);
     const [formOpen, setFormOpen] = useState(false);
     useEffect(() => { setFormState(null); setFormOpen(false); }, [part]);
@@ -220,7 +220,7 @@ export default function ImnciInteractive({ place, go }) {
             {formOpen && (
                 <Suspense fallback={null}>
                     <RecordFormPopup part={part} topic={place.topic} docs={docs} initial={formState} onState={onFormState}
-                        onSaved={() => setFormState(null)} onClose={() => setFormOpen(false)} />
+                        onClose={() => setFormOpen(false)} />
                 </Suspense>
             )}
         </div>

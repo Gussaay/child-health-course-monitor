@@ -1,11 +1,10 @@
 // "Fill recording form for this chart": the IMNCI recording form in a pop-up
 // over the interactive protocol, not another page.
 //
-// It opens straight on the form, at the section of the chapter being read.
-// Nothing is asked first: the form type is the age group being read, and the
-// facility is the health worker's (work profile, or the one used last on this
-// device); it is asked for, under the form, only when neither is known and
-// the record is to be saved.
+// It opens straight on the form, at the section of the chapter being read,
+// with nothing asked first: the form type is the age group being read. It is
+// a working aid for the chart, not a patient record, so it has no Save
+// button and needs no facility (records are kept under Forms).
 //
 // Around the form:
 //   - a strip at the top with the visit type, age, weight, length / height
@@ -17,13 +16,8 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './arabic';
-import { X, Building, CalendarClock, MessageCircle, Stethoscope } from 'lucide-react';
-import { doc, getDoc } from 'firebase/firestore';
+import { X, CalendarClock, Eraser, MessageCircle, Stethoscope } from 'lucide-react';
 import { Spinner } from '../CommonComponents';
-import { auth, db } from '../../firebase';
-import { STATE_LOCALITIES } from '../constants';
-import { listHealthFacilities } from '../../data';
-import { useDataCache } from '../../DataContext';
 import { GuideBlock } from '../imnci/treatmentGuideView';
 import { GENERAL, guideForTopic, kindOfGroup, pagesFor, topicsFor } from '../imnci/topics';
 import { FORM_SECTION } from './chartMarks';
@@ -32,32 +26,6 @@ const ChildForm = lazy(() => import('../imnci/form').then((m) => ({ default: m.C
 const InfantForm = lazy(() => import('../imnci/form').then((m) => ({ default: m.InfantForm })));
 
 const FOLLOWUP = '__followup';
-const FACILITY_KEY = 'pg.imnci.facility';
-const readSaved = () => { try { return JSON.parse(localStorage.getItem(FACILITY_KEY) || 'null'); } catch { return null; } };
-const save = (f) => { try { localStorage.setItem(FACILITY_KEY, JSON.stringify(f)); } catch { /* private mode */ } };
-
-/** The facility to record in: last used here, else the work profile's. */
-function useFacility() {
-    const [facility, setFacility] = useState(readSaved);
-    const [checked, setChecked] = useState(!!facility);
-    useEffect(() => {
-        if (facility) return undefined;
-        let alive = true;
-        const uid = auth?.currentUser?.uid;
-        if (!uid) { setChecked(true); return undefined; }
-        getDoc(doc(db, 'users', uid)).then((snap) => {
-            const wp = snap.exists() ? snap.data()?.workProfile : null;
-            if (alive && wp?.facilityId && wp.state && wp.locality) {
-                setFacility({ state: wp.state, locality: wp.locality, facilityId: wp.facilityId, name: wp.facilityName || '' });
-            }
-        }).catch(() => {}).finally(() => alive && setChecked(true));
-        return () => { alive = false; };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-    const choose = (f) => { save(f); setFacility(f); };
-    return { facility, checked, choose };
-}
-
 /** The recording-form section the pop-up opens at, for a chapter of the chart. */
 export const sectionFor = (part, topic, categories = {}) => {
     const id = topic || pagesFor(part, categories)[0]?.id;
@@ -109,52 +77,6 @@ export function Popup({ title, onClose, wide = false, children, testid, bodyRef 
                     <button type="button" onClick={onClose} aria-label={t('shared_ui.common.close', 'Close')} className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800"><X size={20} /></button>
                 </div>
                 <div ref={bodyRef} className="flex-1 overflow-y-auto p-4">{children}</div>
-            </div>
-        </div>
-    );
-}
-
-function FacilityPicker({ onPick }) {
-    const { t, i18n } = useTranslation();
-    const ar = i18n.language === 'ar';
-    const [state, setState] = useState('');
-    const [locality, setLocality] = useState('');
-    const [list, setList] = useState(null);
-    useEffect(() => {
-        if (!state || !locality) { setList(null); return undefined; }
-        let alive = true;
-        setList('loading');
-        listHealthFacilities({ state, locality })
-            .then((rows) => alive && setList(rows.filter((f) => f.isDeleted !== true && f.isDeleted !== 'true' && f['اسم_المؤسسة']).sort((a, b) => a['اسم_المؤسسة'].localeCompare(b['اسم_المؤسسة']))))
-            .catch(() => alive && setList([]));
-        return () => { alive = false; };
-    }, [state, locality]);
-    const cls = 'mt-0.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm';
-    return (
-        <div className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3" data-testid="pg-facility-picker">
-            <p className="text-sm text-amber-900">{t('guidelines.live.pick_facility', 'Choose your health facility once to save the record. It is remembered on this device.')}</p>
-            <div className="grid gap-2 sm:grid-cols-3">
-                <label className="text-xs font-semibold text-slate-700">{t('imci.ui.state', 'State')}
-                    <select value={state} onChange={(e) => { setState(e.target.value); setLocality(''); }} className={cls}>
-                        <option value="">—</option>
-                        {Object.keys(STATE_LOCALITIES).filter((s) => s !== 'Federal').map((s) => <option key={s} value={s}>{(ar ? STATE_LOCALITIES[s]?.ar : STATE_LOCALITIES[s]?.en) || s}</option>)}
-                    </select>
-                </label>
-                <label className="text-xs font-semibold text-slate-700">{t('imci.ui.locality', 'Locality')}
-                    <select value={locality} onChange={(e) => setLocality(e.target.value)} disabled={!state} className={cls}>
-                        <option value="">—</option>
-                        {(STATE_LOCALITIES[state]?.localities || []).map((l) => <option key={l.en} value={l.en}>{ar ? l.ar : l.en}</option>)}
-                    </select>
-                </label>
-                <label className="text-xs font-semibold text-slate-700">{t('imci.ui.facility_name', 'Health facility')}
-                    <select value="" disabled={!Array.isArray(list)} onChange={(e) => {
-                        const f = list.find((x) => x.id === e.target.value);
-                        if (f) onPick({ state, locality, facilityId: f.id, name: f['اسم_المؤسسة'] });
-                    }} className={cls}>
-                        <option value="">{list === 'loading' ? t('imci.ui.loading', 'Loading...') : '—'}</option>
-                        {Array.isArray(list) && list.map((f) => <option key={f.id} value={f.id}>{f['اسم_المؤسسة']}</option>)}
-                    </select>
-                </label>
             </div>
         </div>
     );
@@ -233,16 +155,16 @@ function FollowUpChart({ list, guideDoc, lang }) {
     );
 }
 
-export default function RecordFormPopup({ part, topic, docs, initial, onState, onSaved, onClose }) {
+export default function RecordFormPopup({ part, topic, docs, initial, onState, onClose }) {
     const { t, i18n } = useTranslation();
     const ar = i18n.language === 'ar';
     const lang = ar ? 'ar' : 'en';
-    const { fetchIMNCIPatientRecords } = useDataCache();
-    const { facility, checked, choose } = useFacility();
     const classDoc = docs?.[part];
     const guideDoc = docs?.[`guide_${part}`];
-    // The values the form starts from, fixed when the pop-up opens.
-    const [start] = useState(() => startValues(initial, topic));
+    // The values the form starts from; "Clear the form" starts it again empty.
+    const [start, setStart] = useState(() => startValues(initial, topic));
+    const [round, setRound] = useState(0);
+    const clear = () => { setStart(startValues(null, topic)); setRound((n) => n + 1); };
     const focus = topic === FOLLOWUP ? null : sectionFor(part, topic, classDoc?.categories);
     const title = part === 'infant'
         ? t('guidelines.live.form_infant', 'Recording form: young infant up to 2 months')
@@ -252,28 +174,26 @@ export default function RecordFormPopup({ part, topic, docs, initial, onState, o
     return (
         <Popup title={title} onClose={onClose} wide testid="pg-record-popup">
             <Suspense fallback={<Spinner />}>
-                <Form selectedState={facility?.state} selectedLocality={facility?.locality} selectedFacility={facility?.facilityId}
-                    prefill={start} approved focus={focus} onState={onState} onBack={onClose}
-                    onSaveSuccess={() => { onSaved?.(); fetchIMNCIPatientRecords?.(true); }}
+                <Form key={round} prefill={start} approved noSave focus={focus} onState={onState} onBack={onClose}
                     renderTop={({ data }) => (data.visitType === 'followup'
                         ? <FollowUpChart list={followupFor(part, topic, classDoc, guideDoc)} guideDoc={guideDoc} lang={lang} />
                         : null)}
                     renderBottom={({ results }) => {
                         const counsel = counselFor(part, results, classDoc, guideDoc);
                         return (
-                            <div className="space-y-4">
+                            <div className="space-y-4 pb-4">
                                 <Summary results={results} ar={ar} />
                                 {counsel.length > 0 && (
                                     <Section icon={MessageCircle} title={t('guidelines.live.counsel', 'Counsel the mother for this child')} testid="pg-counsel">
                                         <Boxes list={counsel} guideDoc={guideDoc} lang={lang} />
                                     </Section>
                                 )}
-                                {checked && (facility ? (
-                                    <p className="flex items-center gap-2 text-xs text-slate-600" data-testid="pg-facility">
-                                        <Building size={14} className="text-sky-700" />
-                                        {t('guidelines.live.facility_for_save', 'Health facility (to save the record)')}: <span className="font-semibold">{facility.name || facility.facilityId}</span>
-                                    </p>
-                                ) : <FacilityPicker onPick={choose} />)}
+                                <div className="flex justify-end">
+                                    <button type="button" onClick={clear} data-testid="pg-clear-form"
+                                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-sky-400">
+                                        <Eraser size={16} /> {t('guidelines.live.clear_form', 'Clear the form')}
+                                    </button>
+                                </div>
                             </div>
                         );
                     }} />
