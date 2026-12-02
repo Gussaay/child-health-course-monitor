@@ -20,7 +20,9 @@ const CourseAnnexes = lazy(() => import('../imnci/CourseAnnexes'));
 
 export default function ManageDivision({ division, permissions = {}, place, go }) {
     const { t } = useTranslation();
-    const canProtocol = !!permissions.canManageProtocols && hasInteractive(division);
+    // The working copy is the IMNCI chart booklet's; the neonatal guidelines
+    // book is built from its PDF and has no working copy.
+    const canProtocol = !!permissions.canManageProtocols && hasInteractive(division) && division === 'IMNCI';
     const canAnnexes = !!permissions.canManageOnlineCourses || !!permissions.canManageProtocols;
     const parts = [
         canProtocol && { id: 'protocol', icon: FileText, label: t('guidelines.manage.protocol', 'Protocol (working copy)') },

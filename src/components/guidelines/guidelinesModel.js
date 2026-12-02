@@ -13,6 +13,7 @@
 import { LIBRARY_SERVICES } from '../library/libraryModel';
 import { GENERAL, FORM, topicsFor, drugTopics, guideForTopic } from '../imnci/topics';
 import { ruleSigns } from '../imnci/bookletLayout';
+import { fold } from './searchText';
 
 export const DIVISIONS = LIBRARY_SERVICES;
 export const SECTIONS = ['protocol', 'forms'];
@@ -22,7 +23,11 @@ export const IMNCI_EXTRA_SECTIONS = ['records'];
 export const MANAGE_SECTION = 'manage';
 
 // Divisions whose interactive protocol and forms are in the app so far.
-export const INTERACTIVE_DIVISIONS = ['IMNCI'];
+// IMNCI is the chart booklet (kept in Protocol management, approved for
+// users); Small & Sick Newborn is the national neonatal guidelines book
+// (built from the PDF, neonatal/).
+export const INTERACTIVE_DIVISIONS = ['IMNCI', 'Small & Sick Newborn'];
+export const isGuidelineBook = (key) => key === 'Small & Sick Newborn';
 
 export const isDivision = (key) => DIVISIONS.some((d) => d.key === key);
 export const hasInteractive = (key) => INTERACTIVE_DIVISIONS.includes(key);
@@ -70,17 +75,7 @@ const DOSE_TAG = /{{dose:(.*?)}}/g;
 const clean = (s) => String(s ?? '').trim();
 const join = (arr) => (arr || []).map(clean).filter(Boolean);
 
-// Lower case, Arabic letters folded (أ إ آ -> ا, ة -> ه, ى -> ي) and
-// diacritics dropped, so a search finds the word however it is typed.
-export function fold(text) {
-    return String(text ?? '')
-        .toLowerCase()
-        .replace(/[ً-ٰٟـ]/g, '')
-        .replace(/[أإآ]/g, 'ا')
-        .replace(/ة/g, 'ه')
-        .replace(/ى/g, 'ي')
-        .replace(/\s+/g, ' ');
-}
+export { fold };
 
 /**
  * Every searchable entry of the IMNCI protocol.

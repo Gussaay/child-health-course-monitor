@@ -22,11 +22,12 @@ import {
 import { MenuGrid, MenuTile, PageHeader, Spinner } from '../CommonComponents';
 import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library/libraryModel';
 import { listLibraryItems } from '../library/libraryData';
-import { readPlace, PLACE_KEYS, hasInteractive } from './guidelinesModel';
+import { readPlace, PLACE_KEYS, hasInteractive, isGuidelineBook } from './guidelinesModel';
 
 const ImnciInteractive = lazy(() => import('./ImnciInteractive'));
 const PdfVersion = lazy(() => import('./PdfVersion'));
 const ImnciForms = lazy(() => import('./ImnciForms'));
+const NeonatalGuideline = lazy(() => import('./neonatal/NeonatalGuideline'));
 const IMNCIRecordingForm = lazy(() => import('../imnci/form'));
 const ManageDivision = lazy(() => import('./ManageDivision'));
 
@@ -74,7 +75,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
     const canManage = !!permissions.canManageProtocols || !!permissions.canManageOnlineCourses;
 
     const secName = (s) => ({
-        protocol: t('guidelines.sections.protocol', 'Interactive protocol'),
+        protocol: division && isGuidelineBook(division.key) ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
         forms: t('guidelines.sections.forms', 'Forms'),
         records: t('guidelines.records.title', 'Patient records & reports'),
         manage: t('guidelines.sections.manage', 'Manage'),
@@ -101,10 +102,13 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
         body = (
             <Suspense fallback={<Spinner />}>
                 <div key={`${place.div}-${place.sec}`}>
-                    {place.sec === 'protocol' && (hasInteractive(place.div)
+                    {(place.sec === 'protocol' || place.sec === 'forms') && isGuidelineBook(place.div) && (
+                        <NeonatalGuideline place={place} go={go} />
+                    )}
+                    {place.sec === 'protocol' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
                         ? <ImnciInteractive place={place} go={go} />
                         : <NotYet division={division} what="protocol" />)}
-                    {place.sec === 'forms' && (hasInteractive(place.div)
+                    {place.sec === 'forms' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
                         ? <ImnciForms place={place} go={go} />
                         : <NotYet division={division} what="forms" />)}
                     {place.sec === 'records' && (
@@ -163,17 +167,22 @@ function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text
 function DivisionHome({ division, canManage, onOpen }) {
     const { t } = useTranslation();
     const ready = hasInteractive(division.key);
+    const book = isGuidelineBook(division.key);
     return (
         <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2" data-testid="pg-sections">
                 <SectionCard icon={Stethoscope} testId="pg-sec-protocol" onClick={() => onOpen('protocol')}
-                    title={t('guidelines.sections.protocol', 'Interactive protocol')}
-                    desc={ready
+                    title={book ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol')}
+                    desc={book
+                        ? t('guidelines.sections.guideline_desc', 'The Sudan National Neonatal Guidelines as printed, section by section, with its charts and flowcharts. Search all of it.')
+                        : ready
                         ? t('guidelines.sections.protocol_desc', 'The full protocol as printed: every illness, classification, dose and treatment box. Search all of it, assess a child, find a dose by weight or age.')
                         : t('guidelines.sections.protocol_soon', 'Not in the app yet. The printed guidelines are listed inside.')} />
                 <SectionCard icon={FileText} tone="bg-emerald-100 text-emerald-700" testId="pg-sec-forms" onClick={() => onOpen('forms')}
                     title={t('guidelines.sections.forms', 'Forms')}
-                    desc={ready
+                    desc={book
+                        ? t('guidelines.sections.guideline_forms_desc', 'Every form of the guideline, to fill in and print.')
+                        : ready
                         ? t('guidelines.sections.forms_desc', 'The recording forms and approved checklists and SOPs: open, fill in, print or share.')
                         : t('guidelines.sections.forms_soon', 'Not in the app yet.')} />
             </div>

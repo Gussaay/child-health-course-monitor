@@ -1,0 +1,682 @@
+{
+ "id": "1.2",
+ "title": "1.2 Essential Newborn Care",
+ "pages": [
+  19,
+  25
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 19,
+   "text": "1.2 Essential Newborn Care",
+   "id": "1.2-1"
+  },
+  {
+   "type": "h4",
+   "page": 19,
+   "text": "Key points:",
+   "id": "1.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 19,
+   "items": [
+    {
+     "text": "This is the care provided to all newborns in the first 28 days of life, if they are well, sick or small. It includes preventive measures for different illnesses during the neonatal period and beyond.",
+     "style": "disc"
+    },
+    {
+     "text": "The carers of all newborns are made aware of and given information about the newborn’s rights to health and health care",
+     "style": "disc"
+    },
+    {
+     "text": "All newborns and their carers are treated with respect and dignity, and their right to privacy and confidentiality is respected.",
+     "style": "disc"
+    },
+    {
+     "text": "All newborns are protected from any physical or mental violence, injury, abuse, neglect or any other form of maltreatment.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-3"
+  },
+  {
+   "type": "callout",
+   "page": 19,
+   "text": "This care takes place at home, Health Posts, Health centers and Hospitals.",
+   "id": "1.2-4"
+  },
+  {
+   "type": "p",
+   "page": 19,
+   "text": "It starts with providing essential maternal care which includes:",
+   "id": "1.2-5"
+  },
+  {
+   "type": "ul",
+   "page": 19,
+   "items": [
+    {
+     "text": "Attendance of at least 3 quality antenatal contacts starting from first trimester",
+     "style": "circle"
+    },
+    {
+     "text": "Referral of high risk maternal and neonatal cases for appropriate care",
+     "style": "circle"
+    },
+    {
+     "text": "Offering PMTCT when necessary",
+     "style": "circle"
+    },
+    {
+     "text": "Treatment of infections if indicated and all chronic maternal illness",
+     "style": "circle"
+    },
+    {
+     "text": "Prenatal folate administration and adequate maternal nutrition",
+     "style": "circle"
+    },
+    {
+     "text": "Prevention of prematurity and provision of antenatal steroids",
+     "style": "circle"
+    },
+    {
+     "text": "Close labour monitoring to prevent foetal hypoxia and neonatal asphyxia",
+     "style": "circle"
+    },
+    {
+     "text": "Provision of the needed vaccines",
+     "style": "circle"
+    },
+    {
+     "text": "Attending mothers and babies in the first week postnatal",
+     "style": "circle"
+    }
+   ],
+   "id": "1.2-6"
+  },
+  {
+   "type": "p",
+   "page": 19,
+   "text": "This care is needed wherever a baby is born in SBBH programs and involvement of community midwives and community health workers. The chronic challenges have been the reaching out for the nomadic communities and the current ones are in providing care in the warring situation. Although most newborn babies require only simple supportive care at and immediately after delivery, immediate care of the newborn is essential for the survival of the babies Here, we handle this situation at. Three levels: Home, Health center and the secondary care level (district hospital).",
+   "id": "1.2-7"
+  },
+  {
+   "type": "h3",
+   "page": 20,
+   "text": "1.2.1 At home:",
+   "id": "1.2-8"
+  },
+  {
+   "type": "h4",
+   "page": 20,
+   "text": "Staff:",
+   "id": "1.2-9"
+  },
+  {
+   "type": "ul",
+   "page": 20,
+   "items": [
+    {
+     "text": "The midwife is either a licensed midwife or a traditionally trained one. A great number of the latter group have been involved in official activities of the ministry of health but without full recognition. Yet, they are generally recognized and accepted by the community for their role. Some of them are part of the nomadic community in the country.",
+     "style": "disc"
+    },
+    {
+     "text": "Community health staff is represented by the community health worker who must be trained, supervised by the community environmental health services",
+     "style": "disc"
+    },
+    {
+     "text": "The community health worker’s workplace is in the community (either her home, the family home,). She must also be in constant contact with the health facility to regularly report on her activities and on the progress of indicators.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-10"
+  },
+  {
+   "type": "h4",
+   "page": 20,
+   "text": "Work organization:",
+   "id": "1.2-11"
+  },
+  {
+   "type": "ul",
+   "page": 20,
+   "items": [
+    {
+     "text": "Expected mothers should be made aware of choosing the right place in her given circumstances. This place is away from animals’ habitat and shelter, secure, clean and warm.",
+     "style": "disc"
+    },
+    {
+     "text": "A trained midwife should be available or within reach",
+     "style": "disc"
+    },
+    {
+     "text": "This midwife is responsible for the antenatal checks and she advises on the home delivery or the health facility according to her knowledge of the high-risk pregnancy .",
+     "style": "disc"
+    },
+    {
+     "text": "A community female health worker should be involved",
+     "style": "disc"
+    },
+    {
+     "text": "Plenty of clean clothing should be available at the time of delivery for the use of mother and baby.",
+     "style": "disc"
+    },
+    {
+     "text": "Boiled warm water and soap should be available as possible for hand cleaning and hygiene.",
+     "style": "disc"
+    },
+    {
+     "text": "The midwife should be prepared with the suitable kit having cleaned and sterilized her tools; especially those for cord care plus a cord plastic clamp and chlorhexidine solution.",
+     "style": "disc"
+    },
+    {
+     "text": "The community health worker should keep clean suction bulbs and if possible, an Ambu bag",
+     "style": "disc"
+    },
+    {
+     "text": "Both midwife and community health worker should have received training on HBB. They should keep vitamin K injections for routine use and an antibiotic eye ointment if needed.",
+     "style": "disc"
+    },
+    {
+     "text": "Initial vaccinations are either performed by the community health worker or liaised with the nearest health facility",
+     "style": "disc"
+    },
+    {
+     "text": "The family is advised to arrange transportation to the nearest health station if the need arises.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-12"
+  },
+  {
+   "type": "ul",
+   "page": 21,
+   "items": [
+    {
+     "text": "If the mother is in a refugee shelter or a nomadic setting, efforts should be made by local health authorities to ensure safe deliveries for pregnant women. This might be facilitated by assigning a special room or tent for this purpose",
+     "style": "disc"
+    },
+    {
+     "text": "The local health team provides postnatal care by repeated visits to the baby and mother especially during the 1st week of life and provides the necessary advice",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-13"
+  },
+  {
+   "type": "h3",
+   "page": 21,
+   "text": "1.2.2 At the first order health facility (Health center):",
+   "id": "1.2-14"
+  },
+  {
+   "type": "ul",
+   "page": 21,
+   "items": [
+    {
+     "text": "A dedicated area with supportive elements, including adequate space for kangaroo mother care, family-centered care, privacy for mothers to express breast milk.",
+     "style": "disc"
+    },
+    {
+     "text": "Water, sanitation, hand hygiene and waste disposal facilities are easily accessible, functional, reliable, safe and sufficient to ensure strict infection control and meet the needs of newborns, carers and staff.",
+     "style": "disc"
+    },
+    {
+     "text": "All NBUs have power back-up to ensure instantaneous uninterrupted power supply during blackout.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-15"
+  },
+  {
+   "type": "h4",
+   "page": 21,
+   "text": "Requirements:",
+   "id": "1.2-16"
+  },
+  {
+   "type": "ul",
+   "page": 21,
+   "items": [
+    {
+     "text": "Oxygen source (cylinders), masks and Ambu bags",
+     "style": "disc"
+    },
+    {
+     "text": "Facilities for I.V. medications and lines",
+     "style": "disc"
+    },
+    {
+     "text": "At least one doctor a midwife and two nurses trained in essential newborn care should be available.",
+     "style": "disc"
+    },
+    {
+     "text": "Access to preliminary lab service including CBC test for malaria",
+     "style": "disc"
+    },
+    {
+     "text": "Access for doing a plain X-Ray",
+     "style": "disc"
+    },
+    {
+     "text": "Means of transport of sick newborn with their mother in case of referral.",
+     "style": "disc"
+    },
+    {
+     "text": "Adequate stocks of medicines and medical supplies specific for small and sick newborns (e.g 1 mg vials of vitamin K, Benzyl penicillin, 10mg/20mg gentamicin vial, diazepam for injection) are available in the NBU. Routine care",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-17"
+  },
+  {
+   "type": "h4",
+   "page": 21,
+   "text": "Work organization:",
+   "id": "1.2-18"
+  },
+  {
+   "type": "ul",
+   "page": 21,
+   "items": [
+    {
+     "text": "Babies are generally referred for care from home although few deliveries may take place in this setting.",
+     "style": "disc"
+    },
+    {
+     "text": "Immediate attendance to routine newborn care includes a brief history and clinical examination will guide the subsequent action of referral to hospital or reassuring the mother after doing the necessary action.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 22,
+   "items": [
+    {
+     "text": "Early identification of sick newborns (clinical examination of newborn to check for congenital malformations and danger signs) and timely transfer to the appropriate health facility after giving a pre-referral treatment if needed. Make use of the newly introduced **Baby Nesting transport incubators**.",
+     "style": "disc"
+    },
+    {
+     "text": "Basic newborn resuscitation (Helping baby breath) must be provided if needed.",
+     "style": "disc"
+    },
+    {
+     "text": "Treatment of hypothermia and hypoglycaemia is also considered",
+     "style": "disc"
+    },
+    {
+     "text": "Initial dose antibiotic (Penicillin + Gentamycin) is administered before referring a baby suspected for septicemia.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-20"
+  },
+  {
+   "type": "h4",
+   "page": 22,
+   "text": "If the baby is not being referred attention should be given to:",
+   "id": "1.2-21"
+  },
+  {
+   "type": "ul",
+   "page": 22,
+   "items": [
+    {
+     "text": "Prevention of hypothermia",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical cord care",
+     "style": "disc"
+    },
+    {
+     "text": "Breastfeeding",
+     "style": "disc"
+    },
+    {
+     "text": "Eye prophylaxis (Tetracycline eye ointment)",
+     "style": "disc"
+    },
+    {
+     "text": "Vitamin K",
+     "style": "disc"
+    },
+    {
+     "text": "Infection prevention",
+     "style": "disc"
+    },
+    {
+     "text": "Warming/ Kangaroo Mother Care (KMC)/ or Incubator where available",
+     "style": "disc"
+    },
+    {
+     "text": "Follow up with Supplementation of Multi-Vitamins; Vit D, Calcium and iron.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-22"
+  },
+  {
+   "type": "h4",
+   "page": 22,
+   "text": "Preventive care",
+   "id": "1.2-23"
+  },
+  {
+   "type": "ul",
+   "page": 22,
+   "items": [
+    {
+     "text": "Information/education and behavior change communication for neonatal care",
+     "style": "disc"
+    },
+    {
+     "text": "Routine basic preventive care for normal newborns",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor growth parameters,",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure routine vaccination",
+     "style": "disc"
+    },
+    {
+     "text": "Exclusive breastfeeding",
+     "style": "disc"
+    },
+    {
+     "text": "Malaria prevention through use of ITNs",
+     "style": "disc"
+    },
+    {
+     "text": "Ensuring the adherence to the immunization schedule",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-24"
+  },
+  {
+   "type": "h3",
+   "page": 22,
+   "text": "1.2.3 At the rural Hospital:",
+   "id": "1.2-25"
+  },
+  {
+   "type": "ul",
+   "page": 22,
+   "items": [
+    {
+     "text": "Recognizing a specific unit for special baby care near the delivery suite and theatre with all the specifications of modern units concerning the safety and preparedness to receive sick newborns both inborn and out-born.",
+     "style": "disc"
+    },
+    {
+     "text": "This unit will contain at least six incubators with facilities for baby electronic monitoring and treatment including provision of effective resuscitation and CPAP for babies of >32 weeks gestation (1.5kg); in addition to the followings:",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 23,
+   "items": [
+    {
+     "text": "Neonatal Ambo bags",
+     "style": "circle"
+    },
+    {
+     "text": "Radiant warmers",
+     "style": "circle"
+    },
+    {
+     "text": "Oxygen head boxes",
+     "style": "circle"
+    },
+    {
+     "text": "Oxygen analyzers",
+     "style": "circle"
+    },
+    {
+     "text": "Oxygen saturation monitor – pulse oximeters",
+     "style": "circle"
+    },
+    {
+     "text": "Transcutaneous bilirubinometer",
+     "style": "circle"
+    },
+    {
+     "text": "Phototherapy units",
+     "style": "circle"
+    },
+    {
+     "text": "Non-invasive blood pressure monitors",
+     "style": "circle"
+    },
+    {
+     "text": "Translucent masks (1 piece, round, size 1 neonate), (1 piece, round size 2 infant.",
+     "style": "circle"
+    },
+    {
+     "text": "Translucent airways (size 00 approx.: 40 mm), (size 0 approx.: 50 mm).",
+     "style": "circle"
+    },
+    {
+     "text": "Laryngoscope Miller Type blade (size 0, 1, 2 straight)",
+     "style": "circle"
+    },
+    {
+     "text": "Endotracheal Tubes size 2.5, 3",
+     "style": "circle"
+    },
+    {
+     "text": "Compatible Macgill’s Forceps",
+     "style": "circle"
+    },
+    {
+     "text": "Suction Catheter-",
+     "style": "circle"
+    },
+    {
+     "text": "Infant feeding tube",
+     "style": "circle"
+    },
+    {
+     "text": "Oxygen Therapy Unit and preferably an oxygen generator",
+     "style": "circle"
+    },
+    {
+     "text": "Electronic baby weighing scales",
+     "style": "circle"
+    },
+    {
+     "text": "Laboratory services for CBC, CRP, electrolytes and blood sugar plus simple haematology workup and bilirubin check",
+     "style": "circle"
+    },
+    {
+     "text": "Plain X-Ray service and ultrasound over 24 hours plus access to CT and MRI",
+     "style": "circle"
+    },
+    {
+     "text": "Access to an echocardiography service",
+     "style": "circle"
+    },
+    {
+     "text": "Hospitals with newborn units shall constitute a multidisciplinary IPC team that will ensure strict IPC standards in the NBU and conduct regular surveillance for infections through review of lab data and regular swabbing. Health care staff in the childbirth and neonatal areas of the maternity unit receive training in standard infection control practices at least once every 12months.",
+     "style": "circle"
+    }
+   ],
+   "id": "1.2-27"
+  },
+  {
+   "type": "h4",
+   "page": 23,
+   "text": "Type of activities provided:",
+   "id": "1.2-28"
+  },
+  {
+   "type": "h4",
+   "page": 23,
+   "text": "Curative care:",
+   "id": "1.2-29"
+  },
+  {
+   "type": "ul",
+   "page": 23,
+   "items": [
+    {
+     "text": "Management of sick and small newborns: birth asphyxia, infants with infection, low birth weight, jaundice and other",
+     "style": "disc"
+    },
+    {
+     "text": "Practice early feeding (with trophic feed for unstable babies)",
+     "style": "disc"
+    },
+    {
+     "text": "Practice early intermittent KMC and management of stable low birth weight newborns in Kangaroo Care Unit when indicated",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-30"
+  },
+  {
+   "type": "ul",
+   "page": 24,
+   "items": [
+    {
+     "text": "Discharge planning, outpatient follow up and monitoring of discharged newborn",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluation of out born babies and consider transfer to a higher level the followings:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "babies with uncontrolled seizures with a maximum dose of 40mg/kg and phenytoin",
+       "style": "circle"
+      },
+      {
+       "text": "infant not responding to antibiotic therapy for 72 hours, bacterial infections,",
+       "style": "circle"
+      },
+      {
+       "text": "low birth weight < 2kg",
+       "style": "circle"
+      },
+      {
+       "text": "newborns with respiratory problems worsening with time",
+       "style": "circle"
+      },
+      {
+       "text": "jaundice at exchange level",
+       "style": "circle"
+      },
+      {
+       "text": "other conditions requiring advanced care",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "1.2-31"
+  },
+  {
+   "type": "h4",
+   "page": 24,
+   "text": "Preventive care",
+   "id": "1.2-32"
+  },
+  {
+   "type": "ul",
+   "page": 24,
+   "items": [
+    {
+     "text": "Information /education and behaviour change",
+     "style": "disc"
+    },
+    {
+     "text": "communication for neonatal care",
+     "style": "disc"
+    },
+    {
+     "text": "Routine basic preventive care for normal newborns (infection control, prevention of hypothermia, early and exclusive breastfeeding counselling, monitor and teach the mother about neonatal danger signs",
+     "style": "disc"
+    },
+    {
+     "text": "Ensuring first postnatal visit with physician within 24hrs and general complete newborn examination prior to discharge.",
+     "style": "disc"
+    },
+    {
+     "text": "Postnatal discharge follows up and growth monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Prevention of specific infectious diseases (PMTCT for HIV and TB screening and control measures for exposed neonates, Hepatitis B vaccine for exposed babies)",
+     "style": "disc"
+    },
+    {
+     "text": "Counselling, education, and provision of family planning services.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-33"
+  },
+  {
+   "type": "h4",
+   "page": 25,
+   "text": "Further reading:",
+   "id": "1.2-34"
+  },
+  {
+   "type": "ul",
+   "page": 25,
+   "items": [
+    {
+     "text": "Sheldon RE. Developmental Care for Preemies and their Families: One Neonatologist’s Journey toward NIDCAP Practice. NeoReviews",
+     "style": "disc"
+    },
+    {
+     "text": "2017;18(10):e568-75.",
+     "style": "disc"
+    },
+    {
+     "text": "Papile L, Turnage Spruill C. Chapter 14: Developmentally Supportive Care. In: Eichenwald E, Hansen AR, Martin CR, Stark AR, editors.",
+     "style": "disc"
+    },
+    {
+     "text": "Cloherty and Stark’s Manual of Neonatal Care. Eight ed. Philadelphia, PA; Wolters Kluwer; 2017. p.172-84.",
+     "style": "disc"
+    },
+    {
+     "text": "McGrath JM, Diallo AF, Paquette RJ, Samra H. Chapter 19: Developmentally Supportive and Family-Centered Care. In: Bassinger RL,",
+     "style": "disc"
+    },
+    {
+     "text": "Annibale DJ, editors. Golden Hours: Care of the Very Low Birth Weight Infant. First ed. Chicago, Ill; NCC; 2014. p. 315-22.",
+     "style": "disc"
+    },
+    {
+     "text": "White RD. Chapter 37: The Sensory Environment of the Intensive Care Nursery. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff",
+     "style": "disc"
+    },
+    {
+     "text": "and Martin’s Neonatal-Perinatal Medicine: Diseases of the Fetus and Infant. 10th ed. Philadelphia, PA; Elsevier Saunders; 2015. p.",
+     "style": "disc"
+    },
+    {
+     "text": "513-15.:",
+     "style": "disc"
+    }
+   ],
+   "id": "1.2-35"
+  }
+ ],
+ "charts": [],
+ "forms": []
+}

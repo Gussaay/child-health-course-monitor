@@ -20,6 +20,21 @@ const AR = {
             clear_form: 'امسح الاستمارة',
         },
         pdf: { download: 'تنزيل PDF', open: 'فتح PDF' },
+        // The national neonatal guidelines (English book; only the screen's labels are Arabic).
+        neonatal: {
+            tab_text: 'نص الدليل',
+            tab_charts: 'الجداول والمخططات',
+            tab_forms: 'الاستمارات',
+            search: 'ابحث في الدليل كله: حالة، دواء، معدات، كوادر...',
+            no_results: 'لم يُعثر على شيء في الأقسام المضافة حتى الآن. جرّب كلمة أخرى.',
+            soon: 'قريباً',
+            print: 'اطبع هذا القسم',
+            pages: 'الصفحات المطبوعة',
+            none: 'لم يُضف أي قسم بعد.',
+            no_charts: 'لا توجد جداول في الأقسام المضافة حتى الآن.',
+            no_forms: 'الأقسام المضافة حتى الآن لا تحتوي على استمارات.',
+            forms_later: 'تظهر كل استمارة من الدليل هنا، جاهزة للتعبئة والطباعة، عند إضافة قسمها.',
+        },
     },
     clinical_ui: { protocol: { topics: { __counsel: 'نصح الأم', __followup: 'رعاية المتابعة' } } },
 };

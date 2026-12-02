@@ -6,9 +6,10 @@ import { INTERACTIVE_TARGETS, interactiveTargetsFor, isDraftItem, toMillis } fro
 
 // A Guidelines & Protocols book not linked by hand is linked by its name:
 // a forms book to the forms, a protocol / chart booklet to the protocol.
+// Each service's own forms / protocol versions (e.g. IMNCI:forms).
 const AUTO_LINK = [
-    { key: 'IMNCI:forms', re: /\bforms?\b|recording|استمار|نماذج/i },
-    { key: 'IMNCI:protocol', re: /protocol|chart\s*booklet|guideline|بروتوكول|كتيب|لوحات|موجه/i },
+    { part: 'forms', re: /\bforms?\b|recording|استمار|نماذج/i },
+    { part: 'protocol', re: /protocol|chart\s*booklet|guideline|بروتوكول|كتيب|لوحات|موجه|دليل/i },
 ];
 /** The interactive version a book belongs to: set by hand, else by its name. */
 export const interactiveKeyOf = (item) => {
@@ -16,8 +17,8 @@ export const interactiveKeyOf = (item) => {
     if (item.interactive) return item.interactive;
     if (item.category !== 'guidelines') return '';
     const keys = interactiveTargetsFor(item.service).map((x) => x.key);
-    const hit = AUTO_LINK.find((a) => keys.includes(a.key) && a.re.test(`${item.name || ''}`));
-    return hit ? hit.key : '';
+    const hit = AUTO_LINK.find((a) => keys.includes(`${item.service}:${a.part}`) && a.re.test(`${item.name || ''}`));
+    return hit ? `${item.service}:${hit.part}` : '';
 };
 /** Where a book's interactive version opens, or '' when it has none. */
 export const interactivePath = (item) => INTERACTIVE_TARGETS.find((x) => x.key === interactiveKeyOf(item))?.path || '';
