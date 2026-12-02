@@ -1,53 +1,66 @@
 import { describe, it, expect } from 'vitest';
 import { NATIONAL_PROTOCOLS } from '../src/components/imnci/nationalProtocol';
-import { ruleSigns } from '../src/components/imnci/bookletLayout';
-import { signAction, signIsOn, tapSign, findingsFor, matchedRows, normSign, doseAge } from '../src/components/guidelines/signActions';
+import { lineKeys, findingsFor, matchedRows, decidingKeys, doseAge, PAGE_GATES } from '../src/components/guidelines/chartMarks';
+import { BOOKLET_PAGES } from '../src/components/imnci/bookletLayout';
 import { interactiveKeyOf, booksForInteractive, interactivePath } from '../src/components/library/libraryInteractive';
-import { prefillFor, neededFields } from '../src/components/guidelines/RecordFormPopup';
+import { sectionFor, startValues, counselFor, followupFor } from '../src/components/guidelines/RecordFormPopup';
+import { NATIONAL_GUIDES } from '../src/components/imnci/treatmentGuides';
 
 const cats = (part) => NATIONAL_PROTOCOLS[part].categories;
 
-describe('interactive chart: signs', () => {
-    it('reads the printed line without "or", bullets and punctuation', () => {
-        expect(normSign('• Sunken eyes')).toBe('sunken eyes');
-        expect(normSign('or Stridor in a calm child')).toBe('stridor in a calm child');
+// The lines circled in red on a page, for what the form holds.
+const circled = (part, pageId, assessments, patient = {}) => {
+    const c = cats(part);
+    const page = BOOKLET_PAGES[part].find((p) => p.id === pageId);
+    const f = findingsFor(part, assessments, patient);
+    const m = matchedRows(c, f, page.categories.filter((k) => c[k]));
+    const keys = decidingKeys(part, c, m, f, assessments, patient);
+    return {
+        lines: [...page.ask || [], ...page.look || []].filter((l) => lineKeys(part, pageId, l).some((k) => keys.has(k))),
+        question: keys.has(PAGE_GATES[part]?.[pageId]),
+        classes: Object.entries(m).map(([k, i]) => c[k].rules[i].classification.label),
+    };
+};
+
+describe('interactive chart: red circles from the recording form', () => {
+    it('ties every assess line that decides a classification to the form', () => {
+        const none = /^for how long\?$|wheeze|must be calm|^\(|^does the child have fever/i;
+        ['child', 'infant'].forEach((part) => BOOKLET_PAGES[part].forEach((p) => [...p.ask || [], ...p.look || []].forEach((line) => {
+            if (part === 'child' && p.id === 'cough' && none.test(line)) return;
+            if (/wheeze|must be calm/i.test(line)) return;
+            expect(lineKeys(part, p.id, line).length, `${part} ${p.id}: ${line}`).toBeGreaterThan(0);
+        })));
     });
 
-    it('ties nearly every printed sign of the national chart to an action', () => {
-        const plain = /^(two|any) of the following|^no |^not enough|^none of|^dehydration present|^palms and soles|^not low weight|with any of/i;
-        ['child', 'infant'].forEach((part) => Object.entries(cats(part)).forEach(([k, cat]) => cat.rules.forEach((r) => ruleSigns(r).forEach((line) => {
-            const page = k === 'persistent_diarrhea' || k === 'dysentery' ? 'diarrhea' : k === 'measles' ? 'fever' : k;
-            if (plain.test(normSign(line))) return;
-            expect(signAction(part, page, line), `${part} ${k}: ${line}`).not.toBeNull();
-        }))));
+    it('circles the signs that gave pneumonia, and the question', () => {
+        const r = circled('child', 'cough', { hasCough: true, chestIndrawing: true, stridor: false }, { ageMonths: '14' });
+        expect(r.classes).toEqual([expect.stringMatching(/^Pneumonia/)]);
+        expect(r.lines).toEqual(['Look for chest indrawing']);
+        expect(r.question).toBe(true);
     });
 
-    it('circles a tapped sign, answers the page question and picks out the classification', () => {
-        const a = signAction('child', 'cough', 'Chest indrawing');
-        const raw = tapSign(a, {}, 'child', 'cough');
-        expect(raw.hasCough).toBe(true);
-        expect(signIsOn(a, raw)).toBe(true);
-        const m = matchedRows(cats('child'), findingsFor('child', raw, {}), ['cough']);
-        expect(cats('child').cough.rules[m.cough].classification.label).toMatch(/^Pneumonia/);
-        expect(signIsOn(a, tapSign(a, raw, 'child', 'cough'))).toBe(false);
+    it('circles only the dehydration signs that are present', () => {
+        const r = circled('child', 'diarrhea', { hasDiarrhea: true, sunkenEyes: true, pinchVerySlow: true });
+        expect(r.classes).toContain('Severe Dehydration');
+        expect(r.lines).toEqual(['Look for sunken eyes', expect.stringMatching(/^Pinch the skin/)]);
     });
 
-    it('reads fast breathing from the count and the age', () => {
-        const a = signAction('child', 'cough', 'or Fast breathing');
-        expect(signIsOn(a, { breathRate: '45' }, { ageMonths: '18' })).toBe(true);
-        expect(signIsOn(a, { breathRate: '45' }, { ageMonths: '6' })).toBe(false);
-        // No age, no cut-off: never decided on the under-12-month one.
-        expect(signIsOn(a, { breathRate: '55' }, { ageMonths: '' })).toBe(false);
+    it('circles nothing but the question for a green "no" row', () => {
+        const r = circled('child', 'cough', { hasCough: true });
+        expect(r.classes).toEqual(['Cough or Cold']);
+        expect(r.lines).toEqual([]);
+        expect(r.question).toBe(true);
     });
 
-    it('classifies malnutrition from MUAC and the z-score', () => {
-        const f = findingsFor('child', {}, { muacCm: '11' });
-        const m = matchedRows(cats('child'), f, ['malnutrition']);
-        expect(cats('child').malnutrition.rules[m.malnutrition].classification.label).toMatch(/Uncomplicated Severe/);
+    it('circles MUAC for malnutrition and the temperature for an infant with fever', () => {
+        expect(circled('child', 'malnutrition', { muacCm: '11' }).lines).toEqual([expect.stringMatching(/^Measure MUAC/)]);
+        const inf = circled('infant', 'bacterial_infection', { skinPustules: false }, { tempC: '38.2' });
+        expect(inf.classes[0]).toMatch(/^Possible Serious/);
+        expect(inf.lines).toEqual(['Measure axillary temperature']);
     });
 
-    it('gives the infant dose age in months from days', () => {
-        expect(doseAge('infant', { ageDays: '30.44' })).toBeCloseTo(1);
+    it('gives the infant dose age in months from the typed age', () => {
+        expect(doseAge('infant', { ageDaysWeeks: '30.44 d' })).toBeCloseTo(1);
         expect(doseAge('child', { ageMonths: '14' })).toBe(14);
     });
 });
@@ -60,12 +73,27 @@ describe('recording form from the chart', () => {
         expect(v.infant.v).toBe('only saved');
     });
 
-    it('carries the chart into the form', () => {
-        const p = prefillFor('child', { sex: 'female', ageMonths: '14', weightKg: '9', lengthCm: '75', muacCm: '12' }, { hasCough: true, chestIndrawing: true }, 'followup');
-        expect(p.patientData).toMatchObject({ visitType: 'followup', sex: 'female', weightKg: '9', lengthCm: '75' });
-        expect(p.assessments).toMatchObject({ hasCough: true, chestIndrawing: true, muacCm: '12' });
-        expect(prefillFor('infant', { ageDays: '10' }, {}).patientData.ageDaysWeeks).toBe('10 d');
-        expect(neededFields('child', 'malnutrition')).toContain('lengthCm');
+    it('opens at the chapter\'s section, anaemia with nutrition, the first chapter by default', () => {
+        expect(sectionFor('child', 'cough', cats('child'))).toBe('cough');
+        expect(sectionFor('child', 'anemia', cats('child'))).toBe('malnutrition');
+        expect(sectionFor('child', '', cats('child'))).toBe('danger');
+        expect(sectionFor('infant', 'jaundice', cats('infant'))).toBe('jaundice');
+    });
+
+    it('starts from what was filled before, or as a follow-up visit from Follow-up care', () => {
+        expect(startValues({ data: { weightKg: '9' }, assessments: { hasCough: true } }, 'cough')).toEqual({ patientData: { weightKg: '9' }, assessments: { hasCough: true } });
+        expect(startValues(null, '__followup').patientData.visitType).toBe('followup');
+    });
+
+    it('lists the counselling for the child\'s classifications and the whole follow-up chart', () => {
+        const guide = NATIONAL_GUIDES.guide_child;
+        const withCough = counselFor('child', { cough: { c: [{ label: 'Pneumonia' }] } }, NATIONAL_PROTOCOLS.child, guide);
+        const general = counselFor('child', {}, NATIONAL_PROTOCOLS.child, guide);
+        expect(withCough.length).toBeGreaterThanOrEqual(general.length);
+        const fu = followupFor('child', 'cough', NATIONAL_PROTOCOLS.child, guide);
+        const total = guide.groups.filter((g) => g.id === 'followup').reduce((n, g) => n + g.blocks.length, 0);
+        expect(fu).toHaveLength(total);
+        expect(guide.groups[fu[0].gi].blocks[fu[0].bi].id).toMatch(/return_now|fu_pneumonia/);
     });
 });
 

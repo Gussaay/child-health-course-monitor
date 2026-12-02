@@ -48,23 +48,25 @@ describe('Protocols and Guidelines pages', () => {
         expect(html).not.toContain('<textarea');
     });
 
-    it('reads like a book: age groups, contents, previous / next', () => {
+    it('reads like a book: age groups, the chapter list, previous / next', () => {
         approveAll();
         const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: 'cough' })} go={go} />);
-        ['pg-age', 'pg-contents', 'pg-chapter-select', 'pg-pager'].forEach((id) => expect(html).toContain(id));
+        ['pg-age', 'pg-chapter-select', 'pg-pager'].forEach((id) => expect(html).toContain(id));
+        // The chapter list is the only heading: no "Chapter 1 of 11" card, no second contents list.
+        expect(html).not.toContain('pg-contents');
+        expect(html).not.toContain('pg-chapter-title');
         expect(html).not.toContain('Photograph booklet');
         expect(html).not.toContain('Decision support');
     });
 
-    it('embeds decision support in the chapter: assess in Classify, doses in Drug doses', () => {
+    it('keeps the chart text plain, with one Fill recording form button', () => {
         approveAll();
         const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: 'cough' })} go={go} />);
-        expect(html).toContain('pg-assess');
-        expect(html).toContain('Fill recording form for this chart');
-        expect(html).toContain('pg-dose');
-        expect(html).toContain('pg-this-child');
-        expect(html).toContain('data-testid="pg-sign"');
-        expect(html).toContain('pg-question');
+        expect(html.match(/Fill recording form for this chart/g)).toHaveLength(1);
+        expect(html).toContain('pg-fill-form');
+        ['pg-this-child', 'pg-sign', 'pg-question', 'pg-marked', 'New child'].forEach((id) => expect(html).not.toContain(id));
+        // Nothing filled in yet: no child's doses.
+        expect(html).not.toContain('pg-dose');
     });
 
     it('has Counsel the mother and Follow-up care chapters', () => {
@@ -78,14 +80,14 @@ describe('Protocols and Guidelines pages', () => {
     it('shows the growth charts inside the malnutrition chapter', () => {
         approveAll();
         const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'child', topic: 'malnutrition' })} go={go} />);
-        expect(html).toContain('pg-chapter-title');
+        expect(html).toContain('pg-chapter-select');
         expect(html.toLowerCase()).toContain('malnutrition');
     });
 
     it('falls back to the sick child for an old photos / tools link', () => {
         approveAll();
         const html = renderToStaticMarkup(<ImnciInteractive place={place({ part: 'tools' })} go={go} />);
-        expect(html).toContain('pg-contents');
+        expect(html).toContain('pg-chapter-select');
     });
 
     it('lists both register forms and only approved annexes', () => {

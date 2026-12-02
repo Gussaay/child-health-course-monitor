@@ -1,29 +1,37 @@
 // "Fill recording form for this chart": the IMNCI recording form in a pop-up
 // over the interactive protocol, not another page.
 //
-// The form type comes from the age group being read (sick child or young
-// infant), the facility from the health worker's work profile or the one used
-// last on this device, so neither is asked again. The pop-up asks only:
-//   new visit or follow-up, and the measurements the chapter needs
-//   (weight or age for the doses, weight and length / height for
-//   malnutrition), already filled in when they were typed on the chart.
-// Everything found on the chart (circled signs, measurements) is carried
-// into the form.
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+// It opens straight on the form, at the section of the chapter being read.
+// Nothing is asked first: the form type is the age group being read, and the
+// facility is the health worker's (work profile, or the one used last on this
+// device); it is asked for, under the form, only when neither is known and
+// the record is to be saved.
+//
+// Around the form:
+//   - a strip at the top with the visit type, age, weight, length / height
+//     and temperature (in form.jsx, `focus`);
+//   - for a follow-up visit, the whole follow-up chart;
+//   - under the form, the child's classifications in their colours with the
+//     treatment and each dose, and the counselling the mother needs.
+// Everything filled in is shown on the chart behind (`onState`).
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './arabic';
-import { X, Building, FilePlus2, RotateCcw } from 'lucide-react';
+import { X, Building, CalendarClock, MessageCircle, Stethoscope } from 'lucide-react';
 import { doc, getDoc } from 'firebase/firestore';
 import { Spinner } from '../CommonComponents';
-import { notify } from '../dialogs';
 import { auth, db } from '../../firebase';
 import { STATE_LOCALITIES } from '../constants';
 import { listHealthFacilities } from '../../data';
 import { useDataCache } from '../../DataContext';
+import { GuideBlock } from '../imnci/treatmentGuideView';
+import { GENERAL, guideForTopic, kindOfGroup, pagesFor, topicsFor } from '../imnci/topics';
+import { FORM_SECTION } from './chartMarks';
 
 const ChildForm = lazy(() => import('../imnci/form').then((m) => ({ default: m.ChildForm })));
 const InfantForm = lazy(() => import('../imnci/form').then((m) => ({ default: m.InfantForm })));
 
+const FOLLOWUP = '__followup';
 const FACILITY_KEY = 'pg.imnci.facility';
 const readSaved = () => { try { return JSON.parse(localStorage.getItem(FACILITY_KEY) || 'null'); } catch { return null; } };
 const save = (f) => { try { localStorage.setItem(FACILITY_KEY, JSON.stringify(f)); } catch { /* private mode */ } };
@@ -47,64 +55,45 @@ function useFacility() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     const choose = (f) => { save(f); setFacility(f); };
-    return { facility, checked, choose, clear: () => setFacility(null) };
+    return { facility, checked, choose };
 }
 
-/** Measurements the chapter needs before the form opens. */
-export const neededFields = (part, topic) => {
-    if (part === 'infant') return ['ageDays', 'weightKg'];
-    if (topic === 'malnutrition') return ['sex', 'ageMonths', 'weightKg', 'lengthCm', 'muacCm'];
-    return ['ageMonths', 'weightKg'];
+/** The recording-form section the pop-up opens at, for a chapter of the chart. */
+export const sectionFor = (part, topic, categories = {}) => {
+    const id = topic || pagesFor(part, categories)[0]?.id;
+    return FORM_SECTION[part]?.[id] || null;
 };
 
-/** The chart's findings as the recording form's own fields. */
-export function prefillFor(part, patient = {}, raw = {}, visitType = 'initial') {
-    if (part === 'infant') {
-        const days = parseFloat(patient.ageDays);
-        return {
-            patientData: { visitType, weightKg: patient.weightKg || '', tempC: patient.tempC || '', ageDaysWeeks: Number.isFinite(days) ? `${days} d` : '' },
-            assessments: { ...raw },
-        };
-    }
-    return {
-        patientData: { visitType, sex: patient.sex || 'male', ageMonths: patient.ageMonths || '', weightKg: patient.weightKg || '', lengthCm: patient.lengthCm || '', tempC: patient.tempC || '' },
-        assessments: { ...raw, muacCm: patient.muacCm || raw.muacCm || '' },
-    };
+/** The form's starting values: what was filled before, or a follow-up visit from the Follow-up chapter. */
+export const startValues = (initial, topic) => {
+    if (initial) return { patientData: initial.data, assessments: initial.assessments };
+    return topic === FOLLOWUP ? { patientData: { visitType: 'followup' } } : {};
+};
+
+/** The guide boxes to counsel the mother on: those of every chapter with a classification, then the general ones. */
+export function counselFor(part, results = {}, classDoc, guideDoc) {
+    if (!guideDoc) return [];
+    const known = topicsFor(part, classDoc).map((tp) => tp.id);
+    const ids = pagesFor(part, classDoc?.categories || {})
+        .filter((p) => p.categories.some((k) => results[k]?.c?.length))
+        .map((p) => p.id);
+    const seen = new Set();
+    return [...ids, GENERAL].flatMap((id) => guideForTopic(part, id, guideDoc, known).counsel)
+        .filter(({ gi, bi }) => { const k = `${gi}.${bi}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-export function MeasureFields({ fields, value, onChange, grid = 'grid-cols-2 sm:grid-cols-3' }) {
-    const { t } = useTranslation();
-    const label = {
-        sex: t('guidelines.live.sex', 'Sex'),
-        ageMonths: t('guidelines.live.age_months', 'Age (months)'),
-        ageDays: t('guidelines.live.age_days', 'Age (days)'),
-        weightKg: t('guidelines.live.weight', 'Weight (kg)'),
-        lengthCm: t('guidelines.live.length', 'Length / height (cm)'),
-        tempC: t('guidelines.live.temp', 'Temperature (°C)'),
-        muacCm: t('guidelines.live.muac', 'MUAC (cm)'),
-    };
-    const cls = 'mt-0.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none';
-    return (
-        <div className={`grid ${grid} gap-2`}>
-            {fields.map((f) => (
-                <label key={f} className="block text-xs font-semibold text-slate-700">{label[f]}
-                    {f === 'sex' ? (
-                        <select value={value.sex || 'male'} onChange={(e) => onChange({ sex: e.target.value })} className={cls}>
-                            <option value="male">{t('guidelines.live.boy', 'Boy')}</option>
-                            <option value="female">{t('guidelines.live.girl', 'Girl')}</option>
-                        </select>
-                    ) : (
-                        <input type="number" inputMode="decimal" min="0" step={f === 'weightKg' || f === 'tempC' || f === 'muacCm' ? '0.1' : f === 'lengthCm' ? '0.5' : '1'}
-                            value={value[f] ?? ''} onChange={(e) => onChange({ [f]: e.target.value })} className={cls} data-field={f} />
-                    )}
-                </label>
-            ))}
-        </div>
-    );
+/** Every follow-up box of the booklet, the chapter's own first. */
+export function followupFor(part, topic, classDoc, guideDoc) {
+    if (!guideDoc) return [];
+    const all = (guideDoc.groups || []).flatMap((g, gi) => (kindOfGroup(g.id) === 'followup' ? (g.blocks || []).map((b, bi) => ({ gi, bi })) : []));
+    const known = topicsFor(part, classDoc).map((tp) => tp.id);
+    const own = topic && topic !== FOLLOWUP ? guideForTopic(part, topic, guideDoc, known).followup.filter((e) => all.some((x) => x.gi === e.gi && x.bi === e.bi)) : [];
+    const ownKeys = new Set(own.map((e) => `${e.gi}.${e.bi}`));
+    return [...own, ...all.filter((e) => !ownKeys.has(`${e.gi}.${e.bi}`))];
 }
 
 /** A pop-up panel over the page (above it, under the form's own save message). */
-export function Popup({ title, onClose, wide = false, children, testid }) {
+export function Popup({ title, onClose, wide = false, children, testid, bodyRef }) {
     const { t, i18n } = useTranslation();
     useEffect(() => {
         const esc = (e) => { if (e.key === 'Escape') onClose(); };
@@ -119,7 +108,7 @@ export function Popup({ title, onClose, wide = false, children, testid }) {
                     <h3 className="font-bold text-slate-900">{title}</h3>
                     <button type="button" onClick={onClose} aria-label={t('shared_ui.common.close', 'Close')} className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800"><X size={20} /></button>
                 </div>
-                <div className="flex-1 overflow-y-auto p-4">{children}</div>
+                <div ref={bodyRef} className="flex-1 overflow-y-auto p-4">{children}</div>
             </div>
         </div>
     );
@@ -143,7 +132,7 @@ function FacilityPicker({ onPick }) {
     const cls = 'mt-0.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm';
     return (
         <div className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3" data-testid="pg-facility-picker">
-            <p className="text-sm text-amber-900">{t('guidelines.live.pick_facility', 'Choose your health facility once. It is remembered on this device.')}</p>
+            <p className="text-sm text-amber-900">{t('guidelines.live.pick_facility', 'Choose your health facility once to save the record. It is remembered on this device.')}</p>
             <div className="grid gap-2 sm:grid-cols-3">
                 <label className="text-xs font-semibold text-slate-700">{t('imci.ui.state', 'State')}
                     <select value={state} onChange={(e) => { setState(e.target.value); setLocality(''); }} className={cls}>
@@ -171,73 +160,124 @@ function FacilityPicker({ onPick }) {
     );
 }
 
-export default function RecordFormPopup({ part, topic, patient, raw, onPatient, onClose }) {
+const Section = ({ icon: Icon, title, hint, children, testid, tone = 'sky' }) => (
+    <section className={`rounded-xl border ${tone === 'amber' ? 'border-amber-300 bg-amber-50/60' : 'border-sky-200 bg-sky-50/50'} p-3 space-y-3 scroll-mt-44`} data-testid={testid}>
+        <h3 className="flex items-center gap-2 font-bold text-slate-900"><Icon size={18} className="text-sky-700" /> {title}</h3>
+        {hint && <p className="text-xs text-slate-600">{hint}</p>}
+        {children}
+    </section>
+);
+
+const Boxes = ({ list, guideDoc, lang }) => {
     const { t } = useTranslation();
+    return (
+        <div className="grid gap-3 lg:grid-cols-2 items-start" lang={lang}>
+            {list.map(({ gi, bi }) => <GuideBlock key={`${gi}-${bi}`} guide={guideDoc} gi={gi} bi={bi} lang={lang} edit={null} onChange={() => {}} t={t} />)}
+        </div>
+    );
+};
+
+// A treatment line from the engine: words, then each dose between |||.
+const TreatLine = ({ line }) => {
+    const parts = String(line).split('|||');
+    return (
+        <li className="flex gap-1.5 text-sm leading-snug">
+            <span aria-hidden="true" className="shrink-0 text-slate-500">►</span>
+            <span>
+                {parts.map((p, i) => (i % 2 === 0
+                    ? <span key={i}>{p}</span>
+                    : p.trim() && <span key={i} className="mx-1 inline-block rounded border border-emerald-600 bg-emerald-50 px-1.5 py-0.5 text-xs font-bold text-emerald-800" data-testid="pg-summary-dose">{p}</span>))}
+            </span>
+        </li>
+    );
+};
+
+/** The child's classifications in their colours, each with its treatment and doses. */
+function Summary({ results, ar }) {
+    const { t } = useTranslation();
+    const rows = Object.entries(results || {}).filter(([, v]) => v?.c?.length);
+    return (
+        <Section icon={Stethoscope} title={t('guidelines.live.summary', 'Classification and treatment for this child')} testid="pg-summary">
+            {!rows.length ? <p className="text-sm text-slate-500">{t('guidelines.live.summary_empty', 'Answer the form\'s questions and the classification shows here.')}</p> : (
+                <ul className="space-y-2">
+                    {rows.map(([k, v]) => (
+                        <li key={k} className="rounded-lg border border-slate-200 bg-white p-2.5 space-y-1.5">
+                            <div className="flex flex-wrap gap-1.5">
+                                {v.c.map((c, i) => (
+                                    <span key={i} className={`${c.color || 'bg-slate-500'} rounded px-2 py-1 text-xs font-bold uppercase text-white`} data-testid="pg-summary-class">
+                                        {(ar && c.labelAr) || c.label}
+                                    </span>
+                                ))}
+                            </div>
+                            {v.t?.length > 0 && <ul className="space-y-1">{v.t.map((line, i) => <TreatLine key={i} line={line} />)}</ul>}
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </Section>
+    );
+}
+
+function FollowUpChart({ list, guideDoc, lang }) {
+    const { t } = useTranslation();
+    const ref = useRef(null);
+    // Switching to a follow-up visit brings its chart into view.
+    useEffect(() => { ref.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, []);
+    return (
+        <div ref={ref} className="scroll-mt-52 sm:scroll-mt-48">
+            <Section icon={CalendarClock} tone="amber" title={t('guidelines.live.followup', 'Follow-up chart')} testid="pg-followup-chart"
+                hint={t('guidelines.live.followup_hint', 'Follow-up visit: use the follow-up box for the classification the child had.')}>
+                <Boxes list={list} guideDoc={guideDoc} lang={lang} />
+            </Section>
+        </div>
+    );
+}
+
+export default function RecordFormPopup({ part, topic, docs, initial, onState, onSaved, onClose }) {
+    const { t, i18n } = useTranslation();
+    const ar = i18n.language === 'ar';
+    const lang = ar ? 'ar' : 'en';
     const { fetchIMNCIPatientRecords } = useDataCache();
-    const { facility, checked, choose, clear } = useFacility();
-    const [visit, setVisit] = useState(null); // 'initial' | 'followup'
-    const fields = neededFields(part, topic);
-    const missing = fields.filter((f) => f !== 'sex' && f !== 'muacCm' && !String(patient[f] ?? '').trim());
-    // Doses need the weight or, with no scale, the age.
-    const ready = facility && visit && (topic === 'malnutrition' ? missing.length === 0 : (patient.weightKg || patient.ageMonths || patient.ageDays));
+    const { facility, checked, choose } = useFacility();
+    const classDoc = docs?.[part];
+    const guideDoc = docs?.[`guide_${part}`];
+    // The values the form starts from, fixed when the pop-up opens.
+    const [start] = useState(() => startValues(initial, topic));
+    const focus = topic === FOLLOWUP ? null : sectionFor(part, topic, classDoc?.categories);
     const title = part === 'infant'
         ? t('guidelines.live.form_infant', 'Recording form: young infant up to 2 months')
         : t('guidelines.live.form_child', 'Recording form: sick child 2 months up to 5 years');
-
-    const [open, setOpen] = useState(false);
-    const start = () => {
-        if (!ready) {
-            notify(topic === 'malnutrition'
-                ? t('guidelines.live.need_measures', 'Enter the weight, length / height and age first.')
-                : t('guidelines.live.need_weight', 'Enter the weight (or the age if there is no scale) first.'), 'warning');
-            return;
-        }
-        setOpen(true);
-    };
     const Form = part === 'infant' ? InfantForm : ChildForm;
-    const prefill = prefillFor(part, patient, raw, visit || 'initial');
 
     return (
-        <Popup title={title} onClose={onClose} wide={open} testid="pg-record-popup">
-            {!open ? (
-                <div className="space-y-4">
-                    {!checked ? <Spinner /> : facility ? (
-                        <p className="flex items-center gap-2 text-sm text-slate-700">
-                            <Building size={16} className="text-sky-700" />
-                            <span className="font-semibold">{facility.name || facility.facilityId}</span>
-                            <button type="button" onClick={clear} className="ms-auto text-xs font-semibold text-sky-700 hover:underline">{t('imci.ui.change', 'Change')}</button>
-                        </p>
-                    ) : <FacilityPicker onPick={choose} />}
-
-                    <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t('imci.common.visit_type', 'Visit type')}>
-                        {[['initial', FilePlus2, t('guidelines.live.new_visit', 'New visit')], ['followup', RotateCcw, t('guidelines.live.follow_up', 'Follow-up visit')]].map(([id, Icon, label]) => (
-                            <button key={id} type="button" role="radio" aria-checked={visit === id} onClick={() => setVisit(id)} data-testid={`pg-visit-${id}`}
-                                className={`flex items-center justify-center gap-2 rounded-xl border-2 px-3 py-3 text-sm font-bold ${visit === id ? 'border-sky-700 bg-sky-50 text-sky-900' : 'border-slate-200 text-slate-700 hover:border-sky-300'}`}>
-                                <Icon size={18} /> {label}
-                            </button>
-                        ))}
-                    </div>
-
-                    <div className="space-y-1.5">
-                        <p className="text-sm font-semibold text-slate-800">
-                            {topic === 'malnutrition'
-                                ? t('guidelines.live.ask_measures', 'Weight and length / height (for the z-score)')
-                                : t('guidelines.live.ask_weight', 'Weight, or age if there is no scale (for the doses)')}
-                        </p>
-                        <MeasureFields fields={fields} value={patient} onChange={onPatient} />
-                    </div>
-
-                    <button type="button" onClick={start} disabled={!facility || !visit} data-testid="pg-open-form"
-                        className="w-full rounded-xl bg-sky-700 px-4 py-3 text-sm font-bold text-white hover:bg-sky-800 disabled:opacity-50">
-                        {t('guidelines.live.open_form', 'Open the form')}
-                    </button>
-                </div>
-            ) : (
-                <Suspense fallback={<Spinner />}>
-                    <Form selectedState={facility.state} selectedLocality={facility.locality} selectedFacility={facility.facilityId}
-                        prefill={prefill} approved onBack={onClose} onSaveSuccess={() => fetchIMNCIPatientRecords?.(true)} />
-                </Suspense>
-            )}
+        <Popup title={title} onClose={onClose} wide testid="pg-record-popup">
+            <Suspense fallback={<Spinner />}>
+                <Form selectedState={facility?.state} selectedLocality={facility?.locality} selectedFacility={facility?.facilityId}
+                    prefill={start} approved focus={focus} onState={onState} onBack={onClose}
+                    onSaveSuccess={() => { onSaved?.(); fetchIMNCIPatientRecords?.(true); }}
+                    renderTop={({ data }) => (data.visitType === 'followup'
+                        ? <FollowUpChart list={followupFor(part, topic, classDoc, guideDoc)} guideDoc={guideDoc} lang={lang} />
+                        : null)}
+                    renderBottom={({ results }) => {
+                        const counsel = counselFor(part, results, classDoc, guideDoc);
+                        return (
+                            <div className="space-y-4">
+                                <Summary results={results} ar={ar} />
+                                {counsel.length > 0 && (
+                                    <Section icon={MessageCircle} title={t('guidelines.live.counsel', 'Counsel the mother for this child')} testid="pg-counsel">
+                                        <Boxes list={counsel} guideDoc={guideDoc} lang={lang} />
+                                    </Section>
+                                )}
+                                {checked && (facility ? (
+                                    <p className="flex items-center gap-2 text-xs text-slate-600" data-testid="pg-facility">
+                                        <Building size={14} className="text-sky-700" />
+                                        {t('guidelines.live.facility_for_save', 'Health facility (to save the record)')}: <span className="font-semibold">{facility.name || facility.facilityId}</span>
+                                    </p>
+                                ) : <FacilityPicker onPick={choose} />)}
+                            </div>
+                        );
+                    }} />
+            </Suspense>
         </Popup>
     );
 }
