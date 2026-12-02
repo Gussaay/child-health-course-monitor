@@ -6,24 +6,20 @@
 // then Counsel the mother and Follow-up), a contents list beside the page and
 // previous / next below it.
 //
-// The chart itself is interactive, for the child in front of the health
-// worker:
-//   This child   weight, length / height, temperature, MUAC and age, typed
-//                once and kept between chapters; the z-score from them
-//   Signs        tap a sign to circle it, or answer the pop-up it opens
-//                (breaths per minute, days, which danger sign...); the
-//                classification the child's signs give is picked out
-//   Doses        every dose tag in the chart shows the dose for this child
-//   Growth       the child plotted on the booklet's growth chart
-//   Form         "Fill recording form for this chart" opens the recording
-//                form in a pop-up, with all of the above carried into it
+// The chart reads as printed. "Fill recording form for this chart" opens the
+// recording form in a pop-up, at this chapter's section, for the child in
+// front of the health worker. What is filled in there shows on the chart:
+//   Classification  the row the child's findings give, picked out
+//   Red circles     round the ASK / LOOK, LISTEN, FEEL lines (and the page's
+//                   question) whose answers decided it
+//   Doses           every dose tag shows the dose for this child
+//   Growth          the child plotted on the booklet's growth chart
 // One search box looks through all of it, in English and Arabic.
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './arabic';
 import {
-    Activity, BookOpen, CalendarClock, ChevronLeft, ChevronRight, ClipboardList, Eraser, ListChecks, MessageCircle, PenLine, Search,
-    Stethoscope, Syringe, X, LineChart,
+    Activity, CalendarClock, ChevronLeft, ChevronRight, ListChecks, MessageCircle, PenLine, Search, Syringe, X, LineChart,
 } from 'lucide-react';
 import { Spinner } from '../CommonComponents';
 import { useDataCache } from '../../DataContext';
@@ -32,10 +28,8 @@ import { GuideBlock } from '../imnci/treatmentGuideView';
 import { GENERAL, FORM, topicsFor, drugsForTopic, guideForTopic, kindOfGroup, pagesFor } from '../imnci/topics';
 import { toArabic } from '../imnci/nationalProtocolAr';
 import { resolveDoseTag } from '../imnci/engine';
-import { weightForHeight } from '../imnci/whz';
 import { approvedImnciDocs, buildImnciIndex, searchImnci, fold } from './guidelinesModel';
-import { signAction, signIsOn, tapSign, findingsFor, matchedRows, doseAge, PAGE_GATES, DANGER_SIGNS, DANGER_LABELS } from './signActions';
-import { Popup, MeasureFields } from './RecordFormPopup';
+import { findingsFor, matchedRows, decidingKeys, lineKeys, doseAge, PAGE_GATES } from './chartMarks';
 
 const RecordFormPopup = lazy(() => import('./RecordFormPopup'));
 const FormGrowthChart = lazy(() => import('../imnci/OfficialGrowthChart').then((m) => ({ default: m.FormGrowthChart })));
@@ -53,7 +47,6 @@ const KIND_LABELS = {
     classify: 'Classify', drugs: 'Drug doses', treat: 'Treatment', counsel: 'Counsel the mother',
     followup: 'Follow-up', form: 'Recording form',
 };
-const EMPTY_PATIENT = { sex: 'male', ageMonths: '', ageDays: '', weightKg: '', lengthCm: '', tempC: '', muacCm: '' };
 
 // Marks the searched words on the page without touching React's DOM: the CSS
 // Custom Highlight API where the browser has it, and the first match scrolled
@@ -114,16 +107,14 @@ export default function ImnciInteractive({ place, go }) {
     const bodyRef = useRef(null);
 
     const part = PARTS.includes(place.part) ? place.part : 'child';
-    // The child being assessed: measurements, and the answers the tapped signs
-    // gave (the recording form's own fields). A new age group is a new child.
-    const [patient, setPatientState] = useState(EMPTY_PATIENT);
-    const [raw, setRaw] = useState({});
-    const [touched, setTouched] = useState(() => new Set());
-    const [popup, setPopup] = useState(null);
-    useEffect(() => { setPatientState(EMPTY_PATIENT); setRaw({}); setTouched(new Set()); }, [part]);
-    const setPatient = (patch) => setPatientState((p) => ({ ...p, ...patch }));
-    const touch = (pageId) => setTouched((s) => (s.has(pageId) ? s : new Set([...s, pageId])));
-    const clearChild = () => { setPatientState(EMPTY_PATIENT); setRaw({}); setTouched(new Set()); };
+    // What the recording form holds for the child: { data, assessments }, or
+    // null before it is opened. Kept when the pop-up closes, so the chart
+    // shows the child and the form opens again where it was; cleared for
+    // another age group.
+    const [formState, setFormState] = useState(null);
+    const [formOpen, setFormOpen] = useState(false);
+    useEffect(() => { setFormState(null); setFormOpen(false); }, [part]);
+    const onFormState = useCallback((data, assessments) => setFormState({ data, assessments }), []);
 
     useHighlight(bodyRef, highlight, [part, place.topic]);
 
@@ -159,42 +150,35 @@ export default function ImnciInteractive({ place, go }) {
         return [partName(r.part), r.topic ? topicLabel(tp, classDoc) : null, kindLabel(r.kind)].filter(Boolean).join(' › ');
     };
 
-    // ---- The interactive chart --------------------------------------------
+    // ---- The chart, from the form ------------------------------------------
     const doseDoc = docs[`dosages_${part}`];
+    const classDoc = docs[part];
+    const categories = classDoc?.categories || {};
+    const patient = formState?.data || {};
+    const assessments = formState?.assessments || {};
     const weight = parseFloat(patient.weightKg) || 0;
     const age = doseAge(part, patient);
-    const findings = findingsFor(part, raw, patient);
-    const classDoc = docs[part];
-    const pageCats = Object.fromEntries(pagesFor(part, classDoc?.categories || {}).map((p) => [p.id, p.categories]));
-    const started = [...touched];
-    if (part === 'child' && ((patient.weightKg && patient.lengthCm && patient.ageMonths) || patient.muacCm)) started.push('malnutrition');
-    if (part === 'infant' && patient.tempC) started.push('bacterial_infection');
-    const matched = matchedRows(classDoc?.categories || {}, findings, [...new Set(started)].flatMap((id) => pageCats[id] || []));
-
-    const askMeasures = (fields, title) => setPopup({ kind: 'measure', fields, title });
+    const findings = formState ? findingsFor(part, assessments, patient) : {};
+    const matched = formState ? matchedRows(categories, findings) : {};
+    const pageCats = Object.fromEntries(pagesFor(part, categories).map((p) => [p.id, p.categories]));
+    const decided = {};
+    const decidedOn = (pageId) => {
+        if (!decided[pageId]) {
+            const onPage = Object.fromEntries(Object.entries(matched).filter(([k]) => (pageCats[pageId] || []).includes(k)));
+            decided[pageId] = formState ? decidingKeys(part, categories, onPage, findings, assessments, patient) : new Set();
+        }
+        return decided[pageId];
+    };
     const live = {
-        signAction: (pageId, line) => signAction(part, pageId, line),
-        isOn: (action) => signIsOn(action, raw, patient),
-        onSign: (action, pageId) => {
-            touch(pageId);
-            if (action.type === 'toggle' || action.type === 'choose') { setRaw((r) => tapSign(action, r, part, pageId)); return; }
-            const gate = PAGE_GATES[part]?.[pageId];
-            if (gate) setRaw((r) => (r[gate] === false ? r : { ...r, [gate]: true }));
-            if (action.type === 'danger') setPopup({ kind: 'danger' });
-            else if (action.type === 'value') setPopup({ kind: 'value', action });
-            else if (action.type === 'measure') askMeasures(action.fields.includes('lengthCm') ? ['sex', 'ageMonths', ...action.fields] : action.fields, t('guidelines.live.measure_title', 'Measure the child'));
-        },
-        hasGate: (pageId) => !!PAGE_GATES[part]?.[pageId],
-        gateOn: (pageId) => raw[PAGE_GATES[part]?.[pageId]] === true,
-        onGate: (pageId) => { touch(pageId); const g = PAGE_GATES[part][pageId]; setRaw((r) => ({ ...r, [g]: r[g] === true ? null : true })); },
         matched,
+        marked: (pageId, line) => lineKeys(part, pageId, line).some((k) => decidedOn(pageId).has(k)),
+        questionMarked: (pageId) => decidedOn(pageId).has(PAGE_GATES[part]?.[pageId]),
         dose: (drugId) => (weight || age ? resolveDoseTag(drugId, weight, age, doseDoc, ar ? 'ar' : 'en') : ''),
-        onNeedDose: () => askMeasures(part === 'infant' ? ['weightKg', 'ageDays'] : ['weightKg', 'ageMonths'], t('guidelines.live.dose_title', 'Weight or age for the dose')),
     };
 
     return (
         <div className="space-y-3" dir={ar ? 'rtl' : 'ltr'} data-testid="imnci-interactive">
-            <style>{'::highlight(pg-search){background:#fde047;color:inherit}.pg-hit{outline:3px solid #facc15;outline-offset:2px;border-radius:4px;transition:outline-color .4s}.pg-sign-on{outline:2.5px solid #1e3a8a;outline-offset:1px;text-decoration:none!important;background:rgba(255,255,255,.55)}'}</style>
+            <style>{'::highlight(pg-search){background:#fde047;color:inherit}.pg-hit{outline:3px solid #facc15;outline-offset:2px;border-radius:4px;transition:outline-color .4s}'}</style>
             <div className="flex flex-col gap-3 md:flex-row md:items-center">
                 <div className="inline-flex w-full md:w-auto rounded-xl bg-slate-200/70 p-1" role="tablist" aria-label={t('clinical_ui.protocol.parts.label', 'Age group')} data-testid="pg-age">
                     {PARTS.map((p) => {
@@ -224,114 +208,22 @@ export default function ImnciInteractive({ place, go }) {
                 <SearchResults results={results} ar={ar} whereOf={whereOf} onOpen={openResult} />
             ) : (
                 <InteractiveChart.Provider value={live}>
-                    <ThisChild part={part} patient={patient} setPatient={setPatient} onClear={clearChild}
-                        onForm={() => setPopup({ kind: 'form' })} />
-                    <div ref={bodyRef} className="mt-3">
+                    <div ref={bodyRef}>
                         <PartView part={part} docs={docs} topicId={place.topic} ar={ar} topicLabel={topicLabel} patient={patient}
                             onTopic={(id) => { setHighlight(''); go({ topic: id }, { keep: true }); }}
-                            onForm={() => setPopup({ kind: 'form' })}
-                            onMeasure={() => askMeasures(['sex', 'ageMonths', 'weightKg', 'lengthCm', 'muacCm'], t('guidelines.live.measure_title', 'Measure the child'))}
-                            onNeedDose={live.onNeedDose}
+                            onForm={() => setFormOpen(true)}
                             onForms={() => go({ div: 'IMNCI', sec: 'forms' })} />
                     </div>
                 </InteractiveChart.Provider>
             )}
 
-            {popup?.kind === 'form' && (
+            {formOpen && (
                 <Suspense fallback={null}>
-                    <RecordFormPopup part={part} topic={place.topic} patient={patient} raw={raw} onPatient={setPatient} onClose={() => setPopup(null)} />
+                    <RecordFormPopup part={part} topic={place.topic} docs={docs} initial={formState} onState={onFormState}
+                        onClose={() => setFormOpen(false)} />
                 </Suspense>
             )}
-            {popup?.kind === 'measure' && (
-                <Popup title={popup.title} onClose={() => setPopup(null)} testid="pg-measure-popup">
-                    <MeasureFields fields={popup.fields} value={patient} onChange={setPatient} />
-                    <button type="button" onClick={() => setPopup(null)} className="mt-4 w-full rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-sky-800">{t('guidelines.live.done', 'Done')}</button>
-                </Popup>
-            )}
-            {popup?.kind === 'value' && (
-                <ValuePopup action={popup.action} raw={raw} patient={patient} part={part} onClose={() => setPopup(null)}
-                    onSave={(patch, patientPatch) => { setRaw((r) => ({ ...r, ...patch })); if (patientPatch) setPatient(patientPatch); setPopup(null); }} />
-            )}
-            {popup?.kind === 'danger' && (
-                <Popup title={t('guidelines.live.danger_title', 'Which general danger sign?')} onClose={() => setPopup(null)} testid="pg-danger-popup">
-                    <ul className="space-y-2">
-                        {DANGER_SIGNS.map((k) => (
-                            <li key={k}>
-                                <label className="flex items-center gap-3 rounded-lg border border-slate-200 p-2.5 text-sm font-semibold text-slate-800">
-                                    <input type="checkbox" className="w-5 h-5 rounded text-sky-700" checked={raw[k] === true}
-                                        onChange={(e) => { touch('danger'); setRaw((r) => ({ ...r, [k]: e.target.checked })); }} />
-                                    {ar ? (toArabic(DANGER_LABELS[k]) || DANGER_LABELS[k]) : DANGER_LABELS[k]}
-                                </label>
-                            </li>
-                        ))}
-                    </ul>
-                    <button type="button" onClick={() => setPopup(null)} className="mt-4 w-full rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-sky-800">{t('guidelines.live.done', 'Done')}</button>
-                </Popup>
-            )}
         </div>
-    );
-}
-
-// The child's measurements, above the chart and kept between chapters.
-function ThisChild({ part, patient, setPatient, onClear, onForm }) {
-    const { t } = useTranslation();
-    const fields = part === 'infant' ? ['ageDays', 'weightKg', 'tempC'] : ['sex', 'ageMonths', 'weightKg', 'lengthCm', 'tempC', 'muacCm'];
-    const z = part === 'child' ? weightForHeight({ sex: patient.sex, ageMonths: patient.ageMonths, weightKg: patient.weightKg, lengthCm: patient.lengthCm }) : null;
-    const zColor = { 'Less than -3Z': 'bg-red-100 text-red-800 border-red-300', 'Between -3 and -2 Z': 'bg-amber-100 text-amber-900 border-amber-300', '-2 Z or more': 'bg-emerald-100 text-emerald-800 border-emerald-300' };
-    return (
-        <section className="rounded-2xl border border-sky-200 bg-sky-50/70 p-3 space-y-2" data-testid="pg-this-child">
-            <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-bold text-sky-900">{t('guidelines.live.this_child', 'This child')}</h3>
-                <span className="text-xs text-slate-600">{t('guidelines.live.this_child_hint', 'Doses and classifications in the chart are worked out from these.')}</span>
-                {z?.zScore && (
-                    <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${zColor[z.status] || 'bg-white'}`} data-testid="pg-zscore">
-                        {t('guidelines.live.z', 'WFH/L z-score')} {z.zScore}
-                    </span>
-                )}
-                <span className="ms-auto flex gap-2">
-                    <button type="button" onClick={onClear} className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-sky-400"><Eraser size={14} /> {t('guidelines.live.clear', 'New child')}</button>
-                    <button type="button" onClick={onForm} className="inline-flex items-center gap-1 rounded-lg bg-sky-700 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-sky-800" data-testid="pg-fill-form-top"><PenLine size={14} /> {t('guidelines.live.fill_form', 'Fill recording form for this chart')}</button>
-                </span>
-            </div>
-            <MeasureFields fields={fields} value={patient} onChange={setPatient} grid="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" />
-        </section>
-    );
-}
-
-// A sign read from a number: breaths per minute, days, breastfeeds.
-function ValuePopup({ action, raw, patient, part, onSave, onClose }) {
-    const { t } = useTranslation();
-    const [v, setV] = useState(raw[action.key] ?? '');
-    const [ageM, setAgeM] = useState(patient.ageMonths ?? '');
-    const needAge = action.needsAge && part === 'child';
-    const n = parseFloat(v);
-    const on = Number.isFinite(n) && action.on(n, { ...patient, ageMonths: ageM });
-    const cls = 'mt-0.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-base focus:ring-2 focus:ring-sky-500 focus:outline-none';
-    return (
-        <Popup title={t(`guidelines.live.value.${action.key}`, action.label)} onClose={onClose} testid="pg-value-popup">
-            <div className="grid grid-cols-2 gap-2">
-                <label className="block text-xs font-semibold text-slate-700">{t(`guidelines.live.unit.${action.key}`, action.unit)}
-                    <input type="number" inputMode="decimal" min="0" autoFocus value={v} onChange={(e) => setV(e.target.value)} className={cls} data-field={action.key} />
-                </label>
-                {needAge && (
-                    <label className="block text-xs font-semibold text-slate-700">{t('guidelines.live.age_months', 'Age (months)')}
-                        <input type="number" inputMode="decimal" min="0" value={ageM} onChange={(e) => setAgeM(e.target.value)} className={cls} />
-                    </label>
-                )}
-            </div>
-            {v !== '' && (
-                <p className={`mt-2 text-sm font-bold ${on ? 'text-red-700' : 'text-emerald-700'}`}>
-                    {on ? t('guidelines.live.sign_present', 'Sign present: circled on the chart.') : t('guidelines.live.sign_absent', 'Sign not present.')}
-                </p>
-            )}
-            {needAge && !String(ageM).trim() && (
-                <p className="mt-2 text-xs font-semibold text-amber-800">{t('guidelines.live.need_age', 'Enter the age: fast breathing is 50 or more under 12 months, 40 or more from 12 months.')}</p>
-            )}
-            <button type="button" disabled={needAge && !(Number(ageM) > 0)} onClick={() => onSave({ [action.key]: v, ...(action.also || {}), ...(action.flag ? { [action.flag]: on } : {}) }, needAge ? { ageMonths: ageM } : null)}
-                className="disabled:opacity-50 mt-4 w-full rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-sky-800" data-testid="pg-value-save">
-                {t('guidelines.live.done', 'Done')}
-            </button>
-        </Popup>
     );
 }
 
@@ -358,7 +250,7 @@ function SearchResults({ results, ar, whereOf, onOpen }) {
     );
 }
 
-function PartView({ part, docs, topicId, ar, topicLabel, patient, onTopic, onForm, onMeasure, onNeedDose, onForms }) {
+function PartView({ part, docs, topicId, ar, topicLabel, patient, onTopic, onForm, onForms }) {
     const { t } = useTranslation();
     const classDoc = docs[part];
     const doseDoc = docs[`dosages_${part}`];
@@ -381,7 +273,6 @@ function PartView({ part, docs, topicId, ar, topicLabel, patient, onTopic, onFor
     const lang = ar ? 'ar' : 'en';
     const prev = topics[at - 1];
     const next = topics[at + 1];
-    const iconOf = (id) => (id === FORM ? ClipboardList : id === GENERAL ? BookOpen : id === COUNSEL ? MessageCircle : id === FOLLOWUP ? CalendarClock : Stethoscope);
     const boxes = (list) => (
         <div className="grid gap-4 xl:grid-cols-2 items-start" lang={lang}>
             {list.map(({ gi, bi }) => (
@@ -397,25 +288,19 @@ function PartView({ part, docs, topicId, ar, topicLabel, patient, onTopic, onFor
     } else if (topic !== FORM) {
         if ((entry?.page?.categories || []).length) {
             steps.push({ key: 'classify', icon: Activity, title: t('clinical_ui.protocol.steps.classify', 'Classify'),
-                action: (
-                    <button type="button" onClick={onForm} data-testid="pg-assess"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100">
-                        <PenLine size={14} /> {t('guidelines.live.fill_form', 'Fill recording form for this chart')}
-                    </button>
-                ),
-                hint: t('guidelines.live.tap_hint', 'Tap the signs you find: they are circled and the classification is picked out.'),
+                hint: t('guidelines.live.form_hint', 'Fill the recording form for this chart: the signs that decide the classification are circled in red and the child\'s classification is picked out.'),
                 body: <BookletProtocolView formType={part} protocol={classDoc} doses={doseDoc?.drugs || []} pageIds={[topic]} heading={false} /> });
         }
-        if (topic === 'malnutrition' && part === 'child') {
+        if (topic === 'malnutrition' && part === 'child' && patient.weightKg && patient.lengthCm && patient.ageMonths) {
             steps.push({ key: 'growth', icon: LineChart, title: t('guidelines.live.growth', 'Growth chart for this child'),
-                body: <GrowthStep patient={patient} onMeasure={onMeasure} /> });
+                body: <GrowthStep patient={patient} /> });
         }
         const drugIdx = doseDoc ? drugsForTopic(part, topic, classDoc, doseDoc) : [];
         if (drugIdx.length) {
             steps.push({ key: 'drugs', icon: Syringe, title: t('clinical_ui.protocol.steps.drugs', 'Drug doses'),
                 body: (
                     <div className="space-y-3">
-                        <DoseForChild part={part} doseDoc={doseDoc} drugIdx={drugIdx} ar={ar} patient={patient} onNeedDose={onNeedDose} />
+                        <DoseForChild part={part} doseDoc={doseDoc} drugIdx={drugIdx} ar={ar} patient={patient} />
                         <BookletDoseView protocol={doseDoc} only={drugIdx} />
                     </div>
                 ) });
@@ -429,47 +314,25 @@ function PartView({ part, docs, topicId, ar, topicLabel, patient, onTopic, onFor
         });
     }
 
-    const chapterOf = t('guidelines.chapter_of', 'Chapter {{n}} of {{total}}', { n: at + 1, total: topics.length });
     const Prev = ar ? ChevronRight : ChevronLeft;
     const Next = ar ? ChevronLeft : ChevronRight;
 
     return (
-        <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)] items-start">
-            {/* Contents: beside the page on a wide screen, a list to pick from on a phone. */}
-            <nav className="hidden lg:block sticky top-2 rounded-2xl border border-slate-200 bg-white p-2" aria-label={t('guidelines.contents', 'Contents')} data-testid="pg-contents">
-                <p className="px-2 pt-1 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">{t('guidelines.contents', 'Contents')}</p>
-                <ol className="space-y-0.5">
-                    {topics.map((tp, i) => {
-                        const on = i === at;
-                        return (
-                            <li key={tp.id}>
-                                <button type="button" onClick={() => onTopic(tp.id)} aria-current={on ? 'page' : undefined}
-                                    className={`w-full flex items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm border-s-[3px] ${on ? 'border-sky-700 bg-sky-50 font-semibold text-sky-900' : 'border-transparent text-slate-700 hover:bg-slate-50'}`}>
-                                    <span className={`w-5 shrink-0 text-xs tabular-nums ${on ? 'text-sky-700' : 'text-slate-400'}`}>{i + 1}</span>
-                                    <span className="min-w-0">{topicLabel(tp, classDoc)}</span>
-                                </button>
-                            </li>
-                        );
-                    })}
-                </ol>
-            </nav>
-
+        <div className="space-y-4">
             <article className="min-w-0 space-y-4">
-                <label className="lg:hidden block">
-                    <span className="sr-only">{t('guidelines.contents', 'Contents')}</span>
-                    <select value={topic} onChange={(e) => onTopic(e.target.value)} data-testid="pg-chapter-select"
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-sky-500 focus:outline-none">
-                        {topics.map((tp, i) => <option key={tp.id} value={tp.id}>{`${i + 1}. ${topicLabel(tp, classDoc)}`}</option>)}
-                    </select>
-                </label>
-
-                <header className="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex items-center gap-3">
-                    {React.createElement(iconOf(topic), { size: 22, className: 'text-sky-700 shrink-0' })}
-                    <div className="min-w-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{chapterOf}</p>
-                        <h2 className="text-lg font-bold text-slate-900 leading-tight" data-testid="pg-chapter-title">{entry ? topicLabel(entry, classDoc) : ''}</h2>
-                    </div>
-                </header>
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                    <label className="flex-1 min-w-0">
+                        <span className="sr-only">{t('guidelines.contents', 'Contents')}</span>
+                        <select value={topic} onChange={(e) => onTopic(e.target.value)} data-testid="pg-chapter-select"
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            {topics.map((tp, i) => <option key={tp.id} value={tp.id}>{`${i + 1}. ${topicLabel(tp, classDoc)}`}</option>)}
+                        </select>
+                    </label>
+                    <button type="button" onClick={onForm} data-testid="pg-fill-form"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-sky-800">
+                        <PenLine size={16} /> {t('guidelines.live.fill_form', 'Fill recording form for this chart')}
+                    </button>
+                </div>
 
                 {topic === FORM ? (
                     <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
@@ -518,56 +381,40 @@ function PartView({ part, docs, topicId, ar, topicLabel, patient, onTopic, onFor
     );
 }
 
-// The malnutrition chapter: the child's z-score, plotted on the booklet's chart.
-function GrowthStep({ patient, onMeasure }) {
-    const { t } = useTranslation();
-    const ready = patient.weightKg && patient.lengthCm && patient.ageMonths;
+// The malnutrition chapter: the child from the recording form, plotted on the booklet's chart.
+function GrowthStep({ patient }) {
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2" data-testid="pg-growth">
-            {!ready ? (
-                <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-sm text-slate-600 flex-1">{t('guidelines.live.growth_hint', 'Enter the child\'s weight, length / height and age to see the z-score and the child on the growth chart.')}</p>
-                    <button type="button" onClick={onMeasure} className="rounded-lg bg-sky-700 px-3 py-2 text-sm font-bold text-white hover:bg-sky-800" data-testid="pg-measure">{t('guidelines.live.enter_measures', 'Enter weight and height')}</button>
-                </div>
-            ) : (
-                <Suspense fallback={<Spinner />}>
-                    <FormGrowthChart child={{ sex: patient.sex || 'male', ageMonths: patient.ageMonths, weightKg: patient.weightKg, lengthCm: patient.lengthCm }} />
-                </Suspense>
-            )}
+        <div className="rounded-xl border border-slate-200 bg-white p-3" data-testid="pg-growth">
+            <Suspense fallback={<Spinner />}>
+                <FormGrowthChart child={{ sex: patient.sex || 'male', ageMonths: patient.ageMonths, weightKg: patient.weightKg, lengthCm: patient.lengthCm }} />
+            </Suspense>
         </div>
     );
 }
 
 // Inside a chapter's Drug doses: the dose of every drug in the chapter for
-// this child, from the weight (or age) typed above the chart.
-function DoseForChild({ part, doseDoc, drugIdx, ar, patient, onNeedDose }) {
+// this child, from the weight (or age) in the recording form.
+function DoseForChild({ part, doseDoc, drugIdx, ar, patient }) {
     const { t } = useTranslation();
     const drugs = drugIdx.map((i) => doseDoc.drugs[i]).filter((d) => d && (d.rules || []).length);
-    if (!drugs.length) return null;
     const weight = patient.weightKg;
     const age = doseAge(part, patient);
+    if (!drugs.length || !(weight || age)) return null;
     const label = (d) => (ar && (d.labelAr || toArabic(d.label))) || d.label || d.id;
     return (
         <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-3 space-y-2" data-testid="pg-dose">
             <p className="text-sm font-semibold text-sky-900">{t('guidelines.tools.dose_for_child', 'Doses for this child')}</p>
-            {(weight || age) ? (
-                <ul className="divide-y divide-sky-100 rounded-lg bg-white border border-sky-100" aria-live="polite">
-                    {drugs.map((d) => {
-                        const dose = resolveDoseTag(d.id, weight, age, doseDoc, ar ? 'ar' : 'en');
-                        return (
-                            <li key={d.id} className="px-3 py-2 text-sm flex flex-wrap gap-x-3">
-                                <span className="font-semibold text-slate-700 min-w-[10rem]">{label(d)}</span>
-                                <span className={dose ? 'font-bold text-slate-900' : 'text-slate-500'}>{dose || t('guidelines.tools.no_row', 'Not in the table for this weight / age')}</span>
-                            </li>
-                        );
-                    })}
-                </ul>
-            ) : (
-                <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-xs text-slate-600 flex-1">{t('guidelines.tools.dose_hint_inline', 'Enter the weight (or the age if there is no scale) to see each dose worked out.')}</p>
-                    <button type="button" onClick={onNeedDose} className="rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-800" data-testid="pg-need-dose">{t('guidelines.live.enter_weight', 'Enter weight or age')}</button>
-                </div>
-            )}
+            <ul className="divide-y divide-sky-100 rounded-lg bg-white border border-sky-100" aria-live="polite">
+                {drugs.map((d) => {
+                    const dose = resolveDoseTag(d.id, weight, age, doseDoc, ar ? 'ar' : 'en');
+                    return (
+                        <li key={d.id} className="px-3 py-2 text-sm flex flex-wrap gap-x-3">
+                            <span className="font-semibold text-slate-700 min-w-[10rem]">{label(d)}</span>
+                            <span className={dose ? 'font-bold text-slate-900' : 'text-slate-500'}>{dose || t('guidelines.tools.no_row', 'Not in the table for this weight / age')}</span>
+                        </li>
+                    );
+                })}
+            </ul>
         </div>
     );
 }
