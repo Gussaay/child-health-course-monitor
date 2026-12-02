@@ -27,6 +27,6 @@ ANSWERS = {
 
 MODULES = [
     dict(title='Oxygen Therapy', rename=m3_all.S1_TITLES, add=m3_all.S1),
-    dict(title='Non-Invasive Ventilation', rename=m3_all.S2_TITLES, add=m3_all.S2, exercises=[m3_all.CPAP_PRETEST]),
+    dict(title='Non-Invasive Ventilation', rename=m3_all.S2_TITLES, add=m3_all.S2),
     dict(title='Mechanical Ventilation', rename=m3_all.S3_TITLES, add=m3_all.S3),
 ]
