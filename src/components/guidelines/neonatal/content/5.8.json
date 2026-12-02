@@ -1,0 +1,454 @@
+{
+ "id": "5.8",
+ "title": "5.8 Hydrops Fetalis",
+ "pages": [
+  316,
+  320
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 316,
+   "text": "5.8 Hydrops Fetalis",
+   "id": "5.8-1"
+  },
+  {
+   "type": "h4",
+   "page": 316,
+   "text": "Key Points:",
+   "id": "5.8-2"
+  },
+  {
+   "type": "ul",
+   "page": 316,
+   "items": [
+    {
+     "text": "Definition.",
+     "style": "disc"
+    },
+    {
+     "text": "Types.",
+     "style": "disc"
+    },
+    {
+     "text": "Pathophysiology.",
+     "style": "disc"
+    },
+    {
+     "text": "Diagnosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Management.",
+     "style": "disc"
+    },
+    {
+     "text": "Definition.",
+     "style": "disc"
+    },
+    {
+     "text": "Prognosis.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-3"
+  },
+  {
+   "type": "h3",
+   "page": 316,
+   "text": "5.8.1 Definition",
+   "id": "5.8-4"
+  },
+  {
+   "type": "p",
+   "page": 316,
+   "text": "Hydrops fetalis is a severe, life-threatening condition of the foetus/newborn characterized by abnormal accumulation of fluid in at least two foetal compartments, such as:",
+   "id": "5.8-5"
+  },
+  {
+   "type": "ul",
+   "page": 316,
+   "items": [
+    {
+     "text": "Skin oedema (>5 mm)",
+     "style": "disc"
+    },
+    {
+     "text": "Ascites",
+     "style": "disc"
+    },
+    {
+     "text": "Pleural effusion",
+     "style": "disc"
+    },
+    {
+     "text": "Pericardial effusion",
+     "style": "disc"
+    },
+    {
+     "text": "It represents severe foetal compromise",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-6"
+  },
+  {
+   "type": "h3",
+   "page": 316,
+   "text": "5.8.2 Types",
+   "id": "5.8-7"
+  },
+  {
+   "type": "h4",
+   "page": 316,
+   "text": "Immune hydrops fetalis (IHF)",
+   "id": "5.8-8"
+  },
+  {
+   "type": "ul",
+   "page": 316,
+   "items": [
+    {
+     "text": "Due to Rh (or other blood group) iso immunization.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal antibodies cross the placenta → destroy foetal RBCs → severe anaemia → high-output cardiac failure → hydrops.",
+     "style": "disc"
+    },
+    {
+     "text": "Incidence decreased significantly with **anti-D immunoglobulin prophylaxis**.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-9"
+  },
+  {
+   "type": "h4",
+   "page": 316,
+   "text": "Non-immune hydrops fetalis (NIHF)",
+   "id": "5.8-10"
+  },
+  {
+   "type": "ul",
+   "page": 316,
+   "items": [
+    {
+     "text": "Accounts for ~85–90% of cases today.",
+     "style": "disc"
+    },
+    {
+     "text": "Caused by a wide variety of conditions that impair cardiac function, decrease oncotic pressure, increase capillary permeability, or obstruct venous/lymphatic return.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-11"
+  },
+  {
+   "type": "h3",
+   "page": 317,
+   "text": "5.8.3 Etiology",
+   "id": "5.8-12"
+  },
+  {
+   "type": "h4",
+   "page": 317,
+   "text": "Immune causes",
+   "id": "5.8-13"
+  },
+  {
+   "type": "ul",
+   "page": 317,
+   "items": [
+    {
+     "text": "Rh (D, C, c, E, e) incompatibility",
+     "style": "disc"
+    },
+    {
+     "text": "ABO incompatibility (rarely severe enough)",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-14"
+  },
+  {
+   "type": "h4",
+   "page": 317,
+   "text": "Non-immune causes",
+   "id": "5.8-15"
+  },
+  {
+   "type": "ul",
+   "page": 317,
+   "items": [
+    {
+     "text": "Cardiovascular: congenital heart disease, arrhythmias, cardiomyopathy, tumours.",
+     "style": "disc"
+    },
+    {
+     "text": "Chromosomal/genetic: Turner syndrome, Down syndrome, alpha-thalassemia major (Hb Bart’s).",
+     "style": "disc"
+    },
+    {
+     "text": "Infections: Parvovirus B19, CMV, syphilis, toxoplasmosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Thoracic causes: congenital cystic adenomatoid malformation, diaphragmatic hernia, pleural effusion, chylothorax.",
+     "style": "disc"
+    },
+    {
+     "text": "Hematologic: twin to twin transfusion syndrome, formational haemorrhage.",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolic disorders: lysosomal storage diseases (e.g., Gaucher, Niemann–Pick).",
+     "style": "disc"
+    },
+    {
+     "text": "Placental/cord anomalies: chorioangioma, cord obstruction.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-16"
+  },
+  {
+   "type": "h3",
+   "page": 317,
+   "text": "5.8.4 Pathophysiology",
+   "id": "5.8-17"
+  },
+  {
+   "type": "ul",
+   "page": 317,
+   "items": [
+    {
+     "text": "Severe foetal anaemia → tissue hypoxia → high-output cardiac failure.",
+     "style": "disc"
+    },
+    {
+     "text": "Low oncotic pressure (hypoproteinaemia from liver dysfunction).",
+     "style": "disc"
+    },
+    {
+     "text": "Obstructed venous/lymphatic return (thoracic lesions, tumours).",
+     "style": "disc"
+    },
+    {
+     "text": "Capillary leak (infections, inflammation). → Final pathway: foetal heart failure + generalized oedema",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-18"
+  },
+  {
+   "type": "h3",
+   "page": 317,
+   "text": "5.8.5 Diagnosis",
+   "id": "5.8-19"
+  },
+  {
+   "type": "ul",
+   "page": 317,
+   "items": [
+    {
+     "text": "Antenatal ultrasound:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Skin oedema (>5 mm), ascites, pleural/pericardial effusions, polyhydramnios.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Doppler** Middle Cerebral Artery **(MCA) peak systolic velocity (MCA-PSV):** detects fetal anemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal labs:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Indirect Coombs test (immune).",
+       "style": "circle"
+      },
+      {
+       "text": "TORCH screen, parvovirus, syphilis (non-immune).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Amniocentesis / CVS**: genetic/metabolic studies.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-20"
+  },
+  {
+   "type": "h3",
+   "page": 318,
+   "text": "5.8.6 Management",
+   "id": "5.8-21"
+  },
+  {
+   "type": "ul",
+   "page": 318,
+   "items": [
+    {
+     "text": "Identify and treat underlying cause.",
+     "style": "disc"
+    },
+    {
+     "text": "Intrauterine therapy:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Intrauterine transfusion (for immune hydrops or fetal anemia).",
+       "style": "circle"
+      },
+      {
+       "text": "Antiarrhythmic therapy (for fetal arrhythmias).",
+       "style": "circle"
+      },
+      {
+       "text": "Fetal interventions (pleuro-amniotic shunt, Thoracocentesis, etc.).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Delivery planning:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Timing depends on gestational age, severity, and treatability.",
+       "style": "circle"
+      },
+      {
+       "text": "At delivery: full neonatal resuscitation preparedness.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Postnatal management:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Ventilatory and hemodynamic support.",
+       "style": "circle"
+      },
+      {
+       "text": "Exchange transfusion (for haemolysis/immune hydrops).",
+       "style": "circle"
+      },
+      {
+       "text": "Drainage of effusions/ascites.",
+       "style": "circle"
+      },
+      {
+       "text": "Treat underlying infection, metabolic or structural cause.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.8-22"
+  },
+  {
+   "type": "h3",
+   "page": 318,
+   "text": "5.8.7 Prognosis",
+   "id": "5.8-23"
+  },
+  {
+   "type": "ul",
+   "page": 318,
+   "items": [
+    {
+     "text": "Highly variable.",
+     "style": "disc"
+    },
+    {
+     "text": "Immune hydrops: prognosis improved dramatically with intrauterine transfusions and anti-D prophylaxis.",
+     "style": "disc"
+    },
+    {
+     "text": "Non-immune hydrops depends on cause; survival often <50%, especially with genetic/metabolic etiologies.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-24"
+  },
+  {
+   "type": "chart",
+   "page": 319,
+   "chart": "fig-319-1",
+   "id": "5.8-25"
+  },
+  {
+   "type": "p",
+   "page": 320,
+   "text": "References",
+   "id": "5.8-26"
+  },
+  {
+   "type": "ul",
+   "page": 320,
+   "items": [
+    {
+     "text": "**Stat Pearls** – Nonimmune Hydrops Fetalis. R. Vanaparthy, E. S. Vadakekut, Heba Mahdy. Updated August 11, 2024. Summarizes definitions, types, etiology, diagnostic workup, management, prognosis. NCBI",
+     "style": "disc"
+    },
+    {
+     "text": "**Hydrops Fetalis: Incidence, Etiologies and Outcomes** (2023). T. Younge et al. RRN. A recent review of many cases, focuses on non-immune hydrops, proportions of different etiologies, outcomes. Dove Medical Press",
+     "style": "disc"
+    },
+    {
+     "text": "**SMFM Clinical Guideline #7: Nonimmune Hydrops Fetalis**. Norton ME, Chauhan SP, Dashe JS. American Journal of Obstetrics & Gynecology, 2015. Provides evidence-based guideline on evaluation & management. AJOG",
+     "style": "disc"
+    },
+    {
+     "text": "**Nonimmune Hydrops Fetalis | NeoReviews**. Review article summarizing pathophysiology, diagnosis, antenatal and postnatal management. Pediatrics",
+     "style": "disc"
+    },
+    {
+     "text": "**A Systematic Review of Monogenic Etiologies of Nonimmune Hydrops Fetalis**. Quinn AM, Valcarcel BN, Makhamreh MM, Al-Kouatly HB, Berger SI. Genetics in Medicine, 2021. Explores genetic causes, which are increasingly recognized. ScienceDirect",
+     "style": "disc"
+    },
+    {
+     "text": "Etiology and Outcome of Nonimmune Hydrops Fetalis in Southern China: report **of 1004 cases**. D. Meng et al., Scientific Reports, 2019. Large case series useful for epidemiologic data and outcomes. Nature",
+     "style": "disc"
+    }
+   ],
+   "id": "5.8-27"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-319-1",
+   "section": "5.8",
+   "page": 319,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-319-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 343,
+    "box": [
+     72.0,
+     72.0,
+     502.7,
+     641.8
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

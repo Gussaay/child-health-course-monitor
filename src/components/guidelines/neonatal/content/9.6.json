@@ -1,0 +1,719 @@
+{
+ "id": "9.6",
+ "title": "9.6 Central Line-Associated Bloodstream Infections (CLABSI)",
+ "pages": [
+  498,
+  504
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 498,
+   "text": "9.6 Central Line-Associated Bloodstream Infections (CLABSI)",
+   "id": "9.6-1"
+  },
+  {
+   "type": "h4",
+   "page": 498,
+   "text": "Synopsis & Key Points",
+   "id": "9.6-2"
+  },
+  {
+   "type": "ul",
+   "page": 498,
+   "items": [
+    {
+     "text": "**Prevention is Paramount:** The highest priority is adhering to evidence-based preventive bundles, particularly maximum sterile barrier precautions during insertion, hand hygiene, and daily assessment of line necessity.",
+     "style": "disc"
+    },
+    {
+     "text": "**Diagnosis Requires Rigor:** CLABSI is a laboratory-confirmed bloodstream infection (BSI) where a central line (CL) was in place at the time of onset, and the infection is not related to another site. Paired blood cultures (from the CL and a peripheral vein) are essential for accurate diagnosis.",
+     "style": "disc"
+    },
+    {
+     "text": "**Prompt Management is Critical:** Treatment involves immediate administration of empiric broad-spectrum antibiotics covering common CLABSI pathogens (especially Staphylococcus aureus), followed by tailored therapy based on culture results and a crucial decision regarding catheter removal.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-3"
+  },
+  {
+   "type": "h3",
+   "page": 498,
+   "text": "9.6.1 Definition & Epidemiology",
+   "id": "9.6-4"
+  },
+  {
+   "type": "h4",
+   "page": 498,
+   "text": "Definition",
+   "id": "9.6-5"
+  },
+  {
+   "type": "ul",
+   "page": 498,
+   "items": [
+    {
+     "text": "CLABSI is defined by the Centers for Disease Control and Prevention (CDC) as a Laboratory-Confirmed Bloodstream Infection (LCBI) in a patient who had a central line (CL) or umbilical catheter in place for more than 48 hours preceding the development of the infection, and the infection is not secondary to another site of infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Central Line (CL): An intravascular catheter that terminates at or close to the heart or in one of the great vessels (e.g., subclavian, jugular, femoral veins).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-6"
+  },
+  {
+   "type": "h4",
+   "page": 498,
+   "text": "Incidence/Prevalence Data",
+   "id": "9.6-7"
+  },
+  {
+   "type": "ul",
+   "page": 498,
+   "items": [
+    {
+     "text": "Incidence: CLABSI is a major source of healthcare-associated infections (HAIs). Rates are typically reported as the number of CLABSI cases per 1,000 catheter-days.",
+     "style": "disc"
+    },
+    {
+     "text": "Impact: CLABSI significantly increases patient morbidity, mortality (up to 25%), length of hospital stay, and healthcare costs. Rates have seen substantial reduction in high-resource settings due to targeted prevention efforts (bundles).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-8"
+  },
+  {
+   "type": "h3",
+   "page": 499,
+   "text": "9.6.2 Risk Factors / Aetiology",
+   "id": "9.6-9"
+  },
+  {
+   "type": "ul",
+   "page": 499,
+   "items": [
+    {
+     "text": "CLABSI occurs when microorganisms enter the bloodstream, usually originating from the skin insertion site or the hub/lumen of the catheter.",
+     "style": "disc"
+    },
+    {
+     "text": "Improper Insertion Technique: Failure to adhere strictly to the Maximum Sterile Barrier Precautions (MSBP) during catheter insertion (e.g., proper hand hygiene, full body drape, mask, cap, gown, gloves).",
+     "style": "disc"
+    },
+    {
+     "text": "**Prolonged Catheterization:** The risk of infection increases proportionally with the duration of catheter dwelling.",
+     "style": "disc"
+    },
+    {
+     "text": "**Site of Insertion:** The Femoral vein site has a higher colonization/infection risk than the subclavian or internal jugular sites in adults, though site preferences vary in pediatric/neonatal populations.",
+     "style": "disc"
+    },
+    {
+     "text": "**Compromised Host Immunity:** Patients in Intensive Care Units (ICUs), neonates (especially low birth weight), immunocompromised patients (e.g., malignancy, immunosuppressive therapy), and those receiving parenteral nutrition (TPN) are at high risk.",
+     "style": "disc"
+    },
+    {
+     "text": "**Frequent Access/Manipulation:** Frequent use of the central line for blood sampling, medication administration, or monitoring increases the risk of contamination via the catheter hub/lumen.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-10"
+  },
+  {
+   "type": "h3",
+   "page": 499,
+   "text": "9.6.3 Clinical Presentation (Symptoms and Signs)",
+   "id": "9.6-11"
+  },
+  {
+   "type": "p",
+   "page": 499,
+   "text": "Symptoms are often non-specific, particularly in neonates and critically ill adults.",
+   "id": "9.6-12"
+  },
+  {
+   "type": "table",
+   "page": 499,
+   "header": [
+    [
+     "**System/Presentation**"
+    ],
+    [
+     "**Symptoms**"
+    ],
+    [
+     "**Signs on Examination**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Systemic**"
+     ],
+     [
+      "**Fever** (≥38◦ C) or **Hypothermia** (≤ 36◦ C), Chills/Rigors, Lethargy, Irritability (in neonates)."
+     ],
+     [
+      "Tachycardia, Hypotension, Signs of shock (severe cases)."
+     ]
+    ],
+    [
+     [
+      "**Local Site**"
+     ],
+     [
+      "Pain, Burning, Swelling at the insertion site."
+     ],
+     [
+      "Erythema, Tenderness, Warmth, or Purulent discharge at the catheter exit site."
+     ]
+    ],
+    [
+     [
+      "**Catheter-Specific**"
+     ],
+     [
+      "Sudden dysfunction or occlusion of the central line without a mechanical cause."
+     ],
+     [
+      "**Septic Metastasis:** Evidence of infection distant from the catheter (e.g., endocarditis, osteomyelitis, septic arthritis)."
+     ]
+    ]
+   ],
+   "id": "9.6-13"
+  },
+  {
+   "type": "h3",
+   "page": 500,
+   "text": "9.6.4 Diagnosis & Workup",
+   "id": "9.6-14"
+  },
+  {
+   "type": "h4",
+   "page": 500,
+   "text": "Diagnostic Criteria",
+   "id": "9.6-15"
+  },
+  {
+   "type": "p",
+   "page": 500,
+   "text": "The gold standard for diagnosing CLABSI relies on **Differential Time to Positivity (DTP)** using paired blood cultures.",
+   "id": "9.6-16"
+  },
+  {
+   "type": "table",
+   "page": 500,
+   "header": [
+    [
+     "**Diagnostic Feature**"
+    ],
+    [
+     "**Criteria**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Confirmed CLABSI**"
+     ],
+     [
+      "**Positive blood culture** from one or more peripheral venipunctures (or from the central line, if a peripheral culture is unavailable), **AND** signs/symptoms of systemic infection, **AND** no apparent source for the BSI except the CL."
+     ]
+    ],
+    [
+     [
+      "**Differential Time to Positivity (DTP)**"
+     ],
+     [
+      "Growth of the same organism from a **CL blood sample** at least **2 hours earlier** than growth from a **peripheral blood sample**. This confirms the CL as the source."
+     ]
+    ],
+    [
+     [
+      "**Catheter Tip Culture**"
+     ],
+     [
+      "Isolation of the same pathogen from a **semi-quantitative culture** of the catheter tip (≥15 colony-forming units) **AND** a peripheral blood culture."
+     ]
+    ]
+   ],
+   "id": "9.6-17"
+  },
+  {
+   "type": "p",
+   "page": 500,
+   "text": "Labs and Imaging Algorithm",
+   "id": "9.6-18"
+  },
+  {
+   "type": "table",
+   "page": 500,
+   "header": [
+    [
+     "**Step**"
+    ],
+    [
+     "**Investigation**"
+    ],
+    [
+     "**Rationale & Interpretation**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1. **Blood Cultures (Essential)**"
+     ],
+     [
+      "Paired Blood Cultures: 1 set (aerobic & anaerobic) from the CL lumen AND 1 set from a separate peripheral venipuncture."
+     ],
+     [
+      "Allows calculation of DTP to prove the CL is the source. Peripheral culture is necessary to diagnose BSI."
+     ]
+    ],
+    [
+     [
+      "**2. Microbiological Testing**"
+     ],
+     [
+      "Gram Stain & Culture"
+     ],
+     [
+      "Identifies the causative organism and provides initial guide for empiric therapy."
+     ]
+    ],
+    [
+     [],
+     [
+      "Antimicrobial Susceptibility Testing (AST)"
+     ],
+     [
+      "Essential for tailoring definitive therapy (e.g., determining sensitivity to Vancomycin vs. other agents)."
+     ]
+    ],
+    [
+     [
+      "3. **Other Labs**"
+     ],
+     [
+      "Complete Blood Count (CBC), C-Reactive Protein (CRP), Procalcitonin (PCT)"
+     ],
+     [
+      "Assess for systemic inflammatory response (leukocytosis/leukopenia) and monitor treatment response."
+     ]
+    ],
+    [
+     [
+      "4. **Imaging**"
+     ],
+     [
+      "Chest X-Ray (CXR)"
+     ],
+     [
+      "Rule out pulmonary infiltrates (secondary source) and confirm CL tip placement (optional)."
+     ]
+    ],
+    [
+     [],
+     [
+      "Echocardiogram (TTE/TEE)"
+     ],
+     [
+      "Recommended if S. aureus is isolated (to rule out endocarditis) or if infection persists after 72 hours of appropriate therapy."
+     ]
+    ]
+   ],
+   "id": "9.6-19"
+  },
+  {
+   "type": "h3",
+   "page": 501,
+   "text": "9.6.5 Treatment Details",
+   "id": "9.6-20"
+  },
+  {
+   "type": "ul",
+   "page": 501,
+   "items": [
+    {
+     "text": "The primary goal is immediate administration of the correct antimicrobial agent and determining if the catheter must be removed.",
+     "style": "disc"
+    },
+    {
+     "text": "Initial Empiric Medications (Doses and Route)",
+     "style": "disc"
+    },
+    {
+     "text": "Initiate immediately after obtaining cultures, covering the most likely pathogens (S. aureus, Coagulase-negative Staphylococci, Gram-negatives, and Candida in specific populations).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-21"
+  },
+  {
+   "type": "table",
+   "page": 501,
+   "header": [
+    [
+     "**Pathogen Coverage**"
+    ],
+    [
+     "**Medication**"
+    ],
+    [
+     "**Route and Dosing (Adult Example)**"
+    ],
+    [
+     "**Rationale**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Gram-Positive Coverage (Covers MRSA)**"
+     ],
+     [
+      "Vancomycin"
+     ],
+     [
+      "Loading Dose (e.g., 25–30 mg/kg), then maintenance dose guided by therapeutic drug monitoring (TDM)."
+     ],
+     [
+      "Covers Methicillin-resistant S. aureus (MRSA) and CoNS, common CLABSI agents."
+     ]
+    ],
+    [
+     [
+      "**Gram-Negative Coverage (If septic/ICU/neutropenic)**"
+     ],
+     [
+      "Cefepime or Piperacillin/Tazobactam"
+     ],
+     [
+      "Standard IV dosing based on renal function."
+     ],
+     [
+      "Added if the patient is septic, critically ill, neutropenic, or if Gram-negative organisms are suspected/identified on Gram stain."
+     ]
+    ],
+    [
+     [
+      "**Fungal Coverage (If immunocompromised/TPN)**"
+     ],
+     [
+      "Echinocandin (e.g., Caspofungin)"
+     ],
+     [
+      "Standard IV dosing."
+     ],
+     [
+      "Added if the patient is severely immunocompromised, receiving TPN, or has prolonged broad-spectrum antibiotic use."
+     ]
+    ]
+   ],
+   "id": "9.6-22"
+  },
+  {
+   "type": "h3",
+   "page": 502,
+   "text": "9.6.6 Catheter Management Procedure",
+   "id": "9.6-23"
+  },
+  {
+   "type": "p",
+   "page": 502,
+   "text": "The decision to remove the catheter is the most crucial management step.",
+   "id": "9.6-24"
+  },
+  {
+   "type": "h4",
+   "page": 502,
+   "text": "Mandatory Removal:",
+   "id": "9.6-25"
+  },
+  {
+   "type": "ul",
+   "page": 502,
+   "items": [
+    {
+     "text": "CLABSI caused by S. aureus, Candida species, Pseudomonas, or Mycobacterium.",
+     "style": "disc"
+    },
+    {
+     "text": "Evidence of septic thrombosis or endocarditis.",
+     "style": "disc"
+    },
+    {
+     "text": "Evidence of local infection (pus/erythema) at the insertion site.",
+     "style": "disc"
+    },
+    {
+     "text": "Infection persists after 72 hours of appropriate IV antibiotics.",
+     "style": "disc"
+    },
+    {
+     "text": "Catheters that cannot be replaced at another site should be considered for antibiotic lock therapy only if removal is not possible.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-26"
+  },
+  {
+   "type": "h4",
+   "page": 502,
+   "text": "Optional Removal/Catheter Salvage:",
+   "id": "9.6-27"
+  },
+  {
+   "type": "ul",
+   "page": 502,
+   "items": [
+    {
+     "text": "Infections caused by Coagulase-Negative Staphylococci (CoNS) (e.g., S. epidermidis) or organisms with low virulence, provided there are no complicated features and symptoms resolve quickly with therapy.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-28"
+  },
+  {
+   "type": "h4",
+   "page": 502,
+   "text": "Duration of Therapy",
+   "id": "9.6-29"
+  },
+  {
+   "type": "ul",
+   "page": 502,
+   "items": [
+    {
+     "text": "Catheter Removed: Generally, 7–14 days of IV antibiotics from the first day of negative blood cultures.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Catheter Retained (Salvage): Minimum 10–14 days of systemic IV antibiotics, plus Antibiotic Lock Therapy (ALT) (concentrated antibiotic instilled into the catheter lumen) for 1–2 weeks.",
+     "style": "num",
+     "num": "2."
+    }
+   ],
+   "id": "9.6-30"
+  },
+  {
+   "type": "h3",
+   "page": 502,
+   "text": "9.6.7 Management Algorithm: CLABSI",
+   "id": "9.6-31"
+  },
+  {
+   "type": "p",
+   "page": 502,
+   "text": "**SUSPECTED CLABSI** (Fever, chills, or local site infection in a patient with a Central Line)",
+   "id": "9.6-32"
+  },
+  {
+   "type": "h4",
+   "page": 502,
+   "text": "Diagnostic workup",
+   "id": "9.6-33"
+  },
+  {
+   "type": "ul",
+   "page": 502,
+   "items": [
+    {
+     "text": "Obtain Paired Blood Cultures (Peripheral & Central Line).",
+     "style": "disc"
+    },
+    {
+     "text": "Obtain Cultures from potential alternative sources (Urine, Sputum, and Wound).",
+     "style": "disc"
+    },
+    {
+     "text": "Send blood for CBC, CRP, and PCT.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-34"
+  },
+  {
+   "type": "h4",
+   "page": 502,
+   "text": "Treatment initiation",
+   "id": "9.6-35"
+  },
+  {
+   "type": "ul",
+   "page": 502,
+   "items": [
+    {
+     "text": "Start Empiric IV Antibiotics (e.g., Vancomycin ± Gram-Negative Coverage).",
+     "style": "disc"
+    },
+    {
+     "text": "Check Catheter Insertion Site.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-36"
+  },
+  {
+   "type": "h4",
+   "page": 502,
+   "text": "Microbiology results available (48-72 hrs)",
+   "id": "9.6-37"
+  },
+  {
+   "type": "ul",
+   "page": 502,
+   "items": [
+    {
+     "text": "IF Confirmed CLABSI (Positive Blood Cultures/DTP ≥ 2 hrs)",
+     "style": "disc"
+    },
+    {
+     "text": "Identify Organism (Gram Stain/Culture)",
+     "style": "disc"
+    },
+    {
+     "text": "Narrow Therapy (De-escalate to definitive agent based on AST).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-38"
+  },
+  {
+   "type": "table",
+   "page": 503,
+   "header": [
+    [
+     "**Organism/Complication**"
+    ],
+    [
+     "**Action**"
+    ],
+    [
+     "**Definitive Treatment Duration**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "S. **aureus, Fungi, Pseudomonas, or Septic Shock/Endocarditis**"
+     ],
+     [
+      "REMOVE CATHETER immediately."
+     ],
+     [
+      "**14 days** (after first negative culture)"
+     ]
+    ],
+    [
+     [
+      "**CoNS (e.g., S. epidermidis) or Enterococci**"
+     ],
+     [
+      "**TRIAL SALVAGE** (If patient is stable & no endocarditis). Continue IV Abx ± Antibiotic Lock."
+     ],
+     [
+      "10–14 days total."
+     ]
+    ],
+    [
+     [
+      "**No Growth / Alternative Source Found**"
+     ],
+     [
+      "**Stop Empiric CLABSI Therapy.** Treat the documented source."
+     ],
+     [
+      "Dependent on source."
+     ]
+    ]
+   ],
+   "id": "9.6-39"
+  },
+  {
+   "type": "h4",
+   "page": 504,
+   "text": "Evidence Summary",
+   "id": "9.6-40"
+  },
+  {
+   "type": "p",
+   "page": 504,
+   "text": "Level of Evidence (GRADE) Most recommendations for CLABSI prevention and management, particularly the use of Penicillin derivatives for Gram-positive organisms, are based on high-quality evidence.",
+   "id": "9.6-41"
+  },
+  {
+   "type": "ul",
+   "page": 504,
+   "items": [
+    {
+     "text": "CLABSI Prevention Bundles (Hand hygiene, MSBP, Chlorhexidine skin prep): **High Level of Evidence (GRADE 1A)** from randomized and large-scale quasi-experimental studies demonstrating significant reduction in incidence.",
+     "style": "disc"
+    },
+    {
+     "text": "Decision to Remove Catheter (for S. aureus or Fungi): Moderate to High Level **of Evidence (GRADE B/II)** based on observational cohort studies linking early removal to improved outcomes and reduced metastatic infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Use of Vancomycin for Empiric Coverage: High Level of Evidence (GRADE 1A) due to the high prevalence of MRSA in many healthcare settings.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-42"
+  },
+  {
+   "type": "h4",
+   "page": 504,
+   "text": "Key Trial Citations",
+   "id": "9.6-43"
+  },
+  {
+   "type": "ul",
+   "page": 504,
+   "items": [
+    {
+     "text": "The Keystone Initiative/Michigan Health & Hospital Association Study **(Pronovost et al., 2006):** Landmark studies demonstrating that strict adherence to a 5-step checklist (the **CLABSI Insertion Bundle**) drastically reduced CLABSI rates in ICUs.",
+     "style": "disc"
+    },
+    {
+     "text": "**CDC/SHEA CLABSI Guidelines:** The foundation for current standard of care, detailing definitions, prevention, and management strategies.",
+     "style": "disc"
+    },
+    {
+     "text": "References & Further Reading",
+     "style": "disc"
+    },
+    {
+     "text": "**Centers for Disease Control and Prevention (CDC).** Guidelines for the Prevention of Intravascular Catheter-Related Infections. 2011 (and subsequent updates).",
+     "style": "disc"
+    },
+    {
+     "text": "**Infectious Diseases Society of America (IDSA).** Clinical Practice Guidelines for the Diagnosis and Management of Intravascular Catheter-Related Infection. Latest Revision.",
+     "style": "disc"
+    },
+    {
+     "text": "**Pronovost, P., et al.** An intervention for the prevention of bloodstream infections in intensive care units. N Engl J Med, 2006. (The Keystone Project).",
+     "style": "disc"
+    },
+    {
+     "text": "**Maki, D. G., et al.** The Centers for Disease Control and Prevention Healthcare Infection Control Practices Advisory Committee (HICPAC) Guidelines for the Prevention of Intravascular Catheter-Related Infections.",
+     "style": "disc"
+    },
+    {
+     "text": "Agency for Healthcare Research and Quality (AHRQ). CUSP Toolkit for CLABSI Prevention.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.6-44"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,335 @@
+{
+ "id": "6.6",
+ "title": "6.6 Foeto-Maternal Alloimmune Thrombocytopenia (FMAIT)",
+ "pages": [
+  355,
+  359
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 355,
+   "text": "6.6 Foeto-Maternal Alloimmune Thrombocytopenia (FMAIT)",
+   "id": "6.6-1"
+  },
+  {
+   "type": "h4",
+   "page": 355,
+   "text": "Key Points:",
+   "id": "6.6-2"
+  },
+  {
+   "type": "ul",
+   "page": 355,
+   "items": [
+    {
+     "text": "**FMAIT** is the most common cause of severe Thrombocytopenia in otherwise healthy-looking Term baby. It is the result of placental transfer of maternal immunoglobulin (**IgG**) antibodies against Foetal Platelet antigens inherited from the father.",
+     "style": "disc"
+    },
+    {
+     "text": "**FMAIT** is also known as Neonatal Alloimmune Thrombocytopenia (**NAIT**) or Foetal Neonatal Alloimmune Thrombocytopenia (**FNAIT**).",
+     "style": "disc"
+    },
+    {
+     "text": "Babies born following the first pregnancies are often severely affected and the diagnosis is usually made with the birth of the first affected infant.",
+     "style": "disc"
+    },
+    {
+     "text": "If the first baby did not have an **ICH**, the risk in the second pregnancy is much lower:",
+     "style": "disc"
+    },
+    {
+     "text": "Without antenatal treatment: ~10% risk of **ICH**.",
+     "style": "disc"
+    },
+    {
+     "text": "With antenatal treatment (e.g., **IVIG**, steroids): ~1.1% risk of **ICH**.",
+     "style": "disc"
+    },
+    {
+     "text": "The diagnosis of **FMAIT** is confirmed when parental antigen incompatibility is found with a corresponding maternal antibody.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.6-3"
+  },
+  {
+   "type": "h3",
+   "page": 355,
+   "text": "6.6.1 Presentations:",
+   "id": "6.6-4"
+  },
+  {
+   "type": "ul",
+   "page": 355,
+   "items": [
+    {
+     "text": "**FMAIT** presentations depend on the time of onset and severity of Thrombocytopenia.",
+     "style": "disc"
+    },
+    {
+     "text": "In the absence of a previously affected child, **FMAIT** is suspected antenatally when a foetal Intra Cranial Haemorrhage is seen during antenatal scans.",
+     "style": "disc"
+    },
+    {
+     "text": "The most common neonatal presentation is mild or widespread petechiae or ecchymoses at or within a few hours after birth. This may be the only clinical sign in up to 50% of babies. Haematoma at injection sites or bleeding following circumcision are the other common reported manifestations in the neonatal period.",
+     "style": "disc"
+    },
+    {
+     "text": "**FMAIT** may present with **GIT**, Pulmonary, or Intracranial haemorrhage with high mortality and long-term morbidity.",
+     "style": "disc"
+    },
+    {
+     "text": "Most of the **ICHs** occurs during intrauterine life leading to Cerebral Palsy, Cortical Blindness, Seizure as well as Learning Disability.",
+     "style": "disc"
+    },
+    {
+     "text": "Thrombocytopenia resulting from anti-**HPA-1a** immunization is usually more severe than that due to **anti-HPA-5b**, which usually produces moderate Thrombocytopenia and few clinical manifestations. However, **ICH** has been described in both.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.6-5"
+  },
+  {
+   "type": "h3",
+   "page": 356,
+   "text": "6.6.2 Diagnostic Criteria:",
+   "id": "6.6-6"
+  },
+  {
+   "type": "ul",
+   "page": 356,
+   "items": [
+    {
+     "text": "The diagnosis of **FMAIT** is confirmed when parental antigen incompatibility is found with a corresponding maternal antibody.",
+     "style": "disc"
+    },
+    {
+     "text": "\\*If the tests are not available, discuss with the laboratory sending the sample to an outside facility. Discuss with parents if the index of suspicion is very high as this will have an impact on future pregnancies.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.6-7"
+  },
+  {
+   "type": "h3",
+   "page": 356,
+   "text": "6.6.3 Practical Approach:",
+   "id": "6.6-8"
+  },
+  {
+   "type": "ul",
+   "page": 356,
+   "items": [
+    {
+     "text": "The Neonatal team should suspect **FMAIT** when a well looking baby is born with or develop petechial skin rash and Thrombocytopenia is confirmed. Other presentations include the development of an Intracranial Haemorrhage in a Term baby or Thrombocytopenia in the **CBC** obtained due to a history in a sibling with **FMAIT**.",
+     "style": "disc"
+    },
+    {
+     "text": "Review **CBC** to determine whether it is isolated Thrombocytopenia or part of a Pancytopenia.",
+     "style": "disc"
+    },
+    {
+     "text": "Send or review maternal **CBC** to exclude maternal Thrombocytopenia (Suggestive of maternal **ITP** or **SLE**).",
+     "style": "disc"
+    },
+    {
+     "text": "Review maternal history for evidence of recent or past history of **ITP.**",
+     "style": "disc"
+    },
+    {
+     "text": "Request Platelet immunological tests as follows:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Maternal Platelet alloantibodies.",
+       "style": "disc"
+      },
+      {
+       "text": "Mother, father and the neonate genotype for **HPA** antigens.",
+       "style": "disc"
+      }
+     ]
+    },
+    {
+     "text": "The Initial evaluation should include:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**CBC,** 12 hourly if the count is < 50,000 per µl and 24 hourly if ≥ 50,000-100,000 per µl.",
+       "style": "disc"
+      },
+      {
+       "text": "Cranial **USS** examination (To exclude **ICH**). This should be repeated every other day until the count is consistently ≥ 50,000 per µl. A final **CUSS** should be done prior to discharge.",
+       "style": "disc"
+      },
+      {
+       "text": "Thresholds for Platelet Transfusion are shown in **Table 1.**",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "6.6-9"
+  },
+  {
+   "type": "p",
+   "page": 357,
+   "text": "Table: (Thresholds for Platelets Transfusion in FMAIT) (Level of evidence C, D)",
+   "id": "6.6-10"
+  },
+  {
+   "type": "table",
+   "page": 357,
+   "header": [
+    [
+     "Condition of the FMAIT Baby"
+    ],
+    [
+     "Transfusion Thresholds",
+     "(Platelet Count)"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Well looking baby."
+     ],
+     [
+      "< 20,000 per µl"
+     ]
+    ],
+    [
+     [
+      "Well looking baby with bleeding (**GIT**, Macroscopic Haematuria, Ecchymosis, etc.)"
+     ],
+     []
+    ],
+    [
+     [
+      "Unwell baby."
+     ],
+     []
+    ],
+    [
+     [
+      "Deranged Clotting (INR > 1.5)."
+     ],
+     [
+      "<50,000 per µl"
+     ]
+    ],
+    [
+     [
+      "Previous sibling with **ICH.**"
+     ],
+     []
+    ],
+    [
+     [
+      "Prior to Minor Surgery"
+     ],
+     []
+    ],
+    [
+     [
+      "Major bleeding including Pulmonary Haemorrhage, Fresh **IVH** Grade 2-4, **ICH** and Subgaleal Haemorrhage."
+     ],
+     [
+      "<100,000 per µl"
+     ]
+    ],
+    [
+     [
+      "Prior to Major Surgery, Chest or Abdominal Drains."
+     ],
+     [
+      "<100,000 per µl"
+     ]
+    ]
+   ],
+   "id": "6.6-11"
+  },
+  {
+   "type": "ul",
+   "page": 357,
+   "items": [
+    {
+     "text": "Arrange immediate transfusion of Platelets as per the threshold above. Transfuse 20 ml per kg for over 30 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Give Intravenous Immunoglobulin 1 gram per kg per dose, once daily for 3 days. This is indicated only for babies who require platelet transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the **CBC** after 4-8 hours of completion of the transfusion. Repeat the Platelets transfusion if the count is below the threshold. Check **CBC** Daily till the Platelet count is ≥ 50,000 per µl in at least 2 samples separated by 24 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "**Platelet Type:** Use **HPA-1a-**negative/**HPA-5b**-negative) Platelets if available. In emergencies, the normal Platelet provided by the blood bank (Typed and matched random donor’s Platelets) may be used. Discuss with the Haematology Department the possibility of provision of **HPA-1a-**negative/**HPA-5b**-negative Platelets for possible future transfusions.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer the 1st dose of Immunoglobulin before the Platelets transfusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.6-12"
+  },
+  {
+   "type": "h3",
+   "page": 358,
+   "text": "6.6.4 Pre-discharge Planning:",
+   "id": "6.6-13"
+  },
+  {
+   "type": "ul",
+   "page": 358,
+   "items": [
+    {
+     "text": "Discuss further management with a Paediatric Haematologist if the Platelets persist < 100,000 per µl beyond the 10th day of life.",
+     "style": "disc"
+    },
+    {
+     "text": "Well looking babies may go home if the trend of the Platelets is upwards in at least 2 samples separated by 24 hours with Platelets count ≥ 50,000 per µl.",
+     "style": "disc"
+    },
+    {
+     "text": "Follow up **CBC** should be arranged as **OPD** within 1-7 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Update the parents with all the relevant information. Discuss the recurrence rates and the feasible antenatal interventions in future pregnancies. If a mother has had one child affected by **FMAIT**, the likelihood of recurrence in subsequent pregnancies is very high and is likely to be over 80%. If the first baby had an ICH, the second baby is highly likely to have one too unless the mother is treated antenatally.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.6-14"
+  },
+  {
+   "type": "h4",
+   "page": 359,
+   "text": "Reference:",
+   "id": "6.6-15"
+  },
+  {
+   "type": "ul",
+   "page": 359,
+   "items": [
+    {
+     "text": "New, H.V., et al and the British Committee for Standards in Haematology (2016), Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol, 175: 784-828. New et al PLUS Addendum August **2020** https://doi.org/10.1111/bjh.14233.",
+     "style": "disc"
+    },
+    {
+     "text": "Regan F, et al. Prenatal Management of Pregnancies at Risk of Fetal Neonatal Alloimmune Thrombocytopenia (FNAIT). Scientific Impact Paper No. 61. BJOG 2019;126: e173–185.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.6-16"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

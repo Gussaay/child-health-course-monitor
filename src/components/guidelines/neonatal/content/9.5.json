@@ -1,0 +1,538 @@
+{
+ "id": "9.5",
+ "title": "9.5 Neonatal Meningitis",
+ "pages": [
+  494,
+  497
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 494,
+   "text": "9.5 Neonatal Meningitis",
+   "id": "9.5-1"
+  },
+  {
+   "type": "h4",
+   "page": 494,
+   "text": "Synopsis:",
+   "id": "9.5-2"
+  },
+  {
+   "type": "p",
+   "page": 494,
+   "text": "Meningitis should be considered in any neonate being evaluated for sepsis or infection as most organisms implicated in neonatal sepsis and neonatal meningitis are similar.",
+   "id": "9.5-3"
+  },
+  {
+   "type": "h3",
+   "page": 494,
+   "text": "9.5.1 Causes/risk factors:",
+   "id": "9.5-4"
+  },
+  {
+   "type": "ul",
+   "page": 494,
+   "items": [
+    {
+     "text": "Gram-positive: Group B fi-haemolytic streptococcus, S. epidermidis, S.",
+     "style": "disc"
+    },
+    {
+     "text": "aureus, Listeria: In case of chorioamnionitis and difficult delivery",
+     "style": "disc"
+    },
+    {
+     "text": "Gram-negative: E. Coli, Klebsiella, Citrobacter, and Enterobacter.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-5"
+  },
+  {
+   "type": "p",
+   "page": 494,
+   "text": "In case of Open defects or with indwelling devices such as ventriculo-peritoneal (VP) shunts.",
+   "id": "9.5-6"
+  },
+  {
+   "type": "h3",
+   "page": 494,
+   "text": "9.5.2 Signs and symptoms:",
+   "id": "9.5-7"
+  },
+  {
+   "type": "ul",
+   "page": 494,
+   "items": [
+    {
+     "text": "Tachycardia, bradycardia, tachypnea, lethargy, hypotonia, irritability (Always look at trends in the observation chart over last 24 hours).",
+     "style": "disc"
+    },
+    {
+     "text": "Temperature instability.",
+     "style": "disc"
+    },
+    {
+     "text": "Altered level of consciousness.",
+     "style": "disc"
+    },
+    {
+     "text": "Hypoglycaemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Bulging/full fontanel.",
+     "style": "disc"
+    },
+    {
+     "text": "Vomiting.",
+     "style": "disc"
+    },
+    {
+     "text": "Convulsions.",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding problems.",
+     "style": "disc"
+    },
+    {
+     "text": "Apnoea (+/- desaturations).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-8"
+  },
+  {
+   "type": "h3",
+   "page": 494,
+   "text": "9.5.3 Investigations:",
+   "id": "9.5-9"
+  },
+  {
+   "type": "h4",
+   "page": 494,
+   "text": "Lumbar puncture:",
+   "id": "9.5-10"
+  },
+  {
+   "type": "ul",
+   "page": 494,
+   "items": [
+    {
+     "text": "The CSF appears cloudy and under pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Protein concentration is increased above age-appropriate normal",
+     "style": "disc"
+    },
+    {
+     "text": "Leucocyte count is increased with a predominance of polymorph nuclear leucocytes.",
+     "style": "disc"
+    },
+    {
+     "text": "Glucose concentration is low, <2/3 of blood glucose.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-11"
+  },
+  {
+   "type": "h4",
+   "page": 495,
+   "text": "Normal CSF values:",
+   "id": "9.5-12"
+  },
+  {
+   "type": "table",
+   "page": 495,
+   "header": [
+    [],
+    [
+     "**WBC Mm3**"
+    ],
+    [
+     "**Polys %**"
+    ],
+    [
+     "**Protein Gm/L**"
+    ],
+    [
+     "**CSF/blood Glucose**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Preterm <7d**"
+     ],
+     [
+      "0– 30"
+     ],
+     [
+      "28"
+     ],
+     [
+      "0.5-2.9"
+     ],
+     [
+      "At least 50% of"
+     ]
+    ],
+    [
+     [
+      "**Preterm >7d**"
+     ],
+     [
+      "2-70"
+     ],
+     [
+      "60"
+     ],
+     [
+      "0.5-2.6"
+     ],
+     [
+      "Serum glucose."
+     ]
+    ],
+    [
+     [
+      "**Term <7d**"
+     ],
+     [
+      "0-30"
+     ],
+     [
+      "66"
+     ],
+     [
+      "0.5-2.5"
+     ],
+     [
+      "Low levels"
+     ]
+    ],
+    [
+     [
+      "**Term >7d**"
+     ],
+     [
+      "0-10"
+     ],
+     [
+      "66"
+     ],
+     [
+      "0.5- 0.8"
+     ],
+     [
+      "may persist for",
+      "weeks after IVH"
+     ]
+    ]
+   ],
+   "id": "9.5-13"
+  },
+  {
+   "type": "p",
+   "page": 495,
+   "text": "Gram stain, microscopy, culture and sensitivity of CSF. Blood cultures: for microscopy, culture and sensitivity.",
+   "id": "9.5-14"
+  },
+  {
+   "type": "h3",
+   "page": 495,
+   "text": "9.5.4 Complications:",
+   "id": "9.5-15"
+  },
+  {
+   "type": "ul",
+   "page": 495,
+   "items": [
+    {
+     "text": "Cerebral oedema.",
+     "style": "disc"
+    },
+    {
+     "text": "Convulsions.",
+     "style": "disc"
+    },
+    {
+     "text": "Raised intracranial pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Hydrocephalus",
+     "style": "disc"
+    },
+    {
+     "text": "Vasculitis, with haemorrhage.",
+     "style": "disc"
+    },
+    {
+     "text": "Subdural effusions.",
+     "style": "disc"
+    },
+    {
+     "text": "Ventriculitis.",
+     "style": "disc"
+    },
+    {
+     "text": "Brain abscess.",
+     "style": "disc"
+    },
+    {
+     "text": "Ischemia and infarctions of the brain.",
+     "style": "disc"
+    },
+    {
+     "text": "SIADH.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-16"
+  },
+  {
+   "type": "h3",
+   "page": 495,
+   "text": "9.5.5 Management:",
+   "id": "9.5-17"
+  },
+  {
+   "type": "p",
+   "page": 495,
+   "text": "Non-pharmaceutical:",
+   "id": "9.5-18"
+  },
+  {
+   "type": "ul",
+   "page": 495,
+   "items": [
+    {
+     "text": "Admit to NICU, if available.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain infant temperature between 36.5-37.5°C.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-19"
+  },
+  {
+   "type": "p",
+   "page": 495,
+   "text": "**Monitor** neurological status including:",
+   "id": "9.5-20"
+  },
+  {
+   "type": "ul",
+   "page": 495,
+   "items": [
+    {
+     "text": "Pupil reaction to light and size of pupils.",
+     "style": "disc"
+    },
+    {
+     "text": "Neurological exam (reflexes and tone).",
+     "style": "disc"
+    },
+    {
+     "text": "Note any seizures.",
+     "style": "disc"
+    },
+    {
+     "text": "Head circumference (once per day during the acute illness, once per week when stable).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-21"
+  },
+  {
+   "type": "h4",
+   "page": 495,
+   "text": "Monitor Vital signs:",
+   "id": "9.5-22"
+  },
+  {
+   "type": "ul",
+   "page": 496,
+   "items": [
+    {
+     "text": "Blood glucose.",
+     "style": "disc"
+    },
+    {
+     "text": "Haematocrit.",
+     "style": "disc"
+    },
+    {
+     "text": "Fluid balance (hydration).",
+     "style": "disc"
+    },
+    {
+     "text": "Blood gases (if available).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-23"
+  },
+  {
+   "type": "h4",
+   "page": 496,
+   "text": "Ensure adequate nutrition:",
+   "id": "9.5-24"
+  },
+  {
+   "type": "ul",
+   "page": 496,
+   "items": [
+    {
+     "text": "Limit total daily fluid intake, IV and oral, do not exceed the daily requirements for age to prevent fluid overload - monitor daily weight.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-25"
+  },
+  {
+   "type": "h4",
+   "page": 496,
+   "text": "Pharmaceutical",
+   "id": "9.5-26"
+  },
+  {
+   "type": "p",
+   "page": 496,
+   "text": "**NOTE: Do not delay antibiotic treatment**. Start antibiotics immediately after lumbar Puncture. If lumbar puncture has to be delayed, start the antibiotics.",
+   "id": "9.5-27"
+  },
+  {
+   "type": "ul",
+   "page": 496,
+   "items": [
+    {
+     "text": "**Antibiotics:** choice based on culture result.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Group B-haemolytic streptococci**: Cefotaxime 50 mg/ kg bid for **14 days.**",
+       "style": "circle"
+      },
+      {
+       "text": "**Listeria monocytogenes**: Ampicillin 50 mg/ kg bid for **21 days** and gentamicin for only the **first 7 days** in a dose of 5 mg/kg.",
+       "style": "circle"
+      },
+      {
+       "text": "**Gram-negative bacteria**: Cefotaxime for 21 days.",
+       "style": "circle"
+      },
+      {
+       "text": "For patients with **no response** to empiric antibiotics after 5-7 days and a negative CSF culture, or patient’s intolerant of ampicillin and cephalosporins:",
+       "style": "circle"
+      },
+      {
+       "text": "Consider anaerobic bacteria, and treat with: Metronidazole 5-7 days.",
+       "style": "circle"
+      },
+      {
+       "text": "Methicillin resistant staphylococci, and treat with: Vancomycin, IV, for 14 days.",
+       "style": "circle"
+      },
+      {
+       "text": "Sensitive staphylococci, and treat with: Cloxacillin, IV for 14 days.",
+       "style": "circle"
+      },
+      {
+       "text": "Pseudomonas aeruginosa, and treat with: Ceftazidime, IV, for 14-21 days.",
+       "style": "circle"
+      },
+      {
+       "text": "**For fever, give: Give**. Paracetamol, orally, 10mg/kg/dose, 6-hourly when needed until fever subsides.",
+       "style": "disc"
+      },
+      {
+       "text": "**Convulsions,** see neonatal seizures.",
+       "style": "disc"
+      },
+      {
+       "text": "**Raised intracranial pressure or cerebral oedema**:",
+       "style": "disc"
+      },
+      {
+       "text": "Avoid fluid overload (monitor daily weight).",
+       "style": "circle"
+      },
+      {
+       "text": "Reduce to 2/3 of the maintenance dose IV and oral.",
+       "style": "circle"
+      },
+      {
+       "text": "Do not exceed the maintenance requirements for age.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.5-28"
+  },
+  {
+   "type": "h3",
+   "page": 496,
+   "text": "9.5.6 MANAGEMENT OF SPECIFIC CONDITIONS:",
+   "id": "9.5-29"
+  },
+  {
+   "type": "ul",
+   "page": 496,
+   "items": [
+    {
+     "text": "Blindness.",
+     "style": "disc"
+    },
+    {
+     "text": "Deafness.",
+     "style": "disc"
+    },
+    {
+     "text": "Mental retardation",
+     "style": "disc"
+    }
+   ],
+   "id": "9.5-30"
+  },
+  {
+   "type": "chart",
+   "page": 497,
+   "chart": "fig-497-1",
+   "id": "9.5-31"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-497-1",
+   "section": "9.5",
+   "page": 497,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-497-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 521,
+    "box": [
+     72.0,
+     72.0,
+     523.0,
+     744.0
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

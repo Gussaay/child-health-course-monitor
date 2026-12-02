@@ -1,0 +1,337 @@
+{
+ "id": "9.2",
+ "title": "9.2 Conjunctivitis",
+ "pages": [
+  478,
+  480
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 478,
+   "text": "9.2 Conjunctivitis",
+   "id": "9.2-1"
+  },
+  {
+   "type": "p",
+   "page": 478,
+   "text": "Conjunctivitis is a potentially blinding condition with associated systemic manifestations",
+   "id": "9.2-2"
+  },
+  {
+   "type": "h3",
+   "page": 478,
+   "text": "9.2.1 Recognition and assessment",
+   "id": "9.2-3"
+  },
+  {
+   "type": "ul",
+   "page": 478,
+   "items": [
+    {
+     "text": "Conjunctival redness",
+     "style": "disc"
+    },
+    {
+     "text": "Swelling of conjunctiva and eyelids",
+     "style": "disc"
+    },
+    {
+     "text": "Purulent or mucopurulent discharge",
+     "style": "disc"
+    },
+    {
+     "text": "Vesicles on lids or adjacent skin (herpes simplex)",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-4"
+  },
+  {
+   "type": "h3",
+   "page": 478,
+   "text": "9.2.2 Differential diagnosis",
+   "id": "9.2-5"
+  },
+  {
+   "type": "ul",
+   "page": 478,
+   "items": [
+    {
+     "text": "Sticky eye with blocked tear duct in which there is no inflammation of conjunctiva",
+     "style": "disc"
+    },
+    {
+     "text": "Congenital glaucoma in which there is corneal opacity",
+     "style": "disc"
+    },
+    {
+     "text": "Swelling of conjunctiva and eyelids as part of preseptal or orbital cellulitis",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-6"
+  },
+  {
+   "type": "h3",
+   "page": 478,
+   "text": "9.2.3 Aetiology",
+   "id": "9.2-7"
+  },
+  {
+   "type": "h4",
+   "page": 478,
+   "text": "Bacterial",
+   "id": "9.2-8"
+  },
+  {
+   "type": "ul",
+   "page": 478,
+   "items": [
+    {
+     "text": "Staphylococcus aureus",
+     "style": "disc"
+    },
+    {
+     "text": "Haemophilus influenzae",
+     "style": "disc"
+    },
+    {
+     "text": "Streptococcus pneumoniae",
+     "style": "disc"
+    },
+    {
+     "text": "Serratia spp, E. coli, Pseudomonas spp",
+     "style": "disc"
+    },
+    {
+     "text": "Neisseria gonorrhoeae – typical onset aged 0–5 days: mild inflammation with sero-sanguineous discharge to thick, purulent discharge with tense oedema of eyelids",
+     "style": "disc"
+    },
+    {
+     "text": "Chlamydia trachomatis – typical onset aged 5–14 days: mild-to-severe swelling with purulent discharge (may be blood-stained)",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-9"
+  },
+  {
+   "type": "p",
+   "page": 478,
+   "text": "Viral",
+   "id": "9.2-10"
+  },
+  {
+   "type": "ul",
+   "page": 478,
+   "items": [
+    {
+     "text": "Herpes simplex virus (HSV)",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-11"
+  },
+  {
+   "type": "h3",
+   "page": 478,
+   "text": "9.2.4 Management",
+   "id": "9.2-12"
+  },
+  {
+   "type": "ul",
+   "page": 478,
+   "items": [
+    {
+     "text": "4–6 hourly eye toilet using sodium chloride 0.9%",
+     "style": "disc"
+    },
+    {
+     "text": "Cooled, boiled tap water acceptable for home use",
+     "style": "disc"
+    },
+    {
+     "text": "Swab all for:",
+     "style": "disc"
+    },
+    {
+     "text": "Gram stain and bacterial culture and sensitivities",
+     "style": "disc"
+    },
+    {
+     "text": "If other suspicions of HSV (e.g. vesicles etc.), swab for HSV PCR",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-13"
+  },
+  {
+   "type": "ul",
+   "page": 479,
+   "items": [
+    {
+     "text": "Use dry swab/moistened with viral transport media",
+     "style": "disc"
+    },
+    {
+     "text": "Place in dry tube/pot",
+     "style": "disc"
+    },
+    {
+     "text": "Use specific nucleic acid amplification test (NAAT) swab for Chlamydia trachomatis and Neisseria",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-14"
+  },
+  {
+   "type": "h4",
+   "page": 479,
+   "text": "Gonorrhoeae (PCR diagnosis):",
+   "id": "9.2-15"
+  },
+  {
+   "type": "p",
+   "page": 479,
+   "text": "Treat both eyes with:",
+   "id": "9.2-16"
+  },
+  {
+   "type": "ul",
+   "page": 479,
+   "items": [
+    {
+     "text": "frequent eye toilet as necessary",
+     "style": "disc"
+    },
+    {
+     "text": "Staphylococcus aureus: fusidic acid 1% eye drops twice daily",
+     "style": "disc"
+    },
+    {
+     "text": "otherwise: chloramphenicol 0.5% eye drops (every 2 hr for first 48 hr, followed by 3-4 times daily)",
+     "style": "disc"
+    },
+    {
+     "text": "Presentation ≤24 hr of birth suggests gonococcal infection – inform consultant pediatrician",
+     "style": "disc"
+    },
+    {
+     "text": "If herpes suspected, begin treatment with aciclovir IV 20 mg/kg 8-hrly and aciclovir eye ointment (applied 5 times daily) while awaiting results",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-17"
+  },
+  {
+   "type": "h4",
+   "page": 479,
+   "text": "Subsequent management",
+   "id": "9.2-18"
+  },
+  {
+   "type": "ul",
+   "page": 479,
+   "items": [
+    {
+     "text": "In severe non-resolving cases",
+     "style": "disc"
+    },
+    {
+     "text": "Take throat and eye swabs for viral PCR",
+     "style": "disc"
+    },
+    {
+     "text": "If herpes suspected, look for other signs of herpetic infection",
+     "style": "disc"
+    },
+    {
+     "text": "Treat suspected herpes with aciclovir IV and topical for 14 days",
+     "style": "disc"
+    },
+    {
+     "text": "Refer to ophthalmology",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-19"
+  },
+  {
+   "type": "h4",
+   "page": 479,
+   "text": "Neisseria gonorrhoeae suspected",
+   "id": "9.2-20"
+  },
+  {
+   "type": "ul",
+   "page": 479,
+   "items": [
+    {
+     "text": "Request urgent Gram stain and culture",
+     "style": "disc"
+    },
+    {
+     "text": "Assess baby for sepsis",
+     "style": "disc"
+    },
+    {
+     "text": "Swab for PCR",
+     "style": "disc"
+    },
+    {
+     "text": "Give single dose cefotaxime 100 mg/kg IV",
+     "style": "disc"
+    },
+    {
+     "text": "Refer to ophthalmology",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-21"
+  },
+  {
+   "type": "h4",
+   "page": 479,
+   "text": "Chlamydia",
+   "id": "9.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 479,
+   "items": [
+    {
+     "text": "If result positive treat: oral erythromycin 14 days",
+     "style": "disc"
+    },
+    {
+     "text": "If maternal chlamydia treated successfully in pregnancy, baby does not require prophylactic treatment",
+     "style": "disc"
+    },
+    {
+     "text": "if unsure, swab baby’s conjunctiva using NAAT swab",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-23"
+  },
+  {
+   "type": "ul",
+   "page": 480,
+   "items": [
+    {
+     "text": "if high risk, send bacterial swab for gonococcus and HIV antibody, HBsAg and HCV antibody from mother or baby Gonococcal or chlamydia infection detected",
+     "style": "disc"
+    },
+    {
+     "text": "Refer mother and partner to genitourinary medicine for immediate treatment",
+     "style": "disc"
+    }
+   ],
+   "id": "9.2-24"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

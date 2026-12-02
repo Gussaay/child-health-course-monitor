@@ -1,0 +1,472 @@
+{
+ "id": "9.4",
+ "title": "9.4 Neonatal Sepsis Management",
+ "pages": [
+  487,
+  493
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 487,
+   "text": "9.4 Neonatal Sepsis Management",
+   "id": "9.4-1"
+  },
+  {
+   "type": "h3",
+   "page": 487,
+   "text": "Suspected sepsis:",
+   "id": "9.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 487,
+   "items": [
+    {
+     "text": "not feeding well or not able to feed at all",
+     "style": "disc"
+    },
+    {
+     "text": "movement only when stimulated or no movement at all",
+     "style": "disc"
+    },
+    {
+     "text": "high body temperature (≥ 38 °C)",
+     "style": "disc"
+    },
+    {
+     "text": "low body temperature (< 35.5 °C)",
+     "style": "disc"
+    },
+    {
+     "text": "severe chest indrawing",
+     "style": "disc"
+    },
+    {
+     "text": "convulsions",
+     "style": "disc"
+    },
+    {
+     "text": "fast breathing (≥ 60 breaths per minute) in infants aged 0–6 days",
+     "style": "disc"
+    },
+    {
+     "text": "drowsiness or unconsciousness",
+     "style": "disc"
+    },
+    {
+     "text": "grunting",
+     "style": "disc"
+    },
+    {
+     "text": "central cyanosis",
+     "style": "disc"
+    },
+    {
+     "text": "severe jaundice",
+     "style": "disc"
+    },
+    {
+     "text": "severe abdominal distention",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 487,
+   "text": "9.4.1 Management in pre hospital settings:",
+   "id": "9.4-4"
+  },
+  {
+   "type": "ul",
+   "page": 487,
+   "items": [
+    {
+     "text": "If referral is not possible :",
+     "style": "disc"
+    },
+    {
+     "text": "**Ampicilli**n intramuscular or intravenous (IM/IV) 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life for a total of at least 10 days",
+     "style": "disc"
+    },
+    {
+     "text": "Plus **Gentamicin** IM/IV 5 mg/kg once a day in the first week of life and 7.5 mg/kg once a day **a**fter the first week of life for a total of at least 10 days.",
+     "style": "disc"
+    },
+    {
+     "text": "**Alternative:** oral amoxicillin for 7 days plus gentamicin IM/IV for 7 days.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-5"
+  },
+  {
+   "type": "h4",
+   "page": 487,
+   "text": "Fast breathing as the only clinical sign of illness",
+   "id": "9.4-6"
+  },
+  {
+   "type": "p",
+   "page": 487,
+   "text": "≥ 60 breaths per minute (<7 days): ≥ 50 breaths per minute (7–59 days) Oral amoxicillin 50 mg/kg every 12 hours for at least 7 days",
+   "id": "9.4-7"
+  },
+  {
+   "type": "chart",
+   "page": 488,
+   "chart": "fig-488-1",
+   "id": "9.4-8"
+  },
+  {
+   "type": "h3",
+   "page": 488,
+   "text": "9.4.2 Management of Neonatal sepsis in hospital setting:",
+   "id": "9.4-9"
+  },
+  {
+   "type": "h4",
+   "page": 488,
+   "text": "Management:",
+   "id": "9.4-10"
+  },
+  {
+   "type": "ul",
+   "page": 488,
+   "items": [
+    {
+     "text": "Start: Ampicillin + Gentamycin for 3 days awaiting culture results",
+     "style": "disc"
+    },
+    {
+     "text": "If no growth repeat CRP/PCT:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "If negative, neutrophils not < or > and clinically stable STOP antibiotics.",
+       "style": "circle"
+      },
+      {
+       "text": "Otherwise continue **ampicillin IM/IV 50 mg/kg every 12 hours in the first week** of life **and every 8 hours after the first week of life** for a total of at **least 10 days**",
+       "style": "circle"
+      },
+      {
+       "text": "Plus **gentamicin IM/IV 5 mg/kg once a day in the first week** of life and **7.5 mg/kg once a day after the first week of life** for a total of at **least 10 days.**",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "If culture positive, continue as indicated for at least 10 days.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-11"
+  },
+  {
+   "type": "p",
+   "page": 488,
+   "text": "\\* Alternative; Third-generation cephalosporins for a total of 2–17 days, but no or trivial difference.",
+   "id": "9.4-12"
+  },
+  {
+   "type": "chart",
+   "page": 489,
+   "chart": "fig-489-1",
+   "id": "9.4-13"
+  },
+  {
+   "type": "h3",
+   "page": 490,
+   "text": "Suspected staphylococcal sepsis:",
+   "id": "9.4-14"
+  },
+  {
+   "type": "ul",
+   "page": 490,
+   "items": [
+    {
+     "text": "skin infection",
+     "style": "disc"
+    },
+    {
+     "text": "pustules",
+     "style": "disc"
+    },
+    {
+     "text": "omphalitis",
+     "style": "disc"
+    },
+    {
+     "text": "abscesses",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-15"
+  },
+  {
+   "type": "p",
+   "page": 490,
+   "text": "**Management:** cloxacillin IM/IV 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life for a total of at least 10 days plus gentamicin IM/IV 5 mg/kg once a day in the first week of life and 7.5 mg/kg once a day after the first week of life for a total of at least 10 days.",
+   "id": "9.4-16"
+  },
+  {
+   "type": "h3",
+   "page": 490,
+   "text": "Suspected meningitis:",
+   "id": "9.4-17"
+  },
+  {
+   "type": "ul",
+   "page": 490,
+   "items": [
+    {
+     "text": "drowsiness or unconsciousness",
+     "style": "disc"
+    },
+    {
+     "text": "lethargy",
+     "style": "disc"
+    },
+    {
+     "text": "convulsions",
+     "style": "disc"
+    },
+    {
+     "text": "bulging fontanelle",
+     "style": "disc"
+    },
+    {
+     "text": "irritability",
+     "style": "disc"
+    },
+    {
+     "text": "high-pitched cry",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-18"
+  },
+  {
+   "type": "p",
+   "page": 490,
+   "text": "**Managemen**t: Ampicillin IM/IV 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life for a total of at least three weeks, **Or** cefotaxime IM/IV 50 mg/kg every 12 hours in the first week of life and every 6 hours after the first week of life for a total of at least three weeks, **Or** ceftriaxone IM/IV 100 mg/kg once a day (whether starting in the first week of life or later) for a total of at least three weeks, **Plus** gentamicin IM/IV 5 mg/kg once a day in the first week of life and 7.5 mg/kg once a day after the first week of life for a total of at least three weeks.",
+   "id": "9.4-19"
+  },
+  {
+   "type": "h3",
+   "page": 490,
+   "text": "Suspected pneumonia:",
+   "id": "9.4-20"
+  },
+  {
+   "type": "ul",
+   "page": 490,
+   "items": [
+    {
+     "text": "Fast breathing (≥ 60 breaths per minute) in infants aged 0–6 days",
+     "style": "disc"
+    },
+    {
+     "text": "Fast breathing (≥ 50 breaths per minute) in infants aged 7–59 days",
+     "style": "disc"
+    },
+    {
+     "text": "Chest indrawing",
+     "style": "disc"
+    },
+    {
+     "text": "Grunting",
+     "style": "disc"
+    },
+    {
+     "text": "Central cyanosis",
+     "style": "disc"
+    },
+    {
+     "text": "Hypoxaemia",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-21"
+  },
+  {
+   "type": "p",
+   "page": 491,
+   "text": "Note: Radiological signs of pneumonia lag behind the clinical presentation, lack both sensitivity and specificity in young infants, and are often unhelpful. **Management:** ampicillin IM/IV 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life for a total of at least 7 days plus gentamicin IM/IV 5 mg/kg once a day in the first week of life and 7.5 mg/kg once a day after the first week of life for a total of at least 7 days.",
+   "id": "9.4-22"
+  },
+  {
+   "type": "h3",
+   "page": 491,
+   "text": "Suspected staphylococcal pneumonia:",
+   "id": "9.4-23"
+  },
+  {
+   "type": "p",
+   "page": 491,
+   "text": "**Addition of**: ■ Skin infection ■ Pustules ■ Omphalitis ■ Abscesses **Management**: cloxacillin IM/IV 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life for a total of at least 7 days plus gentamicin IM/IV 5 mg/kg once a day in the first week of life and 7.5 mg/kg once a day after the first week of life for a total of at least 7 days.",
+   "id": "9.4-24"
+  },
+  {
+   "type": "h3",
+   "page": 491,
+   "text": "Non-WHO antibiotic regimens:",
+   "id": "9.4-25"
+  },
+  {
+   "type": "ul",
+   "page": 491,
+   "items": [
+    {
+     "text": "Meropenum and imipenem,",
+     "style": "disc"
+    },
+    {
+     "text": "Cefoperazone and meropenum",
+     "style": "disc"
+    },
+    {
+     "text": "Amoxicillin plus clavulanic acid",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-26"
+  },
+  {
+   "type": "h4",
+   "page": 492,
+   "text": "Challenges:",
+   "id": "9.4-27"
+  },
+  {
+   "type": "ul",
+   "page": 492,
+   "items": [
+    {
+     "text": "Clinical signs can be difficult to ascertain in young infants and management requires careful clinical judgement.",
+     "style": "disc"
+    },
+    {
+     "text": "The importance of carefully managing coinfections and comorbidities including malnutrition",
+     "style": "disc"
+    },
+    {
+     "text": "The importance of counselling families about care practices including keeping the infant warm and supporting the mother to provide exclusive breastfeeding.",
+     "style": "disc"
+    },
+    {
+     "text": "The adaptation of the recommendations should consider their integration and alignment with",
+     "style": "disc"
+    },
+    {
+     "text": "other emergency response strategies, displacement and war situation, and societal needs including their values and preferences.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-28"
+  },
+  {
+   "type": "h3",
+   "page": 492,
+   "text": "Applicability issues",
+   "id": "9.4-29"
+  },
+  {
+   "type": "ul",
+   "page": 492,
+   "items": [
+    {
+     "text": "difficult access to health services and health workers, including lack of transport, geographical conditions and financial barriers;",
+     "style": "disc"
+    },
+    {
+     "text": "lack of human resources for health with the necessary expertise and skills",
+     "style": "disc"
+    },
+    {
+     "text": "lack of physical resources (e.g. equipment, supplies, medicines and nutritional supplements);",
+     "style": "disc"
+    },
+    {
+     "text": "lack of effective referral mechanisms and care pathways for families",
+     "style": "disc"
+    }
+   ],
+   "id": "9.4-30"
+  },
+  {
+   "type": "chart",
+   "page": 493,
+   "chart": "fig-493-1",
+   "id": "9.4-31"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-488-1",
+   "section": "9.4",
+   "page": 488,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-488-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 512,
+    "box": [
+     72.0,
+     72.0,
+     484.5,
+     436.0
+    ]
+   }
+  },
+  {
+   "id": "fig-489-1",
+   "section": "9.4",
+   "page": 489,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-489-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 513,
+    "box": [
+     72.0,
+     72.0,
+     523.0,
+     744.0
+    ]
+   }
+  },
+  {
+   "id": "fig-493-1",
+   "section": "9.4",
+   "page": 493,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-493-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 517,
+    "box": [
+     72.0,
+     72.0,
+     523.1,
+     748.7
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

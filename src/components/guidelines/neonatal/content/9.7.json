@@ -1,0 +1,502 @@
+{
+ "id": "9.7",
+ "title": "9.7 Neonatal Sepsis Surveillance System",
+ "pages": [
+  505,
+  512
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 505,
+   "text": "9.7 Neonatal Sepsis Surveillance System",
+   "id": "9.7-1"
+  },
+  {
+   "type": "h4",
+   "page": 505,
+   "text": "Synopsis:",
+   "id": "9.7-2"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "Hospitalized newborns are more vulnerable to healthcare-associated infections (HAIs), which are linked to higher mortality, duration of stay, and healthcare expenses, as well as the risk of neurodevelopmental impairment among survivors.",
+     "style": "disc"
+    },
+    {
+     "text": "The optimization of infection prevention and control (IPC) techniques in the neonatal intensive care unit (NICU) necessitates careful evaluation of the NICU's distinct population and environment.",
+     "style": "disc"
+    },
+    {
+     "text": "Surveillance System for the Neonatal sepsis is essential to monitor and prevent healthcare-associated infections (HAIs) and ensure implementation of antibiotic stewardship program.",
+     "style": "disc"
+    },
+    {
+     "text": "According to Sudan Federal Ministry of Health Policy, its mandatory to notify and investigate all suspected case of Neonatal Sepsis that occurs in Neonatal unit.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-3"
+  },
+  {
+   "type": "h3",
+   "page": 505,
+   "text": "9.7.1 Definition",
+   "id": "9.7-4"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "Systematically detect, report, and analyze cases of neonatal sepsis in order to guide prevention, control, and quality improved interventions to contribute in reduction of neonatal morbidity and mortality.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-5"
+  },
+  {
+   "type": "h3",
+   "page": 505,
+   "text": "9.7.2 Scope of system:",
+   "id": "9.7-6"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "This system is designed to survey sepsis (blood stream infection), among Small and sick neonates admitted to Special and Intensive Newborn Care units.",
+     "style": "disc"
+    },
+    {
+     "text": "It targeting all neonates born in hospitals and communities.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-7"
+  },
+  {
+   "type": "h3",
+   "page": 505,
+   "text": "9.7.3 Specific objectives:",
+   "id": "9.7-8"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "Monitor the incidence and prevalence of Neonatal Sepsis.",
+     "style": "disc"
+    },
+    {
+     "text": "Identify risk factors associated with Neonatal sepsis",
+     "style": "disc"
+    },
+    {
+     "text": "Detect antimicrobial sensitivity and resistance patterns.",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluate the effectiveness of IPC interventions.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide data for benchmarking and quality improvement in neonatal care.",
+     "style": "disc"
+    },
+    {
+     "text": "Facilitate timely response to outbreaks or clusters of neonatal infections.",
+     "style": "disc"
+    },
+    {
+     "text": "Facilitate informed National policy and guideline decisions.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-9"
+  },
+  {
+   "type": "h3",
+   "page": 506,
+   "text": "9.7.4 Neonatal Sepsis Standard Case definitions",
+   "id": "9.7-10"
+  },
+  {
+   "type": "h3",
+   "page": 506,
+   "text": "Suspected neonatal sepsis case",
+   "id": "9.7-11"
+  },
+  {
+   "type": "p",
+   "page": 506,
+   "text": "Any neonate has **one of the following criteria**, the neonatal sepsis **should be suspected**, and **venous blood sample should be drawn for bacterial culture** and **fill the standard**",
+   "id": "9.7-12"
+  },
+  {
+   "type": "h4",
+   "page": 506,
+   "text": "surveillance forms",
+   "id": "9.7-13"
+  },
+  {
+   "type": "ul",
+   "page": 506,
+   "items": [
+    {
+     "text": "Not feeding well or not able to feed at all",
+     "style": "disc"
+    },
+    {
+     "text": "movement only when stimulated or no movement at all",
+     "style": "disc"
+    },
+    {
+     "text": "high body temperature (≥ 38 °C)",
+     "style": "disc"
+    },
+    {
+     "text": "low body temperature (< 35.5 °C)",
+     "style": "disc"
+    },
+    {
+     "text": "severe chest indrawing",
+     "style": "disc"
+    },
+    {
+     "text": "convulsions",
+     "style": "disc"
+    },
+    {
+     "text": "fast breathing (≥ 60 breaths per minute) in infants aged 0–6 days",
+     "style": "disc"
+    },
+    {
+     "text": "drowsiness or unconsciousness",
+     "style": "disc"
+    },
+    {
+     "text": "grunting",
+     "style": "disc"
+    },
+    {
+     "text": "central cyanosis",
+     "style": "disc"
+    },
+    {
+     "text": "severe jaundice",
+     "style": "disc"
+    },
+    {
+     "text": "severe abdominal distention",
+     "style": "disc"
+    },
+    {
+     "text": "presence of maternal risk for neonatal sepsis",
+     "style": "disc",
+     "items": [
+      {
+       "text": "PROM > 18 hour and mother not received and not received intrapartum prophylactic antibiotic",
+       "style": "circle"
+      },
+      {
+       "text": "Positive GBS screening",
+       "style": "circle"
+      },
+      {
+       "text": "History of maternal fever more than 38 degree or offensive vaginal discharge",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.7-14"
+  },
+  {
+   "type": "h3",
+   "page": 506,
+   "text": "Clinical sepsis",
+   "id": "9.7-15"
+  },
+  {
+   "type": "ul",
+   "page": 506,
+   "items": [
+    {
+     "text": "Absence of positive microbiological blood and/or cerebrospinal fluid culture **plus**",
+     "style": "disc"
+    },
+    {
+     "text": "Patient has at least **TWO** of the following clinical or laboratory features of generalized infection:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "CNS manifestations: Convulsion, bulging fontanel, Irritability, lethargy, apathy.",
+       "style": "circle"
+      },
+      {
+       "text": "GIT manifestations: Refusal of feeding, feeding intolerance, abdominal distension or ileus.",
+       "style": "circle"
+      },
+      {
+       "text": "Unexplained temperature instability or fever (>38°C) or hypothermia (<36.5°C)",
+       "style": "circle"
+      },
+      {
+       "text": "Unexplained tachycardia (>160/min) or bradycardia episodes (<100/min).",
+       "style": "circle"
+      },
+      {
+       "text": "Capillary refill time of > 3 seconds or skin mottling.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.7-16"
+  },
+  {
+   "type": "ul",
+   "page": 507,
+   "items": [
+    {
+     "text": "New/more frequent episodes of apnea (>20s).",
+     "style": "circle"
+    },
+    {
+     "text": "Local infection (umbilical discharge – eye discharge).",
+     "style": "circle"
+    },
+    {
+     "text": "Platelet count of less than (100 × 10³/µL).",
+     "style": "circle"
+    },
+    {
+     "text": "WBC less than (4 × 103/µL) or more than (20 × 103/µL).",
+     "style": "circle"
+    },
+    {
+     "text": "CRP (> 10 mg/dL)",
+     "style": "circle"
+    },
+    {
+     "text": "Hyperglycemia (> 140 mg/dl) or Hypoglycaemia (< 46 mg/dl).",
+     "style": "circle"
+    }
+   ],
+   "id": "9.7-17"
+  },
+  {
+   "type": "h3",
+   "page": 507,
+   "text": "Laboratory Confirmed Neonatal Sepsis caused by a recognized pathogen",
+   "id": "9.7-18"
+  },
+  {
+   "type": "ul",
+   "page": 507,
+   "items": [
+    {
+     "text": "Recognized pathogen is recovered from a blood and/or cerebrospinal fluid culture,",
+     "style": "disc"
+    },
+    {
+     "text": "Gram-Positive Bacteria",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Staphylococcus aureus (including MRSA)",
+       "style": "circle"
+      },
+      {
+       "text": "Group B Streptococcus (GBS)",
+       "style": "circle"
+      },
+      {
+       "text": "/Streptococcus pneumonia",
+       "style": "circle"
+      },
+      {
+       "text": "Enterococcus faecalis / Enterococcus faecium (including VRE)",
+       "style": "circle"
+      },
+      {
+       "text": "Beta-hemolytic streptococci (Groups A, C, F, G)",
+       "style": "circle"
+      },
+      {
+       "text": "Listeria monocytogenes – especially in early-onset sepsis",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Gram-Negative Bacteria",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Escherichia coli – most common in early- and late-onset neonatal sepsis",
+       "style": "circle"
+      },
+      {
+       "text": "Klebsiella pneumoniae",
+       "style": "circle"
+      },
+      {
+       "text": "Enterobacter cloacae",
+       "style": "circle"
+      },
+      {
+       "text": "Pseudomonas aeruginosa",
+       "style": "circle"
+      },
+      {
+       "text": "Serratia marcescens",
+       "style": "circle"
+      },
+      {
+       "text": "Acinetobacter baumannii",
+       "style": "circle"
+      },
+      {
+       "text": "Citrobacter spp.",
+       "style": "circle"
+      },
+      {
+       "text": "Proteus spp.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.7-19"
+  },
+  {
+   "type": "h3",
+   "page": 507,
+   "text": "Laboratory Confirmed Neonatal Sepsis caused by common commensals",
+   "id": "9.7-20"
+  },
+  {
+   "type": "ul",
+   "page": 507,
+   "items": [
+    {
+     "text": "A common commensal is recovered from **TWO** blood culture and/or CSF culture specimen.",
+     "style": "disc"
+    },
+    {
+     "text": "Patient has at least **TWO of the clinical or laboratory features** of generalized infection:",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-21"
+  },
+  {
+   "type": "h3",
+   "page": 508,
+   "text": "9.7.5 Neonatal Sepsis surveillance Case reporting form",
+   "id": "9.7-22"
+  },
+  {
+   "type": "h3",
+   "page": 510,
+   "text": "9.7.6 Microbiological Culture request form",
+   "id": "9.7-23"
+  },
+  {
+   "type": "chart",
+   "page": 510,
+   "chart": "fig-510-1",
+   "id": "9.7-24"
+  },
+  {
+   "type": "h3",
+   "page": 511,
+   "text": "9.7.7 Microbiological Culture result form",
+   "id": "9.7-25"
+  },
+  {
+   "type": "chart",
+   "page": 511,
+   "chart": "fig-511-1",
+   "id": "9.7-26"
+  },
+  {
+   "type": "chart",
+   "page": 512,
+   "chart": "fig-512-1",
+   "id": "9.7-27"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-510-1",
+   "section": "9.7",
+   "page": 510,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-510-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 534,
+    "box": [
+     70.5,
+     122.3,
+     490.1,
+     680.2
+    ]
+   }
+  },
+  {
+   "id": "fig-511-1",
+   "section": "9.7",
+   "page": 511,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-511-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 535,
+    "box": [
+     72.5,
+     111.8,
+     492.1,
+     666.6
+    ]
+   }
+  },
+  {
+   "id": "fig-512-1",
+   "section": "9.7",
+   "page": 512,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-512-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 536,
+    "box": [
+     72.0,
+     72.0,
+     523.0,
+     749.0
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

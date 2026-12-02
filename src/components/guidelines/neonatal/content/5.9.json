@@ -1,0 +1,587 @@
+{
+ "id": "5.9",
+ "title": "5.9 Cholestatic Neonatal Jaundice",
+ "pages": [
+  321,
+  327
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 321,
+   "text": "5.9 Cholestatic Neonatal Jaundice",
+   "id": "5.9-1"
+  },
+  {
+   "type": "h4",
+   "page": 321,
+   "text": "Key Points:",
+   "id": "5.9-2"
+  },
+  {
+   "type": "ul",
+   "page": 321,
+   "items": [
+    {
+     "text": "Definition.",
+     "style": "disc"
+    },
+    {
+     "text": "Epidemiology.",
+     "style": "disc"
+    },
+    {
+     "text": "Pathophysiology.",
+     "style": "disc"
+    },
+    {
+     "text": "Aetiology.",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical features.",
+     "style": "disc"
+    },
+    {
+     "text": "Management.",
+     "style": "disc"
+    },
+    {
+     "text": "Complications.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-3"
+  },
+  {
+   "type": "h3",
+   "page": 321,
+   "text": "5.9.1 Definition",
+   "id": "5.9-4"
+  },
+  {
+   "type": "p",
+   "page": 321,
+   "text": "Cholestatic neonatal jaundice is defined as jaundice persisting beyond 14 days of life, characterized by an elevation of conjugated (direct) bilirubin due to impaired bile formation, secretion, or flow at the hepatocellular or intra-/extrahepatic biliary level. Biochemical criteria:",
+   "id": "5.9-5"
+  },
+  {
+   "type": "ul",
+   "page": 321,
+   "items": [
+    {
+     "text": "Conjugated bilirubin >1 mg/dL (17 µmol/L) if total serum bilirubin <5 mg/dL, OR",
+     "style": "disc"
+    },
+    {
+     "text": "Conjugated bilirubin >20% of total bilirubin if total serum bilirubin >5 mg/dL.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-6"
+  },
+  {
+   "type": "h3",
+   "page": 321,
+   "text": "5.9.2 Epidemiology",
+   "id": "5.9-7"
+  },
+  {
+   "type": "ul",
+   "page": 321,
+   "items": [
+    {
+     "text": "Occurs in ~1 in 2,500 live births.",
+     "style": "disc"
+    },
+    {
+     "text": "Accounts for ~30% of neonatal liver disease referrals.",
+     "style": "disc"
+    },
+    {
+     "text": "Early recognition is critical — especially for **biliary atresia**, where surgery (Kasai portoenterostomy) has best outcomes if performed before 6–8 weeks of age.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-8"
+  },
+  {
+   "type": "h3",
+   "page": 321,
+   "text": "5.9.3 Pathophysiology",
+   "id": "5.9-9"
+  },
+  {
+   "type": "p",
+   "page": 321,
+   "text": "Cholestasis in neonates may result from:",
+   "id": "5.9-10"
+  },
+  {
+   "type": "ul",
+   "page": 321,
+   "items": [
+    {
+     "text": "**Obstructive lesions** (extrahepatic cholestasis, e.g., biliary atresia).",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Intrahepatic cholestasis** (hepatocellular or metabolic dysfunction).",
+     "style": "num",
+     "num": "2."
+    }
+   ],
+   "id": "5.9-11"
+  },
+  {
+   "type": "p",
+   "page": 321,
+   "text": "This leads to accumulation of conjugated bilirubin, bile acids, cholesterol, and toxic metabolites → hepatocellular injury, fibrosis, malabsorption of fat and fat-soluble vitamins.",
+   "id": "5.9-12"
+  },
+  {
+   "type": "h3",
+   "page": 322,
+   "text": "5.9.4 Etiology",
+   "id": "5.9-13"
+  },
+  {
+   "type": "h4",
+   "page": 322,
+   "text": "Extrahepatic Causes",
+   "id": "5.9-14"
+  },
+  {
+   "type": "ul",
+   "page": 322,
+   "items": [
+    {
+     "text": "Biliary atresia (most common, ~25–40%).",
+     "style": "disc"
+    },
+    {
+     "text": "Choledochal cyst.",
+     "style": "disc"
+    },
+    {
+     "text": "Inspissated bile plug syndrome.",
+     "style": "disc"
+    },
+    {
+     "text": "Spontaneous perforation of bile duct.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-15"
+  },
+  {
+   "type": "h4",
+   "page": 322,
+   "text": "Intrahepatic Causes",
+   "id": "5.9-16"
+  },
+  {
+   "type": "ul",
+   "page": 322,
+   "items": [
+    {
+     "text": "Infectious: TORCH (CMV, HSV, syphilis), sepsis, urinary tract infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolic: α-1 antitrypsin deficiency, galactosemia, tyrosinemia, glycogen storage disease, Niemann-Pick, Gaucher disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Endocrine: Hypothyroidism, hypopituitarism.",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic/Idiopathic: Progressive familial intrahepatic cholestasis (PFIC), Alagille syndrome.",
+     "style": "disc"
+    },
+    {
+     "text": "Toxic/Drug-induced: TPN-associated cholestasis.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-17"
+  },
+  {
+   "type": "p",
+   "page": 322,
+   "text": "5.9.5 Clinical Features",
+   "id": "5.9-18"
+  },
+  {
+   "type": "ul",
+   "page": 322,
+   "items": [
+    {
+     "text": "Jaundice >2 weeks of age (especially conjugated).",
+     "style": "disc"
+    },
+    {
+     "text": "Dark urine (bilirubinuria, since conjugated bilirubin is water-soluble).",
+     "style": "disc"
+    },
+    {
+     "text": "Acholic (pale/grey/white) stools — hallmark of obstructive cholestasis.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Can be detected at home using stool colour cards or digital stool analysis apps, now implemented in several national screening programs.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Hepatomegaly ± splenomegaly.",
+     "style": "disc"
+    },
+    {
+     "text": "Poor weight gain, irritability, bleeding (due to vitamin K deficiency).",
+     "style": "disc"
+    },
+    {
+     "text": "Pruritus (later in infancy).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-19"
+  },
+  {
+   "type": "h3",
+   "page": 322,
+   "text": "5.9.6 Investigations",
+   "id": "5.9-20"
+  },
+  {
+   "type": "h4",
+   "page": 322,
+   "text": "Early Screening / Bedside Detection",
+   "id": "5.9-21"
+  },
+  {
+   "type": "ul",
+   "page": 322,
+   "items": [
+    {
+     "text": "Stool colour card or digital stool analysis:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Parent-completed tool for early recognition of acholic stools.",
+       "style": "circle"
+      },
+      {
+       "text": "Simple, cost-effective, non-invasive.",
+       "style": "circle"
+      },
+      {
+       "text": "Proven to reduce age at diagnosis of biliary atresia and improve surgical outcomes.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.9-22"
+  },
+  {
+   "type": "h4",
+   "page": 323,
+   "text": "Initial Laboratory Tests",
+   "id": "5.9-23"
+  },
+  {
+   "type": "ul",
+   "page": 323,
+   "items": [
+    {
+     "text": "Fractionated bilirubin: confirm conjugated hyperbilirubinemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Liver function tests: ALT, AST, alkaline phosphatase, GGT.",
+     "style": "disc"
+    },
+    {
+     "text": "Synthetic function: albumin, PT/INR.",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolic screen: galactosemia, tyrosinemia, hypothyroidism.",
+     "style": "disc"
+    },
+    {
+     "text": "Infectious screen: TORCH, blood/urine culture.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-24"
+  },
+  {
+   "type": "h4",
+   "page": 323,
+   "text": "Imaging",
+   "id": "5.9-25"
+  },
+  {
+   "type": "ul",
+   "page": 323,
+   "items": [
+    {
+     "text": "Abdominal ultrasound: assess biliary tree, choledochal cyst, gallbladder size.",
+     "style": "disc"
+    },
+    {
+     "text": "Hepatobiliary scintigraphy (HIDA scan): evaluate bile excretion.",
+     "style": "disc"
+    },
+    {
+     "text": "MRCP / ERCP (specialized cases).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-26"
+  },
+  {
+   "type": "h4",
+   "page": 323,
+   "text": "Definitive",
+   "id": "5.9-27"
+  },
+  {
+   "type": "ul",
+   "page": 323,
+   "items": [
+    {
+     "text": "Liver biopsy: distinguishes biliary atresia from neonatal hepatitis.",
+     "style": "disc"
+    },
+    {
+     "text": "Intraoperative cholangiography: gold standard for diagnosing biliary atresia.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-28"
+  },
+  {
+   "type": "h3",
+   "page": 323,
+   "text": "5.9.7 Management",
+   "id": "5.9-29"
+  },
+  {
+   "type": "ul",
+   "page": 323,
+   "items": [
+    {
+     "text": "Treat underlying cause",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Kasai portoenterostomy for biliary atresia (<8 weeks).",
+       "style": "circle"
+      },
+      {
+       "text": "Dietary modifications for galactosemia.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Supportive therapy:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Nutritional: high-calorie diet, medium-chain triglycerides (MCTs).",
+       "style": "circle"
+      },
+      {
+       "text": "Fat-soluble vitamin supplementation (A, D, E, K).",
+       "style": "circle"
+      },
+      {
+       "text": "Ursodeoxycholic acid to enhance bile flow (not in biliary atresia before surgery).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Antibiotics for infectious causes.",
+     "style": "disc"
+    },
+    {
+     "text": "Definitive therapy:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Kasai surgery for biliary atresia.",
+       "style": "circle"
+      },
+      {
+       "text": "Liver transplantation for end-stage liver disease or failed Kasai.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.9-30"
+  },
+  {
+   "type": "h3",
+   "page": 323,
+   "text": "5.9.8 Complications",
+   "id": "5.9-31"
+  },
+  {
+   "type": "ul",
+   "page": 323,
+   "items": [
+    {
+     "text": "Malnutrition and growth failure.",
+     "style": "disc"
+    },
+    {
+     "text": "Coagulopathy (vitamin K deficiency → bleeding).",
+     "style": "disc"
+    },
+    {
+     "text": "Pruritus, xanthomas (cholesterol deposition).",
+     "style": "disc"
+    },
+    {
+     "text": "Cirrhosis and portal hypertension.",
+     "style": "disc"
+    },
+    {
+     "text": "Hepatocellular carcinoma (long-term).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-32"
+  },
+  {
+   "type": "chart",
+   "page": 324,
+   "chart": "fig-324-1",
+   "id": "5.9-33"
+  },
+  {
+   "type": "chart",
+   "page": 325,
+   "chart": "fig-325-1",
+   "id": "5.9-34"
+  },
+  {
+   "type": "chart",
+   "page": 326,
+   "chart": "fig-326-1",
+   "id": "5.9-35"
+  },
+  {
+   "type": "h4",
+   "page": 327,
+   "text": "References",
+   "id": "5.9-36"
+  },
+  {
+   "type": "ul",
+   "page": 327,
+   "items": [
+    {
+     "text": "Suchy FJ, Sokol RJ, Balistreri WF. **Liver Disease in Children.** 5th ed. Cambridge: Cambridge University Press; 2021.",
+     "style": "disc"
+    },
+    {
+     "text": "Sokol RJ, Mack C, Narkewicz MR, Karrer FM. Pathogenesis and outcome of biliary atresia: current concepts. J Pediatr Gastroenterol Nutr. 2003;37(1):4–21.",
+     "style": "disc"
+    },
+    {
+     "text": "Harpavat S, Ramraj R, Finegold MJ, et al. Newborn direct/conjugated bilirubin measurements as a potential screen for biliary atresia. J Pediatr. 2016;168:134–9.e2.",
+     "style": "disc"
+    },
+    {
+     "text": "Hartley JL, Davenport M, Kelly DA. Biliary atresia. Lancet. 2009;374(9702):1704–13.",
+     "style": "disc"
+    },
+    {
+     "text": "Feldman AG, Sokol RJ. Neonatal cholestasis. NeoReviews. 2013;14(2):e63–e73.",
+     "style": "disc"
+    },
+    {
+     "text": "Nelson Textbook of Pediatrics. 21st ed. Philadelphia: Elsevier; 2020.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.9-37"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-324-1",
+   "section": "5.9",
+   "page": 324,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-324-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 348,
+    "box": [
+     72.0,
+     92.7,
+     509.2,
+     748.6
+    ]
+   }
+  },
+  {
+   "id": "fig-325-1",
+   "section": "5.9",
+   "page": 325,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-325-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 349,
+    "box": [
+     72.0,
+     72.0,
+     486.4,
+     693.6
+    ]
+   }
+  },
+  {
+   "id": "fig-326-1",
+   "section": "5.9",
+   "page": 326,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-326-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 350,
+    "box": [
+     72.0,
+     72.0,
+     474.8,
+     340.5
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

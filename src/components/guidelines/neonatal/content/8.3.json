@@ -1,0 +1,398 @@
+{
+ "id": "8.3",
+ "title": "**8.3 Acute Metabolic Disorders in Neonates**: Recognition and Diagnostic Approach",
+ "pages": [
+  463,
+  467
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 463,
+   "text": "**8.3 Acute Metabolic Disorders in Neonates**: Recognition and Diagnostic Approach",
+   "id": "8.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 463,
+   "text": "Synopsis and Key Points",
+   "id": "8.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 463,
+   "items": [
+    {
+     "text": "Maintain a high index of suspicion for IEM in any deteriorating neonate.",
+     "style": "disc"
+    },
+    {
+     "text": "Begin with basic, low‑cost tests rapidly (glucose, lactate, ammonia, ketones).",
+     "style": "disc"
+    },
+    {
+     "text": "Initiate empirical management early—timing is critical.",
+     "style": "disc"
+    },
+    {
+     "text": "Use an organized diagnostic workflow that prioritizes pattern recognition.",
+     "style": "disc"
+    },
+    {
+     "text": "Collaborate with tertiary centers and utilize newborn screening where available.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 463,
+   "text": "8.3.1 Introduction and Clinical Importance",
+   "id": "8.3-4"
+  },
+  {
+   "type": "p",
+   "page": 463,
+   "text": "Inborn errors of metabolism (IEM) are a diverse group of inherited disorders that may present in the neonatal period with life‑threatening complications. This guideline emphasizes practical clinical pattern recognition and systematic diagnostic approaches, especially in regions with high consanguinity and settings with limited access to advanced metabolic testing.",
+   "id": "8.3-5"
+  },
+  {
+   "type": "ul",
+   "page": 463,
+   "items": [
+    {
+     "text": "Symptoms of IEM often mimic common neonatal conditions such as sepsis and hypoxic‑ischemic encephalopathy, making clinical recognition challenging.",
+     "style": "disc"
+    },
+    {
+     "text": "Early diagnosis significantly improves outcomes.",
+     "style": "disc"
+    },
+    {
+     "text": "Many metabolic disorders manifest with cardiac, neurologic, or hepatic complications.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-6"
+  },
+  {
+   "type": "h4",
+   "page": 463,
+   "text": "Acute IEM disorders in the neonatal period are best categorized into",
+   "id": "8.3-7"
+  },
+  {
+   "type": "ul",
+   "page": 463,
+   "items": [
+    {
+     "text": "substrate intoxication disorders (e.g., urea cycle defects, organic acidurias and maple syrup urine disease), and",
+     "style": "disc"
+    },
+    {
+     "text": "Energy deficiency disorders (e.g., mitochondrial disease, and fatty acid oxidation disorders, FAOD).",
+     "style": "disc"
+    },
+    {
+     "text": "Glycogen storage diseases usually present after the neonatal period as natural frequent feeding masks hypoglycemia in these disorders",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-8"
+  },
+  {
+   "type": "h3",
+   "page": 463,
+   "text": "8.3.2 Clinical Recognition: When to Suspect an IEM",
+   "id": "8.3-9"
+  },
+  {
+   "type": "ul",
+   "page": 463,
+   "items": [
+    {
+     "text": "Neonatal presentations of IEM include acute decompensation (vomiting, seizures, lethargy, and coma) or more subtle signs such as feeding difficulties and jaundice.",
+     "style": "disc"
+    },
+    {
+     "text": "Red‑flags include family history of neonatal deaths, consanguinity, metabolic acidosis, hypoglycemia, hyperammonemia, unusual urine odour, and multi‑organ involvement.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-10"
+  },
+  {
+   "type": "ul",
+   "page": 464,
+   "items": [
+    {
+     "text": "Abnormal basic laboratory findings such as persistent hypoglycemia, persistent lactic acidosis, ketonuria, or non‑ketotic acidosis and elevated liver enzymes and coagulopathy should prompt further metabolic evaluation.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonates usually do not excrete ketones in the urine, presence of ketonuria should alert pediatrician to the possibility of IEM.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-11"
+  },
+  {
+   "type": "h3",
+   "page": 464,
+   "text": "8.3.3 Diagnostic Approach and Algorithmic Investigation",
+   "id": "8.3-12"
+  },
+  {
+   "type": "ul",
+   "page": 464,
+   "items": [
+    {
+     "text": "A step‑wise approach includes immediate stabilization while initiating essential laboratory tests: blood gases, glucose, ammonia, lactate, electrolytes, liver function tests, urine ketones, and reducing substances, Table 1 and 2.",
+     "style": "disc"
+    },
+    {
+     "text": "Specialized testing—including plasma amino acids, acylcarnitine profile, and urine organic acids—is recommended when available.",
+     "style": "disc"
+    },
+    {
+     "text": "Early sample collection and proper handling are critical.",
+     "style": "disc"
+    },
+    {
+     "text": "Newborn screening, where available, is a great aid to the diagnostic work up.",
+     "style": "disc"
+    },
+    {
+     "text": "Confirmatory genetic testing such as single gene, metabolic gene panel or whole exome sequencing may be needed later and non-availability of these testes should not affect the recognition and the clinical management of IEM.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-13"
+  },
+  {
+   "type": "h3",
+   "page": 464,
+   "text": "8.3.4 Practical Considerations in Resource‑Limited Settings",
+   "id": "8.3-14"
+  },
+  {
+   "type": "ul",
+   "page": 464,
+   "items": [
+    {
+     "text": "Early recognition of IEM by maintaining a high index of suspicion for IEM in any deteriorating neonate.",
+     "style": "disc"
+    },
+    {
+     "text": "The structured algorithm helps physicians balance cost, urgency, and availability of metabolic investigations.",
+     "style": "disc"
+    },
+    {
+     "text": "Critical analysis of simple bedside tests such as blood glucose, blood gas and urine ketones give insight to the possibility of IEM",
+     "style": "disc"
+    },
+    {
+     "text": "Coordination with tertiary pediatric centers is essential.",
+     "style": "disc"
+    },
+    {
+     "text": "Emphasis on early empirical management: stop protein intake, provide high‑glucose infusion, correct acidosis, and treat hyperammonemia without waiting for confirmatory testing.",
+     "style": "disc"
+    },
+    {
+     "text": "Always keep DNA blood sample for any undiagnosed patient or critically sick patient and also those with strong family history of possible genetic or metabolic disease or death attributed to these disorders. This precious blood sample can be used for genetic confirmation of the diagnosis later when facility is available.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-15"
+  },
+  {
+   "type": "ul",
+   "page": 465,
+   "items": [
+    {
+     "text": "Whole blood DNA can be stored in EDTA tube for up to 3 days in room temperature, up to a week in refrigerator, 4 C, in —20 C for weeks or several months and in —80C for 5 to 10years.",
+     "style": "disc"
+    },
+    {
+     "text": "Dried blood spot in filter paper can be stored in room temperature for 5 to 10 years which is more suitable in resource limited setting.",
+     "style": "disc"
+    },
+    {
+     "text": "During transportation of samples avoid direct heat or sun exposure or humidity.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-16"
+  },
+  {
+   "type": "h4",
+   "page": 465,
+   "text": "Conclusion and Relevance to Clinical Practice",
+   "id": "8.3-17"
+  },
+  {
+   "type": "p",
+   "page": 465,
+   "text": "The guideline highlights the importance of recognition of IEM and integrating metabolic diagnostics into neonatal services, especially in regions with high consanguinity and low resources.",
+   "id": "8.3-18"
+  },
+  {
+   "type": "h4",
+   "page": 466,
+   "text": "References",
+   "id": "8.3-19"
+  },
+  {
+   "type": "ul",
+   "page": 466,
+   "items": [
+    {
+     "text": "Mohamed S. Recognition and diagnostic approach to acute metabolic disorders in the neonatal period. Sudan J Paediatr. 2011;11(1):20-8. PMID: 27493302; PMCID: PMC4949777.",
+     "style": "disc"
+    },
+    {
+     "text": "Mohamed S. Treatment strategies for acute metabolic disorders in neonates. Sudan J Paediatr. 2011;11(2):6-13. PMID: 27493313; PMCID: PMC4949838.",
+     "style": "disc"
+    },
+    {
+     "text": "Mohamed S, Salih M. Neurometabolic disorders. 375–431. Ed: Salih M. Clinical Child Neurology, Springer Nature 2020",
+     "style": "disc"
+    },
+    {
+     "text": "AlAbdi L, Maddirevula S, Shamseldin HE, et al. Diagnostic implications of pitfalls in causal variant identification based on 4577 molecularly characterized families. Nat Commun. 2023 Aug 29;14(1):5269. doi: 10.1038/s41467-023-40909-3. PMID: 37644014; PMCID: PMC10465531.",
+     "style": "disc"
+    },
+    {
+     "text": "Saudubray J-M, Baumgartner MR, Walter JH. Inborn Metabolic Diseases: Diagnosis and Treatment. 6th ed. Springer; 2016.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.3-20"
+  },
+  {
+   "type": "h4",
+   "page": 467,
+   "text": "Appendixes",
+   "id": "8.3-21"
+  },
+  {
+   "type": "p",
+   "page": 467,
+   "text": "Table 1. First line investigations of neonates with possible IEM",
+   "id": "8.3-22"
+  },
+  {
+   "type": "table",
+   "page": 467,
+   "header": [
+    [
+     "**Full blood count**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Liver function test**"
+     ]
+    ],
+    [
+     [
+      "**Renal function test**"
+     ]
+    ],
+    [
+     [
+      "**Blood gas**"
+     ]
+    ],
+    [
+     [
+      "**Anion gap**"
+     ]
+    ],
+    [
+     [
+      "**Glucose**"
+     ]
+    ],
+    [
+     [
+      "**Lactate**"
+     ]
+    ],
+    [
+     [
+      "**Ammonia**"
+     ]
+    ],
+    [
+     [
+      "**Urine for ketones**"
+     ]
+    ],
+    [
+     [
+      "**Urine for reducing substances**"
+     ]
+    ]
+   ],
+   "id": "8.3-23"
+  },
+  {
+   "type": "p",
+   "page": 467,
+   "text": "IEM – inborn errors of metabolism.",
+   "id": "8.3-24"
+  },
+  {
+   "type": "p",
+   "page": 467,
+   "text": "Second line investigations for neonates with IEM, if available",
+   "id": "8.3-25"
+  },
+  {
+   "type": "table",
+   "page": 467,
+   "header": [
+    [
+     "**Investigation**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Serum amino acids**"
+     ]
+    ],
+    [
+     [
+      "**Acyl carnitine profile**"
+     ]
+    ],
+    [
+     [
+      "**Urine for organic acids**"
+     ]
+    ],
+    [
+     [
+      "**Beutler test (Galactose-1-phosphate uridyltransferase level) if galactosemia suspected**"
+     ]
+    ]
+   ],
+   "id": "8.3-26"
+  },
+  {
+   "type": "p",
+   "page": 467,
+   "text": "IEM – inborn errors of metabolism.",
+   "id": "8.3-27"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

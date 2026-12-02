@@ -1,0 +1,862 @@
+{
+ "id": "7.1",
+ "title": "7.1 Neonatal seizure",
+ "pages": [
+  399,
+  406
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 399,
+   "text": "7.1 Neonatal seizure",
+   "id": "7.1-1"
+  },
+  {
+   "type": "h3",
+   "page": 399,
+   "text": "7.1.1 Definition",
+   "id": "7.1-2"
+  },
+  {
+   "type": "p",
+   "page": 399,
+   "text": "Seizure is a change in neurologic function (motor, sensory, experiential, or autonomic) that is associated with an abnormal synchronous discharge of cortical neurons that takes more than 10 seconds. Seizures occur in 1–3% of term newborn babies and 10 times more in preterm babies. They can be subtle, clonic, myoclonic or tonic. Seizures in the newborn frequently signal significant brain pathology such as hypoxic ischaemic injury, infection, stroke, inborn error of metabolism, intracranial haemorrhage, drug withdrawal or brain malformation. (1,2) There is evidence that both clinical and electrographic seizures are associated with adverse neurological sequelae and an increased risk of epilepsy later in life. (3-5). Approach is summarised in this document under the following headings :History, clinical examination, seizure qualifiers & seizure recognition/ types of seizures, immediate management, seizure mimics & differential diagnosis, 1st line & 2nd line Investigations, acute management, pharmacologic management, long term management, follow up & prognosis.",
+   "id": "7.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 399,
+   "text": "7.1.2 History",
+   "id": "7.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 399,
+   "items": [
+    {
+     "text": "Maternal diseases: Prothrombotic disorders, infections, diabetes, seizures (esp. in infancy)",
+     "style": "disc"
+    },
+    {
+     "text": "Family History: Epilepsy, inborn errors of metabolism",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal drug use",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Anti-depressants – e.g. SSRIs – Fluoxetine, Citalopram",
+       "style": "circle"
+      },
+      {
+       "text": "Illicit drugs – e.g. Methadone, cocaine",
+       "style": "circle"
+      },
+      {
+       "text": "Alcohol",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Consanguinity",
+     "style": "disc"
+    },
+    {
+     "text": "Pregnancy History",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Previous miscarriages",
+       "style": "circle"
+      },
+      {
+       "text": "Pre-eclampsia",
+       "style": "circle"
+      },
+      {
+       "text": "IUGR",
+       "style": "circle"
+      },
+      {
+       "text": "Unusual fetal movements",
+       "style": "circle"
+      },
+      {
+       "text": "When first noticed, how often",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "7.1-5"
+  },
+  {
+   "type": "ul",
+   "page": 400,
+   "items": [
+    {
+     "text": "History of fetal “hiccups”",
+     "style": "circle"
+    },
+    {
+     "text": "Reduced fetal movements",
+     "style": "circle"
+    },
+    {
+     "text": "History of GBS or prolonged rupture of membranes?",
+     "style": "circle"
+    },
+    {
+     "text": "Birth History",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Fetal heart rate monitoring, cord blood gases, Apgar scores looking for signs of birth asphyxia, Mode of delivery",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Seizure history",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Age at onset, frequency",
+       "style": "circle"
+      },
+      {
+       "text": "Type of seizure – classified by predominant clinical feature",
+       "style": "circle"
+      },
+      {
+       "text": "Associated bradycardia/apnoea/cyanosis, Conscious/sleeping/unconscious",
+       "style": "circle"
+      },
+      {
+       "text": "Eye movements/position",
+       "style": "circle"
+      },
+      {
+       "text": "Condition of baby prior to seizures - Lethargy, poor feeding, vomiting, jaundice.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "7.1-6"
+  },
+  {
+   "type": "h3",
+   "page": 400,
+   "text": "7.1.3 Clinical examination",
+   "id": "7.1-7"
+  },
+  {
+   "type": "ul",
+   "page": 400,
+   "items": [
+    {
+     "text": "Any infant who has a seizure should have a thorough clinical examination performed.",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiovascular monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory rate, oxygen saturations, heart rate, blood pressure& temperature.",
+     "style": "disc"
+    },
+    {
+     "text": "General: Dysmorphic features, jaundice, pallor, OFC, unusual odour",
+     "style": "disc"
+    },
+    {
+     "text": "Skin: Rashes, birth marks, bleeding, bruising, evidence of neuro-cutaneous syndromes.",
+     "style": "disc"
+    },
+    {
+     "text": "Neurology",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Consciousness, Anterior fontanelle, Micro/macrocephaly",
+       "style": "circle"
+      },
+      {
+       "text": "Tone, reflexes, posture, movements",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Cardiovascular and Respiratory",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Murmurs including auscultating the anterior fontanelle",
+       "style": "circle"
+      },
+      {
+       "text": "AV Malformation",
+       "style": "circle"
+      },
+      {
+       "text": "Work of breathing",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Abdominal",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Masses – liver, kidney, spleen",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "It is important to carry out frequent assessments of the infant looking for changes in clinical signs that may point to the underlying cause or for deterioration in their condition.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-8"
+  },
+  {
+   "type": "h3",
+   "page": 401,
+   "text": "7.1.4 Recognition and assessment",
+   "id": "7.1-9"
+  },
+  {
+   "type": "ul",
+   "page": 401,
+   "items": [
+    {
+     "text": "Qualifiers of seizure",
+     "style": "disc"
+    },
+    {
+     "text": "Non-stimulus provoked, Rapid outward and slow inward movement, not supressed by limb pressure, altered consciousness and usually accompanied by eye movement.",
+     "style": "disc"
+    },
+    {
+     "text": "Recognized patterns of subtle seizure: -",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Eyes: staring, blinking, horizontal deviation",
+       "style": "circle"
+      },
+      {
+       "text": "Oral: mouthing, chewing, sucking, tongue thrusting, lip smacking",
+       "style": "circle"
+      },
+      {
+       "text": "Limbs: boxing, cycling, pedalling",
+       "style": "circle"
+      },
+      {
+       "text": "Autonomic: apnoea, tachycardia, unstable blood pressure",
+       "style": "circle"
+      },
+      {
+       "text": "Focal (1 extremity) or multifocal (several body parts brief movements).",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "7.1-10"
+  },
+  {
+   "type": "h4",
+   "page": 401,
+   "text": "When to anticipate subtle seizure?",
+   "id": "7.1-11"
+  },
+  {
+   "type": "ul",
+   "page": 401,
+   "items": [
+    {
+     "text": "Commonest in preterm babies due to incomplete myelination, whether due to lack of oxygen, bleeding, infection or a metabolic disturbance.",
+     "style": "disc"
+    },
+    {
+     "text": "They occur in about 50% of cases, followed by the tonic type in about 35% and the remainder are clonic being associated with focal CNS bleeds.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-12"
+  },
+  {
+   "type": "h3",
+   "page": 401,
+   "text": "7.1.5 Types of seizures",
+   "id": "7.1-13"
+  },
+  {
+   "type": "ul",
+   "page": 401,
+   "items": [
+    {
+     "text": "**Clonic seizure:** These are repetitive jerky movements of one or both body sides. They contribute to about 25% of neonatal seizure. They correlate very well with intracranial haemorrhage- stroke or IVH; but their commonest cause is HIE, followed by CNS bleeds, infections and cerebral malformations. HIE seizure occur after the 1st 10 hours of birth while seizure secondary to cerebral malformation occurs in the first few postnatal hours.",
+     "style": "disc"
+    },
+    {
+     "text": "**Tonic seizure:** This is sustained contraction usually of one extremity for more than 3 seconds. They are common in preterm secondary to lack of oxygen, IVH, infections and neurometabolic disease.",
+     "style": "disc"
+    },
+    {
+     "text": "**Myoclonic seizure:** This is different from benign myoclonus due to its repetitive frequent pattern. Commonly encountered with neurometabolic disorders and severe IVH.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-14"
+  },
+  {
+   "type": "h3",
+   "page": 402,
+   "text": "7.1.6 Immediate actions",
+   "id": "7.1-15"
+  },
+  {
+   "type": "ul",
+   "page": 402,
+   "items": [
+    {
+     "text": "Observe the ABCs of management.",
+     "style": "disc"
+    },
+    {
+     "text": "Treat focal clonic and focal tonic seizure immediately starting with parenteral Phenobarbiton. Start with 20 mg/kg loading dose and can be repeated OR give buccal/intranasal Midazolam at 0.3mg/kg OR phenytoin at 20 mg/kg over 30 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Start anticonvulsant drugs when seizures:",
+     "style": "disc"
+    },
+    {
+     "text": "prolonged: >2–3 min Or frequent: >2–3/hr",
+     "style": "disc"
+    },
+    {
+     "text": "associated with cardiorespiratory compromise (frequent apnoea and bradycardia requiring intervention)",
+     "style": "disc"
+    },
+    {
+     "text": "Treat the obvious causes and provoked seizure like meningitis and disturbance of glucose, Na, Ca, and Mg.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-16"
+  },
+  {
+   "type": "h4",
+   "page": 402,
+   "text": "Seizure Mimics",
+   "id": "7.1-17"
+  },
+  {
+   "type": "ul",
+   "page": 402,
+   "items": [
+    {
+     "text": "Jitteriness: tremulous, jerks, myoclonus, stimulus-provoked",
+     "style": "disc"
+    },
+    {
+     "text": "Benign sleep myoclonus (when going to or getting up + sparing the face).",
+     "style": "disc"
+    },
+    {
+     "text": "Motor automatisms",
+     "style": "disc"
+    },
+    {
+     "text": "Reflux/Sandifer syndrome",
+     "style": "disc"
+    },
+    {
+     "text": "Hyperekplexia",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-18"
+  },
+  {
+   "type": "h3",
+   "page": 402,
+   "text": "7.1.7 Work up for seizures",
+   "id": "7.1-19"
+  },
+  {
+   "type": "p",
+   "page": 402,
+   "text": "First line Investigations: -",
+   "id": "7.1-20"
+  },
+  {
+   "type": "ul",
+   "page": 402,
+   "items": [
+    {
+     "text": "Blood glucose",
+     "style": "disc"
+    },
+    {
+     "text": "Serum Na, K, calcium, magnesium",
+     "style": "disc"
+    },
+    {
+     "text": "FBC and coagulation",
+     "style": "disc"
+    },
+    {
+     "text": "Blood gases",
+     "style": "disc"
+    },
+    {
+     "text": "Blood culture",
+     "style": "disc"
+    },
+    {
+     "text": "CRP",
+     "style": "disc"
+    },
+    {
+     "text": "LFT",
+     "style": "disc"
+    },
+    {
+     "text": "Serum ammonia",
+     "style": "disc"
+    },
+    {
+     "text": "Work up for meningitis",
+     "style": "disc"
+    },
+    {
+     "text": "Cranial ultrasound",
+     "style": "disc"
+    },
+    {
+     "text": "EEG (to identify electrographic seizures and to monitor response to therapy – some patients may continue to have subclinical abnormal electric activity).",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-21"
+  },
+  {
+   "type": "h4",
+   "page": 403,
+   "text": "Second line Investigations: -",
+   "id": "7.1-22"
+  },
+  {
+   "type": "ul",
+   "page": 403,
+   "items": [
+    {
+     "text": "Congenital infection screen (TORCH screen)",
+     "style": "disc"
+    },
+    {
+     "text": "MRI brain scan",
+     "style": "disc"
+    },
+    {
+     "text": "Urine organic acid and blood amino acids",
+     "style": "disc"
+    },
+    {
+     "text": "If further advice required, contact metabolic team and genetics",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-23"
+  },
+  {
+   "type": "h3",
+   "page": 403,
+   "text": "7.1.8 Management",
+   "id": "7.1-24"
+  },
+  {
+   "type": "ul",
+   "page": 403,
+   "items": [
+    {
+     "text": "Airway",
+     "style": "disc"
+    },
+    {
+     "text": "Breathing",
+     "style": "disc"
+    },
+    {
+     "text": "Circulation",
+     "style": "disc"
+    },
+    {
+     "text": "Blood Glucose",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-25"
+  },
+  {
+   "type": "h4",
+   "page": 403,
+   "text": "Pharmacologic therapy",
+   "id": "7.1-26"
+  },
+  {
+   "type": "p",
+   "page": 403,
+   "text": "After the initial phase of immediate management, it may not be necessary to continue anticonvulsants in all patients.",
+   "id": "7.1-27"
+  },
+  {
+   "type": "h3",
+   "page": 403,
+   "text": "First line treatment: -",
+   "id": "7.1-28"
+  },
+  {
+   "type": "p",
+   "page": 403,
+   "text": "**Phenobarbital -** (therapeutic levels: 10 to 40 mg/mL)",
+   "id": "7.1-29"
+  },
+  {
+   "type": "ul",
+   "page": 403,
+   "items": [
+    {
+     "text": "Loading dose: 20 mg/kg intravenous (IV) in 10 minutes",
+     "style": "disc"
+    },
+    {
+     "text": "If seizures continue, additional loading doses of 5 to 10 mg/kg IV in ten minutes may be given.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance dose: 3 to 5 mg/kg/day orally (PO) or IV every 12 hours; should be started 12 to 24 hours after the loading dose.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-30"
+  },
+  {
+   "type": "h3",
+   "page": 403,
+   "text": "Second line treatment:",
+   "id": "7.1-31"
+  },
+  {
+   "type": "h4",
+   "page": 403,
+   "text": "Levetiracetam (Keppra®)",
+   "id": "7.1-32"
+  },
+  {
+   "type": "ul",
+   "page": 403,
+   "items": [
+    {
+     "text": "Loading dose: 20-40 mg/kg IV",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance dose: 5-10 mg/kg/day every 12 hours; should be started 24 hours after loading dose. Maximum 60mg/kg.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-33"
+  },
+  {
+   "type": "h4",
+   "page": 403,
+   "text": "Phenytoin",
+   "id": "7.1-34"
+  },
+  {
+   "type": "ul",
+   "page": 403,
+   "items": [
+    {
+     "text": "Loading dose: 15 to 20 mg/kg IV",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance dose: 4 to 8 mg/kg/day every 8 hours",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-35"
+  },
+  {
+   "type": "h3",
+   "page": 404,
+   "text": "Third line treatment:",
+   "id": "7.1-36"
+  },
+  {
+   "type": "h4",
+   "page": 404,
+   "text": "Benzodiazepines",
+   "id": "7.1-37"
+  },
+  {
+   "type": "ul",
+   "page": 404,
+   "items": [
+    {
+     "text": "Diazepam: 0.25-0.5 mg/kg/dose IV; infusion: 0.7-2.7 mg/h",
+     "style": "disc"
+    },
+    {
+     "text": "Lorazepam: 0.05 to 0.1 mg/kg/dose IV",
+     "style": "disc"
+    },
+    {
+     "text": "Midazolam: 0.15 mg/kg/dose IV; infusion: 0.06-0.4 mg/kg/hr",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-38"
+  },
+  {
+   "type": "h4",
+   "page": 404,
+   "text": "Lidocaine",
+   "id": "7.1-39"
+  },
+  {
+   "type": "ul",
+   "page": 404,
+   "items": [
+    {
+     "text": "Loading dose: of 2 mg/kg IV over 10 minutes",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance dose: 6mg/kg/h IV To be given after 24 hours followed by decreasing infusion rates every 12 hours of 6,4, and 2 mg/kg/hr",
+     "style": "disc"
+    },
+    {
+     "text": "keep serum lidocaine level below 9 mg/L",
+     "style": "disc"
+    },
+    {
+     "text": "to be discontinued within 48 hours to avoid cardiotoxicity",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-40"
+  },
+  {
+   "type": "h4",
+   "page": 404,
+   "text": "Pyridoxine",
+   "id": "7.1-41"
+  },
+  {
+   "type": "ul",
+   "page": 404,
+   "items": [
+    {
+     "text": "Neonates with no apparent diagnosis who have ongoing seizures despite Phenobarbital treatment should be offered a trial of Pyridoxine. Those with an apparent cause such as HIE or sepsis, should proceed to second line agents.",
+     "style": "disc"
+    },
+    {
+     "text": "Pyridoxine – dose may be given IV or orally (if tolerating feeds) – see WoS drug monographs",
+     "style": "disc"
+    },
+    {
+     "text": "Treat for a minimum of 3 days",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac monitoring-↑ risk of apnoeas",
+     "style": "disc"
+    },
+    {
+     "text": "Response may occur in hours or days",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-42"
+  },
+  {
+   "type": "h3",
+   "page": 404,
+   "text": "7.1.9 Long-term anticonvulsant management",
+   "id": "7.1-43"
+  },
+  {
+   "type": "ul",
+   "page": 404,
+   "items": [
+    {
+     "text": "Anticonvulsants can be weaned when the clinical exam and EEG indicate that the newborn is no longer having seizures for > 72 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "If a newborn is receiving more than one anticonvulsant, weaning should be in the reverse order of initiation, with phenobarbital being weaned last.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-44"
+  },
+  {
+   "type": "h3",
+   "page": 404,
+   "text": "7.1.10 Follow-up",
+   "id": "7.1-45"
+  },
+  {
+   "type": "ul",
+   "page": 404,
+   "items": [
+    {
+     "text": "Follow-up will depend on cause of seizures and response to treatment.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider: specialist follow-up for babies discharged on anticonvulsant drugs.",
+     "style": "disc"
+    },
+    {
+     "text": "Consultation and follow-up with paediatric neurologist.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-46"
+  },
+  {
+   "type": "h3",
+   "page": 405,
+   "text": "7.1.11 Prognosis",
+   "id": "7.1-47"
+  },
+  {
+   "type": "p",
+   "page": 405,
+   "text": "Useful clinical indicators for a good outcome include:",
+   "id": "7.1-48"
+  },
+  {
+   "type": "ul",
+   "page": 405,
+   "items": [
+    {
+     "text": "normal neonatal neurologic exam",
+     "style": "disc"
+    },
+    {
+     "text": "normal or mildly abnormal neonatal EEG background activity",
+     "style": "disc"
+    },
+    {
+     "text": "normal neuroimaging or abnormalities limited to extra-parenchymal injury",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-49"
+  },
+  {
+   "type": "h4",
+   "page": 406,
+   "text": "References",
+   "id": "7.1-50"
+  },
+  {
+   "type": "ul",
+   "page": 406,
+   "items": [
+    {
+     "text": "Volpe JJ. Neurology of the newborn. 5th ed. Philadelphia: Saunders Elsevier; 2008.",
+     "style": "disc"
+    },
+    {
+     "text": "Slaughter LA, Patel AD, Slaughter JL. Pharmacological Treatment of Neonatal Seizures: A Systematic Review. Journal of Child Neurology 2013 March 01;28(3):351- 364.",
+     "style": "disc"
+    },
+    {
+     "text": "Pisani, Francesco C, Caterina F, Carlo S, Lisa. Neonatal status epilepticus vs recurrent neonatal seizures: Clinical findings and outcome. Neurology 2007 December 4;69(23):2177-2185.",
+     "style": "disc"
+    },
+    {
+     "text": "Pressler RM, Mangum B. Newly emerging therapies for neonatal seizures. Seminars in Fetal and Neonatal Medicine 2013 8;18(4):216-223.",
+     "style": "disc"
+    },
+    {
+     "text": "Ronen GM, Buckley D, Penney S, Streiner DL. Long-term prognosis in children with neonatal seizures: A population-based study. Neurology 2007 November 6;69(19):1816-1822.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-51"
+  },
+  {
+   "type": "p",
+   "page": 406,
+   "text": "Further Reading",
+   "id": "7.1-52"
+  },
+  {
+   "type": "ul",
+   "page": 406,
+   "items": [
+    {
+     "text": "Rao LM, Marcuccilli CJ. Seizures in the Preterm Neonate. NeoReviews 2017;18;e52.",
+     "style": "disc"
+    },
+    {
+     "text": "Abend NS, Jensen FE, Inder TE, Volpe JJ. Chapter 12: Neonatal Seizures. In: Volple JJ (and six others), editors. Volpe’s Neurology of the",
+     "style": "disc"
+    },
+    {
+     "text": "Newborn. Sixth ed. Philadelphia, PA; Elsevier; 2018. p. 275-318.",
+     "style": "disc"
+    },
+    {
+     "text": "Sansevere AJ, Bergin AM. Chapter 56: Neonatal Seizures. In: Eichenwald E, Hansen AR, Martin CR, Stark AR, editors. Cloherty and Stark’s Manual of Neonatal Care. Eight ed. Philadelphia, PA; Wolters Kluwer; 2017. p. 812- 28.",
+     "style": "disc"
+    },
+    {
+     "text": "Scher MS. Chapter 62: Seizures in Neonates. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff and Martin’s Neonatal-Perinatal",
+     "style": "disc"
+    },
+    {
+     "text": "Medicine: Diseases of the Fetus and Infant. 10th ed. Philadelphia, PA; Elsevier Saunders; 2015. p. 927-48.",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization. Guidelines on Neonatal Seizures. World Health Organization. Geneva, Switzerland; 2011. p. 21–36.",
+     "style": "disc"
+    },
+    {
+     "text": "Pressler RM. Neonatal seizures. Available at: https://www.epilepsysociety.org.uk/sites/default/files/attachments/",
+     "style": "disc"
+    },
+    {
+     "text": "Chapter06Pressler2015.pdf.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.1-53"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

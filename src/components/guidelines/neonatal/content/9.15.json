@@ -1,0 +1,322 @@
+{
+ "id": "9.15",
+ "title": "9.15 Dengue Fever in Neonates",
+ "pages": [
+  546,
+  548
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 546,
+   "text": "9.15 Dengue Fever in Neonates",
+   "id": "9.15-1"
+  },
+  {
+   "type": "h4",
+   "page": 546,
+   "text": "Synopsis & Key points:",
+   "id": "9.15-2"
+  },
+  {
+   "type": "ul",
+   "page": 546,
+   "items": [
+    {
+     "text": "Dengue fever poses a significant burden on public healthcare systems in developing countries. Dengue fever is viral disease, transmitted by the bite of the female Aedes aegypti mosquito, it is the most common mosquito-borne viral infection worldwide.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal dengue fever (within the first 28 days of life) can either be congenital or acquired after birth. It should be suspected during dengue epidemic or in regions where dengue is endemic in Sudan. Congenital dengue should be suspected in neonates born to mothers with dengue infection during late pregnancy, labor, or shortly before delivery. The severity and timing of neonatal illness depend on the interval between maternal fever and delivery, increases by immune immaturity, insufficient maternal antibody transfer and high maternal viremia at delivery.",
+     "style": "disc"
+    },
+    {
+     "text": "Consequences of maternal dengue infection in early pregnancy may cause spontaneous abortion or congenital anomalies (e.g., neural tube defects). Later lead to premature labor, low birth weight and increase perinatal mortality & morbidity.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-3"
+  },
+  {
+   "type": "h3",
+   "page": 546,
+   "text": "9.15.1 Clinical Presentation:",
+   "id": "9.15-4"
+  },
+  {
+   "type": "ul",
+   "page": 546,
+   "items": [
+    {
+     "text": "Onset: Day 3–10 of life (median ~4 days) in congenital any time in postnatal infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Spectrum: Asymptomatic → severe dengue/shock.",
+     "style": "disc"
+    },
+    {
+     "text": "Symptoms: Fever, irritability, lethargy, poor feeding, vomiting, diarrhea.",
+     "style": "disc"
+    },
+    {
+     "text": "Signs: Rash (erythematous maculopapular, petechiae).",
+     "style": "disc"
+    },
+    {
+     "text": "Bleeding (umbilical stump, GI).",
+     "style": "disc"
+    },
+    {
+     "text": "Hepatomegaly (>2 cm), jaundice.",
+     "style": "disc"
+    },
+    {
+     "text": "Shock, respiratory distress, DIC, intracranial hemorrhage, convulsion.",
+     "style": "disc"
+    },
+    {
+     "text": "Thrombocytopenia, elevated liver enzymes.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-5"
+  },
+  {
+   "type": "h3",
+   "page": 546,
+   "text": "9.15.2 Differentials:",
+   "id": "9.15-6"
+  },
+  {
+   "type": "ul",
+   "page": 546,
+   "items": [
+    {
+     "text": "Neonatal sepsis, TORCHS, malaria, chikungunya, hemorrhagic disease of the newborn.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-7"
+  },
+  {
+   "type": "h3",
+   "page": 546,
+   "text": "9.15.3 Diagnosis & Workup:",
+   "id": "9.15-8"
+  },
+  {
+   "type": "p",
+   "page": 546,
+   "text": "When to test: Febrile neonate during epidemic or in endemic region ± maternal dengue history. Labs:",
+   "id": "9.15-9"
+  },
+  {
+   "type": "ul",
+   "page": 547,
+   "items": [
+    {
+     "text": "CBC: Thrombocytopenia (<100,000), leukopenia/normal WBC, rising hematocrit.",
+     "style": "disc"
+    },
+    {
+     "text": "LFT: ↑ transaminases, hypoalbuminemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Coagulation: Prolonged PT/aPTT.",
+     "style": "disc"
+    },
+    {
+     "text": "CRP/procalcitonin: Often normal. Blood culture: typically, negative.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-10"
+  },
+  {
+   "type": "p",
+   "page": 547,
+   "text": "Virology:",
+   "id": "9.15-11"
+  },
+  {
+   "type": "ul",
+   "page": 547,
+   "items": [
+    {
+     "text": "NS1 antigen: Positive from day 1 of fever.",
+     "style": "disc"
+    },
+    {
+     "text": "IgM: Appears day 3–5.",
+     "style": "disc"
+    },
+    {
+     "text": "IgG: May reflect maternal antibody.",
+     "style": "disc"
+    },
+    {
+     "text": "RT-PCR: Gold standard (first 5 days).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-12"
+  },
+  {
+   "type": "p",
+   "page": 547,
+   "text": "Imaging:",
+   "id": "9.15-13"
+  },
+  {
+   "type": "ul",
+   "page": 547,
+   "items": [
+    {
+     "text": "Ultrasound: Ascites, pleural effusion (plasma leakage).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-14"
+  },
+  {
+   "type": "h3",
+   "page": 547,
+   "text": "9.15.4 Treatment & Management:",
+   "id": "9.15-15"
+  },
+  {
+   "type": "ul",
+   "page": 547,
+   "items": [
+    {
+     "text": "General Measures: Early suspicion, mosquito protection (bed nets).",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain hydration, feeding, urine output, and normothermia.",
+     "style": "disc"
+    },
+    {
+     "text": "Supportive Care (Mainstay)",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-16"
+  },
+  {
+   "type": "h4",
+   "page": 547,
+   "text": "Mild dengue (no warning signs):",
+   "id": "9.15-17"
+  },
+  {
+   "type": "ul",
+   "page": 547,
+   "items": [
+    {
+     "text": "Breastfeeding, daily monitoring, outpatient follow-up.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-18"
+  },
+  {
+   "type": "h4",
+   "page": 547,
+   "text": "With warning signs (vomiting, lethargy, decreased feeding):",
+   "id": "9.15-19"
+  },
+  {
+   "type": "ul",
+   "page": 547,
+   "items": [
+    {
+     "text": "Admit, IV fluids, strict monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Initial: 5–7 ml/kg/hr crystalloids for 1–2 hr → titrate 3–5 ml/kg/hr.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe dengue / shock: Prepare for refer to level 2 or 3 NICU",
+     "style": "disc"
+    },
+    {
+     "text": "Start fluid bolus (10 ml/kg crystalloids over 1 hr).",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat ×1 if shock persists → escalate to colloid.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfusions: Platelets :< 20,000/mm³ with bleeding. <10,000/mm³ without bleeding.",
+     "style": "disc"
+    },
+    {
+     "text": "PRBCs: For acute bleeding with shock.",
+     "style": "disc"
+    },
+    {
+     "text": "Hourly vitals, hematocrit, urine output.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid fluid overload (risk: pulmonary edema, ascites).",
+     "style": "disc"
+    },
+    {
+     "text": "Paracetamol: 10–15 mg/kg/dose q6h (max 60 mg/kg/da",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-20"
+  },
+  {
+   "type": "h4",
+   "page": 547,
+   "text": "Adjuncts:",
+   "id": "9.15-21"
+  },
+  {
+   "type": "ul",
+   "page": 547,
+   "items": [
+    {
+     "text": "Oxygen therapy, phototherapy (if jaundice), temperature control.",
+     "style": "disc"
+    },
+    {
+     "text": "NICU for severe cases (shock, DIC, multi-organ failure).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.15-22"
+  },
+  {
+   "type": "p",
+   "page": 548,
+   "text": "**Follow-Up:** Monitor affected neonates for up to at least 18 months, ensuring early detection and intervention of any neurological complications and developmental delays.",
+   "id": "9.15-23"
+  },
+  {
+   "type": "h4",
+   "page": 548,
+   "text": "References:",
+   "id": "9.15-24"
+  },
+  {
+   "type": "p",
+   "page": 548,
+   "text": "WHO dengue guidelines (2009, 2023 update) adapted for neonatal physiology.",
+   "id": "9.15-25"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

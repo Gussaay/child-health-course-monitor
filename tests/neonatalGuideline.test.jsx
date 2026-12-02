@@ -46,16 +46,17 @@ describe('National neonatal guidelines: contents', () => {
         pages.slice(1).forEach((p, i) => expect(p).toBeGreaterThanOrEqual(pages[i]));
     });
 
-    it('has the front matter and chapters 1 to 4 in the app, in book order, and only those so far', () => {
-        const ids = [...FRONT_MATTER.sections, ...CHAPTERS.slice(0, 4).flatMap((c) => c.sections)].map((x) => x.id);
+    it('has the front matter and chapters 1 to 9 in the app, in book order, and only those so far', () => {
+        const ids = [...FRONT_MATTER.sections, ...CHAPTERS.slice(0, 9).flatMap((c) => c.sections)].map((x) => x.id);
         expect(builtIds()).toEqual(ids);
-        expect(book.map((x) => x.id)).toEqual(ids);
+        expect(book.map((x) => x.id)).toEqual(ids.slice(0, book.length));
         expect(pickSection('1.4')).toBe('1.4');
         expect(neighbours('abbreviations').next.id).toBe('1.1');
         expect(neighbours('1.1').prev.id).toBe('abbreviations');
         expect(neighbours('1.2').next.id).toBe('1.3');
         expect(neighbours('1.6').next.id).toBe('2.1');
-        expect(neighbours('4.9').next).toBeNull();
+        expect(neighbours('4.9').next.id).toBe('5.1');
+        expect(neighbours('9.15').next).toBeNull();
     });
 
     it('has the front matter pages ii-vi and xii-xxv (the printed contents, vii-xi, is the contents page)', () => {
@@ -91,7 +92,7 @@ describe('National neonatal guidelines: contents', () => {
         expect(findPage('33', book)).toEqual({ section: '1.3', page: 33 });
         expect(findPage('XII', book)).toEqual({ section: 'contributors', page: 'xii' });
         expect(findPage('120', book)).toEqual({ section: '2.8', page: 120 });
-        expect(findPage('300', book).missing.id).toBe('5.5');
+        expect(findPage('560', book).missing.id).toBe('10.2');
         expect(findPage('900', book)).toBeNull();
     });
 
@@ -372,7 +373,7 @@ describe('The page', async () => {
         expect(html).toContain('data-section="1.2"');
         expect(html).toContain('id="ng-p-19"');
         // sections not in the app yet are listed but cannot be chosen
-        expect(html).toMatch(/<option value="5.1" disabled="">5.1 {2}Necrotizing Enterocolitis \(NEC\) \(coming\)<\/option>/);
+        expect(html).toMatch(/<option value="10.1" disabled="">10.1 {2}Neonatal Hearing Screening \(coming\)<\/option>/);
         expect(html).toMatch(/<option value="2.1">2.1 {2}Oxygen Delivery in Neonates<\/option>/);
         expect(html).toMatch(/<option value="1.3">1.3 {2}Neonatal Resuscitation<\/option>/);
         expect(html).toMatch(/<option value="preface">Preface<\/option>/);

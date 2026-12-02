@@ -15,9 +15,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build_sections import SECTIONS, OFFSET, OUT, pdf_range, page_label  # noqa: E402
 from extract import table_regions, fix_glyphs  # noqa: E402
+from typed_pages import TYPED  # noqa: E402
+
+
+def letters(text):
+    """The letters and digits of a text, sorted: for pages typed by hand (the PDF keeps Arabic reversed)."""
+    t = unicodedata.normalize('NFKC', text)
+    t = re.sub('[\u064B-\u065F\u0670\u0640]', '', t)          # Arabic diacritics and tatweel
+    return sorted(ch for ch in t if ch.isalnum())
 
 PUA = re.compile('[\U000F0000-\U0010FFFF-]')
-MARK = ('•', 'o', '▪', '●', '⁃', '◦', '', '➢', '', '✓', '')
+MARK = ('•', 'o', '▪', '●', '⁃', '◦', '', '➢', '', '✓', '', '▶')
 
 
 def pdf_lines(pdf, page):
@@ -78,7 +86,7 @@ def words_of_page(pdf, plumber, page, areas=()):
 
 def split(text):
     text = re.sub(r'\{\{img:[^}]*\}\}', ' ', text)            # a picture in a table cell has no text
-    return [w for w in unicodedata.normalize('NFKC', text.replace('**', '')).split() if w not in ('•',)]
+    return [w for w in unicodedata.normalize('NFKC', text.replace('**', '').replace('\\*', '*')).split() if w not in ('•',)]
 
 
 def areas_of(sec):
@@ -97,6 +105,15 @@ def areas_of(sec):
     return out
 
 
+def blk_text(b):
+    if b['type'] == 'ul':
+        out = []
+        def walk(its):
+            for it in its: out.append(it['text']); walk(it.get('items', []))
+        walk(b['items']); return ' '.join(out)
+    return b.get('text', '')
+
+
 def built_words(sec):
     flow, tables = [], []
     def items(its):
@@ -104,6 +121,7 @@ def built_words(sec):
             if it.get('num'): flow.append(it['num'])
             flow.extend(split(it['text'])); items(it.get('items', []))
     for b in sec['blocks']:
+        if b.get('typed'): continue
         if b['type'] == 'ul': items(b['items'])
         elif b['type'] == 'table' and not b.get('region'):
             tables.append((b['page'], collections.Counter(w for c in [*b['header'], *(x for r in b['rows'] for x in r)] for line in c for w in split(line))))
@@ -127,7 +145,19 @@ if __name__ == '__main__':
         a, ptables, pareas = [], [], {}
         lo, hi = pdf_range(sid)
         areas = areas_of(sec)
+        typed_bad = 0
         for pp in range(lo, hi + 1):
+            if pp in TYPED:
+                raw = subprocess.run(['pdftotext', '-f', str(pp), '-l', str(pp), pdf, '-'], capture_output=True, text=True).stdout
+                raw = '\n'.join(l for l in raw.splitlines() if 'Sudan National Neonatal Guidelines' not in l and not re.fullmatch(r'\s*\d+\s*', l) and 'Chapter (' not in l)
+                raw = re.sub('[\u200e\u200f\u202a-\u202e\u2066-\u2069]', '', raw)   # direction marks
+                raw = re.sub(rf'(?m)^\s*{page_label(pp)}\s*$', '', raw)
+                mine = ' '.join(blk_text(x) for x in sec['blocks'] if x.get('typed') and x['page'] == page_label(pp))
+                a_l, b_l = collections.Counter(letters(raw)), collections.Counter(letters(mine))
+                miss, extra = +(a_l - b_l), +(b_l - a_l)
+                print(f'   typed page p.{page_label(pp)}: {sum(a_l.values())} PDF letters, ' + ('same letters' if not miss and not extra else f'missing {dict(miss)} extra {dict(extra)}'))
+                typed_bad += bool(miss or extra)
+                continue
             f, t, ar = words_of_page(pdf, plumber, pp, [(box, key) for p2, box, key, _ in areas if p2 == pp])
             a += f; ptables += [(page_label(pp), c) for c in t]; pareas.update(ar)
         # the section's own documented corrections (build_sections.py) apply to the PDF side too
@@ -140,6 +170,8 @@ if __name__ == '__main__':
         # words that differ only in spacing ("90 %" / "90%", "SpO 2" / "SpO2") are the same text:
         # within each difference, the letters on both sides must be the same, in the same order
         ops = [op for op in ops if ''.join(a[op[1]:op[2]]) != ''.join(b[op[3]:op[4]])]
+        # a lone dash the PDF sets at the start of a wrapped line, read there as a list mark
+        ops = [op for op in ops if not (op[0] == 'insert' and b[op[3]:op[4]] == ['-'])]
         if ops:   # a difference may also be split across neighbouring operations: compare the whole stream
             ca, cb = ''.join(a), ''.join(b)
             if ca == cb: ops = []
@@ -150,7 +182,7 @@ if __name__ == '__main__':
         print(f'{sid}: text {len(a)} PDF words / {len(b)} built, {len(diffs)} differences; tables {len(ptables)} PDF / {len(btables)} built')
         for op, i1, i2, j1, j2 in diffs:
             print(f'   {op:7} PDF: {" ".join(a[max(0,i1-3):i2+3])!r}\n           app: {" ".join(b[max(0,j1-3):j2+3])!r}')
-        bad += len(diffs) + (len(ptables) != len(btables))
+        bad += len(diffs) + (len(ptables) != len(btables)) + typed_bad
         def same_letters(pc, bc):
             return sorted(''.join(w * n for w, n in pc.items())) == sorted(''.join(w * n for w, n in bc.items()))
         for _, _, key, bc in areas:

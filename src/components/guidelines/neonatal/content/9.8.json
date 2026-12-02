@@ -1,0 +1,450 @@
+{
+ "id": "9.8",
+ "title": "9.8 Antimicrobial Stewardship and the role of clinical pharmacist in NICUs",
+ "pages": [
+  513,
+  518
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 513,
+   "text": "9.8 Antimicrobial Stewardship and the role of clinical pharmacist in NICUs",
+   "id": "9.8-1"
+  },
+  {
+   "type": "h4",
+   "page": 513,
+   "text": "Executive Summary",
+   "id": "9.8-2"
+  },
+  {
+   "type": "ul",
+   "page": 513,
+   "items": [
+    {
+     "text": "Antimicrobial resistance (AMR) is a global health threat that increases by inappropriate and overuse of antimicrobials.",
+     "style": "disc"
+    },
+    {
+     "text": "Due to their rapid growth, physiological changes, and clinical heterogeneity, neonates are becoming the most vulnerable to infections. Antimicrobials are the most commonly prescribed drugs in the NICUs and are often used inappropriately [1].",
+     "style": "disc"
+    },
+    {
+     "text": "Prolonged administration of broad-spectrum antibiotics in NICUs increases the risk of Candida colonization and invasive infection, necrotizing enterocolitis, late-onset neonatal sepsis, and death [2]. Additionally, the colonization of the newborns with these pathogens makes them the potential source of nosocomial outbreaks [3].",
+     "style": "disc"
+    },
+    {
+     "text": "Thus, antimicrobials prescribing in NICUs particularly differs from other settings due to the diagnostic and pharmacokinetic challenges. Differences in pharmacological treatments are numerous when comparing neonates to pediatrics and adults [4].",
+     "style": "disc"
+    },
+    {
+     "text": "The lack of neonates’ specific formulations dictates the use of diluted doses for the majority of drugs used to treat newborns. Dose variations significantly contribute to the risk of medication errors in this population [5].",
+     "style": "disc"
+    },
+    {
+     "text": "For all the above reasons, the rational use of antimicrobials in NICUs is imperative. This could be achieved by antimicrobial stewardship (AMS) program implementation in every NICU.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-3"
+  },
+  {
+   "type": "h3",
+   "page": 513,
+   "text": "9.8.1 Antimicrobial Stewardship Definition:",
+   "id": "9.8-4"
+  },
+  {
+   "type": "p",
+   "page": 513,
+   "text": "The coordinated interventions to appropriately prescribe and administer the most pathogen specific narrow spectrum antimicrobial regimen, in the correct doses, for the appropriate duration and continually evaluate prescriber and administration compliance",
+   "id": "9.8-5"
+  },
+  {
+   "type": "h3",
+   "page": 513,
+   "text": "9.8.2 Importance of NAMS",
+   "id": "9.8-6"
+  },
+  {
+   "type": "p",
+   "page": 513,
+   "text": "Neonates are sensitive population, and highly vulnerable to both infection and adverse effects of antimicrobials, thus an interdisciplinary, evidence-based approach to antibiotic use essential.",
+   "id": "9.8-7"
+  },
+  {
+   "type": "h3",
+   "page": 514,
+   "text": "9.8.3 Goal of NAMS",
+   "id": "9.8-8"
+  },
+  {
+   "type": "p",
+   "page": 514,
+   "text": "Optimizing antimicrobial prescribing habits to improve patient outcomes, to reduce antimicrobial resistance, and reduce hospital costs.",
+   "id": "9.8-9"
+  },
+  {
+   "type": "h3",
+   "page": 514,
+   "text": "9.8.4 Challenges of NAMS",
+   "id": "9.8-10"
+  },
+  {
+   "type": "ul",
+   "page": 514,
+   "items": [
+    {
+     "text": "Non-specific disease presentations",
+     "style": "disc"
+    },
+    {
+     "text": "limited evidence for definitive treatment durations in many pediatric infections",
+     "style": "disc"
+    },
+    {
+     "text": "fewer pediatric-trained infectious disease physicians",
+     "style": "disc"
+    },
+    {
+     "text": "applicability of intensive laboratory obtainment, collection, and interpretation",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-11"
+  },
+  {
+   "type": "h3",
+   "page": 514,
+   "text": "9.8.5 Characteristics and particularities of antimicrobial prescribing in NICUs",
+   "id": "9.8-12"
+  },
+  {
+   "type": "h3",
+   "page": 514,
+   "text": "Diagnostic and Pharmacokinetics challenges:",
+   "id": "9.8-13"
+  },
+  {
+   "type": "h4",
+   "page": 514,
+   "text": "Diagnostic Challenges:",
+   "id": "9.8-14"
+  },
+  {
+   "type": "ul",
+   "page": 514,
+   "items": [
+    {
+     "text": "Early diagnosis of infection is challenging because clinical presentations of infection are nonspecific and difficult to differentiate from those of non-infectious etiologies.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal sepsis can present with non-specific symptoms and signs, which may also be due to non-infectious causes (such as apnea, congenital heart disease, gastroesophageal reflux disease).",
+     "style": "disc"
+    },
+    {
+     "text": "Absence of findings from the physical examination of the newborn does not exclude the infection.",
+     "style": "disc"
+    },
+    {
+     "text": "There are no laboratory tests to confirm or exclude with certainty a potential bacteremia in its early stages.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-15"
+  },
+  {
+   "type": "h4",
+   "page": 514,
+   "text": "Pharmacokinetics challenges",
+   "id": "9.8-16"
+  },
+  {
+   "type": "ul",
+   "page": 514,
+   "items": [
+    {
+     "text": "Due to their rapid physiological changes, complex pharmacotherapy, and lack of neonatal- specific formulations; infants at NICUs being a particularly vulnerable to dose errors challenges.",
+     "style": "disc"
+    },
+    {
+     "text": "Majority of drugs used to treat newborns are either not licensed for this age group or used off-label, therefor dose dilution is the routine practice",
+     "style": "disc"
+    },
+    {
+     "text": "Dose variations significantly contribute to the risk of medication errors in neonates.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-17"
+  },
+  {
+   "type": "h4",
+   "page": 515,
+   "text": "Antimicrobial choices",
+   "id": "9.8-18"
+  },
+  {
+   "type": "ul",
+   "page": 515,
+   "items": [
+    {
+     "text": "Restrictive policies dictate that antimicrobial therapy should be with narrow spectrum antimicrobials wherever possible and only used when significant infection is likely.",
+     "style": "disc"
+    },
+    {
+     "text": "Although, in times of laboratory services’ absence, broad-spectrum antimicrobials should be held in reserve for empirical use.",
+     "style": "disc"
+    },
+    {
+     "text": "Consideration should also be given to therapeutic options such as optimizing antibiotic doses, changing antibiotic regimens or removing indwelling catheters.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-19"
+  },
+  {
+   "type": "h4",
+   "page": 515,
+   "text": "Monitoring response to antibiotic therapy",
+   "id": "9.8-20"
+  },
+  {
+   "type": "ul",
+   "page": 515,
+   "items": [
+    {
+     "text": "Therapeutic drug monitoring optimizing antibiotic exposure to reduce treatment failure and toxicity.",
+     "style": "disc"
+    },
+    {
+     "text": "Biomarker‐based strategies may be a powerful tool to quantify and monitor antibiotic treatment response, and to reduce variation in treatment response between patients.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-21"
+  },
+  {
+   "type": "h4",
+   "page": 515,
+   "text": "Length of treatment",
+   "id": "9.8-22"
+  },
+  {
+   "type": "ul",
+   "page": 515,
+   "items": [
+    {
+     "text": "There are no definitive randomized controlled trials of the best antibiotic regimens for the newborn or their optimal duration.",
+     "style": "disc"
+    },
+    {
+     "text": "Antibiotic therapy should be stopped after 36–48 h if cultures are negative and there are no further signs of infection.",
+     "style": "disc"
+    },
+    {
+     "text": "It is very unlikely that a culture becomes positive after more than 48 h in an asymptomatic baby is of clinical significance.",
+     "style": "disc"
+    },
+    {
+     "text": "Once a relevant isolate has been obtained, treatment should be adapted appropriately to ensure an effective treatment.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-23"
+  },
+  {
+   "type": "h4",
+   "page": 515,
+   "text": "The role of infection prevention",
+   "id": "9.8-24"
+  },
+  {
+   "type": "ul",
+   "page": 515,
+   "items": [
+    {
+     "text": "The embedding of high-quality infection control practices complements antibiotic stewardship by reducing the burden of infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Gram-negative infections are more common when there is poor hand hygiene, overcrowding with inadequate spacing between cots, and inadequate cleaning of equipment.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-25"
+  },
+  {
+   "type": "h3",
+   "page": 516,
+   "text": "9.8.6 Key Practice Strategies for Antibiotic Prescribing in Neonates settings",
+   "id": "9.8-26"
+  },
+  {
+   "type": "chart",
+   "page": 516,
+   "chart": "fig-516-1",
+   "id": "9.8-27"
+  },
+  {
+   "type": "h3",
+   "page": 517,
+   "text": "9.8.7 NAMS stewardship team",
+   "id": "9.8-28"
+  },
+  {
+   "type": "ul",
+   "page": 517,
+   "items": [
+    {
+     "text": "NAMS Program is a collaborative one.",
+     "style": "disc"
+    },
+    {
+     "text": "The ideal neonatal antimicrobial stewardship team consists of:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "neonatal nurses and medical practitioners working together with infectious disease physicians,",
+       "style": "circle"
+      },
+      {
+       "text": "clinical pharmacists with infectious diseases expertise,",
+       "style": "circle"
+      },
+      {
+       "text": "Clinical microbiologists and designated members of the infection control team.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "For institutions with fewer resources, a pharmacist or motivated neonatologist ‘physician champion’ can lead NAMS efforts.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-29"
+  },
+  {
+   "type": "h3",
+   "page": 517,
+   "text": "9.8.8 Clinical pharmacist role in NAMS",
+   "id": "9.8-30"
+  },
+  {
+   "type": "ul",
+   "page": 517,
+   "items": [
+    {
+     "text": "Pharmacist role has evolved over several decades from the traditional product- oriented role to a patient-centered one.",
+     "style": "disc"
+    },
+    {
+     "text": "The new approach addresses all possible pharmaceutical care interventions in the context of a fully integrated multidisciplinary plan of care.",
+     "style": "disc"
+    },
+    {
+     "text": "The most effective pharmaceutical care is achieved when pharmacists become part of the clinical team caring for patients.",
+     "style": "disc"
+    },
+    {
+     "text": "In these teams, clinical pharmacists can play a pivotal role with their pharmacotherapy expertise and knowledge of antimicrobials to curb drug-related problems",
+     "style": "disc"
+    },
+    {
+     "text": "Antimicrobials’ number, treatment days, and the length of stay decrease in health settings operating AMS with clinical pharmacists",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical pharmacist in the NICU pays attention to medicines’ selection, formula dilution, dose calculations, and guideline development as well as preventing medication errors’ occurrence and hence, reducing drug-related problems.",
+     "style": "disc"
+    },
+    {
+     "text": "Pharmacist stewardship curbed overall antibiotic use, costs, and duration in NICUs, leading to savings.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-31"
+  },
+  {
+   "type": "h4",
+   "page": 518,
+   "text": "References:",
+   "id": "9.8-32"
+  },
+  {
+   "type": "ul",
+   "page": 518,
+   "items": [
+    {
+     "text": "Tzialla C, Borghesi A, Serra G, Stronati M, Corsello G. Antimi crobial therapy in neonatal intensive care unit. Ital J Pediatr 2015; 41: 27.",
+     "style": "disc"
+    },
+    {
+     "text": "Tripathi N, Cotten CM, Smith PB. Antibiotic use and misuse in the neonatal intensive care unit. Clin perinatol 2012; 39(1): 61-8.",
+     "style": "disc"
+    },
+    {
+     "text": "Gupta A, Della-Latta P, Todd B, et al. Outbreak of extended spectrum beta-lactamase-producing Klebsiella pneumoniae in a neonatal intensive care unit linked to artificial nails. Infect Control Hosp Epidemiol 2004; 25(3): 210-5.",
+     "style": "disc"
+    },
+    {
+     "text": "Krzyzaniak N, Bajorek B. Medication safety in neonatal care: A review of medication errors among neonates. Therapeutic Advances in Drug Safety. 2016;7(3):102-119.",
+     "style": "disc"
+    },
+    {
+     "text": "Grissinger M. Medication errors affecting pediatric patients: Unique challenges for this special population. Pennsylvania Patient Safety Advisory. 2015;12(3):96-102.",
+     "style": "disc"
+    },
+    {
+     "text": "Aravanan Anbu Chakkarapani, Alison Bedford Russell. Antibiotic stewardship in the neonatal intensive care unit. Paediatrics and Child Health Volume 29, Issue 6, June 2019, Pages 269-273",
+     "style": "disc"
+    },
+    {
+     "text": "Keely Hammond, Justin Chen, Karen Doucette, Stephanie Smith, Dima Kabbani, Cecilia Lau, Serena Bains, Jackson J Stewart, Karen G Fong, 117. How Does Antimicrobial Stewardship Provider Role Affect Prospective Audit and Feedback Acceptance by the Attending Physician? Open Forum Infectious Diseases, Volume 8, Issue Supplement_1, November 2021, Pages S172–S173,",
+     "style": "disc"
+    },
+    {
+     "text": "Suh, Y.; Ah, Y.-M.; Chun, H.-J.; Lee, S.-M.; Kim, H.-s.; Gu, H.-J.; Kim, A.-J.; Chung,",
+     "style": "disc"
+    },
+    {
+     "text": "J.-E.; Cho, Y.; Lee, Y.-H.; et al. Potential Impact of the Involvement of Clinical Pharmacists in Antimicrobial Stewardship Programs on the Incidence of Antimicrobial- Related Adverse Events in Hospitalized Patients: A Multicenter Retrospective",
+     "style": "disc"
+    },
+    {
+     "text": "Study. Antibiotics **2021**, 10, 853. https://doi.org/10.3390/antibiotics10070853",
+     "style": "disc"
+    }
+   ],
+   "id": "9.8-33"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-516-1",
+   "section": "9.8",
+   "page": 516,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-516-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 540,
+    "box": [
+     78.2,
+     102.5,
+     557.2,
+     755.1
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,589 @@
+{
+ "id": "6.2",
+ "title": "6.2 Blood Transfusion for Anaemia",
+ "pages": [
+  335,
+  342
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 335,
+   "text": "6.2 Blood Transfusion for Anaemia",
+   "id": "6.2-1"
+  },
+  {
+   "type": "h4",
+   "page": 335,
+   "text": "KEY POINTS",
+   "id": "6.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 335,
+   "items": [
+    {
+     "text": "Blood Transfusion thresholds vary depending on the clinical circumstances, symptoms related to anaemia, chronological age, acuity of blood loss and respiratory status.",
+     "style": "disc"
+    },
+    {
+     "text": "Signs of symptomatic chronic anemia in the neonate may include increased resting heart rate, poor or slow feeding, poor weight gain, lethargy, increased O2 desaturation episodes, escalating need for increased respiratory support, and unexplained metabolic acidosis.",
+     "style": "disc"
+    },
+    {
+     "text": "The newborn blood transfusion should be with **CMV** negative blood. However, Leucocyte depleted Blood (< 5x106 per unit) significantly reduce the risk of **CMV** transmission.",
+     "style": "disc"
+    },
+    {
+     "text": "Ideally the transfused blood should be < 7 days old but up to 35 days is acceptable.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfuse red cells for large volume before the end of Day 5 following donation (**1C**).",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 335,
+   "text": "6.2.1 The specifications for Neonatal Packed RBC for top up transfusion are:",
+   "id": "6.2-4"
+  },
+  {
+   "type": "ul",
+   "page": 335,
+   "items": [
+    {
+     "text": "Hematocrit 0.5–0.7.",
+     "style": "disc"
+    },
+    {
+     "text": "In **SAG-M** anticoagulant/additive solution (approximately 20 ml residual plasma).",
+     "style": "disc"
+    },
+    {
+     "text": "The blood should be ideally less than 7 days old and must be less than 35 days old. However, this is reduced to 14 days if irradiated.",
+     "style": "disc"
+    },
+    {
+     "text": "The blood should be Group **O** or **ABO**-compatible with baby and mother, and **RhD**- Negative (or **RhD** compatible with the baby).",
+     "style": "disc"
+    },
+    {
+     "text": "The blood is **CMV** Sero-negative.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-5"
+  },
+  {
+   "type": "h3",
+   "page": 335,
+   "text": "6.2.2 Management of Acute Blood Loss:",
+   "id": "6.2-6"
+  },
+  {
+   "type": "ul",
+   "page": 335,
+   "items": [
+    {
+     "text": "Blood transfusion in acute blood loss is indicated in the following scenarios:",
+     "style": "num",
+     "num": "1.",
+     "items": [
+      {
+       "text": "Estimated blood loss > 15 ml per kg.",
+       "style": "disc"
+      },
+      {
+       "text": "Estimated blood loss ≥10 – 15 ml per kg with persistent Metabolic Acidosis.",
+       "style": "disc"
+      },
+      {
+       "text": "Ongoing significant haemorrhage or haemolysis (During Surgery, **RH** incompatibility Haemolytic Anaemia etc.).",
+       "style": "disc"
+      }
+     ]
+    },
+    {
+     "text": "Non ventilated Babies with a Haemoglobin > 10 gm per dl, during the first week of life, are usually capable of adequate oxygen delivery.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Blood transfusion is likely to improve **O2** availability in babies with respiratory insufficiency. It is advisable to keep the haemoglobin > 12 gm per dl, in babies requiring respiratory support in the first week of life. This includes mechanical support, air flow or oxygen. The threshold for older babies (older than one week) with respiratory insufficiency is 10 gm per dl.",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "6.2-7"
+  },
+  {
+   "type": "h3",
+   "page": 336,
+   "text": "6.2.3 Steps of Blood Transfusion in Acute Blood Loss:",
+   "id": "6.2-8"
+  },
+  {
+   "type": "ul",
+   "page": 336,
+   "items": [
+    {
+     "text": "Keep the baby on a continuous Oxygen saturation monitor. Check the blood pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange urgent **CBC** whenever possible before starting the transfusion. However, the transfusion may start without waiting for the results in emergency situations.",
+     "style": "disc"
+    },
+    {
+     "text": "Take a sample for baby blood grouping and Newborn Bloodspot prior to emergency transfusion if not done previously.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure the Resuscitation Equipment and Drugs are by the baby’s side.",
+     "style": "disc"
+    },
+    {
+     "text": "Use **O**-negative **Packed RBCs** in emergencies without cross matching. Check if a blood bag is available in the delivery room or theatre.",
+     "style": "disc"
+    },
+    {
+     "text": "Use **O**-negative whole blood as a last resort, if **O**-negative packed **RBCs** are not available.",
+     "style": "disc"
+    },
+    {
+     "text": "The total blood infused per episode should not exceed 20 ml per kg of packed **RBC**.",
+     "style": "disc"
+    },
+    {
+     "text": "Plan the transfusion in 10 ml per kg aliquots. Assess the need for further 5-10 ml per kg after the completion of the first aliquot. Each aliquot should be given over 5-30 minutes depending on the clinical condition of the baby.",
+     "style": "disc"
+    },
+    {
+     "text": "The second aliquot should be given within 5-30 minutes of the completion of the first one if the baby clinical condition dictates. However, if the baby clinical condition improves it could be given after 1-2 hours and over 30-60 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Faster transfusion times and larger blood volumes may be necessary in major acute bleeding (≥ 30 ml per kg of estimated loss), or ongoing haemorrhage.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-9"
+  },
+  {
+   "type": "h3",
+   "page": 337,
+   "text": "6.2.4 Management of Neonatal Top-Up Transfusions",
+   "id": "6.2-10"
+  },
+  {
+   "type": "ul",
+   "page": 337,
+   "items": [
+    {
+     "text": "The suggested thresholds for transfusion in preterm babies are detailed in **Table 1**:",
+     "style": "num",
+     "num": "1."
+    }
+   ],
+   "id": "6.2-11"
+  },
+  {
+   "type": "table",
+   "page": 337,
+   "header": [
+    [
+     "Table 1: \\*Thresholds"
+    ],
+    [
+     "for Neonatal Top-up Transfusions"
+    ],
+    []
+   ],
+   "rows": [
+    [
+     [
+      "Age in Days"
+     ],
+     [
+      "Ventilated, \\*NIV or added oxygen"
+     ],
+     [
+      "No Respiratory Support & Off oxygen"
+     ]
+    ],
+    [
+     [],
+     [
+      "Transfusion Threshold"
+     ],
+     []
+    ],
+    [
+     [
+      "0 - 7 days"
+     ],
+     [
+      "≤ 12 Gram per dl."
+     ],
+     [
+      "≤ 10 Gram per dl."
+     ]
+    ],
+    [
+     [
+      "8 - 14 days"
+     ],
+     [
+      "≤ 10 Gram per dl."
+     ],
+     [
+      "≤ 7.5 Gram per dl."
+     ]
+    ],
+    [
+     [
+      "≥ 15 days"
+     ],
+     [
+      "≤ 10 Gram per dl."
+     ],
+     [
+      "\\*\\*\\*≤ 7.5 Gram per dl."
+     ]
+    ],
+    [
+     [
+      "Surgery at any age"
+     ],
+     [
+      "Aim to keep the haemoglobin > 12 Gram"
+     ],
+     [
+      "per dl."
+     ]
+    ],
+    [
+     [
+      "**\\*** The Clinical situation haemolysis, slow to babies with haemolytic **\\*\\*NIV**: Non-Invasive \\*\\*\\* Consider lowering response and adequate (Level of evidence"
+     ],
+     [
+      "may necessitate transfusion at a weight gain, high oxygen requirement etc. anaemia.",
+      "Ventilation: **CPAP** and **HFNC**.",
+      "the threshold to ≤ 7.0 Gram per dl. in weight gain.",
+      "C, D)"
+     ],
+     [
+      "higher level: e.g. evidence of rapid The above thresholds do not apply babies with adequate reticulocyte"
+     ]
+    ]
+   ],
+   "id": "6.2-12"
+  },
+  {
+   "type": "h3",
+   "page": 337,
+   "text": "6.2.5 Steps of Top up Blood Transfusion:",
+   "id": "6.2-13"
+  },
+  {
+   "type": "ul",
+   "page": 337,
+   "items": [
+    {
+     "text": "Send samples from the mother and baby for **ABO** and **RhD** grouping, antibody screen on maternal sample, and a direct antiglobulin test (**DAT**) on the baby sample. Check with the laboratory in advance, if a maternal blood sample is required.",
+     "style": "disc"
+    },
+    {
+     "text": "Inform the parents and obtain informed consent as per the Hospital Policy.",
+     "style": "disc"
+    },
+    {
+     "text": "Order 15 ml of **Packed RBC** per kg per transfusion. Use Volumes of 20 ml per kg for severe chronic anaemia (Haemoglobin ≤ 6 g/dl.) Avoid the use of volumes > 20 ml per kg.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange the top up transfusion during the normal morning duty hours as opposed to “out of Hours”.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-14"
+  },
+  {
+   "type": "h3",
+   "page": 338,
+   "text": "6.2.6 Preparations before Top Up Transfusion:",
+   "id": "6.2-15"
+  },
+  {
+   "type": "ul",
+   "page": 338,
+   "items": [
+    {
+     "text": "Arrange **CBC**, Reticulocyte count, Creatinine, Sodium, Potassium, Bilirubin and Calcium prior to the transfusion. (No need if done within the previous 48 hours).",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare the Resuscitation Equipment and Drugs.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide the parents with parent’s information leaflet about blood transfusion. Discuss reasons behind transfusion with parents.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the informed consent. Inform the parent about the time of transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Insert or ensure two **IV** lines are patent. Check both lines one hour before transfusion. The blood must be administered within 4 hours of removal from the fridge.",
+     "style": "disc"
+    },
+    {
+     "text": "Keep the baby fast for one hour pre-transfusion. (This is optional as some neonatologist link feeding to blood transfusion associated with **NEC**).",
+     "style": "disc"
+    },
+    {
+     "text": "Start intravenous fluids if kept nil by mouth.",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare the blood transfusion set. Make sure the filter is at least 180 micron.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure blood is available in **NICU** 30 minutes before transfusion planned time. Keep blood bag at room temperature during this 30 minutes. Small-volume transfusions (10- 20 mL/kg slowly over 3–4 hours) does not need further warming in stable normothermic, babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Use blood warmer for unstable hypothermic babies and consider it in all preterm babies less than 32 weeks. Alternative warming methods are acceptable in low resources setting. This includes immersing the entire blood bag in warm water (Temperature around 40-450 C.) for 10-20 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Blood warming is generally unnecessary if the blood is administered to the baby under a radiant warmer or inside the incubator. Ensure the adequate length of the tubing is within the incubator or lying beside the baby under the radiant warmer. Avoid the tubing being too close to the radiant warmer to lessen the risk of haemolysis.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the vital signs 60, 30, 00 minutes prior to transfusion. Include Blood Pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Two registered nurses must check the blood bag against the baby identification band.",
+     "style": "disc"
+    },
+    {
+     "text": "If the blood group of the blood unit is **not (O),** make sure it is exactly matching the baby blood **ABO** and **Rhesus** group.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the blood bag label for collection date to determine the age of blood.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the blood bag visually for abnormalities.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid administering blood through percutaneous long lines (**PICC**). You may administer through peripheral venous cannula, central venous line or Umbilical Venos Catheter in a sterile technique. Use of umbilical arterial line for blood transfusion is only permissible after exhaustion of trials for securing a safer rote. This should be sanctioned by the Consultant.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-16"
+  },
+  {
+   "type": "h3",
+   "page": 339,
+   "text": "6.2.7 Management during Blood Transfusion:",
+   "id": "6.2-17"
+  },
+  {
+   "type": "ul",
+   "page": 339,
+   "items": [
+    {
+     "text": "Keep the baby on a continuous **O2** saturation monitor. A cardiac monitor is an advantage.",
+     "style": "disc"
+    },
+    {
+     "text": "Record heart rate, **O2** saturations, Temperature, Respiratory Rate and **BP** every 10 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Infuse **Packed RBC** over 4 hours. Consider splitting the volume in babies with Congestive Heart Failure by infusing equal halves, 4-8 hours apart.",
+     "style": "disc"
+    },
+    {
+     "text": "Keep the baby **NPO** during the transfusion (This is optional as some neonatologist link feeding to blood transfusion associated **NEC**).",
+     "style": "disc"
+    },
+    {
+     "text": "Do not administer Furosemide routinely. Consider single dose of Furosemide 0.5 mg per kg per dose **IV**, in babies with concomitant Chronic Lung disease, large Patent Ductus Arteriosus or Heart Failure. This should be given halfway through the transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust the total daily intravenous fluids to include the blood transfusion in babies who are receiving significant proportion of their feeding by **IV** route. The baby intravenous fluids and nutrition should be running concurrently with the blood and not interrupted.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the blood glucose at the start of the transfusion and hourly until transfusion conclusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Document the blood transfusion in the blood transfusion or **IV** Fluid Chart.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-18"
+  },
+  {
+   "type": "h3",
+   "page": 339,
+   "text": "6.2.8 Management Following Blood Transfusion:",
+   "id": "6.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 339,
+   "items": [
+    {
+     "text": "Continue continuous **O2** saturation monitoring for a minimum of 2 hours. Check Blood Pressure every 30 minutes for 2 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Keep the baby **NPO** for 4 hours post transfusion (This is optional as some neonatologist link feeding to blood transfusion associated **NEC**).",
+     "style": "disc"
+    },
+    {
+     "text": "Resume full Pre-Transfusion feed volume without grading.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange **CBC** and reticulocyte count 24-48 hours after completion of the blood transfusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-20"
+  },
+  {
+   "type": "h3",
+   "page": 340,
+   "text": "6.2.9 Management of Complications of Blood Transfusion:",
+   "id": "6.2-21"
+  },
+  {
+   "type": "ul",
+   "page": 340,
+   "items": [
+    {
+     "text": "**Febrile, non-haemolytic transfusion reactions**: The temperature of the baby may rise by up to 1.90C from the base line with no associated exaggerated tachycardia, hypotension, eye lid oedema, hands or feet oedema or skin rash. **Action**: Diagnosis of a **FNHR** is a diagnosis of exclusion. The Blood transfusion may continue (at a slower rate) if the Blood Pressure is normal and there are no signs of Anaphylaxis. Delay the administration of antipyretics until the completion of blood transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "**Anaphylaxis:** This may occur within minutes of starting the blood transfusion and is characterized by Hypertension followed by Hypotension, Tachycardia, Flushing, Urticarial rash, Stridor and or Wheeze, whole body erythema, oedema of the eyelids, hands and feet, and fever. Hypothermia and respiratory distress may be noted. Progression to shock or cardiac arrest may occur within minutes. Note anaphylaxis symptoms and signs may happen any time during the blood transfusion and up to 2 hours following the transfusion. **Action**: Stop blood transfusion immediately. Support respiration and circulation, give oxygen as required maintaining the saturations. Give **Adrenaline** (1:10,000), 0.3 ml per kg per dose as **IV** push if the reaction is severe. Consider nebulized Adrenaline (1:1,000**),** 0.5 ml per kg per dose (0.5 mg per kg) if there is concomitant stridor or wheeze. Milder cases respond to Chlorpheniramine, 200 µcg per kg per dose, **IV**, over 1 minute. Babies with tachycardia, Hypotension or delayed capillary refill should receive 10 ml per kg boluses of Normal Saline.",
+     "style": "disc"
+    },
+    {
+     "text": "**Hypothermia**: Is preventable by adequate pre-transfusion warming of the blood.",
+     "style": "disc"
+    },
+    {
+     "text": "**Volume Overload**: This is unlikely to occur if the volume infused is 15 ml per kg over 4 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "**Hyperkalemia** and **Hypocalcemia**: are both very rare.",
+     "style": "disc"
+    },
+    {
+     "text": "**Transmission of Infection**: There is a risk of **HIV**, Hepatitis C, Hepatitis B, bacteria and parasites transmission. Routine screening of blood eliminates **HIV**, Hepatitis C, and Hepatitis B but does not eliminate bacteria or parasites. **Action**: Stop the blood transfusion if the baby temperature rises by ≥ 20C. Send a sample from the remaining blood for culture as well as parasitic studies. Screen the baby for infection and start antibiotics.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfusion Related Acute Lung Injury (TRALI).",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 341,
+   "items": [
+    {
+     "text": "**Transfusion Associated Necrotizing Enterocolitis** (**TANEC**): is a reported complication following transfusion. **Note:** There is no current evidence to confirm causal relationship between **RBC** transfusion in neonates and increased risk of death, necrotizing enterocolitis (**NEC**), new or extension of existing intraventricular hemorrhage (**IVH**), or retinopathy of prematurity (**ROP**).",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-23"
+  },
+  {
+   "type": "h4",
+   "page": 341,
+   "text": "Auditable Standards and Research opportunities:",
+   "id": "6.2-24"
+  },
+  {
+   "type": "ul",
+   "page": 341,
+   "items": [
+    {
+     "text": "Documentation of indication for blood transfusion (e.g. Hb, clinical parameters).",
+     "style": "disc"
+    },
+    {
+     "text": "Adherence to Guidelines re threshold, volume transfused, blood screening, age of blood, written consent and various other parameters.",
+     "style": "disc"
+    },
+    {
+     "text": "Documentation for reasons for no adherence to guidelines.",
+     "style": "disc"
+    },
+    {
+     "text": "Parents given information leaflet and documentation of communication with parents.",
+     "style": "disc"
+    },
+    {
+     "text": "Documentation of monitoring during and after transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Documentation of assessment of post transfusion clinical status of the baby (e.g. Hb, colour, and other clinical parameters).",
+     "style": "disc"
+    },
+    {
+     "text": "Documentation of complications related to blood transfusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-25"
+  },
+  {
+   "type": "h4",
+   "page": 342,
+   "text": "References:",
+   "id": "6.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 342,
+   "items": [
+    {
+     "text": "New, H.V., Berryman, J., Bolton-Maggs, P.H.B., Cantwell, C., Chalmers, E.A., Davies, T., Gottstein, R., Kelleher, A., Kumar, S., Morley, S.L., Stanworth, S.J. and the British Committee for Standards in Haematology (**2016**), Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol, 175: 784-828. New et al PLUS Addendum August 2020 https://doi.org/10.1111/bjh.14233.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal transfusion guideline, West of Scotland Neonatology Managed Clinical Network, 2021 https://clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/neonatology/neonatal-transfusion-guideline/.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.2-27"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

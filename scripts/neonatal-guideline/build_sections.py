@@ -21,6 +21,7 @@ from charts import CHARTS  # noqa: E402
 from forms import FORMS  # noqa: E402
 from signatures import SIGNATURES  # noqa: E402
 from pictures import PICTURES, REGIONS  # noqa: E402
+from typed_pages import TYPED  # noqa: E402
 
 PUBLIC = os.path.join(HERE, '..', '..', 'public')
 PIC_DIR = 'neonatal-guideline/book'
@@ -118,6 +119,49 @@ SECTIONS = {
     '4.7': (258, 259, {}),
     '4.8': (260, 263, {}),
     '4.9': (264, 273, {}),
+    '5.1': (275, 279, {}),
+    '5.2': (280, 285, {}),
+    '5.3': (286, 294, {}),
+    '5.4': (295, 299, {}),
+    '5.5': (300, 309, {}),
+    '5.6': (310, 311, {}),
+    '5.7': (312, 315, {}),
+    '5.8': (316, 320, {}),
+    '5.9': (321, 327, {}),
+    '6.1': (329, 334, {}),
+    '6.2': (335, 342, {}),
+    '6.3': (343, 347, {}),
+    '6.4': (348, 351, {}),
+    '6.5': (352, 354, {}),
+    '6.6': (355, 359, {}),
+    '6.7': (360, 368, {}),
+    '6.8': (369, 374, {}),
+    '6.9': (375, 388, {}),
+    '6.10': (389, 392, {}),
+    '6.11': (393, 397, {}),
+    '7.1': (399, 406, {}),
+    '7.2': (407, 412, {}),
+    '7.3': (413, 419, {}),
+    '7.4': (420, 447, {}),
+    '8.1': (449, 454, {}),
+    '8.2': (455, 462, {}),
+    '8.3': (463, 467, {}),
+    '8.4': (468, 474, {}),
+    '9.1': (476, 477, {}),
+    '9.2': (478, 480, {}),
+    '9.3': (481, 486, {}),
+    '9.4': (487, 493, {}),
+    '9.5': (494, 497, {}),
+    '9.6': (498, 504, {}),
+    '9.7': (505, 512, {}),
+    '9.8': (513, 518, {}),
+    '9.9': (519, 521, {}),
+    '9.10': (522, 523, {}),
+    '9.11': (524, 526, {}),
+    '9.12': (527, 528, {}),
+    '9.13': (529, 536, {}),
+    '9.14': (537, 545, {}),
+    '9.15': (546, 548, {}),
 }
 
 PUA = re.compile('[\U000F0000-\U0010FFFF-]')
@@ -206,7 +250,15 @@ def thing(xid):
 def build_section(pdf, sid):
     first, last, fixes = SECTIONS[sid]
     a, b = pdf_range(sid)
-    blocks = build(pdf, a, b, OFFSET, page_label, regions=lambda pn: REGIONS.get(pn, []), auto_pictures=fixes.get('auto_pictures', True))
+    blocks = build(pdf, a, b, OFFSET, page_label, regions=lambda pn: REGIONS.get(pn, []), auto_pictures=fixes.get('auto_pictures', True),
+                   skip_pages=set(TYPED))
+    # pages typed by hand (Arabic) go where the page is
+    for pn in range(a, b + 1):
+        if pn in TYPED:
+            label = page_label(pn)
+            later = lambda x: isinstance(x['page'], int) and isinstance(label, int) and x['page'] > label
+            at = next((i for i, x in enumerate(blocks) if later(x)), len(blocks))
+            blocks[at:at] = [dict(x, page=label, lang=TYPED[pn]['lang'], typed=True) for x in TYPED[pn]['blocks']]
     local = {}
     out = []
     skip = 0

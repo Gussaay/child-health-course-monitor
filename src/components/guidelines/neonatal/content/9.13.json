@@ -1,0 +1,703 @@
+{
+ "id": "9.13",
+ "title": "9.13 Neonatal Syphilis",
+ "pages": [
+  529,
+  536
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 529,
+   "text": "9.13 Neonatal Syphilis",
+   "id": "9.13-1"
+  },
+  {
+   "type": "p",
+   "page": 529,
+   "text": "Synopsis & Key Points",
+   "id": "9.13-2"
+  },
+  {
+   "type": "ul",
+   "page": 529,
+   "items": [
+    {
+     "text": "Prevention is the Cornerstone: Maternal screening and treatment with Penicillin **G** during pregnancy are the only effective preventive measures against congenital syphilis. Syphilis testing is mandatory at the first prenatal visit, 28 weeks gestation, and at delivery.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Penicillin G is the Only Adequate Treatment:** Penicillin G remains the sole effective antibiotic for treating neurosyphilis and confirmed/highly probable congenital syphilis. Non-penicillin regimens are inadequate in pregnancy and for the neonate.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**Diagnosis is Based on Maternal Status:** Evaluation and treatment decisions in the neonate are largely driven by the **mother's treatment history** (adequacy, timing) and a comparison of maternal and neonatal **non-treponemal titers** (RPR/VDRL).",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "9.13-3"
+  },
+  {
+   "type": "h3",
+   "page": 529,
+   "text": "9.13.1 Definition",
+   "id": "9.13-4"
+  },
+  {
+   "type": "ul",
+   "page": 529,
+   "items": [
+    {
+     "text": "**Congenital Syphilis (CS)** is a systemic infection caused by the spirochete **Treponema pallidum**, transmitted from a pregnant individual to the fetus via the placenta, or during passage through the birth canal (though the latter is less common). Infection can occur at any stage of pregnancy.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.13-5"
+  },
+  {
+   "type": "h3",
+   "page": 529,
+   "text": "9.13.2 Epidemiology",
+   "id": "9.13-6"
+  },
+  {
+   "type": "ul",
+   "page": 529,
+   "items": [
+    {
+     "text": "**Global Burden:** The World Health Organization (WHO) estimated about **700,000 cases of congenital syphilis** globally in 2022. The global congenital syphilis case rate was approximately **523 per 100,000 live births** in 2022.",
+     "style": "disc"
+    },
+    {
+     "text": "**Rising Incidence:** Congenital syphilis rates have been increasing dramatically in many regions (e.g., a tenfold increase in the US nationwide over the past decade, as cited in recent reports).",
+     "style": "disc"
+    },
+    {
+     "text": "**Adverse Outcomes:** Untreated maternal syphilis leads to adverse birth outcomes (stillbirth, neonatal death, prematurity, or congenital infection) in **50% to 80% of cases**.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.13-7"
+  },
+  {
+   "type": "h3",
+   "page": 530,
+   "text": "9.13.3 Risk Factors / Aetiology",
+   "id": "9.13-8"
+  },
+  {
+   "type": "p",
+   "page": 530,
+   "text": "Congenital syphilis is directly caused by the vertical transmission of **Treponema pallidum** from mother to fetus. Risk factors for transmission failure:",
+   "id": "9.13-9"
+  },
+  {
+   "type": "ul",
+   "page": 530,
+   "items": [
+    {
+     "text": "**Untreated/Inadequately Treated Maternal Syphilis:** This is the most significant risk factor. Treatment is considered inadequate if it was:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Not with Penicillin G.",
+       "style": "circle"
+      },
+      {
+       "text": "Initiated **less than 30 days** before delivery.",
+       "style": "circle"
+      },
+      {
+       "text": "Inappropriate for the mother's stage of syphilis.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Maternal Syphilis Stage:** The risk of transmission is highest in mothers with **Primary or Secondary syphilis** (up to 70–100%) due to higher spirochetemia. The risk decreases in the late latent stages.",
+     "style": "disc"
+    },
+    {
+     "text": "**Lack of Antenatal Care (ANC):** Absence of or late initiation of ANC, resulting in missed opportunities for mandated serological screening (initial visit, 28 weeks, and delivery).",
+     "style": "disc"
+    },
+    {
+     "text": "**Sustained High Maternal Titers:** Failure of the maternal non-treponemal titer (RPR/VDRL) to show the expected fourfold decrease post-treatment, indicating treatment failure or reinfection.",
+     "style": "disc"
+    },
+    {
+     "text": "**Maternal HIV Co-infection:** While data is inconsistent, co-infection may be associated with higher rates of treatment failure or transmission.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.13-10"
+  },
+  {
+   "type": "h3",
+   "page": 530,
+   "text": "9.13.4 Clinical Presentation (Symptoms and Signs)",
+   "id": "9.13-11"
+  },
+  {
+   "type": "p",
+   "page": 530,
+   "text": "Only about two-thirds of infected infants are asymptomatic at birth. Symptoms of **Early Congenital Syphilis** (presenting in the first 2 years, usually within the first 3 months) are non-specific and multi-systemic.",
+   "id": "9.13-12"
+  },
+  {
+   "type": "table",
+   "page": 531,
+   "header": [
+    [
+     "**System**"
+    ],
+    [
+     "**Clinical Presentation (Symptoms and Signs)**"
+    ],
+    [
+     "**Frequency**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Systemic/Constitutional**"
+     ],
+     [
+      "Failure to thrive, Unexplained fever, Jaundice, Generalized, non-tender **lymphadenopathy**."
+     ],
+     [
+      "Common"
+     ]
+    ],
+    [
+     [
+      "**Hepatic/Hematologic**"
+     ],
+     [
+      "**Hepatosplenomegaly** (most common finding), Hemolytic anemia, Thrombocytopenia."
+     ],
+     [
+      "50–90%"
+     ]
+    ],
+    [
+     [
+      "**Dermatological**"
+     ],
+     [
+      "**Maculopapular rash** (copper-brown, prominent on palms and soles), Bullous lesions (**syphilitic pemphigus**), Mucous patches (mouth, nose, anogenital area)."
+     ],
+     [
+      "40%"
+     ]
+    ],
+    [
+     [
+      "**Musculoskeletal**"
+     ],
+     [
+      "Pseudoparalysis of Parrot (pain on moving a limb due to osteochondritis/periostitis), Long-bone abnormalities (pathognomonic on X-ray)."
+     ],
+     [
+      "75%"
+     ]
+    ],
+    [
+     [
+      "**Respiratory/Nasal**"
+     ],
+     [
+      "**\"Snuffles\" (syphilitic rhinitis):** persistent, copious, bloody/purulent nasal discharge."
+     ],
+     [
+      "20–30%"
+     ]
+    ],
+    [
+     [
+      "**Neurological**"
+     ],
+     [
+      "Aseptic meningitis, Hydrocephalus, Seizures, Cranial nerve palsies."
+     ],
+     [
+      "Variable (Neurosyphilis)"
+     ]
+    ]
+   ],
+   "id": "9.13-13"
+  },
+  {
+   "type": "h3",
+   "page": 531,
+   "text": "9.13.5 Diagnosis & Workup",
+   "id": "9.13-14"
+  },
+  {
+   "type": "p",
+   "page": 531,
+   "text": "The diagnosis is complex due to the presence of maternal antibodies (IgG) crossing the placenta, which makes interpreting serology difficult. Diagnostic Criteria Congenital syphilis is considered **Confirmed/Highly Probable** if:",
+   "id": "9.13-15"
+  },
+  {
+   "type": "ul",
+   "page": 531,
+   "items": [
+    {
+     "text": "**Clinical Signs:** Physical exam findings are consistent with CS (e.g., rash, hepatosplenomegaly, pseudoparalysis).",
+     "style": "num",
+     "num": "1)"
+    },
+    {
+     "text": "**Serology:** The infant's quantitative non-treponemal titer (RPR/VDRL) is **fourfold (or greater) higher** than the mother’s titer at delivery (e.g., maternal 1:8, infant ≥ 1:32).",
+     "style": "num",
+     "num": "2)"
+    },
+    {
+     "text": "**Direct Evidence: T. pallidum** is identified via **darkfield microscopy** or **PCR** of lesions, body fluids, placenta, or umbilical cord.",
+     "style": "num",
+     "num": "3)"
+    }
+   ],
+   "id": "9.13-16"
+  },
+  {
+   "type": "p",
+   "page": 532,
+   "text": "Labs and Imaging Algorithm (Evaluation for Confirmed/Highly Probable CS)",
+   "id": "9.13-17"
+  },
+  {
+   "type": "table",
+   "page": 532,
+   "header": [
+    [
+     "**Test Category**"
+    ],
+    [
+     "**Investigation**"
+    ],
+    [
+     "**Sample**"
+    ],
+    [
+     "**Rationale / Interpretation**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Serology**"
+     ],
+     [
+      "Quantitative Non- Treponemal Test (RPR or VDRL)"
+     ],
+     [
+      "Infant Serum"
+     ],
+     [
+      "Used to compare with maternal titer and monitor response to treatment. Titer \\ge 4x mother's suggests active CS."
+     ]
+    ],
+    [
+     [
+      "**CSF Analysis**"
+     ],
+     [
+      "CSF VDRL, Cell Count, and Protein"
+     ],
+     [
+      "Cerebrospinal Fluid (CSF)"
+     ],
+     [
+      "Essential to rule out Neurosyphilis (requires 10-day IV treatment). Elevated protein/WBC or positive CSF VDRL suggests CNS involvement."
+     ]
+    ],
+    [
+     [
+      "**Hematology**"
+     ],
+     [
+      "Complete Blood Count (CBC) with Platelets"
+     ],
+     [
+      "Blood"
+     ],
+     [
+      "Assess for anemia, leukopenia/leukocytosis, and thrombocytopenia."
+     ]
+    ],
+    [
+     [
+      "**Imaging**"
+     ],
+     [
+      "Long-Bone Radiographs (X- Ray)"
+     ],
+     [
+      "Skeleton"
+     ],
+     [
+      "Required. Look for pathognomonic findings like periostitis, osteochondritis, or moth-eaten metaphyses."
+     ]
+    ],
+    [
+     [
+      "**Optional/Tissue**"
+     ],
+     [
+      "Darkfield Microscopy or PCR"
+     ],
+     [
+      "Lesions, Nasal Discharge, Placenta"
+     ],
+     [
+      "Direct detection of T. pallidum provides definitive proof."
+     ]
+    ]
+   ],
+   "id": "9.13-18"
+  },
+  {
+   "type": "h3",
+   "page": 532,
+   "text": "9.13.6 Treatment Details",
+   "id": "9.13-19"
+  },
+  {
+   "type": "ul",
+   "page": 532,
+   "items": [
+    {
+     "text": "Penicillin G is the drug of choice for all forms of congenital syphilis.",
+     "style": "disc"
+    },
+    {
+     "text": "Regimens (Preferred: 10-Day Parenteral Therapy)",
+     "style": "disc"
+    },
+    {
+     "text": "**Treatment Failure:** If more than 1 day of a 10-day course is missed, the entire course **must be restarted**.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.13-20"
+  },
+  {
+   "type": "table",
+   "page": 533,
+   "header": [
+    [
+     "**Treatment Scenario**"
+    ],
+    [
+     "**Regimen/Medication**"
+    ],
+    [
+     "**Dose and Route**"
+    ],
+    [
+     "**Duration**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Confirmed/Highly Probable CS (Abnormal evaluation or high titer)**"
+     ],
+     [
+      "Aqueous Crystalline Penicillin G (IV)"
+     ],
+     [
+      "50,000 U/kg/dose IV Every 12 hrs (first 7 days of life)",
+      "Every 8 hrs (after 7 days of life)"
+     ],
+     [
+      "10 days total"
+     ]
+    ],
+    [
+     [
+      "**Alternative (If follow-up is assured)**"
+     ],
+     [
+      "Procaine Penicillin G (IM)"
+     ],
+     [
+      "**50,000 U/kg/dose IM** (single daily dose)"
+     ],
+     [
+      "10 days total"
+     ]
+    ],
+    [
+     [
+      "**Possible CS (Normal evaluation, mother treated ≥30 days prior, but follow-up uncertain)**"
+     ],
+     [
+      "Benzathine Penicillin G (IM)"
+     ],
+     [
+      "**50,000 U/kg IM** (single dose)"
+     ],
+     [
+      "1 dose"
+     ]
+    ]
+   ],
+   "id": "9.13-21"
+  },
+  {
+   "type": "h3",
+   "page": 533,
+   "text": "9.13.7 Monitoring & Procedures",
+   "id": "9.13-22"
+  },
+  {
+   "type": "ul",
+   "page": 533,
+   "items": [
+    {
+     "text": "**Jarisch-Herxheimer Reaction (JHR):** A self-limiting febrile reaction common after the first dose of penicillin. Monitor closely (especially for signs of respiratory distress) during the first 24 hours.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Labs: Non-treponemal titer (RPR/VDRL) must be repeated** at 2, 4, 6, and 12 months after treatment to monitor therapeutic response.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Treatment is considered adequate if the titer decreases by **fourfold** within 6–12 months.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Ophthalmologic and Auditory Exams:** Complete exams are recommended due to the risk of late sequelae (e.g., interstitial keratitis, hearing loss).",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "9.13-23"
+  },
+  {
+   "type": "h3",
+   "page": 534,
+   "text": "9.13.8 Algorithm for Neonatal Evaluation and Treatment Based on Maternal Serology",
+   "id": "9.13-24"
+  },
+  {
+   "type": "p",
+   "page": 534,
+   "text": "Neonate born to mother with reactive non-treponemal test (RPR/VDRL)",
+   "id": "9.13-25"
+  },
+  {
+   "type": "h4",
+   "page": 534,
+   "text": "Immediate evaluation & risk assessment",
+   "id": "9.13-26"
+  },
+  {
+   "type": "ul",
+   "page": 534,
+   "items": [
+    {
+     "text": "**Newborn Titer:** Perform quantitative non-treponemal test on infant serum.",
+     "style": "disc"
+    },
+    {
+     "text": "**Physical Exam:** Assess for signs of congenital syphilis (rash, HSM, snuffles).",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal History: Was maternal treatment Adequate? (Penicillin G, appropriate stage, ≥30 days before delivery) and was there No Evidence of Relapse/Reinfection?",
+     "style": "disc"
+    }
+   ],
+   "id": "9.13-27"
+  },
+  {
+   "type": "p",
+   "page": 534,
+   "text": "CLASSIFICATION & WORKUP (Simplified Scenarios based on CDC Guidelines)",
+   "id": "9.13-28"
+  },
+  {
+   "type": "table",
+   "page": 534,
+   "header": [
+    [
+     "**SCENARIO**"
+    ],
+    [
+     "**CRITERIA**"
+    ],
+    [
+     "**EVALUATION REQUIRED**"
+    ],
+    [
+     "**TREATMENT REGIMEN**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**1. Proven/Highly Probable CS**"
+     ],
+     [
+      "Infant Exam **Abnormal** OR Infant titer **\\ge 4x Mother's** OR Positive **Direct Detection** (PCR/DGM)."
+     ],
+     [
+      "**Full Workup:** CSF, CBC/Platelets, Long-bone X-rays."
+     ],
+     [
+      "10-Day Parenteral Penicillin G (IV or IM Procaine)"
+     ]
+    ],
+    [
+     [
+      "2. **Possible CS**"
+     ],
+     [
+      "Infant Exam Normal AND Infant titer < 4x Mother's AND Maternal Treatment Inadequate OR Follow-up Uncertain."
+     ],
+     [
+      "**Full Workup** (If workup is deferred, must treat with 10 days)."
+     ],
+     [
+      "10-Day Parenteral Penicillin G (IV or IM Procaine)"
+     ]
+    ],
+    [
+     [
+      "3. **Less Likely CS**"
+     ],
+     [
+      "Infant Exam Normal AND Infant titer < 4x Mother's AND Maternal Treatment Adequate AND Follow-up Certain."
+     ],
+     [
+      "None required."
+     ],
+     [
+      "**Single Dose Benzathine Penicillin G (IM)** (Optional, but often given if follow-up is difficult)."
+     ]
+    ],
+    [
+     [
+      "4. **CS Unlikely**"
+     ],
+     [
+      "Infant Exam **Normal** AND Infant titer **< 4x Mother's** AND Mother was treated **Before** pregnancy and remained **Serofast** (stable, low titer: RPR ≤1:4)."
+     ],
+     [
+      "None required."
+     ],
+     [
+      "**No Treatment Required.** Close serologic follow-up is mandatory."
+     ]
+    ]
+   ],
+   "id": "9.13-29"
+  },
+  {
+   "type": "chart",
+   "page": 535,
+   "chart": "fig-535-1",
+   "id": "9.13-30"
+  },
+  {
+   "type": "h4",
+   "page": 536,
+   "text": "Evidence Summary",
+   "id": "9.13-31"
+  },
+  {
+   "type": "p",
+   "page": 536,
+   "text": "Level of Evidence (GRADE) The evidence supporting Penicillin G as the treatment for syphilis is based on decades of clinical experience and efficacy against **T. pallidum** (which remains exquisitely sensitive to penicillin). Therefore, the recommendations carry a **High Level of Evidence** (**GRADE 1A** or **AII**), primarily derived from observational studies and expert consensus due to the ethical infeasibility of randomized controlled trials. Key Trials & Citations",
+   "id": "9.13-32"
+  },
+  {
+   "type": "ul",
+   "page": 536,
+   "items": [
+    {
+     "text": "**CDC Sexually Transmitted Infections Treatment Guidelines:** The cornerstone reference for CS management, periodically updated (latest major update: 2021). These guidelines provide the specific dosing, scenarios, and follow-up criteria.",
+     "style": "disc"
+    },
+    {
+     "text": "WHO Guidelines for the treatment of Treponema pallidum infection (2016): Reaffirms the necessity of Penicillin G in pregnancy and for the neonate.",
+     "style": "disc"
+    },
+    {
+     "text": "**Clinical Experience:** Historical data, dating back to the 1940s, consistently confirm the superiority and necessity of penicillin for eradicating the spirochete, especially from the central nervous system.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.13-33"
+  },
+  {
+   "type": "p",
+   "page": 536,
+   "text": "References & Further Reading",
+   "id": "9.13-34"
+  },
+  {
+   "type": "ul",
+   "page": 536,
+   "items": [
+    {
+     "text": "**Centers for Disease Control and Prevention (CDC).** Sexually Transmitted Infections Treatment Guidelines, 2021. Congenital Syphilis Section.",
+     "style": "disc"
+    },
+    {
+     "text": "**American Academy of Pediatrics (AAP).** Red Book: Report of the Committee on Infectious Diseases. Latest Edition.",
+     "style": "disc"
+    },
+    {
+     "text": "**World Health Organization (WHO).** Guidelines for the treatment of Treponema pallidum infection. 2016.",
+     "style": "disc"
+    },
+    {
+     "text": "**Hogewoning A., et al.** The global elimination of congenital syphilis: rationale and strategy for action. Bulletin of the World Health Organization, 2011.",
+     "style": "disc"
+    },
+    {
+     "text": "**Dukers-Mueller S., et al.** Congenital syphilis: a guide to diagnosis and management. Paediatrics & Child Health, 2008.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.13-35"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-535-1",
+   "section": "9.13",
+   "page": 535,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-535-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 559,
+    "box": [
+     72.0,
+     72.0,
+     524.5,
+     750.7
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

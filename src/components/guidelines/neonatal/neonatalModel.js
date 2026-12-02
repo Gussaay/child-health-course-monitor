@@ -52,11 +52,13 @@ export function neighbours(id, built = BUILT) {
     return { prev: i > 0 ? meta(ids[i - 1]) : null, next: i >= 0 && i < ids.length - 1 ? meta(ids[i + 1]) : null };
 }
 
-// `**bold**` marks words printed in bold inside a line.
-export const plain = (s) => String(s ?? '').replace(/\*\*/g, '');
+// `**bold**` marks words printed in bold inside a line; `\*` is an asterisk
+// the page prints.
+const unescape = (s) => s.replace(/\\\*/g, '*');
+export const plain = (s) => unescape(String(s ?? '').replace(/\*\*/g, ''));
 /** A line split into plain and bold parts: [{ text, bold }]. */
 export function boldParts(s) {
-    return String(s ?? '').split('**').map((text, i) => ({ text, bold: i % 2 === 1 })).filter((p) => p.text);
+    return String(s ?? '').split('**').map((text, i) => ({ text: unescape(text), bold: i % 2 === 1 })).filter((p) => p.text);
 }
 
 const itemLines = (items = []) => items.flatMap((it) => [plain(it.text), ...itemLines(it.items)]);

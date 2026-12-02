@@ -1,0 +1,349 @@
+{
+ "id": "6.10",
+ "title": "6.10 Partial Exchange Transfusion (PET) Standardized Procedure",
+ "pages": [
+  389,
+  392
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 389,
+   "text": "6.10 Partial Exchange Transfusion (PET) Standardized Procedure",
+   "id": "6.10-1"
+  },
+  {
+   "type": "ul",
+   "page": 389,
+   "items": [
+    {
+     "text": "Normal Saline is the standard solution for Partial Exchange Transfusion, “PET”.",
+     "style": "disc"
+    },
+    {
+     "text": "In babies with concomitant Hypoglycaemia use Normal Saline with 10% Dextrose.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with severe Thrombocytopenia (< 50,000 per µl) may have the exchange using Platelets at 15-20 ml per kg. Discuss with the Consultant",
+     "style": "disc"
+    },
+    {
+     "text": "Do not use Albumin or Plasma for Partial Exchange Transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Prophylactic antibiotics are not indicated for Partial Exchange Transfusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-2"
+  },
+  {
+   "type": "h3",
+   "page": 389,
+   "text": "6.10.1 Indications",
+   "id": "6.10-3"
+  },
+  {
+   "type": "ul",
+   "page": 389,
+   "items": [
+    {
+     "text": "Severe Polycythemia with HCT ≥ 75%.",
+     "style": "disc"
+    },
+    {
+     "text": "Symptomatic Polycythemia with HCT ≥ 70%.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-4"
+  },
+  {
+   "type": "h3",
+   "page": 389,
+   "text": "6.10.2 Practical Application:",
+   "id": "6.10-5"
+  },
+  {
+   "type": "ul",
+   "page": 389,
+   "items": [
+    {
+     "text": "All cases of PET should be discussed with the Consultant or a senior doctor.",
+     "style": "disc"
+    },
+    {
+     "text": "Educate the parents about the procedure, explaining the risks and benefits, and obtain informed consent.",
+     "style": "disc"
+    },
+    {
+     "text": "Capillary HCT (Heel Prick) should not be used to define or decide on polycythaemia management. It is 5-15% higher than venous HCT. Note arterial HCT is usually 5-7% lower than Central Venous HCT.",
+     "style": "disc"
+    },
+    {
+     "text": "Pre-treatment evaluations should include thorough check of laboratory results, and premedication of the baby for pain control and/or sedation.",
+     "style": "disc"
+    },
+    {
+     "text": "Use either one or two catheter push pull set up. Alternatively, the calculated volume of Normal Saline may be infused through peripheral venous cannula or CVL, using an infusion pump, while the blood is withdrawn through the UVC or an existing UAC.",
+     "style": "disc"
+    },
+    {
+     "text": "Aim to complete the Partial Exchange Transfusion in 25-35 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove the UVC or other central line immediately after PET unless it is required for ongoing care.",
+     "style": "disc"
+    },
+    {
+     "text": "If unable to place an UVC, the partial exchange can be done by withdrawing blood from a peripheral arterial line or UAC and infusing saline through a venous cannula.",
+     "style": "disc"
+    },
+    {
+     "text": "The estimated blood volume to be exchanged is approximately 20 ml per kg. This will lower the HCT effectively with an exchange volume less than the one calculated using the standard equation. “Personal experience of the author”.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-6"
+  },
+  {
+   "type": "ul",
+   "page": 390,
+   "items": [
+    {
+     "text": "Alternatively use the following equation to estimate the exchanged blood volume:",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-7"
+  },
+  {
+   "type": "h3",
+   "page": 390,
+   "text": "Volume to be Exchanged = (Blood Volume) x (Observed Hct – Desired Hct)",
+   "id": "6.10-8"
+  },
+  {
+   "type": "h3",
+   "page": 390,
+   "text": "Observed Hct",
+   "id": "6.10-9"
+  },
+  {
+   "type": "p",
+   "page": 390,
+   "text": "Where",
+   "id": "6.10-10"
+  },
+  {
+   "type": "ul",
+   "page": 390,
+   "items": [
+    {
+     "text": "Blood Volume is usually estimated as 80–90 mL/kg (most neonatologists use 85 mL/kg for term infants and 90 mls per kg for preterm).",
+     "style": "disc"
+    },
+    {
+     "text": "Observed Hct = the infant’s current venous haematocrit.",
+     "style": "disc"
+    },
+    {
+     "text": "Desired or target Hct = typically 50–55%.",
+     "style": "disc"
+    },
+    {
+     "text": "Check CBC, HCT, Urea, and Electrolytes, 2-4 hours after completion of the PET.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-11"
+  },
+  {
+   "type": "h3",
+   "page": 390,
+   "text": "6.10.3 Technique of PET:",
+   "id": "6.10-12"
+  },
+  {
+   "type": "h4",
+   "page": 390,
+   "text": "Equipment Needed:",
+   "id": "6.10-13"
+  },
+  {
+   "type": "ul",
+   "page": 390,
+   "items": [
+    {
+     "text": "Neonate warming equipment (Incubator or radiant warmer).",
+     "style": "disc"
+    },
+    {
+     "text": "Personal Protective Equipment (gloves, gowns, masks, etc.)",
+     "style": "disc"
+    },
+    {
+     "text": "Pulse oximeter and Blood pressure cuff. Cardiac monitor if available.",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical venous catheter (3.5 F for preterm and 4 F for term babies. Use double lumen catheter if available). Extension tubing with stopcocks. 10 ml syringe for drawing blood, 5 ml syringe for drawing up any required samples and appropriate laboratory bottles.",
+     "style": "disc"
+    },
+    {
+     "text": "Normal Saline for infusion prepared in 10- or 20-ml set of syringes as per the calculated volume to be exchanged. Separate 3x2 ml saline syringes for flushing.",
+     "style": "disc"
+    },
+    {
+     "text": "Timer.",
+     "style": "disc"
+    },
+    {
+     "text": "Resuscitation trolley or box. This should be within reaching distance.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-14"
+  },
+  {
+   "type": "h4",
+   "page": 390,
+   "text": "Procedure of PET:",
+   "id": "6.10-15"
+  },
+  {
+   "type": "h4",
+   "page": 390,
+   "text": "Pull-Push Technique:",
+   "id": "6.10-16"
+  },
+  {
+   "type": "ul",
+   "page": 390,
+   "items": [
+    {
+     "text": "Verify the identity of the neonate by checking the identification tags on the wristband and comparing medical records. Get an observant.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the neonate's vital signs, oxygen saturation, and clinical condition. These should be documented by the observer.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure the baby is warm with a temperature of at least 36.5°C throughout the procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor the heart rate, BP and the O2 saturations during PET.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-17"
+  },
+  {
+   "type": "ul",
+   "page": 391,
+   "items": [
+    {
+     "text": "Don hat and mask, scrub hands, then don sterile gown and gloves.",
+     "style": "disc"
+    },
+    {
+     "text": "Perform time out with all appropriate steps.",
+     "style": "disc"
+    },
+    {
+     "text": "Insert UVC to the shortest length (Plus 1 cm) where the blood is free flowing. Note the cm markings. Ensure the vessel is not an umbilical artery. Fix the catheter carefully at this length. There is no need to X ray. Full length UVC may be inserted if access is needed for other purposes. In this case radiological verification of the tip position is mandatory.",
+     "style": "disc"
+    },
+    {
+     "text": "Connect the extension tubing with stopcocks to the catheter and flush with normal saline to check for patency.",
+     "style": "disc"
+    },
+    {
+     "text": "Attach a 10 ml syringe for withdrawing blood to one port of the stopcock.",
+     "style": "disc"
+    },
+    {
+     "text": "Use a 5 ml syringe to draw blood samples if required.",
+     "style": "disc"
+    },
+    {
+     "text": "Using a 10 ml syringe, withdraw the calculated amount of blood 5 ml per kg, slowly, over 3 minutes. Push the withdrawn amount to the waste container or bag. Ensure the correct amount and the direction of the stopcock valves. You may need more than one of the 10 ml syringes.",
+     "style": "disc"
+    },
+    {
+     "text": "Infuse 5 ml per kg of Normal Saline, slowly over 3 minutes. The full cycle of out/in should take 7 minutes including drawing of saline and disposing the blood to the waste container.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat the cycle with 5 ml per kg aliquots until completion of the desired volume.",
+     "style": "disc"
+    },
+    {
+     "text": "Upon completion of the PET, carefully close the stopcock to prevent air bubbles from entering the neonate's circulatory system.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove the UVC unless it is needed for access.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor and record the neonate's vital signs and clinical condition post-procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "Document the procedure, and the volume exchanged in the baby notes.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-18"
+  },
+  {
+   "type": "p",
+   "page": 391,
+   "text": "**Note:** Expert operators may use an existing arterial line to withdraw blood, while infusing saline through the venous route. **Caution:** Push and pull technique carries increased risk of air embolism; ensure Operator has significant experience with multiport stopcocks. An observant is mandatory to observe and record cycles and the volumes.",
+   "id": "6.10-19"
+  },
+  {
+   "type": "h4",
+   "page": 392,
+   "text": "Continuous Infusion technique:",
+   "id": "6.10-20"
+  },
+  {
+   "type": "ul",
+   "page": 392,
+   "items": [
+    {
+     "text": "Follow the steps of pull and push technique to step 12.",
+     "style": "disc"
+    },
+    {
+     "text": "Simultaneously start infusing the desired volume of saline through a peripheral vein. Set the infusion time in the infusion pump to 30 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Withdraw a calculated volume of 1/6 of total volume infused of blood from UVC every 5 minutes. Dispose to the waste bag. Note the UVC may need frequent manipulation and flushing.",
+     "style": "disc"
+    },
+    {
+     "text": "Document the procedure, and the volume exchanged in the baby notes.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove the UVC after completion of PET unless it is needed for access.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.10-21"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

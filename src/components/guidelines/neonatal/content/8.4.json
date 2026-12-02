@@ -1,0 +1,688 @@
+{
+ "id": "8.4",
+ "title": "8.4 Acute Metabolic Disorders in Neonates: Treatment Strategies",
+ "pages": [
+  468,
+  474
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 468,
+   "text": "8.4 Acute Metabolic Disorders in Neonates: Treatment Strategies",
+   "id": "8.4-1"
+  },
+  {
+   "type": "h4",
+   "page": 468,
+   "text": "Synopsis and Key Points",
+   "id": "8.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 468,
+   "items": [
+    {
+     "text": "Treat immediately when IEM is suspected; do not wait for confirmation.",
+     "style": "disc"
+    },
+    {
+     "text": "Use the six-strategy framework to guide interventions.",
+     "style": "disc"
+    },
+    {
+     "text": "Collaborate with tertiary teams.",
+     "style": "disc"
+    },
+    {
+     "text": "Stabilization and removal of toxic metabolites are the highest priorities.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure adequate nutrition and avoid catabolism at all times.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 468,
+   "text": "8.4.1 Introduction and Clinical Significance",
+   "id": "8.4-4"
+  },
+  {
+   "type": "ul",
+   "page": 468,
+   "items": [
+    {
+     "text": "Neonatal inborn errors of metabolism (IEM) often present as life-threatening conditions requiring urgent intervention. Early recognition and treatment are essential to prevent irreversible neurological injury or death. Although individually rare, collectively these disorders contribute significantly to neonatal morbidity, especially in high-risk populations.",
+     "style": "disc"
+    },
+    {
+     "text": "This guideline outlines practical treatment strategies usable by general pediatricians and neonatologists, even before a precise diagnosis is established especially in low resources setting.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-5"
+  },
+  {
+   "type": "h3",
+   "page": 468,
+   "text": "8.4.2 Overview of Treatment Strategies",
+   "id": "8.4-6"
+  },
+  {
+   "type": "p",
+   "page": 468,
+   "text": "This guideline categorizes acute treatment of metabolic disorders into six major strategies, Table 1 to 5:",
+   "id": "8.4-7"
+  },
+  {
+   "type": "h4",
+   "page": 468,
+   "text": "Supportive Therapy",
+   "id": "8.4-8"
+  },
+  {
+   "type": "ul",
+   "page": 468,
+   "items": [
+    {
+     "text": "This includes immediate stabilization: securing airway, breathing, and circulation; establishing IV access; correcting hypoglycemia, acidosis, electrolyte imbalance; and treating potential sepsis. A high-glucose infusion is essential to suppress catabolism and prevent further metabolic crisis.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-9"
+  },
+  {
+   "type": "h4",
+   "page": 468,
+   "text": "Removal of Toxic Metabolites",
+   "id": "8.4-10"
+  },
+  {
+   "type": "ul",
+   "page": 468,
+   "items": [
+    {
+     "text": "Many IEM cause accumulation of harmful metabolites such as ammonia or leucine. Depending on severity, treatment may include medications or dialysis. Threshold-based decision-making is emphasized, particularly for hyperammonemia and maple syrup urine disease.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-11"
+  },
+  {
+   "type": "h4",
+   "page": 469,
+   "text": "Vitamins and Cofactors",
+   "id": "8.4-12"
+  },
+  {
+   "type": "ul",
+   "page": 469,
+   "items": [
+    {
+     "text": "Some metabolic disorders respond to high doses of vitamins or cofactors, such as thiamine for certain MSUD variants, vitamin B12 for methylmalonic acidemia, and biotin or riboflavin for selected disorders.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-13"
+  },
+  {
+   "type": "h4",
+   "page": 469,
+   "text": "Specific Drugs",
+   "id": "8.4-14"
+  },
+  {
+   "type": "ul",
+   "page": 469,
+   "items": [
+    {
+     "text": "Examples include carnitine supplementation for organic aciduria and primary carnitine deficiency, carglumic acid for NAGS deficiency and organic aciduria, NTBC for tyrosinemia, diazoxide or octreotide for congenital hyperinsulinism. Early use of these medications can significantly improve outcomes.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-15"
+  },
+  {
+   "type": "h4",
+   "page": 469,
+   "text": "Dietary Management",
+   "id": "8.4-16"
+  },
+  {
+   "type": "ul",
+   "page": 469,
+   "items": [
+    {
+     "text": "Dietary strategies include protein restriction, special amino acid formulas in aminoacidopathies and urea cycle disorders, galactose-free diets in galactosemia, and high-carbohydrate intake in energy insufficiency disorders. Avoiding fasting and providing adequate calories are essential to prevent catabolism.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-17"
+  },
+  {
+   "type": "h4",
+   "page": 469,
+   "text": "Promotion of Anabolic State",
+   "id": "8.4-18"
+  },
+  {
+   "type": "ul",
+   "page": 469,
+   "items": [
+    {
+     "text": "High-calorie intake, IV glucose infusion, avoidance of fasting, and environmental temperature control help promote an anabolic state that reduces toxic metabolite production.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-19"
+  },
+  {
+   "type": "h3",
+   "page": 469,
+   "text": "8.4.3 Treatment of hyperammonemia",
+   "id": "8.4-20"
+  },
+  {
+   "type": "p",
+   "page": 469,
+   "text": "Hyperammonemia is the most serious metabolic emergency with high morbidity and mortality. Hyperammonemia is usually caused by urea cycle disorders which is associated with respiratory alkalosis or normal blood gas. The other common cause of hyperammonemia is organic aciduria which is associated with metabolic acidosis. Early management of hyperammonemia corelates with better prognosis.",
+   "id": "8.4-21"
+  },
+  {
+   "type": "ul",
+   "page": 469,
+   "items": [
+    {
+     "text": "Management of hyperammonemia requires a multidsplinary approach.",
+     "style": "disc"
+    },
+    {
+     "text": "Supportive measures including high glucose infusion, discontinuing protein, respiratory support and management of fluid and electrolytes as outlined above are the corner stone in the treatment.",
+     "style": "disc"
+    },
+    {
+     "text": "When serum ammonia level is above 100 μmol/l ammonia lowering medications are commenced. These include intravenous infusion of arginine, sodium benzoate and sodium phenylbuturate.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-22"
+  },
+  {
+   "type": "ul",
+   "page": 470,
+   "items": [
+    {
+     "text": "Dialysis is indicated when ammonia level is above 400 μmol/l.",
+     "style": "disc"
+    },
+    {
+     "text": "Low protein special formula is started if available when the patient is stable and ammonia has normalized otherwise half strength diluted formula may be an alternative coupled with ammonia level monitoring.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-23"
+  },
+  {
+   "type": "h3",
+   "page": 470,
+   "text": "8.4.4 Practical Implementation and Clinical Considerations",
+   "id": "8.4-24"
+  },
+  {
+   "type": "p",
+   "page": 470,
+   "text": "Early initiation of treatment is pivotal. Therapy must begin based on clinical suspicion without waiting for confirmatory results. Multidisciplinary collaboration among neonatology, dietetics, pharmacy, and nephrology teams is essential. Even in resource-limited settings, the six-strategy framework provides a practical, cost-effective approach.",
+   "id": "8.4-25"
+  },
+  {
+   "type": "h4",
+   "page": 470,
+   "text": "Outcome Considerations",
+   "id": "8.4-26"
+  },
+  {
+   "type": "ul",
+   "page": 470,
+   "items": [
+    {
+     "text": "Prognosis strongly correlates with time-to-treatment. Early intervention improves survival and neurodevelopmental outcomes. Persistent metabolic crises or delays increase risk of long-term neurological impairment.",
+     "style": "disc"
+    },
+    {
+     "text": "Practical Considerations in Resource‑Limited Settings",
+     "style": "disc"
+    },
+    {
+     "text": "This guideline stresses on early empirical management: stop protein intake, provide high‑glucose infusion, correct acidosis, and treat hyperammonemia without waiting for confirmatory testing. The structured algorithm helps physicians balance cost, urgency, and availability of metabolic investigations. Coordination with tertiary centers is essential.",
+     "style": "disc"
+    },
+    {
+     "text": "Conclusion and Relevance to Clinical Practice",
+     "style": "disc"
+    },
+    {
+     "text": "These treatment strategies integrate well into neonatal service, particularly in populations with high consanguinity rates and in low resource setting. Early metabolic treatment pathways can significantly improve outcomes.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-27"
+  },
+  {
+   "type": "h4",
+   "page": 471,
+   "text": "References",
+   "id": "8.4-28"
+  },
+  {
+   "type": "ul",
+   "page": 471,
+   "items": [
+    {
+     "text": "Mohamed S. Treatment strategies for acute metabolic disorders in neonates. Sudan J Paediatr. 2011;11(2):6-13. PMID: 27493313; PMCID: PMC4949838.",
+     "style": "disc"
+    },
+    {
+     "text": "Mohamed S. Recognition and diagnostic approach to acute metabolic disorders in the neonatal period. Sudan J Paediatr. 2011;11(1):20-8. PMID: 27493302; PMCID: PMC4949777.",
+     "style": "disc"
+    },
+    {
+     "text": "Mohamed S, Salih M. Neurometabolic disorders. 375–431. Ed: Salih M. Clinical Child Neurology, Springer Nature 2020",
+     "style": "disc"
+    },
+    {
+     "text": "AlAbdi L, Maddirevula S, Shamseldin HE, et al. Diagnostic implications of pitfalls in causal variant identification based on 4577 molecularly characterized families. Nat Commun. 2023 Aug 29;14(1):5269. doi: 10.1038/s41467-023-40909-3. PMID: 37644014; PMCID: PMC10465531.",
+     "style": "disc"
+    },
+    {
+     "text": "Saudubray J-M, Baumgartner MR, Walter JH. Inborn Metabolic Diseases: Diagnosis and Treatment. 6th ed. Springer; 2016.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-29"
+  },
+  {
+   "type": "h4",
+   "page": 472,
+   "text": "Appendixes:",
+   "id": "8.4-30"
+  },
+  {
+   "type": "p",
+   "page": 472,
+   "text": "**Table** Treatment strategies for acute metabolic disorders",
+   "id": "8.4-31"
+  },
+  {
+   "type": "table",
+   "page": 472,
+   "header": [
+    [
+     "**Strategy**"
+    ],
+    [
+     "**Example**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Supportive therapy**"
+     ],
+     [
+      "Cardio respiratory support"
+     ]
+    ],
+    [
+     [
+      "**Removal of toxic metabolite**"
+     ],
+     [
+      "Dialysis for high ammonia, or high leucine"
+     ]
+    ],
+    [
+     [
+      "**Provision of optimum vitamins and cofactors**"
+     ],
+     [
+      "Cobalamin, thiamine, biotin"
+     ]
+    ],
+    [
+     [
+      "**Specific drugs and enzyme replacement therapy for IEM**"
+     ],
+     [
+      "Carnitine, ammonia scavengers"
+     ]
+    ],
+    [
+     [
+      "**Special dietary management**"
+     ],
+     [
+      "Low protein for amminoacidopathies, galactose free formula for galactosemia"
+     ]
+    ]
+   ],
+   "id": "8.4-32"
+  },
+  {
+   "type": "p",
+   "page": 472,
+   "text": "IEM – inborn errors of metabolism.",
+   "id": "8.4-33"
+  },
+  {
+   "type": "p",
+   "page": 472,
+   "text": "**Table 2** Supportive therapy for acute metabolic disorders",
+   "id": "8.4-34"
+  },
+  {
+   "type": "table",
+   "page": 472,
+   "header": [
+    [
+     "**Therapeutic measure**"
+    ],
+    [
+     "**Example**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Respiratory support**"
+     ],
+     [
+      "Oxygen, ventilation"
+     ]
+    ],
+    [
+     [
+      "**Circulatory support**"
+     ],
+     [
+      "Fluids, inotropes"
+     ]
+    ],
+    [
+     [
+      "**Correction of acidosis**"
+     ],
+     [
+      "Sodium bicarbonate infusion"
+     ]
+    ],
+    [
+     [
+      "**Fluid and electrolyte correction**"
+     ],
+     [
+      "Adjust type of fluids according to electrolyte level"
+     ]
+    ],
+    [
+     [
+      "**Promote anabolism**"
+     ],
+     [
+      "Provide high calories (Dextrose 10% or more)"
+     ]
+    ],
+    [
+     [
+      "**Cover with antibiotics**"
+     ],
+     [
+      "Broad spectrum antibiotics"
+     ]
+    ]
+   ],
+   "id": "8.4-35"
+  },
+  {
+   "type": "p",
+   "page": 472,
+   "text": "Table (3) Treatment of hyperammonemia",
+   "id": "8.4-36"
+  },
+  {
+   "type": "table",
+   "page": 472,
+   "header": [
+    [
+     "**Therapeutic strategy**"
+    ],
+    [
+     "**Details**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Supportive therapy**"
+     ],
+     [
+      "Cardio respiratory support, ventilation, correction of fluids, electrolytes, and acidosis."
+     ]
+    ],
+    [
+     [
+      "**Promote acidosis**"
+     ],
+     [
+      "Discontinue protein intake, intravenous 10% Dextrose, and intravenous intralipids."
+     ]
+    ],
+    [
+     [
+      "**Ammonia lowering drugs**"
+     ],
+     [
+      "If ammonia > 150 μmol/l, start intravenous infusion of arginine, Sodium benzoate, and sodium phenylbutyrate."
+     ]
+    ],
+    [
+     [
+      "**Dialysis**"
+     ],
+     [
+      "If ammonia > 400 μmol/l"
+     ]
+    ],
+    [
+     [
+      "**Low protein formula**"
+     ],
+     [
+      "Start when ammonia is normal or near normal"
+     ]
+    ]
+   ],
+   "id": "8.4-37"
+  },
+  {
+   "type": "p",
+   "page": 473,
+   "text": "Table 4. Vitamins and cofactors used in acute metabolic disorders",
+   "id": "8.4-38"
+  },
+  {
+   "type": "table",
+   "page": 473,
+   "header": [
+    [
+     "**Vitamin or cofactor**"
+    ],
+    [
+     "**Disorder**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Thiamine**"
+     ],
+     [
+      "Maple syrup urine disease"
+     ]
+    ],
+    [
+     [
+      "**Riboflavin**"
+     ],
+     [
+      "Gluteric aciduria type 2"
+     ]
+    ],
+    [
+     [
+      "**Vitamin B12**"
+     ],
+     [
+      "Methylmalonic aciduria"
+     ]
+    ],
+    [
+     [
+      "**Biotin**"
+     ],
+     [
+      "Proprionic aciduria"
+     ]
+    ],
+    [
+     [
+      "**Vitamin B6**"
+     ],
+     [
+      "Homocystinuria"
+     ]
+    ]
+   ],
+   "id": "8.4-39"
+  },
+  {
+   "type": "p",
+   "page": 473,
+   "text": "Table 5. Specific drugs used in treatment of acute metabolic disorders",
+   "id": "8.4-40"
+  },
+  {
+   "type": "table",
+   "page": 473,
+   "header": [
+    [
+     "**Drug**"
+    ],
+    [
+     "**Disorder Dose**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**NTBC**"
+     ],
+     [
+      "Tyrosinemia 1-2 mg/kg/once a day"
+     ]
+    ],
+    [
+     [
+      "**Betaine**"
+     ],
+     [
+      "Homocystinuria 120 mg/kg/d in 3 doses"
+     ]
+    ],
+    [
+     [
+      "**Sodium benzoate**"
+     ],
+     [
+      "Urea cycle defects 250 mg/kg/d in 3 doses"
+     ]
+    ],
+    [
+     [
+      "**Sodium phenylbutyrate**"
+     ],
+     [
+      "Urea cycle defects 250 mg/kg/d in 3 doses"
+     ]
+    ],
+    [
+     [
+      "**Arginine**"
+     ],
+     [
+      "Urea cycle defects 250 mg/kg/d in 3 doses"
+     ]
+    ],
+    [
+     [
+      "**Biotin**"
+     ],
+     [
+      "Propionic aciduria 15 mg/kg/ once a day"
+     ]
+    ],
+    [
+     [
+      "**Hydroxycobalamin**"
+     ],
+     [
+      "Methylmalonic aciduria 1 mg/d SC or IV"
+     ]
+    ],
+    [
+     [
+      "**Thiamin Riboflavin**"
+     ],
+     [
+      "Maple syrup urine disease 150 mg/once a day Glutaric aciduria type 2 150 mg/once a day"
+     ]
+    ]
+   ],
+   "id": "8.4-41"
+  },
+  {
+   "type": "p",
+   "page": 473,
+   "text": "NTBC - 2-nitro-4-trifluoromethylbenzyl 1, 3 cyclohexanedione",
+   "id": "8.4-42"
+  },
+  {
+   "type": "h4",
+   "page": 473,
+   "text": "Further Reading",
+   "id": "8.4-43"
+  },
+  {
+   "type": "ul",
+   "page": 474,
+   "items": [
+    {
+     "text": "Mohamed S. Treatment strategies for acute metabolic disorders in neonates. Sudan J Paediatr. 2011;11(2):6-13. PMID: 27493313; PMCID: PMC4949838.",
+     "style": "disc"
+    },
+    {
+     "text": "⁠MacNeill EC, Brill JE. Inborn errors of metabolism in the emergency department: Undiagnosed and management of the known. Emerg Med Clin North Am. 2018;36(2):369-385. doi:10.1016/j.emc.2017.12.014.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.4-44"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

@@ -15,14 +15,16 @@ def color_of(c):
 
 # Characters of symbol fonts the PDF keeps in the private-use area, as printed
 # (checked against the page image): SymbolMT < and >, Wingdings ⇨.
-GLYPHS = {'\uf03c': '<', '\uf03e': '>', '\uf0f0': '⇨'}
+GLYPHS = {'\uf03c': '<', '\uf03e': '>', '\uf0f0': '⇨', '\uf02a': '*', '\uf0ad': '↑', '\uf0af': '↓', '\uf0a3': '≤',
+          '\uf022': '→', '\uf07d': '▶'}
 def fix_glyphs(text):
     return ''.join(GLYPHS.get(ch, ch) for ch in text)
 
 
 def page_words(page):
     words = page.extract_words(extra_attrs=['fontname', 'size', 'non_stroking_color'], keep_blank_chars=False, x_tolerance=XTOL, use_text_flow=False)
-    for w in words: w['text'] = fix_glyphs(w['text'])
+    # an asterisk the page prints is kept as \* (a pair of * marks bold in the content)
+    for w in words: w['text'] = fix_glyphs(w['text']).replace('*', '\\*')
     return [w for w in words if 40 < w['top'] < 775 and w['text'].strip()]
 
 
@@ -72,13 +74,47 @@ def table_block(page, box, words, pics=()):
     # columns: thin vertical rulings inside the table
     xs = merge([(r['x0'] + r['x1']) / 2 for r in page.rects if r['width'] < 2 and r['height'] > 3 and top - 2 <= r['top'] <= bot + 2 and x0 + 4 < (r['x0'] + r['x1']) / 2 < x1 - 4], 3)
     cols = [x0] + xs + [x1]
+    # text printed turned a quarter anticlockwise (read bottom to top), as in some label columns
+    rot = [c for c in page.chars if abs(c['matrix'][1] - 1) < 0.02 and abs(c['matrix'][2] + 1) < 0.02
+           and x0 - 1 <= c['x0'] <= x1 + 1 and top - 1 <= c['top'] <= bot + 1]
+    def rotated_phrases(xa, xb):
+        """Rotated text of a column as phrases: (top, lines). A label set sideways may run
+        across several rows (a merged cell); it belongs to the first row it covers."""
+        cs = sorted((c for c in rot if xa <= (c['x0'] + c['x1']) / 2 <= xb), key=lambda c: c['top'])
+        groups = []
+        for c in cs:   # chars of one label touch vertically (lines of one label sit side by side)
+            g = next((g for g in groups if c['top'] - g['bottom'] < 8 and c['bottom'] - g['top'] > -8 * 30), None)
+            if g and c['top'] - g['bottom'] < 8:
+                g['chars'].append(c); g['bottom'] = max(g['bottom'], c['bottom'])
+            else:
+                groups.append({'top': c['top'], 'bottom': c['bottom'], 'chars': [c]})
+        out = []
+        for g in groups:
+            cols_ = {}
+            for c in g['chars']: cols_.setdefault(round(c['x0'] / 3), []).append(c)
+            lines = [re.sub(r'\s+', ' ', ''.join(c['text'] for c in sorted(v, key=lambda c: -c['bottom']))).strip() for _, v in sorted(cols_.items())]
+            lines = [l for l in lines if l]
+            # a word broken over the sideways lines (INTER / VENTI / ON) is one word
+            if len(lines) > 1 and all(re.fullmatch(r'[A-Z]+', l) for l in lines):
+                lines = [''.join(lines)]
+            if lines: out.append((g['top'], lines))
+        return out
+    def on_rot(w):
+        return any(c['x0'] - 0.5 <= (w['x0'] + w['x1']) / 2 <= c['x1'] + 0.5 and c['top'] - 0.5 <= (w['top'] + w['bottom']) / 2 <= c['bottom'] + 0.5 for c in rot)
+    phrases = {i: rotated_phrases(xa, xb) for i, (xa, xb) in enumerate(zip(cols, cols[1:]))} if rot else {}
+    def block_start(ci, t):
+        """The top of the cell (a merged one) holding a sideways label: the last ruling across that column above it."""
+        xa, xb = cols[ci], cols[ci + 1]
+        across = [e['top'] for e in page.edges if e['orientation'] == 'h' and e['x0'] <= xa + 3 and e['x1'] >= xb - 3 and e['top'] <= t + 1]
+        return max(across) if across else top
     rows = []
     for ya, yb in zip(ys, ys[1:]):
         if yb - ya < 4: continue
         row = []
-        for xa, xb in zip(cols, cols[1:]):
-            cw = [w for w in words if inside(w, (xa, ya, xb, yb), 0)]
-            lines = cell_lines(cw, xb)
+        for ci, (xa, xb) in enumerate(zip(cols, cols[1:])):
+            cw = [w for w in words if inside(w, (xa, ya, xb, yb), 0) and not (rot and on_rot(w))]
+            sideways = [l for t, ls in phrases.get(ci, []) if ya - 2 <= block_start(ci, t) < yb - 2 for l in ls]
+            lines = cell_lines(cw, xb) + sideways
             # pictures printed in this cell, in order, as {{pic:n}} (n: the picture's number on the page)
             cell_pics = [n for n, b in pics if within(b, (xa, ya, xb, yb))]
             lines = [f'{{{{pic:{n}}}}}' for n in cell_pics] + lines if cell_pics else lines
@@ -120,8 +156,10 @@ def line_texts(words):
             lines[-1]['words'].append(w)
             continue
         # a subscript or superscript (smaller, set a little lower or higher) belongs to its line
-        host = next((ln for ln in reversed(lines[-3:]) if abs(ln['top'] - w['top']) < 8
-                     and w['size'] < 0.85 * max(x['size'] for x in ln['words'])), None)
+        # (only a short mark set right against a word of that line, like the 2 of SpO2)
+        host = next((ln for ln in reversed(lines[-3:]) if abs(ln['top'] - w['top']) < 8 and len(w['text']) <= 3
+                     and w['size'] < 0.85 * max(x['size'] for x in ln['words'])
+                     and any(abs(w['x0'] - x['x1']) < 1.5 for x in ln['words'])), None)
         if host is not None:
             host['words'].append(w)
         else:
@@ -169,7 +207,7 @@ def join(a, b):
     if a.endswith('-') and b[:1].islower(): return a + b
     return a + ' ' + b
 
-def build(pdf_path, first, last, offset, label=None, regions=None, auto_pictures=True):
+def build(pdf_path, first, last, offset, label=None, regions=None, auto_pictures=True, skip_pages=()):
     """`regions(pdf_page)`: hand-set regions [{'box', 'kind', 'id'}] on that page: a chart drawn in the
     PDF, a picture made of several pieces, or a form. Every other raster picture on the page is a region
     of its own (kind 'picture'), or, inside a table, a picture in its cell."""
@@ -177,6 +215,9 @@ def build(pdf_path, first, last, offset, label=None, regions=None, auto_pictures
     blocks = []
     last_line = None
     for pn in range(first, last + 1):
+        if pn in skip_pages:   # typed by hand: nothing from its text layer
+            last_line = None
+            continue
         printed = label(pn) if label else pn - offset
         page = pdf.pages[pn - 1]
         words = page_words(page)

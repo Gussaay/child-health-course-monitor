@@ -1,0 +1,712 @@
+{
+ "id": "9.14",
+ "title": "9.14 Neonatal Tuberculosis",
+ "pages": [
+  537,
+  545
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 537,
+   "text": "9.14 Neonatal Tuberculosis",
+   "id": "9.14-1"
+  },
+  {
+   "type": "h4",
+   "page": 537,
+   "text": "Synopsis & Key Points",
+   "id": "9.14-2"
+  },
+  {
+   "type": "ul",
+   "page": 537,
+   "items": [
+    {
+     "text": "**Congenital TB is rare but rapidly fatal if untreated.** High index of suspicion is paramount, especially in neonates born to mothers with active, untreated, or multi-drug resistant (MDR) TB.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Clinical presentation is non-specific** (e.g., fever, respiratory distress, hepatosplenomegaly), often mimicking common neonatal sepsis. Diagnosis relies heavily on a **history of maternal/household exposure** and a combination of laboratory/radiological findings, rather than single definitive tests.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**Empirical multi-drug therapy (MDT) must be initiated immediately** upon suspicion, even before bacteriological confirmation, to prevent rapid disease progression and high mortality.",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "9.14-3"
+  },
+  {
+   "type": "h3",
+   "page": 537,
+   "text": "9.14.1 Definition & Epidemiology",
+   "id": "9.14-4"
+  },
+  {
+   "type": "h4",
+   "page": 537,
+   "text": "Definition",
+   "id": "9.14-5"
+  },
+  {
+   "type": "p",
+   "page": 537,
+   "text": "Neonatal Tuberculosis (TB) refers to infection with Mycobacterium tuberculosis in a newborn, generally presenting within the first few weeks to three months of life. It is broadly categorized into:",
+   "id": "9.14-6"
+  },
+  {
+   "type": "ul",
+   "page": 537,
+   "items": [
+    {
+     "text": "**Congenital TB:** Infection acquired in utero via transplacental hematogenous spread, or by aspiration/ingestion of infected amniotic fluid during birth.",
+     "style": "disc"
+    },
+    {
+     "text": "**Postnatal (Neonatal) TB:** Infection acquired after birth, typically via airborne transmission (droplets) from a close infectious contact (most commonly the mother or a household member).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-7"
+  },
+  {
+   "type": "h4",
+   "page": 537,
+   "text": "Epidemiology",
+   "id": "9.14-8"
+  },
+  {
+   "type": "ul",
+   "page": 537,
+   "items": [
+    {
+     "text": "**Incidence/Prevalence:** The incidence of congenital TB is extremely low but widely considered to be **underestimated** globally due to non-specific presentation and diagnostic challenges. It is more common in areas with a high TB burden and poor antenatal screening.",
+     "style": "disc"
+    },
+    {
+     "text": "**Mortality:** The mortality rate is high, often exceeding **50%** if diagnosis and appropriate treatment are delayed.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-9"
+  },
+  {
+   "type": "h3",
+   "page": 538,
+   "text": "9.14.2 Risk Factors / Aetiology",
+   "id": "9.14-10"
+  },
+  {
+   "type": "p",
+   "page": 538,
+   "text": "Neonatal TB is caused by the bacterium Mycobacterium tuberculosis. The risk of transmission and disease progression is determined by:",
+   "id": "9.14-11"
+  },
+  {
+   "type": "ul",
+   "page": 538,
+   "items": [
+    {
+     "text": "**Maternal Active TB Disease:** The primary risk factor. Especially if the mother has untreated or inadequately treated **pulmonary TB (PTB)**, **miliary TB**, or **genitourinary TB** during pregnancy/delivery.",
+     "style": "disc"
+    },
+    {
+     "text": "**Infectious Contact:** Close household or caregiver contact with a person (mother, father, relative, healthcare worker) with **sputum-smear-positive pulmonary TB (or MDR/XDR-TB)**.",
+     "style": "disc"
+    },
+    {
+     "text": "**Immune Status:** The infant's immature immune system, particularly in **premature infants** or those with underlying conditions like **HIV exposure/infection** or **severe malnutrition**.",
+     "style": "disc"
+    },
+    {
+     "text": "**Diagnostic Delay:** Lack of antenatal screening for TB in the mother or failure to recognize the non-specific symptoms in the neonate.",
+     "style": "disc"
+    },
+    {
+     "text": "**Lack of Chemoprophylaxis:** Failure to initiate Isoniazid Preventive Therapy (IPT) in exposed but healthy neonates.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-12"
+  },
+  {
+   "type": "h3",
+   "page": 538,
+   "text": "9.14.3 Clinical Presentation (Symptoms and Signs)",
+   "id": "9.14-13"
+  },
+  {
+   "type": "p",
+   "page": 538,
+   "text": "Symptoms are notoriously non-specific, often mimicking common neonatal conditions (e.g., neonatal sepsis, pneumonia). Onset is typically delayed (**median presentation: 2–4 weeks** of age).",
+   "id": "9.14-14"
+  },
+  {
+   "type": "table",
+   "page": 539,
+   "header": [
+    [
+     "**System**"
+    ],
+    [
+     "**Symptoms**"
+    ],
+    [
+     "**Signs on Examination**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**General**"
+     ],
+     [
+      "**Failure to thrive** / Poor weight gain, Lethargy, Irritability, Reduced feeding, Persistent unexplained fever."
+     ],
+     [
+      "Weight decrease usually less than minus two standard deviations in Z-score"
+     ]
+    ],
+    [
+     [
+      "**Respiratory**"
+     ],
+     [
+      "Cough, **Respiratory distress**, Tachypnea (fast breathing), Cyanosis, Persistent pneumonia unresponsive to conventional antibiotics."
+     ],
+     [
+      "Adventitious lung sounds (crackles)."
+     ]
+    ],
+    [
+     [
+      "**GIT system**"
+     ],
+     [
+      "Vomiting, Abdominal distension."
+     ],
+     [
+      "**Hepatosplenomegaly** (highly suggestive of disseminated/congenital TB), Jaundice (prolonged)."
+     ]
+    ],
+    [
+     [
+      "**Central Nervous System (CNS)**"
+     ],
+     [
+      "Poor tone, Seizures, Bulging fontanelle (suggestive of TB Meningitis)."
+     ],
+     [
+      "May be associated with signs of upper motor neuron lesions"
+     ]
+    ],
+    [
+     [
+      "**Other**"
+     ],
+     [
+      "**Skin lesions** (papular, pustular), Ophthalmic lesions (rare)."
+     ],
+     [
+      "**Lymphadenopathy** (cervical, axillary, or localized to the porta hepatis)."
+     ]
+    ]
+   ],
+   "id": "9.14-15"
+  },
+  {
+   "type": "h3",
+   "page": 539,
+   "text": "9.14.4 Diagnosis & Workup",
+   "id": "9.14-16"
+  },
+  {
+   "type": "p",
+   "page": 539,
+   "text": "The diagnosis of neonatal TB is often presumptive and based on criteria, the common used one is Cantwell’s **Criteria** (or modified criteria) for congenital TB, requiring confirmation of a TB focus and exclusion of postnatal transmission. Diagnostic Criteria (Cantwell Criteria - Modified) A neonate should be diagnosed with **Confirmed Congenital TB** if:",
+   "id": "9.14-17"
+  },
+  {
+   "type": "ul",
+   "page": 539,
+   "items": [
+    {
+     "text": "Tuberculous lesion in the infant. **AND**",
+     "style": "disc"
+    },
+    {
+     "text": "At least one of the following:",
+     "style": "disc"
+    },
+    {
+     "text": "Lesions appearing in the first week of life.",
+     "style": "disc"
+    },
+    {
+     "text": "**Primary hepatic complex** or caseating granulomas in the liver.",
+     "style": "disc"
+    },
+    {
+     "text": "Evidence of TB in the mother’s placenta, endometrium, or maternal genital tract.",
+     "style": "disc"
+    },
+    {
+     "text": "Exclusion of other sources of infection.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-18"
+  },
+  {
+   "type": "p",
+   "page": 540,
+   "text": "Labs and Imaging Workup Algorithm",
+   "id": "9.14-19"
+  },
+  {
+   "type": "table",
+   "page": 540,
+   "header": [
+    [
+     "**Step**"
+    ],
+    [
+     "**Investigation**"
+    ],
+    [
+     "**Rationale & Interpretation**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1. **History**"
+     ],
+     [
+      "Maternal and Household TB history"
+     ],
+     [
+      "Essential for risk stratification. Document mother's treatment status and drug susceptibility."
+     ]
+    ],
+    [
+     [
+      "2. **Samples for Bacteriology (High Priority)**"
+     ],
+     [
+      "**Gastric Aspirates (GA)** (3 consecutive morning samples), **Tracheal Aspirate, Urine, CSF** (if CNS symptoms)."
+     ],
+     [
+      "Neonates have low bacillary loads; multiple specimens increase yield."
+     ]
+    ],
+    [
+     [
+      "3. **Microbiological Tests**"
+     ],
+     [
+      "**AFB Smear/Culture:** Gold standard (low sensitivity in neonates)."
+     ],
+     [
+      "Confirms M. tuberculosis. Culture is critical for Drug Susceptibility Testing (DST)."
+     ]
+    ],
+    [
+     [],
+     [
+      "Rapid Molecular Tests (RMT): Xpert MTB/RIF Ultra"
+     ],
+     [
+      "Preferred initial test. Detects M. tuberculosis DNA and Rifampicin resistance quickly. High sensitivity on CSF and tissue."
+     ]
+    ],
+    [
+     [
+      "4. **Imaging**"
+     ],
+     [
+      "**Chest X-Ray (CXR)** (Anteroposterior and Lateral)"
+     ],
+     [
+      "Look for typical findings: Hilar/mediastinal lymphadenopathy (hallmark in children), Miliary pattern (suggests disseminated disease), Consolidation/pleural effusion."
+     ]
+    ],
+    [
+     [],
+     [
+      "Abdominal Ultrasound"
+     ],
+     [
+      "Assess for **hepatosplenomegaly** and abdominal lymphadenopathy (e.g., porta hepatis nodes, suggestive of congenital TB)."
+     ]
+    ],
+    [
+     [],
+     [
+      "**Head CT/MRI** (If CNS symptoms)"
+     ],
+     [
+      "Rule out **TB meningitis** (hydrocephalus, basilar meningeal enhancement, tuberculomas)."
+     ]
+    ],
+    [
+     [
+      "5. **Supplementary Tests**"
+     ],
+     [
+      "Tuberculin Skin Test (TST) / IGRA"
+     ],
+     [
+      "Often negative in neonates due to immune immaturity (**Anergy**). A positive TST/IGRA supports infection but does not distinguish between latent/active disease."
+     ]
+    ],
+    [
+     [
+      "**6.Invasive tests that not routine**"
+     ],
+     [
+      "Histopathology/Biopsy"
+     ],
+     [
+      "Liver or lymph node biopsy if non-invasive tests are inconclusive (look for caseating granulomas)."
+     ]
+    ]
+   ],
+   "id": "9.14-20"
+  },
+  {
+   "type": "h3",
+   "page": 541,
+   "text": "9.14.5 Treatment Details (Active Disease)",
+   "id": "9.14-21"
+  },
+  {
+   "type": "ul",
+   "page": 541,
+   "items": [
+    {
+     "text": "Treatment should be started empirically immediately upon high suspicion of active TB disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Updated Treatment Regimen (Drug-Susceptible TB)",
+     "style": "disc"
+    },
+    {
+     "text": "The regimen for neonatal/infant TB is typically a 6-month course, similar to non-severe pediatric TB, but requires careful weight-based dosing and monitoring.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-22"
+  },
+  {
+   "type": "table",
+   "page": 541,
+   "header": [
+    [
+     "**Drug**"
+    ],
+    [
+     "**Recommended Daily Dose (WHO/AAP)**"
+    ],
+    [
+     "**Key Monitoring & Adjuncts**"
+    ],
+    [
+     "**Route**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Isoniazid (H)**"
+     ],
+     [
+      "**10–15 mg/kg** (Max 300 mg/day)"
+     ],
+     [
+      "Monitor LFTs. Co-administer **Pyridoxine (B6)** (5–10 mg/day) to prevent neuropathy."
+     ],
+     [
+      "PO / IV"
+     ]
+    ],
+    [
+     [
+      "**Rifampicin (R)**"
+     ],
+     [
+      "**15–20 mg/kg** (Max 600 mg/day)"
+     ],
+     [
+      "Monitor LFTs. May cause red-orange body fluids."
+     ],
+     [
+      "PO / IV"
+     ]
+    ],
+    [
+     [
+      "**Pyrazinamide (Z)**"
+     ],
+     [
+      "**30–40 mg/kg** (Max 2g/day)"
+     ],
+     [
+      "Monitor LFTs and serum Uric Acid."
+     ],
+     [
+      "PO / IV"
+     ]
+    ],
+    [
+     [
+      "**Ethambutol (E)**"
+     ],
+     [
+      "**20–25 mg/kg** (Max 1g/day)"
+     ],
+     [
+      "Monitor for optic neuritis (difficult to assess in neonates; use is limited/reserved for MDR or severe cases)."
+     ],
+     [
+      "PO / IV"
+     ]
+    ]
+   ],
+   "id": "9.14-23"
+  },
+  {
+   "type": "h3",
+   "page": 541,
+   "text": "9.14.6 Management Considerations",
+   "id": "9.14-24"
+  },
+  {
+   "type": "ul",
+   "page": 541,
+   "items": [
+    {
+     "text": "**Corticosteroids:** Should be used for **TB Meningitis** (Dexamethasone) and potentially for severe endobronchial TB or pleural/pericardial effusion.",
+     "style": "disc"
+    },
+    {
+     "text": "**MDR-TB:** Treatment requires immediate consultation with a pediatric TB expert. Regimens are specialized (e.g., fluoroquinolones, bedaquiline, linezolid) and guided by DST results.",
+     "style": "disc"
+    },
+    {
+     "text": "**Breastfeeding: Recommended** and safe. Anti-TB drugs pass into milk in small, non-toxic amounts. Separation of mother and neonate is only necessary if the mother has MDR-TB or is poorly adherent to treatment.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-25"
+  },
+  {
+   "type": "h3",
+   "page": 542,
+   "text": "9.14.7 Management Algorithm (Flowchart)",
+   "id": "9.14-26"
+  },
+  {
+   "type": "p",
+   "page": 542,
+   "text": "Algorithm for Assessment and Management of Neonates Exposed to or Suspected of TB",
+   "id": "9.14-27"
+  },
+  {
+   "type": "ul",
+   "page": 542,
+   "items": [
+    {
+     "text": "NEONATE BORN TO MOTHER WITH ACTIVE TB ⬇️",
+     "style": "disc"
+    },
+    {
+     "text": "IMMEDIATE EVALUATION",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Assess mother's treatment status & DST (if known).",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "Neonatal workup: CXR, Gastric Aspirate (GA) for Xpert/Culture, TST/IGRA (baseline). ⬇️",
+       "style": "num",
+       "num": "2."
+      }
+     ]
+    },
+    {
+     "text": "DECISION NODE: Is there evidence of Active TB Disease in Neonate?",
+     "style": "disc"
+    },
+    {
+     "text": "(Evidence: Abnormal CXR/US, positive RMT/Culture, strong clinical suspicion) ⬇️",
+     "style": "disc"
+    },
+    {
+     "text": "IF YES (Active TB Disease)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Action:** Admit, isolate (if mother infectious).",
+       "style": "circle"
+      },
+      {
+       "text": "Treatment: Start 4-drug regimen (HRZ[E]) immediately.",
+       "style": "circle"
+      },
+      {
+       "text": "**Duration:** 6–12 months (depending on severity).",
+       "style": "circle"
+      },
+      {
+       "text": "**Follow-up:** Repeat CXR/Labs, monitor for toxicity. ⬇️",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "IF NO (No Active TB / Latent TB Infection)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Action:** Separate only if mother is highly infectious/MDR/non-adherent. Encourage breastfeeding.",
+       "style": "circle"
+      },
+      {
+       "text": "Treatment: Start Isoniazid Preventive Therapy (IPT) (10-15 mg/kg daily).",
+       "style": "circle"
+      },
+      {
+       "text": "**Duration:** 6 months.",
+       "style": "circle"
+      },
+      {
+       "text": "**Follow-up:** Repeat TST/IGRA at 6 months. If positive, re-evaluate for active disease.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.14-28"
+  },
+  {
+   "type": "chart",
+   "page": 543,
+   "chart": "fig-543-1",
+   "id": "9.14-29"
+  },
+  {
+   "type": "h4",
+   "page": 544,
+   "text": "Evidence Summary",
+   "id": "9.14-30"
+  },
+  {
+   "type": "p",
+   "page": 544,
+   "text": "Level of Evidence (GRADE)",
+   "id": "9.14-31"
+  },
+  {
+   "type": "ul",
+   "page": 544,
+   "items": [
+    {
+     "text": "The evidence base for neonatal TB management is generally of **Low to Very Low quality** (Level C, expert consensus/observational studies), as randomized controlled trials (RCTs) are not feasible due to the disease's rarity and severity. Recommendations are largely extrapolated from studies on older infants and expert opinion from the WHO and pediatric societies.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-32"
+  },
+  {
+   "type": "h4",
+   "page": 544,
+   "text": "Key Trials/Studies & Consensus",
+   "id": "9.14-33"
+  },
+  {
+   "type": "ul",
+   "page": 544,
+   "items": [
+    {
+     "text": "**WHO Guidance (2014, 2022 Updates):** Strongly recommends the use of **fixed-dose combinations (FDCs)** where feasible, and higher mg/kg doses of first-line drugs for infants (<3 years) due to rapid drug metabolism.",
+     "style": "disc"
+    },
+    {
+     "text": "**Cantwell Criteria (1994):** Remains the cornerstone for defining congenital TB, although modern molecular diagnostics have supplemented the original microbiological requirements.",
+     "style": "disc"
+    },
+    {
+     "text": "**SHINE Trial (Ongoing/Recent Focus):** While primarily focused on treatment shortening in non-severe pediatric TB, it reinforces the need for effective, weight-adjusted regimens in young children.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-34"
+  },
+  {
+   "type": "h4",
+   "page": 545,
+   "text": "References & Further Reading",
+   "id": "9.14-35"
+  },
+  {
+   "type": "ul",
+   "page": 545,
+   "items": [
+    {
+     "text": "**World Health Organization (WHO).** Guidance for national tuberculosis programmes on the management of tuberculosis in children. 2nd edition. Geneva: WHO; 2014. (Updates are available in subsequent Consolidated Guidelines).",
+     "style": "disc"
+    },
+    {
+     "text": "**Cantwell MF, Shehab ZM, Costello AM, et al.** Brief report: Congenital tuberculosis. N Engl J Med. 1994;330(15):1051-1054. (Definitive diagnostic criteria).",
+     "style": "disc"
+    },
+    {
+     "text": "**American Academy of Pediatrics (AAP).** Red Book: Report of the Committee on Infectious Diseases. Latest Edition. Elk Grove Village, IL: AAP. (Provides updated US-based drug dosing and management recommendations for infants).",
+     "style": "disc"
+    },
+    {
+     "text": "**Centers for Disease Control and Prevention (CDC).** Managing Tuberculosis in Children: Guidelines. (Updated clinical guidelines, particularly for drug resistance).",
+     "style": "disc"
+    },
+    {
+     "text": "**Starke JR.** Tuberculosis in the Neonate. JAMA Pediatrics. 2014;168(4):393-394. (Review of diagnostic challenges and contemporary management).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.14-36"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-543-1",
+   "section": "9.14",
+   "page": 543,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-543-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 567,
+    "box": [
+     72.0,
+     72.0,
+     524.4,
+     750.6
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

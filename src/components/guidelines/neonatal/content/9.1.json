@@ -1,0 +1,149 @@
+{
+ "id": "9.1",
+ "title": "9.1 Congenital and Neonatal Malaria",
+ "pages": [
+  476,
+  477
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 476,
+   "text": "9.1 Congenital and Neonatal Malaria",
+   "id": "9.1-1"
+  },
+  {
+   "type": "h3",
+   "page": 476,
+   "text": "9.1.1 Introduction:",
+   "id": "9.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 476,
+   "items": [
+    {
+     "text": "Malaria is the commonest parasite infection in man. Malaria affects all ages including neonates and fetus.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal malaria in Sudan has significant impact on the health of pregnant women in addition to resulting in intra uterine growth retardation.",
+     "style": "disc"
+    },
+    {
+     "text": "It is transmitted to the baby either transplacently or from mother blood during birth.",
+     "style": "disc"
+    },
+    {
+     "text": "The clinical diagnosis can be difficult at times.",
+     "style": "disc"
+    },
+    {
+     "text": "The parasite has developed resistance to many drugs and there is no proper case control study to provide concrete evidence about the best drug for treatment, control and prevention.",
+     "style": "disc"
+    },
+    {
+     "text": "Prophylaxis remains the effective tool to compact malaria. Sudan has started vaccination Programme for children less than 5 yearbut it is too early to reach conclusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 476,
+   "text": "9.1.2 Case definition:",
+   "id": "9.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 476,
+   "items": [
+    {
+     "text": "**Probable Congenital malaria** is the condition causing combination of fever, anaemia, jaundice, and splenomegaly. Poor feeding, vomiting, lethargy and irritability in a baby born in endemic area during the first seven days of life.",
+     "style": "disc"
+    },
+    {
+     "text": "**NEONATAL MALARIA:** Caused by P. falciparum or Vivax due to infected mosquito bite during the first 28th days of life.",
+     "style": "disc"
+    },
+    {
+     "text": "The clinical features are similar to congenital malaria however it has to be differentiated from other causes of early neonatal jaundice and fever. During clinical practice it is difficult to differentiate between congenital and neonatal malaria.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.1-5"
+  },
+  {
+   "type": "h3",
+   "page": 476,
+   "text": "9.1.3 Laboratory diagnosis:",
+   "id": "9.1-6"
+  },
+  {
+   "type": "ul",
+   "page": 476,
+   "items": [
+    {
+     "text": "The stick yard for the diagnosis is detection of asexual form of the parasite in the blood film. RDT can also be used. PCR and serum IgM can be requested for congenital malaria.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.1-7"
+  },
+  {
+   "type": "h3",
+   "page": 477,
+   "text": "9.1.4 Treatment:",
+   "id": "9.1-8"
+  },
+  {
+   "type": "ul",
+   "page": 477,
+   "items": [
+    {
+     "text": "Artesunate IV 3mg/kg for three days.",
+     "style": "disc"
+    },
+    {
+     "text": "Quinine injection IM 10mg /kg twice daily for 5 days however you have to safe guard against hypoglycemia and hypotension during treatment.",
+     "style": "disc"
+    },
+    {
+     "text": "Recently WHO has recommended the use of oral (AL) Artemether_lumefantrine in the form of fixed dose combination.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.1-9"
+  },
+  {
+   "type": "h3",
+   "page": 477,
+   "text": "9.1.5 Prevention:",
+   "id": "9.1-10"
+  },
+  {
+   "type": "ul",
+   "page": 477,
+   "items": [
+    {
+     "text": "Antimalarial medication to mother near birth of at-risk baby.",
+     "style": "disc"
+    },
+    {
+     "text": "Use of mosquito net by pregnant women.",
+     "style": "disc"
+    },
+    {
+     "text": "Intermittent prevention treatment of malaria during pregnancy (IPTp) 1500mg/75mg from the second trimester at least doses.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.1-11"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

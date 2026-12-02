@@ -1,0 +1,644 @@
+{
+ "id": "5.4",
+ "title": "5.4 Neonatal Hyperglycaemia",
+ "pages": [
+  295,
+  299
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 295,
+   "text": "5.4 Neonatal Hyperglycaemia",
+   "id": "5.4-1"
+  },
+  {
+   "type": "h4",
+   "page": 295,
+   "text": "Synopsis & Key Points",
+   "id": "5.4-2"
+  },
+  {
+   "type": "p",
+   "page": 295,
+   "text": "Treat hyperglycaemia if:",
+   "id": "5.4-3"
+  },
+  {
+   "type": "ul",
+   "page": 295,
+   "items": [
+    {
+     "text": "Blood glucose ≥12 mmol/L on two occasions ≥2 hours apart, or",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent hyperglycaemia ≥12 mmol/L with glycosuria (≥2+ on dipstick)",
+     "style": "disc"
+    },
+    {
+     "text": "Common in premature and small-for-gestational-age infants",
+     "style": "disc"
+    },
+    {
+     "text": "Management includes monitoring, adjusting glucose delivery, and insulin therapy",
+     "style": "disc"
+    },
+    {
+     "text": "Preventing hypoglycaemia during insulin use is essential",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-4"
+  },
+  {
+   "type": "h3",
+   "page": 295,
+   "text": "5.4.1 Definition",
+   "id": "5.4-5"
+  },
+  {
+   "type": "ul",
+   "page": 295,
+   "items": [
+    {
+     "text": "No universally established definition, but treatment is recommended if:",
+     "style": "disc"
+    },
+    {
+     "text": "Two blood glucose readings ≥12 mmol/L ≥2 hours apart",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent glucose ≥12 mmol/L with glycosuria ≥2+",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-6"
+  },
+  {
+   "type": "h3",
+   "page": 295,
+   "text": "5.4.2 Risk Factors / Etiology",
+   "id": "5.4-7"
+  },
+  {
+   "type": "ul",
+   "page": 295,
+   "items": [
+    {
+     "text": "Immature pancreatic function",
+     "style": "disc"
+    },
+    {
+     "text": "Insulin resistance",
+     "style": "disc"
+    },
+    {
+     "text": "Glucose overload (equipment failure, admin error)",
+     "style": "disc"
+    },
+    {
+     "text": "Stress (infection, pain)",
+     "style": "disc"
+    },
+    {
+     "text": "Medications (e.g. glucocorticoids)",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-8"
+  },
+  {
+   "type": "h3",
+   "page": 295,
+   "text": "5.4.3 Clinical Presentation",
+   "id": "5.4-9"
+  },
+  {
+   "type": "ul",
+   "page": 295,
+   "items": [
+    {
+     "text": "Non-specific features include polyuria, dehydration, weight loss and feeding difficulties Diagnosis & Workup",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-10"
+  },
+  {
+   "type": "p",
+   "page": 295,
+   "text": "Blood glucose monitoring:",
+   "id": "5.4-11"
+  },
+  {
+   "type": "ul",
+   "page": 295,
+   "items": [
+    {
+     "text": "Every 6–8 hours in acutely ill infants (e.g. RDS, sepsis, NEC)",
+     "style": "disc"
+    },
+    {
+     "text": "Daily checks in stable infants <32 weeks, on parental nutrition, or with poor wt gain",
+     "style": "disc"
+    },
+    {
+     "text": "Urine glycosuria monitoring in corticosteroid-treated babies",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-12"
+  },
+  {
+   "type": "h3",
+   "page": 295,
+   "text": "5.4.4 Treatment Details",
+   "id": "5.4-13"
+  },
+  {
+   "type": "h4",
+   "page": 295,
+   "text": "Medication Review",
+   "id": "5.4-14"
+  },
+  {
+   "type": "ul",
+   "page": 295,
+   "items": [
+    {
+     "text": "Discontinue or adjust glucose-containing medications",
+     "style": "disc"
+    },
+    {
+     "text": "Consider switching diluents to sodium chloride 0.9%",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-15"
+  },
+  {
+   "type": "ul",
+   "page": 296,
+   "items": [
+    {
+     "text": "Investigate new or unexplained hyperglycaemia",
+     "style": "disc"
+    },
+    {
+     "text": "Take cultures and treat empirically if infection/NEC suspected",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-16"
+  },
+  {
+   "type": "h4",
+   "page": 296,
+   "text": "Fluids & Glucose",
+   "id": "5.4-17"
+  },
+  {
+   "type": "p",
+   "page": 296,
+   "text": "Calculate Glucose Infusion Rate (GIR): glucose infusion rate (mg/kg/min) = % glucose x fluid rate (mL/kg/day) 144",
+   "id": "5.4-18"
+  },
+  {
+   "type": "ul",
+   "page": 296,
+   "items": [
+    {
+     "text": "Reduce GIR gradually if >10 mg/kg/min",
+     "style": "disc"
+    },
+    {
+     "text": "PN: Acceptable GIR is 8–10 mg/kg/min",
+     "style": "disc"
+    },
+    {
+     "text": "Lipids: Should not exceed 40% of non-protein energy",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-19"
+  },
+  {
+   "type": "h4",
+   "page": 296,
+   "text": "Insulin Therapy",
+   "id": "5.4-20"
+  },
+  {
+   "type": "p",
+   "page": 296,
+   "text": "Insulin infusion is indicated if hyperglycaemia and glucosuria persisted despite GIR reduction.",
+   "id": "5.4-21"
+  },
+  {
+   "type": "h3",
+   "page": 296,
+   "text": "5.4.5 Hyperglycemia Management Algorithm",
+   "id": "5.4-22"
+  },
+  {
+   "type": "h4",
+   "page": 296,
+   "text": "Initial Assessment",
+   "id": "5.4-23"
+  },
+  {
+   "type": "ul",
+   "page": 296,
+   "items": [
+    {
+     "text": "**Start:** Blood Glucose ≥ **12 mmol/L→** Assess for clinical signs (e.g. dehydration, poor feeding)",
+     "style": "disc"
+    },
+    {
+     "text": "Glycosuria (dipstick ≥2+)",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-24"
+  },
+  {
+   "type": "h4",
+   "page": 296,
+   "text": "Step 1: Review & Adjust Inputs",
+   "id": "5.4-25"
+  },
+  {
+   "type": "ul",
+   "page": 296,
+   "items": [
+    {
+     "text": "Review medications (e.g. steroids, TPN components)",
+     "style": "disc"
+    },
+    {
+     "text": "Review fluid inputs and calculate **Glucose Infusion Rate (GIR).** If GIR is excessive, reduce GIR by **1–2 mg/kg/min**, t**argeting GIR: 4–7 mg/kg/min**",
+     "style": "disc"
+    },
+    {
+     "text": "If fluid needs remain high, switch to **5% dextrose**",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-26"
+  },
+  {
+   "type": "h4",
+   "page": 296,
+   "text": "Step 2: Monitor Response",
+   "id": "5.4-27"
+  },
+  {
+   "type": "ul",
+   "page": 296,
+   "items": [
+    {
+     "text": "Recheck Blood Sugar Level (BSL) every 2 hours",
+     "style": "disc"
+    },
+    {
+     "text": "Continue until 2 consecutive readings are between 3–6 mmol/L",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor for **hypoglycaemia** during GIR reduction",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-28"
+  },
+  {
+   "type": "h4",
+   "page": 296,
+   "text": "Step 3: Consider Insulin Therapy",
+   "id": "5.4-29"
+  },
+  {
+   "type": "p",
+   "page": 296,
+   "text": "If hyperglycemia and glycosuria persist despite GIR reduction:",
+   "id": "5.4-30"
+  },
+  {
+   "type": "ul",
+   "page": 296,
+   "items": [
+    {
+     "text": "Consider insulin infusion",
+     "style": "disc"
+    },
+    {
+     "text": "Refer to **pediatric endocrinology** if insulin dependence suspected",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-31"
+  },
+  {
+   "type": "h4",
+   "page": 297,
+   "text": "Insulin Therapy",
+   "id": "5.4-32"
+  },
+  {
+   "type": "ul",
+   "page": 297,
+   "items": [
+    {
+     "text": "Commence insulin therapy at 0.05 units/kg/hr and titrate according to response",
+     "style": "disc"
+    },
+    {
+     "text": "Target glucose while on insulin : 6–8 mmol/L",
+     "style": "disc"
+    },
+    {
+     "text": "Check blood glucose 1 hr from starting and hourly until target reached",
+     "style": "disc"
+    },
+    {
+     "text": "Increase the insulin by increments of 0.05–0.1 units/kg/hr",
+     "style": "disc"
+    },
+    {
+     "text": "Once blood glucose stable, continue to monitor glucose 4-hrly and observe hypoglycaemia",
+     "style": "disc"
+    },
+    {
+     "text": "If insulin needed >1 week, consider transient neonatal diabetes and refer to endocrinology",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-33"
+  },
+  {
+   "type": "table",
+   "page": 297,
+   "header": [
+    [
+     "**Blood Glucose (mmol/L)**"
+    ],
+    [
+     "**Action**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**>8**"
+     ],
+     [
+      "Increase insulin infusion rate"
+     ]
+    ],
+    [
+     [
+      "**6–8**"
+     ],
+     [
+      "Maintain rate"
+     ]
+    ],
+    [
+     [
+      "**4–6**"
+     ],
+     [
+      "Reduce rate"
+     ]
+    ],
+    [
+     [
+      "**≤4**"
+     ],
+     [
+      "Stop infusion"
+     ]
+    ]
+   ],
+   "id": "5.4-34"
+  },
+  {
+   "type": "h4",
+   "page": 297,
+   "text": "Administration of soluble insulin",
+   "id": "5.4-35"
+  },
+  {
+   "type": "ul",
+   "page": 297,
+   "items": [
+    {
+     "text": "Follow instructions in **Neonatal Formulary** for making up insulin infusion",
+     "style": "disc"
+    },
+    {
+     "text": "Dilute insulin 5 units to 50 mL with sodium chloride 0.9 % to give 0.1 units/1 mL. Infusion rate 0.1mL/kg/hr will give dose 0.01 units/kg/hr",
+     "style": "disc"
+    },
+    {
+     "text": "Administer soluble insulin infusion via a central line or dedicated peripheral cannula",
+     "style": "disc"
+    },
+    {
+     "text": "Before starting infusion, double prime all IV connecting and extension sets and T-connectors with insulin infusion fluid. Replace insulin infusion every 24 hr",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-36"
+  },
+  {
+   "type": "h4",
+   "page": 297,
+   "text": "Insulin Dependence Criteria: A neonate is considered insulin-dependent if:",
+   "id": "5.4-37"
+  },
+  {
+   "type": "ul",
+   "page": 297,
+   "items": [
+    {
+     "text": "Persistent BGL > **12–15 mmol/L** despite GIR reduced to **4–7 mg/kg/min**",
+     "style": "disc"
+    },
+    {
+     "text": "Secondary causes addressed (e.g. sepsis, stress, meds)",
+     "style": "disc"
+    },
+    {
+     "text": "Glycosuria remains **≥2+ or ≥3+**",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical signs of: osmotic diuresis, electrolyte imbalance and failure to thrive",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-38"
+  },
+  {
+   "type": "chart",
+   "page": 298,
+   "chart": "hyperglycaemia-guideline",
+   "id": "5.4-39"
+  },
+  {
+   "type": "p",
+   "page": 298,
+   "text": "blood glucose 4 hourly",
+   "id": "5.4-40"
+  },
+  {
+   "type": "h4",
+   "page": 299,
+   "text": "References",
+   "id": "5.4-41"
+  },
+  {
+   "type": "ul",
+   "page": 299,
+   "items": [
+    {
+     "text": "NHS Greater Glasgow and Clyde. Hyperglycemia in the",
+     "style": "disc"
+    },
+    {
+     "text": "Neonate (1208). Right Decisions Neonatology Guidelines; 2025. Available from: Hyperglycemia in the Neonate",
+     "style": "disc"
+    },
+    {
+     "text": "Ghanim RF, Omar MS, Khan A. Managing transient neonatal hyperglycemia in an extreme premature baby with subcutaneous insulin Degludec: a case report. BMJ Paediatrics Open. 2024;8(Suppl 4):A23.2. Available from: BMJ Paediatrics Case Report",
+     "style": "disc"
+    },
+    {
+     "text": "Thames Valley & Wessex Neonatal Network. Insulin Infusion Guideline. University Hospital Southampton NHS Foundation Trust; 2025. Available from: TVW Insulin Guideline",
+     "style": "disc"
+    },
+    {
+     "text": "Medusa Injectable Medicines Guide. Soluble Insulin for Neonatal Use. Royal College of Paediatrics and Child Health; 2025. Available from: Medusa Guide",
+     "style": "disc"
+    },
+    {
+     "text": "NICE. Diabetes in Pregnancy: Management from Preconception to the Postnatal Period. NICE guideline [NG3]. London: National Institute for Health and Care Excellence; 2025. Available from: NICE NG3 Guideline",
+     "style": "disc"
+    },
+    {
+     "text": "Frontiers in Pediatrics. Hyperglycaemia in the Newborn Infant: Physiology Versus Pathology. 2021. Available from: Frontiers Review Article",
+     "style": "disc"
+    },
+    {
+     "text": "Ashford and St. Peter’s Hospitals NHS Foundation Trust. Neonatal Hyperglycemia Guideline [Internet]. Surrey: ASPH Neonatal Unit; 2025 Feb [cited 2025 Aug 28]. Available from: https://ashfordstpeters.net/Guidelines_Neonatal/Hyperglycaemia-Feb- 2025.pdf",
+     "style": "disc"
+    }
+   ],
+   "id": "5.4-42"
+  }
+ ],
+ "charts": [
+  {
+   "id": "hyperglycaemia-guideline",
+   "section": "5.4",
+   "page": 298,
+   "kind": "figure",
+   "title": "Guidelines of Neonatal Hypeglycaemia (August2025)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/hyperglycaemia-guideline.webp",
+   "pdfText": [
+    "Guidelines of Neonatal Hypeglycaemia",
+    "August2025",
+    "≥1",
+    "Identify Hyperglycaemia",
+    "Check for clinical signs(dehydration, poor feeding)",
+    "≥ +",
+    "Review medications and fluids",
+    "Calculate GIR.",
+    "Target GIR 4-7 mg/kg/min)",
+    "If GTR high reduce by 1-2mg/kg/min,",
+    "depending on glucose level",
+    "If fluid needs remain high Switch to 5% Dextrose",
+    "Baby considered to have",
+    "insulin dependence if:",
+    "Recheck Blood Sugar level every 2 hrs",
+    "-BG levels persistently exceeds",
+    "Continue until 2 consecutive readings are",
+    "10-15mmoll/L despite",
+    "between **3–6 mmol/L**",
+    "GIR reduced to 4-7mg/kg/hr",
+    "Secondary causes addressed",
+    "(Sepsis, Stress, Medications) If hyperglycaemiaare betweenand3-6glycosuriammol/L persist",
+    "-Glycosuria remains > +2 or +3",
+    "despiteMonitorGIRforreduction,Considerhypoglycaemia duringIV insulinGIR",
+    "-Clinical signs of:",
+    "reductioninfusion",
+    "Osmotic diuresis",
+    "Electrolytes imbalance",
+    "Cive IV insuth infusion at 0.05-0.1 units/kg/hr",
+    "Failure to thrive",
+    "Check blood glucose 1 hr from the start, and",
+    "hrly",
+    "till target reached",
+    "Increase insulin infusion by elements 0.05-",
+    "0.1units/kg/hr",
+    "Consider insulin dependence",
+    "Refer to Endocrinology for further **NO**",
+    "Blood Glucose level stable?",
+    "Management",
+    "YES",
+    "Discontinue insulin infusion",
+    "Check blood gGlucose 4hrly",
+    "Check"
+   ],
+   "text": [
+    "# Guidelines of Neonatal Hypeglycaemia",
+    "**August2025**",
+    "> Blood Glucose ≥12mmol/L",
+    "> Identify Hyperglycaemia",
+    "Check for clinical signs(dehydration, poor feeding)",
+    "Glycosuria (dipstix ≥2+)",
+    "> Review medications and fluids",
+    "Calculate GIR.",
+    "Target GIR 4-7 mg/kg/min)",
+    "> If GTR high ⟹ reduce by 1-2mg/kg/min, depending on glucose level",
+    "If fluid needs remain high ⟹ Switch to 5% Dextrose",
+    "> Recheck Blood Sugar level every 2 hrs",
+    "Continue until 2 consecutive readings are between **3–6 mmol/L**",
+    "> If hyperglycaemia and glycosuria persist despite GIR reduction,Consider IV insulin",
+    "> Cive IV insuth infusion at 0.05-0.1 units/kg/hr",
+    "Check blood glucose 1 hr from the start, and hrly",
+    "> Blood Glucose level stable?",
+    "# YES",
+    "> Discontinue insulin infusion",
+    "Check blood gGlucose 4hrly",
+    "# NO",
+    "> Consider insulin dependence",
+    "Refer to Endocrinology for further Management",
+    "> **Baby considered to have insulin dependence if:**",
+    "-BG levels persistently exceeds 10-15mmoll/L despite GIR reduced to 4-7mg/kg/hr",
+    "- Secondary causes addressed (Sepsis, Stress, Medications)",
+    "-Glycosuria remains > +2 or +3",
+    "-Clinical signs of:",
+    "-- Osmotic diuresis",
+    "-- Electrolytes imbalance",
+    "-- Failure to thrive"
+   ],
+   "region": {
+    "pdf_page": 322,
+    "box": [
+     40,
+     52,
+     522,
+     722
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

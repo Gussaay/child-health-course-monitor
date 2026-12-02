@@ -1,0 +1,278 @@
+{
+ "id": "9.11",
+ "title": "9.11 Hepatitis B Infection in Newborns",
+ "pages": [
+  524,
+  526
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 524,
+   "text": "9.11 Hepatitis B Infection in Newborns",
+   "id": "9.11-1"
+  },
+  {
+   "type": "h4",
+   "page": 524,
+   "text": "Key points",
+   "id": "9.11-2"
+  },
+  {
+   "type": "ul",
+   "page": 524,
+   "items": [
+    {
+     "text": "To prevent perinatally transmitted Hepatitis B, newborns should receive Hepatitis B Immune Globulin (HBIG) (0.5 mL I M) and the first dose of Hepatitis B vaccine (HepB) within 12 hours of birth (up to 24 hours), if the mother is HBs Ag-positive",
+     "style": "disc"
+    },
+    {
+     "text": "The remaining HepB vaccine doses are completed according to the recommended national EPI schedule.",
+     "style": "disc"
+    },
+    {
+     "text": "Post-vaccination serologic testing for the hepatitis B surface antigen (HBs Ag) and anti-hepatitis B surface antigen (anti-HBs) is performed at 9-12 months of age. This testing determines if the infant has developed immunity or has a chronic HBV infection.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.11-3"
+  },
+  {
+   "type": "p",
+   "page": 524,
+   "text": "9.11.1 Premature baby born to mother with positive Hepatitis B",
+   "id": "9.11-4"
+  },
+  {
+   "type": "ul",
+   "page": 524,
+   "items": [
+    {
+     "text": "For preterm infants born to HBsAg-positive mothers, both the hepatitis B vaccine and hepatitis B immunoglobulin (HBIG) are recommended within 12-24 hours of birth.",
+     "style": "disc"
+    },
+    {
+     "text": "For infants with a birth weight less than 2 kg or born prematurely, a full dose of HBIG should be given. Complete the vaccine series according to the recommended national EPI schedule.",
+     "style": "disc"
+    },
+    {
+     "text": "Birth dose vaccination may be delayed for newborns who are unstable at the discretion of the healthcare worker.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.11-5"
+  },
+  {
+   "type": "h3",
+   "page": 524,
+   "text": "9.11.2 Hepatitis B Antigens & Antibodies",
+   "id": "9.11-6"
+  },
+  {
+   "type": "ul",
+   "page": 524,
+   "items": [
+    {
+     "text": "**HBsAg** — Hepatitis B Surface Antigen :",
+     "style": "disc",
+     "items": [
+      {
+       "text": "First marker of infection.",
+       "style": "circle"
+      },
+      {
+       "text": "Indicates active acute or chronic infection.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Anti-HBs** — Hepatitis B Surface Antibody",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Appears after recovery or vaccination.",
+       "style": "circle"
+      },
+      {
+       "text": "Indicates immunity.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Anti-HBc** (Total)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Includes IgM + IgG.",
+       "style": "circle"
+      },
+      {
+       "text": "Indicates past or current infection (not from vaccine).",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.11-7"
+  },
+  {
+   "type": "ul",
+   "page": 525,
+   "items": [
+    {
+     "text": "Anti-HBc IgM:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Marker of acute infection or reactivation.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Anti-HBc IgG:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Indicates past exposure, persists for life.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "HBeAg :",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Marker of high viral replication and infectivity.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Anti-HBe:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Indicates reduced viral replication and infectivity.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "HBV DNA",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Measures viral load; used to monitor treatment.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.11-8"
+  },
+  {
+   "type": "h3",
+   "page": 525,
+   "text": "9.11.3 Hepatitis B infection Interpretation Table",
+   "id": "9.11-9"
+  },
+  {
+   "type": "table",
+   "page": 525,
+   "header": [
+    [
+     "**Marker Pattern**"
+    ],
+    [
+     "Interpretation"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**HBsAg +, IgM anti-HBc +**"
+     ],
+     [
+      "Acute Hepatitis B"
+     ]
+    ],
+    [
+     [
+      "**HBsAg +, IgM anti-HBc –, IgG anti-HBc +**"
+     ],
+     [
+      "Chronic infection"
+     ]
+    ],
+    [
+     [
+      "**HBsAg –, Anti-HBs +, Anti-HBc +**"
+     ],
+     [
+      "Immunity from past infection"
+     ]
+    ],
+    [
+     [
+      "**HBsAg –, Anti-HBs +, Anti-HBc –**"
+     ],
+     [
+      "Immunity from vaccination"
+     ]
+    ],
+    [
+     [
+      "**HBsAg –, Anti-HBs –, Anti-HBc +**"
+     ],
+     [
+      "Isolated core antibody"
+     ]
+    ],
+    [
+     [
+      "**HBsAg –, Anti-HBs –, IgM anti-HBc +**"
+     ],
+     [
+      "Window period"
+     ]
+    ]
+   ],
+   "id": "9.11-10"
+  },
+  {
+   "type": "chart",
+   "page": 526,
+   "chart": "fig-526-1",
+   "id": "9.11-11"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-526-1",
+   "section": "9.11",
+   "page": 526,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-526-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 550,
+    "box": [
+     72.0,
+     72.0,
+     523.2,
+     748.5
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

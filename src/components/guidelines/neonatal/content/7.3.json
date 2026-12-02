@@ -1,0 +1,1026 @@
+{
+ "id": "7.3",
+ "title": "7.3 Hypoxic-Ischemic Encephalopathy",
+ "pages": [
+  413,
+  419
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 413,
+   "text": "7.3 Hypoxic-Ischemic Encephalopathy",
+   "id": "7.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 413,
+   "text": "Key Points",
+   "id": "7.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 413,
+   "items": [
+    {
+     "text": "Therapeutic hypothermia (TH) significantly improves outcome of hypoxic-Ischemic Encephalopathy (HIE).",
+     "style": "disc"
+    },
+    {
+     "text": "TH should be commenced within 6 hours of birth.",
+     "style": "disc"
+    },
+    {
+     "text": "15% to 25% of infants with HIE DIE.",
+     "style": "disc"
+    },
+    {
+     "text": "25% to 30% of survivors have long-term disability",
+     "style": "disc"
+    },
+    {
+     "text": "Treatment of infants with HIE is generally supportive",
+     "style": "disc"
+    },
+    {
+     "text": "TH initiated after 6 hours of birth may have possible treatment benefit but the results are not conclusive.",
+     "style": "disc"
+    },
+    {
+     "text": "Early recognition and effective treatment of seizures are priorities.",
+     "style": "disc"
+    },
+    {
+     "text": "Phenobarbital remains the first line antiseizure medication",
+     "style": "disc"
+    },
+    {
+     "text": "Early discontinuation of antiseizure medications is safe following cessation of seizures",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 413,
+   "text": "7.3.1 Definition",
+   "id": "7.3-4"
+  },
+  {
+   "type": "h4",
+   "page": 413,
+   "text": "Neonatal depression",
+   "id": "7.3-5"
+  },
+  {
+   "type": "ul",
+   "page": 413,
+   "items": [
+    {
+     "text": "Clinical state of low APGAR score and its components and correlates, such as hypotonia, depressed reflexes, including cry, suck and Moro. Decreased consciousness difficulty in initiating and maintaining respiration, poor color and bradycardia.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-6"
+  },
+  {
+   "type": "h4",
+   "page": 413,
+   "text": "Neonatal encephalopathy (ne)",
+   "id": "7.3-7"
+  },
+  {
+   "type": "ul",
+   "page": 413,
+   "items": [
+    {
+     "text": "A clinically defined syndrome of disturbed neurologic function in the earliest days of life in an infant born at or beyond 35 weeks of gestation, manifest by subnormal level of consciousness or seizure, and often accompanied by difficulty with initiation and maintaining respiration and depression of tone and reflexes.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-8"
+  },
+  {
+   "type": "h4",
+   "page": 413,
+   "text": "Hypoxic-ischemic encephalopathy",
+   "id": "7.3-9"
+  },
+  {
+   "type": "ul",
+   "page": 413,
+   "items": [
+    {
+     "text": "Is a subtype of NE for which the etiology is considered to be LIMITATION of oxygen and blood flow **NEAR THE TIME OF BIRTH**.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-10"
+  },
+  {
+   "type": "h3",
+   "page": 413,
+   "text": "7.3.2 Risk factors",
+   "id": "7.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 413,
+   "items": [
+    {
+     "text": "Birth sentinel events",
+     "style": "disc"
+    },
+    {
+     "text": "Placental abruptio",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-12"
+  },
+  {
+   "type": "ul",
+   "page": 414,
+   "items": [
+    {
+     "text": "Uterine rupture",
+     "style": "disc"
+    },
+    {
+     "text": "Cord prolapse",
+     "style": "disc"
+    },
+    {
+     "text": "Meconium",
+     "style": "disc"
+    },
+    {
+     "text": "Chorioamnionitis",
+     "style": "disc"
+    },
+    {
+     "text": "Resuscitation",
+     "style": "disc"
+    },
+    {
+     "text": "low Apgar score , less than 5 at 5 minutes and 10 minutes",
+     "style": "disc"
+    },
+    {
+     "text": "Fetal umbilical cord blood gas",
+     "style": "disc"
+    },
+    {
+     "text": "PH less than 7.0",
+     "style": "disc"
+    },
+    {
+     "text": "Base Deficit more than 12mmol/L",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-13"
+  },
+  {
+   "type": "h3",
+   "page": 414,
+   "text": "7.3.3 Mechanism of neuronal injury",
+   "id": "7.3-14"
+  },
+  {
+   "type": "p",
+   "page": 414,
+   "text": "Neuronal death occurs in two phases",
+   "id": "7.3-15"
+  },
+  {
+   "type": "ul",
+   "page": 414,
+   "items": [
+    {
+     "text": "Acute Phase: rapid cell death within 12 hours, as a result of NECROSIS",
+     "style": "disc"
+    },
+    {
+     "text": "Secondary Phase: Apoptosis, neurons die over hours and days",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-16"
+  },
+  {
+   "type": "p",
+   "page": 414,
+   "text": "THE SECONDARY PHASE IS MORE TARGETABLE AND MODIFIABLE",
+   "id": "7.3-17"
+  },
+  {
+   "type": "h3",
+   "page": 414,
+   "text": "7.3.4 Clinical presentation signs",
+   "id": "7.3-18"
+  },
+  {
+   "type": "ul",
+   "page": 414,
+   "items": [
+    {
+     "text": "Abnormal state of consciousness",
+     "style": "disc"
+    },
+    {
+     "text": "Hyperalert",
+     "style": "disc"
+    },
+    {
+     "text": "Irritable",
+     "style": "disc"
+    },
+    {
+     "text": "Lethargic",
+     "style": "disc"
+    },
+    {
+     "text": "Obtunded",
+     "style": "disc"
+    },
+    {
+     "text": "Poor tone",
+     "style": "disc"
+    },
+    {
+     "text": "Abnormal posturing",
+     "style": "disc"
+    },
+    {
+     "text": "Absent primitive reflexes",
+     "style": "disc"
+    },
+    {
+     "text": "Seizures",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory or feeding difficulties SEVERITY",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-19"
+  },
+  {
+   "type": "h4",
+   "page": 415,
+   "text": "7.3.5 Severity of Neonatal Encephalopathy Based on Modified Sarnat Scoring",
+   "id": "7.3-20"
+  },
+  {
+   "type": "table",
+   "page": 415,
+   "header": [
+    [
+     "Clinical Feature"
+    ],
+    [
+     "Stage 1 (Mild)"
+    ],
+    [
+     "Stage 2 (Moderate)"
+    ],
+    [
+     "Stage 3 (Severe)"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Level of consciousness"
+     ],
+     [
+      "Hyperalert"
+     ],
+     [
+      "Lethargic / Obtunded"
+     ],
+     [
+      "Stupor or coma"
+     ]
+    ],
+    [
+     [
+      "Activity"
+     ],
+     [
+      "Normal"
+     ],
+     [
+      "Decreased"
+     ],
+     [
+      "Absent"
+     ]
+    ],
+    [
+     [
+      "Neuromuscular Control"
+     ],
+     [],
+     [],
+     []
+    ],
+    [
+     [
+      "↳ **Muscle tone**"
+     ],
+     [
+      "Normal"
+     ],
+     [
+      "Mild hypotonia/hypertonia"
+     ],
+     [
+      "Flaccid/rigid"
+     ]
+    ],
+    [
+     [
+      "↳ **Posture**"
+     ],
+     [
+      "Mild distal flexion"
+     ],
+     [
+      "Strong distal flexion"
+     ],
+     [
+      "Intermittent",
+      "decerebration"
+     ]
+    ],
+    [
+     [
+      "↳ **Tendon reflexes**"
+     ],
+     [
+      "Overactive"
+     ],
+     [
+      "Overactive"
+     ],
+     [
+      "Decreased or Absent"
+     ]
+    ],
+    [
+     [
+      "Complex Reflexes"
+     ],
+     [],
+     [],
+     []
+    ],
+    [
+     [
+      "↳ **Suck**"
+     ],
+     [
+      "Weak"
+     ],
+     [
+      "Weak/absent"
+     ],
+     [
+      "Absent"
+     ]
+    ],
+    [
+     [
+      "↳ **Moro**"
+     ],
+     [
+      "Strong, low threshold"
+     ],
+     [
+      "Weak, incomplete, high threshold"
+     ],
+     [
+      "Absent"
+     ]
+    ],
+    [
+     [
+      "↳ **Tonic neck**"
+     ],
+     [
+      "Slight"
+     ],
+     [
+      "Strong"
+     ],
+     [
+      "Weak or absent"
+     ]
+    ],
+    [
+     [
+      "Autonomic Nervous System"
+     ],
+     [],
+     [],
+     []
+    ],
+    [
+     [
+      "↳ **Pupils**"
+     ],
+     [
+      "Dilated pupil"
+     ],
+     [
+      "Constricted pupil"
+     ],
+     [
+      "Variable: often unequal, poor light reflex, fixed, dilated"
+     ]
+    ],
+    [
+     [
+      "↳ **Heart rate**"
+     ],
+     [
+      "Tachycardia"
+     ],
+     [
+      "Bradycardia"
+     ],
+     [
+      "Variable"
+     ]
+    ],
+    [
+     [
+      "↳ **Respiratory rate**"
+     ],
+     [
+      "Regular"
+     ],
+     [
+      "Periodic breathing"
+     ],
+     [
+      "Apnoea"
+     ]
+    ],
+    [
+     [
+      "Seizure"
+     ],
+     [
+      "None"
+     ],
+     [
+      "Common; focal or multifocal"
+     ],
+     [
+      "Uncommon (excluding decerebration)"
+     ]
+    ]
+   ],
+   "id": "7.3-21"
+  },
+  {
+   "type": "p",
+   "page": 415,
+   "text": "**\\* Elicited** by rotating the head to one side. In a complete response, the ipsilateral arm and leg will extend and the contralateral arm and leg will flex, producing the \"fencing\" posture.",
+   "id": "7.3-22"
+  },
+  {
+   "type": "h3",
+   "page": 416,
+   "text": "7.3.6 Diagnosis",
+   "id": "7.3-23"
+  },
+  {
+   "type": "ul",
+   "page": 416,
+   "items": [
+    {
+     "text": "History:",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal Disorders",
+     "style": "disc"
+    },
+    {
+     "text": "Uteroplacental Insufficiency",
+     "style": "disc"
+    },
+    {
+     "text": "Fetal Monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "Acid-Base ( Fetal Blood Sampling)",
+     "style": "disc"
+    },
+    {
+     "text": "Neurologic Examination: Recognize the Neurologic Signs",
+     "style": "disc"
+    },
+    {
+     "text": "First 6 Hours Allow Recognition of HIE and Degree of Severity",
+     "style": "disc"
+    },
+    {
+     "text": "Regular and Systematic Examination over the First Week of Life.",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolic Parameters",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolic Acidemia",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical Artery Blood Ph less than 7.0",
+     "style": "disc"
+    },
+    {
+     "text": "Base Deficit greater than 12 mmol/L",
+     "style": "disc"
+    },
+    {
+     "text": "Multi-Organ Dysfunction Pulmonary and hepatic 85%, Renal 70%",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac 60%",
+     "style": "disc"
+    },
+    {
+     "text": "Hypoglycemia",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-24"
+  },
+  {
+   "type": "h4",
+   "page": 416,
+   "text": "Other biomarkers",
+   "id": "7.3-25"
+  },
+  {
+   "type": "ul",
+   "page": 416,
+   "items": [
+    {
+     "text": "L.P: L.P SHOULD DONE on Any infant in whom the diagnosis is NOT CLEAR.",
+     "style": "disc"
+    },
+    {
+     "text": "Cranial U.S: Sensitive for parenchymal haemorrhage, ventricular size.",
+     "style": "disc"
+    },
+    {
+     "text": "MRI: Provides the higher sensitivity done in the first 3 to 4 days.",
+     "style": "disc"
+    },
+    {
+     "text": "MILD Encephalopathy and TH",
+     "style": "disc"
+    },
+    {
+     "text": "Currently under investigation",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-26"
+  },
+  {
+   "type": "h3",
+   "page": 416,
+   "text": "7.3.7 Management of neonatal hie basic elements:",
+   "id": "7.3-27"
+  },
+  {
+   "type": "ul",
+   "page": 416,
+   "items": [
+    {
+     "text": "Prevention of Prepartum Hypoxic Ischemic Injury",
+     "style": "disc"
+    },
+    {
+     "text": "Recognition of Prepartum Hypoxic Ischemic Injury",
+     "style": "disc"
+    },
+    {
+     "text": "Stabilization of Respiration and Cardiovascular",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance of Adequate Ventilation",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance of Adequate Perfusion",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance of Adequate Glucose Level",
+     "style": "disc"
+    },
+    {
+     "text": "Control of Seizure",
+     "style": "disc"
+    },
+    {
+     "text": "Therapeutic Hypothermia",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-28"
+  },
+  {
+   "type": "h3",
+   "page": 417,
+   "text": "7.3.8 Indications for therapeutic hypothermia",
+   "id": "7.3-29"
+  },
+  {
+   "type": "h4",
+   "page": 417,
+   "text": "All of the following",
+   "id": "7.3-30"
+  },
+  {
+   "type": "ul",
+   "page": 417,
+   "items": [
+    {
+     "text": "G.A≥ 36 Week and ≤ 6 hours of Age",
+     "style": "dash"
+    },
+    {
+     "text": "Any of the followings",
+     "style": "dash",
+     "items": [
+      {
+       "text": "metabolic or mixed acidosis Ph≤ 7.0",
+       "style": "circle"
+      },
+      {
+       "text": "Base Deficit ≥16mmol/L",
+       "style": "circle"
+      },
+      {
+       "text": "Apgar Score ≤5 at 10 minutes",
+       "style": "circle"
+      },
+      {
+       "text": "resuscitation initiated at birth and continued for more than 10 minutes",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "7.3-31"
+  },
+  {
+   "type": "p",
+   "page": 417,
+   "text": "MODERATE to SEVERE Encephalopathy On clinical examination THERAPUTIC HYPOTHERMIA:",
+   "id": "7.3-32"
+  },
+  {
+   "type": "h4",
+   "page": 417,
+   "text": "The principal determinants are:",
+   "id": "7.3-33"
+  },
+  {
+   "type": "ul",
+   "page": 417,
+   "items": [
+    {
+     "text": "**Timing:** Should be commenced in The First 6 Hours of Birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Degree: Body Temperature 33.5c",
+     "style": "disc"
+    },
+    {
+     "text": "Duration: 72 Hours",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-34"
+  },
+  {
+   "type": "h4",
+   "page": 417,
+   "text": "Two principal approaches",
+   "id": "7.3-35"
+  },
+  {
+   "type": "ul",
+   "page": 417,
+   "items": [
+    {
+     "text": "Selective Head Cooling ( Cool Cap)",
+     "style": "disc"
+    },
+    {
+     "text": "Whole Body Cooling",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-36"
+  },
+  {
+   "type": "chart",
+   "page": 417,
+   "chart": "fig-417-1",
+   "id": "7.3-37"
+  },
+  {
+   "type": "h4",
+   "page": 417,
+   "text": "Rewarming:",
+   "id": "7.3-38"
+  },
+  {
+   "type": "ul",
+   "page": 417,
+   "items": [
+    {
+     "text": "AFTER 72 HOURS of cooling, infants should be SLOWLY rewarmed (0.5C/Hour)",
+     "style": "disc"
+    },
+    {
+     "text": "Other neuroprotective agents",
+     "style": "disc"
+    },
+    {
+     "text": "Erythropoietin",
+     "style": "disc"
+    },
+    {
+     "text": "Allopurinol",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-39"
+  },
+  {
+   "type": "h4",
+   "page": 418,
+   "text": "Control of seizures",
+   "id": "7.3-40"
+  },
+  {
+   "type": "ul",
+   "page": 418,
+   "items": [
+    {
+     "text": "Seizures may cause further brain injury",
+     "style": "disc"
+    },
+    {
+     "text": "Phenobarbital : The preferred drug 20mg/kg I.V (1-2mg/kg/min)",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-41"
+  },
+  {
+   "type": "h3",
+   "page": 418,
+   "text": "7.3.9 Neonatal HIE in low resource setting",
+   "id": "7.3-42"
+  },
+  {
+   "type": "ul",
+   "page": 418,
+   "items": [
+    {
+     "text": "Birth asphyxia constitutes the major cause of brain injury in the LRS.",
+     "style": "disc"
+    },
+    {
+     "text": "WHO define BA in the LRS as “Failure to initiate or Sustain Spontaneous Breathing at birth”",
+     "style": "disc"
+    },
+    {
+     "text": "Non-Crying is an Important additional Signs",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-43"
+  },
+  {
+   "type": "h4",
+   "page": 418,
+   "text": "Management of HIE in LRS",
+   "id": "7.3-44"
+  },
+  {
+   "type": "ul",
+   "page": 418,
+   "items": [
+    {
+     "text": "Delivery Room : Effective PPV of Nonbreathing newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "After the delivery room",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Avoid Hyperthermia",
+       "style": "circle"
+      },
+      {
+       "text": "Avoid Hypoglycemia",
+       "style": "circle"
+      },
+      {
+       "text": "Control Seizure (Phenobarbitone 20mg/Kg)",
+       "style": "circle"
+      },
+      {
+       "text": "Antibiotics if there Is high risk factors eg: Chorioamnionitis or PROM",
+       "style": "circle"
+      },
+      {
+       "text": "Fluid restriction for the first 48 hours,",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "TH in LRS should ONLY be considered, initiated, and conducted under clearly defined protocols with treatment in neonatal care facilities for multidisciplinary care for I.V therapy, Respiratory Support, Pulse Oximetry, antibiotics, anticonvulsants and pathology testing.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-45"
+  },
+  {
+   "type": "h4",
+   "page": 418,
+   "text": "Facilitated passive cooling",
+   "id": "7.3-46"
+  },
+  {
+   "type": "ul",
+   "page": 418,
+   "items": [
+    {
+     "text": "Passive Cooling (PC) achieve temperatures within a hypothermia target range in 20% of the time.",
+     "style": "disc"
+    },
+    {
+     "text": "Use of GEL Packs Associated with :",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Reduced Risk of Death Or Developmental Delay",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "7.3-47"
+  },
+  {
+   "type": "chart",
+   "page": 418,
+   "chart": "fig-418-1",
+   "id": "7.3-48"
+  },
+  {
+   "type": "ul",
+   "page": 418,
+   "items": [
+    {
+     "text": "Reduction in seizures",
+     "style": "disc"
+    },
+    {
+     "text": "Reduction of Abnormal Discharge Examination",
+     "style": "disc"
+    },
+    {
+     "text": "Significantly Fewer Deaths",
+     "style": "disc"
+    },
+    {
+     "text": "Significantly Fewer Neurodevelopmental",
+     "style": "disc"
+    },
+    {
+     "text": "Deficit at 12 mo. Follow-up",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-49"
+  },
+  {
+   "type": "h4",
+   "page": 418,
+   "text": "WHOLE BODY COOLING Using Water Bottles IS NOT Recommended",
+   "id": "7.3-50"
+  },
+  {
+   "type": "h4",
+   "page": 419,
+   "text": "References",
+   "id": "7.3-51"
+  },
+  {
+   "type": "ul",
+   "page": 419,
+   "items": [
+    {
+     "text": "-Neonatal Encephalopathy and Neurologic Outcome 2-Edition ACOG/AAP",
+     "style": "disc"
+    },
+    {
+     "text": "-Neoreviews",
+     "style": "disc"
+    },
+    {
+     "text": "-Clinics in Perinatology",
+     "style": "disc"
+    },
+    {
+     "text": "-Journal of Perinatology",
+     "style": "disc"
+    },
+    {
+     "text": "-Seminars in Perinatology",
+     "style": "disc"
+    },
+    {
+     "text": "-Up Todate",
+     "style": "disc"
+    },
+    {
+     "text": "-Volpe’s Neurology of The Newborn Seventh Edition",
+     "style": "disc"
+    }
+   ],
+   "id": "7.3-52"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-417-1",
+   "section": "7.3",
+   "page": 417,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-417-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 441,
+    "box": [
+     110.0,
+     461.7,
+     421.9,
+     592.3
+    ]
+   }
+  },
+  {
+   "id": "fig-418-1",
+   "section": "7.3",
+   "page": 418,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-418-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 442,
+    "box": [
+     407.0,
+     592.3,
+     549.2,
+     681.0
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

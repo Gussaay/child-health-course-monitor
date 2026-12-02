@@ -1,0 +1,506 @@
+{
+ "id": "6.11",
+ "title": "6.11 Hemorrhage in the Newborn.",
+ "pages": [
+  393,
+  397
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 393,
+   "text": "6.11 Hemorrhage in the Newborn.",
+   "id": "6.11-1"
+  },
+  {
+   "type": "h3",
+   "page": 393,
+   "text": "6.11.1 Definition",
+   "id": "6.11-2"
+  },
+  {
+   "type": "p",
+   "page": 393,
+   "text": "Abnormal or excessive bleeding in the neonatal period (birth → 28 days), ranging from superficial (umbilical, mucosal) to life-threatening internal bleeding (intracranial, Subgaleal, adrenal, Gastrointestinal).",
+   "id": "6.11-3"
+  },
+  {
+   "type": "h3",
+   "page": 393,
+   "text": "6.11.2 Triage / Initial assessment (Immediate actions)",
+   "id": "6.11-4"
+  },
+  {
+   "type": "ul",
+   "page": 393,
+   "items": [
+    {
+     "text": "**ABCs first** — airway, breathing, circulation; provide O₂ as needed.",
+     "style": "square"
+    },
+    {
+     "text": "**Establish vascular access** (IV or intraosseous) for fluids and blood products.",
+     "style": "square"
+    },
+    {
+     "text": "**Rapid history-** (delivery mode, instrumentation, maternal medications, trauma, and vitamin K prophylaxis) and **focused exam-** (scalp swelling, pallor, petechiae, umbilical bleeding, abdominal distension, neurologic signs).",
+     "style": "square"
+    },
+    {
+     "text": "**Immediate bedside tests**: point-of-care glucose, blood gas, bedside hematocrit, bedside coag screening.",
+     "style": "square"
+    }
+   ],
+   "id": "6.11-5"
+  },
+  {
+   "type": "p",
+   "page": 393,
+   "text": "**Red flags →** urgent resuscitation / blood product support:",
+   "id": "6.11-6"
+  },
+  {
+   "type": "ul",
+   "page": 393,
+   "items": [
+    {
+     "text": "Expanding scalp swelling (especially Subgaleal),",
+     "style": "square"
+    },
+    {
+     "text": "Signs of shock,",
+     "style": "square"
+    },
+    {
+     "text": "Seizures, bulging fontanel, altered consciousness.",
+     "style": "square"
+    }
+   ],
+   "id": "6.11-7"
+  },
+  {
+   "type": "h3",
+   "page": 393,
+   "text": "6.11.3 Common causes (brief)",
+   "id": "6.11-8"
+  },
+  {
+   "type": "ul",
+   "page": 393,
+   "items": [
+    {
+     "text": "Coagulation-factor related: Vitamin K deficiency bleeding (VKDB), congenital factor deficiencies, and severe liver dysfunction.",
+     "style": "disc"
+    },
+    {
+     "text": "Platelet related: Thrombocytopenia (Alloimmune, maternal ITP, sepsis, NEC).",
+     "style": "disc"
+    },
+    {
+     "text": "Consumptive coagulopathy: DIC from sepsis, asphyxia, NEC.",
+     "style": "disc"
+    },
+    {
+     "text": "Trauma / localized: Subgaleal hemorrhage (instrumented deliveries), cephalohematoma, intracranial hemorrhage (IVH in preterm), adrenal/retroperitoneal bleeding, GI bleeding (swallowed blood vs neonatal source).",
+     "style": "disc"
+    },
+    {
+     "text": "(Practically: always ask whether vitamin K prophylaxis was given at birth.) ([PubMed Central",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-9"
+  },
+  {
+   "type": "h3",
+   "page": 394,
+   "text": "6.11.4 Immediate investigations (stat)",
+   "id": "6.11-10"
+  },
+  {
+   "type": "ul",
+   "page": 394,
+   "items": [
+    {
+     "text": "CBC with platelet count and smear",
+     "style": "disc"
+    },
+    {
+     "text": "Blood type & crossmatch (baby + mother), direct antiglobulin test (DAT) if hemolysis suspected",
+     "style": "disc"
+    },
+    {
+     "text": "PT / aPTT / INR, fibrinogen, D-dimer (for DIC evaluation)",
+     "style": "disc"
+    },
+    {
+     "text": "Serum glucose, electrolytes, renal function, LFTs, blood gas",
+     "style": "disc"
+    },
+    {
+     "text": "Bedside cranial ultrasound if any neurologic sign or for preterm screening",
+     "style": "disc"
+    },
+    {
+     "text": "Abdominal ultrasound for suspected adrenal/retroperitoneal/ hepatic bleeding",
+     "style": "disc"
+    },
+    {
+     "text": "Apt test if GI bleeding to differentiate swallowed maternal blood from neonatal bleeding \\*\\*Note: \\*\\* Early cranial ultrasound is the primary screening/diagnostic tool for IVH and other intracranial hemorrhages in neonates; routine screening schedules exist for preterm infants.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-11"
+  },
+  {
+   "type": "h3",
+   "page": 394,
+   "text": "6.11.5 Initial resuscitation & stabilization (practical bedside steps)",
+   "id": "6.11-12"
+  },
+  {
+   "type": "ul",
+   "page": 394,
+   "items": [
+    {
+     "text": "Volume resuscitation- for hypovolemia:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Isotonic crystalloids 10–20 mL/kg bolus; repeat as needed. If ongoing blood loss or severe anemia, transfuse PRBCs 10–20 mL/kg",
+       "style": "circle"
+      },
+      {
+       "text": "If coagulopathy suspected/confirmed or ongoing major bleeding: give Fresh Frozen Plasma (FFP) 10–20 mL/kg and consider cryoprecipitate if fibrinogen low (e.g., <100 mg/dL).",
+       "style": "circle"
+      },
+      {
+       "text": "Platelet transfusion: if <50,000/mm³ with active bleeding (or <100,000 with major CNS or surgical bleeding).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Massive hemorrhage protocol— activate neonatal transfusion pathway / blood bank.",
+     "style": "disc"
+    },
+    {
+     "text": "Treat metabolic derangements: (hypothermia, acidosis, and hypoglycemia) aggressively.",
+     "style": "disc"
+    },
+    {
+     "text": "Replacement therapy and supportive care are the mainstays for neonatal DIC and major bleeding.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-13"
+  },
+  {
+   "type": "h3",
+   "page": 394,
+   "text": "6.11.6 Cause-specific management (summary)",
+   "id": "6.11-14"
+  },
+  {
+   "type": "ul",
+   "page": 394,
+   "items": [
+    {
+     "text": "Vitamin K deficiency bleeding (VKDB)",
+     "style": "num",
+     "num": "A.",
+     "items": [
+      {
+       "text": "Give vitamin K immediately: recommended dose 1-5 mg S.C. / slow IV (not to exceed 1 mg/min) daily for 4-7 days. Avoid IM route.",
+       "style": "disc"
+      },
+      {
+       "text": "Routine IM prophylaxis at birth prevents classical/late VKDB.",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "6.11-15"
+  },
+  {
+   "type": "h4",
+   "page": 395,
+   "text": "Thrombocytopenia / platelet dysfunction",
+   "id": "6.11-16"
+  },
+  {
+   "type": "ul",
+   "page": 395,
+   "items": [
+    {
+     "text": "Identify etiology: (Alloimmune, sepsis, NEC).",
+     "style": "disc"
+    },
+    {
+     "text": "Transfuse platelets: (10–20 mL/kg) for active bleeding with counts below thresholds above or per local NICU policy.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-17"
+  },
+  {
+   "type": "h4",
+   "page": 395,
+   "text": "DIC",
+   "id": "6.11-18"
+  },
+  {
+   "type": "ul",
+   "page": 395,
+   "items": [
+    {
+     "text": "Treat underlying cause: (antibiotics for sepsis, support for asphyxia, surgical management for NEC).",
+     "style": "disc"
+    },
+    {
+     "text": "Replace components: FFP, platelets, cryoprecipitate as indicated by labs and bleeding. Consider neonatal-specific protocols (some centers use antithrombin or recombinant thrombomodulin for refractory neonatal DIC — specialist consult).",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-19"
+  },
+  {
+   "type": "h4",
+   "page": 395,
+   "text": "Subgaleal hemorrhage (SGH)",
+   "id": "6.11-20"
+  },
+  {
+   "type": "ul",
+   "page": 395,
+   "items": [
+    {
+     "text": "High index of suspicion after vacuum/forceps delivery. SGH can accumulate large blood volumes and cause hypovolemic shock.",
+     "style": "disc"
+    },
+    {
+     "text": "Management:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "immediate resuscitation,",
+       "style": "circle"
+      },
+      {
+       "text": "serial head measurements,",
+       "style": "circle"
+      },
+      {
+       "text": "close hemodynamic monitoring, transfuse blood/platelets as required,",
+       "style": "circle"
+      },
+      {
+       "text": "Correct coagulopathy, and transfer to NICU.",
+       "style": "circle"
+      },
+      {
+       "text": "Early diagnosis and aggressive support are critical.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "6.11-21"
+  },
+  {
+   "type": "h4",
+   "page": 395,
+   "text": "Intracranial hemorrhage (full-term / preterm)",
+   "id": "6.11-22"
+  },
+  {
+   "type": "ul",
+   "page": 395,
+   "items": [
+    {
+     "text": "For Preterm: germinal-matrix–IVH screening by cranial ultrasound per schedule (e.g., first week, then serially);",
+     "style": "disc"
+    },
+    {
+     "text": "manage increased ICP and seizures,",
+     "style": "disc"
+    },
+    {
+     "text": "Consider neurosurgical input for large hemorrhage or post-hemorrhagic hydrocephalus. Outcomes strongly related to degree of IVH and prematurity.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-23"
+  },
+  {
+   "type": "h3",
+   "page": 395,
+   "text": "6.11.7 Monitoring & follow-up",
+   "id": "6.11-24"
+  },
+  {
+   "type": "ul",
+   "page": 395,
+   "items": [
+    {
+     "text": "Serial CBC, coagulation studies, and clinical rechecks until stable and bleeding resolved.",
+     "style": "disc"
+    },
+    {
+     "text": "Cranial ultrasound schedule for suspected/confirmed intracranial hemorrhage and routine screening in very preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Neurodevelopmental follow-up for infants with significant intracranial injury or major hemorrhage.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-25"
+  },
+  {
+   "type": "h3",
+   "page": 396,
+   "text": "6.11.8 Prevention & systems measures",
+   "id": "6.11-26"
+  },
+  {
+   "type": "ul",
+   "page": 396,
+   "items": [
+    {
+     "text": "Universal vitamin K prophylaxis: (IM) at birth — single IM dose prevents VKDB and is standard of care. Document parental counseling and consent processes.",
+     "style": "disc"
+    },
+    {
+     "text": "Careful handling and minimizing traumatic instrumental deliveries when possible; immediate inspection of scalp after assisted deliveries (vacuum/forceps).",
+     "style": "disc"
+    },
+    {
+     "text": "Protocols in place for rapid neonatal transfusion and DIC management, and clear escalation pathways to surgery/neurosurgery/hematology.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-27"
+  },
+  {
+   "type": "h3",
+   "page": 396,
+   "text": "6.11.9 Quick reference dosing:",
+   "id": "6.11-28"
+  },
+  {
+   "type": "ul",
+   "page": 396,
+   "items": [
+    {
+     "text": "Vitamin K Prophylaxis IM: 1 mg (term) — 0.5 mg for very preterm)",
+     "style": "disc"
+    },
+    {
+     "text": "PRBC: 10–20 mL/kg\\*\\* (for symptomatic anemia/ongoing blood loss)",
+     "style": "disc"
+    },
+    {
+     "text": "Platelets: 10–20 mL/kg (for active bleeding with severe thrombocytopenia)",
+     "style": "disc"
+    },
+    {
+     "text": "FFP: 10–20 mL/kg (for coagulopathy with bleeding)",
+     "style": "disc"
+    },
+    {
+     "text": "Cryoprecipitate: dose by fibrinogen deficiency per institutional guidance.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-29"
+  },
+  {
+   "type": "h3",
+   "page": 396,
+   "text": "6.11.10 When to consult immediately",
+   "id": "6.11-30"
+  },
+  {
+   "type": "ul",
+   "page": 396,
+   "items": [
+    {
+     "text": "Hemodynamically unstable despite initial resuscitation",
+     "style": "disc"
+    },
+    {
+     "text": "Expanding Subgaleal hemorrhage or large cephalohematoma with instability",
+     "style": "disc"
+    },
+    {
+     "text": "Any seizure, bulging fontanel, or large intracranial bleed",
+     "style": "disc"
+    },
+    {
+     "text": "Refractory DIC or major ongoing transfusion needs — consult hematology, surgery, neurosurgery, and neonatal transfer if needed.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-31"
+  },
+  {
+   "type": "h4",
+   "page": 397,
+   "text": "References:",
+   "id": "6.11-32"
+  },
+  {
+   "type": "ul",
+   "page": 397,
+   "items": [
+    {
+     "text": "Vitamin K and the Newborn Infant\\*\\* — American Academy of Pediatrics (Pediatrics). (AAP statement on vitamin K prophylaxis and dosing). ([AAP Publications][4])",
+     "style": "disc"
+    },
+    {
+     "text": "Oral and IM Vitamin K prophylaxis — review\\*\\* (Jullien S. review on vitamin K prophylaxis). ([PubMed Central][1])",
+     "style": "disc"
+    },
+    {
+     "text": "Diagnostic Scores and Treatment Options for Acute DIC in Neonates / DIC reviews\\*\\* — Kunwar et al., review (discusses replacement therapy as mainstay) and Go et al. (neonatal DIC treatment factors). ([PubMed Central][3])",
+     "style": "disc"
+    },
+    {
+     "text": "Subgaleal hemorrhage — reviews & management guidance\\*\\* (NeoReviews / Pediatrics review and regional neonatal transport guideline summaries). ([AAP Publications",
+     "style": "disc"
+    },
+    {
+     "text": "Routine Neuroimaging of the Preterm Brain / cranial ultrasound screening guidance\\*\\* — AAP policy / review on cranial ultrasound timing and IVH screening. ([AAP Publications][2])",
+     "style": "disc"
+    },
+    {
+     "text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8424792/?utm_source=chatgpt.com \"Vitamin K prophylaxis in newborns - PMC\"",
+     "style": "disc"
+    },
+    {
+     "text": "https://publications.aap.org/pediatrics/article/146/5/e2020029082/75330/Routine- Neuroimaging-of-the-Preterm-Brain?utm_source=chatgpt.com \"Routine Neuroimaging of the Preterm Brain | Pediatrics\"",
+     "style": "disc"
+    },
+    {
+     "text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8415803/?utm_source=chatgpt.com \"Diagnostic Scores and Treatment Options for Acute ...\"",
+     "style": "disc"
+    },
+    {
+     "text": "https://publications.aap.org/pediatrics/article/149/3/e2021056036/184866/Vitamin-K-and-the-Newborn-Infant?utm_source=chatgpt.com \"Vitamin K and the Newborn Infant | Pediatrics\"",
+     "style": "disc"
+    },
+    {
+     "text": "https://publications.aap.org/neoreviews/article/19/8/e490/91960/Fluctuant-Mass-on-an-Infant-s-Scalp?utm_source=chatgpt.com \"Fluctuant Mass on an Infant's Scalp | NeoReviews",
+     "style": "disc"
+    }
+   ],
+   "id": "6.11-33"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

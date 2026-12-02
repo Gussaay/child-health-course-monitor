@@ -1,0 +1,2431 @@
+{
+ "id": "7.4",
+ "title": "7.4 Management of Pain and Stress in the NICU",
+ "pages": [
+  420,
+  447
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 420,
+   "text": "7.4 Management of Pain and Stress in the NICU",
+   "id": "7.4-1"
+  },
+  {
+   "type": "h4",
+   "page": 420,
+   "text": "PURPOSE",
+   "id": "7.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 420,
+   "items": [
+    {
+     "text": "To implement a standardized process of pain assessment to all patients in Neonatal ICU Department at regular intervals.",
+     "style": "disc"
+    },
+    {
+     "text": "To ensure that the appropriate interventions to manage individualized pain are implemented",
+     "style": "disc"
+    },
+    {
+     "text": "To minimize painful procedures whenever possible.",
+     "style": "disc"
+    },
+    {
+     "text": "To ensure that assessment and management of pain in infants during specific painful procedures is performed in a manner that is less painful and developmentally supportive at all times.",
+     "style": "disc"
+    },
+    {
+     "text": "To promote physiological stability and to prevent potential pain impact to future of infants.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 420,
+   "text": "7.4.1 Definitions",
+   "id": "7.4-4"
+  },
+  {
+   "type": "ul",
+   "page": 420,
+   "items": [
+    {
+     "text": "**Pain:** An unpleasant sensory and emotional experience associated with actual or potential tissue damage",
+     "style": "disc"
+    },
+    {
+     "text": "**Stress response:** Activation of the autonomic nervous system and the hypothalamic-pituitary-adrenal axis in a similar manner to painful stimulus",
+     "style": "disc"
+    },
+    {
+     "text": "**Analgesia:** Blocking pain in response to painful stimuli",
+     "style": "disc"
+    },
+    {
+     "text": "**N-PASS:** Neonatal Pain, Agitation & Sedation Scale",
+     "style": "disc"
+    },
+    {
+     "text": "**WAT:** Withdrawal Assessment Tool- is an 11 item/12-point scale for monitoring narcotic (opioid) and/or benzodiazepine withdrawal symptoms in Pediatric patients.",
+     "style": "disc"
+    },
+    {
+     "text": "**CNS:** Central Nervous System.",
+     "style": "disc"
+    },
+    {
+     "text": "**Primary Nurse:** Nurse allocated to patient for duration of shift.",
+     "style": "disc"
+    },
+    {
+     "text": "**PR:** Per Rectum.",
+     "style": "disc"
+    },
+    {
+     "text": "**PRN:** is an abbreviation that means when necessary (from the Latin Pro Re Nata)",
+     "style": "disc"
+    },
+    {
+     "text": "**NIDCAP:** Newborn Individualized Developmental Care and Assessment Program..",
+     "style": "disc"
+    },
+    {
+     "text": "**Sucrose:** 24% sucrose and water solution used to calm and comfort distressed babies",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-5"
+  },
+  {
+   "type": "ul",
+   "page": 421,
+   "items": [
+    {
+     "text": "**Sedation:** Is a medically induced state of depressed consciousness. Sedation does not provide pain relief and may mask the neonates’ response to pain.",
+     "style": "disc"
+    },
+    {
+     "text": "**Tolerance:** Decreasing clinical effects of a drug after prolonged exposure to it. Need for increased doses to achieve the same effect",
+     "style": "disc"
+    },
+    {
+     "text": "**Physical Dependence:** A physiologic and biochemical adaptation of neurons such that removing a drug precipitates withdrawal",
+     "style": "disc"
+    },
+    {
+     "text": "**Withdrawal:** A clinical syndrome that manifests after stopping or reversing a drug after prolonged exposure to the drug",
+     "style": "disc"
+    },
+    {
+     "text": "Iatrogenic opioid withdrawal: Two or more elevated scores of withdrawal assessment tools after weaning opioids",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-6"
+  },
+  {
+   "type": "h3",
+   "page": 421,
+   "text": "7.4.2 Background information",
+   "id": "7.4-7"
+  },
+  {
+   "type": "ul",
+   "page": 421,
+   "items": [
+    {
+     "text": "Pain in neonates is unrecognized and undertreated",
+     "style": "disc"
+    },
+    {
+     "text": "Neonates are more sensitive to pain than older infants, children and adults",
+     "style": "disc"
+    },
+    {
+     "text": "Exposure to painful procedures leads to remodelling of pain pathways that negatively impacts growth and development (McPherson, 2014)",
+     "style": "disc"
+    },
+    {
+     "text": "Assessment, prevention and management of pain in neonates is the responsibility of health care providers",
+     "style": "disc"
+    },
+    {
+     "text": "Pain should be prevented whenever possible",
+     "style": "disc"
+    },
+    {
+     "text": "Controlling neonatal pain leads to improved short and long-term outcomes",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-8"
+  },
+  {
+   "type": "h3",
+   "page": 421,
+   "text": "7.4.3 Assessment of pain and stress",
+   "id": "7.4-9"
+  },
+  {
+   "type": "ul",
+   "page": 421,
+   "items": [
+    {
+     "text": "All Infants admitted to the Neonatal ICU-Department should be evaluated for pain using the N-PASS pain assessment tool (see appendix 5).",
+     "style": "disc"
+    },
+    {
+     "text": "Infants should be assessed for pain as per following time intervals:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Level III NICU: Within 30-60 minutes of admission.",
+       "style": "circle"
+      },
+      {
+       "text": "Level II NICU: Within 1 hour of admission. Every 4 hours or PRN if signs of distress / discomfort noted.",
+       "style": "circle"
+      },
+      {
+       "text": "Post-operatively: Hourly for first 8 hours. Every 4 hourly until 48 hour’s post-operative.",
+       "style": "circle"
+      },
+      {
+       "text": "Re-assessment after any intervention or action is taken",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Infants should be assessed for pain prior to, during, and following painful procedures",
+     "style": "disc"
+    },
+    {
+     "text": "Any pain score of more than 3 should be reported to the physician for management.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-10"
+  },
+  {
+   "type": "ul",
+   "page": 422,
+   "items": [
+    {
+     "text": "Infants should be assessed for pain by Physicians at least once per 24 hours and upon any report from nursing staff and or parents.",
+     "style": "disc"
+    },
+    {
+     "text": "Infants should have their pain managed according to their individual requirements.",
+     "style": "disc"
+    },
+    {
+     "text": "Parents should be educated and encouraged to interpret pain cues from their infant.",
+     "style": "disc"
+    },
+    {
+     "text": "Facilitated supports are reliably provided in all medical and nursing interventions and are adjusted base on individual infant’s experience and expression of pain and discomfort, prior to, throughout and following all interventions.",
+     "style": "disc"
+    },
+    {
+     "text": "All staff is well educated and reliably keeps up to date in pain assessment and management.",
+     "style": "disc"
+    },
+    {
+     "text": "Pain and discomfort management practices are consistently monitored.",
+     "style": "disc"
+    },
+    {
+     "text": "Solicit parents’ feedback of their infant pain management in the unit",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-11"
+  },
+  {
+   "type": "h3",
+   "page": 422,
+   "text": "7.4.4 Procedures",
+   "id": "7.4-12"
+  },
+  {
+   "type": "p",
+   "page": 422,
+   "text": "Pain Management strategies to be followed by All health care workers",
+   "id": "7.4-13"
+  },
+  {
+   "type": "ul",
+   "page": 422,
+   "items": [
+    {
+     "text": "Avoiding painful / stressful procedures",
+     "style": "disc"
+    },
+    {
+     "text": "Is the intervention necessary?",
+     "style": "disc"
+    },
+    {
+     "text": "Use non-invasive methods when possible (Non-pharmacologic)",
+     "style": "disc"
+    },
+    {
+     "text": "Consider UVC or PICC to avoid repeated IV insertions",
+     "style": "disc"
+    },
+    {
+     "text": "Consider UAC to avoid repeated venepuncture / arterial stabs",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-14"
+  },
+  {
+   "type": "h3",
+   "page": 422,
+   "text": "7.4.5 Non-pharmacologic pain management (see appendix)",
+   "id": "7.4-15"
+  },
+  {
+   "type": "ul",
+   "page": 422,
+   "items": [
+    {
+     "text": "Control environmental stress factors (noise, visual, tactile, vestibular)",
+     "style": "disc"
+    },
+    {
+     "text": "Comfortable bundling",
+     "style": "disc"
+    },
+    {
+     "text": "Swaddling and containment",
+     "style": "disc"
+    },
+    {
+     "text": "2 persons caregiving – one to conduct procedure, and one to provide containment and facilitated tucking. This can be a parent or a health care professional. Parents should be encouraged to provide support for their babies\\*",
+     "style": "disc"
+    },
+    {
+     "text": "Non-nutritive sucking",
+     "style": "disc"
+    },
+    {
+     "text": "Expressed Breast milk on soother",
+     "style": "disc"
+    },
+    {
+     "text": "Breastfeeding",
+     "style": "disc"
+    },
+    {
+     "text": "Kangaroo care / skin-to-skin care",
+     "style": "disc"
+    },
+    {
+     "text": "Parents should be offered the option of supporting baby during procedures, if they are willing after full explanation (avoid overwhelming parents if they are not ready)",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-16"
+  },
+  {
+   "type": "h3",
+   "page": 423,
+   "text": "7.4.6 Pharmacologic Pain Management",
+   "id": "7.4-17"
+  },
+  {
+   "type": "h4",
+   "page": 423,
+   "text": "Sucrose",
+   "id": "7.4-18"
+  },
+  {
+   "type": "ul",
+   "page": 423,
+   "items": [
+    {
+     "text": "Mild to moderately painful procedures",
+     "style": "disc"
+    },
+    {
+     "text": "Administered 2 minutes before the painful procedure, and the effects last about 4 minutes 24% sucrose solution (oral):",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Greater than 1500g: 0.75 to 1 mL",
+       "style": "circle"
+      },
+      {
+       "text": "1000 to 1500g: 0.25 to 0.5 mL",
+       "style": "circle"
+      },
+      {
+       "text": "Less than 1000g: 1 to 2 drops on tip of tongue (0.03-0.05 mL)",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Maximum 5 doses of sucrose per 24-hour period.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-19"
+  },
+  {
+   "type": "h4",
+   "page": 423,
+   "text": "Paracetamol, Acetaminophen",
+   "id": "7.4-20"
+  },
+  {
+   "type": "ul",
+   "page": 423,
+   "items": [
+    {
+     "text": "Mild to moderate pain; adjunct for severe pain",
+     "style": "disc"
+    },
+    {
+     "text": "Onset of action: PO less than 1hr",
+     "style": "disc"
+    },
+    {
+     "text": "Duration: PO 4 to 6hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Half-life: approximately 7 hrs (3 to 11 hrs).",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolized in the liver, excreted in urine.",
+     "style": "disc"
+    },
+    {
+     "text": "Rectal absorption is variable and prolonged",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-21"
+  },
+  {
+   "type": "h4",
+   "page": 423,
+   "text": "Ibuprofen",
+   "id": "7.4-22"
+  },
+  {
+   "type": "ul",
+   "page": 423,
+   "items": [
+    {
+     "text": "Mild to moderate pain",
+     "style": "disc"
+    },
+    {
+     "text": "Not recommended for babies born alive before 37 weeks’ gestation",
+     "style": "disc"
+    },
+    {
+     "text": "Peak effect: 1 hour",
+     "style": "disc"
+    },
+    {
+     "text": "Half-life: variable 15 to 43 hours (mean 43.1 hours)",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolized in the liver, excreted in urine",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-23"
+  },
+  {
+   "type": "h4",
+   "page": 423,
+   "text": "Morphine",
+   "id": "7.4-24"
+  },
+  {
+   "type": "ul",
+   "page": 423,
+   "items": [
+    {
+     "text": "Moderate / severe pain",
+     "style": "disc"
+    },
+    {
+     "text": "First line opioid treatment is the most studied opiate in the neonatal population",
+     "style": "disc"
+    },
+    {
+     "text": "Peak effect: IV = 20 min, PO = 1 hr",
+     "style": "disc"
+    },
+    {
+     "text": "Duration: IV and PO = 3 to 5 hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Half-life: preterm neonates =10 to 20 hrs; Term neonates = 4.5 to 13.3 hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Steady state reached by 24 to 48 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolized in the liver, excreted in urine",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-25"
+  },
+  {
+   "type": "h4",
+   "page": 424,
+   "text": "Fentanyl",
+   "id": "7.4-26"
+  },
+  {
+   "type": "ul",
+   "page": 424,
+   "items": [
+    {
+     "text": "Moderate / severe pain",
+     "style": "disc"
+    },
+    {
+     "text": "Onset of action: IV almost immediate (2 to 3 minutes)",
+     "style": "disc"
+    },
+    {
+     "text": "Duration: IV 30 to 60 min",
+     "style": "disc"
+    },
+    {
+     "text": "Half-life: 1 to 15 hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolized in the liver, excreted in urine",
+     "style": "disc"
+    },
+    {
+     "text": "Transient rebound in fentanyl serum concentration may reflect sequestration and subsequent release of fentanyl from body fat",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-27"
+  },
+  {
+   "type": "h4",
+   "page": 424,
+   "text": "Ketamine",
+   "id": "7.4-28"
+  },
+  {
+   "type": "ul",
+   "page": 424,
+   "items": [
+    {
+     "text": "Short, painful procedures (e.g. chest tube insertion, dressing changes)",
+     "style": "disc"
+    },
+    {
+     "text": "Onset of action: IV within 30 sec",
+     "style": "disc"
+    },
+    {
+     "text": "Duration: IV 5 to 10 min",
+     "style": "disc"
+    },
+    {
+     "text": "Half-life: Alpha (rapid distribution) 10 to 15 min, Elimination 2.5 hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolized in the liver; primarily excreted in urine",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-29"
+  },
+  {
+   "type": "h4",
+   "page": 424,
+   "text": "Local anaesthetic – Lidocaine",
+   "id": "7.4-30"
+  },
+  {
+   "type": "ul",
+   "page": 424,
+   "items": [
+    {
+     "text": "Painful procedures such as insertion of peripheral arterial line, lumbar puncture, central venous line insertion, chest tube insertion",
+     "style": "disc"
+    },
+    {
+     "text": "Onset of action: 1 to 2 minutes",
+     "style": "disc"
+    },
+    {
+     "text": "Duration of action: 1 to 2 hours",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolized in the liver; primarily excreted in urine",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-31"
+  },
+  {
+   "type": "p",
+   "page": 424,
+   "text": "**Topical analgesia – EMLA** (eutectic mixture of local anaesthetics)/ Maxiliene",
+   "id": "7.4-32"
+  },
+  {
+   "type": "ul",
+   "page": 424,
+   "items": [
+    {
+     "text": "Procedure where the skin is punctured and the procedure can wait for 30 minutes e.g. IV starts, PICC line insertions, femoral line insertions, venepunctures, lumbar puncture",
+     "style": "disc"
+    },
+    {
+     "text": "Absorption dependent upon dose, application site and duration of exposure",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-33"
+  },
+  {
+   "type": "h4",
+   "page": 424,
+   "text": "Midazolam",
+   "id": "7.4-34"
+  },
+  {
+   "type": "ul",
+   "page": 424,
+   "items": [
+    {
+     "text": "Midazolam is a sedative and should not be used for analgesia",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-35"
+  },
+  {
+   "type": "h3",
+   "page": 425,
+   "text": "7.4.7 Management of specific Procedures",
+   "id": "7.4-36"
+  },
+  {
+   "type": "h4",
+   "page": 425,
+   "text": "Heel Prick",
+   "id": "7.4-37"
+  },
+  {
+   "type": "ul",
+   "page": 425,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control (benefits of heel prick during Kangaroo care: Less pain, warmed heels, gravity will help the blood flow",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "Consider use of venipuncture instead of heel prick",
+     "style": "disc"
+    },
+    {
+     "text": "Warming the heel reduces pain scores",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid squeezing the heel (most painful part of the procedure)",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-38"
+  },
+  {
+   "type": "h4",
+   "page": 425,
+   "text": "Venepuncture",
+   "id": "7.4-39"
+  },
+  {
+   "type": "ul",
+   "page": 425,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "Consider topical anaesthetic to the puncture site for more mature babies when it is not urgent",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-40"
+  },
+  {
+   "type": "h4",
+   "page": 425,
+   "text": "PIV / PICC insertion",
+   "id": "7.4-41"
+  },
+  {
+   "type": "ul",
+   "page": 425,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "Consider topical anaesthetic to the puncture site for more mature babies when it is not urgent",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-42"
+  },
+  {
+   "type": "h4",
+   "page": 425,
+   "text": "PAL access",
+   "id": "7.4-43"
+  },
+  {
+   "type": "ul",
+   "page": 425,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "Consider topical anaesthetic to the puncture site for more mature babies when it is not urgent",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-44"
+  },
+  {
+   "type": "h4",
+   "page": 425,
+   "text": "UAC / UVC",
+   "id": "7.4-45"
+  },
+  {
+   "type": "ul",
+   "page": 425,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid placing sutures or clamps on the skin",
+     "style": "disc"
+    },
+    {
+     "text": "Loosen cord tie as soon as the procedure is complete",
+     "style": "disc"
+    },
+    {
+     "text": "For extreme preterm babies: avoid skin contact with the cleansing solution",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-46"
+  },
+  {
+   "type": "h4",
+   "page": 426,
+   "text": "Lumbar puncture",
+   "id": "7.4-47"
+  },
+  {
+   "type": "ul",
+   "page": 426,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "Topical anaesthetic to the site for more mature babies",
+     "style": "disc"
+    },
+    {
+     "text": "Minimize the restraining period to the time of the LP & not during the cleansing time",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-48"
+  },
+  {
+   "type": "h4",
+   "page": 426,
+   "text": "Subcutaneous / IM injections",
+   "id": "7.4-49"
+  },
+  {
+   "type": "ul",
+   "page": 426,
+   "items": [
+    {
+     "text": "Avoid Subcutaneous / IM injections, give IV medications whenever possible",
+     "style": "disc"
+    },
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "Needles with a 25 or 26 gauge and 5-8 mm length should be used for neonatal intramuscular injections",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-50"
+  },
+  {
+   "type": "h4",
+   "page": 426,
+   "text": "Endotracheal intubation",
+   "id": "7.4-51"
+  },
+  {
+   "type": "ul",
+   "page": 426,
+   "items": [
+    {
+     "text": "Tracheal intubation without the use of analgesia and sedation should be performed only for resuscitation in the delivery room or for other life-threatening situations associated with the unavailability of intravenous access.",
+     "style": "disc"
+    },
+    {
+     "text": "Use a combination of medications, including atropine, an opioid and a paralytic, allowing each agent adequate time after administration for onset of action.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-52"
+  },
+  {
+   "type": "h4",
+   "page": 426,
+   "text": "Endotracheal / Nasopharyngeal suctioning",
+   "id": "7.4-53"
+  },
+  {
+   "type": "ul",
+   "page": 426,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "2-person procedure – one to conduct procedure, and one to provide containment and facilitated tucking. This can be a parent or a health care professional",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-54"
+  },
+  {
+   "type": "h4",
+   "page": 426,
+   "text": "NG / OG tube insertion",
+   "id": "7.4-55"
+  },
+  {
+   "type": "ul",
+   "page": 426,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "2-person procedure (2 nurses or a nurse and a doctor)",
+     "style": "disc"
+    },
+    {
+     "text": "Use an appropriate sized tube; a smaller tube will cause less discomfort.",
+     "style": "disc"
+    },
+    {
+     "text": "Keep the infant in neutral or sniffing position",
+     "style": "disc"
+    },
+    {
+     "text": "Gentle technique & appropriate lubrication",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-56"
+  },
+  {
+   "type": "h4",
+   "page": 426,
+   "text": "Chest tube insertion / removal",
+   "id": "7.4-57"
+  },
+  {
+   "type": "ul",
+   "page": 426,
+   "items": [
+    {
+     "text": "Use intravenous opioid infusion and allow for adequate time for onset of action",
+     "style": "disc"
+    },
+    {
+     "text": "Use subcutaneous infiltration of lidocaine",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-58"
+  },
+  {
+   "type": "h4",
+   "page": 427,
+   "text": "ROP Screening",
+   "id": "7.4-59"
+  },
+  {
+   "type": "ul",
+   "page": 427,
+   "items": [
+    {
+     "text": "Non-pharmacologic pain control",
+     "style": "disc"
+    },
+    {
+     "text": "Sucrose",
+     "style": "disc"
+    },
+    {
+     "text": "2-person procedure (2 nurses or a nurse and a doctor)",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-60"
+  },
+  {
+   "type": "h3",
+   "page": 427,
+   "text": "7.4.8 Management of chronic pain in NICU",
+   "id": "7.4-61"
+  },
+  {
+   "type": "ul",
+   "page": 427,
+   "items": [
+    {
+     "text": "There is no reliable evidence regarding the assessment and management of ongoing, continuous pain in neonates. As a general consensus, if a condition is expected to be painful for an older child or adult, the neonate must receive appropriate analgesia.",
+     "style": "disc"
+    },
+    {
+     "text": "If the neonate is showing signs and symptoms of pain or stress, every effort will be made to rule out a source of pain (soft tissue injury, abdominal discomfort, fracture …). In addition to adequately pain management using N-PASS assessment tool, non-pharmacologic and pharmacologic pain control measures.",
+     "style": "disc"
+    },
+    {
+     "text": "Preferred narcotic is MORPHINE rather than FENTANYL (more evidence about use in NICU, less potent and less risk for dependence & tolerance) FENTANYL can be used for post-operative cases when a short duration is expected",
+     "style": "disc"
+    },
+    {
+     "text": "If a baby has already been on narcotics and goes for a surgical intervention, he/she will need a higher dose after the procedure",
+     "style": "disc"
+    },
+    {
+     "text": "During management of irritable/ agitated babies, if there is no evident cause for pain then the best management is to optimize non-pharmacologic comfort measures and consider benzodiazepines (midazolam, lorazepam) rather than narcotics (morphine, fentanyl).",
+     "style": "disc"
+    },
+    {
+     "text": "Intubated babies who are on adequate ventilator settings SHOULD NOT be in pain!",
+     "style": "disc"
+    },
+    {
+     "text": "Pain assessment tool (N-PASS). See appendix 5 for details of implementation and scoring",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-62"
+  },
+  {
+   "type": "h3",
+   "page": 427,
+   "text": "7.4.9 Weaning analgesics and sedatives",
+   "id": "7.4-63"
+  },
+  {
+   "type": "ul",
+   "page": 427,
+   "items": [
+    {
+     "text": "All opioid drugs produce some degree of tolerance and physical dependence",
+     "style": "disc"
+    },
+    {
+     "text": "Prolonged use of opioids [more than three (3) days] may result in opioid tolerance.",
+     "style": "disc"
+    },
+    {
+     "text": "Abrupt termination of an opioid or sedative in a physically dependent infant will result in withdrawal symptoms",
+     "style": "disc"
+    },
+    {
+     "text": "Health care team should evaluate and review the need for analgesia/ sedation by using objective tools on daily basis",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-64"
+  },
+  {
+   "type": "ul",
+   "page": 428,
+   "items": [
+    {
+     "text": "Medication weaning should be initiated at the soonest possible point in time.",
+     "style": "disc"
+    },
+    {
+     "text": "Regular bedside documentation with the Withdrawal Assessment Tool (WAT-1) is essential for withdrawal management and should be initiated from the first day of weaning in infants who have received opioids and/or benzodiazepines for periods greater than 3 days see appendix 10.",
+     "style": "disc"
+    },
+    {
+     "text": "WAT-1 Scoring is done once per shift until 72 hours after the last dose.",
+     "style": "disc"
+    },
+    {
+     "text": "Medical treatment of iatrogenic withdrawal symptoms should reflect medication triggering symptoms (i.e. treating opioid withdrawal with opioids not sedative).",
+     "style": "disc"
+    },
+    {
+     "text": "Rate of weaning should be based on duration of exposure (Weaning algorithm) see appendix 9",
+     "style": "disc"
+    },
+    {
+     "text": "Non-pharmacological measures should be implemented for withdrawal management.",
+     "style": "disc"
+    },
+    {
+     "text": "See appendix 6-8 & 10 for more details for weaning narcotics",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-65"
+  },
+  {
+   "type": "h4",
+   "page": 429,
+   "text": "Appendices",
+   "id": "7.4-66"
+  },
+  {
+   "type": "ul",
+   "page": 429,
+   "items": [
+    {
+     "text": "Common Stressors in the NICU",
+     "style": "disc"
+    },
+    {
+     "text": "Sources of Pain & Stress in the NICU",
+     "style": "disc"
+    },
+    {
+     "text": "Commonly used non-pharmacological Pain Control Measures",
+     "style": "disc"
+    },
+    {
+     "text": "Pain Assessment Tool",
+     "style": "disc"
+    },
+    {
+     "text": "NPASS- Neonatal Pain, Agitation, Sedation Scale",
+     "style": "disc"
+    },
+    {
+     "text": "Percentage Predicted Withdrawal: Based on the duration of exposure in OR cumulative dose",
+     "style": "disc"
+    },
+    {
+     "text": "Withdrawal Signs/Symptoms",
+     "style": "disc"
+    },
+    {
+     "text": "Dose Conversions from IV to Enteral Morphine and Lorazepam",
+     "style": "disc"
+    },
+    {
+     "text": "Weaning Narcotics Algorithm",
+     "style": "disc"
+    },
+    {
+     "text": "Weaning Analgesic & Sedatives",
+     "style": "disc"
+    },
+    {
+     "text": "FLACC Pain Scale",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-67"
+  },
+  {
+   "type": "h4",
+   "page": 430,
+   "text": "REFERENCES",
+   "id": "7.4-68"
+  },
+  {
+   "type": "ul",
+   "page": 430,
+   "items": [
+    {
+     "text": "Hillman et al. The Neonatal Pain, Agitation and Sedation Scale and the bedside nurse’s assessment of neonates - J Perinatology 2015. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5526063.",
+     "style": "disc"
+    },
+    {
+     "text": "Nelson et al. Newborn Individual Development Care and Assessment Program - NIDCAP 2019. https://cdr.lib.unc.edu/downloads/kp78gm46j&ved=2ahUKEwiwluCDgLv_AhVsRK QEHZKxB5QQFnoECCcQAQ&usg=AOvVaw2o8d3aHdWGT5Z7oAlITK1V",
+     "style": "disc"
+    },
+    {
+     "text": "Well Newborn Guidance | Alberta Health Services - 2022",
+     "style": "disc"
+    },
+    {
+     "text": "https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-mncy-well-newborn-guidance.pdf&ved=2ahUKEwjGrfOxgLv_AhUgQaQEHcEQAXkQFnoECA0QAQ& usg=AOvVaw15zVVAJ8ewmwJEWcNTx6zP",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-69"
+  },
+  {
+   "type": "h4",
+   "page": 431,
+   "text": "Appendix 1: common stressors in the nicu",
+   "id": "7.4-70"
+  },
+  {
+   "type": "table",
+   "page": 431,
+   "header": [
+    [
+     "Environmental Stressors"
+    ],
+    [
+     "Wet/soiled diaper or bedding"
+    ]
+   ],
+   "rows": [
+    [
+     [],
+     [
+      "Position e.g. twisted, trapped limb, retracted shoulders"
+     ]
+    ],
+    [
+     [],
+     [
+      "Baby struggles to change position"
+     ]
+    ],
+    [
+     [],
+     [
+      "Noise: Excessive background or peak noise"
+     ]
+    ],
+    [
+     [],
+     [
+      "Noise: From ventilation support (medical review)"
+     ]
+    ],
+    [
+     [],
+     [
+      "Light Direct in face, flickering, frequent variations"
+     ]
+    ],
+    [
+     [],
+     [
+      "Bedding: Rough, lumpy"
+     ]
+    ],
+    [
+     [],
+     [
+      "Lack of supportive boundaries"
+     ]
+    ],
+    [
+     [],
+     [
+      "Movements too restricted"
+     ]
+    ],
+    [
+     [],
+     [
+      "Baby naked"
+     ]
+    ],
+    [
+     [],
+     [
+      "Many sleep interruptions"
+     ]
+    ],
+    [
+     [],
+     [
+      "Abrupt handling"
+     ]
+    ],
+    [
+     [],
+     [
+      "Dislodged NG/OG tube"
+     ]
+    ],
+    [
+     [],
+     [
+      "Hunger"
+     ]
+    ],
+    [
+     [
+      "Medical Stressors"
+     ],
+     [
+      "Airway: Obstructed ETT/Dislodged ETT"
+     ]
+    ],
+    [
+     [],
+     [
+      "Airway: Compromised – head position"
+     ]
+    ],
+    [
+     [],
+     [
+      "Airway: Blocked – nasal prongs"
+     ]
+    ],
+    [
+     [],
+     [
+      "Abnormal movements – seizures"
+     ]
+    ],
+    [
+     [],
+     [
+      "Breathing: Irregular (inadequate MAP)"
+     ]
+    ],
+    [
+     [],
+     [
+      "Breathing: Reduced (pneumothorax)"
+     ]
+    ],
+    [
+     [],
+     [
+      "Breathing: Grunting/fast (needs assistance)"
+     ]
+    ],
+    [
+     [],
+     [
+      "Circulation: Poor due to sepsis and/or shock"
+     ]
+    ],
+    [
+     [],
+     [
+      "Circulation: Poor due to hypothermia"
+     ]
+    ],
+    [
+     [],
+     [
+      "Digestion: Reflux"
+     ]
+    ],
+    [
+     [],
+     [
+      "Digestion: NEC"
+     ]
+    ],
+    [
+     [],
+     [
+      "Digestion: Diaper rash"
+     ]
+    ],
+    [
+     [],
+     [
+      "Distended abdomen – gaseous (CPAP/HF02)"
+     ]
+    ],
+    [
+     [],
+     [
+      "Drug withdrawal/tolerance"
+     ]
+    ],
+    [
+     [],
+     [
+      "Temperature – hyperthermia"
+     ]
+    ],
+    [
+     [],
+     [
+      "Trauma: IV/central line extravasation"
+     ]
+    ],
+    [
+     [],
+     [
+      "Trauma: Birth (bruising)"
+     ]
+    ],
+    [
+     [],
+     [
+      "Trauma: Fractures"
+     ]
+    ],
+    [
+     [],
+     [
+      "Trauma: Ischemic injury to fingers or toes"
+     ]
+    ]
+   ],
+   "id": "7.4-71"
+  },
+  {
+   "type": "h4",
+   "page": 432,
+   "text": "Appendix 2: sources of pain & stress in the NICU",
+   "id": "7.4-72"
+  },
+  {
+   "type": "table",
+   "page": 432,
+   "header": [
+    [
+     "DIAGNOSTIC",
+     "• Arterial puncture",
+     "• Bronchoscopy",
+     "• Echocardiography",
+     "• Endoscopy",
+     "• Heel lancing",
+     "• Lumbar puncture",
+     "• Retinopathy of prematurity examination",
+     "• Suprapubic bladder tap",
+     "• Venipuncture",
+     "• Eye examination"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "THERAPEUTIC",
+      "• Bladder catheterization",
+      "• Central line insertion/removal",
+      "• Chest tube insertion/removal",
+      "• Dressing change",
+      "• Nasogastric/ Orogastric tube insertion",
+      "• Intramuscular injection",
+      "• Laser therapy or injection for retinopathy",
+      "• Peripheral venous catheterization",
+      "• Mechanical ventilation",
+      "• Removal of adhesive tape",
+      "• Restraint",
+      "• Subcutaneous injection",
+      "• Suture removal",
+      "• Tracheal intubation/extubation",
+      "• Penrose drain insertion",
+      "• Invasive surgical procedures"
+     ]
+    ],
+    [
+     [
+      "• Other Sources of Pain",
+      "• Areas of inflammation and hyperalgesia around previous tissue injury",
+      "• Localized infection or inflammation and",
+      "• skin burns or abrasions (transcutaneous probes, monitoring leads)",
+      "• Severe diaper rash",
+      "• Post-operative pain",
+      "• Congenital conditions (skin lesions, joint contractures, gastrochisis, myelomeningocele)",
+      "• Established and chronic pain"
+     ]
+    ]
+   ],
+   "id": "7.4-73"
+  },
+  {
+   "type": "h4",
+   "page": 433,
+   "text": "Appendix 3: COMMONLY USED NON-PHARMACOLOGICAL PAIN CONTROL",
+   "id": "7.4-74"
+  },
+  {
+   "type": "h4",
+   "page": 433,
+   "text": "MEASURES",
+   "id": "7.4-75"
+  },
+  {
+   "type": "table",
+   "page": 433,
+   "header": [
+    [
+     "INTERVENTION"
+    ],
+    [
+     "METHODOLOY"
+    ],
+    [
+     "MECHANISM OF ACTION"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Non-Nutritive Sucking (NNS)"
+     ],
+     [
+      "Placement of a pacifier in the infant’s mouth to promote sucking behavior in the absence of breast feeding.",
+      "1. The use of a pacifier during and after heel stick reduces pain responses and crying time.",
+      "2. Supporting the individual infants’ ability to take in the pacifier/fingers at their own pace with other behavioral + environmental interventions are important in supporting emerging efforts at self-regulation. (Earlier gestation or very fragile term infants may need slower, more supported introduction)"
+     ],
+     [
+      "Are not yet determined but it is speculated that sucking triggers the release of serotonin which may alter the transmission and processing of pain.",
+      "• Sucking promotes self-regulation, supporting the infant to regulate the pain response through their own activity of sucking.",
+      "• Co-administration of sucrose or expressed breastmilk with NNS produces additive effects improving calming + pain-relief effects"
+     ]
+    ],
+    [
+     [
+      "Expressed Breastmilk and NNS"
+     ],
+     [
+      "Administration of expressed breastmilk with NNS has been shown to decrease pain and stress behaviors; however, breastmilk in some studies was less effective than higher concentrations of glucose or sucrose in reducing pain responses as measured by heart rate changes and duration of crying.",
+      "• Expressed breastmilk may be better tolerated than sucrose for ELBW or extremely preterm infants.",
+      "• Supporting the individual infants’ ability to take the drops of milk in from the lip or tip of tongue at their own pace with other behavioral + environmental interventions is important in supporting emerging efforts at self-regulation. (Earlier gestation or very fragile term infants may need slower more supported introduction)"
+     ],
+     [
+      "Expressed Breastmilk drops: lactose is the least sweet of the four sugars thus the sweet taste mediated analgesic effects may be less; however, the combined use of breastmilk, NNS, parent touch, and parent presence has an additive effect"
+     ]
+    ]
+   ],
+   "id": "7.4-76"
+  },
+  {
+   "type": "table",
+   "page": 434,
+   "header": [],
+   "rows": [
+    [
+     [
+      "Breastfeeding"
+     ],
+     [
+      "Breastfeeding reduces behavioral and physiological pain responses during or following painful procedures.",
+      "• If available + infants medically stable to do so, breastfeeding should be used to alleviate procedural pain in neonates undergoing a single painful procedure."
+     ],
+     [
+      "Breastfeeding: multifactorial combining skin to skin care, sucking, sweet taste, presence of endorphins in breastmilk, and parental presence"
+     ]
+    ],
+    [
+     [
+      "Facilitated Tuck Swaddle Containment"
+     ],
+     [
+      "Facilitated tuck is defined as the containment of the neonates’ arms and or legs in a flexed, midline position close to the infant’s trunk, also known as swaddling. Containment is not restraint. This measure is utilized to compensate for the infant’s immature and disorganized motor control in an environment where there is an abundance of unusual stimuli, the security of the womb is absent and the negative influences of gravity are relentless."
+     ],
+     [
+      "Facilitates the infant’s ability to self-regulate thus decreasing stress and agitation levels.",
+      "• Supports the development of coping skills."
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "INTERVENTION"
+    ],
+    [
+     "METHODOLOY"
+    ],
+    [
+     "MECHANISM OF ACTION"
+    ]
+   ],
+   "id": "7.4-77"
+  },
+  {
+   "type": "table",
+   "page": 434,
+   "header": [
+    [
+     "INTERVENTION"
+    ],
+    [
+     "METHODOLOY"
+    ],
+    [
+     "MECHANISM OF ACTION"
+    ]
+   ],
+   "rows": [
+    [
+     [],
+     [
+      "3. Competing stimuli (pain, stress, activity etc.) can easily overwhelm the infant’s ability to stay in the stable flexed midline position thus the use of caregivers’ hands, swaddling + bedding to support the infant’s efforts to maintain this position enhance the infant’s emerging abilities to cope with pain + stress"
+     ],
+     []
+    ]
+   ],
+   "id": "7.4-78"
+  },
+  {
+   "type": "table",
+   "page": 435,
+   "header": [],
+   "rows": [
+    [
+     [
+      "Parental Presence"
+     ],
+     [
+      "Studies show parental presence reduces pain + stress behaviours.",
+      "4. Parents identify pain in NICU as a stressor; education + anticipatory guidance from NICU staff alleviates this stress",
+      "5. Parent’s ability to support their own infants’ emerging ability to cope with pain and stress is directly related to enhanced parent-infant bonding, confidence in parenting skill and improved pain + stress behaviors in their infants.",
+      "6. Where are parents at in their journey? (Skene et al 2012) Learning how to comfort; observe and learn from nurse (team), providing comfort with nurse (team) becoming independent when applicable.",
+      "7. Provide Anticipatory Guidance including: Information about procedure including desired outcome and common complications, aspects of pain and stress expected, and interventions planned to help the infant cope",
+      "8. Permission to leave for procedure. Some parents may choose to leave for the procedure. For some procedures it is not feasible for parents to be present.",
+      "9. Support parents with information regarding who will support the infant and how. Plan for parents return; where will they be, how will they be notified once procedure is done?"
+     ],
+     [
+      "Presence of parents is associated with less pain behaviors and the use of more supportive pain interventions.",
+      "• The additive effect of parental presence/holding/ NNS/sucrose /breastmilk/ environmental interventions combined improves pain responses. IE: additive effect of non-pharmacological interventions improves infant’s pain responses.",
+      "• An important part of pain management is staying with the infant post procedure until baseline is achieved. Parents are the best people to provide comfort at this time. For times when parents cannot be present during the painful event, make plans to support the parent, create a space for the parent to wait, make plans to notify parents on when to return and ensure parents are supported following the procedure. These are all crucial aspects of pain management for infants."
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "INTERVENTION"
+    ],
+    [
+     "METHODOLOY"
+    ],
+    [
+     "MECHANISM OF ACTION"
+    ]
+   ],
+   "id": "7.4-79"
+  },
+  {
+   "type": "table",
+   "page": 436,
+   "header": [],
+   "rows": [
+    [
+     [
+      "Skin-to-Skin Care (SSC)"
+     ],
+     [
+      "SSC is when mothers or fathers hold their diaper clad infant next to their bare chest with both wrapped in a blanket/ cloth while sitting back in a slightly reclined position.",
+      "• SSC:",
+      "• Diminishes pain and stress responses.",
+      "• Supports infants coping and self-regulation.",
+      "• Facilitates parent-infant bonding.",
+      "• Promotes proper neurodevelopment",
+      "• Consider banked SSC: Infants who received regular SSC prior to illness or surgery cope better, require less pain medications, sleep better, recover better, and often settle faster in response to parent voice and touch."
+     ],
+     [
+      "Improves infants’ state organization",
+      "• Supports the infants’ ability to self-regulate + development of coping skills, therefore decreasing stress and pain cues during and after painful + stressful procedures.",
+      "• Endorphins are released both by stressful + painful stimuli as well as positive stimuli such as touch.",
+      "• SSC provides positive stimuli + security to support self-regulation.",
+      "• Skin contact is associated with neuronal + hormonal regulation. For example: Maternal contact releases oxytocin which modulates pain responses via endogenous opiate release mechanism"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "INTERVENTION"
+    ],
+    [
+     "METHODOLOY"
+    ],
+    [
+     "MECHANISM OF ACTION"
+    ]
+   ],
+   "id": "7.4-80"
+  },
+  {
+   "type": "table",
+   "page": 437,
+   "header": [],
+   "rows": [
+    [
+     [
+      "INTERVENTION Stay With the Infant After the Painful Procedure is Complete"
+     ],
+     [
+      "METHODOLOY"
+     ],
+     [
+      "MECHANISM OF ACTION"
+     ]
+    ],
+    [
+     [],
+     [
+      "Once the painful procedure is complete, caregivers should stay with the infants until baseline physiological + motor stability is achieved and the infant is in a restful state.",
+      "• Parents are the ideal person to provide this support. Staff caregivers often need to move on to other tasks; finding time to provide this support can be challenging. Guiding parents to stay with the infant providing support for rest (NNS, hand supports to support flexed midline position, holding, SSC etc. ) is a very important way parents can support the growth + development of their infant as they learn to cope with pain and stress and recover and rest."
+     ],
+     [
+      "This aspect of pain control is key as the residual effects of the painful procedure on the infants’ ability to self-regulate their motor and autonomic systems are not gone just because the procedure is done.",
+      "• The infants coping ability and reserves have been challenged; they will need a period of supported rest to recover and regain stability.",
+      "• The time needed for each infant is variable and depends on factors such as medical condition, gestational age, chronological age, intensity of procedure, previous experience with pain and stress. This can range from a few minutes for a robust infant to 20 minutes to an hour for a more fragile infant"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "INTERVENTION"
+    ],
+    [
+     "METHODOLOY"
+    ],
+    [
+     "MECHANISM OF ACTION"
+    ]
+   ],
+   "id": "7.4-81"
+  },
+  {
+   "type": "table",
+   "page": 438,
+   "header": [],
+   "rows": [
+    [
+     [
+      "Environmental Interventions"
+     ],
+     [
+      "Multifactorial: Repeated arousal of the infant due to environmental stimuli + poorly timed caregiving schedules depletes the infant’s physiologic resources, energy stores, interferes with sleep, and leads to fatigue. This will decrease the infant’s ability to cope with pain + stress as it directly affects their ability to tolerate and recover from painful procedures.",
+      "• Goal: Protect sleep",
+      "• Stay with infant after any interaction and any painful or stressful procedure to support his/her ability to return to baseline",
+      "• Support physiological stability with regular parental contact, SSC, bedding supports. (Consider effects of banked SSC)",
+      "• Strict control of the environment during and after painful procedures through protection from bright light and removing any extraneous noise and activity from the bedspace can enhance the infants’ ability to cope.",
+      "• Avoid Cluster Care: Enhanced pain responses are observed when painful procedures occur immediately after other caregiving activities (assessment, temp taking, diaper change, weight etc.) Additionally; when caregiving activities are provided after painful procedures infants display PAIN behaviors to non-painful interactions (diaper change)",
+      "• Pace activities based on infant’s ability to cope. Plan for painful procedures to be done, as possible, based on individual infants’ routine, state and tolerance. Control other scheduled activities before and after the painful procedure."
+     ],
+     [
+      "By reducing the noxious load to which the infant is exposed and restructuring the physical environment, we can hope that the neonate will experience minimal adverse effects from the different types of pain associated with regular NICU care. This can also enhance the infant’s overall ability to cope with painful procedures when they arise as a necessary part of their excellent care.",
+      "• Strict control over environmental stressors (bright light, unnecessary noise + activity) during painful procedures has been shown to decrease pain behaviors, support coping + self-regulation and better neurodevelopmental outcomes. Together behavioral + environmental interventions based on infant’s cues improve infant regulation, brain growth + development = improved neurodevelopment outcomes.",
+      "• Consider a migraine: we take pain medication but also remove ourselves from competing stimuli (noise + bright light)."
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "INTERVENTION"
+    ],
+    [
+     "METHODOLOY"
+    ],
+    [
+     "MECHANISM OF ACTION"
+    ]
+   ],
+   "id": "7.4-82"
+  },
+  {
+   "type": "p",
+   "page": 439,
+   "text": "Appendix 4: PAIN ASSESSMENT TOOL",
+   "id": "7.4-83"
+  },
+  {
+   "type": "table",
+   "page": 439,
+   "header": [
+    [
+     "ASSESSMENT TOOL"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Neonatal Pain, Agitation and Sedation Scale (N-PASS)",
+      "• The preferred tool for assessing ongoing pain by the National Institute for Child Health and Development/food and Drug Administration (NICHD/FDA) newborn drug development initiative group",
+      "• Multidimensional pain assessment tool developed for neonates",
+      "• Good inter- rater reliability (for acute-prolonged and minor procedural pain)",
+      "• Validated in term and preterm neonates",
+      "• The only neonatal assessment scale for evaluation of sedation.",
+      "PAIN AND SEDATION ASSESSMENT",
+      "• Baseline N-PASS assessments are done on admission to the NICU.",
+      "• Sedation ranges from minimal anxiolytics to general anesthesia. The optimal level of sedation of sick neonates is not known and likely varies with the clinical situation",
+      "Continued assessment of pain:",
+      "• Minimum: once per shift",
+      "• Before and after potentially painful procedures",
+      "• After pain relieving interventions (behavioural, environmental, and pharmacological) to assess efficacy",
+      "Minor procedures (e.g. heel-prick, venepuncture)",
+      "• Assessment of infant’s ability to cope with a “minor” painful event and developing an",
+      "• individualized plan to recommend the level of pain management required for each infant Moderate procedures (e.g. lumbar puncture, PICC placement)",
+      "• Before, during and 15 minutes after completion",
+      "• Assess every 30 minutes for at least two (2) hours.",
+      "Major procedure (e.g. surgery)",
+      "• After initial post-operative vital sign assessment",
+      "• Every one (1) to two (2) hours for at least 24 hours",
+      "• Every four (4) hours until off medications",
+      "Indwelling tubes or lines",
+      "At least every two (2) to four (4) hours.",
+      "Non-pharmacological intervention",
+      "Assess both pain and sedation 30 minutes after performing non-pharmacological intervention to assess response.",
+      "Analgesic administration",
+      "Assess both pain and sedation 30 minutes after administrating analgesic and/or sedative to assess response."
+     ]
+    ]
+   ],
+   "id": "7.4-84"
+  },
+  {
+   "type": "p",
+   "page": 440,
+   "text": "Ongoing analgesic or sedative administration Assess both pain and sedation at least every two (2) to four (4) hours Continued assessment of sedation is done:",
+   "id": "7.4-85"
+  },
+  {
+   "type": "ul",
+   "page": 440,
+   "items": [
+    {
+     "text": "at least every four (4) hours",
+     "style": "disc"
+    },
+    {
+     "text": "30 minutes after administration of sedatives",
+     "style": "disc"
+    },
+    {
+     "text": "every two (2) to four (4) hours with ongoing analgesic or sedative administration.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-86"
+  },
+  {
+   "type": "p",
+   "page": 440,
+   "text": "**NOTE:** It is impossible to evaluate an infant receiving non-depolarizing neuromuscular blockers for pain behaviourally. Increased heart rate and blood pressure may be the only indicator of a need for more analgesia. Analgesics should be administered continuously by infusion or regular intervals. Higher, more frequent doses may be required if the infant is post-op, has a chest tube, or other pathology that would normally cause pain.",
+   "id": "7.4-87"
+  },
+  {
+   "type": "p",
+   "page": 441,
+   "text": "Appendix 5: N-PASS- NEONATAL PAIN, AGITATION & SEDATION SCALE",
+   "id": "7.4-88"
+  },
+  {
+   "type": "h2",
+   "page": 441,
+   "text": "N",
+   "id": "7.4-89"
+  },
+  {
+   "type": "p",
+   "page": 441,
+   "text": "-PASS Neonatal Pain, Agitation & Sedation Scale",
+   "id": "7.4-90"
+  },
+  {
+   "type": "p",
+   "page": 441,
+   "text": "Pat Hummel, MA, RNC, NNP, PNP & Mary Puchalski, MS, RNC",
+   "id": "7.4-91"
+  },
+  {
+   "type": "table",
+   "page": 441,
+   "header": [
+    [
+     "Assessment"
+    ],
+    [
+     "Sedation"
+    ],
+    [],
+    [
+     "Normal"
+    ],
+    [
+     "Pain / Agitation"
+    ],
+    []
+   ],
+   "rows": [
+    [
+     [
+      "Criteria"
+     ],
+     [
+      "-2"
+     ],
+     [
+      "-1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1"
+     ],
+     [
+      "2"
+     ]
+    ],
+    [
+     [
+      "Crying Irritability"
+     ],
+     [
+      "No cry with painful stimuli"
+     ],
+     [
+      "Moans or cries minimally with painful stimuli"
+     ],
+     [
+      "Appropriate crying",
+      "Not irritable"
+     ],
+     [
+      "Irritable or crying at intervals Consolable"
+     ],
+     [
+      "High-pitched or silent-continuous cry",
+      "Inconsolable"
+     ]
+    ],
+    [
+     [
+      "Behavior State"
+     ],
+     [
+      "No arousal to any stimuli No spontaneous movement"
+     ],
+     [
+      "Arouses minimally to stimuli",
+      "Little spontaneous movement"
+     ],
+     [
+      "Appropriate for gestational age"
+     ],
+     [
+      "Restless, squirming Awakens",
+      "frequently"
+     ],
+     [
+      "Arching, kicking Constantly awake or",
+      "Arouses minimally / no movement (not sedated)"
+     ]
+    ],
+    [
+     [
+      "Facial Expression"
+     ],
+     [
+      "Mouth is lax No expression"
+     ],
+     [
+      "Minimal expression with stimuli"
+     ],
+     [
+      "Relaxed Appropriate"
+     ],
+     [
+      "Any pain expression intermittent"
+     ],
+     [
+      "Any pain expression continual"
+     ]
+    ],
+    [
+     [
+      "Extremities Tone"
+     ],
+     [
+      "No grasp reflex",
+      "Flaccid tone"
+     ],
+     [
+      "Weak grasp reflex",
+      "↓ muscle tone"
+     ],
+     [
+      "Relaxed hands and feet",
+      "Normal tone"
+     ],
+     [
+      "Intermittent clenched toes, fists or finger splay Body is not tense"
+     ],
+     [
+      "Continual clenched toes, fists, or finger splay",
+      "Body is tense"
+     ]
+    ],
+    [
+     [
+      "Vital Signs HR, RR, BP, SaO2"
+     ],
+     [
+      "No",
+      "variability with stimuli Hypoventilat ion or apnea"
+     ],
+     [
+      "< 10% variability from baseline with stimuli"
+     ],
+     [
+      "Within baseline or normal for gestational age"
+     ],
+     [
+      "↑ 10-20% from baseline",
+      "SaO2 76-85% with stimulation – quick ↑"
+     ],
+     [
+      "↑ > 20% from baseline",
+      "SaO2 ≤ 75% with stimulation – slow ↑ Out of sync with vent"
+     ]
+    ]
+   ],
+   "id": "7.4-92"
+  },
+  {
+   "type": "p",
+   "page": 441,
+   "text": "Loyola University Health System, Loyola University Chicago, 2009 (rev.2/10/09) Pat Hummel, MA, APN, NNP, PNP",
+   "id": "7.4-93"
+  },
+  {
+   "type": "table",
+   "page": 442,
+   "header": [
+    [
+     "Assessment of Sedation:",
+     "• Sedation is scored in addition to pain for each behavioral and physiological criteria to assess the infant’s response to stimuli",
+     "• Sedation does not need to be assessed/scored with every pain assessment/score",
+     "• Sedation is scored from 0→ -2 for each behavioral and physiological criteria, then summed and noted as a negative score (0→ - 10)",
+     "• A score of 0 is given if the infant’s response to stimuli is normal for their gestational age",
+     "• Desired levels of sedation vary according to the situation",
+     "“Deep sedation” →score of -10 to -5 as goal “Light sedation” → score of -5 to –2 as goal – Deep sedation is not recommended unless an infant is receiving ventilatory support, related to the high potential for apnea and hypoventilation",
+     "A negative score without the administration of opioids/ sedatives may indicate:",
+     "The premature infant’s response to prolonged or persistent pain/stress Neurologic depression, sepsis, or other pathology"
+    ],
+    [
+     "Premature Pain +3 if <28 weeks gestation/ Assessment corrected age",
+     "+2 if 28-31 weeks gestation /corrected age",
+     "+1 if 32-35 weeks’",
+     "Pain assessmentgestation/correctedis the fifth vital signage– assessment for pain should be included in every vital sign assessment",
+     "Pain is scored from 0 → +2 for each behavioral and physiological criteria, then summed",
+     "Points are added to the premature infant’s pain score based on their gestational age to compensate for their limited ability to express pain",
+     "Total pain score is documented as a positive number (0 → +10)",
+     "Treatment/interventions are indicated for scores > 3",
+     "Interventions for known pain/painful stimuli are indicated before the score reaches 3",
+     "Assessments are performed before and after potentially painful procedures and following pain relieving interventions.",
+     "The goal of pain treatment/intervention is a score ≤ 3",
+     "More frequent pain assessment indications: Indwelling tubes or lines which may cause pain, especially with movement (e.g. chest tubes) → at least every 2-4 hours",
+     "30 minutes after non-pharmacological intervention and/or analgesics given for pain behaviors to assess response",
+     "Receiving analgesics and/or sedatives → at least every 2-4 hours",
+     "Post-operative → at least every 2 hours for 24-48 hours, then every 4 hours until off medications"
+    ]
+   ],
+   "rows": [],
+   "id": "7.4-94"
+  },
+  {
+   "type": "h4",
+   "page": 443,
+   "text": "Appendix 6: PERCENTAGE PREDICTED WITHDRAWAL",
+   "id": "7.4-95"
+  },
+  {
+   "type": "table",
+   "page": 443,
+   "header": [
+    [
+     "**Percentage Predicted**"
+    ],
+    [
+     "**Withdrawal: based on the**"
+    ],
+    [
+     "**duration of exposure**"
+    ],
+    [
+     "**OR cumulative dose**:"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Medication**"
+     ],
+     [
+      "Duration of exposure"
+     ],
+     [
+      "Cumulative Dose"
+     ],
+     [
+      "% Predictive withdrawal"
+     ]
+    ],
+    [
+     [],
+     [
+      "5 days"
+     ],
+     [
+      "60 mg/kg"
+     ],
+     [
+      "Greater than 50%"
+     ]
+    ],
+    [
+     [
+      "**Morphine IV\\***"
+     ],
+     [
+      "Greater than or equal to 7 days"
+     ],
+     [
+      "Greater than or equal to 80 mg/kg"
+     ],
+     [
+      "50 to 100%"
+     ]
+    ],
+    [
+     [],
+     [
+      "Greater than or equal to 9 days"
+     ],
+     [
+      "Greater than or equal to 100 mg/kg"
+     ],
+     [
+      "100%"
+     ]
+    ],
+    [
+     [],
+     [
+      "5 days"
+     ],
+     [
+      "1.5 mg/kg"
+     ],
+     [
+      "Greater than 50%"
+     ]
+    ],
+    [
+     [
+      "**Fentanyl**"
+     ],
+     [
+      "Greater than or equal to 7 days"
+     ],
+     [
+      "Greater than or equal to 2 mg/kg"
+     ],
+     [
+      "50 to 100%"
+     ]
+    ],
+    [
+     [],
+     [
+      "Greater than or equal to 9 days"
+     ],
+     [
+      "Greater than or equal to",
+      "2.5 mg/kg"
+     ],
+     [
+      "100%"
+     ]
+    ],
+    [
+     [
+      "**Midazolam**"
+     ],
+     [
+      "Greater than 5 days"
+     ],
+     [
+      "Greater than or equal to 60 mg/kg"
+     ],
+     [
+      "Statistically associated with withdrawal"
+     ]
+    ]
+   ],
+   "id": "7.4-96"
+  },
+  {
+   "type": "p",
+   "page": 443,
+   "text": "\\*Data extrapolated from fentanyl (fentanyl 1 mcg = morphine IV 40 mcg). Note: Tolerance/withdrawal with morphine develops later then fentanyl",
+   "id": "7.4-97"
+  },
+  {
+   "type": "p",
+   "page": 444,
+   "text": "Appendix 7: WITHDRAWAL SIGNS/ SYMPTOMS",
+   "id": "7.4-98"
+  },
+  {
+   "type": "table",
+   "page": 444,
+   "header": [
+    [
+     "MEDICAT ION"
+    ],
+    [
+     "NEUROLOGICAL"
+    ],
+    [
+     "GASTROIN TESTINAL"
+    ],
+    [
+     "AUTONOMIC"
+    ],
+    [
+     "MISCELLAN EOUS"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "OPIOID"
+     ],
+     [
+      "High-pitched crying",
+      "Irritability",
+      "Poor sleep",
+      "Hyperactive reflexes",
+      "Increased muscle tone",
+      "Tremors",
+      "Seizure",
+      "Sneezing/yawning"
+     ],
+     [
+      "Poor feeding Vomiting Diarrhea Poor weight gain"
+     ],
+     [
+      "Temperature instability Mottling",
+      "Stuffy nose Sweating Tachypnea"
+     ],
+     [
+      "Skin excoriation Disorganized sucking"
+     ]
+    ],
+    [
+     [
+      "BENZODI AZEPINE"
+     ],
+     [
+      "Muscle twitching",
+      "Tremors",
+      "Inconsolable crying",
+      "Grimacing",
+      "Jitteriness",
+      "Seizures",
+      "Movement disorder",
+      "Poor sleep"
+     ],
+     [
+      "Diarrhea Vomiting"
+     ],
+     [
+      "Sweating"
+     ],
+     []
+    ]
+   ],
+   "id": "7.4-99"
+  },
+  {
+   "type": "h4",
+   "page": 444,
+   "text": "PRACTICAL POINTS",
+   "id": "7.4-100"
+  },
+  {
+   "type": "ul",
+   "page": 444,
+   "items": [
+    {
+     "text": "The Opioid and Benzodiazepine Weaning Algorithm based on Duration of Exposure is a guideline and does not replace clinical judgment and/or individualized care. Cumulative exposure of opioids and benzodiazepines should also be carefully considered when initiating weaning regimens. For example: A low cumulative dose although greater than 4 days may allow for a more rapid wean to be tolerated; A high cumulative dose and duration may require a more gradual/less frequent wean.",
+     "style": "disc"
+    },
+    {
+     "text": "When dose converted from IV to Enteral, use the initial \"Enteral\" dose as the original dose to continue recommended daily wean %.",
+     "style": "disc"
+    },
+    {
+     "text": "If weaning both opioid and benzodiazepine together then can wean both simultaneously OR individually on alternate days (one-day opioid, next day benzodiazepine) as per recommended daily wean %.",
+     "style": "disc"
+    },
+    {
+     "text": "When weaning continuous infusions, do not change calculation weight of the infusion (if calculation weight changed then adjust \"hourly\" dose to maintain same total daily dose with new calculation weight.",
+     "style": "disc"
+    },
+    {
+     "text": "Post complete discontinuation of opioids and benzodiazepines, monitor for withdrawal signs and symptoms (WAT-1 scores) for at least 72 hours (score for N- PASS alongside).",
+     "style": "disc"
+    }
+   ],
+   "id": "7.4-101"
+  },
+  {
+   "type": "h4",
+   "page": 445,
+   "text": "Appendix 8 DOSE CONVERSIONS FROM IV TO ENTERAL MORPHINE AND",
+   "id": "7.4-102"
+  },
+  {
+   "type": "h4",
+   "page": 445,
+   "text": "LORAZEPAM",
+   "id": "7.4-103"
+  },
+  {
+   "type": "chart",
+   "page": 445,
+   "chart": "dose-conversion-iv-enteral",
+   "id": "7.4-104"
+  },
+  {
+   "type": "p",
+   "page": 446,
+   "text": "Appendix 9: WEANING NARCOTICS ALGORITHM",
+   "id": "7.4-105"
+  },
+  {
+   "type": "chart",
+   "page": 446,
+   "chart": "fig-446-1",
+   "id": "7.4-106"
+  },
+  {
+   "type": "p",
+   "page": 447,
+   "text": "Appendix 10: WAT SCORE",
+   "id": "7.4-107"
+  },
+  {
+   "type": "chart",
+   "page": 447,
+   "chart": "fig-447-1",
+   "id": "7.4-108"
+  }
+ ],
+ "charts": [
+  {
+   "id": "dose-conversion-iv-enteral",
+   "section": "7.4",
+   "page": 445,
+   "kind": "figure",
+   "title": "Dose Conversion from IV to Enteral Morphine and Lorazepam",
+   "group": "chart",
+   "image": "neonatal-guideline/book/dose-conversion-iv-enteral.webp",
+   "pdfText": [
+    "DOSE CONVERSION FROM IV TO ENTERAL",
+    "MORPHINE AND LORAZEPAM",
+    "Conversion of Fentannyl IV",
+    "Conversion of Medazolam IV",
+    "to Morphine enteral:",
+    "to Lorazepam enteral:",
+    "**Conversion of Morphine IV** ▶ Calculate 24 hour dose of",
+    "**to Morphine enteral:** ▶ Calculate 24-hour dose of",
+    "Fentannyl IV",
+    "midazolam IV in micrograms",
+    "▶ Calculate 24 hour dose of ▶ Multiply by 20 to 30, range",
+    "▶ Divideby 1000 to obtain daily",
+    "morphine IV of 10 to 40 has been used",
+    "dose in milligrams",
+    "▶ Multiply by 2 to 3 (morphine (fentanyl IV to morphine IV",
+    "IV to enteral conversion factor) conversion factor). ▶ Divide by 5 to 10 (midazolam",
+    "to Lorazepam conversion",
+    "▶ Divide by 4 to 8 to calculate ▶ Multiply by 2 to 3 (morphine",
+    "factor).",
+    "Morphine enteral dose to be IV to enteral conversion",
+    "factor). ▶ Divide by 2 to 4 to calculate",
+    "administered at regular",
+    "intervals Lorazepam enteral dose to be",
+    "▶ Divide by 4 to 8 to calculate",
+    "administered at regular",
+    "e.g. 1.5 kg baby on morphine enteral dose to be",
+    "intervals.",
+    "30mcg/kg/hr morphine administered at regular",
+    "infusion, morphine enteral dose intervals. e.g. 2 kg baby on 40 mcg/kg/hr",
+    "approximately 270 to 400 mcg midazolam infusion,",
+    "e.g 1.2 kg baby on 2 mcg/kg/hr",
+    "every 3 hours. Lorazepam enteral dose",
+    "fentanyl infusion, morphine",
+    "approximately 0.05 to 0.1 mg",
+    "enteral dose approximately 290",
+    "every 6 hours",
+    "to 650 mcg every 3 hours."
+   ],
+   "text": [
+    "# DOSE CONVERSION FROM IV TO ENTERAL MORPHINE AND LORAZEPAM",
+    "# Conversion of Morphine IV to Morphine enteral:",
+    "- Calculate 24 hour dose of morphine IV",
+    "- Multiply by 2 to 3 (morphine IV to enteral conversion factor)",
+    "- Divide by 4 to 8 to calculate Morphine enteral dose to be administered at regular intervals",
+    "~ e.g. 1.5 kg baby on 30mcg/kg/hr morphine infusion, morphine enteral dose approximately 270 to 400 mcg every 3 hours.",
+    "# Conversion of Fentannyl IV to Morphine enteral:",
+    "- Calculate 24 hour dose of Fentannyl IV",
+    "- Multiply by 20 to 30, range of 10 to 40 has been used (fentanyl IV to morphine IV conversion factor).",
+    "- Multiply by 2 to 3 (morphine IV to enteral conversion factor).",
+    "- Divide by 4 to 8 to calculate morphine enteral dose to be administered at regular intervals.",
+    "~ e.g 1.2 kg baby on 2 mcg/kg/hr fentanyl infusion, morphine enteral dose approximately 290 to 650 mcg every 3 hours.",
+    "# Conversion of Medazolam IV to Lorazepam enteral:",
+    "- Calculate 24-hour dose of midazolam IV in micrograms",
+    "- Divideby 1000 to obtain daily dose in milligrams",
+    "- Divide by 5 to 10 (midazolam to Lorazepam conversion factor).",
+    "- Divide by 2 to 4 to calculate Lorazepam enteral dose to be administered at regular intervals.",
+    "~ e.g. 2 kg baby on 40 mcg/kg/hr midazolam infusion, Lorazepam enteral dose approximately 0.05 to 0.1 mg every 6 hours"
+   ],
+   "region": {
+    "pdf_page": 469,
+    "box": [
+     70,
+     134,
+     575,
+     588
+    ]
+   }
+  },
+  {
+   "id": "fig-446-1",
+   "section": "7.4",
+   "page": 446,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-446-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 470,
+    "box": [
+     72.0,
+     92.7,
+     515.1,
+     620.2
+    ]
+   }
+  },
+  {
+   "id": "fig-447-1",
+   "section": "7.4",
+   "page": 447,
+   "kind": "figure",
+   "title": "",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-447-1.webp",
+   "pdfText": [
+    "**Appendix 8.11:** FLACC Pain Scale"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 471,
+    "box": [
+     72.0,
+     92.6,
+     542.9,
+     734.2
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}
