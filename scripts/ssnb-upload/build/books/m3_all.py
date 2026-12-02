@@ -210,3 +210,14 @@ S3 = [
     ('Work through each exercise on your own or in your small group', ONLINE),
 ]
 S1 = [a for a in S1 if a[1]]; S2 = [a for a in S2 if a[1]]; S3 = [a for a in S3 if a[1]]
+
+
+# CPAP pre-test (2026-12-02): the 15 questions of the Vayu bubble CPAP pre-test with their answer key
+# (sources/cpap_test.json), at the start of the first CPAP lesson. Pre-test only (no post-test asked for).
+import json as _json2, os as _os2
+_CT = _json2.load(open(_os2.path.join(_os2.path.dirname(_os2.path.dirname(_os2.path.abspath(__file__))), 'sources', 'cpap_test.json')))
+CPAP_PRETEST = quiz('ssnb-m3-s2-cpap-pretest', 30, 'CPAP pre-test', ['The 15 questions of the Vayu bubble CPAP pre-test.'],
+                    [mcq(f'q{k}', t['text'], t['options'], t['correct']) for k, t in enumerate(_CT, 1)],
+                    'Vayu bubble CPAP pre-test with answers (PDF uploaded by Qusay, 2026-12-02)', minutes=10)
+CPAP_PRETEST['draft'] = False
+S2.insert(0, ('Definition is a non-invasive method', ex('ssnb-m3-s2-cpap-pretest', 'Pre-test: answer these 15 questions before you start the CPAP lessons.')))
