@@ -83,7 +83,7 @@
     "vite": "^7.1.2",
     "vite-plugin-pwa": "^1.2.0",
     "vitest": "^2.1.8",
-    "wait-on": "^7.2.0"
+    "wait-on": "^9.5.1"
   },
   "scripts": {
     "postinstall": "node fix-capgo.js",
