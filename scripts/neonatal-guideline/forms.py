@@ -31,4 +31,28 @@ FORMS = {
         'logosImage': 'neonatal-guideline/kmc-logos.webp',
         'logos': 'وزارة الصحة الاتحادية · CH البرنامج القومي لصحة الطفل · unicef for every child',
     },
+    'apnoea-record': {
+        'id': 'apnoea-record', 'section': '2.6', 'page': 95, 'kind': 'record',
+        'title': 'Apnoea of Prematurity Record of Events', 'tag': 'Appendix 2',
+        'rules': {'title': 'GENERAL RULES', 'lines': [
+            'Rule out mechanical obstruction as the first step in all cases of AOP.',
+            'Consider increasing the Caffeine dose in babies who have ≥ 6 desaturations in any 12 hours period.',
+            'Consider increasing or starting **LFNC**, **CPAP** or **HFNC** in babies with frequent desaturations.',
+            'Arrange blood gas analysis in babies with frequent apnoeas or desaturations.',
+            'Consider Ventilation for babies who require ≥ 2 PPV in any 12 hours period.',
+        ]},
+        # the column headings are printed sideways on the page
+        'columns': [
+            {'id': 'date', 'label': 'Date', 'type': 'date'},
+            {'id': 'time', 'label': 'Time', 'type': 'time'},
+            {'id': 'duration', 'label': 'Apnoea Duration in seconds', 'type': 'number'},
+            {'id': 'spo2', 'label': 'Lowest O2 Saturation', 'type': 'number'},
+            {'id': 'hr', 'label': 'Lowest recorded Heart Rate', 'type': 'number'},
+            {'id': 'description', 'label': 'Description of Events', 'type': 'text'},
+            {'id': 'feed', 'label': 'Relation to feed', 'type': 'text'},
+            {'id': 'action', 'label': '*Action, Comments and Name of Observant', 'type': 'text'},
+        ],
+        'rows': 9,
+        'footnote': '***Action Comment Glossary**: **TS**: Tactile Stimulation, **P**: Positioning, **S**: Suction, **FFO**: Free Flow Oxygen, **IO**: Increased O2',
+    },
 }

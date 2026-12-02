@@ -9,6 +9,7 @@ import { ChartView } from './ChartView';
 import { FormView } from './FormView';
 
 const URL_RE = /(https?:\/\/[^\s]+)/g;
+const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
 
 function Linked({ text }) {
     return String(text).split(URL_RE).map((part, i) => (i % 2 === 1
@@ -48,7 +49,10 @@ function List({ items = [], depth = 0 }) {
     );
 }
 
+const IMG = /^\{\{img:([^}]+)\}\}$/;
+
 function Cell({ lines = [] }) {
+    lines = lines.filter((l) => !/^\{\{span:/.test(l));
     const out = [];
     let bullets = [];
     const flush = (k) => {
@@ -56,7 +60,9 @@ function Cell({ lines = [] }) {
         bullets = [];
     };
     lines.forEach((l, i) => {
-        if (l.startsWith('• ')) bullets.push(l.slice(2));
+        const img = IMG.exec(l);
+        if (img) { flush(i); out.push(<img key={i} src={asset(img[1])} alt="" loading="lazy" className="my-1 max-h-40 w-auto max-w-full rounded border border-slate-200" />); }
+        else if (l.startsWith('• ')) bullets.push(l.slice(2));
         else { flush(i); out.push(<div key={i}><Rich text={l} /></div>); }
     });
     flush('end');
@@ -65,7 +71,16 @@ function Cell({ lines = [] }) {
 
 // Wide tables become one card per row on a phone; two- and three-column
 // tables stay tables, with fixed columns that wrap.
+/** A table printed as a picture, typed cell by cell. */
+export function PictureTable({ table }) {
+    return <Table block={table} />;
+}
+
 function Table({ block }) {
+    // a one-column box (a titled panel) has no header row: its first row is printed like the others
+    if ((block.header || []).length === 1 && (block.rows || []).every((r) => r.length === 1)) {
+        block = { ...block, header: [], rows: [block.header, ...block.rows], headerOf: [] };
+    }
     const g = tableGrid(block);
     const cols = (block.header?.length ? block.header : block.rows?.[0] || []).length;
     // card labels: the column headings (of the table it goes on from, for a page that goes on), plain; a number column (1., #) gets none
@@ -107,8 +122,6 @@ function Table({ block }) {
         </>
     );
 }
-
-const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
 
 // Signatures and stamps, kept as pictures, with the names and titles they carry as text.
 function Signatures({ sig }) {

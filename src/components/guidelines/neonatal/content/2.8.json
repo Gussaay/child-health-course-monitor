@@ -1,0 +1,1775 @@
+{
+ "id": "2.8",
+ "title": "2.8 Respiratory distress syndrome (RDS)",
+ "pages": [
+  104,
+  120
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 104,
+   "text": "2.8 Respiratory distress syndrome (RDS)",
+   "id": "2.8-1"
+  },
+  {
+   "type": "h4",
+   "page": 104,
+   "text": "SYNOPSIS:",
+   "id": "2.8-2"
+  },
+  {
+   "type": "p",
+   "page": 104,
+   "text": "Respiratory distress syndrome (RDS), formerly known as hyaline membrane disease (HMD), describes a disease typical of preterm infants <34 weeks gestation that is caused by insufficient pulmonary surfactant in alveoli. Advances in preventive and rescue treatment strategies have greatly reduced the impact of RDS on neonatal morbidity and mortality:",
+   "id": "2.8-3"
+  },
+  {
+   "type": "ul",
+   "page": 104,
+   "items": [
+    {
+     "text": "Antenatal glucocorticoids",
+     "style": "disc"
+    },
+    {
+     "text": "Exogenous surfactant",
+     "style": "disc"
+    },
+    {
+     "text": "Continuous positive airway pressure (CPAP)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-4"
+  },
+  {
+   "type": "h3",
+   "page": 104,
+   "text": "2.8.1 RISK FACTORS",
+   "id": "2.8-5"
+  },
+  {
+   "type": "ul",
+   "page": 104,
+   "items": [
+    {
+     "text": "Prematurity: alveolar type II cells do not develop until early in the third trimester.",
+     "style": "disc"
+    },
+    {
+     "text": "Sex: Male infants due to the presence of circulating weak foetal androgens that inhibit the production of surfactant phospholipids.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal diabetes: due to enhanced production of foetal insulin which inhibits the production of proteins important for surfactant function.",
+     "style": "disc"
+    },
+    {
+     "text": "Mutations in surfactant-related proteins: surfactant protein-B (SP-B), surfactant protein-C (SP-C). This is a rare condition and is not too associated with the typical RDS.",
+     "style": "disc"
+    },
+    {
+     "text": "LSCS: Labour lowers the risk of RDS due to the production of endogenous maternal glucocorticoids which enhance lung maturation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-6"
+  },
+  {
+   "type": "h3",
+   "page": 104,
+   "text": "2.8.2 DIAGNOSIS",
+   "id": "2.8-7"
+  },
+  {
+   "type": "p",
+   "page": 104,
+   "text": "Clinical manifestation of RDS:",
+   "id": "2.8-8"
+  },
+  {
+   "type": "ul",
+   "page": 104,
+   "items": [
+    {
+     "text": "Tachypnea",
+     "style": "disc"
+    },
+    {
+     "text": "Retractions",
+     "style": "disc"
+    },
+    {
+     "text": "Flaring of the nasal alae",
+     "style": "disc"
+    },
+    {
+     "text": "Grunting",
+     "style": "disc"
+    },
+    {
+     "text": "Cyanosis",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-9"
+  },
+  {
+   "type": "h4",
+   "page": 104,
+   "text": "Typical Radiographic evidence:",
+   "id": "2.8-10"
+  },
+  {
+   "type": "chart",
+   "page": 105,
+   "chart": "fig-105-1",
+   "id": "2.8-11"
+  },
+  {
+   "type": "ul",
+   "page": 105,
+   "items": [
+    {
+     "text": "Low lung volumes",
+     "style": "disc"
+    },
+    {
+     "text": "Homogeneous microatelectasis/diffuse reticulogranular pattern (ground glass)",
+     "style": "disc"
+    },
+    {
+     "text": "Air bronchograms highlighted by the surrounding microatelectasis",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-12"
+  },
+  {
+   "type": "h4",
+   "page": 105,
+   "text": "Laboratory abnormalities:",
+   "id": "2.8-13"
+  },
+  {
+   "type": "ul",
+   "page": 105,
+   "items": [
+    {
+     "text": "Arterial blood gas (ABG) with respiratory acidosis, metabolic acidosis, or mixed acidosis, hypoxemia and hypercarbia.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-14"
+  },
+  {
+   "type": "h4",
+   "page": 105,
+   "text": "Other diagnosis to consider:",
+   "id": "2.8-15"
+  },
+  {
+   "type": "ul",
+   "page": 105,
+   "items": [
+    {
+     "text": "Transient tachypnea of the newborn",
+     "style": "disc"
+    },
+    {
+     "text": "Pneumonia, especially due to group B Streptococcus",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic disorders of the surfactant system",
+     "style": "disc"
+    },
+    {
+     "text": "Disordered lung development",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-16"
+  },
+  {
+   "type": "h3",
+   "page": 105,
+   "text": "2.8.3 Management of RDS",
+   "id": "2.8-17"
+  },
+  {
+   "type": "ul",
+   "page": 105,
+   "items": [
+    {
+     "text": "Prenatal care and Delivery Room Stabilization",
+     "style": "disc"
+    },
+    {
+     "text": "Surfactant therapy",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory support",
+     "style": "disc"
+    },
+    {
+     "text": "Monitoring and supportive care",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-18"
+  },
+  {
+   "type": "h3",
+   "page": 105,
+   "text": "2.8.4 Prenatal care",
+   "id": "2.8-19"
+  },
+  {
+   "type": "ul",
+   "page": 105,
+   "items": [
+    {
+     "text": "A single course of Antenatal Corticosteroid (ANC) is recommended for pregnant women 24-34 weeks of gestation in preterm labour or who are at risk of delivery within 7 days, including for those with rupture membranes and multiple gestations.",
+     "style": "disc"
+    },
+    {
+     "text": "A complete course of ANC is considered to be EITHER",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Betamethasone at 12 mg intramuscular (IM) q24h × 2 doses OR",
+       "style": "num",
+       "num": "a."
+      },
+      {
+       "text": "Dexamethasone 6 mg IM q 12h × 4 doses",
+       "style": "num",
+       "num": "b."
+      }
+     ]
+    },
+    {
+     "text": "The best outcome of treatment to delivery interval is more than 24 hours and less than 7 -10 days after the start of steroid treatment. Therefore, a single repeat course of steroids is indicated only if the first course was given 1-2 weeks earlier and mother is < 32 weeks gestational age.",
+     "style": "disc"
+    },
+    {
+     "text": "Short term use of tocolytic drugs or Ca-channel blockers should be considered to delay birth and allow safe in-utero transfer mothers at high risk of delivery <28- 30 weeks gestations to a specialized center that has experience in RDS and to enable prenatal corticosteroids time to take effect.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-20"
+  },
+  {
+   "type": "h3",
+   "page": 106,
+   "text": "2.8.5 Delivery room stabilisation",
+   "id": "2.8-21"
+  },
+  {
+   "type": "ul",
+   "page": 106,
+   "items": [
+    {
+     "text": "Babies with RDS have difficulty maintaining alveolar aeration after birth, although most try to breathe for themselves, and therefore any support of transition is ‘stabilisation’ rather than ‘resuscitation’.",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical cord clamping should be delayed to 60 seconds in term and preterm.",
+     "style": "disc"
+    },
+    {
+     "text": "Cord milking may be a reasonable alternative if delayed cord clamping is not possible in babies > 34 weeks gestation, but not in 28 weeks and less gestation babies. It is 3-4 thrusts of 20 cm of the cord towards the baby and within 20 seconds.",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen Titration and Target in resuscitation: (Refer to section on Oxygen therapy page 46….)",
+     "style": "disc"
+    },
+    {
+     "text": "Intubation should be reserved for babies who do not respond to CPAP via face mask, prongs or laryngeal mask. These are using > 30% O2, > 7cm CPAP, not achieving 80% conc. persistently apnoeic or bradycardic infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies who require intubation should be given surfactant.",
+     "style": "disc"
+    },
+    {
+     "text": "Plastic bags under pre-heated radiant warmers in warm delivery rooms (≥ 23oC) during stabilisation in the delivery suite for babies < 28 weeks gestation to reduce the risk of hypothermia.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-22"
+  },
+  {
+   "type": "h3",
+   "page": 106,
+   "text": "2.8.6 Surfactant Therapy",
+   "id": "2.8-23"
+  },
+  {
+   "type": "h4",
+   "page": 106,
+   "text": "INtubation, SURfactant, and Extubation (INSURE):",
+   "id": "2.8-24"
+  },
+  {
+   "type": "ul",
+   "page": 106,
+   "items": [
+    {
+     "text": "Bolus administration via an endotracheal tube or laryngeal mask:",
+     "style": "disc"
+    },
+    {
+     "text": "Use a sterile 5 Fr. feeding tube inserted into the ETT with the tip at or above the end of the ETT.",
+     "style": "disc"
+    },
+    {
+     "text": "Give short period of ventilation to distribute the drug followed either by continued MV or immediate (or early) extubation to CPAP when spontaneous breathing.",
+     "style": "disc"
+    },
+    {
+     "text": "Dose in 2 to 4 aliquots and allow for recovery on MV between aliquots to help minimise obstruction of the ETT or large airways by the viscous surfactant preparation.",
+     "style": "disc"
+    },
+    {
+     "text": "Chest radiograph: not necessary prior to dosing if equal breath sounds can be confirmed by auscultation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-25"
+  },
+  {
+   "type": "p",
+   "page": 107,
+   "text": "Least invasive surfactant administration (LISA):",
+   "id": "2.8-26"
+  },
+  {
+   "type": "ul",
+   "page": 107,
+   "items": [
+    {
+     "text": "The use of a fine flexible catheter (small bore catheter or gastric tube) positioned in the trachea using laryngoscopy and Magill’s forceps, whilst the baby is kept on nCPAP.",
+     "style": "disc"
+    },
+    {
+     "text": "Also used is a more rigid thin vascular catheter, stiff enough to be positioned in the trachea under direct laryngoscopy without forceps whilst the baby is kept on nCPAP. This is known as MIST (minimally invasive surfactant treatment).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-27"
+  },
+  {
+   "type": "h4",
+   "page": 107,
+   "text": "Supraglottic Airway Device (SALSA)",
+   "id": "2.8-28"
+  },
+  {
+   "type": "chart",
+   "page": 107,
+   "chart": "fig-107-1",
+   "id": "2.8-29"
+  },
+  {
+   "type": "caption",
+   "page": 107,
+   "text": "**(A1):** High Certainty/ strong recommendation, imperative clinical action.",
+   "id": "2.8-30"
+  },
+  {
+   "type": "caption",
+   "page": 107,
+   "text": "**(A2/B1):** Moderate Certainty/ strong recommendation.",
+   "id": "2.8-31"
+  },
+  {
+   "type": "caption",
+   "page": 107,
+   "text": "**(B2/C1):** Moderate to Low Certainty/ week recommendation, consider based on clinical context.",
+   "id": "2.8-32"
+  },
+  {
+   "type": "caption",
+   "page": 107,
+   "text": "**(C2/d1/d2):** Very Low Certainty/ week recommendation.",
+   "id": "2.8-33"
+  },
+  {
+   "type": "h4",
+   "page": 107,
+   "text": "Types of Surfactants:",
+   "id": "2.8-34"
+  },
+  {
+   "type": "ul",
+   "page": 107,
+   "items": [
+    {
+     "text": "Survanta®: 100mg/kg =4 ml/ Kg, can be repeated in 6 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Curosurf®: 1.25ml/kg, can be repeated in 12 hours",
+     "style": "disc"
+    },
+    {
+     "text": "Infasurf® (Calfactant) 3ml/kg: can be repeated in 12 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Occasionally, surfactant should be administered in the delivery suite, such as those who require intubation for stabilisation.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer the first dose should be in the first 30 minutes of age.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer second dose or even third if there is persistent high oxygen requirement FiO2 more than 30% and other complications.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not administer more than 3 doses of surfactant.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-35"
+  },
+  {
+   "type": "h3",
+   "page": 108,
+   "text": "2.8.7 Respiratory support",
+   "id": "2.8-36"
+  },
+  {
+   "type": "ul",
+   "page": 108,
+   "items": [
+    {
+     "text": "Aim for a balance between avoiding negative effects of excess oxygen exposure such as retinopathy of prematurity (ROP) and potential negative effects of prolonged low-grade hypoxia such as increased mortality, necrotising enterocolitis (NEC) or adverse neurodevelopmental outcome.",
+     "style": "disc"
+    },
+    {
+     "text": "SatO2 target: 90 - 95 % in preterm babies (Alarm limits should be set at 89 and 96%)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-37"
+  },
+  {
+   "type": "h4",
+   "page": 108,
+   "text": "Non-invasive respiratory support:",
+   "id": "2.8-38"
+  },
+  {
+   "type": "h4",
+   "page": 108,
+   "text": "Nasal CPAP",
+   "id": "2.8-39"
+  },
+  {
+   "type": "ul",
+   "page": 108,
+   "items": [
+    {
+     "text": "Initiation of nCPAP from birth rather than routine intubation for stabilisation or prophylactic surfactant treatment is better at preventing lung injury. (Refer to CPAP Section 2.3 )",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-40"
+  },
+  {
+   "type": "h4",
+   "page": 108,
+   "text": "High flow nasal cannula (HFNC)",
+   "id": "2.8-41"
+  },
+  {
+   "type": "ul",
+   "page": 108,
+   "items": [
+    {
+     "text": "Higher treatment failure as primary support.",
+     "style": "disc"
+    },
+    {
+     "text": "May be used as an alternative to nCPAP for some babies during the weaning phase.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-42"
+  },
+  {
+   "type": "h4",
+   "page": 108,
+   "text": "Nasal Intermittent Positive Pressure Ventilation",
+   "id": "2.8-43"
+  },
+  {
+   "type": "ul",
+   "page": 108,
+   "items": [
+    {
+     "text": "Superior for reducing intubation needs.",
+     "style": "disc"
+    },
+    {
+     "text": "Preferred mode following extubation to optimize successful extubation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-44"
+  },
+  {
+   "type": "chart",
+   "page": 108,
+   "chart": "fig-108-1",
+   "id": "2.8-45"
+  },
+  {
+   "type": "caption",
+   "page": 108,
+   "text": "**(A1):** High Certainty/ strong recommendation, imperative clinical action.",
+   "id": "2.8-46"
+  },
+  {
+   "type": "caption",
+   "page": 108,
+   "text": "**(A2/B1):** Moderate Certainty/ strong recommendation.",
+   "id": "2.8-47"
+  },
+  {
+   "type": "caption",
+   "page": 108,
+   "text": "**(B2/C1):** Moderate to Low Certainty/ week recommendation, consider based on clinical context.",
+   "id": "2.8-48"
+  },
+  {
+   "type": "caption",
+   "page": 108,
+   "text": "**(C2/d1/d2):** Very Low Certainty/ week recommendation.",
+   "id": "2.8-49"
+  },
+  {
+   "type": "h4",
+   "page": 109,
+   "text": "Criteria of Non-Invasive Respiratory Support (NRS) Failure",
+   "id": "2.8-50"
+  },
+  {
+   "type": "ul",
+   "page": 109,
+   "items": [
+    {
+     "text": "There is no single rigid “cut-off” definition of failure of non-invasive respiratory support (NRS). Instead, failure is clinically defined using a combination of worsening respiratory status, oxygen requirement, and gas exchange. The followings criteria of (NRS) failure:",
+     "style": "disc"
+    },
+    {
+     "text": "Increasing Oxygen Requirement",
+     "style": "disc",
+     "items": [
+      {
+       "text": "FiO₂ ≥ 0.30 on CPAP/NIV suggests surfactant need.",
+       "style": "circle"
+      },
+      {
+       "text": "Earlier prediction is FiO₂ ≥ 0.30 at 2 hours predicts failure.",
+       "style": "circle"
+      },
+      {
+       "text": "FiO₂ 0.50–0.60 is commonly used definition of non-invasive respiratory failure.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Worsening Work of Breathing.",
+     "style": "disc"
+    },
+    {
+     "text": "Recurrent Apnea",
+     "style": "disc"
+    },
+    {
+     "text": "Apnea requiring PPV.",
+     "style": "disc"
+    },
+    {
+     "text": "Apnea with significant bradycardia/desaturation that need stimulation (>2 episodes per hour).",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory Acidosis / Poor Gas Exchange",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Acceptable arterial pH 7.25-7.35, arterial CO2 40-55.",
+       "style": "circle"
+      },
+      {
+       "text": "Acceptable capillary pH 7.20-7.30, capillary CO2 45-65.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Hypotension.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-51"
+  },
+  {
+   "type": "caption",
+   "page": 109,
+   "text": "**Invasive respiratory support Ventilation/ ventilatory support systems:** (Refer to section",
+   "id": "2.8-52"
+  },
+  {
+   "type": "caption",
+   "page": 109,
+   "text": "2.10)",
+   "id": "2.8-53"
+  },
+  {
+   "type": "h4",
+   "page": 109,
+   "text": "High Frequency Oscillatory Ventilation (HFOV):",
+   "id": "2.8-54"
+  },
+  {
+   "type": "ul",
+   "page": 109,
+   "items": [
+    {
+     "text": "HFOV allows gas exchange with very low tidal volumes delivered at very fast rates in lungs held open at optimal inflation by a continuous distending pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Indication if needing PIP more than 25 to deliver VG >=5.5 in conventional Ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "Suggested setting: maintain the same MAP used in CMV, set frequency at 12 Hz, and start with an amplitude approximately equal to MAP × 2.",
+     "style": "disc"
+    },
+    {
+     "text": "Do CXR and blood gas after one hour from starting HFOV to adjust your setting.",
+     "style": "disc"
+    },
+    {
+     "text": "If there is CO2 retention start increase amplitude to maximum wiggling (down to umbilicus) then start with decreasing Frequency by one.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat CXR in first 24 hours every 12 hours to adjust MAP (8 - 9 posterior ribs in RDS)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-55"
+  },
+  {
+   "type": "ul",
+   "page": 110,
+   "items": [
+    {
+     "text": "Wean FlO2 first before decreasing MAP to <0.3 then decrease MAP unless MAP is affecting BP or causing severe hyperinflation, then it can be weaned before FiO2.",
+     "style": "disc"
+    },
+    {
+     "text": "Aim to shift back to CMV ASAP - within hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Initiate inhaled nitric oxide at 20 ppm when clinically indicated in patients with documented persistent pulmonary hypertension of the newborn (PPHN).",
+     "style": "disc"
+    },
+    {
+     "text": "During mechanical ventilation, both hypocarbia and severe hypercarbia should be avoided, as they are associated with an increased risk of bronchopulmonary dysplasia (BPD), periventricular leukomalacia (PVL), and intraventricular haemorrhage (IVH).",
+     "style": "disc"
+    },
+    {
+     "text": "Methods of continuous CO2 assessment may be helpful during initiation of ventilation. Transcutaneous pulse CO2 (TcPCO2) is preferred and more reliable than capnography.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-56"
+  },
+  {
+   "type": "h4",
+   "page": 111,
+   "text": "Targeted Blood Gas–Guided Ventilator Adjustment in Neonatal RDS",
+   "id": "2.8-57"
+  },
+  {
+   "type": "p",
+   "page": 111,
+   "text": "(Lung-Protective Strategy – 2025 Update):",
+   "id": "2.8-58"
+  },
+  {
+   "type": "table",
+   "page": 111,
+   "header": [
+    [
+     "Blood gas scenario"
+    ],
+    [
+     "Recommended actions in order of preference"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Low PaO₂ / SpO₂ (Hypoxemia)**"
+     ],
+     [
+      "• Exclude reversible causes (ETT displacement, obstruction, pneumothorax",
+      "• Optimize lung recruitment first: ↑ PEEP (or MAP).",
+      "• Increase FiO₂ (target SpO₂ 90–94%).",
+      "• Assess need for surfactant (FiO₂ ≥0.30 or worsening RDS).",
+      "• Optimize inspiratory time (ensure adequate Expiratory time).",
+      "• Adjust VT (in Volume Target Ventilation) or cautiously ↑ PIP.",
+      "• If persistent → consider HFOV (open lung strategy) ± iNO (if pulmonary Hypertension is suspected)."
+     ]
+    ],
+    [
+     [
+      "**High PaO2 (Hyperoxia)**"
+     ],
+     [
+      "• Reduce FiO₂ first (priority).",
+      "• Reduce MAP/PEEP cautiously (avoid de recruitment).",
+      "• Reduce VT or PIP if excessive ventilation."
+     ]
+    ],
+    [
+     [
+      "**High PaCO2 (Hypercapnia)**"
+     ],
+     [
+      "• Exclude ETT issues (leak, obstruction).",
+      "• Check chest movement & delivered tidal volume (VT).",
+      "• Increase VT (preferred in VTV, target ~5–6 mL/kg).",
+      "• Increase the ventilator rate gradually, guided by ventilation status and expiratory time (Texp), with a maximum rate not exceeding 60 breaths per minute.",
+      "• Optimize Ti (improve ventilation).",
+      "• Avoid reducing PEEP unless clear over distension."
+     ]
+    ],
+    [
+     [
+      "**Low PaCO2 (Hypocapnia)**"
+     ],
+     [
+      "• Reduce VT (preferred in VTV).",
+      "• Reduce PIP (if pressure mode).",
+      "• Reduce rate.",
+      "• Avoid overventilation (risk of brain injury)."
+     ]
+    ],
+    [
+     [
+      "**Low PaO2/SpO2 and high PaCO2 (Severe failure)**"
+     ],
+     [
+      "• Exclude acute causes (ETT, pneumothorax).",
+      "• Increase MAP (↑ PEEP or switch to HFOV).",
+      "• Increase VT / PIP as needed.",
+      "• Give/repeat surfactant if indicated.",
+      "• Early escalation to HFOV (open lung strategy) rather than prolonged conventional failure."
+     ]
+    ]
+   ],
+   "id": "2.8-59"
+  },
+  {
+   "type": "h4",
+   "page": 112,
+   "text": "Weaning and Extubating strategies:",
+   "id": "2.8-60"
+  },
+  {
+   "type": "p",
+   "page": 112,
+   "text": "Pre-Extubation Optimization",
+   "id": "2.8-61"
+  },
+  {
+   "type": "ul",
+   "page": 112,
+   "items": [
+    {
+     "text": "Minimize sedation: Discontinue opioids (e.g., morphine) ≥4 hours prior to extubation.",
+     "style": "disc"
+    },
+    {
+     "text": "Caffeine therapy: Ensure loading dose administered (particularly ≤32 weeks GA) prior to extubation.",
+     "style": "disc"
+    },
+    {
+     "text": "Ventilator weaning: extubation may be successful from 7–8 cm H2O mean airway pressure on conventional modes and from 8–9 cm H2O continuous distending pressure on HFOV. Reduce backup rate (~30–35/min) to confirm adequate spontaneous respiratory drive and Fio2 requirement not more than 0.30.",
+     "style": "disc"
+    },
+    {
+     "text": "Adopt Permissive hypercapnia to facilitate ventilatory weaning and extubation.",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical stability: Stable hemodynamic and acceptable blood gases.",
+     "style": "disc"
+    },
+    {
+     "text": "Airway edema prophylaxis: In infants at increased risk of post-extubation upper airway edema or stridor (e.g., difficult, traumatic, or prolonged intubation), consider intravenous dexamethasone 0.25 mg up to 0.5 mg/kg/dose every 8 hours for up to 3 doses, with the first dose administered at least 4 hours prior to extubation. Use should be individualized based on risk assessment. Routine continuation beyond the pre-extubation period is not recommended unless clinically indicated and approved by the senior physician.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-62"
+  },
+  {
+   "type": "h4",
+   "page": 112,
+   "text": "Planned Extubation Procedure",
+   "id": "2.8-63"
+  },
+  {
+   "type": "ul",
+   "page": 112,
+   "items": [
+    {
+     "text": "Team readiness: At least one physician available; trained nursing staff present.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-64"
+  },
+  {
+   "type": "h4",
+   "page": 112,
+   "text": "Preparation:",
+   "id": "2.8-65"
+  },
+  {
+   "type": "ul",
+   "page": 112,
+   "items": [
+    {
+     "text": "Continuous monitoring (HR, SpO₂, RR).",
+     "style": "disc"
+    },
+    {
+     "text": "Resuscitation equipment (Neopuff/Ambu Bag, appropriate mask) are ready.",
+     "style": "disc"
+    },
+    {
+     "text": "Re-intubation equipment immediately available.",
+     "style": "disc"
+    },
+    {
+     "text": "Target non-invasive support prepared (CPAP / NIPPV preferred)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-66"
+  },
+  {
+   "type": "caption",
+   "page": 112,
+   "text": "Before extubation:",
+   "id": "2.8-67"
+  },
+  {
+   "type": "ul",
+   "page": 112,
+   "items": [
+    {
+     "text": "Perform suctioning (ETT + oropharynx) shortly before procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider chest X-ray if the LAST Chest X-ray showed significant collapse.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure infant is calm and physiologically stable.",
+     "style": "disc"
+    },
+    {
+     "text": "Hold feeding for at least 2 hours before extubating the infant.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-68"
+  },
+  {
+   "type": "caption",
+   "page": 113,
+   "text": "Extubation steps:",
+   "id": "2.8-69"
+  },
+  {
+   "type": "ul",
+   "page": 113,
+   "items": [
+    {
+     "text": "Position: supine, head midline, slight extension.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove ETT gently.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide brief support (mask CPAP/PPV) if needed.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-70"
+  },
+  {
+   "type": "caption",
+   "page": 113,
+   "text": "Immediate post-extubation support:",
+   "id": "2.8-71"
+  },
+  {
+   "type": "ul",
+   "page": 113,
+   "items": [
+    {
+     "text": "Initiate non-invasive ventilation (preferably CPAP or NIPPV).",
+     "style": "disc"
+    },
+    {
+     "text": "Intubating to a relatively higher level of CPAP pressure of 7– 9 cm H2O will improve the chance of successfully remaining off the ventilator esp. in infant with Bronchopulmonary dysplasia.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid routine use of high flow as post extubation respiratory support in extremely preterm unless clinically justified.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-72"
+  },
+  {
+   "type": "caption",
+   "page": 113,
+   "text": "Post-Extubation Care",
+   "id": "2.8-73"
+  },
+  {
+   "type": "ul",
+   "page": 113,
+   "items": [
+    {
+     "text": "Monitoring: close observation (preferably 1:1 initially for 8–12 hours).",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical assessment at extubation and within 1 hour and watch for signs of failure. e.g. (increase work of breathing, apnea, rising oxygen needs and stridor).",
+     "style": "disc"
+    },
+    {
+     "text": "Investigations: blood gas within 2-3 hours (then as clinically indicated). Chest X-ray is not routinely required.",
+     "style": "disc"
+    },
+    {
+     "text": "Positioning: consider prone positioning (if no contraindications) to improve oxygenation",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding: resume enteral feeds within 2–3 hours as tolerated (gradual advancement).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-74"
+  },
+  {
+   "type": "caption",
+   "page": 113,
+   "text": "Weaning from CPAP and High flow nasal cannula see section 2.2 & 2.3",
+   "id": "2.8-75"
+  },
+  {
+   "type": "caption",
+   "page": 113,
+   "text": "Caffeine treatment",
+   "id": "2.8-76"
+  },
+  {
+   "type": "ul",
+   "page": 113,
+   "items": [
+    {
+     "text": "Load all babies' ≤32 weeks’ gestation with caffeine as early as possible after birth and ideally before aged 3 days. Give maintenance doses thereafter. Do not delay loading until the weaning stage.",
+     "style": "disc"
+    },
+    {
+     "text": "Dose of Caffeine citrate IV or orally:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Loading dose: 20 mg/kg/dose.",
+       "style": "circle"
+      },
+      {
+       "text": "Maintenance: 10 mg/kg/dose once daily.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.8-77"
+  },
+  {
+   "type": "caption",
+   "page": 114,
+   "text": "Dexamethasone IV:",
+   "id": "2.8-78"
+  },
+  {
+   "type": "ul",
+   "page": 114,
+   "items": [
+    {
+     "text": "To enhance pulmonary function and support gradual weaning from assisted ventilation, with the aim of achieving safe and timely extubation in infants at risk for chronic lung disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Should be considered if the baby still needs high setting of invasive ventilation at 2 weeks of age.",
+     "style": "disc"
+    },
+    {
+     "text": "Prior to initiating a Dexamethasone (DART) protocol, comprehensive parental counselling must be undertaken. This should include a clear, balanced discussion of the indications, expected benefits (e.g., facilitation of extubation) and potential risks (including short- and long-term adverse effects).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-79"
+  },
+  {
+   "type": "caption",
+   "page": 114,
+   "text": "Low-dose Dexamethasone (DART 10 days regimen)",
+   "id": "2.8-80"
+  },
+  {
+   "type": "ul",
+   "page": 114,
+   "items": [
+    {
+     "text": "Total cumulative dose: ~0.89 mg/kg over 10 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Preferred first-line regimen due to lower cumulative dose and better neurodevelopmental safety profile",
+     "style": "disc"
+    },
+    {
+     "text": "Recommended by many guidelines (e.g., American Academy of Pediatrics) for selective use in high-risk infants",
+     "style": "disc"
+    },
+    {
+     "text": "Primary indication:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Facilitation of extubation in ventilator-dependent preterm infants (typically <28–30 weeks GA)",
+       "style": "circle"
+      },
+      {
+       "text": "Infants with evolving or established Bronchopulmonary Dysplasia (BPD) who have failed extubation attempts when there is a high predicted risk of BPD (>50–60%).",
+       "style": "circle"
+      },
+      {
+       "text": "The dose is 75 microgram/kg/dose 12 hourly for 3 days then, 50microgram/kg/dose 12 hourly for 3 days then, 25microgram/kg/dose 12 hourly for 2 days then, 10 microgram/kg/dose 12 hourly for 2 days then cease.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.8-81"
+  },
+  {
+   "type": "caption",
+   "page": 114,
+   "text": "Moderate dose protocol (modified 18-day regimen)",
+   "id": "2.8-82"
+  },
+  {
+   "type": "ul",
+   "page": 114,
+   "items": [
+    {
+     "text": "Total cumulative dose 3.6 mg/kg.",
+     "style": "disc"
+    },
+    {
+     "text": "Provides a stronger anti-inflammatory effect than DART.",
+     "style": "disc"
+    },
+    {
+     "text": "Used selectively, weighing benefits vs increased risk of adverse effects.",
+     "style": "disc"
+    },
+    {
+     "text": "Indicated for infants with more severe or persistent ventilator dependence, Infants with significant oxygen/ventilator requirements and progressing BPD.",
+     "style": "disc"
+    },
+    {
+     "text": "To be considered in Failure of low-dose (DART) regimen to achieve successful Extubation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-83"
+  },
+  {
+   "type": "ul",
+   "page": 115,
+   "items": [
+    {
+     "text": "The dose is 250 microgram/kg/dose 12 hourly for 3 days then, 150 microgram/kg/dose 12 hourly for 3 days then, 100 microgram/kg/dose 12 hourly for 3 days then, 50 microgram/kg/dose 12 hourly for 3 days then, 25 microgram/kg/dose 12 hourly for 6 days then cease.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-84"
+  },
+  {
+   "type": "caption",
+   "page": 115,
+   "text": "High dose regimen (modified 42-day regimen)",
+   "id": "2.8-85"
+  },
+  {
+   "type": "ul",
+   "page": 115,
+   "items": [
+    {
+     "text": "Total cumulative dose 7.98 mg/kg.",
+     "style": "disc"
+    },
+    {
+     "text": "Historically used, but now largely avoided due to higher risk of adverse neurodevelopmental outcomes (e.g., cerebral palsy).",
+     "style": "disc"
+    },
+    {
+     "text": "Reserved for exceptional cases after multidisciplinary discussion and thorough parental counselling.",
+     "style": "disc"
+    },
+    {
+     "text": "For infants who have failed multiple extubation attempts and lower-dose regimens.",
+     "style": "square"
+    },
+    {
+     "text": "Considered for cases where the risk of ongoing ventilator-induced lung injury outweighs steroid risks.",
+     "style": "square"
+    },
+    {
+     "text": "It is considered in severe, refractory BPD with prolonged mechanical ventilation.",
+     "style": "square"
+    },
+    {
+     "text": "The dose is 250 microgram/kg/dose BD x 3days then,150 microgram/kg/dose BD x 3 days then, 135 microgram/kg/dose BD x 3days then,120 microgram/kg/dose BD x 3days then,110 microgram/kg/dose BD x 3days then,100 microgram/kg/dose BD x 3days then,90 microgram/kg/dose BD x 3days then, 80 microgram/kg/dose BD x 3days then,70 microgram/kg/dose BD x 3days then, 65 microgram/kg/dose BD x 3days then, 60 microgram/kg/dose BD x 3days then, 50 microgram/kg/dose BD x 3days then, 100 microgram/kg/dose DAILY on alternate days x 3 doses.",
+     "style": "square"
+    }
+   ],
+   "id": "2.8-86"
+  },
+  {
+   "type": "h3",
+   "page": 116,
+   "text": "2.8.8 Monitoring and supportive care in NICU",
+   "id": "2.8-87"
+  },
+  {
+   "type": "caption",
+   "page": 116,
+   "text": "Continuous Monitoring:",
+   "id": "2.8-88"
+  },
+  {
+   "type": "ul",
+   "page": 116,
+   "items": [
+    {
+     "text": "SatO2 by pulse oximetry",
+     "style": "disc"
+    },
+    {
+     "text": "Heart rate by ECG monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "PaCO2 monitoring (TcPCO2/capnography/blood gases)",
+     "style": "disc"
+    },
+    {
+     "text": "Mild respiratory distress - use pulse oximetry.",
+     "style": "disc"
+    },
+    {
+     "text": "Moderate or severe respiratory disease: use pulse oximetry and blood gases.",
+     "style": "disc"
+    },
+    {
+     "text": "Serial blood gases should be performed to titrate respiratory support.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-89"
+  },
+  {
+   "type": "caption",
+   "page": 116,
+   "text": "Temperature:",
+   "id": "2.8-90"
+  },
+  {
+   "type": "ul",
+   "page": 116,
+   "items": [
+    {
+     "text": "Always maintain between 36.5 and 37.5°C. Encourage Kangaroo mother care.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-91"
+  },
+  {
+   "type": "caption",
+   "page": 116,
+   "text": "**Humidity**:",
+   "id": "2.8-92"
+  },
+  {
+   "type": "ul",
+   "page": 116,
+   "items": [
+    {
+     "text": "For extreme low birth weight less than 1 kg should be kept in a humidified Incubator.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-93"
+  },
+  {
+   "type": "caption",
+   "page": 116,
+   "text": "Fluids:",
+   "id": "2.8-94"
+  },
+  {
+   "type": "ul",
+   "page": 116,
+   "items": [
+    {
+     "text": "Start intravenous fluids of 80–90 ml/kg/day then adjust according to the assessment which based on the followings:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "The change in baby’s weight.",
+       "style": "circle"
+      },
+      {
+       "text": "The fluid balance.",
+       "style": "circle"
+      },
+      {
+       "text": "The urine output.",
+       "style": "circle"
+      },
+      {
+       "text": "The serum Sodium level.",
+       "style": "circle"
+      },
+      {
+       "text": "The clinical status and consideration i.e. (Oedematous, Acute Kidney injury, congenital heart disease, etc.).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Sodium intake should be restricted over the first 3 days of life.",
+     "style": "disc"
+    },
+    {
+     "text": "Measure Fluid balance every 6 hours in the first 3 days of life and in very sick infant.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-95"
+  },
+  {
+   "type": "caption",
+   "page": 116,
+   "text": "Antibiotics:",
+   "id": "2.8-96"
+  },
+  {
+   "type": "ul",
+   "page": 116,
+   "items": [
+    {
+     "text": "Should be used judiciously and stopped early (after 72 hours) when sepsis is ruled out.",
+     "style": "disc"
+    },
+    {
+     "text": "For Early onset sepsis start by intravenously Ampicillin and Gentamicin as indicated. Consider Cefotaxime if there are maternal risk factors (PPROM, Cerclage and Chorioamnionitis).",
+     "style": "disc"
+    },
+    {
+     "text": "For late onset sepsis start by intravenously Vancomycin and Cefotaxime.",
+     "style": "disc"
+    },
+    {
+     "text": "Fluconazole Prophylaxis for baby’s birth weight is less than 750 grams.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-97"
+  },
+  {
+   "type": "h3",
+   "page": 117,
+   "text": "2.8.9 Blood Pressure Assessment and Management:",
+   "id": "2.8-98"
+  },
+  {
+   "type": "ul",
+   "page": 117,
+   "items": [
+    {
+     "text": "BP should be monitored regularly every 4 hours in stable baby and every 15 minutes during the first hour of intropes support, then hourly once stable baby.",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical decision-making should be based on overall perfusion and end-organ function, including:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Oxygenation and saturation trends.",
+       "style": "disc"
+      },
+      {
+       "text": "Capillary refill and peripheral perfusion.",
+       "style": "disc"
+      },
+      {
+       "text": "Urine output.",
+       "style": "disc"
+      },
+      {
+       "text": "Acid–base status (metabolic acidosis).",
+       "style": "disc"
+      },
+      {
+       "text": "Serum lactate (if available)",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "2.8-99"
+  },
+  {
+   "type": "caption",
+   "page": 117,
+   "text": "Inotropes Support",
+   "id": "2.8-100"
+  },
+  {
+   "type": "ul",
+   "page": 117,
+   "items": [
+    {
+     "text": "If there is evidence of impaired perfusion or shock, initiate dopamine infusion at 5–10 mcg/kg/min. Titrate gradually (up to 10–15 mcg/kg/min) based on clinical response.",
+     "style": "disc"
+    },
+    {
+     "text": "If inadequate response of Dopamine, consider adding dobutamine (particularly in suspected low cardiac output states) and epinephrine in cases of refractory shock or suspected sepsis.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-101"
+  },
+  {
+   "type": "caption",
+   "page": 117,
+   "text": "Steroid Therapy",
+   "id": "2.8-102"
+  },
+  {
+   "type": "ul",
+   "page": 117,
+   "items": [
+    {
+     "text": "Consider intravenous hydrocortisone (1 mg/kg/dose every 8 hours) in infants with refractory hypotension despite adequate fluid and high-dose inotropic support.",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluate for possible relative adrenal insufficiency before or during therapy.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-103"
+  },
+  {
+   "type": "h3",
+   "page": 118,
+   "text": "2.8.10 Hemoglobin management:",
+   "id": "2.8-104"
+  },
+  {
+   "type": "ul",
+   "page": 118,
+   "items": [
+    {
+     "text": "Should be maintained at acceptable levels to support an adequate O2 carrying capacity in Infants with a high FIO2 requirement (> 0.4).",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with cardiorespiratory disease Transfuse if haematocrit:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "<40 if unwell (ventilated, <1000g, ongoing problems).",
+       "style": "square"
+      },
+      {
+       "text": "< 35 if moderate lung disease (O2 requirement > 0.3, significant apneas and bradycardia).",
+       "style": "square"
+      },
+      {
+       "text": "< 30 if mild residual lung disease (CPAP or low-rate ventilation in ≤ 30% O2).",
+       "style": "square"
+      }
+     ]
+    },
+    {
+     "text": "Stable growing babies less than 6 weeks old.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Transfuse if haematocrit < 30 and baby symptomatic (recurrent apnea and bradycardia)",
+       "style": "square"
+      },
+      {
+       "text": "Failure to gain weight.",
+       "style": "square"
+      },
+      {
+       "text": "Baby for surgery.",
+       "style": "square"
+      }
+     ]
+    },
+    {
+     "text": "Stable growing babies > 6 weeks old.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Red blood cell transfusion should generally be considered only if the haematocrit is < 25% and the infant is symptomatic. Transfusion at this stage may inhibit the normal onset of erythropoiesis and, therefore, should usually be discussed with a senior clinician prior to administration.",
+       "style": "square"
+      },
+      {
+       "text": "Oral iron supplements should be started at 3 weeks of age whenever the baby tolerates full feeding.",
+       "style": "square"
+      }
+     ]
+    }
+   ],
+   "id": "2.8-105"
+  },
+  {
+   "type": "p",
+   "page": 118,
+   "text": "**Monitoring pain:** (Refere to section 7.4 Management of Pain and Stress in the NICU)",
+   "id": "2.8-106"
+  },
+  {
+   "type": "caption",
+   "page": 118,
+   "text": "Premature Infant Pain Profile (PIPP)",
+   "id": "2.8-107"
+  },
+  {
+   "type": "h4",
+   "page": 119,
+   "text": "References:",
+   "id": "2.8-108"
+  },
+  {
+   "type": "ul",
+   "page": 119,
+   "items": [
+    {
+     "text": "Sweet DG, Carnielli V, Greisen G, et al. European Consensus Guidelines on the Management of Respiratory Distress Syndrome – 2023 Update. Neonatology. 2023;120(1):3–23.",
+     "style": "disc"
+    },
+    {
+     "text": "Sweet DG, Carnielli V, Greisen G, et al. European Consensus Guidelines on the Management of Respiratory Distress Syndrome – 2016 Update. Neonatology. 2017;111(2):107–125.",
+     "style": "disc"
+    },
+    {
+     "text": "American Academy of Pediatrics (AAP) Committee on Fetus and Newborn. Respiratory Support in Preterm Infants at Birth. Pediatrics. 2020;145(1):e20193462.",
+     "style": "disc"
+    },
+    {
+     "text": "American Academy of Pediatrics (AAP). Postnatal Corticosteroids to Prevent or Treat Bronchopulmonary Dysplasia. Pediatrics. 2010 (reaffirmed updates and supporting literature through 2022).",
+     "style": "disc"
+    },
+    {
+     "text": "Donn SM, Sinha SK. Respiratory Distress Syndrome. In: Manual of Neonatal Respiratory Care. 4th ed. Springer; 2017:567–571.",
+     "style": "disc"
+    },
+    {
+     "text": "Eichenwald EC, Hansen AR, Martin CR, Stark AR, editors. Cloherty and Stark’s Manual of Neonatal Care. 8th ed. Wolters Kluwer; 2017.",
+     "style": "disc"
+    },
+    {
+     "text": "Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff and Martin’s Neonatal-Perinatal Medicine: Diseases of the Fetus and Infant. 11th ed. Elsevier; 2020.",
+     "style": "disc"
+    },
+    {
+     "text": "Goldsmith JP, Karotkin EH, Keszler M, Suresh GK, editors. Assisted Ventilation of the Neonate: An Evidence-Based Approach. 7th ed. Elsevier; 2022.",
+     "style": "disc"
+    },
+    {
+     "text": "Wambach JA, Hamvas A. Respiratory Distress Syndrome in the Neonate. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Neonatal-Perinatal Medicine. 10th ed. Elsevier; 2015.",
+     "style": "disc"
+    },
+    {
+     "text": "Yoder BA. Mechanical Ventilation Strategies in Neonates. In: Assisted Ventilation of the Neonate. 6th ed. Elsevier; 2017.",
+     "style": "disc"
+    },
+    {
+     "text": "Raghuram K, Mukerji A, Young J, et al. Surfactant utilization and short-term outcomes in the era of noninvasive respiratory support. J Perinatol. 2017;37:106–112.",
+     "style": "disc"
+    },
+    {
+     "text": "Polin RA, Carlo WA. Surfactant Replacement Therapy for Preterm and Term Neonates with Respiratory Distress. Pediatrics. 2014;133(1):156–163.",
+     "style": "disc"
+    },
+    {
+     "text": "Engle WA, Committee on Fetus and Newborn. Surfactant-Replacement Therapy for Respiratory Distress in the Preterm and Term Neonate. Pediatrics. Updated clinical guidance (latest reaffirmations).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-109"
+  },
+  {
+   "type": "ul",
+   "page": 120,
+   "items": [
+    {
+     "text": "Roberts D, Brown J, Medley N, Dalziel SR. Antenatal corticosteroids for accelerating fetal lung maturation. Cochrane Database Syst Rev. 2017;3:CD004454.",
+     "style": "disc"
+    },
+    {
+     "text": "American College of Obstetricians and Gynecologists (ACOG). Antenatal Corticosteroid Therapy for Fetal Maturation. Obstet Gynecol. 2017;130:e102–e109.",
+     "style": "disc"
+    },
+    {
+     "text": "American College of Obstetricians and Gynecologists (ACOG). Management of Preterm Labor. Obstet Gynecol. 2016;128:e155–e164.",
+     "style": "disc"
+    },
+    {
+     "text": "Klingenberg C, Wheeler KI, McCallion N, et al. Volume-targeted versus pressure-limited ventilation in neonates. Cochrane Database Syst Rev. 2017;10:CD003666.",
+     "style": "disc"
+    },
+    {
+     "text": "Schmolzer GM, Kumar M, Pichler G, et al. Non-invasive versus invasive respiratory support in preterm infants. Lancet Child Adolesc Health. 2019;3(6):397–407.",
+     "style": "disc"
+    },
+    {
+     "text": "Owen LS, Manley BJ. Nasal intermittent positive pressure ventilation in preterm infants: evidence and practice. Arch Dis Child Fetal Neonatal Ed. 2016;101:F495– F498.",
+     "style": "disc"
+    },
+    {
+     "text": "Jobe AH. Mechanisms of Lung Injury and Bronchopulmonary Dysplasia. Am J Perinatol. 2016;33(11):1076–1078.",
+     "style": "disc"
+    },
+    {
+     "text": "Doyle LW, Cheong JL, Ehrenkranz RA, Halliday HL. Early (<8 days) postnatal corticosteroids for preventing BPD. Cochrane Database Syst Rev. 2017;10:CD001146.",
+     "style": "disc"
+    },
+    {
+     "text": "Doyle LW, et al. Late (≥7 days) postnatal corticosteroids for BPD. Cochrane Database Syst Rev. 2021 update.",
+     "style": "disc"
+    },
+    {
+     "text": "Schmidt B, Roberts RS, Davis P, et al. Caffeine therapy for apnea of prematurity. N Engl J Med. 2006;354:2112–2121 (with long-term follow-up studies).",
+     "style": "disc"
+    },
+    {
+     "text": "Benitz WE. Patent ductus arteriosus and its relationship to RDS management. Pediatrics. 2016;137(1):e20153730.",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization (WHO). Recommendations on Interventions to Improve Preterm Birth Outcomes. WHO; 2015 (updated guidance applicable).",
+     "style": "disc"
+    },
+    {
+     "text": "Stoll BJ, Hansen NI, Bell EF, et al. Neonatal outcomes of extremely preterm infants. JAMA. 2015;314(10):1039–1051.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.8-110"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-105-1",
+   "section": "2.8",
+   "page": 105,
+   "kind": "figure",
+   "title": "Chest X-ray: typical radiographic evidence of RDS",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-105-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 129,
+    "box": [
+     397.2,
+     72.3,
+     523.3,
+     220.9
+    ]
+   }
+  },
+  {
+   "id": "fig-107-1",
+   "section": "2.8",
+   "page": 107,
+   "kind": "figure",
+   "title": "Supraglottic Airway Device (SALSA)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-107-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 131,
+    "box": [
+     72.0,
+     287.0,
+     531.0,
+     477.9
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "Thin-Catheter (LISA/MIST) [Preferred]"
+     ],
+     [
+      "Supra-Glottic Airway Devices (SALSA)"
+     ],
+     [
+      "Traditional IN-SUR-E"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "[A1]"
+      ],
+      [
+       "[B2]"
+      ],
+      [
+       "Superseded by LISA."
+      ]
+     ],
+     [
+      [
+       "**Mechanism:** Surfactant instilled via thin catheter while infant breathes spontaneously on CPAP."
+      ],
+      [
+       "**Mechanism:** Laryngeal mask delivery."
+      ],
+      [
+       "**Mechanism:** Intubate → Surfactant → Extubate."
+      ]
+     ],
+     [
+      [
+       "**Key Benefit:** Reduces mechanical ventilation, BPD, and IVH."
+      ],
+      [
+       "**Key Benefit:** Avoids laryngoscopy; suitable for larger infants (>800g)."
+      ],
+      [
+       "**Drawback:** Involves harmful positive pressure ‘bagging’."
+      ]
+     ],
+     [
+      [
+       "**Note:** Use Videolaryngoscopy to increase first-pass success. [C2]"
+      ],
+      [],
+      []
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fig-108-1",
+   "section": "2.8",
+   "page": 108,
+   "kind": "figure",
+   "title": "Non-invasive respiratory support: CPAP, NIPPV and HFNC",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-108-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 132,
+    "box": [
+     88.6,
+     462.8,
+     541.5,
+     620.0
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "**CPAP** (Continuous Positive Airway Pressure) [A2]"
+     ],
+     [
+      "**NIPPV** (Nasal Intermittent Positive Pressure Ventilation) [A1] [A2]"
+     ],
+     [
+      "**HFNC** (High Flow Nasal Cannula) [A2]"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "The baseline standard. Use short binasal prongs or nasal mask.",
+       "Target 6-8 cmH2O."
+      ],
+      [
+       "Superior for reducing intubation needs.",
+       "Preferred mode following extubation to reduce re-ventilation and BPD.",
+       "~ Must be synchronized if possible."
+      ],
+      [
+       "Higher treatment failure as primary support, but reduces nasal injury.",
+       "Excellent as a step-down weaning tool from CPAP."
+      ]
+     ]
+    ],
+    "note": "[A2] Bi-level CPAP (BiPAP/DuoPAP) confers no advantage over CPAP alone."
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

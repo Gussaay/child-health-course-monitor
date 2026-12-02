@@ -1,0 +1,374 @@
+{
+ "id": "4.8",
+ "title": "4.8 Parenteral Nutrition",
+ "pages": [
+  260,
+  263
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 260,
+   "text": "4.8 Parenteral Nutrition",
+   "id": "4.8-1"
+  },
+  {
+   "type": "p",
+   "page": 260,
+   "text": "**Goal** to provide nutritional requirements for the proper growth of an infant that is not able to feed enterally. This is only a temporary measure until the baby is able to tolerate enteral feeds. The practice is currently very limited in Sudan because the requirements for preparation of the feeds and procurement of the ingredients are not generally met. Therefore, most units deploying it satisfy themselves of partial alimentation instead of total parenteral nutrition (TPN).",
+   "id": "4.8-2"
+  },
+  {
+   "type": "h3",
+   "page": 260,
+   "text": "4.8.1 General guidelines",
+   "id": "4.8-3"
+  },
+  {
+   "type": "ul",
+   "page": 260,
+   "items": [
+    {
+     "text": "Strict aseptic measures in preparation, transport of the handling of feeds is the most important.",
+     "style": "disc"
+    },
+    {
+     "text": "Minimal caloric requirements to prevent catabolism are at least 40kcal/kg/day.",
+     "style": "disc"
+    },
+    {
+     "text": "For growth, minimal requirements are 80kcal/kg/day and protein intake of >2g/kg/day",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Term infants: 100kcal/kg/day and protein intake of 3g/kg/day.",
+       "style": "circle"
+      },
+      {
+       "text": "Preterm infants: aim for 100kcal/kg/day and protein intake of 3.5g/kg/day.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.8-4"
+  },
+  {
+   "type": "h3",
+   "page": 260,
+   "text": "4.8.2 Indications",
+   "id": "4.8-5"
+  },
+  {
+   "type": "ul",
+   "page": 260,
+   "items": [
+    {
+     "text": "Prolonged feeding intolerance >3 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Necrotizing enterocolitis.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastrointestinal tract abnormalities.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.8-6"
+  },
+  {
+   "type": "h3",
+   "page": 260,
+   "text": "4.8.3 Parenteral access",
+   "id": "4.8-7"
+  },
+  {
+   "type": "ul",
+   "page": 260,
+   "items": [
+    {
+     "text": "Central or peripherally inserted central catheter lines if total parenteral Nutrition (TPN) will be needed >5 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical venous catheter can be used for <14 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Peripheral IV cannula can be used if osmolarity is <1000mOsm/l. Should Only be used for <5 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Sites must be monitored regularly for signs of tissue infiltration or infection.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.8-8"
+  },
+  {
+   "type": "h3",
+   "page": 260,
+   "text": "4.8.4 Prescription of total parenteral nutrition",
+   "id": "4.8-9"
+  },
+  {
+   "type": "ul",
+   "page": 260,
+   "items": [
+    {
+     "text": "Order using the codes for specific formulations.",
+     "style": "disc"
+    },
+    {
+     "text": "Order TPN daily.",
+     "style": "disc"
+    },
+    {
+     "text": "Prescribe the total TPN volume, the concentration and the rate of infusion.",
+     "style": "disc"
+    },
+    {
+     "text": "The maximum volume of TPN is 150mL/kg/24 hours.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.8-10"
+  },
+  {
+   "type": "h3",
+   "page": 261,
+   "text": "4.8.5 Components of parenteral nutrition",
+   "id": "4.8-11"
+  },
+  {
+   "type": "ul",
+   "page": 261,
+   "items": [
+    {
+     "text": "Protein.",
+     "style": "disc"
+    },
+    {
+     "text": "Carbohydrate.",
+     "style": "disc"
+    },
+    {
+     "text": "Fat/lipids.",
+     "style": "disc"
+    },
+    {
+     "text": "Electrolytes.",
+     "style": "disc"
+    },
+    {
+     "text": "Minerals.",
+     "style": "disc"
+    },
+    {
+     "text": "Calcium and phosphorus.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.8-12"
+  },
+  {
+   "type": "p",
+   "page": 261,
+   "text": "Metabolic and laboratory monitoring of newborns on TPN",
+   "id": "4.8-13"
+  },
+  {
+   "type": "table",
+   "page": 261,
+   "header": [
+    [
+     "**Test**"
+    ],
+    [
+     "**Initial**"
+    ],
+    [
+     "**When stable**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Electrolytes, blood urea nitrogen, creatinine**"
+     ],
+     [
+      "Daily"
+     ],
+     [
+      "2-3 times per week"
+     ]
+    ],
+    [
+     [
+      "**Blood glucose**"
+     ],
+     [
+      "Q 6-24 hourly"
+     ],
+     [
+      "Daily, more frequently when changing carbohydrate/ glucose in TPN"
+     ]
+    ],
+    [
+     [
+      "**Calcium, ionized**"
+     ],
+     [
+      "Daily"
+     ],
+     [
+      "2-3 times per week"
+     ]
+    ],
+    [
+     [
+      "**Total calcium, phosphorous, magnesium, bilirubin (total, direct), alanine aminotransferase, ALT, alkaline phosphatase, gammaglutamyl transferase), albumin**"
+     ],
+     [
+      "Baseline"
+     ],
+     [
+      "Weekly"
+     ]
+    ],
+    [
+     [
+      "**Triglycerides**"
+     ],
+     [
+      "When lipid",
+      "infusion reaches 1.5g fat/kg/day",
+      "and 3g fat/kg/day"
+     ],
+     [
+      "Weekly"
+     ]
+    ],
+    [
+     [
+      "**Full blood count (FBC)**"
+     ],
+     [],
+     [
+      "Weekly"
+     ]
+    ]
+   ],
+   "id": "4.8-14"
+  },
+  {
+   "type": "h3",
+   "page": 262,
+   "text": "4.8.6 Administration and storage",
+   "id": "4.8-15"
+  },
+  {
+   "type": "ul",
+   "page": 262,
+   "items": [
+    {
+     "text": "TPN must be kept refrigerated according to manufacturer instructions.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer within 1 hour of removal from refrigerator.",
+     "style": "disc"
+    },
+    {
+     "text": "TPN bag should be gently agitated and rubbed between the hands prior to administration to redistribute contents evenly.",
+     "style": "disc"
+    },
+    {
+     "text": "Shield TPN bag from any lights.",
+     "style": "disc"
+    },
+    {
+     "text": "New administration set should be used with each new bag of TPN to minimize contamination.",
+     "style": "disc"
+    },
+    {
+     "text": "Should be administered through a terminal 1.2 micron “in-line” filter.",
+     "style": "disc"
+    },
+    {
+     "text": "Should use aseptic technique to prepare and to administer.",
+     "style": "disc"
+    },
+    {
+     "text": "NO additions should be made to the TPN bag.",
+     "style": "disc"
+    },
+    {
+     "text": "Should be infused over 24 hours.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.8-16"
+  },
+  {
+   "type": "h3",
+   "page": 262,
+   "text": "4.8.7 Weaning TPN",
+   "id": "4.8-17"
+  },
+  {
+   "type": "ul",
+   "page": 262,
+   "items": [
+    {
+     "text": "May begin to wean TPN when patient is receiving and tolerating >50% of the total fluid requirements as enteral feeds unless on chronic TPN.",
+     "style": "disc"
+    },
+    {
+     "text": "May be stopped when the infant is tolerating >100 - 120 ml/kg of enteral feeds or receiving <25ml/kg/day of parenteral nutrition.",
+     "style": "disc"
+    },
+    {
+     "text": "Dextrose should be progressively weaned to avoid rebound hypoglycaemia.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.8-18"
+  },
+  {
+   "type": "h4",
+   "page": 263,
+   "text": "Further reading:",
+   "id": "4.8-19"
+  },
+  {
+   "type": "ul",
+   "page": 263,
+   "items": [
+    {
+     "text": "Koletzko B, Poindexter B, Uauy R. Nutritional Care of Preterm Infants: Scientific Basis and Practical Guidelines. World Review of Nutrition and Dietetics. Series Editor B. Koletzko. Vol.110. Basel, Karger; 2014.",
+     "style": "disc"
+    },
+    {
+     "text": "Gargasz A. Neonatal and Pediatric Parenteral Nutrition. Advanced Critical Care. Am Ass of Crit-Care Nurs. 2012; 23:4. p. 451-64.",
+     "style": "disc"
+    },
+    {
+     "text": "Adamkin DH. Nutritional Strategies for the Very Low Birthweight Infant. New York, NY; Cambridge University Press; 2009.",
+     "style": "disc"
+    },
+    {
+     "text": "Anderson DM, Poindexter BB, Martin CR. Chapter 21: Nutrition. In: Eichenwald E, Hansen AR, Martin CR, Stark AR, editors. Cloherty and Stark’s Manual of Neonatal Care. Eight ed. Philadelphia, PA; Wolters Kluwer; 2017. p. 248-83.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.8-20"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

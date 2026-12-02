@@ -7,6 +7,7 @@ import React, { createContext, useCallback, useContext, useMemo, useState } from
 import { useTranslation } from 'react-i18next';
 import { Eraser, Printer } from 'lucide-react';
 import { formPageHtml } from './neonatalModel';
+import { Rich } from './BlockView';
 
 const KEY = 'neonatal-guideline-forms';
 export const readFormValues = () => { try { return JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } };
@@ -82,6 +83,68 @@ function Checklist({ form, values, onTick }) {
     );
 }
 
+// A record sheet: the printed rules, then rows of the printed columns to fill in.
+function RecordSheet({ form, values, onSet }) {
+    const { t } = useTranslation();
+    const rows = Math.max(form.rows || 1, values.__rows || 0);
+    const cell = (r, c) => values[`${r}.${c}`] || '';
+    const filled = Array.from({ length: rows }, (_, r) => form.columns.some((c) => cell(r, c.id))).filter(Boolean).length;
+    return (
+        <div className="space-y-3">
+            {form.rules && (
+                <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm">
+                    <p className="font-semibold">• {form.rules.title}</p>
+                    {form.rules.lines.map((l) => <p key={l}><Rich text={l} /></p>)}
+                </div>
+            )}
+            <p className="text-sm font-semibold text-slate-600" aria-live="polite" data-testid="ng-form-count">
+                {t('guidelines.neonatal.events', '{{count}} events recorded', { count: filled })}
+            </p>
+            <div className="hidden md:block">
+                <table className="w-full table-fixed border-collapse text-sm">
+                    <thead><tr>{form.columns.map((c) => <th key={c.id} className="border border-slate-300 bg-slate-100 px-1.5 py-1 text-start text-xs font-bold align-bottom">{c.label}</th>)}</tr></thead>
+                    <tbody>
+                        {Array.from({ length: rows }, (_, r) => (
+                            <tr key={r}>
+                                {form.columns.map((c) => (
+                                    <td key={c.id} className="border border-slate-300 p-0.5 align-top">
+                                        <Input col={c} value={cell(r, c.id)} onChange={(v) => onSet(`${r}.${c.id}`, v)} label={`${c.label} ${r + 1}`} />
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <ol className="space-y-2 md:hidden">
+                {Array.from({ length: rows }, (_, r) => (
+                    <li key={r} className="rounded-lg border border-slate-300 bg-white p-2">
+                        <p className="mb-1 text-xs font-bold text-slate-500">{t('guidelines.neonatal.event', 'Event')} {r + 1}</p>
+                        <div className="grid grid-cols-2 gap-2">
+                            {form.columns.map((c) => (
+                                <label key={c.id} className={`text-xs font-semibold text-slate-600 ${c.type === 'text' ? 'col-span-2' : ''}`}>
+                                    {c.label}
+                                    <Input col={c} value={cell(r, c.id)} onChange={(v) => onSet(`${r}.${c.id}`, v)} />
+                                </label>
+                            ))}
+                        </div>
+                    </li>
+                ))}
+            </ol>
+            <button type="button" onClick={() => onSet('__rows', rows + 1)} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-add-row">
+                + {t('guidelines.neonatal.add_row', 'Add a row')}
+            </button>
+            {form.footnote && <p className="text-sm"><Rich text={form.footnote} /></p>}
+        </div>
+    );
+}
+
+function Input({ col, value, onChange, label }) {
+    const cls = 'w-full rounded border border-slate-200 bg-white px-1.5 py-1 text-sm focus:border-sky-500 focus:outline-none';
+    if (col.type === 'text') return <textarea rows={2} value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className={cls} />;
+    return <input type={col.type === 'number' ? 'number' : col.type} inputMode={col.type === 'number' ? 'decimal' : undefined} value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className={cls} />;
+}
+
 export function FormView({ form, compact = false }) {
     const { t } = useTranslation();
     const { values, set, clear } = useContext(FormValues);
@@ -101,9 +164,10 @@ export function FormView({ form, compact = false }) {
                 </div>
             </div>
             {!compact && (
-                <p className="text-xs text-slate-500">{t('guidelines.neonatal.form_note', 'A working aid: what you tick stays on this device only. Print it to keep it.')}</p>
+                <p className="text-xs text-slate-500">{t('guidelines.neonatal.form_note', 'A working aid: what you fill in stays on this device only. Print it to keep it.')}</p>
             )}
             {form.kind === 'checklist' && <Checklist form={form} values={mine} onTick={(id, v) => set(form.id, id, v)} />}
+            {form.kind === 'record' && <RecordSheet form={form} values={mine} onSet={(k, v) => set(form.id, k, v)} />}
         </section>
     );
 }

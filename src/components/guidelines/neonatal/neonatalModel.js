@@ -74,7 +74,10 @@ export function chartLines(chart) {
                 chart.source,
             ].filter(Boolean);
         case 'figure':
-            return [chart.title, ...(chart.labels || [])].filter(Boolean);
+            return [
+                chart.group === 'chart' ? chart.title : '', ...(chart.labels || []), ...(chart.pdfText || []),
+                ...(chart.text || []).map(textLine), ...(chart.table ? tableLines(chart.table) : []), chart.table?.note,
+            ].map((x) => plain(x || '')).filter(Boolean);
         case 'sum':
             return [chart.title, chart.subtitle, ...(chart.parts || []), chart.total].filter(Boolean);
         case 'tree':
@@ -109,10 +112,14 @@ export function flowOrder(chart) {
 export function formLines(form) {
     if (!form) return [];
     if (form.kind === 'checklist') return [form.tag, form.title, form.brand, ...(form.items || []).flatMap((it) => [it.en, it.ar]), form.logos].filter(Boolean);
+    if (form.kind === 'record') return [form.tag, form.title, form.rules?.title, ...(form.rules?.lines || []), ...(form.columns || []).map((c) => c.label), form.footnote].map((x) => plain(x || '')).filter(Boolean);
     return [form.title].filter(Boolean);
 }
 
-const cellText = (cell) => (cell || []).map((l) => plain(l).replace(/^• /, '')).filter(Boolean);
+const TOKEN = /\{\{(?:span|img):[^}]*\}\}/g;
+const cellText = (cell) => (cell || []).map((l) => plain(l).replace(TOKEN, '').replace(/^• /, '').trim()).filter(Boolean);
+/** A line of typed chart text, plain: list and heading marks dropped. */
+export const textLine = (l) => plain(l).replace(/^(#+ |> |-- |- |~ |\d+\. )/, '').trim();
 
 /** The lines of a table: one per row, cells joined by " | ". */
 export function tableLines(block) {
@@ -192,7 +199,7 @@ export function sectionOutline(section) {
         if (b.type === 'h3') return [{ kind: 'heading', id: b.id, text: plain(b.text), page: b.page }];
         if (b.type === 'chart') {
             const c = (section.charts || []).find((x) => x.id === b.chart);
-            return c ? [{ kind: 'chart', id: b.id, text: c.title, page: b.page }] : [];
+            return isChart(c) ? [{ kind: 'chart', id: b.id, text: c.title, page: b.page }] : [];
         }
         if (b.type === 'form') {
             const f = (section.forms || []).find((x) => x.id === b.form);
@@ -226,7 +233,8 @@ export function findPage(input, sections = []) {
 }
 
 /** Every chart of the loaded sections, in book order. */
-export const chartsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.charts || []).map((c) => ({ ...c, section: s.id, sectionTitle: plain(s.title), block: (s.blocks || []).find((b) => b.chart === c.id)?.id || '' })));
+export const isChart = (c) => !!c && c.group !== 'figure';
+export const chartsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.charts || []).filter(isChart).map((c) => ({ ...c, section: s.id, sectionTitle: plain(s.title), block: (s.blocks || []).find((b) => b.chart === c.id)?.id || '' })));
 
 /** Every form of the loaded sections, in book order. */
 export const formsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.forms || []).map((f) => ({ ...f, section: s.id, sectionTitle: plain(s.title), block: (s.blocks || []).find((b) => b.form === f.id)?.id || '' })));
@@ -245,11 +253,15 @@ export function tableGrid(block) {
     });
     const rows = [];
     let anchor = null;
+    const covered = {};   // column -> rows still covered by a cell set to span ({{span:N}})
     (block?.rows || []).forEach((r) => {
         const row = [];
         (r || []).forEach((c, ci) => {
+            if (covered[ci] > 0) { covered[ci] -= 1; return; }
             if (ci === 0 && !(c || []).length && anchor && r.some((x) => (x || []).length)) { anchor.rowSpan += 1; return; }
-            const cell = { lines: c || [], rowSpan: 1, col: ci };
+            const m = /^\{\{span:(\d+)\}\}$/.exec((c || [])[0] || '');
+            const cell = { lines: m ? c.slice(1) : (c || []), rowSpan: m ? Number(m[1]) : 1, col: ci };
+            if (m) covered[ci] = Number(m[1]) - 1;
             if (ci === 0) anchor = (c || []).length ? cell : null;
             row.push(cell);
         });
@@ -271,6 +283,7 @@ function listHtml(items = [], style = 'disc') {
 }
 
 const cellHtml = (lines = []) => {
+    lines = lines.filter((l) => !/^\{\{span:/.test(l));
     const out = [];
     let ul = [];
     const flush = () => { if (ul.length) { out.push(`<ul>${ul.join('')}</ul>`); ul = []; } };
@@ -299,8 +312,11 @@ export function chartHtml(chart, base = '') {
             const rows = (chart.rows || []).map((r) => `<tr><td class="lvl" style="background:${TIER[r.color] || '#475569'}"><b>${(r.level || []).map(esc).join('<br>')}</b><br><i>${esc(r.sub)}</i></td><td><b>${esc(r.heading)}</b><ol>${(r.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></td></tr>`).join('');
             return `<figure class="chart">${head}<table><thead><tr>${(chart.columns || []).map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><figcaption>${esc(chart.source)}</figcaption></figure>`;
         }
-        case 'figure':
-            return `<figure class="chart"><img src="${abs(chart.image, base)}" alt="${esc([chart.title, ...(chart.labels || [])].join(', '))}" style="max-width:100%"></figure>`;
+        case 'figure': {
+            const img = `<img src="${abs(chart.image, base)}" alt="${esc(chart.title || '')}" style="max-width:100%">`;
+            const table = chart.table ? `${tableHtml(chart.table)}${chart.table.note ? `<div class="small">${rich(chart.table.note)}</div>` : ''}` : '';
+            return `<figure class="chart">${chart.table ? table : img}</figure>`;
+        }
         case 'sum':
             return `<figure class="chart sum">${head}${(chart.parts || []).map((x) => `<div class="box">${esc(x)}</div>`).join('<div class="plus">+</div>')}<div class="total">${esc(chart.total)}</div></figure>`;
         case 'tree':
@@ -336,6 +352,13 @@ export function formHtml(form, values = {}, base = '') {
         const logos = form.logosImage ? `<img src="${abs(form.logosImage, base)}" alt="${esc(form.logos || '')}" style="height:50px;float:right">` : '';
         return `<section class="form">${brand}<div class="ftag">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3><div class="grid" style="clear:both">${items}</div>${logos}<div style="clear:both"></div></section>`;
     }
+    if (form.kind === 'record') {
+        const rows = Math.max(form.rows || 1, values.__rows || 0);
+        const rules = form.rules ? `<div class="box"><b>• ${esc(form.rules.title)}</b>${form.rules.lines.map((l) => `<div>${rich(l)}</div>`).join('')}</div>` : '';
+        const head = `<tr>${form.columns.map((c) => `<th>${esc(c.label)}</th>`).join('')}</tr>`;
+        const body = Array.from({ length: rows }, (_, r) => `<tr>${form.columns.map((c) => `<td>${esc(values[`${r}.${c.id}`] || '')}&nbsp;</td>`).join('')}</tr>`).join('');
+        return `<section class="form"><div class="ftag">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3>${rules}<table class="tb rec">${head}${body}</table><p>${rich(form.footnote || '')}</p></section>`;
+    }
     return `<section class="form"><h3>${esc(form.title)}</h3></section>`;
 }
 
@@ -351,7 +374,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:10.5pt;margin:.3em 0 .8em
 .chart .edges{font-size:9pt;color:#1e3a8a;margin-top:.2em}.chart .aside{background:#fde68a;border-radius:8px;padding:.4em .6em;margin:.4em 0}.chart .check{font-size:9pt;color:#92400e;background:#fef3c7;padding:.3em .5em}
 .sum .box{text-align:center;font-weight:bold;color:#b91c1c;background:#fff;border:2px solid #b91c1c}.sum .plus{text-align:center;color:#b91c1c;font-size:18pt;font-weight:bold}.sum .total{background:#fde047;border:2px solid #b91c1c;text-align:center;font-weight:bold;padding:.3em;border-radius:6px}
 .chart td.lvl i{font-size:10pt}figcaption{font:italic 9pt Arial,sans-serif;color:#64748b}
-.form{font-family:Arial,sans-serif;break-inside:avoid}.ftitle{text-align:center;font-size:16pt;color:#111}.ftag{text-align:right;font-size:9pt}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.form{font-family:Arial,sans-serif;break-inside:avoid}.form .box{border:1px solid #16a34a;background:#f0fdf4;padding:.4em .6em;margin:.4em 0}.rec td{height:2.2em}.ftitle{text-align:center;font-size:16pt;color:#111}.ftag{text-align:right;font-size:9pt}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
 .ci{display:flex;gap:.5em;align-items:center;font-size:10pt}.ci img{width:90px;border:2px solid #111}.tick{font-size:14pt}.small{font-size:8pt;color:#64748b}
 .sigs{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;margin:1em 0}.sigp{text-align:center;font-size:10pt}.sigp img{max-height:90px;display:block;margin:0 auto}
 .foot{margin-top:2em;font:9pt Arial,sans-serif;color:#64748b;border-top:1px solid #cbd5e1;padding-top:.4em}`;

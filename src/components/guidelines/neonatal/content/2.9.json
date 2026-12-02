@@ -1,0 +1,2585 @@
+{
+ "id": "2.9",
+ "title": "2.9 Persistent pulmonary hypertension of the newborn (PPHN)",
+ "pages": [
+  121,
+  139
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 121,
+   "text": "2.9 Persistent pulmonary hypertension of the newborn (PPHN)",
+   "id": "2.9-1"
+  },
+  {
+   "type": "h4",
+   "page": 121,
+   "text": "Purpose",
+   "id": "2.9-2"
+  },
+  {
+   "type": "ul",
+   "page": 121,
+   "items": [
+    {
+     "text": "Standardize **early recognition, diagnosis, and management** of PPHN in Sudanese hospitals.",
+     "style": "disc"
+    },
+    {
+     "text": "Optimize use of **limited resources** (oxygen, CPAP, mechanical ventilation, echocardiography, vasodilators).",
+     "style": "disc"
+    },
+    {
+     "text": "Reduce morbidity, mortality, and long-term complications (neurodevelopmental delay and hearing loss).",
+     "style": "disc"
+    },
+    {
+     "text": "Guide appropriate **referral** to higher centres when therapies and senior neonatologists are available.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-3"
+  },
+  {
+   "type": "h4",
+   "page": 121,
+   "text": "Scope",
+   "id": "2.9-4"
+  },
+  {
+   "type": "ul",
+   "page": 121,
+   "items": [
+    {
+     "text": "Applies to all **term and near-term newborns** (≥34 weeks) with suspected or confirmed PPHN.",
+     "style": "disc"
+    },
+    {
+     "text": "Includes very preterm infants when **PPHN physiology is confirmed** (see special notes for preterm).",
+     "style": "disc"
+    },
+    {
+     "text": "For use by neonatologists, pediatricians, residents, nurses, and respiratory therapists.",
+     "style": "disc"
+    },
+    {
+     "text": "Applicable in **limited-resource** settings were echocardiography, Inhaled Nitric Oxide and HFOV may be **unavailable or intermittent**.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-5"
+  },
+  {
+   "type": "h3",
+   "page": 121,
+   "text": "2.9.1 Definitions",
+   "id": "2.9-6"
+  },
+  {
+   "type": "p",
+   "page": 121,
+   "text": "**PPHN:** Failure of normal postnatal fall in pulmonary vascular resistance (PVR) → persistent right-to-left shunting through ductus arteriosus and/or foramen ovale → hypoxemic respiratory failure, with structurally normal heart.",
+   "id": "2.9-7"
+  },
+  {
+   "type": "h4",
+   "page": 121,
+   "text": "Mild / Moderate / Severe PPHN (echo-based):",
+   "id": "2.9-8"
+  },
+  {
+   "type": "ul",
+   "page": 121,
+   "items": [
+    {
+     "text": "Mild: Right Ventricle Systolic pressure (RVSP) < 40 mmHg.",
+     "style": "disc"
+    },
+    {
+     "text": "Moderate: Right Ventricle Systolic pressure (RVSP) 40–60 mmHg.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe: Right Ventricle Systolic pressure (RVSP) > 60 mmHg or systemic / supra-systemic levels.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-9"
+  },
+  {
+   "type": "p",
+   "page": 121,
+   "text": "**Hypoxic Respiratory Failure (HRF):** Need for FiO₂ ≥60% with persistent pre-ductal SpO₂ < 90% or PaO₂ < 50–60 mmHg.",
+   "id": "2.9-10"
+  },
+  {
+   "type": "h4",
+   "page": 122,
+   "text": "Oxygenation Index (OI):",
+   "id": "2.9-11"
+  },
+  {
+   "type": "p",
+   "page": 122,
+   "text": "A critical clinical tool in intensive care, especially for newborns with severe respiratory failure, measuring how effectively oxygen is used by the body by combining inspired oxygen (FiO2), mean airway pressure (MAP), and arterial oxygen (PaO2) into one score: (FiO2/PaO2) x MAP x 100 A higher OI indicates worse respiratory failure and predicts the need for advanced support like ECMO, with lower OI values being better, though it requires invasive blood gas analysis. **Oxygen Saturation Index (OSI)** (when ABG unavailable): **MAP x** FiO2 **x 100 /SpO2**",
+   "id": "2.9-12"
+  },
+  {
+   "type": "h3",
+   "page": 122,
+   "text": "2.9.2 Responsibilities",
+   "id": "2.9-13"
+  },
+  {
+   "type": "h4",
+   "page": 122,
+   "text": "Physicians",
+   "id": "2.9-14"
+  },
+  {
+   "type": "ul",
+   "page": 122,
+   "items": [
+    {
+     "text": "Maintain high suspicion of PPHN in **term / near-term babies** with severe or labile hypoxemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Confirm diagnosis clinically and/or by **echocardiography** when available.",
+     "style": "disc"
+    },
+    {
+     "text": "Initiate **supportive care, ventilation, hemodynamic support and vasodilator therapy** early.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid therapies known to worsen outcome in preterm PH (e.g., **high-dose dopamine** without echo guidance).",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure clear documentation and parental counselling.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-15"
+  },
+  {
+   "type": "h4",
+   "page": 122,
+   "text": "Nurses",
+   "id": "2.9-16"
+  },
+  {
+   "type": "ul",
+   "page": 122,
+   "items": [
+    {
+     "text": "Continuous monitoring: pre/ post-ductal SpO₂, HR, RR, BP, temperature, urine output.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain **quiet, low-stress environment**, minimal handling, cluster care.",
+     "style": "disc"
+    },
+    {
+     "text": "Safely manage ventilation devices (CPAP, ventilator) and vasodilator infusions.",
+     "style": "disc"
+    },
+    {
+     "text": "Identify and immediately report **red flags.**",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-17"
+  },
+  {
+   "type": "h4",
+   "page": 122,
+   "text": "Facility Administration",
+   "id": "2.9-18"
+  },
+  {
+   "type": "ul",
+   "page": 122,
+   "items": [
+    {
+     "text": "Ensure reliable **oxygen supply, pulse oximetry, CPAP**, and at least basic mechanical ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "Facilitate access to echocardiography (on-site or referral).",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure availability of **sildenafil (oral), vasopressors and surfactant** as key affordable therapies.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-19"
+  },
+  {
+   "type": "h3",
+   "page": 123,
+   "text": "2.9.3 Risk Factors (for early anticipation)",
+   "id": "2.9-20"
+  },
+  {
+   "type": "ul",
+   "page": 123,
+   "items": [
+    {
+     "text": "Meconium aspiration syndrome (MAS).",
+     "style": "disc"
+    },
+    {
+     "text": "Perinatal asphyxia / HIE.",
+     "style": "disc"
+    },
+    {
+     "text": "Congenital Pneumonia / sepsis.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe RDS (late preterm) or pulmonary hypoplasia.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal risk factors (diabetes, hypertension, and obesity).",
+     "style": "disc"
+    },
+    {
+     "text": "Severe Intrauterine growth restriction (IUGR).",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal drugs: NSAIDs, SSRIs in late pregnancy.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-21"
+  },
+  {
+   "type": "p",
+   "page": 123,
+   "text": "**(Fig. 1) “Etiology of PPHN”** Common aetiologies of PPHN among a survey conducted by authors among NICUs from low-and-middle-income countries (LMICs). Meconium Aspiration Syndrome (MAS) and congenital pneumonia are the most common causes of PPHN.",
+   "id": "2.9-22"
+  },
+  {
+   "type": "chart",
+   "page": 123,
+   "chart": "fig-123-1",
+   "id": "2.9-23"
+  },
+  {
+   "type": "h3",
+   "page": 123,
+   "text": "2.9.4 Clinical Features",
+   "id": "2.9-24"
+  },
+  {
+   "type": "ul",
+   "page": 123,
+   "items": [
+    {
+     "text": "**Labile hypoxemia**: rapid SpO₂ swings, especially with handling or crying.",
+     "style": "disc"
+    },
+    {
+     "text": "**Central cyanosis** not fully explained by chest X-ray.",
+     "style": "disc"
+    },
+    {
+     "text": "Signs of respiratory distress: tachypnea, grunting, retractions.",
+     "style": "disc"
+    },
+    {
+     "text": "**Pre/post p ductal saturation difference ≥10%** (right hand vs foot).",
+     "style": "disc"
+    },
+    {
+     "text": "Loud single second heart sound ± tricuspid regurgitation murmur.",
+     "style": "disc"
+    },
+    {
+     "text": "Systemic hypotension, poor perfusion and shock in severe cases.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-25"
+  },
+  {
+   "type": "h3",
+   "page": 124,
+   "text": "2.9.5 Differential Diagnosis",
+   "id": "2.9-26"
+  },
+  {
+   "type": "ul",
+   "page": 124,
+   "items": [
+    {
+     "text": "Primary Lung Disease without PPHN",
+     "style": "disc"
+    },
+    {
+     "text": "Cyanotic Congenital Heart Disease",
+     "style": "disc"
+    },
+    {
+     "text": "PPHN",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-27"
+  },
+  {
+   "type": "h4",
+   "page": 124,
+   "text": "Table 1: Differential diagnosis of hypoxemia in newborn infants",
+   "id": "2.9-28"
+  },
+  {
+   "type": "table",
+   "page": 124,
+   "header": [
+    [],
+    [
+     "**Lung disease without**"
+    ],
+    [
+     "**Cyanotic Congenital**"
+    ],
+    [
+     "**PPHN**"
+    ]
+   ],
+   "rows": [
+    [
+     [],
+     [
+      "**PPHN**"
+     ],
+     [
+      "**Heart**",
+      "**Disease**"
+     ],
+     []
+    ],
+    [
+     [
+      "**History**"
+     ],
+     [
+      "Fetal distress, PROM,"
+     ],
+     [
+      "Ante-natal diagnosis"
+     ],
+     [
+      "Often negative other"
+     ]
+    ],
+    [
+     [],
+     [
+      "chorioamnionitis"
+     ],
+     [],
+     [
+      "than in secondary PPHN"
+     ]
+    ],
+    [
+     [
+      "**Respiratory distress**"
+     ],
+     [
+      "Present"
+     ],
+     [
+      "Usually absent"
+     ],
+     [
+      "Often present"
+     ]
+    ],
+    [
+     [
+      "**Oxygen**"
+     ],
+     [
+      "Improves with"
+     ],
+     [
+      "Fixed low saturations."
+     ],
+     [
+      "Labile saturations."
+     ]
+    ],
+    [
+     [
+      "**saturation**"
+     ],
+     [
+      "supplemental"
+     ],
+     [
+      "minimal response to"
+     ],
+     [
+      "Differential cyanosis"
+     ]
+    ],
+    [
+     [
+      "**on pulse oximetry**"
+     ],
+     [
+      "oxygen"
+     ],
+     [
+      "supplemental oxygen"
+     ],
+     []
+    ],
+    [
+     [
+      "**Hyperoxia test***"
+     ],
+     [
+      "PaO2 often > 150 mmHg"
+     ],
+     [
+      "PaO2 often <100 mmHg"
+     ],
+     [
+      "PaO2 often >100 mmHg"
+     ]
+    ],
+    [
+     [
+      "**PaCO2**"
+     ],
+     [
+      "Elevated"
+     ],
+     [
+      "Normal/ low"
+     ],
+     [
+      "Often elevated (except in"
+     ]
+    ],
+    [
+     [],
+     [],
+     [],
+     [
+      "idiopathic PPHN)"
+     ]
+    ],
+    [
+     [
+      "**Hyperoxia- Hyperventilation ***"
+     ],
+     [
+      "PaO2 > 150 mmHg"
+     ],
+     [
+      "PaO2 often <100 mmHg"
+     ],
+     [
+      "PaO2 improves with hyperventilation"
+     ]
+    ],
+    [
+     [
+      "**Chest X-ray**"
+     ],
+     [
+      "Abnormal"
+     ],
+     [
+      "Abnormalities of cardiac"
+     ],
+     [
+      "Decreased vascularity in"
+     ]
+    ],
+    [
+     [],
+     [],
+     [
+      "silhouette and pulmonary vascularity"
+     ],
+     [
+      "idiopathic PPHN"
+     ]
+    ],
+    [
+     [
+      "**Echocardiogram**"
+     ],
+     [
+      "Normal"
+     ],
+     [
+      "Structural cardiac abnormalities"
+     ],
+     [
+      "Structurally normal heart (see text for characteristic echo findings of PPHN)"
+     ]
+    ]
+   ],
+   "id": "2.9-29"
+  },
+  {
+   "type": "h3",
+   "page": 125,
+   "text": "2.9.6 Diagnostic Evaluation (including no-echo pathway)",
+   "id": "2.9-30"
+  },
+  {
+   "type": "h4",
+   "page": 125,
+   "text": "Minimum Evaluation in Limited-Resource Settings",
+   "id": "2.9-31"
+  },
+  {
+   "type": "ul",
+   "page": 125,
+   "items": [
+    {
+     "text": "**Continuous pre-/post-ductal SpO₂** (right hand / foot).",
+     "style": "disc"
+    },
+    {
+     "text": "Baseline ABG if possible (or capillary gas + OSI).",
+     "style": "disc"
+    },
+    {
+     "text": "Chest X-ray (single film) to assess lung disease versus CHD features.",
+     "style": "disc"
+    },
+    {
+     "text": "Glucose, electrolytes, lactate, sepsis work-up (if there is risk factor).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-32"
+  },
+  {
+   "type": "h4",
+   "page": 125,
+   "text": "Clinical Diagnosis when Echocardiography is NOT Available",
+   "id": "2.9-33"
+  },
+  {
+   "type": "ul",
+   "page": 125,
+   "items": [
+    {
+     "text": "Severe or labile hypoxemia **disproportionate to lung disease on Chest X-ray**.",
+     "style": "disc"
+    },
+    {
+     "text": "Pre/post p ductal SpO₂ difference ≥10%.",
+     "style": "disc"
+    },
+    {
+     "text": "PaO₂ <100 mmHg (if ABG available) despite FiO₂ ≥0.6 and good ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "Exclusion of obvious cyanotic CHD (no murmur, no cardiomegaly on CXR, normal pulses).",
+     "style": "disc"
+    },
+    {
+     "text": "In such settings, **PPHN diagnosis is “probable”** and management should proceed as PPHN while planning referral for echo if possible.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-34"
+  },
+  {
+   "type": "h4",
+   "page": 125,
+   "text": "Echocardiographic Diagnosis (When Available)",
+   "id": "2.9-35"
+  },
+  {
+   "type": "ul",
+   "page": 125,
+   "items": [
+    {
+     "text": "Confirm structurally **normal heart**.",
+     "style": "disc"
+    },
+    {
+     "text": "Estimate **RV systolic pressure** via TR jet, ductal jet, septal position.",
+     "style": "disc"
+    },
+    {
+     "text": "Assess direction of shunt at PDA/PFO (right-to-left or bidirectional).",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluate **RV and LV function** and ductal size to classify:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "PPHN with good biventricular function.",
+       "style": "circle"
+      },
+      {
+       "text": "PPHN with RV dysfunction.",
+       "style": "circle"
+      },
+      {
+       "text": "PPHN with LV dysfunction / high left atrial pressure.",
+       "style": "circle"
+      },
+      {
+       "text": "Flow-related PH with large PDA/VSD in preterm infants.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.9-36"
+  },
+  {
+   "type": "h4",
+   "page": 125,
+   "text": "Clues (echo or clinical) of PPHN with RV dysfunction:",
+   "id": "2.9-37"
+  },
+  {
+   "type": "ul",
+   "page": 125,
+   "items": [
+    {
+     "text": "Dilated RV, septal flattening.",
+     "style": "disc"
+    },
+    {
+     "text": "High estimated pulmonary pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Systemic hypotension.",
+     "style": "disc"
+    },
+    {
+     "text": "Low pre-ductal SpO₂, severe shunting.",
+     "style": "disc"
+    },
+    {
+     "text": "Often: MAS, asphyxia, pneumonia.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-38"
+  },
+  {
+   "type": "h4",
+   "page": 125,
+   "text": "Clues (echo or clinical) of PPHN with LV- dysfunction:",
+   "id": "2.9-39"
+  },
+  {
+   "type": "ul",
+   "page": 125,
+   "items": [
+    {
+     "text": "Normal or mildly elevated pulmonary pressures",
+     "style": "disc"
+    },
+    {
+     "text": "Poor LV output, high LA pressure",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-40"
+  },
+  {
+   "type": "ul",
+   "page": 126,
+   "items": [
+    {
+     "text": "Pulmonary edema pattern on CXR",
+     "style": "disc"
+    },
+    {
+     "text": "Worsening oxygenation after vasodilators",
+     "style": "disc"
+    },
+    {
+     "text": "Often: post-asphyxia, sepsis, myocardial stunning",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-41"
+  },
+  {
+   "type": "h4",
+   "page": 126,
+   "text": "Clues (echo or clinical) of PPHN with MIXED RV + LV dysfunction:",
+   "id": "2.9-42"
+  },
+  {
+   "type": "ul",
+   "page": 126,
+   "items": [
+    {
+     "text": "Biventricular dysfunction",
+     "style": "disc"
+    },
+    {
+     "text": "Severe hypotension + hypoxemia",
+     "style": "disc"
+    },
+    {
+     "text": "Poor response to single-agent therapy",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-43"
+  },
+  {
+   "type": "h3",
+   "page": 126,
+   "text": "2.9.7 Initial Stabilization & Supportive Care",
+   "id": "2.9-44"
+  },
+  {
+   "type": "ul",
+   "page": 126,
+   "items": [
+    {
+     "text": "Admit to NICU.",
+     "style": "disc"
+    },
+    {
+     "text": "**Minimal handling, quiet environment, dim light**, ideally single room when possible.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain normothermia (36.6–37.5 °C).",
+     "style": "disc"
+    },
+    {
+     "text": "Correct hypoglycaemia, electrolyte abnormalities and anaemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Early broad-spectrum antibiotics when sepsis suspected (MAS, congenital pneumonia and chorioamnionitis).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-45"
+  },
+  {
+   "type": "h3",
+   "page": 126,
+   "text": "2.9.8 Ventilation & Oxygenation Management",
+   "id": "2.9-46"
+  },
+  {
+   "type": "h3",
+   "page": 126,
+   "text": "2.9.9 Oxygen Strategy",
+   "id": "2.9-47"
+  },
+  {
+   "type": "ul",
+   "page": 126,
+   "items": [
+    {
+     "text": "Use **blender** when available.",
+     "style": "disc"
+    },
+    {
+     "text": "Target **pre-ductal SpO₂ 90–95%** (PaO₂ approx. 50–80 mmHg). Avoid both severe hypoxia and Hyperoxia.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid prolonged 100% oxygen via hood **without CPAP** (worsen atelectasis and PPHN).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-48"
+  },
+  {
+   "type": "h4",
+   "page": 126,
+   "text": "CPAP / Non-Invasive Ventilation",
+   "id": "2.9-49"
+  },
+  {
+   "type": "ul",
+   "page": 126,
+   "items": [
+    {
+     "text": "For mild-moderate cases with primarily parenchymal lung disease (MAS, RDS, pneumonia) and stable BP.",
+     "style": "disc"
+    },
+    {
+     "text": "Start CPAP 5–6 cmH₂O; adjust to achieve good lung inflation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-50"
+  },
+  {
+   "type": "p",
+   "page": 126,
+   "text": "**Mechanical Ventilation** Intubate if:",
+   "id": "2.9-51"
+  },
+  {
+   "type": "ul",
+   "page": 126,
+   "items": [
+    {
+     "text": "FiO₂ ≥0.6 and SpO₂ still <90%.",
+     "style": "disc"
+    },
+    {
+     "text": "Frequent apnoea.",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical signs of shock.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe PPHN (OI ≥15–20).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-52"
+  },
+  {
+   "type": "h4",
+   "page": 127,
+   "text": "Use lung-protective strategy:",
+   "id": "2.9-53"
+  },
+  {
+   "type": "ul",
+   "page": 127,
+   "items": [
+    {
+     "text": "Tidal volume 4–6 mL/kg, PIP as low as possible, PEEP adequate to maintain Functional Residual Capacity (FRC).",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid severe Hypocapnia, respiratory or metabolic acidosis. (Target ABG: PaCO₂ 35– 50 mmHg, pH 7.30–7.40).",
+     "style": "disc"
+    },
+    {
+     "text": "HFOV may be used in centers that have it, especially for severe parenchymal disease, but is not mandatory for all hospitals.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-54"
+  },
+  {
+   "type": "h4",
+   "page": 127,
+   "text": "Surfactant Therapy",
+   "id": "2.9-55"
+  },
+  {
+   "type": "ul",
+   "page": 127,
+   "items": [
+    {
+     "text": "Indicated in PPHN secondary to MAS, RDS, or pneumonia.",
+     "style": "disc"
+    },
+    {
+     "text": "Surfactant improves lung recruitment and **enhances response** to iNO or sildenafil when these are used.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-56"
+  },
+  {
+   "type": "h3",
+   "page": 127,
+   "text": "2.9.10 Pulmonary vasodilator therapy",
+   "id": "2.9-57"
+  },
+  {
+   "type": "h4",
+   "page": 127,
+   "text": "Key principles before any vasodilator",
+   "id": "2.9-58"
+  },
+  {
+   "type": "ul",
+   "page": 127,
+   "items": [
+    {
+     "text": "Optimize lung recruitment and ventilation first.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid Hyperoxia: target **SpO₂ 92–97% / Arterial Blood Gas PaO₂ 60–90 mmHg** (higher oxygen tension adds no extra vasodilation and may reduce responsiveness to iNO via oxidative stress).",
+     "style": "disc"
+    },
+    {
+     "text": "If parenchymal disease (MAS/pneumonia/RDS) is diagnosed, use **surfactant, adequate PEEP and mean airway pressure** to enhance oxygenation and vasodilator response.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-59"
+  },
+  {
+   "type": "h4",
+   "page": 127,
+   "text": "Inhaled Nitric Oxide (iNO) — where available (first line in term/late preterm)",
+   "id": "2.9-60"
+  },
+  {
+   "type": "ul",
+   "page": 127,
+   "items": [
+    {
+     "text": "European guidance recognizes iNO as **proven therapy** for hypoxemic respiratory failure with pulmonary hypertension in term/near-term infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Start iNO when hypoxic respiratory failure persists despite optimizing the lung recruitment (often **OI 15–20** range is reasonable for initiation).",
+     "style": "disc"
+    },
+    {
+     "text": "**Dose:** start **20 ppm** (higher starting doses do not improve response and increase toxicity risks). **Assess response within 30–60 min** (rapid response expected in responders). If no response, stop and reassess diagnosis or the pathophysiology i.e. (LV dysfunction, congenital heart diseases, and poor lung recruitment).",
+     "style": "disc"
+    },
+    {
+     "text": "**Weaning:** reduce FiO₂ first below 50%-60%, then wean iNO stepwise by 5 ppm every 6 hours till reach 5 ppm then 1-ppm decrements.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider slower weaning in challenging case.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-61"
+  },
+  {
+   "type": "h4",
+   "page": 128,
+   "text": "Inhaled Nitric Oxide is not recommended in:",
+   "id": "2.9-62"
+  },
+  {
+   "type": "ul",
+   "page": 128,
+   "items": [
+    {
+     "text": "Preterm infants with **flow-related PH** from large patent ductus Arteriosus (PDA).",
+     "style": "disc"
+    },
+    {
+     "text": "neonate with Vein of Galen (post embolization) with flow- related PH",
+     "style": "disc"
+    },
+    {
+     "text": "Sepsis-related hypotension and poor lung recruitment.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-63"
+  },
+  {
+   "type": "h4",
+   "page": 128,
+   "text": "Sildenafil — first-line vasodilator where iNO is not available",
+   "id": "2.9-64"
+  },
+  {
+   "type": "ul",
+   "page": 128,
+   "items": [
+    {
+     "text": "In resource-limited settings, **oral/enteral sildenafil is widely used as first-line** and supported by RCTs from settings without iNO.",
+     "style": "disc"
+    },
+    {
+     "text": "**Enteral dose (practical Sudan standard): 1–2 mg/kg/dose every 6 hours** (start 1 mg/kg if hypotension risk).",
+     "style": "disc"
+    },
+    {
+     "text": "**Intravenously sildenafil** can improve oxygenation but has a **higher hypotension risk**; use only in units with close BP monitoring and IV pumps.",
+     "style": "disc"
+    },
+    {
+     "text": "In sepsis-associated PPHN, use sildenafil **cautiously** due to risk of systemic hypotension.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-65"
+  },
+  {
+   "type": "h4",
+   "page": 128,
+   "text": "Milrinone — best when LV dysfunction / poor cardiac output is present",
+   "id": "2.9-66"
+  },
+  {
+   "type": "ul",
+   "page": 128,
+   "items": [
+    {
+     "text": "Milrinone provides **inotropy + lusitropy + pulmonary/systemic vasodilation** and is useful when PPHN physiology is complicated by left ventricle (**LV) dysfunction** or poor output.",
+     "style": "disc"
+    },
+    {
+     "text": "**Typical dosing (term/late preterm):** Loading: **50 mcg/kg over ≥60 min** (omit loading if hypotensive/renal compromise), Maintenance: **0.33 mcg/kg/min**, titrate up to **1** mcg/kg/min",
+     "style": "disc"
+    },
+    {
+     "text": "If renal impairment/asphyxia: avoid loading; start **0.2–0.25 mcg/kg/min** and titrate.",
+     "style": "disc"
+    },
+    {
+     "text": "Combination **sildenafil + milrinone** can be considered in severe PPHN without iNO/ECMO access.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-67"
+  },
+  {
+   "type": "h4",
+   "page": 128,
+   "text": "Prostacyclin pathway (rescue / tertiary)",
+   "id": "2.9-68"
+  },
+  {
+   "type": "ul",
+   "page": 128,
+   "items": [
+    {
+     "text": "**Inhaled prostacyclins** (iloprost/epoprostenol) can be used as rescue in iNO-nonresponders where available but require nebulizer logistics and close monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Suggested doses: Inhaled **epoprostenol: 50 ng/kg/min continuous,** inhaled **iloprost: 0.5–2 mcg/kg/dose q2–4h**.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-69"
+  },
+  {
+   "type": "h4",
+   "page": 128,
+   "text": "Bosentan",
+   "id": "2.9-70"
+  },
+  {
+   "type": "ul",
+   "page": 128,
+   "items": [
+    {
+     "text": "Evidence exists for reduction in pulmonary pressures, but it is **not first-line** due to slower onset and need for liver function monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Dose commonly used: **1 mg/kg twice daily.**",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-71"
+  },
+  {
+   "type": "h4",
+   "page": 129,
+   "text": "Table 2: Vasodilators drugs selection (Practical in Sudan)",
+   "id": "2.9-72"
+  },
+  {
+   "type": "table",
+   "page": 129,
+   "header": [
+    [
+     "**Drug**"
+    ],
+    [
+     "**Where it fits in Sudan**"
+    ],
+    [
+     "**Dose (neonatal)**"
+    ],
+    [
+     "**Key monitoring / cautions**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**iNO**"
+     ],
+     [
+      "Not available"
+     ],
+     [
+      "Start **20 ppm**; stepwise wean"
+     ],
+     [
+      "**Must optimize lung recruitment first**"
+     ]
+    ],
+    [
+     [
+      "**Sildenafil (PO/NG)**"
+     ],
+     [
+      "**Most practical first-line** where iNO absent"
+     ],
+     [
+      "**1–2 mg/kg q6h**"
+     ],
+     [
+      "**Watch hypotension (esp. sepsis)**"
+     ]
+    ],
+    [
+     [
+      "**Sildenafil (IV)**"
+     ],
+     [
+      "Only with pumps/BP monitoring"
+     ],
+     [
+      "Loading **0.4 mg/kg**",
+      "**over 3 h**, then **0.07 mg/kg/h**"
+     ],
+     [
+      "**Higher hypotension risk than PO**"
+     ]
+    ],
+    [
+     [
+      "**Milrinone (IV)**"
+     ],
+     [
+      "2nd-line esp. LV dysfunction / iNO nonresponsive"
+     ],
+     [
+      "Load **50 mcg/kg over 60**",
+      "**min**, then **0.33–1**",
+      "**mcg/kg/min**"
+     ],
+     [
+      "**Avoid loading if renal failure/hypotension**"
+     ]
+    ],
+    [
+     [
+      "**PGE1**"
+     ],
+     [
+      "Rescue if restrictive duct + RV failure"
+     ],
+     [
+      "**0.025–0.1 mcg/kg/min**"
+     ],
+     [
+      "**Echo-guided if possible**"
+     ]
+    ],
+    [
+     [
+      "**Bosentan**"
+     ],
+     [
+      "**Adjuvant only**"
+     ],
+     [
+      "**1 mg/kg BID**"
+     ],
+     [
+      "**Needs LFT monitoring**"
+     ]
+    ]
+   ],
+   "id": "2.9-73"
+  },
+  {
+   "type": "h3",
+   "page": 129,
+   "text": "2.9.11 Hemodynamic management (Low Middle-Income countries feasible)",
+   "id": "2.9-74"
+  },
+  {
+   "type": "h4",
+   "page": 129,
+   "text": "The goals",
+   "id": "2.9-75"
+  },
+  {
+   "type": "ul",
+   "page": 129,
+   "items": [
+    {
+     "text": "The hemodynamic goals in PPHN are to maintain adequate systemic perfusion, reduce right-to-left shunting, support RV and LV function, avoid volume overload, and stabilize circulation so that pulmonary vasodilation can occur safely and effectively.",
+     "style": "circle"
+    },
+    {
+     "text": "Maintain mean arterial BP **≥ gestational age (weeks) + 5–10 mmHg**; in severe PPHN, often higher (e.g., ≥55–60 mmHg in term baby).",
+     "style": "circle"
+    }
+   ],
+   "id": "2.9-76"
+  },
+  {
+   "type": "p",
+   "page": 129,
+   "text": "**Fluids (use carefully)** Avoid routine boluses, give bolus only with clear hypovolemia. Overload can worsen pulmonary edema and shunting.",
+   "id": "2.9-77"
+  },
+  {
+   "type": "h4",
+   "page": 129,
+   "text": "Vasopressor/inotrope choice should match RV/LV physiology",
+   "id": "2.9-78"
+  },
+  {
+   "type": "p",
+   "page": 129,
+   "text": "Identify the hemodynamic phenotype of PPHTN is very crucial in management.",
+   "id": "2.9-79"
+  },
+  {
+   "type": "h4",
+   "page": 129,
+   "text": "Management of Right Ventricle (RV) predominant PPHN",
+   "id": "2.9-80"
+  },
+  {
+   "type": "ul",
+   "page": 129,
+   "items": [
+    {
+     "text": "**Goals:** decrease PVR, maintain systemic BP > pulmonary pressure and support RV contractility.",
+     "style": "circle"
+    },
+    {
+     "text": "**Inotropes:** Epinephrine 0.05–0.3 µg/kg/min infusion if hypotensive. Dobutamine 5–15 µg/kg/min if low cardiac output with stable BP.",
+     "style": "circle"
+    },
+    {
+     "text": "Avoid high-dose dopamine (>10 µg/kg/min), sudden SVR increases and Excessive Fluids.",
+     "style": "circle"
+    }
+   ],
+   "id": "2.9-81"
+  },
+  {
+   "type": "h4",
+   "page": 130,
+   "text": "Management of Left Ventricle (LV) predominant PPHN",
+   "id": "2.9-82"
+  },
+  {
+   "type": "ul",
+   "page": 130,
+   "items": [
+    {
+     "text": "**Goals:** Improve LV output and relaxation, reduce pulmonary venous congestion And avoid excessive pulmonary blood flow.",
+     "style": "circle"
+    },
+    {
+     "text": "**Intropes:** Milrinone (key drug): start dose 0.33–0.5 µg/kg/min, avoid loading dose if hypotensive.",
+     "style": "circle"
+    },
+    {
+     "text": "Gentle vasopressor if BP low (low-dose epinephrine).",
+     "style": "circle"
+    },
+    {
+     "text": "**Caution:** Pulmonary vasodilators (iNO/sildenafil) may worsen pulmonary oedema if LV failure untreated.",
+     "style": "circle"
+    }
+   ],
+   "id": "2.9-83"
+  },
+  {
+   "type": "h4",
+   "page": 130,
+   "text": "Management of Mixed Right and Left Ventricles predominant PPHN",
+   "id": "2.9-84"
+  },
+  {
+   "type": "ul",
+   "page": 130,
+   "items": [
+    {
+     "text": "**Goals:** Stabilize systemic perfusion, balance RV unloading, LV support And avoid rapid hemodynamic shifts.",
+     "style": "circle"
+    },
+    {
+     "text": "Start pulmonary vasodilators ONLY after BP stabilized.",
+     "style": "circle"
+    },
+    {
+     "text": "**Intropes:** adopt Combination strategy: Low-dose epinephrine PLUS Milrinone (careful titration).",
+     "style": "circle"
+    },
+    {
+     "text": "This PPHTN phenotype is considered as the highest risk group that need close monitoring of blood gas, serum lactate and frequent assessment. Early referral to the higher centre should be considered.",
+     "style": "circle"
+    }
+   ],
+   "id": "2.9-85"
+  },
+  {
+   "type": "h4",
+   "page": 130,
+   "text": "Table 3: Hemodynamic drugs selection",
+   "id": "2.9-86"
+  },
+  {
+   "type": "table",
+   "page": 130,
+   "header": [
+    [
+     "**Hemodynamic phenotype**"
+    ],
+    [
+     "**First choice (practical)**"
+    ],
+    [
+     "**Add/Alternative**"
+    ],
+    [
+     "**Avoid / caution**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Normal RV function +systemic hypotension**"
+     ],
+     [
+      "**Vasopressin** (preferred)"
+     ],
+     [
+      "**Norepinephrine** if septic shock"
+     ],
+     [
+      "**High-dose dopamine (>10)**"
+     ]
+    ],
+    [
+     [
+      "**RV dysfunction +systemic hypotension**"
+     ],
+     [
+      "**Epinephrine** (preferred)"
+     ],
+     [
+      "Add dobutamine/milrinone as adjunct if BP allows"
+     ],
+     [
+      "**Aggressive SVR increase without RV support**"
+     ]
+    ],
+    [
+     [
+      "**RV dysfunction without hypotension**"
+     ],
+     [
+      "**Dobutamine** (minimal PVR effect)"
+     ],
+     [
+      "**Milrinone** (caution hypotension/renal)"
+     ],
+     [
+      "**Fluid overload**"
+     ]
+    ],
+    [
+     [
+      "**LV dysfunction / pulmonary venous hypertension physiology**"
+     ],
+     [
+      "**Milrinone**",
+      "**(if BP adequate)**"
+     ],
+     [
+      "**Consider pressor support alongside**"
+     ],
+     [
+      "**iNO can worsen pulmonary edema if LV fails (echo- guided decision)**"
+     ]
+    ]
+   ],
+   "id": "2.9-87"
+  },
+  {
+   "type": "h3",
+   "page": 131,
+   "text": "2.9.12 Sedative management:",
+   "id": "2.9-88"
+  },
+  {
+   "type": "h4",
+   "page": 131,
+   "text": "Goals:",
+   "id": "2.9-89"
+  },
+  {
+   "type": "ul",
+   "page": 131,
+   "items": [
+    {
+     "text": "Reduce stress and oxygen consumption while preserving hemodynamic stability and spontaneous respiratory drive when possible.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid inadequate sedation → poor response to iNO/sildenafil.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid excessive sedation → hypotension → worsened shunting.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-90"
+  },
+  {
+   "type": "h4",
+   "page": 131,
+   "text": "Non-Pharmacologic Measures (FIRST LINE)",
+   "id": "2.9-91"
+  },
+  {
+   "type": "ul",
+   "page": 131,
+   "items": [
+    {
+     "text": "Minimal handling / cluster care.",
+     "style": "disc"
+    },
+    {
+     "text": "Quiet, dim environment.",
+     "style": "disc"
+    },
+    {
+     "text": "Adequate thermoneutrality.",
+     "style": "disc"
+    },
+    {
+     "text": "Proper positioning (midline head, flexed posture).",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid unnecessary suctioning.",
+     "style": "disc"
+    },
+    {
+     "text": "**Evidence:** Non-pharmacologic stress reduction significantly lowers oxygen requirement and improves stability in PPHN (European neonatal care standards).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-92"
+  },
+  {
+   "type": "h4",
+   "page": 131,
+   "text": "Pharmacologic Sedation: Evidence-Based Hierarchy (Resource-Adapted)",
+   "id": "2.9-93"
+  },
+  {
+   "type": "h4",
+   "page": 131,
+   "text": "Morphine",
+   "id": "2.9-94"
+  },
+  {
+   "type": "ul",
+   "page": 131,
+   "items": [
+    {
+     "text": "Dose: Bolus (if needed): 50–100 mcg/kg IV slow. Infusion: 10–20 mcg/kg/hour",
+     "style": "disc"
+    },
+    {
+     "text": "Cautions: may cause hypotension at higher doses, respiratory depression if overdosed and accumulation in renal impairment.",
+     "style": "disc"
+    },
+    {
+     "text": "**Evidence:** AAP & European guidance: Morphine acceptable first-line sedative-analgesic in ventilated PPHN infants when used cautiously.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-95"
+  },
+  {
+   "type": "h4",
+   "page": 131,
+   "text": "Fentanyl (Preferred When Hypotension Is a Concern)",
+   "id": "2.9-96"
+  },
+  {
+   "type": "ul",
+   "page": 131,
+   "items": [
+    {
+     "text": "Dose: Bolus: 1–2 mcg/kg IV. Infusion: 1–3 mcg/kg/hour.",
+     "style": "disc"
+    },
+    {
+     "text": "Best choice in PPHN with borderline BP or RV dysfunction.",
+     "style": "disc"
+    },
+    {
+     "text": "Cautions: Chest wall rigidity with rapid bolus and tolerance with prolonged use.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-97"
+  },
+  {
+   "type": "h4",
+   "page": 131,
+   "text": "Midazolam (USE WITH CAUTION, NOT FIRST LINE)",
+   "id": "2.9-98"
+  },
+  {
+   "type": "ul",
+   "page": 131,
+   "items": [
+    {
+     "text": "It should be used only when opioids insufficient.",
+     "style": "disc"
+    },
+    {
+     "text": "Dose: Bolus: 50–100 mcg/kg IV.",
+     "style": "disc"
+    },
+    {
+     "text": "Infusion: 30–60 mcg/kg/hour.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-99"
+  },
+  {
+   "type": "p",
+   "page": 131,
+   "text": "Cautions: Should not be used as sole agent, in hypotension and in extreme prematurity unless necessary.",
+   "id": "2.9-100"
+  },
+  {
+   "type": "h4",
+   "page": 132,
+   "text": "Dexmedetomidine (PROMISING BUT LIMITED AVAILABILITY)",
+   "id": "2.9-101"
+  },
+  {
+   "type": "ul",
+   "page": 132,
+   "items": [
+    {
+     "text": "It should be used only where monitoring is adequate.",
+     "style": "disc"
+    },
+    {
+     "text": "Dose: Infusion: 0.2–0.5 mcg/kg/hour. No loading dose in neonates.",
+     "style": "disc"
+    },
+    {
+     "text": "Cautions: Can cause bradycardia and hypotension.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-102"
+  },
+  {
+   "type": "h4",
+   "page": 132,
+   "text": "Sedative Agents to AVOID or RESTRICT in PPHN",
+   "id": "2.9-103"
+  },
+  {
+   "type": "h4",
+   "page": 132,
+   "text": "Ketamine",
+   "id": "2.9-104"
+  },
+  {
+   "type": "ul",
+   "page": 132,
+   "items": [
+    {
+     "text": "Increases pulmonary artery pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Sympathomimetic effects worsen pulmonary vascular resistance (PVR).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-105"
+  },
+  {
+   "type": "h4",
+   "page": 132,
+   "text": "Propofol",
+   "id": "2.9-106"
+  },
+  {
+   "type": "ul",
+   "page": 132,
+   "items": [
+    {
+     "text": "Causes hypotension.",
+     "style": "disc"
+    },
+    {
+     "text": "Cause myocardial depression.",
+     "style": "disc"
+    },
+    {
+     "text": "Not recommended in neonates.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-107"
+  },
+  {
+   "type": "h4",
+   "page": 132,
+   "text": "Neuromuscular blockers (routine use)",
+   "id": "2.9-108"
+  },
+  {
+   "type": "ul",
+   "page": 132,
+   "items": [
+    {
+     "text": "It mask clinical deterioration.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase risk of hypotension.",
+     "style": "disc"
+    },
+    {
+     "text": "Paralysis should be **rescue-only**, short-term, with senior decision.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-109"
+  },
+  {
+   "type": "h4",
+   "page": 132,
+   "text": "Table 3: Sedative drugs selection",
+   "id": "2.9-110"
+  },
+  {
+   "type": "table",
+   "page": 132,
+   "header": [
+    [
+     "**Agent**"
+    ],
+    [
+     "**Role in PPHN**"
+    ],
+    [
+     "**Hemodynamic effect**"
+    ],
+    [
+     "**LMIC suitability**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Morphine**"
+     ],
+     [
+      "First-line"
+     ],
+     [
+      "Mild ↓BP (dose-dependent)"
+     ],
+     [
+      "����"
+     ]
+    ],
+    [
+     [
+      "**Fentanyl**"
+     ],
+     [
+      "Preferred if BP unstable"
+     ],
+     [
+      "Minimal ↓BP"
+     ],
+     [
+      "����"
+     ]
+    ],
+    [
+     [
+      "**Midazolam**"
+     ],
+     [
+      "Adjunct only"
+     ],
+     [
+      "↓BP risk"
+     ],
+     [
+      "��"
+     ]
+    ],
+    [
+     [
+      "**Dexmedetomidi ne**"
+     ],
+     [
+      "Alternative"
+     ],
+     [
+      "Bradycardia risk"
+     ],
+     [
+      "��"
+     ]
+    ],
+    [
+     [
+      "**Ketamine**"
+     ],
+     [
+      "Avoid"
+     ],
+     [
+      "↑PVR"
+     ],
+     [
+      "**+**"
+     ]
+    ],
+    [
+     [
+      "**Propofol**"
+     ],
+     [
+      "**Avoid**"
+     ],
+     [
+      "**↓CO, ↓BP**"
+     ],
+     [
+      "**+**"
+     ]
+    ]
+   ],
+   "id": "2.9-111"
+  },
+  {
+   "type": "h4",
+   "page": 133,
+   "text": "Special Considerations in Preterm PPHN / Early Pulmonary Hypertension",
+   "id": "2.9-112"
+  },
+  {
+   "type": "ul",
+   "page": 133,
+   "items": [
+    {
+     "text": "Pulmonary hypertension in preterm newborns differs fundamentally from term PPHN. It is **heterogeneous**, frequently **secondary to lung and cardiovascular immaturity**, and requires **phenotype-based diagnosis and management**.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-113"
+  },
+  {
+   "type": "h4",
+   "page": 133,
+   "text": "Do Not Label All Preterm Hypoxemia as “PPHN”",
+   "id": "2.9-114"
+  },
+  {
+   "type": "ul",
+   "page": 133,
+   "items": [
+    {
+     "text": "Not all hypoxemia in preterm infants represents classic PPHN. Preterm pulmonary vascular disease includes **distinct phenotypes**, each with different pathophysiology and management implications:",
+     "style": "disc"
+    },
+    {
+     "text": "**Physiologic pulmonary Hypertension (PH)** (0–72 hours, no clinical evidence of hypoxic respiratory failure).",
+     "style": "disc"
+    },
+    {
+     "text": "PPHN with hypoxic respiratory failure (HRF).",
+     "style": "disc"
+    },
+    {
+     "text": "**Delayed pulmonary vascular transition (PVT)** (72–96 hours).",
+     "style": "disc"
+    },
+    {
+     "text": "Early PH (>96 hours, with or without HRF).",
+     "style": "disc"
+    },
+    {
+     "text": "**Flow-associated PH** (due to large PDA or VSD).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-115"
+  },
+  {
+   "type": "p",
+   "page": 133,
+   "text": "Management must be **phenotype specific**. Treating all preterm hypoxemia as PPHN risks inappropriate use of pulmonary vasodilators and hemodynamic therapies.",
+   "id": "2.9-116"
+  },
+  {
+   "type": "h4",
+   "page": 133,
+   "text": "Role of Echocardiography (Essential, Not Optional)",
+   "id": "2.9-117"
+  },
+  {
+   "type": "p",
+   "page": 133,
+   "text": "Echocardiography is **essential** in preterm infants with suspected PPHN or early PH to distinguish between:",
+   "id": "2.9-118"
+  },
+  {
+   "type": "ul",
+   "page": 133,
+   "items": [
+    {
+     "text": "**“True” PPHN** with elevated pulmonary vascular resistance (PVR) and right-to-left or bidirectional shunting.",
+     "style": "disc"
+    },
+    {
+     "text": "**Flow-related PH** due to excessive pulmonary blood flow from a large PDA or VSD (normal or mildly elevated PVR).",
+     "style": "disc"
+    },
+    {
+     "text": "Left ventricular (LV) dysfunction or pulmonary venous hypertension",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-119"
+  },
+  {
+   "type": "h4",
+   "page": 133,
+   "text": "Accurate echocardiographic assessment should include:",
+   "id": "2.9-120"
+  },
+  {
+   "type": "ul",
+   "page": 133,
+   "items": [
+    {
+     "text": "Direction and magnitude of ductal/atrial shunting.",
+     "style": "disc"
+    },
+    {
+     "text": "Septal position and RV pressure estimates.",
+     "style": "disc"
+    },
+    {
+     "text": "RV and LV size and function.",
+     "style": "disc"
+    },
+    {
+     "text": "Assessment of ductal size and shunt significance.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-121"
+  },
+  {
+   "type": "h4",
+   "page": 134,
+   "text": "Hemodynamic Management:",
+   "id": "2.9-122"
+  },
+  {
+   "type": "ul",
+   "page": 134,
+   "items": [
+    {
+     "text": "Systemic hypotension is common in preterm infants with PH due to reduced pulmonary blood flow, decreased LV preload, sedation, sepsis, or high ventilator pressures.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-123"
+  },
+  {
+   "type": "p",
+   "page": 134,
+   "text": "**High-dose dopamine (>10 mcg/kg/min) should be avoided** because it:",
+   "id": "2.9-124"
+  },
+  {
+   "type": "ul",
+   "page": 134,
+   "items": [
+    {
+     "text": "Increases both systemic and pulmonary vascular resistance.",
+     "style": "disc"
+    },
+    {
+     "text": "Raises the PVR/SVR ratio.",
+     "style": "disc"
+    },
+    {
+     "text": "Worsens RV afterload and myocardial ischemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Can precipitate a vicious cycle of worsening hypoxemia and cardiac dysfunction.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-125"
+  },
+  {
+   "type": "p",
+   "page": 134,
+   "text": "**Preferred approach: s**elect vasoactive agents based on echocardiographic hemodynamic (e.g., epinephrine, dobutamine, milrinone, vasopressin), rather than using dopamine as a default.",
+   "id": "2.9-126"
+  },
+  {
+   "type": "h4",
+   "page": 134,
+   "text": "When to Consider Inhaled Nitric Oxide (iNO) in Preterm Infants",
+   "id": "2.9-127"
+  },
+  {
+   "type": "h4",
+   "page": 134,
+   "text": "Indications",
+   "id": "2.9-128"
+  },
+  {
+   "type": "p",
+   "page": 134,
+   "text": "Routine or indiscriminate use of iNO in preterm infants is **not supported by evidence**. However, a **carefully monitored trial of iNO may be considered** if **all** of the following criteria are met:",
+   "id": "2.9-129"
+  },
+  {
+   "type": "ul",
+   "page": 134,
+   "items": [
+    {
+     "text": "Echocardiography confirms elevated PVR and Right-to-left or bidirectional ductal/atrial shunting.",
+     "style": "disc"
+    },
+    {
+     "text": "Lung recruitment is optimized (no significant atelectasis or hyperinflation)",
+     "style": "disc"
+    },
+    {
+     "text": "The infant has severe hypoxic respiratory failure despite optimal ventilation and supportive care.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-130"
+  },
+  {
+   "type": "h4",
+   "page": 134,
+   "text": "Contraindications",
+   "id": "2.9-131"
+  },
+  {
+   "type": "ul",
+   "page": 134,
+   "items": [
+    {
+     "text": "iNO is contraindicated in flow-associated PH caused by a large PDA or VSD, because lowering PVR increases pulmonary blood flow and Pulmonary congestion. Also, LV preload and function may deteriorate.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-132"
+  },
+  {
+   "type": "h4",
+   "page": 134,
+   "text": "Use of Systemic Pulmonary Vasodilators in Preterm Infants (Sildenafil / Milrinone)",
+   "id": "2.9-133"
+  },
+  {
+   "type": "h4",
+   "page": 134,
+   "text": "Key considerations:",
+   "id": "2.9-134"
+  },
+  {
+   "type": "p",
+   "page": 134,
+   "text": "Systemic pulmonary vasodilators must be used with **extreme caution** in Preterm infants. In the presence of **heterogeneous parenchymal lung disease**, atelectasis, or hyperinflation. Systemic vasodilators may increase ventilation–perfusion (V/Q) mismatch, worsen hypoxemia and cause systemic hypotension.",
+   "id": "2.9-135"
+  },
+  {
+   "type": "h4",
+   "page": 135,
+   "text": "Clinical guidance:",
+   "id": "2.9-136"
+  },
+  {
+   "type": "p",
+   "page": 135,
+   "text": "Use systemic vasodilators **only when**:",
+   "id": "2.9-137"
+  },
+  {
+   "type": "ul",
+   "page": 135,
+   "items": [
+    {
+     "text": "Echocardiography confirms **elevated PVR.**",
+     "style": "disc"
+    },
+    {
+     "text": "Blood pressure is stable.",
+     "style": "disc"
+    },
+    {
+     "text": "LV function is adequate.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-138"
+  },
+  {
+   "type": "p",
+   "page": 135,
+   "text": "**Avoid sildenafil and milrinone** in:",
+   "id": "2.9-139"
+  },
+  {
+   "type": "ul",
+   "page": 135,
+   "items": [
+    {
+     "text": "Flow-related PH due to large PDA/VSD.",
+     "style": "disc"
+    },
+    {
+     "text": "Untreated LV dysfunction or pulmonary venous hypertension.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-140"
+  },
+  {
+   "type": "h4",
+   "page": 135,
+   "text": "Summary of Evidence-Based Principles",
+   "id": "2.9-141"
+  },
+  {
+   "type": "ul",
+   "page": 135,
+   "items": [
+    {
+     "text": "Pulmonary hypertension (PH) in preterm is **not a single disease** and must be Phenotyped.",
+     "style": "disc"
+    },
+    {
+     "text": "Echocardiography is **mandatory** before targeted therapy.",
+     "style": "disc"
+    },
+    {
+     "text": "Dopamine, especially at high doses, is **harmful** in preterm who has PH.",
+     "style": "disc"
+    },
+    {
+     "text": "iNO should be used **selectively**, not routinely.",
+     "style": "disc"
+    },
+    {
+     "text": "Systemic vasodilators require **strict physiologic justification.** If initiated, should be at low doses with close hemodynamic monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Flow-associated PH must be managed by **ductal and volume control**, not vasodilation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-142"
+  },
+  {
+   "type": "h4",
+   "page": 135,
+   "text": "Criteria for referral to Higher Centre",
+   "id": "2.9-143"
+  },
+  {
+   "type": "ul",
+   "page": 135,
+   "items": [
+    {
+     "text": "FiO₂ ≥0.6 with pre-ductal SpO₂ <90%.",
+     "style": "disc"
+    },
+    {
+     "text": "OI ≥15 or OSI equivalent.",
+     "style": "disc"
+    },
+    {
+     "text": "Hypotension requiring inotropes.",
+     "style": "disc"
+    },
+    {
+     "text": "Need for mechanical ventilation or iNO / sildenafil infusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Diagnostic uncertainty (possible cyanotic congenital heart disease).",
+     "style": "disc"
+    },
+    {
+     "text": "OI ≥25 or persistent severe PPHN despite sildenafil infusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-144"
+  },
+  {
+   "type": "h4",
+   "page": 135,
+   "text": "Red Flags (Require Immediate Reassessment / Senior Review)",
+   "id": "2.9-145"
+  },
+  {
+   "type": "ul",
+   "page": 135,
+   "items": [
+    {
+     "text": "Rapid fall in SpO₂ or HR (bradycardia).",
+     "style": "disc"
+    },
+    {
+     "text": "Pre-ductal SpO₂ <85% despite FiO₂ ≥0.8.",
+     "style": "disc"
+    },
+    {
+     "text": "OI >25 and rising.",
+     "style": "disc"
+    },
+    {
+     "text": "Rising lactate, worsening metabolic acidosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Refractory hypotension despite inotropes.",
+     "style": "disc"
+    },
+    {
+     "text": "Suspected pneumothorax or air leak.",
+     "style": "disc"
+    },
+    {
+     "text": "Suspected misdiagnosed CHD (murmur, abnormal pulses, cardiomegaly).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-146"
+  },
+  {
+   "type": "h4",
+   "page": 136,
+   "text": "Recovery Criteria from Acute Phase",
+   "id": "2.9-147"
+  },
+  {
+   "type": "ul",
+   "page": 136,
+   "items": [
+    {
+     "text": "Oxygenation & Respiratory Stability",
+     "style": "disc"
+    },
+    {
+     "text": "Pre-ductal SpO₂ **92–97%** consistently.",
+     "style": "disc"
+    },
+    {
+     "text": "**FiO₂ ≤ 0.30** (or room air).",
+     "style": "disc"
+    },
+    {
+     "text": "No labile desaturations with handling/crying.",
+     "style": "disc"
+    },
+    {
+     "text": "**No pre–post ductal SpO₂ gradient** (<5%).",
+     "style": "disc"
+    },
+    {
+     "text": "Acceptable arterial blood gas (if available):",
+     "style": "disc",
+     "items": [
+      {
+       "text": "PaO₂ ≥60 mmHg.",
+       "style": "circle"
+      },
+      {
+       "text": "PaCO₂ 35–50 mmHg.",
+       "style": "circle"
+      },
+      {
+       "text": "pH ≥7.30.",
+       "style": "circle"
+      },
+      {
+       "text": "Hemodynamic Stability",
+       "style": "disc"
+      },
+      {
+       "text": "Mean arterial pressure appropriate for gestational age.",
+       "style": "circle"
+      },
+      {
+       "text": "**Off inotropes/vasopressors** (or on minimal weaning doses).",
+       "style": "circle"
+      },
+      {
+       "text": "Good perfusion (warm extremities, CRT <3 second).",
+       "style": "circle"
+      },
+      {
+       "text": "Urine output ≥1 mL/kg/hr.",
+       "style": "circle"
+      },
+      {
+       "text": "No signs of RV failure (hepatomegaly, rising lactate).",
+       "style": "circle"
+      },
+      {
+       "text": "Neurologic & Stress Stability",
+       "style": "disc"
+      },
+      {
+       "text": "Calm, no agitation-induced desaturation.",
+       "style": "circle"
+      },
+      {
+       "text": "Sedation reduced to minimal or stopped.",
+       "style": "circle"
+      },
+      {
+       "text": "No hypoxic spells or unexplained bradycardia.",
+       "style": "circle"
+      },
+      {
+       "text": "Echocardiographic Improvement (If Available)",
+       "style": "disc"
+      },
+      {
+       "text": "Pulmonary pressures reduced (sub-systemic or lower).",
+       "style": "circle"
+      },
+      {
+       "text": "PDA/PFO shunt left-to-right or closed.",
+       "style": "circle"
+      },
+      {
+       "text": "Septum midline / normal curvature.",
+       "style": "circle"
+      },
+      {
+       "text": "RV size and function improving.",
+       "style": "circle"
+      },
+      {
+       "text": "No LV dysfunction or pulmonary venous hypertension.",
+       "style": "circle"
+      },
+      {
+       "text": "Echo improvement confirms recovery but is **not mandatory** if clinical recovery is clear.",
+       "style": "circle"
+      },
+      {
+       "text": "Pulmonary Vasodilator Weaning",
+       "style": "disc"
+      },
+      {
+       "text": "iNO is completely discontinued without rebound hypoxemia.",
+       "style": "circle"
+      },
+      {
+       "text": "Sildenafil dose stable or actively weaning.",
+       "style": "circle"
+      },
+      {
+       "text": "No increase in FiO₂ or shunting during dose reduction.",
+       "style": "circle"
+      },
+      {
+       "text": "No rebound desaturation within **24 hours** of change.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.9-148"
+  },
+  {
+   "type": "h4",
+   "page": 137,
+   "text": "Parent Counselling (Key Points)",
+   "id": "2.9-149"
+  },
+  {
+   "type": "ul",
+   "page": 137,
+   "items": [
+    {
+     "text": "Explain in simple language that PPHN means **“high pressure in lung vessels”** causing low oxygen.",
+     "style": "disc"
+    },
+    {
+     "text": "Most babies improve with intensive care, but some are at risk of long-term problems (hearing, development).",
+     "style": "disc"
+    },
+    {
+     "text": "Explain the management options and the possibility of referral to higher centers.",
+     "style": "disc"
+    },
+    {
+     "text": "Counsel them about the high mortality esp. in Mixed type of Pulmonary hypertension.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-150"
+  },
+  {
+   "type": "h4",
+   "page": 138,
+   "text": "Management Algorithm",
+   "id": "2.9-151"
+  },
+  {
+   "type": "chart",
+   "page": 138,
+   "chart": "fig-138-1",
+   "id": "2.9-152"
+  },
+  {
+   "type": "p",
+   "page": 138,
+   "text": "Suggested algorithm for managing PPHN in centres with access to echocardiography but without access to iNO or ECMO. If echocardiography is not available to confirm the diagnosis of PPHN and assess cardiac shunts and function, a modified approach where systemic hypotension not responding to a fluid bolus can be a sign of cardiac dysfunction.",
+   "id": "2.9-153"
+  },
+  {
+   "type": "h4",
+   "page": 139,
+   "text": "Scientific References:",
+   "id": "2.9-154"
+  },
+  {
+   "type": "ul",
+   "page": 139,
+   "items": [
+    {
+     "text": "Bandiya P, Lakshminrusimha S, Chandrasekharan P. Etiology, diagnosis, and management of persistent pulmonary hypertension of the newborn in resource-limited settings. Clin Perinatol. 2024;51(1):125–156.",
+     "style": "disc"
+    },
+    {
+     "text": "Mani S, Mirza H, Ziegler J, Chandrasekharan P. Early pulmonary hypertension in preterm infants. Clin Perinatol. 2024;51(1):171–193.",
+     "style": "disc"
+    },
+    {
+     "text": "Sharma M, Lakshminrusimha S, Kinsella JP. Pulmonary vasodilator therapy in persistent pulmonary hypertension of the newborn. Clin Perinatol. 2022;49(4):815– 842.",
+     "style": "disc"
+    },
+    {
+     "text": "Abman SH, Hansmann G, Archer SL, Ivy DD, Adatia I, Chung WK, et al. Pediatric pulmonary hypertension: guidelines from the American Heart Association and American Thoracic Society. Circulation. 2015;132(21):2037–2099.",
+     "style": "disc"
+    },
+    {
+     "text": "Sweet DG, Carnielli V, Greisen G, Hallman M, Ozek E, te Pas A, et al. European consensus guidelines on the management of respiratory distress syndrome – 2023 update. Neonatology. 2023;120(1):3–26.",
+     "style": "disc"
+    },
+    {
+     "text": "Lakshminrusimha S, Mathew B, Leach CL. Pharmacologic strategies in neonatal pulmonary hypertension other than nitric oxide. Clin Perinatol. 2022;49(4):843–868.",
+     "style": "disc"
+    },
+    {
+     "text": "Mirza H, Mandell EW, Kinsella JP, Abman SH. Pulmonary vascular phenotypes of prematurity: the path to precision medicine. Clin Perinatol. 2024;51(1):95–124.",
+     "style": "disc"
+    },
+    {
+     "text": "McNamara PJ, El-Khuffash A. Milrinone in persistent pulmonary hypertension of the newborn. NeoReviews. 2020;21(10): e651–e660.",
+     "style": "disc"
+    },
+    {
+     "text": "Ministry of Health, Republic of Maldives. National guideline for the management of persistent pulmonary hypertension of the newborn. Malé: Ministry of Health; 2024.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.9-155"
+  },
+  {
+   "type": "p",
+   "page": 139,
+   "text": "139",
+   "id": "2.9-156"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-123-1",
+   "section": "2.9",
+   "page": 123,
+   "kind": "figure",
+   "title": "Etiology of PPHN",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-123-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Etiology of PPHN"
+   ],
+   "region": {
+    "pdf_page": 147,
+    "box": [
+     72.0,
+     351.1,
+     523.0,
+     567.6
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "Cause (legend)"
+     ],
+     [
+      "Share (label on the chart)"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "Meconium aspiration syndrome"
+      ],
+      [
+       "71.4%"
+      ]
+     ],
+     [
+      [
+       "Pneumonia / Sepsis"
+      ],
+      [
+       "14.3%"
+      ]
+     ],
+     [
+      [
+       "Asphyxia"
+      ],
+      [
+       "7.1%"
+      ]
+     ],
+     [
+      [
+       "Congenital diaphragmatic hernia"
+      ],
+      [
+       "1.8%"
+      ]
+     ],
+     [
+      [
+       "Transient tachypnea of newborn"
+      ],
+      [
+       "1.8%"
+      ]
+     ],
+     [
+      [
+       "Late preterm - Poor transition"
+      ],
+      [
+       "1.8%"
+      ]
+     ],
+     [
+      [
+       "Others"
+      ],
+      [
+       "1.8%"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fig-138-1",
+   "section": "2.9",
+   "page": 138,
+   "kind": "figure",
+   "title": "PPHN Management Algorithm",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-138-1.webp",
+   "pdfText": [],
+   "text": [
+    "> Confirm PPHN and rule out structural heart disease by ECHO",
+    "> Trial of HHHFNC, CPAP and Non invasive ventilation",
+    "> Intubated Neonates - Lung recruitment with optimal PEEP / MAP",
+    "Parenchymal lung disease (MAS) – Administer Surfactant",
+    "Suspected Sepsis - Initiate antibiotics",
+    "# Normal Blood Pressure + Good cardiac function",
+    "- Neonates with Sepsis → Milrinone (IV)",
+    "- Neonates without Sepsis → Sildenafil oral or (IV) (If Available) Milrinone (IV)",
+    "> No response",
+    "> Add Milrinone or sildenafil (Whichever is not added in previous step)",
+    "> No response → Restrictive ductus RV Dysfunction → Inj Prostaglandin E1",
+    "> Oral Bosentan",
+    "> No response",
+    "> Refer to Centre with facility of iNO / ECMO",
+    "# Normal Blood Pressure + Cardiac dysfunction",
+    "> Milrinone (IV) → Add Milrinone or sildenafil (Whichever is not added in previous step)",
+    "# Low Blood Pressure + Good Cardiac function",
+    "> Fluid bolus (10ml/kg) (Up to 2 bolus )",
+    "> Dopamine",
+    "> Norepinephrine/ Vasopressin",
+    "# Low Blood Pressure + Cardiac dysfunction",
+    "> Epinephrine Dobutamine"
+   ],
+   "region": {
+    "pdf_page": 162,
+    "box": [
+     120.0,
+     91.0,
+     521.5,
+     648.5
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

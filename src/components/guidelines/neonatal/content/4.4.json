@@ -1,0 +1,1793 @@
+{
+ "id": "4.4",
+ "title": "4.4 Feeding of Sick Newborns",
+ "pages": [
+  225,
+  238
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 225,
+   "text": "4.4 Feeding of Sick Newborns",
+   "id": "4.4-1"
+  },
+  {
+   "type": "h3",
+   "page": 225,
+   "text": "4.4.1 Goals of Feeding Sick Newborns",
+   "id": "4.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 225,
+   "items": [
+    {
+     "text": "Prevent hypoglycemia, dehydration, and malnutrition.",
+     "style": "disc"
+    },
+    {
+     "text": "Support recovery and growth.",
+     "style": "disc"
+    },
+    {
+     "text": "Promote mother–infant bonding when possible (especially via breastfeeding or expressed milk).",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid complications such as necrotizing enterocolitis (NEC) in preterm.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 225,
+   "text": "4.4.2 Initial Clinical Assessment",
+   "id": "4.4-4"
+  },
+  {
+   "type": "p",
+   "page": 225,
+   "text": "Each newborn admitted to the NICU should undergo comprehensive assessment upon admission.",
+   "id": "4.4-5"
+  },
+  {
+   "type": "h4",
+   "page": 225,
+   "text": "The initial evaluation includes",
+   "id": "4.4-6"
+  },
+  {
+   "type": "ul",
+   "page": 225,
+   "items": [
+    {
+     "text": "gestational age determination (term ≥37 weeks or preterm)",
+     "style": "disc"
+    },
+    {
+     "text": "Birth weight classification (normal, LBW <2500g, VLBW <1500g, ELBW <1000g), and clinical status (stable, sick, post-operative, or metabolic disorders).",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical status (stable, sick, post-operative, or metabolic disorders).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-7"
+  },
+  {
+   "type": "h4",
+   "page": 225,
+   "text": "Feeding readiness should be determined by assessing:",
+   "id": "4.4-8"
+  },
+  {
+   "type": "ul",
+   "page": 225,
+   "items": [
+    {
+     "text": "The newborn’s suck-swallow-breathe coordination",
+     "style": "disc"
+    },
+    {
+     "text": "Presence of rooting and sucking reflexes, and vital signs.",
+     "style": "disc"
+    },
+    {
+     "text": "For gastrointestinal readiness, ensure presence of bowel sounds, soft non-distended abdomen, and minimal gastric residuals.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-9"
+  },
+  {
+   "type": "p",
+   "page": 225,
+   "text": "**Maternal factors are essential, especially in adolescent mothers**. Assess:",
+   "id": "4.4-10"
+  },
+  {
+   "type": "ul",
+   "page": 225,
+   "items": [
+    {
+     "text": "physical and emotional readiness",
+     "style": "disc"
+    },
+    {
+     "text": "Breastfeeding knowledge, motivation.",
+     "style": "disc"
+    },
+    {
+     "text": "availability of support (family or social),",
+     "style": "disc"
+    },
+    {
+     "text": "Nutritional status, and expressed breast milk (EBM) availability.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-11"
+  },
+  {
+   "type": "h3",
+   "page": 225,
+   "text": "4.4.3 Feeding Options",
+   "id": "4.4-12"
+  },
+  {
+   "type": "ul",
+   "page": 225,
+   "items": [
+    {
+     "text": "Breast milk (preferred): Mother’s own milk or wet nurse’s expressed milk.",
+     "style": "disc"
+    },
+    {
+     "text": "Formula / Breast milk substitute (BMS): Only if breast milk is unavailable.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-13"
+  },
+  {
+   "type": "h3",
+   "page": 226,
+   "text": "4.4.4 Feeding Volumes for Term Infants",
+   "id": "4.4-14"
+  },
+  {
+   "type": "ul",
+   "page": 226,
+   "items": [
+    {
+     "text": "Term infants who are unable to feed from the breast or take oral feeds.",
+     "style": "disc"
+    },
+    {
+     "text": "Volume per feed: (volume calculated using a weight range of 3–4 kg birth weight).",
+     "style": "disc"
+    },
+    {
+     "text": "The starting volume for a term infant is 60mL/kg/24 hours, increased with 30mL/kg/day up to maximum of 150mL/kg/day:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Day 1: 20–30 mL/feed (x 8 feeds).",
+       "style": "circle"
+      },
+      {
+       "text": "Day 2: 30–45 mL/feed (x 8 feeds).",
+       "style": "circle"
+      },
+      {
+       "text": "Day 3: 45–60 mL/feed (x 8 feeds).",
+       "style": "circle"
+      },
+      {
+       "text": "By Day 5–7: 45–75 mL/feed (x 8 feeds).",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.4-15"
+  },
+  {
+   "type": "h3",
+   "page": 226,
+   "text": "4.4.5 Feeding method",
+   "id": "4.4-16"
+  },
+  {
+   "type": "p",
+   "page": 226,
+   "text": "The chosen method depends on the severity of the baby's clinical condition, coordination problems (suck-swallow-breathe), and intestinal maturity.",
+   "id": "4.4-17"
+  },
+  {
+   "type": "ul",
+   "page": 226,
+   "items": [
+    {
+     "text": "Total parenteral nutrition (TPN): Nutrients and fluids go directly into the veins to prevent aspiration and reduce the physical work of breathing, and allow the immature or sick GI tract to mature or recover.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastric tube feeding (nasogastric or orogastric tubes) (enteral nutrition): A thin feeding tube passes through the nose or mouth into the stomach. This allows safe delivery of expressed breast milk or formula without requiring the baby to suck or swallow.",
+     "style": "disc"
+    },
+    {
+     "text": "Cup feeding: Only used in very mild cases or during recovery. Paced feeding involves keeping the baby upright and tipping the container to slow the milk flow, allowing the baby to pause and catch their breath,",
+     "style": "disc"
+    },
+    {
+     "text": "Bottle feeding: Only if medically indicated (cleft lip).",
+     "style": "disc"
+    },
+    {
+     "text": "**WARNING:** Bottle feeding is heavily discouraged by global health organizations in regions facing resource constraints. The practice poses severe, sometimes life-threatening risks to infants.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-18"
+  },
+  {
+   "type": "table",
+   "page": 227,
+   "header": [
+    [
+     "**Condition**"
+    ],
+    [
+     "**Feeding Method**"
+    ],
+    [
+     "**Details**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Stable sick term/preterm**"
+     ],
+     [
+      "Breastfeeding or cup/spoon"
+     ],
+     [
+      "Encourage expressed breast milk (EBM) if too weak"
+     ]
+    ],
+    [
+     [
+      "**Moderately ill**"
+     ],
+     [
+      "Nasogastric (NG) tube feeding"
+     ],
+     [
+      "For babies who cannot suck/swallow effectively"
+     ]
+    ],
+    [
+     [
+      "**Severely ill**"
+     ],
+     [
+      "IV fluids initially → NG feeds"
+     ],
+     [
+      "Start IV fluids if gut is not functional, shift to NG feeds ASAP"
+     ]
+    ],
+    [
+     [
+      "**Recovering sick newborn**"
+     ],
+     [
+      "Gradual transition to oral feeds"
+     ],
+     [
+      "Start with EBM or formula by cup/spoon, progress to direct BF"
+     ]
+    ]
+   ],
+   "id": "4.4-19"
+  },
+  {
+   "type": "h4",
+   "page": 227,
+   "text": "Gastric tube feeding",
+   "id": "4.4-20"
+  },
+  {
+   "type": "ul",
+   "page": 227,
+   "items": [
+    {
+     "text": "Ensure protocols on the following:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Equipment needed for gastric tube insertion.",
+       "style": "circle"
+      },
+      {
+       "text": "Method of how to insert a naso- or orogastric tube.",
+       "style": "circle"
+      },
+      {
+       "text": "Method for checking the correct positioning of a gastric tube.",
+       "style": "circle"
+      },
+      {
+       "text": "How to tube feed a baby.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Choice of placement of gastric tube (nasogastric or orogastric): Nasogastric is easier to do, so it is more commonly used. Orogastric is the preferred method. (See explanation in Section 4.5.9.)",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-21"
+  },
+  {
+   "type": "h4",
+   "page": 227,
+   "text": "Trans pyloric feeding",
+   "id": "4.4-22"
+  },
+  {
+   "type": "ul",
+   "page": 227,
+   "items": [
+    {
+     "text": "Infant candidates:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Not tolerating NG/OGT feeding",
+       "style": "circle"
+      },
+      {
+       "text": "At increased risk of aspiration.",
+       "style": "circle"
+      },
+      {
+       "text": "Severe gastric retention or regurgitation.",
+       "style": "circle"
+      },
+      {
+       "text": "Anatomical anomalies.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Trans pyloric feeding should be delivered continuously.",
+     "style": "disc"
+    },
+    {
+     "text": "There is an increased risk of malabsorption as lingual lipase, gastric peptase, and lipase are bypassed.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-23"
+  },
+  {
+   "type": "h4",
+   "page": 227,
+   "text": "Cup feeding",
+   "id": "4.4-24"
+  },
+  {
+   "type": "ul",
+   "page": 227,
+   "items": [
+    {
+     "text": "Ensure a cup-feeding protocol is in place that covers the following:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Benefits of cup feeding.",
+       "style": "circle"
+      },
+      {
+       "text": "Cup feeding indications.",
+       "style": "circle"
+      },
+      {
+       "text": "Potential risks when feeding by cup.",
+       "style": "circle"
+      },
+      {
+       "text": "How to cup feed.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.4-25"
+  },
+  {
+   "type": "h4",
+   "page": 228,
+   "text": "Spoon feeding",
+   "id": "4.4-26"
+  },
+  {
+   "type": "ul",
+   "page": 228,
+   "items": [
+    {
+     "text": "Another simple device readily available and suitable for dispensing infant feed is a spoon.",
+     "style": "disc"
+    },
+    {
+     "text": "A spoon is sometimes a safe way to initiate this feeding technique because the mother will be unable to offer too large a volume of feed to her infant, which avoids complications such as aspiration.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-27"
+  },
+  {
+   "type": "h4",
+   "page": 228,
+   "text": "Syringe feeding",
+   "id": "4.4-28"
+  },
+  {
+   "type": "ul",
+   "page": 228,
+   "items": [
+    {
+     "text": "A syringe should not be used for direct feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "The only time a syringe may be used is to insert a small volume (0.5–2mL) of colostrum into the cheek of the baby soon after birth or to initiate small oral feeds (1–2mL) simultaneously with tube feeds or when the infant is practicing non-nutritive suckling on the mother’s clean little finger. Small syringes can be used for administering medication.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-29"
+  },
+  {
+   "type": "h3",
+   "page": 228,
+   "text": "4.4.6 Breast Milk Substitutes (BMS) in the Neonatal unit",
+   "id": "4.4-30"
+  },
+  {
+   "type": "h4",
+   "page": 228,
+   "text": "Indications for BMS Use",
+   "id": "4.4-31"
+  },
+  {
+   "type": "ul",
+   "page": 228,
+   "items": [
+    {
+     "text": "No maternal breast milk available (temporary, prolonged or permanent) (e.g., orphaned, abandoned infants_.",
+     "style": "disc"
+    },
+    {
+     "text": "Mother is critically ill or on contraindicated medications.",
+     "style": "disc"
+    },
+    {
+     "text": "Mother is HIV-positive (in non-BF settings).",
+     "style": "disc"
+    },
+    {
+     "text": "Infant has galactosemia or certain metabolic disorders.",
+     "style": "disc"
+    },
+    {
+     "text": "Breast milk is not available).",
+     "style": "disc"
+    },
+    {
+     "text": "Supplementation needed due to poor growth or hypoglycemia after breastfeeding attempts.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-32"
+  },
+  {
+   "type": "h4",
+   "page": 228,
+   "text": "Types of BMS",
+   "id": "4.4-33"
+  },
+  {
+   "type": "ul",
+   "page": 228,
+   "items": [
+    {
+     "text": "Infant Formula (standard cow’s milk-based)",
+     "style": "disc"
+    },
+    {
+     "text": "Specialized formula (e.g., preterm, hydrolyzed, lactose-free)",
+     "style": "disc"
+    },
+    {
+     "text": "Donor human milk (if available and screened, preferred over formula)",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-34"
+  },
+  {
+   "type": "h4",
+   "page": 228,
+   "text": "Preparation and Hygiene",
+   "id": "4.4-35"
+  },
+  {
+   "type": "ul",
+   "page": 228,
+   "items": [
+    {
+     "text": "Follow WHO and facility protocols for formula preparation.",
+     "style": "disc"
+    },
+    {
+     "text": "Wash hands thoroughly with soap and water",
+     "style": "disc"
+    },
+    {
+     "text": "Use clean, sterilized bottles or cups.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-36"
+  },
+  {
+   "type": "ul",
+   "page": 229,
+   "items": [
+    {
+     "text": "**Prepare water:** Pour the exact amount of boiled water into the cup or container first.",
+     "style": "disc"
+    },
+    {
+     "text": "**IMPORTANT**: A dramatic reduction in risk is achieved when powdered infant formula is reconstituted with water that is no less than 70 °C. Mix the powdered formula with freshly boiled water that has been cooled for no more than 30 minutes (remaining above 70°C).",
+     "style": "disc"
+    },
+    {
+     "text": "**Measure powder:** Always use only the specific scoop that comes inside the formula container. Scoop sizes vary between brands, so never swap them.",
+     "style": "disc"
+    },
+    {
+     "text": "Fill the scoop generously, then gently level the powder off using a flat-edged utensil, like a clean knife.",
+     "style": "disc"
+    },
+    {
+     "text": "What to avoid when measuring the formula powder:",
+     "style": "disc"
+    },
+    {
+     "text": "Do not press the scoop against the tin: Pressing the scoop to level it packs the powder too tightly, which throws off the correct powder-to-water ratio and can cause dehydration or constipation.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not use a finger to level the scoop: This also packs the powder incorrectly and introduces bacteria, which may lead to infection in the prepared milk.",
+     "style": "disc"
+    },
+    {
+     "text": "**Mix the powder and water:** Add the powder to the water and stir the mixture well with a clean spoon until all clumps are dissolved.",
+     "style": "disc"
+    },
+    {
+     "text": "Note: Always add pre-measured water to the cup before adding the powder – this ensures an accurate ratio of powder to water.",
+     "style": "disc"
+    },
+    {
+     "text": "Storage: Prepared formula can be stored in the refrigerator for up to 24 hours at 4 °C.",
+     "style": "disc"
+    },
+    {
+     "text": "Discard any leftover formula after 1 hour.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-37"
+  },
+  {
+   "type": "h4",
+   "page": 229,
+   "text": "Feeding Method",
+   "id": "4.4-38"
+  },
+  {
+   "type": "ul",
+   "page": 229,
+   "items": [
+    {
+     "text": "Preferred: Cup feeding to avoid nipple confusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Bottle feeding: Only if cup feeding is not feasible.",
+     "style": "disc"
+    },
+    {
+     "text": "Feed in a semi-upright position.",
+     "style": "disc"
+    },
+    {
+     "text": "Burp the baby during and after feeding.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-39"
+  },
+  {
+   "type": "h4",
+   "page": 229,
+   "text": "Parent education and counselling",
+   "id": "4.4-40"
+  },
+  {
+   "type": "ul",
+   "page": 229,
+   "items": [
+    {
+     "text": "All persons preparing feeds from powdered infant formula (PIF) should be informed about the risk associated with PIF and trained in or informed about its safe preparation.",
+     "style": "disc"
+    },
+    {
+     "text": "Teach safe formula milk preparation and cup feeding technique. (Advise against the usage of baby bottles.)",
+     "style": "disc"
+    },
+    {
+     "text": "Demonstrate accurate milk volume preparation, correct formula dilution techniques, and explain the clinical risks of contamination or over-dilution.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-41"
+  },
+  {
+   "type": "ul",
+   "page": 230,
+   "items": [
+    {
+     "text": "Let the parent practice milk preparation under supervision in the ward.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure parents know formula feeds may be temporary and that breastfeeding support must continue simultaneously.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-42"
+  },
+  {
+   "type": "h4",
+   "page": 230,
+   "text": "Counselling and support",
+   "id": "4.4-43"
+  },
+  {
+   "type": "ul",
+   "page": 230,
+   "items": [
+    {
+     "text": "Explain to the mother the reason for using BMS.",
+     "style": "disc"
+    },
+    {
+     "text": "Emphasize safe preparation and feeding practices.",
+     "style": "disc"
+    },
+    {
+     "text": "Support relactation or mixed feeding if mother is recovering or lactation is possible.",
+     "style": "disc"
+    },
+    {
+     "text": "Emotional and psychological support for mothers unable to breastfeed.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-44"
+  },
+  {
+   "type": "h3",
+   "page": 230,
+   "text": "4.4.7 Feeding of sick newborn",
+   "id": "4.4-45"
+  },
+  {
+   "type": "h4",
+   "page": 230,
+   "text": "Feeding Post-Intubation Infants",
+   "id": "4.4-46"
+  },
+  {
+   "type": "p",
+   "page": 230,
+   "text": "Feeds should be withheld for 1 hour prior to extubation, to reduce the risk of aspiration in the case that reintubation is required.",
+   "id": "4.4-47"
+  },
+  {
+   "type": "ul",
+   "page": 230,
+   "items": [
+    {
+     "text": "Feeding should be withheld for 6–12 (current neonatal guidelines recommend a much shorter fasting window, typically suggesting that enteral feeding can be safely recommenced 2 to 4 hours post-extubation once the infant's respiratory status is stable) hours post-extubation. Perform readiness assessment prior to initiating trophic feeds or transitioning to cup/spoon feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "Oral feeds such as breastfeeding or cup feeding may be delayed slightly longer if the infant shows signs of laryngeal edema, altered vocal cord function, or a weak suck-swallow-breathe coordination due to recent intubation.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-48"
+  },
+  {
+   "type": "h4",
+   "page": 230,
+   "text": "Sick Newborns (e.g., sepsis, respiratory distress)",
+   "id": "4.4-49"
+  },
+  {
+   "type": "ul",
+   "page": 230,
+   "items": [
+    {
+     "text": "Avoid oral feeds if Respiratory Rate > 60/min.",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding maybe initiated with EBM via NG/OG tube as soon as gut is functional. Begin with trophic feeds and advance per tolerance.",
+     "style": "disc"
+    },
+    {
+     "text": "Unstable infants may require IV fluids initially.",
+     "style": "disc"
+    },
+    {
+     "text": "When Stable: Begin with expressed breastmilk (EBM) via Orogastric/nasogastric tube.",
+     "style": "disc"
+    },
+    {
+     "text": "Progression: Transition to cup or breastfeeding as baby improves.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-50"
+  },
+  {
+   "type": "h4",
+   "page": 231,
+   "text": "Neonate with PDA",
+   "id": "4.4-51"
+  },
+  {
+   "type": "ul",
+   "page": 231,
+   "items": [
+    {
+     "text": "Enteral feeds can SAFELY be given FOR Newborns with significant patent ductus arteriosus (PDA), or those receiving medical treatment to close the PDA.",
+     "style": "disc"
+    },
+    {
+     "text": "Continuing to feed or maintain trophic feeds during medical treatment for a PDA (such as with ibuprofen or paracetamol) does not increase the incidence of NEC or adverse gastrointestinal events. If concerned, reduce the feed volume, but don’t stop enteral feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatologists should adjust feeding volumes based on daily, individual assessments of the infant's clinical stability and tolerance.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-52"
+  },
+  {
+   "type": "h4",
+   "page": 231,
+   "text": "Neurological Impairment or Hypoxic-Ischemic Encephalopathy (HIE)",
+   "id": "4.4-53"
+  },
+  {
+   "type": "ul",
+   "page": 231,
+   "items": [
+    {
+     "text": "Evidence indicates that providing early, minimal enteral feeding is safe, feasible, and does not increase the risk of necrotizing enterocolitis (NEC).",
+     "style": "disc"
+    },
+    {
+     "text": "**Severe cases,** If unable to feed orally May need NG tube feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid force-feeding; allow gradual recovery.",
+     "style": "disc"
+    },
+    {
+     "text": "**Mild to moderate:** May use expressed milk via cup or spoon.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor: Risk of aspiration, seizures, tolerance.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-54"
+  },
+  {
+   "type": "h4",
+   "page": 231,
+   "text": "Oral Cleft or Facial Malformations",
+   "id": "4.4-55"
+  },
+  {
+   "type": "ul",
+   "page": 231,
+   "items": [
+    {
+     "text": "Challenge: Difficulty latching or sealing lips to obtain good suction for direct breastfeeding",
+     "style": "disc"
+    },
+    {
+     "text": "Solutions:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Special bottles and nipples (e.g., Haberman feeder).",
+       "style": "circle"
+      },
+      {
+       "text": "Feeding upright or side-lying position.",
+       "style": "circle"
+      },
+      {
+       "text": "Expressed breast milk to feed via gastric tube or cup.",
+       "style": "circle"
+      },
+      {
+       "text": "Frequent burping.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.4-56"
+  },
+  {
+   "type": "h4",
+   "page": 231,
+   "text": "Infants on umbilical catheters (venous UVC or arterial UAC)",
+   "id": "4.4-57"
+  },
+  {
+   "type": "ul",
+   "page": 231,
+   "items": [
+    {
+     "text": "Providing trophic (small volume) enteral feeds is generally safe for most newborns with umbilical catheters (UAC/UVC) in situ, provided the infant is clinically stable.",
+     "style": "disc"
+    },
+    {
+     "text": "**Umbilical venous catheters (UVC):** Enteral feeds can typically be initiated and safely advanced alongside a UVC, as long as the line is properly positioned.",
+     "style": "disc"
+    },
+    {
+     "text": "**Umbilical arterial catheters (UAC):** Due to theoretical risks of reduced mesenteric (bowel) blood flow, many institutions restrict feeds to trophic or small volumes (e.g., up to 30 mL/kg/day) while the UAC is in place.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-58"
+  },
+  {
+   "type": "ul",
+   "page": 232,
+   "items": [
+    {
+     "text": "Feeds should be closely monitored or temporarily held in newborns who are hemodynamically unstable, experiencing severe growth restriction, or showing signs of gastrointestinal compromise.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove the UAC entirely before advancing to full, high-volume enteral feeds",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-59"
+  },
+  {
+   "type": "h4",
+   "page": 232,
+   "text": "Severe hemodynamic instability requiring volume expanders or high inotropic support.",
+   "id": "4.4-60"
+  },
+  {
+   "type": "ul",
+   "page": 232,
+   "items": [
+    {
+     "text": "Withhold or stopping enteral feeds to prevent catastrophic gut complications like necrotizing enterocolitis (NEC) or bowel ischemia.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-61"
+  },
+  {
+   "type": "h4",
+   "page": 232,
+   "text": "Exchange blood transfusion.",
+   "id": "4.4-62"
+  },
+  {
+   "type": "ul",
+   "page": 232,
+   "items": [
+    {
+     "text": "Enteral feeds should be withheld for at least 2 to 4 hours (and up to 24 hours in some protocols) following an exchange transfusion to minimize the risk of gastrointestinal complications, specifically NEC.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-63"
+  },
+  {
+   "type": "h3",
+   "page": 232,
+   "text": "4.4.8 Infants with Surgical Conditions (e.g. NEC)",
+   "id": "4.4-64"
+  },
+  {
+   "type": "ul",
+   "page": 232,
+   "items": [
+    {
+     "text": "Abnormal gastrointestinal examination or observed dysfunctions with suspected GI anomaly – esophageal atresia, obstruction of the GI tract, intestinal atresia, duodenal obstruction or infection such a NEC.",
+     "style": "disc"
+    },
+    {
+     "text": "Signs or symptoms of functional or mechanical obstruction:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Ileus with tense abdominal distention.",
+       "style": "circle"
+      },
+      {
+       "text": "Gross bloody stools.",
+       "style": "circle"
+      },
+      {
+       "text": "Bilious gastric aspirate.",
+       "style": "circle"
+      },
+      {
+       "text": "Inability to swallow own secretions.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Keep NPO (nothing by mouth) temporarily.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain hydration with IV fluids.",
+     "style": "disc"
+    },
+    {
+     "text": "Restart feeding cautiously when stable.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-65"
+  },
+  {
+   "type": "h4",
+   "page": 232,
+   "text": "Feeding Newborn after Surgery",
+   "id": "4.4-66"
+  },
+  {
+   "type": "ul",
+   "page": 232,
+   "items": [
+    {
+     "text": "Gradual reintroduction of feeding after stabilization",
+     "style": "disc"
+    },
+    {
+     "text": "Restart feeding cautiously when stable with gradual reintroduction of feeds and slow increase of feeding volume – expressed breast milk via enteral or cup feeds or direct breastfeeding in term newborns",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor for signs of feeding intolerance: vomiting, distension, apnea",
+     "style": "disc"
+    },
+    {
+     "text": "Consider parenteral nutrition if gut is not usable",
+     "style": "disc"
+    },
+    {
+     "text": "Breastmilk is preferred if available (immunologic and healing benefits), If not, use preterm formula or hydrolyzed protein formula if malabsorption is suspected",
+     "style": "disc"
+    },
+    {
+     "text": "**Monitoring** Abdominal girth, Stool pattern and color, Gastric residuals, Vital signs",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-67"
+  },
+  {
+   "type": "h4",
+   "page": 233,
+   "text": "Feeding Steps after GI Surgery (e.g. NEC, atresia repair)",
+   "id": "4.4-68"
+  },
+  {
+   "type": "table",
+   "page": 233,
+   "header": [
+    [
+     "**Post-Op Day**"
+    ],
+    [
+     "**Feeding Action**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**0–2 days**"
+     ],
+     [
+      "Nil per os (NPO), IV fluids or parenteral nutrition"
+     ]
+    ],
+    [
+     [
+      "**Day 3–5**"
+     ],
+     [
+      "Start minimal enteral feeds (e.g. 1–2 mL every 2–3 hours) via orogastric or nasogastric tube"
+     ]
+    ],
+    [
+     [
+      "**Day 5–10**"
+     ],
+     [
+      "If tolerated, advance gradually (e.g., increase by 20 mL/kg/day)"
+     ]
+    ],
+    [
+     [
+      "**After 10 days**"
+     ],
+     [
+      "If full enteral feeds tolerated, transition to oral breastfeeding or expressed breastmilk"
+     ]
+    ]
+   ],
+   "id": "4.4-69"
+  },
+  {
+   "type": "h3",
+   "page": 233,
+   "text": "4.4.9 Infant of mother with infectious disease",
+   "id": "4.4-70"
+  },
+  {
+   "type": "h4",
+   "page": 233,
+   "text": "Infants of Mothers with HIV",
+   "id": "4.4-71"
+  },
+  {
+   "type": "ul",
+   "page": 233,
+   "items": [
+    {
+     "text": "**If mother is on ART and adherent:** Exclusive breastfeeding is recommended for 6 months.",
+     "style": "disc"
+    },
+    {
+     "text": "If formula is acceptable, feasible, affordable, sustainable, and safe (AFASS): Consider exclusive formula feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "**Weaning:** Start complementary feeding at 6 months while continuing breastfeeding (if applicable).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-72"
+  },
+  {
+   "type": "h4",
+   "page": 233,
+   "text": "Infants of Mothers with Tuberculosis",
+   "id": "4.4-73"
+  },
+  {
+   "type": "ul",
+   "page": 233,
+   "items": [
+    {
+     "text": "**Mother on treatment:** Continue breastfeeding with baby prophylaxis (e.g., INH).",
+     "style": "disc"
+    },
+    {
+     "text": "**Precautions:** Use a mask during feeding if active pulmonary TB; separate only if critically ill.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-74"
+  },
+  {
+   "type": "h4",
+   "page": 233,
+   "text": "Infants of Mothers with COVID-19",
+   "id": "4.4-75"
+  },
+  {
+   "type": "ul",
+   "page": 233,
+   "items": [
+    {
+     "text": "Breastfeeding is encouraged with the following considerations: Strict hand hygiene and Mask use",
+     "style": "disc"
+    },
+    {
+     "text": "Alternative: Expressed breast milk if direct breastfeeding is not possible",
+     "style": "disc"
+    },
+    {
+     "text": "Cleaning breast pump parts if expressing milk",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-76"
+  },
+  {
+   "type": "h3",
+   "page": 233,
+   "text": "4.4.10 Feeding infant with special Social circumstance",
+   "id": "4.4-77"
+  },
+  {
+   "type": "h4",
+   "page": 233,
+   "text": "Maternal Death or Absence",
+   "id": "4.4-78"
+  },
+  {
+   "type": "ul",
+   "page": 233,
+   "items": [
+    {
+     "text": "Primary Option: Donor human milk (screened and pasteurized).",
+     "style": "disc"
+    },
+    {
+     "text": "Alternatives: Wet nursing (if culturally acceptable) or formula feeding with hygiene precautions.",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding Support: Education on safe preparation and feeding technique.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-79"
+  },
+  {
+   "type": "h4",
+   "page": 234,
+   "text": "Newborns in Humanitarian Emergencies or Displacement",
+   "id": "4.4-80"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "Priority: Support relactation or continued breastfeeding.",
+     "style": "disc"
+    },
+    {
+     "text": "Risk: Unsafe formula preparation due to lack of clean water.",
+     "style": "disc"
+    },
+    {
+     "text": "Humanitarian Guidelines: Only distribute formula when breastfeeding is not an option and safe preparation is ensured.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-81"
+  },
+  {
+   "type": "h3",
+   "page": 234,
+   "text": "4.4.11 Feeding Newborn with Metabolic Disease",
+   "id": "4.4-82"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "The primary rule when feeding a newborn with an inherited metabolic disease is to strictly follow a customized, disease-specific diet to prevent the accumulation of toxic metabolites while ensuring adequate growth",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-83"
+  },
+  {
+   "type": "h4",
+   "page": 234,
+   "text": "General Rules",
+   "id": "4.4-84"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "Identify exact metabolic defect (e.g. urea cycle defect, galactosemia, maple syrup urine disease)",
+     "style": "disc"
+    },
+    {
+     "text": "Human milk Feeding is not routine—diet must be highly specific",
+     "style": "disc"
+    },
+    {
+     "text": "Most metabolic diseases require restriction of offending substrate",
+     "style": "disc"
+    },
+    {
+     "text": "Early feeding is critical to prevent catabolism",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-85"
+  },
+  {
+   "type": "h4",
+   "page": 234,
+   "text": "Galactosemia",
+   "id": "4.4-86"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "Avoid lactose/galactose completely – stop human milk feeding altogether",
+     "style": "disc"
+    },
+    {
+     "text": "Use soy formula or elemental formula (e.g., Neocate)",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-87"
+  },
+  {
+   "type": "h4",
+   "page": 234,
+   "text": "Maple Syrup Urine Disease (MSUD)",
+   "id": "4.4-88"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "Restrict branched-chain amino acids (leucine, isoleucine, valine)",
+     "style": "disc"
+    },
+    {
+     "text": "Use special MSUD formula without BCAAs",
+     "style": "disc"
+    },
+    {
+     "text": "Emergency: IV glucose, insulin, sometimes dialysis",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-89"
+  },
+  {
+   "type": "h4",
+   "page": 234,
+   "text": "Urea Cycle Defects",
+   "id": "4.4-90"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "Protein restriction",
+     "style": "disc"
+    },
+    {
+     "text": "Use glucose and lipids for calories",
+     "style": "disc"
+    },
+    {
+     "text": "Special amino acid formulas with essential amino acids",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-91"
+  },
+  {
+   "type": "h4",
+   "page": 234,
+   "text": "Phenylketonuria (PKU)",
+   "id": "4.4-92"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "Restrict phenylalanine",
+     "style": "disc"
+    },
+    {
+     "text": "Use special PKU formula (low-Phe) and monitor blood levels regular",
+     "style": "disc"
+    },
+    {
+     "text": "In PKU, human milk feeding combined with phenylalanine‐free formula, led to adequate metabolic control, growth and neurodevelopment.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-93"
+  },
+  {
+   "type": "h4",
+   "page": 234,
+   "text": "Fatty Acid Oxidation Defects",
+   "id": "4.4-94"
+  },
+  {
+   "type": "ul",
+   "page": 234,
+   "items": [
+    {
+     "text": "Avoid fasting",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-95"
+  },
+  {
+   "type": "ul",
+   "page": 235,
+   "items": [
+    {
+     "text": "Feed frequently (2–3 hours)",
+     "style": "disc"
+    },
+    {
+     "text": "Provide high-carb, low-fat formula",
+     "style": "disc"
+    },
+    {
+     "text": "Emergency: IV dextrose",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-96"
+  },
+  {
+   "type": "h3",
+   "page": 235,
+   "text": "4.4.12 Monitoring nutritional intake",
+   "id": "4.4-97"
+  },
+  {
+   "type": "table",
+   "page": 235,
+   "header": [
+    [
+     "**Parameter**"
+    ],
+    [
+     "**Normal Expectation**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Weight loss**"
+     ],
+     [
+      "<10% in first 3–5 days"
+     ]
+    ],
+    [
+     [
+      "**Regain birth weight**"
+     ],
+     [
+      "By 10–14 days"
+     ]
+    ],
+    [
+     [
+      "**Urine output**"
+     ],
+     [
+      "≥6 wet diapers/day by day 4"
+     ]
+    ],
+    [
+     [
+      "**Stool frequency**"
+     ],
+     [
+      "Several/day in first week"
+     ]
+    ]
+   ],
+   "id": "4.4-98"
+  },
+  {
+   "type": "h4",
+   "page": 235,
+   "text": "Signs of Feeding Intolerance",
+   "id": "4.4-99"
+  },
+  {
+   "type": "ul",
+   "page": 235,
+   "items": [
+    {
+     "text": "Abdominal distension",
+     "style": "disc"
+    },
+    {
+     "text": "Vomiting/bile-stained aspirates",
+     "style": "disc"
+    },
+    {
+     "text": "Bloody stools",
+     "style": "disc"
+    },
+    {
+     "text": "Apnea or bradycardia during fee",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-100"
+  },
+  {
+   "type": "h4",
+   "page": 235,
+   "text": "Daily monitoring:",
+   "id": "4.4-101"
+  },
+  {
+   "type": "ul",
+   "page": 235,
+   "items": [
+    {
+     "text": "Weight gain (≥15 g/kg/day once full feeds reached)",
+     "style": "disc"
+    },
+    {
+     "text": "Gastric residuals",
+     "style": "disc"
+    },
+    {
+     "text": "Stooling pattern and abdominal exam",
+     "style": "disc"
+    },
+    {
+     "text": "Blood glucose (especially in LBW and VLBW)",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust based on tolerance, weight gain, and clinical stability",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-102"
+  },
+  {
+   "type": "h4",
+   "page": 235,
+   "text": "Nursing Documentation",
+   "id": "4.4-103"
+  },
+  {
+   "type": "ul",
+   "page": 235,
+   "items": [
+    {
+     "text": "Type of feed (breastfed/BMS)",
+     "style": "disc"
+    },
+    {
+     "text": "Volume of feed",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding method",
+     "style": "disc"
+    },
+    {
+     "text": "Baby’s tolerance",
+     "style": "disc"
+    },
+    {
+     "text": "Stool/urine output",
+     "style": "disc"
+    },
+    {
+     "text": "Weight tracking daily",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-104"
+  },
+  {
+   "type": "p",
+   "page": 236,
+   "text": "Feeding chart example (1500g infant)",
+   "id": "4.4-105"
+  },
+  {
+   "type": "table",
+   "page": 236,
+   "header": [
+    [
+     "**Time**"
+    ],
+    [
+     "**Feed type**"
+    ],
+    [
+     "**Volume**"
+    ],
+    [
+     "**Method**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**06:00**"
+     ],
+     [
+      "EBM"
+     ],
+     [
+      "15 mL"
+     ],
+     [
+      "NG tube"
+     ]
+    ],
+    [
+     [
+      "**09:00**"
+     ],
+     [
+      "EBM"
+     ],
+     [
+      "15 mL"
+     ],
+     [
+      "NG tube"
+     ]
+    ],
+    [
+     [
+      "**12:00**"
+     ],
+     [
+      "EBM"
+     ],
+     [
+      "15 mL"
+     ],
+     [
+      "NG tube"
+     ]
+    ],
+    [
+     [
+      "**15:00**"
+     ],
+     [
+      "EBM"
+     ],
+     [
+      "15 mL"
+     ],
+     [
+      "NG tube"
+     ]
+    ],
+    [
+     [
+      "EBM = expressed"
+     ],
+     [
+      "breast milk; NG = nasogastric"
+     ],
+     [],
+     []
+    ]
+   ],
+   "id": "4.4-106"
+  },
+  {
+   "type": "h4",
+   "page": 236,
+   "text": "Discharge Planning",
+   "id": "4.4-107"
+  },
+  {
+   "type": "ul",
+   "page": 236,
+   "items": [
+    {
+     "text": "Encourage exclusive breastfeeding if possible",
+     "style": "disc"
+    },
+    {
+     "text": "Teach safe preparation of BMS if needed at home",
+     "style": "disc"
+    },
+    {
+     "text": "Follow-up in lactation clinic within 3–5 days post-discharge",
+     "style": "disc"
+    },
+    {
+     "text": "Provide mother with written instructions and emergency contacts",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-108"
+  },
+  {
+   "type": "h4",
+   "page": 237,
+   "text": "References",
+   "id": "4.4-109"
+  },
+  {
+   "type": "ul",
+   "page": 237,
+   "items": [
+    {
+     "text": "Astuti DD, Rustina Y, Wanda D. Oral feeding skills in premature infants: A concept analysis. Belitung Nursing Journal. 2022;8(4):280–286. doi: 10.33546/bnj.2107",
+     "style": "disc"
+    },
+    {
+     "text": "de Havilland A, Hariharan G. Is enteral feeding safe during therapeutic hypothermia in neonates with hypoxic-ischaemic encephalopathy? Acta Paediatrica. 2022;111:194– 195. doi: 10.1111/apa.16060",
+     "style": "disc"
+    },
+    {
+     "text": "Dutta S, Singh B, Chessell L, Wilson J, Janes M, McDonald K, Shahid S, Gardner VA, Hjartarson A, Purcha M, Watson J, de Boer C, Gaal B, Fusch C. Guidelines for feeding very low birth weight infants. Nutrients. 2015;7(1):423–442. doi: 10.3390/nu7010423",
+     "style": "disc"
+    },
+    {
+     "text": "Flordelís Lasierra JL, Pérez-Vela JL, Montejo González JC. Enteral nutrition in the hemodynamically unstable critically ill patient (Nutrición enteral en el paciente crítico con inestabilidad hemodinámica). Medicina Intensiva. 2015;39:40–48. doi: 10.1016/j.medin.2014.04.002",
+     "style": "disc"
+    },
+    {
+     "text": "Ilgaz F, Höller A, Marsaux C, Banta-Wright S, Coşkun T, Dingess KA, Jörg-Streller M, Newby C, Singh R, Stahl B, Szwec C, van Wegberg A, Woestenenk W, MacDonald A, Karall D. Human Milk Feeding in Inherited Metabolic Disorders: A Systematic Review of Growth, Metabolic Control, and Neurodevelopment Outcomes. Journal of Inherited Metabolic Disease. 2025;48(2):e70001. doi: 10.1002/jimd.70001.",
+     "style": "disc"
+    },
+    {
+     "text": "Jung S, Raman I, Hughes, Joshi R., A Post-Extubation Early Feeding Protocol (PEEF) in a Tertiary Paediatric Intensive Care Unit: A Quality Improvement Initiative. Journal of Paediatrics and Child Health. 2026;62(2): 194=201. doi: 101111/jpc.70251",
+     "style": "disc"
+    },
+    {
+     "text": "Lau C, Smith EO, Schanler RJ. Coordination of suck-swallow and swallow respiration in preterm infants. Acta Paediatrica. 2003;92(6):721–727.",
+     "style": "disc"
+    },
+    {
+     "text": "Lembo C, El-Khuffash A, Fusch C. Iacobelli S, Lapillonne A; ESPR Nutrition council members. Nutrition of the preterm infant with persistent ductus arteriosus: existing evidence and practical implications. Pediatric Research, 10 Aug 2023. doi: 10.1038/s41390-023-02754-4",
+     "style": "disc"
+    },
+    {
+     "text": "Lima G, Morton SU, Hair AB, Good M, Weems M, Crocker CE, Denning P, Yazawa E, Pavlek L, Pallotto E, Staines L, Cortezzo D, Lakshminrusimha S, Ibrahim J, Levy PT. Safety of enteral nutrition practices in neonates with umbilical arterial catheters in situ: current evidence to guide clinical practice. Journal of Perinatol. 2026;46(3):485– 490. doi: 10.1038/s41372-025-02509-5",
+     "style": "disc"
+    },
+    {
+     "text": "Martini S, Aceti A, Galletti S, Beghetti I, Faldella G, Corvaglia L. To Feed or Not to Feed: A Critical Overview of Enteral Feeding Management and Gastrointestinal Complications in Preterm Neonates with a Patent Ductus Arteriosus. Nutrients. 2019;12(1):83. doi: 10.3390/nu12010083",
+     "style": "disc"
+    },
+    {
+     "text": "McCain GC. An evidence-based guideline for introducing oral feeding to healthy preterm infants. Neonatal Network. 2003;22(5):45–50. doi: 10.1891/0730- 0832.22.5.45",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-110"
+  },
+  {
+   "type": "table",
+   "page": 238,
+   "header": [
+    [
+     "Meek JY, Noble L; Section on Breastfeeding. Policy Statement: Breastfeeding and the"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Use of Human Milk. Pediatrics. 2022;150(1):e2022057988. doi: 10.1542/peds.2022-"
+     ]
+    ],
+    [
+     [
+      "057988"
+     ]
+    ]
+   ],
+   "id": "4.4-111"
+  },
+  {
+   "type": "p",
+   "page": 238,
+   "text": "•",
+   "id": "4.4-112"
+  },
+  {
+   "type": "ul",
+   "page": 238,
+   "items": [
+    {
+     "text": "Nabialek T, Tume LN, Cercueil E, Morice C, Bouvet L, Baudin F, Valla FV. Planned Peri-Extubation Fasting in Critically Ill Children: An International Survey of Practice. Frontiers in Pediatrics. 2022;10:905058. doi: 10.3389/ fped.2022.905058",
+     "style": "disc"
+    },
+    {
+     "text": "Oddie SJ, Young L, McGuire W. Slow advancement of enteral feed volumes to prevent necrotising enterocolitis in very low birth weight infants. Cochrane Database of Systematic Reviews. 2021;(8):CD001241. doi: 10.1002/14651858.CD001241.pub8",
+     "style": "disc"
+    },
+    {
+     "text": "Ortigoza EB. Feeding intolerance. Early Human Development. 2022;171:105601. doi: 10.1016/j.earlhumdev.2022.105601",
+     "style": "disc"
+    },
+    {
+     "text": "Salas AA, Travers CP. The practice of enteral nutrition: Clinical evidence for feeding protocols. Clinics in Perinatology. 2023;50(6):607–623. doi: 10.1016/j.clp.2023.04.005",
+     "style": "disc"
+    },
+    {
+     "text": "SIFT Investigators Group. The speed of increasing milk feeds: a randomised controlled trial. BMC Pediatrics. 2017;17(1):39. doi: doi: 10.1186/s12887-017-0794-z",
+     "style": "disc"
+    },
+    {
+     "text": "Snyder R, Herdt A, Mejias-Cepeda N, Ladino, J., Crowley, K., & Levy, P. Early Provision of Oropharyngeal Colostrum Leads to Sustained Breast Milk Feedings in Preterm Infants. Pediatrics & Neonatology. 2017;58(6), 534–540. doi: 10.1016/j.pedneo.2017.04.003",
+     "style": "disc"
+    },
+    {
+     "text": "Thoyre SM, Shaker CS, Pridham KF. The early feeding skills assessment for preterm infants. Neonatal Network. 2005;24(3):7–16. doi: 10.1891/0730-0832.24.3.7",
+     "style": "disc"
+    },
+    {
+     "text": "Van Rooyen E. (compiler). Feeding preterm and low-birthweight newborns: a one-stop resource document for developing country-specific implementation guidelines, protocols, standard operating procedures and job aids (version 1.2). UNICEF & University of Pretoria, August 2023. Available from: https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10- 23.zp243054.pdf?VersionId=Z8dr23D74k__u_kS1qNgjzifSLAXiob_",
+     "style": "disc"
+    }
+   ],
+   "id": "4.4-113"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

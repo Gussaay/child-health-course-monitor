@@ -1,0 +1,994 @@
+{
+ "id": "2.7",
+ "title": "2.7 Transient Tachypnea of Newborn",
+ "pages": [
+  96,
+  103
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 96,
+   "text": "2.7 Transient Tachypnea of Newborn",
+   "id": "2.7-1"
+  },
+  {
+   "type": "h3",
+   "page": 96,
+   "text": "2.7.1 Purpose",
+   "id": "2.7-2"
+  },
+  {
+   "type": "ul",
+   "page": 96,
+   "items": [
+    {
+     "text": "Standardize the diagnosis and management of TTN across Sudanese hospitals.",
+     "style": "dash"
+    },
+    {
+     "text": "Ensure optimal utilization of limited resources while maintaining patient safety.",
+     "style": "dash"
+    },
+    {
+     "text": "Reduce unnecessary investigations, antibiotic use, and NICU admissions.",
+     "style": "dash"
+    },
+    {
+     "text": "Enable early identification and escalation of high-risk cases.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-3"
+  },
+  {
+   "type": "h3",
+   "page": 96,
+   "text": "2.7.2 Scope",
+   "id": "2.7-4"
+  },
+  {
+   "type": "ul",
+   "page": 96,
+   "items": [
+    {
+     "text": "Applies to all healthcare facilities providing newborn care (national, state, rural, and teaching hospitals).",
+     "style": "dash"
+    },
+    {
+     "text": "Applies to doctors, nurses, midwives, and allied health staff involved in newborn care.",
+     "style": "dash"
+    },
+    {
+     "text": "Covers newborns ≥34 weeks gestation with signs of respiratory distress suspected to be TTN.",
+     "style": "dash"
+    },
+    {
+     "text": "Does not cover preterm infants <34 weeks; separate preterm respiratory care management guidelines should be applied.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-5"
+  },
+  {
+   "type": "h3",
+   "page": 96,
+   "text": "2.7.3 Definitions",
+   "id": "2.7-6"
+  },
+  {
+   "type": "ul",
+   "page": 96,
+   "items": [
+    {
+     "text": "**Transient Tachypnea of the Newborn (TTN):** A self-limited respiratory condition caused by delayed fetal lung fluid clearance presenting as tachypnea soon after birth.",
+     "style": "circle"
+    },
+    {
+     "text": "**Mild Respiratory Distress:** RR 60–80/min, mild retractions, SpO₂ ≥92% on room air.",
+     "style": "circle"
+    },
+    {
+     "text": "**Moderate Distress:** RR >80/min, need for oxygen, feeding difficulty.",
+     "style": "circle"
+    },
+    {
+     "text": "**Severe Distress:** Need for FiO₂ >40%, apnea, poor perfusion, cyanosis.",
+     "style": "circle"
+    }
+   ],
+   "id": "2.7-7"
+  },
+  {
+   "type": "h3",
+   "page": 97,
+   "text": "2.7.4 Responsibilities",
+   "id": "2.7-8"
+  },
+  {
+   "type": "h4",
+   "page": 97,
+   "text": "Physicians",
+   "id": "2.7-9"
+  },
+  {
+   "type": "ul",
+   "page": 97,
+   "items": [
+    {
+     "text": "Perform initial assessment and classify severity by senior physician.",
+     "style": "dash"
+    },
+    {
+     "text": "Minimize unnecessary investigations.",
+     "style": "dash"
+    },
+    {
+     "text": "Initiate oxygen or CPAP if indicated and escalate when red flags appear.",
+     "style": "dash"
+    },
+    {
+     "text": "Counsel parents and document clinical decisions.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-10"
+  },
+  {
+   "type": "h4",
+   "page": 97,
+   "text": "Nurses / Midwives",
+   "id": "2.7-11"
+  },
+  {
+   "type": "ul",
+   "page": 97,
+   "items": [
+    {
+     "text": "Continuous monitoring (RR, HR, SpO₂, temperature).",
+     "style": "dash"
+    },
+    {
+     "text": "Provide thermoneutral care and minimal handling.",
+     "style": "dash"
+    },
+    {
+     "text": "Identify danger signs and report promptly.",
+     "style": "dash"
+    },
+    {
+     "text": "Ensure safe feeding practices (NG feeding when RR >70).",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-12"
+  },
+  {
+   "type": "h4",
+   "page": 97,
+   "text": "Facility Administration",
+   "id": "2.7-13"
+  },
+  {
+   "type": "ul",
+   "page": 97,
+   "items": [
+    {
+     "text": "Ensure availability of basic newborn oxygen supply.",
+     "style": "dash"
+    },
+    {
+     "text": "Provide simple CPAP systems where feasible (bubble CPAP preferred).",
+     "style": "dash"
+    },
+    {
+     "text": "Support staff training in TTN protocol.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-14"
+  },
+  {
+   "type": "h3",
+   "page": 97,
+   "text": "2.7.5 Risk Factors (for quick identification)",
+   "id": "2.7-15"
+  },
+  {
+   "type": "ul",
+   "page": 97,
+   "items": [
+    {
+     "text": "Caesarean section without labor.",
+     "style": "dash"
+    },
+    {
+     "text": "Maternal diabetes or asthma.",
+     "style": "dash"
+    },
+    {
+     "text": "Late preterm (34–36+6 weeks).",
+     "style": "dash"
+    },
+    {
+     "text": "Male infant.",
+     "style": "dash"
+    },
+    {
+     "text": "Precipitous delivery",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-16"
+  },
+  {
+   "type": "h3",
+   "page": 97,
+   "text": "2.7.6 Clinical Features",
+   "id": "2.7-17"
+  },
+  {
+   "type": "ul",
+   "page": 97,
+   "items": [
+    {
+     "text": "RR >60/min (often 80–100/min).",
+     "style": "dash"
+    },
+    {
+     "text": "Mild retractions; minimal nasal flaring.",
+     "style": "dash"
+    },
+    {
+     "text": "Good perfusion, normal tone.",
+     "style": "dash"
+    },
+    {
+     "text": "Symptoms begin within minutes to 2 hours and improve within 24–72 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "Oxygen requirement usually <40%",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-18"
+  },
+  {
+   "type": "h3",
+   "page": 98,
+   "text": "2.7.7 Minimum Evaluation (Resource-Limited Setting)",
+   "id": "2.7-19"
+  },
+  {
+   "type": "h4",
+   "page": 98,
+   "text": "When NO investigations are required",
+   "id": "2.7-20"
+  },
+  {
+   "type": "ul",
+   "page": 98,
+   "items": [
+    {
+     "text": "Classic TTN features present.",
+     "style": "dash"
+    },
+    {
+     "text": "Mild distress and stable SpO₂.",
+     "style": "dash"
+    },
+    {
+     "text": "No maternal infection risk factors.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-21"
+  },
+  {
+   "type": "h4",
+   "page": 98,
+   "text": "When BASIC investigations are needed",
+   "id": "2.7-22"
+  },
+  {
+   "type": "ul",
+   "page": 98,
+   "items": [
+    {
+     "text": "Symptoms persist >6–12 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "FiO₂ >40%.",
+     "style": "dash"
+    },
+    {
+     "text": "Suspected sepsis or pneumonia.",
+     "style": "dash"
+    },
+    {
+     "text": "Recurrent desaturation or diagnostic uncertainty.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-23"
+  },
+  {
+   "type": "h4",
+   "page": 98,
+   "text": "Basic Investigations (only when indicated):",
+   "id": "2.7-24"
+  },
+  {
+   "type": "ul",
+   "page": 98,
+   "items": [
+    {
+     "text": "CBC ± CRP (single sample; avoid repetition).",
+     "style": "dash"
+    },
+    {
+     "text": "CXR (one film only, if needed).",
+     "style": "dash"
+    },
+    {
+     "text": "Random glucose if poor feeding or distress.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-25"
+  },
+  {
+   "type": "h3",
+   "page": 98,
+   "text": "2.7.8 Management Procedure",
+   "id": "2.7-26"
+  },
+  {
+   "type": "h4",
+   "page": 98,
+   "text": "Environmental & Supportive Care",
+   "id": "2.7-27"
+  },
+  {
+   "type": "ul",
+   "page": 98,
+   "items": [
+    {
+     "text": "Maintain thermoneutral environment.",
+     "style": "dash"
+    },
+    {
+     "text": "Minimize handling; cluster care.",
+     "style": "dash"
+    },
+    {
+     "text": "Encourage skin-to-skin if infant is stable.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-28"
+  },
+  {
+   "type": "h4",
+   "page": 98,
+   "text": "Oxygen Therapy",
+   "id": "2.7-29"
+  },
+  {
+   "type": "ul",
+   "page": 98,
+   "items": [
+    {
+     "text": "Start only if SpO₂ <92%.",
+     "style": "dash"
+    },
+    {
+     "text": "Use nasal cannula as first option (1-2 L/min).",
+     "style": "dash"
+    },
+    {
+     "text": "Target SpO₂ 92–95%.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-30"
+  },
+  {
+   "type": "h4",
+   "page": 98,
+   "text": "Escalation to CPAP Indications:",
+   "id": "2.7-31"
+  },
+  {
+   "type": "ul",
+   "page": 98,
+   "items": [
+    {
+     "text": "RR >80/min",
+     "style": "dash"
+    },
+    {
+     "text": "FiO₂ >40%",
+     "style": "dash"
+    },
+    {
+     "text": "Moderate-to-severe retractions.",
+     "style": "dash"
+    },
+    {
+     "text": "Unsafe feeding",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-32"
+  },
+  {
+   "type": "p",
+   "page": 98,
+   "text": "Start CPAP at **5–6 cmH₂O**. If CPAP unavailable:",
+   "id": "2.7-33"
+  },
+  {
+   "type": "ul",
+   "page": 98,
+   "items": [
+    {
+     "text": "Optimize nasal oxygen",
+     "style": "dash"
+    },
+    {
+     "text": "Prone/side positioning.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-34"
+  },
+  {
+   "type": "h4",
+   "page": 99,
+   "text": "Feeding Management",
+   "id": "2.7-35"
+  },
+  {
+   "type": "ul",
+   "page": 99,
+   "items": [
+    {
+     "text": "If RR >70/min, then you have to stop oral feeding.",
+     "style": "dash"
+    },
+    {
+     "text": "Provide NG/OG feeding or IV fluids (60–80 mL/kg/day).",
+     "style": "dash"
+    },
+    {
+     "text": "Introduce oral feeding when RR <70/min and effort improve.",
+     "style": "dash"
+    },
+    {
+     "text": "Prefer exclusive breast milk.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-36"
+  },
+  {
+   "type": "h4",
+   "page": 99,
+   "text": "Fluid Management",
+   "id": "2.7-37"
+  },
+  {
+   "type": "ul",
+   "page": 99,
+   "items": [
+    {
+     "text": "Avoid fluid overload.",
+     "style": "dash"
+    },
+    {
+     "text": "Adjust fluids based on hydration status and feeding capability.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-38"
+  },
+  {
+   "type": "h4",
+   "page": 99,
+   "text": "Antibiotic Policy",
+   "id": "2.7-39"
+  },
+  {
+   "type": "ul",
+   "page": 99,
+   "items": [
+    {
+     "text": "Do NOT start antibiotics for classic TTN.",
+     "style": "dash"
+    },
+    {
+     "text": "Start antibiotics **ONLY** if:",
+     "style": "dash",
+     "items": [
+      {
+       "text": "Maternal sepsis risk",
+       "style": "dash"
+      },
+      {
+       "text": "Poor perfusion / lethargy",
+       "style": "dash"
+      },
+      {
+       "text": "Abnormal CXR that is not consist with classical radiological features of TTN.",
+       "style": "dash"
+      },
+      {
+       "text": "Raised inflammatory markers.",
+       "style": "dash"
+      }
+     ]
+    }
+   ],
+   "id": "2.7-40"
+  },
+  {
+   "type": "h3",
+   "page": 99,
+   "text": "2.7.9 Criteria for Admission to NICU",
+   "id": "2.7-41"
+  },
+  {
+   "type": "ul",
+   "page": 99,
+   "items": [
+    {
+     "text": "FiO₂ >40%.",
+     "style": "dash"
+    },
+    {
+     "text": "Severe distress or apnea.",
+     "style": "dash"
+    },
+    {
+     "text": "Need for CPAP.",
+     "style": "dash"
+    },
+    {
+     "text": "Inability to feed safely after 4 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "Uncertain diagnosis or red flags present.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-42"
+  },
+  {
+   "type": "h3",
+   "page": 99,
+   "text": "2.7.10 Red Flags (Require Immediate Reassessment and Escalation)",
+   "id": "2.7-43"
+  },
+  {
+   "type": "ul",
+   "page": 99,
+   "items": [
+    {
+     "text": "Respiratory Distress worsening after 6–12 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "FiO₂ >40% despite oxygen therapy.",
+     "style": "dash"
+    },
+    {
+     "text": "Cyanosis, apnea, or poor perfusion.",
+     "style": "dash"
+    },
+    {
+     "text": "Persistent RR >80/min.",
+     "style": "dash"
+    },
+    {
+     "text": "Altered mental status (lethargy, poor tone).",
+     "style": "dash"
+    },
+    {
+     "text": "Symptoms lasting >72 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "Suspicion of congenital heart disease or pneumonia.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-44"
+  },
+  {
+   "type": "h3",
+   "page": 100,
+   "text": "2.7.11 Discharge Criteria",
+   "id": "2.7-45"
+  },
+  {
+   "type": "ul",
+   "page": 100,
+   "items": [
+    {
+     "text": "RR <60/min for 12 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "SpO₂ stable in room air for 12 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "Feeding well orally without any associated sign of respiratory distress or significant drop in oxygen saturation.",
+     "style": "dash"
+    },
+    {
+     "text": "No red flags or pending investigations.",
+     "style": "dash"
+    },
+    {
+     "text": "Parents receive discharge counselling.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-46"
+  },
+  {
+   "type": "h3",
+   "page": 100,
+   "text": "2.7.12 Parent Counselling",
+   "id": "2.7-47"
+  },
+  {
+   "type": "ul",
+   "page": 100,
+   "items": [
+    {
+     "text": "TTN is temporary and resolves within 1–3 days, however if the condition worse then clinical sepsis will be considered, and your baby will receive intravenously antibiotics for a total of 5 days minimum.",
+     "style": "dash"
+    },
+    {
+     "text": "Not caused by maternal actions.",
+     "style": "dash"
+    },
+    {
+     "text": "Feeding may be delayed temporarily for safety.",
+     "style": "dash"
+    },
+    {
+     "text": "Return immediately to hospital if:",
+     "style": "dash",
+     "items": [
+      {
+       "text": "Fast breathing",
+       "style": "dash"
+      },
+      {
+       "text": "Poor sucking.",
+       "style": "dash"
+      },
+      {
+       "text": "Fever",
+       "style": "dash"
+      },
+      {
+       "text": "Blue lips",
+       "style": "dash"
+      },
+      {
+       "text": "Lethargy",
+       "style": "dash"
+      }
+     ]
+    }
+   ],
+   "id": "2.7-48"
+  },
+  {
+   "type": "h3",
+   "page": 101,
+   "text": "2.7.13 Management Algorithm (Annex 1 Text Flowchart)",
+   "id": "2.7-49"
+  },
+  {
+   "type": "p",
+   "page": 101,
+   "text": "Newborn ≥34 weeks + Tachypnea",
+   "id": "2.7-50"
+  },
+  {
+   "type": "p",
+   "page": 101,
+   "text": "Assess severity",
+   "id": "2.7-51"
+  },
+  {
+   "type": "p",
+   "page": 101,
+   "text": "Observation If SpO₂ ≥92% and mild distress and tachypnea",
+   "id": "2.7-52"
+  },
+  {
+   "type": "ul",
+   "page": 101,
+   "items": [
+    {
+     "text": "Warmth, minimal handling",
+     "style": "dash"
+    },
+    {
+     "text": "NO labs, NO antibiotics",
+     "style": "dash"
+    },
+    {
+     "text": "Reassess hourly for the next 4 hours in Nursery, if not improving then admit to NICU.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-53"
+  },
+  {
+   "type": "p",
+   "page": 101,
+   "text": "If SpO₂ <92% or moderate distress",
+   "id": "2.7-54"
+  },
+  {
+   "type": "p",
+   "page": 101,
+   "text": "Oxygen Pathway",
+   "id": "2.7-55"
+  },
+  {
+   "type": "ul",
+   "page": 101,
+   "items": [
+    {
+     "text": "Start nasal oxygen/ Oxygen Box.",
+     "style": "dash"
+    },
+    {
+     "text": "If RR >70 → NG/OG feeding or intravenouse fluids.",
+     "style": "dash"
+    },
+    {
+     "text": "Investigations only if symptoms persist or sepsis suspected.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-56"
+  },
+  {
+   "type": "p",
+   "page": 101,
+   "text": "CPAP Pathway If FiO₂ >40% OR RR >80 OR unsafe feeding",
+   "id": "2.7-57"
+  },
+  {
+   "type": "ul",
+   "page": 101,
+   "items": [
+    {
+     "text": "CPAP 5–6 cmH₂O if available.",
+     "style": "disc"
+    },
+    {
+     "text": "If unavailable → optimize nasal O₂ and prone positioning.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-58"
+  },
+  {
+   "type": "p",
+   "page": 101,
+   "text": "Assessment",
+   "id": "2.7-59"
+  },
+  {
+   "type": "ul",
+   "page": 101,
+   "items": [
+    {
+     "text": "→ Improving → Continue current treatment.",
+     "style": "dash"
+    },
+    {
+     "text": "→ Not improving → CXR, CBC/CRP, evaluate for sepsis And rule out congenital heart diseases (CHD).",
+     "style": "dash"
+    },
+    {
+     "text": "Recovery will be in 24 to 72 hours in classic TTN.",
+     "style": "dash"
+    }
+   ],
+   "id": "2.7-60"
+  },
+  {
+   "type": "h4",
+   "page": 102,
+   "text": "2.7.14 TTN – Quick Guide for Sudanese Health Facilities",
+   "id": "2.7-61"
+  },
+  {
+   "type": "p",
+   "page": 102,
+   "text": "**Diagnosis:** RR >60/min, mild retractions, onset early, resolves in 1–3 days.",
+   "id": "2.7-62"
+  },
+  {
+   "type": "h4",
+   "page": 102,
+   "text": "Do NOT investigate or give antibiotics for classic TTN.",
+   "id": "2.7-63"
+  },
+  {
+   "type": "h4",
+   "page": 102,
+   "text": "Management",
+   "id": "2.7-64"
+  },
+  {
+   "type": "ul",
+   "page": 102,
+   "items": [
+    {
+     "text": "Oxygen ONLY if SpO₂ <92%.",
+     "style": "disc"
+    },
+    {
+     "text": "Nasal cannula first; CPAP only if FiO₂ >40% or RR >80.",
+     "style": "disc"
+    },
+    {
+     "text": "If RR >70 → NG/OG feeds or IV fluids (60–80 mL/kg/day).",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid fluid overload.",
+     "style": "disc"
+    },
+    {
+     "text": "Minimize handling; keep baby warm.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.7-65"
+  },
+  {
+   "type": "h4",
+   "page": 102,
+   "text": "Red Flags",
+   "id": "2.7-66"
+  },
+  {
+   "type": "ul",
+   "page": 102,
+   "items": [
+    {
+     "text": "FiO₂ >40%",
+     "style": "disc"
+    },
+    {
+     "text": "Apnea/cyanosis",
+     "style": "disc"
+    },
+    {
+     "text": "Worsening after 6–12 hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Symptoms >72 hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Suspected sepsis or CHD",
+     "style": "disc"
+    }
+   ],
+   "id": "2.7-67"
+  },
+  {
+   "type": "h4",
+   "page": 102,
+   "text": "Discharge",
+   "id": "2.7-68"
+  },
+  {
+   "type": "ul",
+   "page": 102,
+   "items": [
+    {
+     "text": "RR <60/min",
+     "style": "disc"
+    },
+    {
+     "text": "Stable in room air",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding well",
+     "style": "disc"
+    },
+    {
+     "text": "No red flags",
+     "style": "disc"
+    }
+   ],
+   "id": "2.7-69"
+  },
+  {
+   "type": "p",
+   "page": 103,
+   "text": "**Updated Scientific References (Up to 2024)** Annex 3)",
+   "id": "2.7-70"
+  },
+  {
+   "type": "ul",
+   "page": 103,
+   "items": [
+    {
+     "text": "Guglani L, Lakshminrusimha S. Transient tachypnea of the newborn. Pediatr Rev. 2020;41(6):297–308.",
+     "style": "disc"
+    },
+    {
+     "text": "Bates SE, et al. Respiratory disorders in the newborn. NeoReviews. 2021;22(1): e1– e15.",
+     "style": "disc"
+    },
+    {
+     "text": "Hermansen CL, Lorah KN. Respiratory distress in the newborn. Am Fam Physician. 2021;103(4):217–224.",
+     "style": "disc"
+    },
+    {
+     "text": "Gleason CA, Juul SE, editors. Avery’s Diseases of the Newborn. 11th ed. Philadelphia: Elsevier; 2023.",
+     "style": "disc"
+    },
+    {
+     "text": "Eichenwald EC, Hansen AR, Martin CR, Stark AR, editors. Manual of Neonatal Care. 8th ed. Philadelphia: Wolters Kluwer; 2022.",
+     "style": "disc"
+    },
+    {
+     "text": "Koyama N, et al. Predictive factors and clinical course of transient tachypnea of the newborn: a contemporary analysis. J Perinatol. 2022;42(5):620–627.",
+     "style": "disc"
+    },
+    {
+     "text": "Sweet DG, et al. European Consensus Guidelines on the management of respiratory distress syndrome – 2023 update. Neonatology. 2023;120(4):401– 423.",
+     "style": "disc"
+    },
+    {
+     "text": "Rojas-Reyes MX, et al. Supportive interventions for the management of transient tachypnea of the newborn. Cochrane Database System Rev. 2021;5:CD003214.",
+     "style": "disc"
+    },
+    {
+     "text": "Malakian A, et al. High-flow nasal cannula versus CPAP in transient tachypnea of the newborn in resource-limited settings. BMC Pediatr. 2020; 20:320.",
+     "style": "disc"
+    },
+    {
+     "text": "Jain L. Physiology of fetal lung fluid clearance and neonatal adaptation. Clin Perinatol. 2019;46(3):439–451.",
+     "style": "disc"
+    },
+    {
+     "text": "Barber CA, et al. Reducing unnecessary investigations in transient tachypnea of the newborn. Pediatrics. 2020;145(2): e20193142.",
+     "style": "disc"
+    },
+    {
+     "text": "van Veenendaal NR, et al. Parent involvement and minimal handling in neonatal respiratory illness. Lancet Child Adolesc Health. 2021;5(5):360– 368.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.7-71"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

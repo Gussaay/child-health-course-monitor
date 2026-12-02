@@ -1,0 +1,536 @@
+{
+ "id": "2.13",
+ "title": "2.13 Bronchopulmonary dysplasia (BPD)",
+ "pages": [
+  155,
+  160
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 155,
+   "text": "2.13 Bronchopulmonary dysplasia (BPD)",
+   "id": "2.13-1"
+  },
+  {
+   "type": "h4",
+   "page": 155,
+   "text": "Introduction:",
+   "id": "2.13-2"
+  },
+  {
+   "type": "ul",
+   "page": 155,
+   "items": [
+    {
+     "text": "BPD is the most common long-term respiratory morbidity of infants born prematurely.",
+     "style": "disc"
+    },
+    {
+     "text": "When first described, BPD was thought to be due to direct consequence of lung injury from mechanical ventilation and exposure to high concentration of oxygen. However; recent evidence suggests that BPD of today may be the result of altered lung development and altered alveolarization.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-3"
+  },
+  {
+   "type": "h3",
+   "page": 155,
+   "text": "2.13.1 Definition:",
+   "id": "2.13-4"
+  },
+  {
+   "type": "ul",
+   "page": 155,
+   "items": [
+    {
+     "text": "The term BPD was first coined by Northway in 1967 who described small group of modestly preterm infants who had clinical and radiologic features after mechanical ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "Nowadays the term “New BPD “has been adopted by neonatal bodies as it reflects the increasing survival of extremely preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "The current accepted definition of BPD is an infant 32 weeks gestation or less with persistent radiographic findings of parenchymal lung disease who requires respiratory support at 36-week postmenstrual age ( PMA) to maintain arterial oxygen saturation ( SaO2) of 90 -95%. BPD here is graded from 1 – 3 where",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Grade 1 requires oxygen with nasal cannula (NC) flow of 2 LPM or less.",
+       "style": "circle"
+      },
+      {
+       "text": "Grade 2: requires NC flow of more than 2 LPM, CPAP or NIV.",
+       "style": "circle"
+      },
+      {
+       "text": "Grade 3: requires invasive mechanical ventilation.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.13-5"
+  },
+  {
+   "type": "h3",
+   "page": 155,
+   "text": "2.13.2 Pathogenesis and Aetiology: Prematurity is associated with:",
+   "id": "2.13-6"
+  },
+  {
+   "type": "ul",
+   "page": 155,
+   "items": [
+    {
+     "text": "Lung underdevelopment and surfactant deficiency",
+     "style": "disc"
+    },
+    {
+     "text": "Deficiency of antioxidants and protease inhibitors",
+     "style": "disc"
+    },
+    {
+     "text": "Reduced alveoli and development of lung capillary bed particularly in babies born at 24 – 28 weeks gestation",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-7"
+  },
+  {
+   "type": "p",
+   "page": 155,
+   "text": "As a consequence of these deficiencies the **NEW BPD is associated with:**",
+   "id": "2.13-8"
+  },
+  {
+   "type": "ul",
+   "page": 155,
+   "items": [
+    {
+     "text": "Arrest of lung organogenesis",
+     "style": "disc"
+    },
+    {
+     "text": "Abnormal alveolar septation",
+     "style": "disc"
+    },
+    {
+     "text": "Immature development of vascular bed in distal lung",
+     "style": "disc"
+    },
+    {
+     "text": "Lack of biochemical protectants",
+     "style": "disc"
+    },
+    {
+     "text": "Mechanical stress caused by mechanical ventilation & supplemental oxygen",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-9"
+  },
+  {
+   "type": "p",
+   "page": 155,
+   "text": "**Net Result:** Fibroproliferative response with classical histopathological changes.",
+   "id": "2.13-10"
+  },
+  {
+   "type": "h3",
+   "page": 156,
+   "text": "2.13.3 Incidence and Prevalence:",
+   "id": "2.13-11"
+  },
+  {
+   "type": "ul",
+   "page": 156,
+   "items": [
+    {
+     "text": "BPD has an average incidence of 29%",
+     "style": "disc"
+    },
+    {
+     "text": "Individual centers have variable range of 13.4 – 66% incidence for infants born before 29 weeks of gestation",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-12"
+  },
+  {
+   "type": "h3",
+   "page": 156,
+   "text": "2.13.4 Perinatal Risk Factors:",
+   "id": "2.13-13"
+  },
+  {
+   "type": "ul",
+   "page": 156,
+   "items": [
+    {
+     "text": "Fetal growth restriction",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal malnutrition",
+     "style": "disc"
+    },
+    {
+     "text": "Smoking – intrauterine tobacco exposure",
+     "style": "disc"
+    },
+    {
+     "text": "Male sex",
+     "style": "disc"
+    },
+    {
+     "text": "Family history of asthma",
+     "style": "disc"
+    },
+    {
+     "text": "Chorioamnionitis leading to preterm birth",
+     "style": "disc"
+    },
+    {
+     "text": "Low Apgar Score and perinatal depression",
+     "style": "disc"
+    },
+    {
+     "text": "Failure to receive antenatal steroids",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-14"
+  },
+  {
+   "type": "h3",
+   "page": 156,
+   "text": "2.13.5 Clinical Presentation:",
+   "id": "2.13-15"
+  },
+  {
+   "type": "ul",
+   "page": 156,
+   "items": [
+    {
+     "text": "Very preterm baby with possible maternal history of chorioamnionitis, preterm labor, preterm rupture of membranes or need for emergency delivery because of other maternal complications – preeclampsia",
+     "style": "disc"
+    },
+    {
+     "text": "History of RDS with the need for high level of respiratory support from birth including CPAP and mechanical ventilation",
+     "style": "disc"
+    },
+    {
+     "text": "Increasing requirements for oxygen and ventilatory support in the first two weeks of life with presence of tachypnea, tachycardia, increased work of breathing, frequent desaturations and significant weight loss",
+     "style": "disc"
+    },
+    {
+     "text": "Baby continuing to require oxygen supplementation and ventilatory support to maintain adequate ventilation and oxygenation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-16"
+  },
+  {
+   "type": "h4",
+   "page": 156,
+   "text": "Early Diagnostic Consideration:",
+   "id": "2.13-17"
+  },
+  {
+   "type": "ul",
+   "page": 156,
+   "items": [
+    {
+     "text": "Early diagnosis of BPD in a preterm infant who continues to require ventilatory support after 1- 2 weeks is VITAL.",
+     "style": "disc"
+    },
+    {
+     "text": "This early approach will help to start treatment and preventive measures to prevent complications.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-18"
+  },
+  {
+   "type": "h3",
+   "page": 157,
+   "text": "2.13.6 Evidence-Based Management:",
+   "id": "2.13-19"
+  },
+  {
+   "type": "p",
+   "page": 157,
+   "text": "The management of BPD has seen different approaches in different centers. Many medications have been used empirically but recently there has been emphasis on the use of those approaches which have been supported by randomized controlled trials (RCTs). Therefore, in managing BPD these days, any protocol will depend on evidence-based scientific findings.",
+   "id": "2.13-20"
+  },
+  {
+   "type": "ul",
+   "page": 157,
+   "items": [
+    {
+     "text": "Prenatal Steroids: Have shown to enhance lung maturity and should be used in all cases of impending preterm deliveries.",
+     "style": "disc"
+    },
+    {
+     "text": "RDS Management:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Surfactant administration whether the baby is intubated or on NIV.",
+       "style": "circle"
+      },
+      {
+       "text": "For babies on NIV surfactant is delivered directly into the lungs through a thin catheter inserted into the trachea. This is known as less invasive surfactant administration ( LISA )",
+       "style": "circle"
+      },
+      {
+       "text": "Respiratory Support: these babies will require ventilatory support either non-invasive (NIV) or invasive mechanical ventilation.",
+       "style": "circle"
+      },
+      {
+       "text": "It has been shown that NIV using CPAP can be used in tiny preterm babies with much less degree of lung injury.",
+       "style": "circle"
+      },
+      {
+       "text": "Different forms of invasive mechanical ventilation have been used in the management of RDS. These included pressure-controlled ventilation (PCV), volume-targeted ventilation (VTV) and high frequency ventilation (HFV). Volume guarantee ventilation (VG) which is a form of volume-targeted ventilation has gained wider use because of its association with less ventilator induced lung injury (VILI) in particular volutrauma and barotrauma.",
+       "style": "circle"
+      },
+      {
+       "text": "Continuous monitoring of oxygenation (SaO2) using pulse oximetry and blood gas analysis will help escalating the weaning from respiratory support.",
+       "style": "circle"
+      },
+      {
+       "text": "Oxygen saturation targeting trials have shown that lower SaO2 targets between 90 – 95% are safe and would help faster weaning from respiratory support. These targets also help in reducing lung injury and other complications. Ref. SUPPORT and COT trials.",
+       "style": "circle"
+      },
+      {
+       "text": "Blood gas analysis also could help in weaning from respiratory support by accepting pCO2 of 45 – 65 mmHg with a pH of 7.25 or more.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.13-21"
+  },
+  {
+   "type": "ul",
+   "page": 158,
+   "items": [
+    {
+     "text": "Nutritional Support:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Early commencement of total parenteral nutrition (TPN) from day 1 aiming to provide protein and calories. Protein should be built up quickly to provide 3 - 4 grams/kg/day.",
+       "style": "circle"
+      },
+      {
+       "text": "Calories are provided by glucose and intralipid supplementations that are gradually built to provide 110 -120 cal/kg/day.",
+       "style": "circle"
+      },
+      {
+       "text": "Intralipid supplementation will also help to prevent essential fatty acids deficiencies.",
+       "style": "circle"
+      },
+      {
+       "text": "Supplementation with water and fat-soluble vitamins and trace elements is essential",
+       "style": "circle"
+      },
+      {
+       "text": "Enteral feeds are provided once the baby is stable probably by day 2 – 3, preferably with breast milk.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Daily determination of electrolytes, CBC, lipid profile should be done.",
+     "style": "disc"
+    },
+    {
+     "text": "Liver function tests are done once weekly.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-22"
+  },
+  {
+   "type": "h4",
+   "page": 158,
+   "text": "Other Strategies for Treatment & Prevention of BPD:",
+   "id": "2.13-23"
+  },
+  {
+   "type": "ul",
+   "page": 158,
+   "items": [
+    {
+     "text": "Early weaning from respiratory support",
+     "style": "disc"
+    },
+    {
+     "text": "Treatment of infections and strict adherence to infection control measures by all those entering the NICU.",
+     "style": "disc"
+    },
+    {
+     "text": "Early use of caffeine has been shown to reduce the incidence of BPD ( CAP Trial)",
+     "style": "disc"
+    },
+    {
+     "text": "Management of PDA / echocardiography",
+     "style": "disc"
+    },
+    {
+     "text": "Detection and management of pulmonary hypertension. Use of sildenafil, bosentan and milrinone.",
+     "style": "disc"
+    },
+    {
+     "text": "Diuretics for pulmonary oedema",
+     "style": "disc"
+    },
+    {
+     "text": "Dexamethasone – DART protocol for 10 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Vitamin A has been shown to help in prevention of BPD",
+     "style": "disc"
+    },
+    {
+     "text": "No evidence of benefit of inhaled bronchodilators and inhaled steroids",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-24"
+  },
+  {
+   "type": "h3",
+   "page": 158,
+   "text": "2.13.7 Long Term Monitoring & Follow Up:",
+   "id": "2.13-25"
+  },
+  {
+   "type": "ul",
+   "page": 158,
+   "items": [
+    {
+     "text": "Babies with BPD are prone to recurrent respiratory infections and repeated exacerbations of bronchial asthma.",
+     "style": "disc"
+    },
+    {
+     "text": "These babies should receive RSV prophylaxis annually at the start of RSV season.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies who have moderate to severe asthma should receive steroid inhalers regularly",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with ROP should be followed by ophthalmology regularly",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-26"
+  },
+  {
+   "type": "ul",
+   "page": 159,
+   "items": [
+    {
+     "text": "Growth failure is a common complication of extreme prematurity and BPD and is usually associated with protein deficiency. Nutritional assessment and support are essential part of the management. Some of these babies may need further assessment for growth hormone deficiency.",
+     "style": "disc"
+    },
+    {
+     "text": "Neurodevelopmental assessment and follow up. Babies with BPD may have neurodevelopmental delay. Proper evaluation by pediatric neurology and provision of treatment rehabilitation may improve the neurodevelopmental outcome.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-27"
+  },
+  {
+   "type": "h3",
+   "page": 159,
+   "text": "2.13.8 Promising Future Therapies:",
+   "id": "2.13-28"
+  },
+  {
+   "type": "ul",
+   "page": 159,
+   "items": [
+    {
+     "text": "Mesenchymal stem cells therapy has shown good results in babies with BPD. The stem cells are obtained from the umbilical cord.",
+     "style": "disc"
+    },
+    {
+     "text": "Recombinant human insulin-like growth factor 1 and binding protein 3 are promising treatments.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-29"
+  },
+  {
+   "type": "h4",
+   "page": 159,
+   "text": "Prevention of Prematurity:",
+   "id": "2.13-30"
+  },
+  {
+   "type": "ul",
+   "page": 159,
+   "items": [
+    {
+     "text": "Cervical ligation at 14 weeks gestation for women with recurrent abortions or early preterm deliveries",
+     "style": "disc"
+    },
+    {
+     "text": "Genomic Studies: Two genes have been isolated in relation to preterm birth:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Gene associated with initiation of early labor",
+       "style": "circle"
+      },
+      {
+       "text": "Gene associated with short gestation",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.13-31"
+  },
+  {
+   "type": "h4",
+   "page": 160,
+   "text": "References:",
+   "id": "2.13-32"
+  },
+  {
+   "type": "ul",
+   "page": 160,
+   "items": [
+    {
+     "text": "Gisondo c., Donn S. Bronchopulmonary Dysplasia: An Overview. Research and Reports in Neonatology 2020; 10: 67 – 79",
+     "style": "disc"
+    },
+    {
+     "text": "Cosgrove E, Boel L., Kotecha S. Recent Advances in the Management of Bronchopulmonary Dysplasia. Current Treatment Options in Pediatrics 2025; 11: 20",
+     "style": "disc"
+    },
+    {
+     "text": "Oluwole- Ojo T., Harris C., Greenough A. Review – Advances in the Pharmacological Management of Bronchopulmonary Dysplasia: An update of the Literature. Expert Opinion on Pharmacotherapy 2024; Vol. 25(10): 1349 – 1358",
+     "style": "disc"
+    },
+    {
+     "text": "Gilfillan M. A., Kiladejo A., Bhandari V. Current and Emerging Therapies for Prevention and Treatment of Bronchopulmonary Dysplasia in Preterm Infants. Pediatric Drugs 2025; 27:539 - 562",
+     "style": "disc"
+    }
+   ],
+   "id": "2.13-33"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

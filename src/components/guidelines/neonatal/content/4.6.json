@@ -1,0 +1,241 @@
+{
+ "id": "4.6",
+ "title": "4.6 Baby-Friendly Hospital Initiative (BFHI)",
+ "pages": [
+  256,
+  257
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 256,
+   "text": "4.6 Baby-Friendly Hospital Initiative (BFHI)",
+   "id": "4.6-1"
+  },
+  {
+   "type": "h3",
+   "page": 256,
+   "text": "4.6.1 Introduction",
+   "id": "4.6-2"
+  },
+  {
+   "type": "ul",
+   "page": 256,
+   "items": [
+    {
+     "text": "The Baby-Friendly Hospital Initiative (BFHI) was launched by the World Health Organization (WHO) and UNICEF in 1991 to encourage and recognize hospitals and maternity facilities that provide an environment supporting optimal infant feeding and mother-baby bonding.",
+     "style": "disc"
+    },
+    {
+     "text": "The initiative is built around the Ten Steps to Successful Breastfeeding, a set of evidence-based practices proven to increase breastfeeding initiation, exclusivity, and duration.",
+     "style": "disc"
+    },
+    {
+     "text": "In 2018, WHO revised the Ten Steps based on updated guidelines to enhance breastfeeding support and ensure sustainability across healthcare systems.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.6-3"
+  },
+  {
+   "type": "h3",
+   "page": 256,
+   "text": "4.6.2 Characteristics of a Baby-Friendly Hospital",
+   "id": "4.6-4"
+  },
+  {
+   "type": "ul",
+   "page": 256,
+   "items": [
+    {
+     "text": "**Promoting Mother-Baby Bonding:** Encourages immediate skin-to-skin contact, supports rooming-in, and provides ongoing support for mother-child bonding.",
+     "style": "disc"
+    },
+    {
+     "text": "**Supporting Infant Feeding:** Offers individualized guidance based on evidence to help mothers successfully feed their babies, respecting their chosen method of feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "**Breastfeeding Focus:** Promotes exclusive breastfeeding for the first six months and continued breastfeeding thereafter, with education and support to manage challenges.",
+     "style": "disc"
+    },
+    {
+     "text": "**Respecting All Feeding Choices:** Provides unbiased guidance on safe infant feeding options and respects parental decisions.",
+     "style": "disc"
+    },
+    {
+     "text": "**Evidence-Based and Commercial-Free Education:** Ensures all information is scientific, accurate, and free from commercial influence, following the International Code of Marketing of Breast-milk Substitutes.",
+     "style": "disc"
+    },
+    {
+     "text": "**Trained Healthcare Staff:** Staff receive training on the Ten Steps to Successful Breastfeeding to provide high-quality care.",
+     "style": "disc"
+    },
+    {
+     "text": "**Adherence to International Standards:** Hospitals must comply with the International Code of Marketing of Breast-milk Substitutes and have a written infant feeding policy that is routinely communicated and monitored.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.6-5"
+  },
+  {
+   "type": "h3",
+   "page": 257,
+   "text": "4.6.3 Ten Steps to Successful Breastfeeding",
+   "id": "4.6-6"
+  },
+  {
+   "type": "ul",
+   "page": 257,
+   "items": [
+    {
+     "text": "Critical Management Procedures: **1a.** Comply fully with the International Code of Marketing of Breast-milk Substitutes and WHA resolutions. **1b.** Have a written infant feeding policy communicated to staff and parents. **1c.** Establish ongoing monitoring and data-management systems.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Ensure staff have sufficient knowledge and skills to support breastfeeding.",
+       "style": "num",
+       "num": "2."
+      }
+     ]
+    },
+    {
+     "text": "Key Clinical Practices:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Discuss the importance and management of breastfeeding with pregnant women",
+       "style": "num",
+       "num": "3."
+      }
+     ]
+    }
+   ],
+   "id": "4.6-7"
+  },
+  {
+   "type": "p",
+   "page": 257,
+   "text": "and families.",
+   "id": "4.6-8"
+  },
+  {
+   "type": "ul",
+   "page": 257,
+   "items": [
+    {
+     "text": "Facilitate immediate and uninterrupted skin-to-skin contact and support",
+     "style": "num",
+     "num": "4."
+    }
+   ],
+   "id": "4.6-9"
+  },
+  {
+   "type": "p",
+   "page": 257,
+   "text": "breastfeeding initiation.",
+   "id": "4.6-10"
+  },
+  {
+   "type": "ul",
+   "page": 257,
+   "items": [
+    {
+     "text": "Support mothers to maintain breastfeeding and manage common challenges.",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "Do not provide breastfed infants any food or fluids other than breast milk unless",
+     "style": "num",
+     "num": "6."
+    }
+   ],
+   "id": "4.6-11"
+  },
+  {
+   "type": "p",
+   "page": 257,
+   "text": "medically indicated.",
+   "id": "4.6-12"
+  },
+  {
+   "type": "ul",
+   "page": 257,
+   "items": [
+    {
+     "text": "Enable mothers and infants to remain together and practice rooming-in 24 hours a",
+     "style": "num",
+     "num": "7."
+    }
+   ],
+   "id": "4.6-13"
+  },
+  {
+   "type": "p",
+   "page": 257,
+   "text": "day.",
+   "id": "4.6-14"
+  },
+  {
+   "type": "ul",
+   "page": 257,
+   "items": [
+    {
+     "text": "Support mothers to recognize and respond to infant feeding cues.",
+     "style": "num",
+     "num": "8."
+    },
+    {
+     "text": "Counsel on the use and risks of bottles, teats, and pacifiers.",
+     "style": "num",
+     "num": "9."
+    },
+    {
+     "text": "Coordinate discharge so parents and infants have timely access to continued",
+     "style": "num",
+     "num": "10."
+    }
+   ],
+   "id": "4.6-15"
+  },
+  {
+   "type": "p",
+   "page": 257,
+   "text": "support and care.",
+   "id": "4.6-16"
+  },
+  {
+   "type": "p",
+   "page": 257,
+   "text": "**Evidence of Impact** A systematic review of 58 studies (2016) demonstrated that adherence to the Ten Steps significantly improves breastfeeding outcomes, including earlier initiation after birth, higher rates of exclusive breastfeeding, and longer breastfeeding duration.",
+   "id": "4.6-17"
+  },
+  {
+   "type": "h4",
+   "page": 257,
+   "text": "Conclusion",
+   "id": "4.6-18"
+  },
+  {
+   "type": "ul",
+   "page": 257,
+   "items": [
+    {
+     "text": "The Baby-Friendly Hospital Initiative (BFHI) provides a global framework for promoting, protecting, and supporting breastfeeding within a respectful and supportive environment.",
+     "style": "disc"
+    },
+    {
+     "text": "Through adherence to the Ten Steps, comprehensive staff training, and compliance with the International Code of Marketing of Breast-milk Substitutes, Baby-Friendly Hospitals ensure optimal maternal and infant health outcomes. They represent the gold standard in maternity and newborn care worldwide",
+     "style": "disc"
+    }
+   ],
+   "id": "4.6-19"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

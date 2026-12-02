@@ -1,0 +1,375 @@
+{
+ "id": "2.12",
+ "title": "2.12 Pulmonary Haemorrhage",
+ "pages": [
+  150,
+  154
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 150,
+   "text": "2.12 Pulmonary Haemorrhage",
+   "id": "2.12-1"
+  },
+  {
+   "type": "h4",
+   "page": 150,
+   "text": "General Points:",
+   "id": "2.12-2"
+  },
+  {
+   "type": "ul",
+   "page": 150,
+   "items": [
+    {
+     "text": "Neonatal Pulmonary Haemorrhage (NPH)is defined as an acute, catastrophic event which is characterised by discharge of bloody fluid from the upper respiratory tract or the ETT. The mortality rate is up to 57%.",
+     "style": "disc"
+    },
+    {
+     "text": "The incidence of NPH is 1-12 per 1000 live birth",
+     "style": "disc"
+    },
+    {
+     "text": "Most cases of NPH are secondary to haemorrhagic pulmonary oedema.",
+     "style": "disc"
+    },
+    {
+     "text": "The most important risk factor for NPH is prematurity, especially VLBW. Other risk factors include PDA, RDS, Fluid overload, IUGR, No Antenatal steroids, IVH, Chorioamnionitis, Maternal Hypertension, Coagulopathy, and Pneumothorax.",
+     "style": "disc"
+    },
+    {
+     "text": "Surfactant Therapy, HFOV and increasing MAP are the most successful evidence-based treatment methods. However, there is no current curative treatment for NPH.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-3"
+  },
+  {
+   "type": "h3",
+   "page": 150,
+   "text": "2.12.1 Presentation:",
+   "id": "2.12-4"
+  },
+  {
+   "type": "ul",
+   "page": 150,
+   "items": [
+    {
+     "text": "The typical presentation is with sudden onset of frothy, pink-tinged secretions or frank blood from the ETT, often requiring increased ventilatory support.",
+     "style": "disc"
+    },
+    {
+     "text": "Early NPH (≤ day 7) occurs in the vast majority of babies typically on day 2-4 of life.",
+     "style": "disc"
+    },
+    {
+     "text": "Apnoea, generalized pallor, increasing oxygen requirements, and concomitant bradycardia and hypotension may precede or occur during the NPH.",
+     "style": "disc"
+    },
+    {
+     "text": "Presentation with shock is a marker of major NPH and hypovolemia.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-5"
+  },
+  {
+   "type": "h3",
+   "page": 150,
+   "text": "2.12.2 Investigations:",
+   "id": "2.12-6"
+  },
+  {
+   "type": "ul",
+   "page": 150,
+   "items": [
+    {
+     "text": "CBC, PT, APTT, Fibrinogen, FDP, Blood gas, Blood Culture, and Blood Glucose.",
+     "style": "disc"
+    },
+    {
+     "text": "CXR: This may reveal fluffy opacities, focal ground-glass opacities, or complete whiteout lung.",
+     "style": "disc"
+    },
+    {
+     "text": "Sample from the Pulmonary Haemorrhage may be sent for HCT. A HCT within 20%of the venous HT confirms true bleeding. Values with less than 20% difference compared to blood, support the diagnosis of Haemorrhagic Pulmonary Oedema.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-7"
+  },
+  {
+   "type": "h3",
+   "page": 150,
+   "text": "2.12.3 Management Lines:",
+   "id": "2.12-8"
+  },
+  {
+   "type": "h4",
+   "page": 150,
+   "text": "Ventilation:",
+   "id": "2.12-9"
+  },
+  {
+   "type": "ul",
+   "page": 150,
+   "items": [
+    {
+     "text": "Prompt resuscitation is vital. The majority of unventilated babies require immediate intubation and ventilation. Follow standard neonatal resuscitation protocols.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-10"
+  },
+  {
+   "type": "ul",
+   "page": 151,
+   "items": [
+    {
+     "text": "Switch to HFOV. Set MAP higher by 3 cm H20.An alternative approach is to continue Volume targeted conventional mechanical ventilation with increasing PEEP by 1-2/ cm.H2O. Do not increase PEEP beyond 9 cm H2O.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer ETT Adrenaline 0.5 ml of 1:10,000. The range of doses is 0.3- 1 ml per kg of Adrenaline 1:10,000.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer Surfactant, dose of 2.5 ml per kg of Curosurf or 4 ml per kg of Survanta.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat further two similar doses of ETT Adrenaline separated by 5-10 minutes, if the bleeding continues.",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust MAP and increase delta P as needed to achieve an O2 saturations of 93-96% and a pH of 7.3-7.4 with PCO2 of 4.5-6 Kpa.",
+     "style": "disc"
+    },
+    {
+     "text": "Correct Metabolic Acidosis if severe with base excess more than -10.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase MAP in 1cm H2O increments until the NPH stops.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider further dose of Surfactant if the bleeding continues for more than one hour or recurs. Be guided by the response to the earlier dose of surfactant.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider further doses of ETT Adrenaline (0.3 - 1 ml per kg of 1:10,000) if the NPH continues or recurs.",
+     "style": "disc"
+    },
+    {
+     "text": "Additional doses of surfactant should be considered following termination of the haemorrhage to enhance lung recruitment and improve gas exchange since alveolar blood inactivates surfactant.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-11"
+  },
+  {
+   "type": "h4",
+   "page": 151,
+   "text": "Suction:",
+   "id": "2.12-12"
+  },
+  {
+   "type": "ul",
+   "page": 151,
+   "items": [
+    {
+     "text": "Apply suction as needed if the ETT is clearly blocked by blood.",
+     "style": "disc"
+    },
+    {
+     "text": "Use suction gently to clear haemorrhage, while minimising additional trauma.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-13"
+  },
+  {
+   "type": "h4",
+   "page": 151,
+   "text": "Sedation and Paralysis:",
+   "id": "2.12-14"
+  },
+  {
+   "type": "ul",
+   "page": 151,
+   "items": [
+    {
+     "text": "Use Morphine infusion cautiously. Give a loading dose of 50 µcg per kg per dose followed by a continuous infusion of 10-20 µcg per kg per hour.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider intermittent paralysis using boluses of Pancuronium every 2-3 hours in babies whose oxygenation is still a challenge despite FiO2 ≥ 60%. The dose is 50-100 microgram/kg/dose, given as IV push over 10-20 seconds.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-15"
+  },
+  {
+   "type": "h4",
+   "page": 151,
+   "text": "Circulation, Fluids and Haematology:",
+   "id": "2.12-16"
+  },
+  {
+   "type": "ul",
+   "page": 151,
+   "items": [
+    {
+     "text": "Get a CVL and arterial line as soon as possible.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies in hypovolemic shock require an immediate bolus of Normal Saline (10 ml per kg). The dose may be repeated once if blood is not available and the baby perfusion is impaired",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-17"
+  },
+  {
+   "type": "ul",
+   "page": 152,
+   "items": [
+    {
+     "text": "Maintain HB ≥ 12 grams per liter by Packed RBC blood transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Jeep the Platelets above 50,000 per ml.Transfuse 15 ml per kg of Platelets if necessary.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer FFP 10 ml per kg over 15 minute if the PT or APTT are above the upper normal range for the gestational age",
+     "style": "disc"
+    },
+    {
+     "text": "Consider Vitamin K, 2 mg single dose IV.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfuse Cryoprecipitate 10 ml per kg over 20 minutes if the Fibrinogen level is < 1 gram per liter. Recheck the level 2 hours following the transfusion. Maintain the Fibrinogen level ≥ 1 gram per liter.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain the BP by Dopamine and Dobutamine as needed. Avoid repeated saline boluses in babies who has received blood, FFP or Cryoprecipitate",
+     "style": "disc"
+    },
+    {
+     "text": "Keep the total fluid intake restricted to 70% of the total needed.",
+     "style": "disc"
+    },
+    {
+     "text": "Give Frusemide 0.5 mg per kg per dose with all blood products transfusions.",
+     "style": "disc"
+    },
+    {
+     "text": "Start higher concentration Dextrose if the Blood glucose is < 3 mmol/l.",
+     "style": "disc"
+    },
+    {
+     "text": "Insert a urinary catheter and monitor urine output and fluid balance.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-18"
+  },
+  {
+   "type": "p",
+   "page": 152,
+   "text": "Sepsis",
+   "id": "2.12-19"
+  },
+  {
+   "type": "ul",
+   "page": 152,
+   "items": [
+    {
+     "text": "Treat sepsis aggressively, as Sepsis and Shock significantly increases the risk of death.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-20"
+  },
+  {
+   "type": "h4",
+   "page": 152,
+   "text": "Other Methods of Management:",
+   "id": "2.12-21"
+  },
+  {
+   "type": "ul",
+   "page": 152,
+   "items": [
+    {
+     "text": "**Use of ETT Hemocaogulae**: This is a multi-enzyme complex prepared from snake venom. Each vial contains 1 Klobusitzky Unit (KU) of Hemocoagulase in lyophilized form. The dose is (0.25 KU), administered via the ETT 4- 6 hourly for 24 hours or until the NPH ceases. This medication should be reserved for true NPH (Not haemorrhagic Pulmonary Oedema)",
+     "style": "disc"
+    },
+    {
+     "text": "**IV Tolazoline** One case reported a dramatic response to IV Tolazoline bolus followed by Tolazoline infusion. The stat dose is 1- 2 mg per kg per dose, infused over 30 minutes. Start continuous infusion dose 1- 2 mg per kg per hour, if there is a demonstrable response to the bolus dose. Do not continue IV Tolazoline beyond 24 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "**IV Recombinant FVIIa:** Consider Recombinant **FVIIa** in babies with NPH and deranged clotting if the NPH continues after FFP . The dose is 90 µ cg/kg / dose, rapid IV push, every 2 hours until the bleeding ceases.",
+     "style": "disc"
+    },
+    {
+     "text": "**PDA Management**: Consider emergency PDA ligation after stabilisation of the baby. Do not administer Indomethacin or Ibuprofen during the acute episode of bleeding.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-22"
+  },
+  {
+   "type": "h3",
+   "page": 153,
+   "text": "2.12.4 Parents Counselling:",
+   "id": "2.12-23"
+  },
+  {
+   "type": "ul",
+   "page": 153,
+   "items": [
+    {
+     "text": "Clear, honest and compassionate communication supports parents through challenging times, helping them comprehend the seriousness of their baby's condition and engage meaningfully in the care plan. The mortality rate in best centers reaches above 50%, and the rate increases with extreme prematurity, very low birth weight, sepsis, and shock.",
+     "style": "disc"
+    },
+    {
+     "text": "It is unlikely for the pulmonary haemorrhage to cause significant mental or motor impairment in the survivors.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-24"
+  },
+  {
+   "type": "h4",
+   "page": 154,
+   "text": "References:",
+   "id": "2.12-25"
+  },
+  {
+   "type": "ul",
+   "page": 154,
+   "items": [
+    {
+     "text": "Barnes ME, et al,Pulmonary haemorrhage in neonates: Systematic review of management. Acta Paediatr. 2022 Feb;111(2):236-244.",
+     "style": "disc"
+    },
+    {
+     "text": "Sahussarungsi, et al. Pulmonary Hemorrhage in Premature Infants: Pathophysiology, Risk Factors and Clinical Management. Biomedicines 2025, 13, 1744. https://doi.org/10.3390/biomedicines13071744",
+     "style": "disc"
+    }
+   ],
+   "id": "2.12-26"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

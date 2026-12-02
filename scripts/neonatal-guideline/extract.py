@@ -13,8 +13,16 @@ def color_of(c):
     if not c or len(c) == 1: return 'black' if (not c or c[0] == 0) else 'other'
     return 'blue' if (len(c) == 3 and c[2] > 0.45 and c[0] < 0.4) else 'other'
 
+# Characters of symbol fonts the PDF keeps in the private-use area, as printed
+# (checked against the page image): SymbolMT < and >, Wingdings ⇨.
+GLYPHS = {'\uf03c': '<', '\uf03e': '>', '\uf0f0': '⇨'}
+def fix_glyphs(text):
+    return ''.join(GLYPHS.get(ch, ch) for ch in text)
+
+
 def page_words(page):
     words = page.extract_words(extra_attrs=['fontname', 'size', 'non_stroking_color'], keep_blank_chars=False, x_tolerance=XTOL, use_text_flow=False)
+    for w in words: w['text'] = fix_glyphs(w['text'])
     return [w for w in words if 40 < w['top'] < 775 and w['text'].strip()]
 
 
@@ -38,7 +46,24 @@ def merge(vals, tol):
     return out
 
 
-def table_block(page, box, words):
+def page_pictures(page):
+    """Raster pictures on the page body, as boxes (tiny decorations and the running footer left out)."""
+    out = []
+    for im in page.images:
+        b = (im['x0'], im['top'], im['x1'], im['bottom'])
+        if b[2] - b[0] < 40 or b[3] - b[1] < 30 or b[3] > 775 or b[1] < 30:
+            continue
+        if any(abs(b[0] - o[0]) < 2 and abs(b[1] - o[1]) < 2 and abs(b[2] - o[2]) < 2 for o in out):
+            continue  # a soft mask drawn twice
+        out.append(b)
+    return sorted(out, key=lambda b: (round(b[1]), b[0]))
+
+
+def within(b, box, pad=3):
+    return b[0] >= box[0] - pad and b[1] >= box[1] - pad and b[2] <= box[2] + pad and b[3] <= box[3] + pad
+
+
+def table_block(page, box, words, pics=()):
     x0, top, x1, bot = box
     # a row ends where a ruling starts at the table's left border
     ys = merge([e['top'] for e in page.edges if e['orientation'] == 'h' and top - 2 <= e['top'] <= bot + 2 and e['x0'] <= x0 + 3], 2.5)
@@ -54,6 +79,9 @@ def table_block(page, box, words):
         for xa, xb in zip(cols, cols[1:]):
             cw = [w for w in words if inside(w, (xa, ya, xb, yb), 0)]
             lines = cell_lines(cw, xb)
+            # pictures printed in this cell, in order, as {{pic:n}} (n: the picture's number on the page)
+            cell_pics = [n for n, b in pics if within(b, (xa, ya, xb, yb))]
+            lines = [f'{{{{pic:{n}}}}}' for n in cell_pics] + lines if cell_pics else lines
             # the first column holds labels: one phrase, however it wrapped
             if xa == x0 and len(cols) > 2 and lines and not any(l.startswith('• ') for l in lines):
                 lines = [' '.join(lines).replace('** **', ' ')]
@@ -90,6 +118,12 @@ def line_texts(words):
     for w in words:
         if lines and abs(lines[-1]['top'] - w['top']) < 4:
             lines[-1]['words'].append(w)
+            continue
+        # a subscript or superscript (smaller, set a little lower or higher) belongs to its line
+        host = next((ln for ln in reversed(lines[-3:]) if abs(ln['top'] - w['top']) < 8
+                     and w['size'] < 0.85 * max(x['size'] for x in ln['words'])), None)
+        if host is not None:
+            host['words'].append(w)
         else:
             lines.append({'top': w['top'], 'words': [w]})
     out = []
@@ -135,7 +169,10 @@ def join(a, b):
     if a.endswith('-') and b[:1].islower(): return a + b
     return a + ' ' + b
 
-def build(pdf_path, first, last, offset, label=None):
+def build(pdf_path, first, last, offset, label=None, regions=None, auto_pictures=True):
+    """`regions(pdf_page)`: hand-set regions [{'box', 'kind', 'id'}] on that page: a chart drawn in the
+    PDF, a picture made of several pieces, or a form. Every other raster picture on the page is a region
+    of its own (kind 'picture'), or, inside a table, a picture in its cell."""
     pdf = pdfplumber.open(pdf_path)
     blocks = []
     last_line = None
@@ -143,16 +180,36 @@ def build(pdf_path, first, last, offset, label=None):
         printed = label(pn) if label else pn - offset
         page = pdf.pages[pn - 1]
         words = page_words(page)
-        regions = table_regions(page)
-        flow = [w for w in words if not any(inside(w, r) for r in regions)]
+        hand = (regions(pn) if regions else []) or []
+        pics = list(enumerate(page_pictures(page), 1))
+        tables = [t for t in table_regions(page) if not any(within(t, h['box']) for h in hand)]
+        in_table = lambda b: any(within(b, t) for t in tables)
+        loose = [(n, b) for n, b in pics if auto_pictures and not in_table(b) and not any(within(b, h['box'], 6) for h in hand)]
+        # a short, wide picture with sentences printed on it is a coloured box behind text: its text stays text
+        loose = [(n, b) for n, b in loose if not (b[3] - b[1] < 90 and len([w for w in words if inside(w, b)]) > 3)]
+        areas = [dict(h, auto=False) for h in hand] + [{'box': b, 'kind': 'picture', 'pic': n, 'auto': True} for n, b in loose]
+        taken = lambda w: any(inside(w, a['box']) for a in areas) or any(inside(w, t) for t in tables)
+        flow = [w for w in words if not taken(w)]
         items = [dict(ln, kind='line') for ln in page_lines(page, flow)]
-        for r in regions:
-            tb = table_block(page, r, [w for w in words if inside(w, r)])
-            if tb: items.append({'kind': 'table', 'top': r[1], **tb})
+        for t in tables:
+            tb = table_block(page, t, [w for w in words if inside(w, t) and not any(inside(w, a['box']) for a in areas)], [(n, b) for n, b in pics if within(b, t)])
+            if tb: items.append({'kind': 'table', 'top': t[1], 'box': t, **tb})
+        for a in areas:
+            aw = [w for w in words if inside(w, a['box'])]
+            items.append({'kind': 'region', 'top': a['box'][1], 'region': a, 'lines': [ln['text'] for ln in page_lines(page, aw)],
+                          'words': [[w['x0'], w['top'], w['x1'], w['text'], is_bold(w['fontname'])] for w in aw]})
         items.sort(key=lambda it: it['top'])
         for ln in items:
             if ln['kind'] == 'table':
-                blocks.append({'type': 'table', 'page': printed, 'header': ln['header'], 'rows': ln['rows']})
+                blocks.append({'type': 'table', 'page': printed, 'header': ln['header'], 'rows': ln['rows'], 'pdf_page': pn,
+                               'pics': {n: b for n, b in pics if within(b, ln['box'])}})
+                last_line = {'page': printed, 'top': ln['top'] + 999}
+                continue
+            if ln['kind'] == 'region':
+                a = ln['region']
+                blocks.append({'type': 'region', 'page': printed, 'pdf_page': pn, 'box': [round(v, 1) for v in a['box']],
+                               'kind': a['kind'], 'id': a.get('id'), 'pic': a.get('pic'), 'lines': ln['lines'], 'words': ln['words'],
+                               'cols': a.get('cols')})
                 last_line = {'page': printed, 'top': ln['top'] + 999}
                 continue
             t = ln['text']

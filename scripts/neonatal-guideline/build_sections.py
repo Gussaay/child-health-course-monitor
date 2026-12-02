@@ -20,6 +20,10 @@ from extract import build  # noqa: E402
 from charts import CHARTS  # noqa: E402
 from forms import FORMS  # noqa: E402
 from signatures import SIGNATURES  # noqa: E402
+from pictures import PICTURES, REGIONS  # noqa: E402
+
+PUBLIC = os.path.join(HERE, '..', '..', 'public')
+PIC_DIR = 'neonatal-guideline/book'
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'components', 'guidelines', 'neonatal', 'content')
 OFFSET = 24
@@ -51,22 +55,25 @@ def pdf_range(sid):
 SECTIONS = {
     # front matter (pdf: PDF pages); the printed contents (vii-xi) is the app's contents page
     'cover': ('ii', 'ii', {'pdf': (1, 1), 'title': 'Sudan National Neonatal Guidelines'}),
-    'preface': ('iii', 'iii', {'pdf': (2, 2), 'after_page': {'iii': ['signatures-preface']}}),
-    'forward': ('iv', 'iv', {'pdf': (3, 3), 'signatures': {'Prof Eisa Osman Elamin Abdalla': 'signatures-forward'}}),
-    'acknowledgement': ('v', 'v', {'pdf': (4, 4), 'signatures': {'Dr Qusay Mohamed Osman Dr Esmehan Elkheir babiker': 'signatures-acknowledgement'}}),
+    'preface': ('iii', 'iii', {'auto_pictures': False, 'pdf': (2, 2), 'after_page': {'iii': ['signatures-preface']}}),
+    'forward': ('iv', 'iv', {'auto_pictures': False, 'pdf': (3, 3), 'signatures': {'Prof Eisa Osman Elamin Abdalla': 'signatures-forward'}}),
+    'acknowledgement': ('v', 'v', {'auto_pictures': False, 'pdf': (4, 4), 'signatures': {'Dr Qusay Mohamed Osman Dr Esmehan Elkheir babiker': 'signatures-acknowledgement'}}),
     'committee': ('vi', 'vi', {'pdf': (5, 5)}),
     'contributors': ('xii', 'xv', {'pdf': (11, 14)}),
     'chapter-authors': ('xvi', 'xvi', {'pdf': (15, 15)}),
     'section-authors': ('xvii', 'xxii', {'pdf': (16, 21)}),
     'abbreviations': ('xxiii', 'xxv', {'pdf': (22, 24)}),
     '1.1': (2, 18, {
+        'auto_pictures': False,
         'after_page': {16: ['levels-of-care']},
     }),
     '1.2': (19, 25, {
+        'auto_pictures': False,
         'replace': [('suction bulb s and', 'suction bulbs and')],
         'callouts': ['This care takes place at home, Health Posts, Health centers and Hospitals.'],
     }),
     '1.3': (26, 34, {
+        'auto_pictures': False,
         'bold': ['Note: Epinephrine is not indicated before adequate ventilation is established'],
         'after_text': [('Positioning of Thumbs or Fingers', ['thumb-position']),
                        ('Note: Epinephrine is not indicated', ['epinephrine-indications']),
@@ -74,13 +81,43 @@ SECTIONS = {
         'after_page': {32: ['sudan-resuscitation-flowchart']},
     }),
     '1.4': (35, 48, {
+        'auto_pictures': False,
         'after_page': {45: ['kmc-positioning-checklist']},
         'cells': [(44, 0, 0, 1, ['Able to breastfeed directly and finish all expressed breast milk given by cup.', 'Normal vital signs and no danger signs.', '**Note:** Almost all small newborns need supplementary cup feeds with expressed breast milk until weight reaches 3 kg.'])],
     }),
     '1.5': (49, 53, {
+        'auto_pictures': False,
         'replace': [('National%20Neonatal%20 Transfer%20Protocol', 'National%20Neonatal%20Transfer%20Protocol')],
     }),
-    '1.6': (54, 55, {}),
+    '1.6': (54, 55, {'auto_pictures': False}),
+    '2.1': (57, 61, {}),
+    '2.2': (62, 65, {}),
+    '2.3': (66, 72, {}),
+    '2.4': (73, 81, {}),
+    '2.5': (82, 85, {}),
+    '2.6': (86, 95, {}),
+    '2.7': (96, 103, {}),
+    '2.8': (104, 120, {}),
+    '2.9': (121, 139, {}),
+    '2.10': (140, 145, {}),
+    '2.11': (146, 149, {}),
+    '2.12': (150, 154, {}),
+    '2.13': (155, 160, {}),
+    '2.14': (161, 163, {}),
+    '2.15': (164, 174, {}),
+    '3.1': (176, 182, {}),
+    '3.2': (183, 188, {}),
+    '3.3': (189, 195, {}),
+    '3.4': (196, 201, {}),
+    '4.1': (203, 208, {}),
+    '4.2': (209, 216, {}),
+    '4.3': (217, 224, {}),
+    '4.4': (225, 238, {}),
+    '4.5': (239, 255, {}),
+    '4.6': (256, 257, {}),
+    '4.7': (258, 259, {}),
+    '4.8': (260, 263, {}),
+    '4.9': (264, 273, {}),
 }
 
 PUA = re.compile('[\U000F0000-\U0010FFFF-]')
@@ -117,6 +154,49 @@ def flatten_false_nesting(items):
     return out
 
 
+def crop(pdf, pdf_page, box, name, dpi=150, max_w=1400, rotate=0):
+    """The printed picture cut from the page as it is printed (pictures, drawn charts, overlays), as webp."""
+    import subprocess, tempfile
+    from PIL import Image
+    pad = 3
+    x0, y0, x1, y1 = box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad
+    k = dpi / 72
+    out = os.path.join(PUBLIC, PIC_DIR, f'{name}.webp')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        base = os.path.join(tmp, 'c')
+        subprocess.run(['pdftoppm', '-r', str(dpi), '-f', str(pdf_page), '-l', str(pdf_page), '-x', str(int(x0 * k)), '-y', str(int(y0 * k)),
+                        '-W', str(int((x1 - x0) * k)), '-H', str(int((y1 - y0) * k)), '-png', pdf, base], check=True)
+        im = Image.open(next(os.path.join(tmp, f) for f in os.listdir(tmp))).convert('RGB')
+        if rotate: im = im.rotate(-rotate, expand=True)   # printed turned anticlockwise: turn it back
+        if im.width > max_w: im = im.resize((max_w, int(im.height * max_w / im.width)), Image.LANCZOS)
+        im.save(out, 'WEBP', quality=72, method=6)
+    return f'{PIC_DIR}/{name}.webp'
+
+
+def grid_table(words, cols, page):
+    """A layout of side-by-side columns without rulings, as a table: rows by line, cells by the column bounds given."""
+    rows = []
+    for w in sorted(words, key=lambda w: (round(w[1]), w[0])):
+        if not rows or abs(rows[-1][0] - w[1]) > 4: rows.append([w[1], []])
+        rows[-1][1].append(w)
+    bounds = list(cols) + [10 ** 6]
+    out = []
+    for _, ws in rows:
+        cells = [[] for _ in cols]
+        for w in sorted(ws, key=lambda w: w[0]):
+            i = max(j for j, b in enumerate(cols) if w[0] >= b - 2) if any(w[0] >= b - 2 for b in cols) else 0
+            cells[i].append(w)
+        def text(c):   # words touching each other (a font change inside a word) stay together
+            out = ''
+            for k, w in enumerate(c):
+                t = f'**{w[3]}**' if w[4] else w[3]
+                out += ('' if k and w[0] - c[k - 1][2] < 0.8 else (' ' if k else '')) + t
+            return out.replace('** **', ' ').replace('****', '')
+        out.append([[text(c)] if c else [] for c in cells])
+    return {'type': 'table', 'page': page, 'header': [], 'rows': out, 'grid': True}
+
+
 def thing(xid):
     if xid in CHARTS: return {'type': 'chart', 'page': CHARTS[xid]['page'], 'chart': xid}
     if xid in FORMS: return {'type': 'form', 'page': FORMS[xid]['page'], 'form': xid}
@@ -126,7 +206,8 @@ def thing(xid):
 def build_section(pdf, sid):
     first, last, fixes = SECTIONS[sid]
     a, b = pdf_range(sid)
-    blocks = build(pdf, a, b, OFFSET, page_label)
+    blocks = build(pdf, a, b, OFFSET, page_label, regions=lambda pn: REGIONS.get(pn, []), auto_pictures=fixes.get('auto_pictures', True))
+    local = {}
     out = []
     skip = 0
     seen_tables = {}
@@ -140,12 +221,51 @@ def build_section(pdf, sid):
         if skip:
             skip -= 1
             continue
+        if b['type'] == 'region':
+            reg = {'pdf_page': b['pdf_page'], 'box': b['box']}
+            if b['kind'] == 'grid':
+                hand = next(h for h in REGIONS.get(b['pdf_page'], []) if h['kind'] == 'grid')
+                g = grid_table(b['words'], b['cols'], b['page'])
+                for i, j in sorted(hand.get('merge', []), reverse=True):   # a cell that wraps onto the next line
+                    g['rows'][i] = [[' '.join(x + y)] if (x or y) else [] for x, y in zip(g['rows'][i], g['rows'][j])]
+                    del g['rows'][j]
+                if hand.get('header'): g['header'] = g['rows'].pop(0)
+                out.append({**g, 'region': reg})
+                continue
+            if b['kind'] == 'form':
+                FORMS[b['id']].update(region=reg, pdfText=b['lines'])
+                out.append(thing(b['id']))
+                continue
+            if b['kind'] == 'skip':
+                continue
+            rid = b['id'] or f"fig-{b['page']}-{b['pic']}"
+            meta = PICTURES.get(rid, {})
+            if meta.get('skip'):
+                continue
+            local[rid] = {
+                'id': rid, 'section': sid, 'page': b['page'], 'kind': 'figure', 'title': meta.get('title', ''),
+                'group': meta.get('group', 'figure'), 'image': crop(pdf, b['pdf_page'], b['box'], rid, rotate=meta.get('rotate', 0), max_w=meta.get('max_w', 1400), dpi=220 if meta.get('max_w', 0) > 1400 else 150),
+                'pdfText': [clean_text(x, fixes) for x in b['lines']], 'text': meta.get('text', []), 'region': reg,
+                **({'table': meta['table']} if meta.get('table') else {}),
+            }
+            out.append({'type': 'chart', 'page': b['page'], 'chart': rid})
+            continue
         # a name line printed under a signature: the signature block holds it (and the title line after it)
         if b.get('text') in fixes.get('signatures', {}):
             out.append(thing(fixes['signatures'][b['text']]))
             skip = 1
             continue
         if b['type'] == 'table':
+            # pictures printed in table cells, cut from the page
+            pics = b.pop('pics', {}) or {}
+            pdf_page = b.pop('pdf_page', None)
+            def pic_token(line):
+                m = re.fullmatch(r'\{\{pic:(\d+)\}\}', line)
+                if not m: return line
+                n = int(m[1])
+                return '{{img:' + crop(pdf, pdf_page, pics[n], f"fig-{b['page']}-{n}", max_w=700) + '}}'
+            b['header'] = [[pic_token(x) for x in c] for c in b['header']]
+            b['rows'] = [[[pic_token(x) for x in c] for c in r] for r in b['rows']]
             n = seen_tables.get(b['page'], 0); seen_tables[b['page']] = n + 1
             # a table at the top of a page that goes on from the one before has no header of its own
             prev = out[-1] if out else None
@@ -187,7 +307,7 @@ def build_section(pdf, sid):
         'id': sid, 'title': title, 'pages': [first, last],
         'source': 'Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026',
         'blocks': placed,
-        'charts': [CHARTS[b['chart']] for b in placed if b['type'] == 'chart'],
+        'charts': [{**CHARTS, **local}[b['chart']] for b in placed if b['type'] == 'chart'],
         'forms': [FORMS[b['form']] for b in placed if b['type'] == 'form'],
         'signatures': [SIGNATURES[b['signatures']] for b in placed if b['type'] == 'signatures'],
     }

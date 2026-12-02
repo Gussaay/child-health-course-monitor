@@ -1,0 +1,846 @@
+{
+ "id": "4.2",
+ "title": "4.2 Breastfeeding for the Normal Newborn",
+ "pages": [
+  209,
+  216
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 209,
+   "text": "4.2 Breastfeeding for the Normal Newborn",
+   "id": "4.2-1"
+  },
+  {
+   "type": "h4",
+   "page": 209,
+   "text": "Key points",
+   "id": "4.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 209,
+   "items": [
+    {
+     "text": "Breast milk provides optimal nutrition for all newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "It should only be avoided in rare cases of infant metabolic disorders. Keep in mind that breastfeeding is a process that takes time to master. Babies and mothers need to practice.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 209,
+   "text": "4.2.1 Early Initiation of Breastfeeding",
+   "id": "4.2-4"
+  },
+  {
+   "type": "ul",
+   "page": 209,
+   "items": [
+    {
+     "text": "Breastfeeding should be initiated within the first hour of birth (the 'golden hour').",
+     "style": "disc"
+    },
+    {
+     "text": "Immediate skin-to-skin contact stabilizes the baby’s temperature, glucose, and respiration, while triggering rooting reflexes.",
+     "style": "disc"
+    },
+    {
+     "text": "Initiating breastfeeding within the first hour helps \"jump-start\" the breasts, leading to a faster onset of copious milk supply compared to delayed initiation.",
+     "style": "disc"
+    },
+    {
+     "text": "Colostrum, the first milk, is rich in immunoglobulins (especially IgA), lactoferrin, leukocytes, and growth factors, providing protection against neonatal sepsis and enteric infections.",
+     "style": "disc"
+    },
+    {
+     "text": "All babies benefit from receiving colostrum and should receive colostrum within the first hour of life.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "If a newborn cannot feed directly at the breast, the mother should be supported to hand-express colostrum within the first hour of birth.",
+       "style": "circle"
+      },
+      {
+       "text": "If the infant is medically cleared for oral intake but cannot suckle, the collected colostrum should be fed slowly via a clean spoon, syringe, or cup.",
+       "style": "circle"
+      },
+      {
+       "text": "For medically unstable or preterm infants unable to swallow, a clinician should gently apply the colostrum to the buccal mucosa (inner cheeks) every 3 to 4 hours as oral immune therapy.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Warning:** Prelacteal feeds such as honey, sugar water, or formula should be avoided as they increase infection risk and interfere with exclusive breastfeeding.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-5"
+  },
+  {
+   "type": "h3",
+   "page": 209,
+   "text": "4.2.2 Physiology and Type of Feeding",
+   "id": "4.2-6"
+  },
+  {
+   "type": "ul",
+   "page": 209,
+   "items": [
+    {
+     "text": "Exclusive breastfeeding is recommended for the first 6 months, providing complete nutrition and protection against infections.",
+     "style": "disc"
+    },
+    {
+     "text": "Breast milk provides ~67 kcal/100 mL, with optimal proteins, essential fatty acids, and micronutrients.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-7"
+  },
+  {
+   "type": "ul",
+   "page": 210,
+   "items": [
+    {
+     "text": "Hormonal regulation: Prolactin (milk production) is stimulated by suckling; Oxytocin (milk ejection) is released during suckling, contracting myoepithelial cells around alveoli.",
+     "style": "disc"
+    },
+    {
+     "text": "Immunological benefits: Contains IgA, lactoferrin, lysozyme, oligosaccharides, and live leukocytes. Promotes a healthy gut microbiome (bifidobacteria, lactobacillus).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-8"
+  },
+  {
+   "type": "h3",
+   "page": 210,
+   "text": "4.2.3 Positioning and Technique",
+   "id": "4.2-9"
+  },
+  {
+   "type": "ul",
+   "page": 210,
+   "items": [
+    {
+     "text": "Correct positioning prevents nipple trauma, improves milk transfer, and reduces risk of breastfeeding failure.",
+     "style": "disc"
+    },
+    {
+     "text": "Mother: comfortable, relaxed, with back support.",
+     "style": "disc"
+    },
+    {
+     "text": "Baby: head and body aligned, tummy-to-tummy with mother, nose opposite nipple, buttocks supported.",
+     "style": "disc"
+    },
+    {
+     "text": "Breastfeeding positions: Cradle hold, Cross-cradle hold, Football/rugby hold, Side-lying position.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-10"
+  },
+  {
+   "type": "h3",
+   "page": 210,
+   "text": "4.2.4 Correct Attachment",
+   "id": "4.2-11"
+  },
+  {
+   "type": "ul",
+   "page": 210,
+   "items": [
+    {
+     "text": "Good attachment signs: wide-open mouth, lower lip everted, chin touching breast, more areola visible above than below, rhythmic suckling with swallowing sounds.",
+     "style": "disc"
+    },
+    {
+     "text": "Poor attachment signs: shallow latch, clicking sounds, dimpling of cheeks, persistent nipple pain or cracks, poor weight gain.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-12"
+  },
+  {
+   "type": "h4",
+   "page": 210,
+   "text": "Signs of a poor latch or attachment",
+   "id": "4.2-13"
+  },
+  {
+   "type": "ul",
+   "page": 210,
+   "items": [
+    {
+     "text": "The mother experiences sharp pain, pinching, or soreness throughout the entire feed.",
+     "style": "disc"
+    },
+    {
+     "text": "Nipple damage: When the baby comes off, the nipple looks flattened, pinched, or misshapen.",
+     "style": "disc"
+    },
+    {
+     "text": "Shallow latch: Baby is only sucking on the tip of the nipple.",
+     "style": "disc"
+    },
+    {
+     "text": "The baby's bottom lip is tucked or sucked in rather than flanged outward.",
+     "style": "disc"
+    },
+    {
+     "text": "The baby's cheeks hollow or dimple inward as they suck.",
+     "style": "disc"
+    },
+    {
+     "text": "There is a repeated \"clicking\" noise, which indicates the baby is losing suction.",
+     "style": "disc"
+    },
+    {
+     "text": "The baby slips off the breast frequently, seems frustrated, or appears constantly hungry and has poor weight gain.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-14"
+  },
+  {
+   "type": "chart",
+   "page": 211,
+   "chart": "fig-211-1",
+   "id": "4.2-15"
+  },
+  {
+   "type": "p",
+   "page": 211,
+   "text": "Good attachment",
+   "id": "4.2-16"
+  },
+  {
+   "type": "ul",
+   "page": 211,
+   "items": [
+    {
+     "text": "Chin touching breast (or nearly so).",
+     "style": "disc"
+    },
+    {
+     "text": "Mouth wide open.",
+     "style": "disc"
+    },
+    {
+     "text": "Lower lip turned outwards.",
+     "style": "disc"
+    },
+    {
+     "text": "Areola is more visible above the baby’s mouth than below the mouth.",
+     "style": "disc"
+    },
+    {
+     "text": "Baby has the nipple and most of the areola in the mouth.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-17"
+  },
+  {
+   "type": "chart",
+   "page": 211,
+   "chart": "fig-211-2",
+   "id": "4.2-18"
+  },
+  {
+   "type": "p",
+   "page": 211,
+   "text": "Poor attachment",
+   "id": "4.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 211,
+   "items": [
+    {
+     "text": "Chin away from the breast.",
+     "style": "disc"
+    },
+    {
+     "text": "Mouth not wide open.",
+     "style": "disc"
+    },
+    {
+     "text": "Lower lip pointing forward, or turned in.",
+     "style": "disc"
+    },
+    {
+     "text": "Areola is more visible below than above, or equally visible.",
+     "style": "disc"
+    },
+    {
+     "text": "Baby has only the nipple in the mouth and is unable to suck properly",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-20"
+  },
+  {
+   "type": "h3",
+   "page": 211,
+   "text": "4.1.1 Effective Suckling",
+   "id": "4.2-21"
+  },
+  {
+   "type": "ul",
+   "page": 211,
+   "items": [
+    {
+     "text": "Rhythmic suckling: The suckling pattern transitions from short, quick sucks to a slower, deeper rhythm with pauses (e.g., suck, swallow, and breathe cycles).",
+     "style": "disc"
+    },
+    {
+     "text": "Audible swallowing.",
+     "style": "disc"
+    },
+    {
+     "text": "Breast softening: The mother’s breast feels firmer before the feed and noticeably softer or more relaxed afterwards as milk is drained from the breast.",
+     "style": "disc"
+    },
+    {
+     "text": "Nipple shape: After the feed, the nipple should look round and normal, not flattened, creased, or pinched.",
+     "style": "disc"
+    },
+    {
+     "text": "Baby is satisfied after a feed",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-22"
+  },
+  {
+   "type": "chart",
+   "page": 212,
+   "chart": "fig-212-1",
+   "id": "4.2-23"
+  },
+  {
+   "type": "h3",
+   "page": 213,
+   "text": "4.2.5 Feeding Patterns and Monitoring",
+   "id": "4.2-24"
+  },
+  {
+   "type": "ul",
+   "page": 213,
+   "items": [
+    {
+     "text": "Newborns should feed on demand, 8–12 times in 24 hours in the early weeks.",
+     "style": "disc"
+    },
+    {
+     "text": "Allow infant to finish one breast before switching to ensure hind milk intake (rich in fat and calories).",
+     "style": "disc"
+    },
+    {
+     "text": "Sleepy babies: In the early days, the mother may need to wake her baby to feed if they sleep for longer than 3 hours to ensure they get enough calories.",
+     "style": "disc"
+    },
+    {
+     "text": "Introduce demand feeding as soon as lactation is well established, the baby is breastfeeding well and demonstrates clear feeding readiness cues.",
+     "style": "disc"
+    },
+    {
+     "text": "Adequate feeding indicators: ≥6 wet diapers/day by day 5, weight gain of 10–15 g/kg/day, satiety after feeds, and restful sleep.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-25"
+  },
+  {
+   "type": "chart",
+   "page": 213,
+   "chart": "fig-213-1",
+   "id": "4.2-26"
+  },
+  {
+   "type": "chart",
+   "page": 213,
+   "chart": "fig-213-2",
+   "id": "4.2-27"
+  },
+  {
+   "type": "h3",
+   "page": 214,
+   "text": "4.2.6 Maternal Factors",
+   "id": "4.2-28"
+  },
+  {
+   "type": "ul",
+   "page": 214,
+   "items": [
+    {
+     "text": "It is important to counsel mothers and inform them about the importance of colostrum and breast milk for their newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "It is important to take extra time in counselling adolescent mothers.",
+     "style": "disc"
+    },
+    {
+     "text": "Assess physical and emotional readiness, breastfeeding knowledge, motivation, availability of support (family or social), nutritional status, and expressed breast milk (EBM) availability.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-29"
+  },
+  {
+   "type": "h3",
+   "page": 214,
+   "text": "4.2.7 Feeding Protocol for Newborns of Adolescent Mothers",
+   "id": "4.2-30"
+  },
+  {
+   "type": "ul",
+   "page": 214,
+   "items": [
+    {
+     "text": "Mother evaluation:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Adolescent mother’s physical/emotional maturity,",
+       "style": "circle"
+      },
+      {
+       "text": "Knowledge and motivation for breastfeeding.",
+       "style": "circle"
+      },
+      {
+       "text": "Family/social support.",
+       "style": "circle"
+      },
+      {
+       "text": "Nutritional status.",
+       "style": "circle"
+      },
+      {
+       "text": "Availability of expressed breast milk.",
+       "style": "circle"
+      },
+      {
+       "text": "Breastfeeding continues to be the feed of choice, even where teenagers are mothers of term or preterm babies.",
+       "style": "circle"
+      },
+      {
+       "text": "Breastfeeding continues to be beneficial for a mother, whether a mature woman or a teenager.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.2-31"
+  },
+  {
+   "type": "h3",
+   "page": 214,
+   "text": "4.2.8 Breastfeeding Support for Adolescent Mothers",
+   "id": "4.2-32"
+  },
+  {
+   "type": "ul",
+   "page": 214,
+   "items": [
+    {
+     "text": "Assign a dedicated lactation nurse for education and hands-on support.",
+     "style": "disc"
+    },
+    {
+     "text": "Start with breastfeeding and skin-to-skin care immediately after delivery of a term baby. Support the mother with the baby's latching and positioning at the breast.",
+     "style": "disc"
+    },
+    {
+     "text": "Coach the mother to hand express her breast milk if she has a preterm baby who is unable to feed directly from the breast. If a breast pump is available, use it within 2 hours of delivery and encourage pumping every 2–3 hours.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Provide private space and emotional support.",
+       "style": "circle"
+      },
+      {
+       "text": "Offer peer counselling if available (adolescent-friendly approach).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Ensure maternal nutritional support and hydration.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassure and encourage frequent skin-to-skin contact.",
+     "style": "disc"
+    },
+    {
+     "text": "Involve a mature female family member or friend to support the mother with breastfeeding and care of the baby.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-33"
+  },
+  {
+   "type": "h3",
+   "page": 215,
+   "text": "4.2.9 Clinical Counseling Role of Nurses and Doctors",
+   "id": "4.2-34"
+  },
+  {
+   "type": "ul",
+   "page": 215,
+   "items": [
+    {
+     "text": "Provide anticipatory guidance during antenatal care and reinforce in the postpartum period.",
+     "style": "disc"
+    },
+    {
+     "text": "Common lactating problems:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Engorgement (manage with frequent feeding, massage, warm compresses)",
+       "style": "disc"
+      },
+      {
+       "text": "Cracked nipples (correct latch, apply expressed breast milk)",
+       "style": "disc"
+      },
+      {
+       "text": "Mastitis (continue breastfeeding, treat with antibiotics if needed).",
+       "style": "disc"
+      }
+     ]
+    },
+    {
+     "text": "Special situations: Preterm infants, cleft lip/palate, maternal HIV, or severe maternal illness require tailored support.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-35"
+  },
+  {
+   "type": "h3",
+   "page": 215,
+   "text": "4.2.10 Key Messages for Physicians",
+   "id": "4.2-36"
+  },
+  {
+   "type": "ul",
+   "page": 215,
+   "items": [
+    {
+     "text": "Prioritize skin-to-skin contact and early initiation and exclusive breastfeeding for 6 months are critical for child survival.",
+     "style": "disc"
+    },
+    {
+     "text": "Educate mothers about feeding cues and positioning.",
+     "style": "disc"
+    },
+    {
+     "text": "Doctors must actively counsel, correct technique, and address complications.",
+     "style": "disc"
+    },
+    {
+     "text": "Breastfeeding is a public health intervention with life-saving benefits for both mother and child.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-37"
+  },
+  {
+   "type": "h3",
+   "page": 215,
+   "text": "4.2.11 Key advice to mothers",
+   "id": "4.2-38"
+  },
+  {
+   "type": "ul",
+   "page": 215,
+   "items": [
+    {
+     "text": "Express breast milk every 2–3 hours, even if the baby is not feeding orally.",
+     "style": "disc"
+    },
+    {
+     "text": "Practice kangaroo mother care (KMC) when stable.",
+     "style": "disc"
+    },
+    {
+     "text": "Support exclusive breastfeeding whenever possible.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain hygiene when expressing and storing milk.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-39"
+  },
+  {
+   "type": "h3",
+   "page": 216,
+   "text": "References",
+   "id": "4.2-40"
+  },
+  {
+   "type": "ul",
+   "page": 216,
+   "items": [
+    {
+     "text": "World Health Organization. Breastfeeding factsheet [Internet]. Geneva: WHO; [cited 2025 Oct 2]. Available from: https://www.who.int/news-room/fact-sheets/detail/breastfeeding",
+     "style": "disc"
+    },
+    {
+     "text": "American Academy of Pediatrics. Breastfeeding and the use of human milk. Pediatrics. 2012;129(3):e827-e841. doi:10.1542/peds.2011-3552",
+     "style": "disc"
+    },
+    {
+     "text": "Centers for Disease Control and Prevention. Breastfeeding [Internet]. Atlanta: CDC; [cited 2025 Oct 2]. Available from: https://www.cdc.gov/breastfeeding/index.htm",
+     "style": "disc"
+    },
+    {
+     "text": "La Leche League International. Breastfeeding resources [Internet]. [cited 2025 Oct 2]. Available from: https://www.llli.org/",
+     "style": "disc"
+    },
+    {
+     "text": "National Institute of Child Health and Human Development. Breastfeeding [Internet]. Bethesda: NICHD; [cited 2025 Oct 2]. Available from: https://www.nichd.nih.gov/health/topics/breastfeeding/conditioninfo/benefits",
+     "style": "disc"
+    },
+    {
+     "text": "Davis EC, Castagna VP, Sela DA, Hillard MA, Lindberg S, Mantis NJ, Seppo AE, Järvinen KM. Gut microbiome and breast-feeding: Implications for early immune development. Journal of Allergy and Clinical Immunology. 2022;150(3):523–534. doi: 10.1016/j.jaci.2022.07.014",
+     "style": "disc"
+    },
+    {
+     "text": "Kent J, Prime D, Garbin C. Principles for Maintaining or Increasing Breast Milk Production. Journal of Obstetric, Gynecologic & Neonatal Nursing. 2012; 41:114–121. doi: 10.1111/j.1552-6909.2011.01313.x",
+     "style": "disc"
+    },
+    {
+     "text": "Łubiech K, Twarużek M. Lactobacillus Bacteria in Breast Milk. Nutrients. 2020;12(12):3783. doi: 10.3390/nu12123783",
+     "style": "disc"
+    },
+    {
+     "text": "Lyons KE, Ryan CA, Dempsey EM, Ross RP, Stanton C. Breast Milk, a Source of Beneficial Microbes and Associated Benefits for Infant Health. Nutrients. 2020;12(4):1039. doi: 10.3390/nu12041039",
+     "style": "disc"
+    },
+    {
+     "text": "Van Rooyen E (compiler). Feeding preterm and low-birthweight newborns: a one-stop resource document for developing country-specific implementation guidelines, protocols, standard operating procedures and job aids (version 1.2). UNICEF & University of Pretoria, August 2023. Available from: https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10- 23.zp243054.pdf?VersionId=Z8dr23D74k__u_kS1qNgjzifSLAXiob_",
+     "style": "disc"
+    },
+    {
+     "text": "WIC Breastfeeding Support. Steps and Signs of a Good Latch. https://wicbreastfeeding.fns.usda.gov/steps-and-signs-good-latch",
+     "style": "disc"
+    }
+   ],
+   "id": "4.2-41"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-211-1",
+   "section": "4.2",
+   "page": 211,
+   "kind": "figure",
+   "title": "Good attachment",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-211-1.webp",
+   "pdfText": [],
+   "text": [
+    "BABY HAS NIPPLE AND MOST OF AREOLA IN HIS MOUTH",
+    "JUNCTION OF HARD AND SOFT PALATES"
+   ],
+   "region": {
+    "pdf_page": 235,
+    "box": [
+     77.4,
+     72.0,
+     250.9,
+     226.8
+    ]
+   }
+  },
+  {
+   "id": "fig-211-2",
+   "section": "4.2",
+   "page": 211,
+   "kind": "figure",
+   "title": "Poor attachment",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-211-2.webp",
+   "pdfText": [],
+   "text": [
+    "BABY HAS NIPPLE IN MOUTH ONLY AND IS UNABLE TO SUCK PROPERLY"
+   ],
+   "region": {
+    "pdf_page": 235,
+    "box": [
+     77.4,
+     233.7,
+     255.5,
+     388.2
+    ]
+   }
+  },
+  {
+   "id": "fig-212-1",
+   "section": "4.2",
+   "page": 212,
+   "kind": "figure",
+   "title": "Breastfeeding for the Normal Newborn",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-212-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Breastfeeding for the Normal Newborn",
+    "# Start of Breadfeeding",
+    "- Begin within the first hor hour of life (‘golden hour”)",
+    "- Provide skin-to-stin contact immediately after birth",
+    "- Feed colostrum – rich in antibiodes and nutritents",
+    "- No pre-lacteal feeds (no water, honey, or formula)",
+    "# Type of Feeding",
+    "- Exclusive breastfeeding for 6 months",
+    "- Only breast mik – no water, other liquids, or foods",
+    "- Prolactin → stimulates milk production",
+    "- Oxytocin → milk ejection (”let-down reflex)",
+    "Cradle hold · Cross-cradle · Fooball/rugby · Side-lying",
+    "# Good Attachment",
+    "- Mouth wide open",
+    "- Chin touching breast",
+    "- Lower lip turned outward",
+    "- More areola visible above than below",
+    "**Prepared by Dr Ali Arabi**",
+    "Paediatric Gastroenterologist"
+   ],
+   "region": {
+    "pdf_page": 236,
+    "box": [
+     62.2,
+     68.6,
+     503.5,
+     668.0
+    ]
+   }
+  },
+  {
+   "id": "fig-213-1",
+   "section": "4.2",
+   "page": 213,
+   "kind": "figure",
+   "title": "Feeding Cues for Newborns",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-213-1.webp",
+   "pdfText": [],
+   "text": [
+    "# FEEDING CUES FOR NEWBORNS",
+    "# EARLY FEEDING CUES",
+    "- Stirring",
+    "- Opening the mouth",
+    "- Turning head (rooting reflex)",
+    "- Sucking on lips, tongue, or hands",
+    "- Bringing hands to mouth",
+    "# ACTIVE FEEDING CUES",
+    "- Stretching",
+    "- Squirming",
+    "- More intense rooting or searching for the breast",
+    "- Trying to suck on clothing, blanket, or caregiver’s skin",
+    "- Making soft cooing or sighing sounds",
+    "# LATE FEEDING CUES",
+    "- Crying, fussing",
+    "- Agitated body movements",
+    "- Red face or clenched fists",
+    "# KEY POINTS",
+    "- It is best to respond to early and active cues before the baby reaches the late stage of crying, as crying makes latching more difficult."
+   ],
+   "region": {
+    "pdf_page": 237,
+    "box": [
+     54.0,
+     318.0,
+     329.0,
+     654.1
+    ]
+   }
+  },
+  {
+   "id": "fig-213-2",
+   "section": "4.2",
+   "page": 213,
+   "kind": "figure",
+   "title": "Stomach Size in Newborn",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-213-2.webp",
+   "pdfText": [],
+   "text": [
+    "# STOMACH SIZE IN NEWBORN"
+   ],
+   "region": {
+    "pdf_page": 237,
+    "box": [
+     335.0,
+     385.9,
+     562.5,
+     603.3
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "Age"
+     ],
+     [
+      "Stomach size"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "DAY 1 (AT BIRTH)"
+      ],
+      [
+       "5–7 ml"
+      ]
+     ],
+     [
+      [
+       "DAY 3"
+      ],
+      [
+       "20–30 ml"
+      ]
+     ],
+     [
+      [
+       "END OF WEEK 1"
+      ],
+      [
+       "30–60 ml"
+      ]
+     ],
+     [
+      [
+       "1 MONTH OLD"
+      ],
+      [
+       "80–150 ml"
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

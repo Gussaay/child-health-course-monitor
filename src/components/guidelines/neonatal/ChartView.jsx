@@ -11,6 +11,7 @@
 //            beside it, on a wide screen to the right, on a phone below
 import React from 'react';
 import { ArrowDown, ArrowRight, CornerDownRight } from 'lucide-react';
+import { Rich, PictureTable } from './BlockView';
 
 const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
 
@@ -64,11 +65,53 @@ function Tiers({ chart }) {
     );
 }
 
-function Figure({ chart }) {
+// A picture of the book, with its words as text (typed from the picture):
+// a table printed as a picture is shown as the table, with the picture a tap
+// away; any other chart shows the picture and, below it, its text.
+function TypedText({ lines = [] }) {
     return (
-        <Frame chart={chart} className="max-w-xl">
-            <img src={asset(chart.image)} alt={[chart.title, ...(chart.labels || [])].join(', ')} loading="lazy" className="mx-auto w-full max-w-md" />
+        <div className="space-y-0.5 text-sm text-slate-800" data-testid="ng-typed">
+            {lines.map((l, i) => {
+                if (l.startsWith('# ')) return l.trim() === '#' ? <hr key={i} className="my-1.5 border-slate-200" /> : <p key={i} className="pt-2 font-bold text-[#1f497d]"><Rich text={l.slice(2)} /></p>;
+                if (l.startsWith('~ ')) return <p key={i} className="italic text-slate-600"><Rich text={l.slice(2)} /></p>;
+                if (l.startsWith('> ')) return <p key={i} className="mt-1 rounded-md border-s-4 border-sky-500 bg-sky-50 px-2 py-1"><Rich text={l.slice(2)} /></p>;
+                if (l.startsWith('-- ')) return <p key={i} className="flex gap-1.5 ps-7"><span aria-hidden="true">◦</span><span><Rich text={l.slice(3)} /></span></p>;
+                if (l.startsWith('- ')) return <p key={i} className="flex gap-1.5 ps-3"><span aria-hidden="true">•</span><span><Rich text={l.slice(2)} /></span></p>;
+                const n = /^(\d+)\. (.*)$/.exec(l);
+                if (n) return <p key={i} className="flex gap-1.5 ps-3"><span className="font-semibold">{n[1]}.</span><span><Rich text={n[2]} /></span></p>;
+                return <p key={i}><Rich text={l} /></p>;
+            })}
+        </div>
+    );
+}
+
+function Figure({ chart }) {
+    const [showPicture, setShowPicture] = React.useState(false);
+    const img = <img src={asset(chart.image)} alt={chart.title || ''} loading="lazy" className="mx-auto w-full max-w-3xl" />;
+    if (chart.table) {
+        return (
+            <Frame chart={chart}>
+                {chart.group === 'chart' && chart.title && <div className="text-center font-bold text-[#13294b]">{chart.title}</div>}
+                {(chart.text || []).filter((l) => l !== `# ${chart.title}`).length > 0 && <TypedText lines={(chart.text || []).filter((l) => !l.startsWith('# ') || l.slice(2) !== chart.title)} />}
+                <PictureTable table={chart.table} />
+                {chart.table.note && <p className="text-xs text-slate-600"><Rich text={chart.table.note} /></p>}
+                <button type="button" onClick={() => setShowPicture((v) => !v)} className="text-xs font-semibold text-sky-700 hover:underline" data-testid="ng-show-picture">
+                    {showPicture ? 'Hide the picture as printed' : 'Show the picture as printed'}
+                </button>
+                {showPicture && img}
+            </Frame>
+        );
+    }
+    return (
+        <Frame chart={chart}>
+            {img}
             {chart.labels?.length ? <figcaption className="text-center text-xs text-slate-500">{chart.labels.join(' · ')}</figcaption> : null}
+            {(chart.text || []).length > 0 && (
+                <details open={chart.group === 'chart'} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                    <summary className="cursor-pointer text-xs font-semibold text-slate-600">The words of this picture (typed from the page)</summary>
+                    <div className="pt-2"><TypedText lines={chart.text} /></div>
+                </details>
+            )}
         </Frame>
     );
 }

@@ -7,17 +7,17 @@ holds. Charts and forms printed as pictures have no PDF text; they are
 typed from the image and checked by eye.
 
 usage: python3 -I scripts/neonatal-guideline/verify_text.py PATH/TO/guidelines.pdf [SECTION ...]"""
-import collections, difflib, html, json, os, re, subprocess, sys
+import collections, difflib, html, json, os, re, subprocess, sys, unicodedata
 
 import pdfplumber
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build_sections import SECTIONS, OFFSET, OUT, pdf_range, page_label  # noqa: E402
-from extract import table_regions  # noqa: E402
+from extract import table_regions, fix_glyphs  # noqa: E402
 
 PUA = re.compile('[\U000F0000-\U0010FFFF-]')
-MARK = ('•', 'o', '▪', '●', '⁃', '◦', '')
+MARK = ('•', 'o', '▪', '●', '⁃', '◦', '', '➢', '', '✓', '')
 
 
 def pdf_lines(pdf, page):
@@ -25,20 +25,38 @@ def pdf_lines(pdf, page):
     out = subprocess.run(['pdftotext', '-bbox-layout', '-f', str(page), '-l', str(page), pdf, '-'], capture_output=True, text=True).stdout
     lines = []
     for ln in re.findall(r'<line[^>]*>(.*?)</line>', out, re.S):
-        ws = [(float(x), float(y), html.unescape(t)) for x, y, t in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)"[^>]*>(.*?)</word>', ln)]
+        # x, the middle of the word's height (as the extractor places words), text
+        ws = [(float(x), (float(y) + float(y2)) / 2, fix_glyphs(html.unescape(t))) for x, y, y2, t in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="[\d.]+" yMax="([\d.]+)">(.*?)</word>', ln)]
         if ws: lines.append(ws)
     return lines
 
 
-def words_of_page(pdf, plumber, page):
-    regions = table_regions(plumber.pages[page - 1])
+def within(b, box, pad=3):
+    return b[0] >= box[0] - pad and b[1] >= box[1] - pad and b[2] <= box[2] + pad and b[3] <= box[3] + pad
+
+
+def words_of_page(pdf, plumber, page, areas=()):
+    """`areas`: [(box, key)]: pictures, drawn charts, forms and grids of the page; their words are kept apart."""
+    regions = [t for t in table_regions(plumber.pages[page - 1]) if not any(within(t, b) for b, _ in areas)]
     flow, tablewords, laststart = [], [[] for _ in regions], {}
+    areawords = {k: [] for _, k in areas}
     for ws in pdf_lines(pdf, page):
         y = ws[0][1]
         if y > 775 or y < 40:           # running footer
             continue
+        # words of a picture, drawn chart, form or grid (pdftotext lines may run across it: word by word)
+        rest = []
+        for x, wy, t in ws:
+            hit = next((k for b, k in areas if b[0] - 2 <= x <= b[2] + 2 and b[1] - 1.5 <= wy <= b[3] + 1.5), None)
+            if hit is not None:
+                t = unicodedata.normalize('NFKC', PUA.sub('▪', t))
+                if t not in MARK: areawords[hit].append(t)
+            else: rest.append((x, wy, t))
+        ws = rest
+        if not ws:
+            continue
         inreg = [i for i, r in enumerate(regions) if r[0] - 2 <= ws[0][0] <= r[2] + 2 and r[1] - 2 <= y <= r[3] + 2]
-        toks = [PUA.sub('▪', t) for _, _, t in ws]
+        toks = [unicodedata.normalize('NFKC', PUA.sub('▪', t)) for _, _, t in ws]
         if inreg:
             i = inreg[0]
             toks = [t for t in toks if t not in MARK]
@@ -55,11 +73,28 @@ def words_of_page(pdf, plumber, page):
         if toks and flow and flow[-1].endswith('-') and toks[0][:1].islower():
             flow[-1] += toks.pop(0)
         flow += toks
-    return flow, [collections.Counter(t) for t in tablewords]
+    return flow, [collections.Counter(t) for t in tablewords], {k: collections.Counter(v) for k, v in areawords.items()}
 
 
 def split(text):
-    return [w for w in text.replace('**', '').split() if w not in ('•',)]
+    text = re.sub(r'\{\{img:[^}]*\}\}', ' ', text)            # a picture in a table cell has no text
+    return [w for w in unicodedata.normalize('NFKC', text.replace('**', '')).split() if w not in ('•',)]
+
+
+def areas_of(sec):
+    """(pdf page, box, key, built words) of each picture, drawn chart, form and grid of the section."""
+    out = []
+    for c in sec.get('charts', []):
+        if isinstance(c.get('region'), dict):
+            out.append((c['region']['pdf_page'], c['region']['box'], c['id'], collections.Counter(w for l in c.get('pdfText', []) for w in split(l) if w not in MARK)))
+    for f in sec.get('forms', []):
+        if isinstance(f.get('region'), dict):   # what the form shows: its rules, column headings and footnote
+            lines = [f.get('rules', {}).get('title', ''), *f.get('rules', {}).get('lines', []), *(c['label'] for c in f.get('columns', [])), f.get('footnote', '')]
+            out.append((f['region']['pdf_page'], f['region']['box'], f['id'], collections.Counter(w for l in lines for w in split(l))))
+    for b in sec['blocks']:
+        if b['type'] == 'table' and b.get('region'):
+            out.append((b['region']['pdf_page'], b['region']['box'], b['id'], collections.Counter(w for r in [b['header'], *b['rows']] for c in r for l in c for w in split(l))))
+    return out
 
 
 def built_words(sec):
@@ -70,7 +105,7 @@ def built_words(sec):
             flow.extend(split(it['text'])); items(it.get('items', []))
     for b in sec['blocks']:
         if b['type'] == 'ul': items(b['items'])
-        elif b['type'] == 'table':
+        elif b['type'] == 'table' and not b.get('region'):
             tables.append((b['page'], collections.Counter(w for c in [*b['header'], *(x for r in b['rows'] for x in r)] for line in c for w in split(line))))
         elif b['type'] == 'signatures':
             sig = next(x for x in sec.get('signatures', []) if x['id'] == b['signatures'])
@@ -89,11 +124,12 @@ if __name__ == '__main__':
     bad = 0
     for sid in (sys.argv[2:] or list(SECTIONS)):
         sec = json.load(open(os.path.join(OUT, f'{sid}.json'), encoding='utf-8'))
-        a, ptables = [], []
+        a, ptables, pareas = [], [], {}
         lo, hi = pdf_range(sid)
+        areas = areas_of(sec)
         for pp in range(lo, hi + 1):
-            f, t = words_of_page(pdf, plumber, pp)
-            a += f; ptables += [(page_label(pp), c) for c in t]
+            f, t, ar = words_of_page(pdf, plumber, pp, [(box, key) for p2, box, key, _ in areas if p2 == pp])
+            a += f; ptables += [(page_label(pp), c) for c in t]; pareas.update(ar)
         # the section's own documented corrections (build_sections.py) apply to the PDF side too
         joined = ' '.join(a)
         for x, y in SECTIONS[sid][2].get('replace', []):
@@ -101,6 +137,12 @@ if __name__ == '__main__':
         a = joined.split()
         b, btables = built_words(sec)
         ops = [op for op in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes() if op[0] != 'equal']
+        # words that differ only in spacing ("90 %" / "90%", "SpO 2" / "SpO2") are the same text:
+        # within each difference, the letters on both sides must be the same, in the same order
+        ops = [op for op in ops if ''.join(a[op[1]:op[2]]) != ''.join(b[op[3]:op[4]])]
+        if ops:   # a difference may also be split across neighbouring operations: compare the whole stream
+            ca, cb = ''.join(a), ''.join(b)
+            if ca == cb: ops = []
         # words pdftotext reads in another order on the same line: the same words deleted in one place and inserted in another
         dels = collections.Counter(w for op in ops if op[0] == 'delete' for w in a[op[1]:op[2]])
         ins = collections.Counter(w for op in ops if op[0] == 'insert' for w in b[op[3]:op[4]])
@@ -109,7 +151,23 @@ if __name__ == '__main__':
         for op, i1, i2, j1, j2 in diffs:
             print(f'   {op:7} PDF: {" ".join(a[max(0,i1-3):i2+3])!r}\n           app: {" ".join(b[max(0,j1-3):j2+3])!r}')
         bad += len(diffs) + (len(ptables) != len(btables))
+        def same_letters(pc, bc):
+            return sorted(''.join(w * n for w, n in pc.items())) == sorted(''.join(w * n for w, n in bc.items()))
+        for _, _, key, bc in areas:
+            pc = pareas.get(key, collections.Counter())
+            if same_letters(pc, bc): continue
+            missing, extra = +(pc - bc), +(bc - pc)
+            for w in list(extra):
+                for k in range(1, len(w)):
+                    if extra[w] and missing.get(w[:k]) and missing.get(w[k:]):
+                        missing[w[:k]] -= 1; missing[w[k:]] -= 1; extra[w] -= 1
+            missing, extra = +missing, +extra
+            if missing or extra:
+                print(f'   area {key}: {sum(pc.values())} words, missing {dict(missing)} extra {dict(extra)}')
+                bad += 1
         for (pp, pc), (bp, bc) in zip(ptables, btables):
+            if same_letters(pc, bc):
+                print(f'   table p.{pp}: {sum(pc.values())} words, same words'); continue
             missing, extra = pc - bc, bc - pc
             # a word the PDF breaks at a line end inside a cell ("tube-" / "feeding;") is one word in the app
             for w in list(extra):

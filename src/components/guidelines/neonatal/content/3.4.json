@@ -1,0 +1,543 @@
+{
+ "id": "3.4",
+ "title": "3.4 Neonatal Arrhythmia",
+ "pages": [
+  196,
+  201
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 196,
+   "text": "3.4 Neonatal Arrhythmia",
+   "id": "3.4-1"
+  },
+  {
+   "type": "h3",
+   "page": 196,
+   "text": "Synopsis & Key Points",
+   "id": "3.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 196,
+   "items": [
+    {
+     "text": "Arrhythmias in the neonatal period are not uncommon and may occur in neonates with a normal heart or in those with structural heart disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrhythmias are classified into benign and non-benign",
+     "style": "disc"
+    },
+    {
+     "text": "The electrocardiogram (ECG) is the gold standard for the diagnosis of abnormal rhythm.",
+     "style": "disc"
+    },
+    {
+     "text": "Immediate recognition and optimal management following PALS guideline is crucial for non-benign arrhythmia",
+     "style": "disc"
+    },
+    {
+     "text": "The pediatric cardiology team should be consulted early for a full cardiac evaluation.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 196,
+   "text": "3.4.1 Definition & Epidemiology",
+   "id": "3.4-4"
+  },
+  {
+   "type": "p",
+   "page": 196,
+   "text": "**Definition:** Neonatal arrhythmias refer to irregular heart rhythms that occur in newborns, **Neonatal** arrhythmias are classified as either",
+   "id": "3.4-5"
+  },
+  {
+   "type": "ul",
+   "page": 196,
+   "items": [
+    {
+     "text": "Benign, like sinus arrhythmia, premature atrial contraction (PAC), premature ventricular contraction (PVC), and junctional rhythm; these arrhythmias have no clinical significance and do not need therapy.",
+     "style": "disc"
+    },
+    {
+     "text": "Non-benign. Like Supraventricular tachycardia (SVT), ventricular tachycardia (VT), atrioventricular (AV) conduction abnormalities, and genetic arrhythmias such as congenital long-QT syndrome.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-6"
+  },
+  {
+   "type": "h4",
+   "page": 196,
+   "text": "Epidemiology:",
+   "id": "3.4-7"
+  },
+  {
+   "type": "ul",
+   "page": 196,
+   "items": [
+    {
+     "text": "Occurs in 1 -5 percent of all newborns.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-8"
+  },
+  {
+   "type": "h3",
+   "page": 196,
+   "text": "3.4.2 Risk factors / Etiology:",
+   "id": "3.4-9"
+  },
+  {
+   "type": "ul",
+   "page": 196,
+   "items": [
+    {
+     "text": "Congenital structural heart disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Dehydration",
+     "style": "disc"
+    },
+    {
+     "text": "Electrolyte imbalance",
+     "style": "disc"
+    },
+    {
+     "text": "Inflammation",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic mutation",
+     "style": "disc"
+    },
+    {
+     "text": "Medication side effects",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-10"
+  },
+  {
+   "type": "h3",
+   "page": 197,
+   "text": "3.4.3 Clinical Presentation:",
+   "id": "3.4-11"
+  },
+  {
+   "type": "p",
+   "page": 197,
+   "text": "Symptoms and signs of neonatal arrhythmia: Can vary depending on the type of heart rhythm and generally include:",
+   "id": "3.4-12"
+  },
+  {
+   "type": "ul",
+   "page": 197,
+   "items": [
+    {
+     "text": "Abnormally fast or slow heartbeat",
+     "style": "disc"
+    },
+    {
+     "text": "Shortness of breathing",
+     "style": "disc"
+    },
+    {
+     "text": "Irritability",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding difficulties",
+     "style": "disc"
+    },
+    {
+     "text": "Frontal sweating",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-13"
+  },
+  {
+   "type": "h3",
+   "page": 197,
+   "text": "3.4.4 Diagnosis & Workup:",
+   "id": "3.4-14"
+  },
+  {
+   "type": "p",
+   "page": 197,
+   "text": "For management of arrhythmias, consult the Cardiology team if available. Diagnostic methods:",
+   "id": "3.4-15"
+  },
+  {
+   "type": "ul",
+   "page": 197,
+   "items": [
+    {
+     "text": "Check the general condition of the baby, respiratory rate, capillary refill time, S PO2 and Blood pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "12 lead electrocardiograms with Heart rate determination (ECG strip, count number of QRS complexes in 6 sec x 10) look for possible risk factors like infection, anemia, electrolyte disturbance or metabolic causes.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-16"
+  },
+  {
+   "type": "p",
+   "page": 197,
+   "text": "NB:",
+   "id": "3.4-17"
+  },
+  {
+   "type": "ul",
+   "page": 197,
+   "items": [
+    {
+     "text": "Normal heart rate in the neonates varies between 120-230/min .",
+     "style": "disc"
+    },
+    {
+     "text": "In Sinus rhythm P wave is positive in lead 1, aVF and negative in lead aVR . In a rhythm strip tracing every P wave is followed by QRS complex.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-18"
+  },
+  {
+   "type": "h3",
+   "page": 197,
+   "text": "3.4.5 Types of Arrhythmias in Neonates",
+   "id": "3.4-19"
+  },
+  {
+   "type": "table",
+   "page": 197,
+   "header": [
+    [
+     "**Premature contraction or extrasystoles**"
+    ],
+    [
+     "**Premature atrial and ventricular complexes**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Neonatal tachyarrhythmias**"
+     ],
+     [
+      "Supraventricular tachycardias",
+      "Atrial flutter",
+      "Ventricular tachycardias"
+     ]
+    ],
+    [
+     [
+      "**Neonatal bradyarrhythmias**"
+     ],
+     [
+      "Sinus bradycardia",
+      "Complete AV block"
+     ]
+    ],
+    [
+     [
+      "**Genetic arrhythmias**"
+     ],
+     [
+      "Long-QT syndrome",
+      "Catecholaminergic polymorphic VT",
+      "Short-QT syndrome"
+     ]
+    ]
+   ],
+   "id": "3.4-20"
+  },
+  {
+   "type": "h3",
+   "page": 198,
+   "text": "Benign Arrhythmia",
+   "id": "3.4-21"
+  },
+  {
+   "type": "table",
+   "page": 198,
+   "header": [
+    [
+     "**Type of arrhythmia**"
+    ],
+    [
+     "**ECG pattern**"
+    ],
+    [
+     "**Action plan**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Premature atrial contraction PACS**"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-198-1.webp}}"
+     ],
+     [
+      "Isolated PACs may be due to electrolyte abnormalities, hypoglycemia, hypoxia, and hyperthyroidism. Generally, benign treat underline cause."
+     ]
+    ],
+    [
+     [
+      "**Premature ventricular contractions**"
+     ],
+     [],
+     [
+      "Isolated PVCs usually spontaneously resolve, and no treatment is required in neonates with a normal heart."
+     ]
+    ]
+   ],
+   "id": "3.4-22"
+  },
+  {
+   "type": "h3",
+   "page": 198,
+   "text": "Non-Benign Arrhythmia",
+   "id": "3.4-23"
+  },
+  {
+   "type": "table",
+   "page": 198,
+   "header": [
+    [
+     "Supraventricular tachycardias"
+    ],
+    [
+     "{{img:neonatal-guideline/book/fig-198-3.webp}}",
+     "Narrow QRS tachycardia with a ventricular rate of >230 beats/min."
+    ],
+    [
+     "See the flow chart below"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Atrial flutter"
+     ],
+     [
+      "saw-tooth flutter waves"
+     ],
+     [
+      "**Unstable**: Synchronized electrical cardioversion-0.5-1 j/kg",
+      "**Stable:** digoxin, propranolol,"
+     ]
+    ],
+    [
+     [
+      "Ventricular tachycardias"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-198-5.webp}}",
+      "Wide QRS complex tachycardias."
+     ],
+     [
+      "**Unstable**: synchronized electrical cardioversion 0.5-1 joule/Kg",
+      "Stable: lidocaine, procainamide"
+     ]
+    ]
+   ],
+   "id": "3.4-24"
+  },
+  {
+   "type": "table",
+   "page": 199,
+   "header": [],
+   "rows": [
+    [
+     [
+      "Complete heart block"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-199-1.webp}}",
+      "Atrioventricular dissociation"
+     ],
+     [
+      "**Unstable**: A B C, O2, Atropine, isoproterenol infusion",
+      "**Stable:** Treat underlying causes- Permanent pacemaker in AV blockwith ventricular rate < 55 (newborn)"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "Supraventricular tachycardias"
+    ],
+    [
+     "{{img:neonatal-guideline/book/fig-198-3.webp}}",
+     "Narrow QRS tachycardia with a ventricular rate of >230 beats/min."
+    ],
+    [
+     "See the flow chart below"
+    ]
+   ],
+   "id": "3.4-25"
+  },
+  {
+   "type": "h3",
+   "page": 199,
+   "text": "Figure 1: Management of SVT",
+   "id": "3.4-26"
+  },
+  {
+   "type": "chart",
+   "page": 199,
+   "chart": "fig-199-2",
+   "id": "3.4-27"
+  },
+  {
+   "type": "h3",
+   "page": 200,
+   "text": "3.4.6 Management Algorithm:",
+   "id": "3.4-28"
+  },
+  {
+   "type": "h4",
+   "page": 200,
+   "text": "Summary of Immediate Management of Arrhythmia in Neonates:",
+   "id": "3.4-29"
+  },
+  {
+   "type": "chart",
+   "page": 200,
+   "chart": "fig-200-1",
+   "id": "3.4-30"
+  },
+  {
+   "type": "h3",
+   "page": 201,
+   "text": "References:",
+   "id": "3.4-31"
+  },
+  {
+   "type": "ul",
+   "page": 201,
+   "items": [
+    {
+     "text": "Eun Ban Neonatal arrhythmias: diagnosis, treatment, and clinical outcome Korean J Pediatr 2017;60(11):344-352",
+     "style": "disc"
+    },
+    {
+     "text": "Badrawi N, Hegazy RA, Tokovic E, Lotfy W, Mahmoud F, Aly H. Arrhythmia in the neonatal intensive care unit. Pediatr Cardiol 2009; 30:325-30.",
+     "style": "disc"
+    },
+    {
+     "text": "Kundak AA, Dilli D, Karagöl B, Karadağ N, Zenciroğlu A, Okumuş N, et al. Non benign neonatal arrhythmias observed in a tertiary neonatal intensive care unit. Indian J Pediatr 2013;80:555-9.",
+     "style": "disc"
+    },
+    {
+     "text": "Doniger SJ, Sharieff GQ. Pediatric dysrhythmias. Pediatr Clin North .Am 2006;53:85- 105, vi.",
+     "style": "disc"
+    },
+    {
+     "text": "Jaeggi E, Öhman A. Fetal and neonatal arrhythmias. Clin Perinatol 2016;43:99-112.",
+     "style": "disc"
+    },
+    {
+     "text": "Nagashima M, Matsushima M, Ogawa A, Ohsuga A, Kaneko T, Yazaki T, et al. Cardiac arrhythmias in healthy children revealed by 24-hour ambulatory ECG monitoring. Pediatr Cardiol 1987;8:103-8.",
+     "style": "disc"
+    },
+    {
+     "text": "Batra A, J Silka M. Ventricular arrhythmias. Prog Pediatr Cardiol 2000;11:39-45.",
+     "style": "disc"
+    },
+    {
+     "text": "De Rosa G, Butera G, Chessa M, Pardeo M, Bria S, Buonuomo PS, et al. Outcome of newborns with asymptomatic monomorphic ventricular arrhythmia. Arch Dis Child Fetal Neonatal Ed 2006;91:F419-22.",
+     "style": "disc"
+    },
+    {
+     "text": "Batra AS, Silka MJ, Borquez A, Cuneo B, Dechert B, Jaeggi E, Kannankeril PJ, Tabulov C, Tisdale JE, Wolfe D. Pharmacological management of cardiac arrhythmias in the fetal and neonatal periods: a scientific statement from the American Heart Association. Circulation. 2024 Mar 5;149(10):e937-52.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.4-32"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-199-2",
+   "section": "3.4",
+   "page": 199,
+   "kind": "figure",
+   "title": "Figure 1: Management of SVT",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-199-2.webp",
+   "pdfText": [],
+   "text": [
+    "> Attempt vagal maneuvers* and obtain IV access",
+    "> Rapid push of adenosine; 0.2 mg/kg IV",
+    "- Brief termination with reinitiation of SVT",
+    "- Rapid push of adenosine 0.3-0.4 mg/kg IV",
+    "> Esmolol 500 mcg/kg IV; 500 mcg/kg rapid IV bolus followed by 50–200 mcg/kg/min",
+    "Amiodarone 5 mg/kg IV; Loading 5 mg/kg over 20–60 min (infusion rate not exceeding 0.25 mg/kg/min)",
+    "> Termination with sustained sinus rhythm",
+    "# No preexcitation",
+    "> Propranolol 2-4 mg/kg/d OR Digoxin 10 mcg/kg/d",
+    "# Preexcitation",
+    "> Propranolol 2-4 mg/kg/d",
+    "* Place a bag of iced water over an infant's eyes and forehead and hold for 15-30 seconds. Do not cover the infant's nose or mouth"
+   ],
+   "region": {
+    "pdf_page": 223,
+    "box": [
+     75.0,
+     296.7,
+     563.2,
+     607.1
+    ]
+   }
+  },
+  {
+   "id": "fig-200-1",
+   "section": "3.4",
+   "page": 200,
+   "kind": "figure",
+   "title": "3.4.6 Management Algorithm: Tachyarrhythmia and Bradyarrhythmia",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-200-1.webp",
+   "pdfText": [],
+   "text": [
+    "# TACHYARRHYTHIIA",
+    "# NARROW-QRS",
+    "- **Stable** → Vagal maneuvers adenosine, propranolol or digoxin",
+    "- **Unstable** → Synchronized Cardioversion",
+    "# WIDE-QRS",
+    "- **Stable** → Procainamide. lidocaine In VT",
+    "- **Unstable** → Synchronizeıd cardioversion → no response → asynchronous mode",
+    "# BRADYARRHYTHMIA",
+    "- **Unstable** → A B C;* atropine & isoproterenol. temporary transvenous pacing.",
+    "* A B C, airway, breathing, circulation"
+   ],
+   "region": {
+    "pdf_page": 224,
+    "box": [
+     76.5,
+     121.9,
+     539.2,
+     430.4
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}
