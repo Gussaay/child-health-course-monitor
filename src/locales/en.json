@@ -9164,13 +9164,7 @@
     "edit": "Edit",
     "status_pending": "Waiting",
     "status_approved": "Approved",
-    "status_rejected": "Rejected",
-    "application_saved": "Your profile is saved",
-    "application_ask_facilitator": "Are you a trained facilitator who wants to apply to the facilitators list?",
-    "application_ask_team": "Do you want to apply to join the program team?",
-    "application_apply_facilitator": "Yes, fill the facilitator form",
-    "application_apply_team": "Yes, fill the team member form",
-    "application_skip": "No, go to the app"
+    "status_rejected": "Rejected"
   },
   "registrations": {
     "intro": "Accounts, the work details people gave after signing in, and their requests to join a team.",
