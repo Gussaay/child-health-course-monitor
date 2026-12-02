@@ -332,7 +332,7 @@ jobs:
       # time it is opened. Only the web site gets them: the APK and the
       # over-the-air zip were made from dist/ before this step.
       - name: Restore earlier releases' files
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: previous-assets
           key: web-assets-${{ github.run_id }}
@@ -397,7 +397,7 @@ jobs:
 
       # Saved only after a successful deploy, for the next release to keep.
       - name: Save this release's files for the next deploy
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: previous-assets
           key: web-assets-${{ github.run_id }}
