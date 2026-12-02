@@ -20,9 +20,10 @@ import {
 } from 'lucide-react';
 import '../arabic';
 import { Spinner } from '../../CommonComponents';
+import { Popup } from '../Popup';
 import { useHighlight, HIGHLIGHT_CSS } from '../useSearchHighlight';
 import {
-    BOOK_SUBTITLE, BOOK_TITLE, BUILT, PARTS, builtIds, buildIndex, chartsOf, findPage, formsOf, isBuilt, neighbours, pickSection,
+    BOOK_SUBTITLE, BOOK_TITLE, BUILT, PARTS, builtIds, buildIndex, chapterOf, chartsOf, findPage, formsOf, isBuilt, neighbours, pickSection,
     plain, searchBook, sectionHtml, sectionOutline, SSN_DIVISION,
 } from './neonatalModel';
 import { BlockView } from './BlockView';
@@ -108,8 +109,8 @@ export default function NeonatalGuideline({ place, go, preloaded = null }) {
 
     let body;
     if (query.trim()) body = <SearchResults results={results} onOpen={openResult} />;
-    else if (mode === 'forms') body = <FormsPage forms={forms} onOpen={open} />;
-    else if (mode === 'charts') body = <ChartsPage charts={charts} onOpen={open} />;
+    else if (mode === 'forms') body = <FormsPage forms={forms} onOpen={open} openItem={place.part} />;
+    else if (mode === 'charts') body = <ChartsPage charts={charts} onOpen={open} openItem={place.part} />;
     else if (section) body = <SectionReader section={section} sectionId={sectionId} onOpen={open} onContents={toContents} />;
     else body = <Contents sections={sections} onOpen={open} />;
 
@@ -366,30 +367,100 @@ function SectionReader({ section, sectionId, onOpen, onContents }) {
 
 // Where a chart or form is printed, opening the guideline at that place.
 function InBook({ item, onOpen }) {
+    const { t } = useTranslation();
     return (
         <button type="button" onClick={() => onOpen(item.section, item.block)} className="inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:underline" data-testid="ng-in-book">
-            <BookOpen size={14} /> {`${where(item)}${shortTitle(item)}`} · p. {item.page}
+            <BookOpen size={14} /> {t('guidelines.neonatal.open_in_book', 'Open in the guideline')}: {`${where(item)}${shortTitle({ title: item.sectionTitle })}`} · p. {item.page}
         </button>
     );
 }
 
-function ChartsPage({ charts, onOpen }) {
+// The forms or the charts of the guideline as a list by chapter: each chapter
+// folds open to its items (title, section, page); an item opens in a pop-up
+// (the form to fill in, or the chart) with a link to its place in the book.
+function ByChapter({ items, kind, onOpen, openItem = '' }) {
     const { t } = useTranslation();
-    if (!charts.length) return <p className="text-sm text-slate-500 p-4">{t('guidelines.neonatal.no_charts', 'No charts in the sections added so far.')}</p>;
+    const groups = PARTS.map((ch) => ({ ch, list: items.filter((x) => chapterOf(x.section) === ch) }));
+    const first = groups.find((g) => g.list.length);
+    const keyOf = (ch) => ch.label || ch.title;
+    const [openParts, setOpenParts] = useState(() => new Set(first ? [keyOf(first.ch)] : []));
+    const [shown, setShown] = useState(() => (items.some((x) => x.id === openItem) ? openItem : ''));
+    const current = items.find((x) => x.id === shown) || null;
+    const toggle = (key) => setOpenParts((cur) => { const next = new Set(cur); if (next.has(key)) next.delete(key); else next.add(key); return next; });
+    const Icon = kind === 'form' ? ClipboardList : LineChart;
+    const noun = (n) => {
+        if (kind === 'form') return n === 1 ? t('guidelines.neonatal.one_form', '1 form') : t('guidelines.neonatal.n_forms', '{{count}} forms', { count: n });
+        return n === 1 ? t('guidelines.neonatal.one_chart', '1 chart or flowchart') : t('guidelines.neonatal.n_charts', '{{count}} charts and flowcharts', { count: n });
+    };
     return (
-        <div className="space-y-6" data-testid="ng-charts">
-            <p className="text-sm text-slate-600">{t('guidelines.neonatal.charts_note', 'Every chart and flowchart of the guideline, as printed. Each is also in its place in the guideline.')}</p>
-            {charts.map((c) => (
-                <section key={c.id} className="space-y-2" id={`ng-chart-${c.id}`}>
-                    <div className="flex justify-end"><InBook item={c} onOpen={onOpen} /></div>
-                    <ChartView chart={c} />
-                </section>
-            ))}
+        <div className="space-y-3" data-testid={kind === 'form' ? 'ng-forms' : 'ng-charts'}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm text-slate-600">{kind === 'form'
+                    ? t('guidelines.neonatal.forms_note', 'Every form of the guideline, to fill in and print. Each is also in its place in the guideline.')
+                    : t('guidelines.neonatal.charts_note', 'Every chart and flowchart of the guideline, as printed. Each is also in its place in the guideline.')}</p>
+                <div className="flex gap-2">
+                    <button type="button" onClick={() => setOpenParts(new Set(PARTS.map(keyOf)))} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-list-expand">{t('guidelines.neonatal.expand_all', 'Expand all')}</button>
+                    <button type="button" onClick={() => setOpenParts(new Set())} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">{t('guidelines.neonatal.collapse_all', 'Collapse all')}</button>
+                </div>
+            </div>
+            <ol className="space-y-2">
+                {groups.filter((g) => !g.ch.front || g.list.length).map(({ ch, list }) => {
+                    const key = keyOf(ch);
+                    const isOpen = openParts.has(key) && list.length > 0;
+                    const built = ch.sections.some((x) => isBuilt(x.id));
+                    return (
+                        <li key={key} className="rounded-xl border border-slate-200 bg-white" data-testid="ng-list-part">
+                            <button type="button" onClick={() => list.length && toggle(key)} aria-expanded={isOpen} disabled={!list.length}
+                                className="flex w-full items-center gap-2 px-3 py-2.5 text-start disabled:cursor-default">
+                                <ChevronDown size={18} className={`shrink-0 transition ${list.length ? 'text-slate-500' : 'text-slate-200'} ${isOpen ? '' : '-rotate-90 rtl:rotate-90'}`} />
+                                <span className="min-w-0 flex-1">
+                                    <span className={`block font-bold ${list.length ? 'text-[#1f497d]' : 'text-slate-500'}`}>{[ch.label, ch.title].filter(Boolean).join(' ')}</span>
+                                    <span className="block text-[11px] text-slate-500">
+                                        {list.length ? noun(list.length)
+                                            : built ? (kind === 'form' ? t('guidelines.neonatal.no_forms_chapter', 'No forms in this chapter') : t('guidelines.neonatal.no_charts_chapter', 'No charts in this chapter'))
+                                                : t('guidelines.neonatal.soon_part', 'Not in the app yet')}
+                                    </span>
+                                </span>
+                                <span className="shrink-0 text-xs text-slate-500">p. {ch.page}</span>
+                            </button>
+                            {isOpen && (
+                                <ol className="space-y-1.5 border-t border-slate-100 p-2">
+                                    {list.map((x) => (
+                                        <li key={x.id} data-list-item={x.id}>
+                                            <button type="button" onClick={() => setShown(x.id)} aria-haspopup="dialog"
+                                                className="flex w-full items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-start hover:border-sky-400 hover:bg-sky-50">
+                                                <Icon size={16} className={`shrink-0 ${kind === 'form' ? 'text-emerald-600' : 'text-indigo-600'}`} />
+                                                <span className="min-w-0 flex-1 text-sm font-semibold text-slate-900">{x.title}</span>
+                                                <span className="shrink-0 text-[11px] text-slate-500">{`${where(x)}`}p. {x.page}</span>
+                                                <ChevronRight size={16} className="shrink-0 text-slate-400 rtl:-scale-x-100" />
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ol>
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
+            {current && (
+                <Popup title={current.title} onClose={() => setShown('')} wide testid="ng-popup">
+                    <div className="space-y-3" dir="ltr" lang="en">
+                        <div className="flex justify-end"><InBook item={current} onOpen={onOpen} /></div>
+                        {kind === 'form' ? <FormView form={current} /> : <ChartView chart={current} />}
+                    </div>
+                </Popup>
+            )}
         </div>
     );
 }
 
-function FormsPage({ forms, onOpen }) {
+function ChartsPage({ charts, onOpen, openItem }) {
+    const { t } = useTranslation();
+    if (!charts.length) return <p className="text-sm text-slate-500 p-4">{t('guidelines.neonatal.no_charts', 'No charts in the sections added so far.')}</p>;
+    return <ByChapter items={charts} kind="chart" onOpen={onOpen} openItem={openItem} />;
+}
+
+function FormsPage({ forms, onOpen, openItem }) {
     const { t } = useTranslation();
     if (!forms.length) {
         return (
@@ -400,15 +471,5 @@ function FormsPage({ forms, onOpen }) {
             </div>
         );
     }
-    return (
-        <div className="space-y-6" data-testid="ng-forms">
-            <p className="text-sm text-slate-600">{t('guidelines.neonatal.forms_note', 'Every form of the guideline, to fill in and print. Each is also in its place in the guideline.')}</p>
-            {forms.map((f) => (
-                <div key={f.id} className="space-y-2">
-                    <div className="flex justify-end"><InBook item={f} onOpen={onOpen} /></div>
-                    <FormView form={f} />
-                </div>
-            ))}
-        </div>
-    );
+    return <ByChapter items={forms} kind="form" onOpen={onOpen} openItem={openItem} />;
 }

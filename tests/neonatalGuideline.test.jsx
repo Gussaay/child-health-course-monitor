@@ -290,6 +290,23 @@ describe('Place in the app and the library link', () => {
     });
 });
 
+describe('The division page', async () => {
+    const { default: ProtocolsGuidelines } = await import('../src/components/guidelines/ProtocolsGuidelines');
+    const at = (search) => { window.history.replaceState({}, '', `/protocols-guidelines${search}`); };
+    it('has Charts & flowcharts right under Forms, beside Manage for editors', () => {
+        at('?div=Small+%26+Sick+Newborn');
+        const html = renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageOnlineCourses: true }} />);
+        const order = ['pg-sec-protocol', 'pg-sec-forms', 'pg-sec-charts', 'pg-sec-manage'].map((id) => html.indexOf(id));
+        order.forEach((i) => expect(i).toBeGreaterThan(-1));
+        expect([...order].sort((a, b) => a - b)).toEqual(order);
+        expect(html).toMatch(/sm:col-start-2 sm:row-start-2"><button[^>]*data-testid="pg-sec-charts"/);
+        expect(html).toMatch(/sm:col-start-1 sm:row-start-2"><button[^>]*data-testid="pg-sec-manage"/);
+        at('?div=IMNCI');
+        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).not.toContain('pg-sec-charts');
+        at('');
+    });
+});
+
 describe('The page', async () => {
     const { default: NeonatalGuideline } = await import('../src/components/guidelines/neonatal/NeonatalGuideline');
     const place = (p = {}) => ({ div: 'Small & Sick Newborn', sec: 'protocol', part: '', topic: '', form: '', q: '', ...p });
@@ -319,15 +336,33 @@ describe('The page', async () => {
     });
     it('has the charts and the forms on pages of their own, each linked to its place in the book', () => {
         const charts = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'charts' })} go={go} preloaded={book} />);
+        // a list by chapter: chapter 1 open, each chart folded until opened
         expect(charts).toContain('ng-charts');
-        expect(charts.match(/data-testid="ng-chart"/g)).toHaveLength(5);
-        expect(charts.match(/data-testid="ng-in-book"/g)).toHaveLength(5);
-        expect(charts).toContain('Specialised follow-up of infants at high risk (including preterm infants)');
+        expect(charts.match(/data-testid="ng-list-part"/g)).toHaveLength(13);
+        expect(charts).toContain('5 charts and flowcharts');
+        expect(charts.match(/data-list-item=/g)).toHaveLength(5);
+        expect(charts).not.toContain('data-testid="ng-chart"');
+        ['Standard Interventions According to Level of Care', 'SUDAN NEONATAL RESUSCITATION FLOWCHART'].forEach((x) => expect(charts).toContain(x));
+        // a chart opens in a pop-up (a link to one chart opens it there)
+        const one = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'charts', part: 'sudan-resuscitation-flowchart' })} go={go} preloaded={book} />);
+        expect(one).toContain('data-testid="ng-popup"');
+        expect(one).toContain('role="dialog"');
+        expect(one.match(/data-testid="ng-chart"/g)).toHaveLength(1);
+        expect(one.indexOf('ng-popup')).toBeLessThan(one.indexOf('data-chart="sudan-resuscitation-flowchart"'));
+        expect(one).toContain('data-chart="sudan-resuscitation-flowchart"');
+        expect(one).toContain('ng-in-book');
+        expect(one.replace(/<[^>]+>/g, '')).toContain('Open in the guideline: 1.3 Neonatal Resuscitation · p. 33');
         const forms = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms' })} go={go} preloaded={book} />);
         expect(forms).toContain('ng-forms');
-        expect(forms.match(/type="checkbox"/g)).toHaveLength(15);
-        expect(forms).toContain('0 of 15 ticked');
-        expect(forms).toContain('kmc-logos.webp');
+        expect(forms).toContain('>1 form<');
+        expect(forms).toContain('KMC positioning checklist');
+        expect(forms).not.toContain('ng-popup');
+        expect(forms).not.toContain('type="checkbox"');
+        const form = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms', part: 'kmc-positioning-checklist' })} go={go} preloaded={book} />);
+        expect(form).toContain('data-testid="ng-popup"');
+        expect(form.match(/type="checkbox"/g)).toHaveLength(15);
+        expect(form).toContain('0 of 15 ticked');
+        expect(form).toContain('kmc-logos.webp');
         expect(renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms' })} go={go} preloaded={[s11, s12]} />)).toContain('ng-no-forms');
     });
     it('keeps every chart and form in its place in the guideline too', () => {

@@ -16,11 +16,15 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './arabic';
-import { X, CalendarClock, Eraser, MessageCircle, Stethoscope } from 'lucide-react';
+import { CalendarClock, Eraser, MessageCircle, Stethoscope } from 'lucide-react';
 import { Spinner } from '../CommonComponents';
 import { GuideBlock } from '../imnci/treatmentGuideView';
 import { GENERAL, guideForTopic, kindOfGroup, pagesFor, topicsFor } from '../imnci/topics';
 import { FORM_SECTION } from './chartMarks';
+import { Popup } from './Popup';
+
+// The pop-up shell, kept where other pages already import it from.
+export { Popup };
 
 const ChildForm = lazy(() => import('../imnci/form').then((m) => ({ default: m.ChildForm })));
 const InfantForm = lazy(() => import('../imnci/form').then((m) => ({ default: m.InfantForm })));
@@ -58,28 +62,6 @@ export function followupFor(part, topic, classDoc, guideDoc) {
     const own = topic && topic !== FOLLOWUP ? guideForTopic(part, topic, guideDoc, known).followup.filter((e) => all.some((x) => x.gi === e.gi && x.bi === e.bi)) : [];
     const ownKeys = new Set(own.map((e) => `${e.gi}.${e.bi}`));
     return [...own, ...all.filter((e) => !ownKeys.has(`${e.gi}.${e.bi}`))];
-}
-
-/** A pop-up panel over the page (above it, under the form's own save message). */
-export function Popup({ title, onClose, wide = false, children, testid, bodyRef }) {
-    const { t, i18n } = useTranslation();
-    useEffect(() => {
-        const esc = (e) => { if (e.key === 'Escape') onClose(); };
-        window.addEventListener('keydown', esc);
-        return () => window.removeEventListener('keydown', esc);
-    }, [onClose]);
-    return (
-        <div className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center bg-black/50 sm:p-4" dir={i18n.dir()} role="dialog" aria-modal="true" aria-label={title} data-testid={testid}
-            onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-            <div className={`w-full ${wide ? 'sm:max-w-6xl h-[95vh] sm:h-[92vh]' : 'sm:max-w-md max-h-[90vh]'} flex flex-col rounded-t-2xl sm:rounded-2xl bg-white shadow-2xl`}>
-                <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-                    <h3 className="font-bold text-slate-900">{title}</h3>
-                    <button type="button" onClick={onClose} aria-label={t('shared_ui.common.close', 'Close')} className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800"><X size={20} /></button>
-                </div>
-                <div ref={bodyRef} className="flex-1 overflow-y-auto p-4">{children}</div>
-            </div>
-        </div>
-    );
 }
 
 const Section = ({ icon: Icon, title, hint, children, testid, tone = 'sky' }) => (

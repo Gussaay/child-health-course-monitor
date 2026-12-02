@@ -186,15 +186,22 @@ function DivisionHome({ division, canManage, onOpen }) {
                         : ready
                         ? t('guidelines.sections.forms_desc', 'The recording forms and approved checklists and SOPs: open, fill in, print or share.')
                         : t('guidelines.sections.forms_soon', 'Not in the app yet.')} />
+                {/* A guidelines book: Charts & flowcharts right under Forms (and Manage beside it, for editors). */}
+                {book && (
+                    <div className="grid sm:col-start-2 sm:row-start-2">
+                        <SectionCard icon={LineChart} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-charts" onClick={() => onOpen('charts')}
+                            title={t('guidelines.sections.charts', 'Charts & flowcharts')}
+                            desc={t('guidelines.sections.charts_desc', 'Every chart and flowchart of the guideline, such as the Sudan Neonatal Resuscitation Flowchart.')} />
+                    </div>
+                )}
+                {book && canManage && (
+                    <div className="grid sm:col-start-1 sm:row-start-2">
+                        <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
+                            title={t('guidelines.sections.manage', 'Manage')}
+                            desc={t('guidelines.sections.manage_desc', 'Editors only: the working copy of the protocol, the annexes (forms, checklists, SOPs), and Approve for users.')} />
+                    </div>
+                )}
             </div>
-            {book && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                    <span className="hidden sm:block" aria-hidden="true" />
-                    <SectionCard icon={LineChart} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-charts" onClick={() => onOpen('charts')}
-                        title={t('guidelines.sections.charts', 'Charts & flowcharts')}
-                        desc={t('guidelines.sections.charts_desc', 'Every chart and flowchart of the guideline, such as the Sudan Neonatal Resuscitation Flowchart.')} />
-                </div>
-            )}
             {division.key === 'IMNCI' && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={ClipboardCheck} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-records" onClick={() => onOpen('records')}
@@ -202,7 +209,7 @@ function DivisionHome({ division, canManage, onOpen }) {
                         desc={t('guidelines.records.desc', 'Record a sick child or young infant at your facility, and IMNCI statistics and reports.')} />
                 </div>
             )}
-            {canManage && (
+            {canManage && !book && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
                         title={t('guidelines.sections.manage', 'Manage')}
