@@ -166,6 +166,25 @@ export const SSNB_SEPSIS_TEST_QUESTIONS = [
     { id: 'sep_q10', text: '10. Control measures when MDR (multidrug-resistant) bacteria are isolated:', type: 'mc', options: [{ id: 'a', text: '1. Isolate the patient, assign dedicated nurse and equipment, and ensure strict hand hygiene' }, { id: 'b', text: '2. Use gloves and disinfect the environment regularly' }, { id: 'c', text: '3. Discharge to the ward beside the mother' }, { id: 'd', text: '4. Report the case to the Ministry of Health' }], correctAnswer: 'a' }
 ];
 
+// Vayu bubble CPAP pre/post test (Qusay, 2026-12-02): the 15 questions with their answer key.
+export const SSNB_CPAP_TEST_QUESTIONS = [
+    { id: 'cpap_q1', text: "1. What is the main aim of bubble CPAP?", type: 'mc', options: [{ id: 'a', text: "To deliver mandatory breaths to the newborn" }, { id: 'b', text: "To maintain alveolar recruitment and prevent alveolar collapse" }, { id: 'c', text: "To replace the need for oxygen therapy" }, { id: 'd', text: "To humidify inspired air only" }], correctAnswer: 'b' },
+    { id: 'cpap_q2', text: "2. Which group of signs is typical of Respiratory Distress Syndrome in a newborn?", type: 'mc', options: [{ id: 'a', text: "Grunting, see-saw breathing, subcostal retractions" }, { id: 'b', text: "Fever, vomiting, abdominal distension" }, { id: 'c', text: "Jaundice, lethargy, poor feeding" }, { id: 'd', text: "Stridor, drooling, barking cough" }], correctAnswer: 'a' },
+    { id: 'cpap_q3', text: "3. According to the course, prophylactic bCPAP is indicated for very preterm neonates of gestational age:", type: 'mc', options: [{ id: 'a', text: "< 28 weeks" }, { id: 'b', text: "< 30 weeks" }, { id: 'c', text: "< 32 weeks" }, { id: 'd', text: "< 37 weeks" }], correctAnswer: 'c' },
+    { id: 'cpap_q4', text: "4. All of the following are listed indications for bCPAP in newborns EXCEPT:", type: 'mc', options: [{ id: 'a', text: "Transient Tachypnea of the Newborn (TTN)" }, { id: 'b', text: "Meconium aspiration syndrome" }, { id: 'c', text: "Post-extubation respiratory support" }, { id: 'd', text: "Congenital diaphragmatic hernia" }], correctAnswer: 'd' },
+    { id: 'cpap_q5', text: "5. A 4-month-old infant has moderate to severe respiratory distress. All of the following are listed infant indications for bCPAP EXCEPT:", type: 'mc', options: [{ id: 'a', text: "Bronchiolitis" }, { id: 'b', text: "Congestive heart failure" }, { id: 'c', text: "Pneumothorax" }, { id: 'd', text: "Pneumonia" }], correctAnswer: 'c' },
+    { id: 'cpap_q6', text: "6. bCPAP should be used with CAUTION in which newborn?", type: 'mc', options: [{ id: 'a', text: "Preterm baby with apnea of prematurity" }, { id: 'b', text: "Term baby with cleft palate" }, { id: 'c', text: "Newborn with perinatal asphyxia" }, { id: 'd', text: "Very low birth weight neonate" }], correctAnswer: 'b' },
+    { id: 'cpap_q7', text: "7. The Vayu bCPAP system provides all of the following EXCEPT:", type: 'mc', options: [{ id: 'a', text: "Flow" }, { id: 'b', text: "Supplemental oxygen and pressure" }, { id: 'c', text: "Humidification" }, { id: 'd', text: "Mandatory ventilator breaths" }], correctAnswer: 'd' },
+    { id: 'cpap_q8', text: "8. Which statement about water in the Vayu bCPAP jars is CORRECT?", type: 'mc', options: [{ id: 'a', text: "Humidifier: clean water; pressure generator: sterile water" }, { id: 'b', text: "Humidifier: sterile water, refilled every 6–8 hours; pressure generator: clean water" }, { id: 'c', text: "Both jars: clean water, replaced every 72 hours" }, { id: 'd', text: "Both jars: sterile water, refilled only when empty" }], correctAnswer: 'b' },
+    { id: 'cpap_q9', text: "9. The filter disk of the Vayu bCPAP system should be replaced:", type: 'mc', options: [{ id: 'a', text: "Every 72 hours only" }, { id: 'b', text: "Only when it becomes discoloured" }, { id: 'c', text: "Every 24 hours (or sooner if discoloured) AND after each patient" }, { id: 'd', text: "Once a week regardless of use" }], correctAnswer: 'c' },
+    { id: 'cpap_q10', text: "10. A baby is on Vayu bCPAP connected to an oxygen cylinder. Why must the cylinder pressure gauge be checked regularly?", type: 'mc', options: [{ id: 'a', text: "If the cylinder is nearing empty, the system will not function properly" }, { id: 'b', text: "To calculate the FiO2 being delivered" }, { id: 'c', text: "To decide when to wean the baby" }, { id: 'd', text: "To know when to refill the humidifier" }], correctAnswer: 'a' },
+    { id: 'cpap_q11', text: "11. During monitoring, you notice intermittent bubbling in the pressure generator. Which parameter should you readjust?", type: 'mc', options: [{ id: 'a', text: "FiO2 on the blender scale" }, { id: 'b', text: "Flow" }, { id: 'c', text: "Pressure (wand depth)" }, { id: 'd', text: "Humidifier water level" }], correctAnswer: 'b' },
+    { id: 'cpap_q12', text: "12. A doctor wants to raise the FiO2 of a baby on Vayu bCPAP and increases the oxygen flow. Which statement is correct?", type: 'mc', options: [{ id: 'a', text: "This is correct; FiO2 increases with flow" }, { id: 'b', text: "FiO2 is determined by the scale on the blender and is not dependent on flow" }, { id: 'c', text: "FiO2 is determined by the pressure generator depth" }, { id: 'd', text: "FiO2 can only be changed by changing the oxygen source" }], correctAnswer: 'b' },
+    { id: 'cpap_q13', text: "13. A baby on bCPAP has continuous bubbling and SpO2 in target range, but work of breathing is increasing. Which parameter is adjusted according to work of breathing?", type: 'mc', options: [{ id: 'a', text: "Flow" }, { id: 'b', text: "FiO2" }, { id: 'c', text: "Pressure" }, { id: 'd', text: "Humidifier temperature" }], correctAnswer: 'c' },
+    { id: 'cpap_q14', text: "14. To prevent nasal injury on bCPAP, which practice is recommended?", type: 'mc', options: [{ id: 'a', text: "Inspect every 12 hours and keep prongs tight against the septum" }, { id: 'b', text: "Inspect every 3–4 hours, keep skin dry, and ensure 2–3 mm between bridge and septum" }, { id: 'c', text: "Suction routinely every hour" }, { id: 'd', text: "Keep the skin around the nose moist with water" }], correctAnswer: 'b' },
+    { id: 'cpap_q15', text: "15. When using the Vayu Oxygen Blender System for low-flow oxygen in a neonate, which is CORRECT?", type: 'mc', options: [{ id: 'a', text: "Target SpO2 above 88% using the lowest oxygen concentration possible; humidification is not required at standard flow rates" }, { id: 'b', text: "Target SpO2 of 100% using 100% oxygen" }, { id: 'c', text: "Humidification is always required, and prongs should cover 100% of the nares" }, { id: 'd', text: "Flow should be set at 2–4 LPM" }], correctAnswer: 'a' },
+];
+
 export const IMNCI_TEST_QUESTIONS = [
     { id: 'q1', text: '1. Which of the following signs are "general danger sign" in a sick child aged 2 months up to five years?', type: 'mc', options: [{ id: 'a', text: 'Axillary temperature ≥39.0°c' }, { id: 'b', text: 'Lethargy' }, { id: 'c', text: 'Blood in the stool' }, { id: 'd', text: 'Axillary temperature ≥37.5°c for more than 7 days' }], correctAnswer: 'b' },
     { id: 'q2', text: '2. All of the following are the main causes of mortality in under-five children in the country except?', type: 'mc', options: [{ id: 'a', text: 'Diarrheal diseases' }, { id: 'b', text: 'Pneumonia' }, { id: 'c', text: 'Road traffic injuries' }, { id: 'd', text: 'Malnutrition' }], correctAnswer: 'c' },
@@ -536,8 +555,16 @@ const MODULE_TEST_TYPE_SUFFIX = {
     [EENC_ONLY_MODULE]: 'eenc',
 };
 
+// Small & Sick Newborn: each module (warmer, CPAP, KMC, sepsis) has its own pre and post slot.
+// Portable warmer keeps the plain 'pre-test' / 'post-test' type, so records saved before stay valid.
+const SSNB_TEST_TYPE_SUFFIX = {
+    'CPAP training': 'cpap',
+    'Kangaroo mother Care': 'kmc',
+    'Sepsis surveillance and management': 'sepsis',
+};
+
 export const getStoredTestType = (baseType, module) => {
-    const suffix = module ? MODULE_TEST_TYPE_SUFFIX[module] : null;
+    const suffix = module ? (MODULE_TEST_TYPE_SUFFIX[module] || SSNB_TEST_TYPE_SUFFIX[module]) : null;
     return suffix ? `${baseType}-${suffix}` : baseType;
 };
 
@@ -559,13 +586,27 @@ export const getTestRecordModule = (test, courseType) => {
     return EMONC_DEFAULT_MODULE;
 };
 
+// Module an SSNB result belongs to. Older records have no module field: the slot and the
+// question ids say which test was answered, and plain sepsis-free records are the warmer test.
+export const getSsnbRecordModule = (test) => {
+    if (!test) return null;
+    if (SSNB_TEST_MODULES.includes(test.module)) return test.module;
+    const slot = typeof test.testType === 'string' ? test.testType.replace(/^(pre|post)-test-?/, '') : '';
+    const bySuffix = Object.keys(SSNB_TEST_TYPE_SUFFIX).find(m => SSNB_TEST_TYPE_SUFFIX[m] === slot);
+    if (bySuffix) return bySuffix;
+    const ids = Object.keys(test.answers || {});
+    if (ids.some(id => id.startsWith('sep_'))) return 'Sepsis surveillance and management';
+    if (ids.some(id => id.startsWith('cpap_'))) return 'CPAP training';
+    return 'Portable warmer training';
+};
+
 export const findParticipantTest = (tests, participantId, baseType, module, courseType) => {
     if (!participantId || !Array.isArray(tests)) return null;
     return tests.find(t =>
         t.isDeleted !== true && t.isDeleted !== 'true' &&
         t.participantId === participantId &&
         getBaseTestType(t.testType) === baseType &&
-        (!module || getTestRecordModule(t, courseType) === module)
+        (!module || (isSsnbCourseType(courseType) ? getSsnbRecordModule(t) : getTestRecordModule(t, courseType)) === module)
     ) || null;
 };
 
@@ -941,7 +982,9 @@ const resolveTestConfig = (courseType, emoncSubCourse, ssnbSubCourse) => {
     if (isSsnbCourseType(courseType)) {
         const questionsToUse = ssnbSubCourse === 'Sepsis surveillance and management'
             ? SSNB_SEPSIS_TEST_QUESTIONS
-            : SSNB_WARMER_TEST_QUESTIONS;
+            : ssnbSubCourse === 'CPAP training'
+                ? SSNB_CPAP_TEST_QUESTIONS
+                : SSNB_WARMER_TEST_QUESTIONS;
         return { testQuestions: questionsToUse, testTitle: `SSNB Test - ${ssnbSubCourse}`, jobTitleOptions: JOB_TITLES_EMONC, isIccm: false };
     }
 
@@ -1709,7 +1752,8 @@ export function CourseTestForm({
     const activeEmoncModule = effectiveLockedModule && EMONC_TEST_MODULES.includes(effectiveLockedModule)
         ? effectiveLockedModule
         : emoncSubCourse;
-    const currentModule = separatelyStoredModules.length ? activeEmoncModule : null;
+    // SSNB: results are looked up and saved per module too (warmer, CPAP, KMC, sepsis).
+    const currentModule = separatelyStoredModules.length ? activeEmoncModule : (isSsnbCourseType(courseType) ? ssnbSubCourse : null);
 
     const isProgramManagement = course?.course_type === 'Program Management';
 
@@ -2076,7 +2120,7 @@ export function CourseTestForm({
                 department: isProgramManagement ? newParticipantDepartment.trim() : null,
                 courseId: course.id,
                 // EmONC: remember which module this participant takes, so they are listed under it.
-                ...(currentModule ? { imci_sub_type: currentModule } : {}),
+                ...(currentModule && isEmoncCourseType(courseType) ? { imci_sub_type: currentModule } : {}),
                 facilityId: place.facilityId,
                 ...(isIccm && { trained_before: false, last_imci_training: null, nearest_health_facility: null, hours_to_facility: null })
             };
@@ -2227,7 +2271,7 @@ export function CourseTestForm({
             // this submission does not overwrite it.
             if (!existingResult && currentModule && onSaveTest) {
                 const occupying = (participantTests || []).find(t => t.participantId === selectedParticipantId && t.testType === storedTestType);
-                const occupyingModule = getTestRecordModule(occupying, courseType);
+                const occupyingModule = isSsnbCourseType(courseType) ? getSsnbRecordModule(occupying) : getTestRecordModule(occupying, courseType);
                 if (occupying && occupyingModule && occupyingModule !== currentModule) {
                     const { id: _ignoredId, ...occupyingData } = occupying;
                     await onSaveTest({
