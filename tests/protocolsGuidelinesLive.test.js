@@ -59,6 +59,16 @@ describe('interactive chart: red circles from the recording form', () => {
         expect(inf.lines).toEqual(['Measure axillary temperature']);
     });
 
+    it('circles only what decided the classification, not a normal measurement beside it', () => {
+        // Oedema gives complicated SAM; a normal MUAC entered too did not count.
+        const r = circled('child', 'malnutrition', { edema: true, muacCm: '13.5' });
+        expect(r.classes[0]).toMatch(/^Complicated Severe/);
+        expect(r.lines).toEqual(['Look for oedema of both feet']);
+        // A normal temperature does not count towards an infant's severe disease.
+        const inf = circled('infant', 'bacterial_infection', { convulsions: true }, { tempC: '36.8' });
+        expect(inf.lines).toEqual(['Has the infant had convulsions?']);
+    });
+
     it('gives the infant dose age in months from the typed age', () => {
         expect(doseAge('infant', { ageDaysWeeks: '30.44 d' })).toBeCloseTo(1);
         expect(doseAge('child', { ageMonths: '14' })).toBe(14);

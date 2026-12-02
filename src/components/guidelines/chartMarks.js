@@ -31,6 +31,14 @@ const DANGER = ['notAbleToDrink', 'vomitsEverything', 'historyOfConvulsions', 'l
 
 // A finding the rules use -> the form answers it is worked out from. A key
 // not listed is a form answer itself. `whz` stands for weight and length.
+// Where an answer can be present without making the finding true (a normal
+// MUAC beside oedema, a normal temperature), a [key, test] pair says when it
+// counted, so only what decided the classification is circled.
+const muac = (a) => parseFloat(a.muacCm);
+const hasMuac = (a) => Number.isFinite(muac(a)) && muac(a) > 0;
+const SAM_Z = ['whz', (a) => a.whz === 'Less than -3Z'];
+const SAM_MUAC = ['muacCm', (a) => hasMuac(a) && muac(a) < 11.5];
+const temp = (a) => parseFloat(a.tempC);
 const FROM = {
     child: {
         hasDangerSign: DANGER,
@@ -38,20 +46,20 @@ const FROM = {
         someDehydration: ['restlessIrritable', 'sunkenEyes', 'drinkEagerly', 'pinchSlow'],
         dehydrationPresent: ['lethargic', 'lethargicUnconscious', 'restlessIrritable', 'sunkenEyes', 'drinkPoorly', 'notAbleToDrink', 'drinkEagerly', 'pinchVerySlow', 'pinchSlow'],
         diarrhea14Days: ['diarrheaDays'],
-        malariaTestPositive: ['malariaTest'],
+        malariaTestPositive: [['malariaTest', (a) => a.malariaTest === 'positive']],
         measlesNowOrRecent: ['measlesRash', 'measles3Months'],
         earDischargeAcute: ['earDischarge'],
         earDischargeChronic: ['earDischarge', 'pusFromEar'],
-        samWithComplications: ['edema', 'whz', 'muacCm', 'medicalComplication', 'appetiteTest'],
-        samWithoutComplications: ['whz', 'muacCm', 'appetiteTest'],
-        moderateAcuteMalnutrition: ['whz', 'muacCm'],
-        noMalnutrition: ['whz', 'muacCm'],
+        samWithComplications: ['edema', SAM_Z, SAM_MUAC, 'medicalComplication', ['appetiteTest', (a) => a.appetiteTest === 'failed']],
+        samWithoutComplications: [SAM_Z, SAM_MUAC, ['appetiteTest', (a) => a.appetiteTest === 'passed']],
+        moderateAcuteMalnutrition: [['whz', (a) => a.whz === 'Between -3 and -2 Z'], ['muacCm', (a) => hasMuac(a) && muac(a) >= 11.5 && muac(a) < 12.5]],
+        noMalnutrition: [['whz', (a) => a.whz === '-2 Z or more'], ['muacCm', (a) => hasMuac(a) && muac(a) >= 12.5]],
         severePalmarPallor: ['pallor'],
         somePalmarPallor: ['pallor'],
         noPalmarPallor: ['pallor'],
     },
     infant: {
-        possibleSevereDisease: ['notFeedingWell', 'convulsions', 'convulsingNow', 'movementOnlyStimulatedNoMovement', 'fastBreathing', 'severeChestIndrawing', 'fever38', 'lowTemp35_5', 'tempC'],
+        possibleSevereDisease: ['notFeedingWell', 'convulsions', 'convulsingNow', 'movementOnlyStimulatedNoMovement', 'fastBreathing', 'severeChestIndrawing', 'fever38', 'lowTemp35_5', ['tempC', (a) => temp(a) >= 37.5 || (temp(a) > 0 && temp(a) < 35.5)]],
         localBacterialInfection: ['umbilicusRedDraining', 'pusFromEyes', 'skinPustules'],
         jaundiceSevere: ['jaundiceFirst24h', 'jaundiceSolesPalms', 'jaundiceLowWeight'],
         jaundiceAfter24h: ['hasJaundice'],
@@ -152,9 +160,15 @@ export function matchedRows(categories = {}, findings = {}, catKeys = Object.key
  */
 export function decidingKeys(part, categories = {}, matched = {}, findings = {}, assessments = {}, patient = {}) {
     const keys = new Set();
-    const a = { ...assessments, tempC: patient.tempC, whz: zStatusOf(patient) ? 'yes' : '' };
+    const a = { ...assessments, tempC: patient.tempC, whz: zStatusOf(patient) || '' };
     const add = (k) => {
-        if (FROM[part]?.[k]) { FROM[part][k].forEach((x) => { if (answered(x, a)) keys.add(x); }); return; }
+        if (FROM[part]?.[k]) {
+            FROM[part][k].forEach((x) => {
+                const [key, counted] = Array.isArray(x) ? x : [x, (v) => answered(x, v)];
+                if (counted(a)) keys.add(key);
+            });
+            return;
+        }
         if (GATE_KEYS.has(k)) { if (findings[k] === true) keys.add(k); return; }
         if (answered(k, a)) keys.add(k);
     };
