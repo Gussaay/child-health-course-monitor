@@ -208,7 +208,24 @@ const FACILITATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...FACILITY_
 
 const STATE_COORDINATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...FACILITY_MGMT_VIEW_ONLY, ...HR_MGMT_VIEW_ONLY, ...MENTORSHIP_MGMT_VIEW_ONLY, ...ADVANCED_PERMS_NONE, manageScope: 'course', manageLocation: 'user_state', manageTimePeriod: 'course_period_only' };
 const COURSE_COORDINATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...FACILITY_MGMT_VIEW_ONLY, ...HR_MGMT_NONE, ...MENTORSHIP_MGMT_VIEW_ONLY, ...ADVANCED_PERMS_NONE, manageScope: 'course', manageTimePeriod: 'course_period_only' };
-const USER_PERMS = { ...BASE_PERMS, canViewCourse: true, canViewFacilities: true, canViewSkillsMentorship: false, canViewDashboard: true };
+// Standard users take the online courses only. Courses and Child Health Services
+// are granted by an administrator (Admin > Manage Role Permissions), not by default.
+const USER_PERMS = { ...BASE_PERMS, canViewCourse: false, canViewFacilities: false, canViewSkillsMentorship: false, canViewDashboard: true };
+
+// The permissions a signed-in profile actually gets. A profile written by the
+// createUserProfile Cloud Function starts with an empty permissions map; it used
+// to fall back to the hard-coded DEFAULT_ROLE_PERMISSIONS, so a new standard user
+// saw Courses and Child Health Services even after an administrator had denied
+// them on the Standard User role. The meta/roles blueprint the administrator
+// edits now decides, and the built-in defaults only fill roles it has no entry for.
+export const resolveProfilePermissions = (roles, storedPerms, blueprint) => {
+    const allFalse = ALL_PERMISSION_KEYS.reduce((acc, key) => ({ ...acc, [key]: false }), {});
+    if (storedPerms && typeof storedPerms === 'object' && Object.keys(storedPerms).length > 0) {
+        return applyDerivedPermissions({ ...allFalse, ...storedPerms });
+    }
+    const roleList = Array.isArray(roles) && roles.length > 0 ? roles : ['user'];
+    return applyDerivedPermissions({ ...allFalse, ...mergeRolePermissions(roleList, blueprint || {}) });
+};
 
 export const DEFAULT_ROLE_PERMISSIONS = {
     'super_user': applyDerivedPermissions(SUPER_USER_PERMS),

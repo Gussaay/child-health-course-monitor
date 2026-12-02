@@ -151,7 +151,8 @@ const DownloadedFilesView = lazy(() => import('./components/DownloadedFilesView.
 import { 
     ALL_PERMISSION_KEYS, 
     DEFAULT_ROLE_PERMISSIONS, 
-    applyDerivedPermissions 
+    applyDerivedPermissions,
+    resolveProfilePermissions
 } from './components/permissions.js';
 import { isTrainingMode } from './training/trainingSession.js';
 import { recordTrainingView } from './training/trainingProgress.js';
@@ -1692,7 +1693,17 @@ export default function App() {
         const hasRole = (data) => !!(data && (data.role || data.Role || (Array.isArray(data.roles) && data.roles.length > 0)));
 
         // Applies a profile document to state and refreshes the local backup.
-        const applyProfile = (data, fromCache, source = 'server read') => {
+        // The role blueprint an administrator edits (Admin > Manage Role
+        // Permissions). A new account's profile has no permissions of its own
+        // yet, so it takes them from here rather than from built-in defaults.
+        let roleBlueprint = null;
+        const blueprintReady = user
+            ? getDoc(doc(db, "meta", "roles"))
+                .then((snap) => { roleBlueprint = snap.exists() ? snap.data() : {}; })
+                .catch((e) => console.warn('[profile] role blueprint unavailable:', e?.message))
+            : Promise.resolve();
+
+        const applyProfile = async (data, fromCache, source = 'server read') => {
             const rawRole = data.role || data.Role || (data.roles && data.roles[0]) || 'user';
             const newRole = typeof rawRole === 'string' ? rawRole.toLowerCase() : 'user';
             // Diagnostic: a role that differs from the one this device saved is
@@ -1704,13 +1715,15 @@ export default function App() {
             }
             const newRoles = data.roles && Array.isArray(data.roles) && data.roles.length > 0 ? data.roles : [newRole];
 
-            const ALL_PERMISSIONS_MINIMAL = ALL_PERMISSION_KEYS.reduce((acc, key) => ({ ...acc, [key]: false }), {});
             // A profile created by the Cloud Function starts with an empty
-            // permissions map, so fall back to the role's defaults.
-            const storedPerms = data.permissions && Object.keys(data.permissions).length > 0
-                ? data.permissions
-                : (DEFAULT_ROLE_PERMISSIONS[newRole] || DEFAULT_ROLE_PERMISSIONS.user);
-            const newPermissionsData = applyDerivedPermissions({ ...ALL_PERMISSIONS_MINIMAL, ...storedPerms });
+            // permissions map, so it takes its roles' permissions from the
+            // blueprint the administrator set.
+            const hasOwnPerms = data.permissions && Object.keys(data.permissions).length > 0;
+            if (!hasOwnPerms) {
+                await blueprintReady;
+                if (!isMounted) return;
+            }
+            const newPermissionsData = resolveProfilePermissions(newRoles, data.permissions, roleBlueprint);
 
             const newStates = data.assignedState ? [data.assignedState] : [];
             const newLocalities = data.assignedLocality ? [data.assignedLocality] : [];
@@ -1840,7 +1853,7 @@ export default function App() {
                         // is never newer than it, because every server snapshot
                         // refreshes the backup. Don't let a cache read change it.
                     } else {
-                        applyProfile(userSnap.data(), fromCache);
+                        await applyProfile(userSnap.data(), fromCache);
                     }
                 } else if (userSnap && !userSnap.exists()) {
                     // --- GUARD AGAINST SILENT DEMOTION ---
@@ -1870,7 +1883,7 @@ export default function App() {
                     if (!isMounted) return;
 
                     if (profile) {
-                        applyProfile(profile, false, 'profile created after sign-in');
+                        await applyProfile(profile, false, 'profile created after sign-in');
                     } else if (backupRole) {
                         // This device has a role the server confirmed before. A read
                         // that finds no profile is far likelier to be a glitch (a
@@ -1912,7 +1925,7 @@ export default function App() {
         // at sign-in or after a reload (flaky network, slow start), and applies
         // a role an administrator changes without needing a restart. Cache-only
         // snapshots are ignored, so a stale or partial local copy never demotes.
-        const unsubscribeProfile = user ? onSnapshot(doc(db, "users", user.uid), (snap) => {
+        const unsubscribeProfile = user ? onSnapshot(doc(db, "users", user.uid), async (snap) => {
             if (!isMounted || snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
             if (!snap.exists()) return;
             const data = snap.data();
@@ -1920,7 +1933,8 @@ export default function App() {
             const key = JSON.stringify([data.role, data.Role, data.roles, data.permissions, data.assignedState, data.assignedLocality]);
             if (key === lastAppliedProfile) return;
             lastAppliedProfile = key;
-            applyProfile(data, false, 'live listener');
+            await applyProfile(data, false, 'live listener');
+            if (!isMounted) return;
             setPermissionsError(false);
             setPermissionsLoading(false);
         }, (err) => console.warn('[profile] live listener stopped:', err?.message)) : null;
