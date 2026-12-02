@@ -40,6 +40,7 @@ import { lazyWithRetry } from './utils/lazyWithRetry';
 // recovery reloads onto the current release. See utils/lazyWithRetry.js.
 const lazy = (factory) => lazyWithRetry(factory);
 const WorkProfileModal = lazy(() => import('./components/WorkProfileModal'));
+const ApplicationChoice = lazy(() => import('./components/ApplicationChoice'));
 
 // --- PRE-FLIGHT LANGUAGE CHECK ---
 if (typeof window !== 'undefined') {
@@ -839,6 +840,9 @@ export default function App() {
     // users/{uid}.workProfile + hrRequest: undefined until the server answers.
     const [workInfo, setWorkInfo] = useState(undefined);
     const [workProfileOpen, setWorkProfileOpen] = useState(false);
+    // Application links: 'choose' once a new account has filled the basic
+    // form there, 'apply' once they chose to fill the application.
+    const [applicationStep, setApplicationStep] = useState(null);
     const [workProfileLater, setWorkProfileLater] = useState(() => {
         try { return sessionStorage.getItem('work_profile_later') === '1'; } catch { return false; }
     });
@@ -2989,6 +2993,32 @@ case 'meetings':
             mainContent = <PageSkeleton />;
         } else if (!user) {
             mainContent = <SignInBox message={t('app_extra.signin.application', 'You must sign in to submit an application.')} />;
+        } else if (workInfo === undefined && applicationStep !== 'apply') {
+            mainContent = <PageSkeleton />;
+        } else if (applicationStep !== 'apply' && applicationStep !== 'choose' && !isWorkProfileComplete(workInfo?.profile)) {
+            // A new account opened from an application link gets the same basic
+            // work-details form as everyone else first, not the application.
+            mainContent = (
+                <Suspense fallback={<PageSkeleton />}>
+                    <WorkProfileModal
+                        uid={user.uid}
+                        displayName={user.displayName}
+                        initial={workInfo?.profile}
+                        hrRequest={workInfo?.hrRequest}
+                        onDone={(profile) => { setWorkInfo((w) => ({ ...(w || {}), profile })); setApplicationStep('choose'); }}
+                    />
+                </Suspense>
+            );
+        } else if (applicationStep === 'choose') {
+            mainContent = (
+                <Suspense fallback={<PageSkeleton />}>
+                    <ApplicationChoice
+                        type={submissionType}
+                        onApply={() => setApplicationStep('apply')}
+                        onSkip={() => window.location.assign('/')}
+                    />
+                </Suspense>
+            );
         } else {
             if (submissionType === 'facilitator-application') mainContent = <FacilitatorApplicationForm />;
             else if (submissionType === 'team-member-application') mainContent = <TeamMemberApplicationForm />;

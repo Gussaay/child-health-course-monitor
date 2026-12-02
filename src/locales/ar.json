@@ -9262,7 +9262,13 @@
     "edit": "تعديل",
     "status_pending": "قيد الانتظار",
     "status_approved": "مقبول",
-    "status_rejected": "مرفوض"
+    "status_rejected": "مرفوض",
+    "application_saved": "تم حفظ بياناتك",
+    "application_ask_facilitator": "هل أنت ميسر مدرب وتريد التقديم للانضمام إلى قائمة الميسرين؟",
+    "application_ask_team": "هل تريد التقديم للانضمام إلى فريق البرنامج؟",
+    "application_apply_facilitator": "نعم، املأ استمارة الميسر",
+    "application_apply_team": "نعم، املأ استمارة عضو الفريق",
+    "application_skip": "لا، انتقل إلى التطبيق"
   },
   "registrations": {
     "intro": "الحسابات، وبيانات العمل التي أدخلها المستخدمون بعد تسجيل الدخول، وطلباتهم للانضمام إلى فريق.",
