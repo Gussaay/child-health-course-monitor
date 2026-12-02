@@ -12,29 +12,31 @@
 //            printed page
 //   charts   the charts and flowcharts of the section
 //   forms    the forms of the section (fillable)
-import { CHAPTERS } from './contents';
+import { CHAPTERS, FRONT_MATTER } from './contents';
 import { fold } from '../searchText';
 
 export const SSN_DIVISION = 'Small & Sick Newborn';
 export const BOOK_TITLE = 'Sudan National Neonatal Guidelines';
 export const BOOK_SUBTITLE = 'For managing Sick and Small Newborn 2026-2030 · First edition June 2026';
-export const TABS = ['text', 'charts', 'forms'];
 
 // The sections built so far, loaded only when the guideline is opened.
 const LOADERS = import.meta.glob('./content/*.json');
 const idOf = (path) => path.replace(/^.*\//, '').replace(/\.json$/, '');
 export const BUILT = Object.fromEntries(Object.entries(LOADERS).map(([p, load]) => [idOf(p), load]));
 
-const num = (id) => String(id).split('.').map(Number);
-const byNumber = (a, b) => { const x = num(a); const y = num(b); return x[0] - y[0] || x[1] - y[1]; };
-export const builtIds = (built = BUILT) => Object.keys(built).sort(byNumber);
+/** Every part of the book in printed order: the front matter, then the chapters. */
+export const PARTS = [FRONT_MATTER, ...CHAPTERS];
+const ORDER = PARTS.flatMap((ch) => ch.sections.map((x) => x.id));
+const rank = (id) => { const i = ORDER.indexOf(id); return i < 0 ? ORDER.length : i; };
+const byBook = (a, b) => rank(a) - rank(b);
+export const builtIds = (built = BUILT) => Object.keys(built).sort(byBook);
 export const isBuilt = (id, built = BUILT) => Object.prototype.hasOwnProperty.call(built, id);
 
 /** Every section of the book in printed order, with its chapter. */
-export const allSections = () => CHAPTERS.flatMap((ch) => ch.sections.map((s) => ({ ...s, chapter: ch })));
+export const allSections = () => PARTS.flatMap((ch) => ch.sections.map((x) => ({ ...x, chapter: ch })));
 
 /** The chapter a section belongs to. */
-export const chapterOf = (id) => CHAPTERS.find((ch) => ch.sections.some((s) => s.id === id)) || null;
+export const chapterOf = (id) => PARTS.find((ch) => ch.sections.some((x) => x.id === id)) || null;
 
 /** The section to show: the one asked for when it is built, else the first built. */
 export function pickSection(id, built = BUILT) {
@@ -106,7 +108,7 @@ export function flowOrder(chart) {
 /** The lines of a form. */
 export function formLines(form) {
     if (!form) return [];
-    if (form.kind === 'checklist') return [form.title, ...(form.items || []).flatMap((it) => [it.en, it.ar])].filter(Boolean);
+    if (form.kind === 'checklist') return [form.tag, form.title, form.brand, ...(form.items || []).flatMap((it) => [it.en, it.ar]), form.logos].filter(Boolean);
     return [form.title].filter(Boolean);
 }
 
@@ -117,9 +119,13 @@ export function tableLines(block) {
     return [block.header, ...(block.rows || [])].map((row) => (row || []).map((c) => cellText(c).join(' ')).filter(Boolean).join(' | ')).filter(Boolean);
 }
 
+/** The names, titles and stamp wording of a signatures block. */
+export const signatureLines = (sig) => (sig?.people || []).flatMap((x) => [x.name, ...(x.title || []), ...(x.stamp || [])]).filter(Boolean);
+
 /** The lines of a block, plain text. */
-export function blockLines(block, charts = [], forms = []) {
+export function blockLines(block, charts = [], forms = [], signatures = []) {
     if (!block) return [];
+    if (block.type === 'signatures') return signatureLines(signatures.find((x) => x.id === block.signatures));
     if (block.type === 'ul') return itemLines(block.items);
     if (block.type === 'table') return tableLines(block);
     if (block.type === 'chart') return chartLines(charts.find((c) => c.id === block.chart));
@@ -128,7 +134,7 @@ export function blockLines(block, charts = [], forms = []) {
 }
 
 /** How many lines a section holds (for the count check). */
-export const countLines = (section) => (section?.blocks || []).reduce((n, b) => n + blockLines(b, section.charts, section.forms).length, 0);
+export const countLines = (section) => (section?.blocks || []).reduce((n, b) => n + blockLines(b, section.charts, section.forms, section.signatures).length, 0);
 
 /**
  * One entry per block of every loaded section, and one per chart, each
@@ -144,7 +150,7 @@ export function buildIndex(sections = []) {
             if (b.type === 'h2') { h3 = ''; h4 = ''; }
             if (b.type === 'h3') { h3 = plain(b.text); h4 = ''; }
             if (b.type === 'h4') h4 = plain(b.text);
-            const lines = blockLines(b, sec.charts, sec.forms);
+            const lines = blockLines(b, sec.charts, sec.forms, sec.signatures);
             if (!lines.length) return;
             const heading = b.type === 'h3' || b.type === 'h4' || b.type === 'h2' ? '' : [h3, h4].filter(Boolean).join(' › ');
             out.push({
@@ -169,14 +175,61 @@ export function searchBook(index = [], query = '', { limit = 80 } = {}) {
         const snippet = e.lines.find((l) => fold(l).includes(words[0])) || e.lines[0];
         hits.push({ ...e, score, snippet });
     });
-    return hits.sort((a, b) => b.score - a.score || byNumber(a.section, b.section)).slice(0, limit);
+    return hits.sort((a, b) => b.score - a.score || byBook(a.section, b.section)).slice(0, limit);
+}
+
+// ---- The contents page ---------------------------------------------------------
+const pageKey = (p) => String(p).trim().toLowerCase();
+
+/**
+ * What a built section holds, for the contents page: its numbered
+ * sub-headings, charts and forms, each with its printed page and the block
+ * it opens at.
+ */
+export function sectionOutline(section) {
+    if (!section) return [];
+    return (section.blocks || []).flatMap((b) => {
+        if (b.type === 'h3') return [{ kind: 'heading', id: b.id, text: plain(b.text), page: b.page }];
+        if (b.type === 'chart') {
+            const c = (section.charts || []).find((x) => x.id === b.chart);
+            return c ? [{ kind: 'chart', id: b.id, text: c.title, page: b.page }] : [];
+        }
+        if (b.type === 'form') {
+            const f = (section.forms || []).find((x) => x.id === b.form);
+            return f ? [{ kind: 'form', id: b.id, text: f.title, page: b.page }] : [];
+        }
+        return [];
+    });
+}
+
+/** The printed pages a built section covers, in order. */
+export const pagesOf = (section) => [...new Set((section?.blocks || []).map((b) => b.page))];
+
+/**
+ * Where a printed page is: { section, page } when it is in the app, or
+ * { missing: section from the contents } when its section is not in the app
+ * yet, or null when the book has no such page. Takes "30" or "xii".
+ */
+export function findPage(input, sections = []) {
+    const want = pageKey(input);
+    if (!want) return null;
+    for (const sec of sections) {
+        const hit = pagesOf(sec).find((p) => pageKey(p) === want);
+        if (hit !== undefined) return { section: sec.id, page: hit };
+    }
+    const n = Number(want);
+    if (!Number.isInteger(n) || n < 1 || n > 713) return null;
+    const list = CHAPTERS.flatMap((ch) => ch.sections);
+    let owner = null;
+    list.forEach((x) => { if (x.page <= n) owner = x; });
+    return owner ? { missing: owner } : null;
 }
 
 /** Every chart of the loaded sections, in book order. */
-export const chartsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.charts || []).map((c) => ({ ...c, section: s.id, sectionTitle: plain(s.title) })));
+export const chartsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.charts || []).map((c) => ({ ...c, section: s.id, sectionTitle: plain(s.title), block: (s.blocks || []).find((b) => b.chart === c.id)?.id || '' })));
 
 /** Every form of the loaded sections, in book order. */
-export const formsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.forms || []).map((f) => ({ ...f, section: s.id, sectionTitle: plain(s.title) })));
+export const formsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.forms || []).map((f) => ({ ...f, section: s.id, sectionTitle: plain(s.title), block: (s.blocks || []).find((b) => b.form === f.id)?.id || '' })));
 
 // ---- Tables ------------------------------------------------------------------
 /**
@@ -231,7 +284,8 @@ const cellHtml = (lines = []) => {
 
 export function tableHtml(block) {
     const g = tableGrid(block);
-    return `<table class="tb"><thead><tr>${g.header.map((c) => `<th${c.colSpan > 1 ? ` colspan="${c.colSpan}"` : ''}>${cellHtml(c.lines)}</th>`).join('')}</tr></thead><tbody>${
+    const head = g.header.length ? `<thead><tr>${g.header.map((c) => `<th${c.colSpan > 1 ? ` colspan="${c.colSpan}"` : ''}>${cellHtml(c.lines)}</th>`).join('')}</tr></thead>` : '';
+    return `<table class="tb">${head}<tbody>${
         g.rows.map((r) => `<tr>${r.map((c) => `<td${c.rowSpan > 1 ? ` rowspan="${c.rowSpan}"` : ''}>${cellHtml(c.lines)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
@@ -267,12 +321,20 @@ export function chartHtml(chart, base = '') {
     }
 }
 
+export function signaturesHtml(sig, base = '') {
+    if (!sig) return '';
+    if (sig.layout === 'picture') return `<figure class="sig"><img src="${abs(sig.image, base)}" alt="${esc(signatureLines(sig).join(', '))}" style="max-width:100%"></figure>`;
+    return `<div class="sigs">${(sig.people || []).map((x) => `<div class="sigp">${x.image ? `<img src="${abs(x.image, base)}" alt="">` : ''}${x.name ? `<div><b>${esc(x.name)}</b></div>` : ''}${(x.title || []).map((t) => `<div>${esc(t)}</div>`).join('')}</div>`).join('')}</div>`;
+}
+
 /** A form as a page, with what was filled in (`values`: item id -> true). */
 export function formHtml(form, values = {}, base = '') {
     if (!form) return '';
     if (form.kind === 'checklist') {
         const items = (form.items || []).map((it) => `<div class="ci"><img src="${abs(`neonatal-guideline/${it.photo}.webp`, base)}" alt=""><div><span class="tick">${values[it.id] ? '☑' : '☐'}</span> ${esc(it.en)}<div dir="rtl" lang="ar">${esc(it.ar)}</div></div></div>`).join('');
-        return `<section class="form"><div class="ftag">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3><div class="grid">${items}</div><p class="small">${esc(form.logos || '')}</p></section>`;
+        const brand = form.brandImage ? `<img src="${abs(form.brandImage, base)}" alt="${esc(form.brand || '')}" style="height:70px;float:left">` : '';
+        const logos = form.logosImage ? `<img src="${abs(form.logosImage, base)}" alt="${esc(form.logos || '')}" style="height:50px;float:right">` : '';
+        return `<section class="form">${brand}<div class="ftag">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3><div class="grid" style="clear:both">${items}</div>${logos}<div style="clear:both"></div></section>`;
     }
     return `<section class="form"><h3>${esc(form.title)}</h3></section>`;
 }
@@ -291,6 +353,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:10.5pt;margin:.3em 0 .8em
 .chart td.lvl i{font-size:10pt}figcaption{font:italic 9pt Arial,sans-serif;color:#64748b}
 .form{font-family:Arial,sans-serif;break-inside:avoid}.ftitle{text-align:center;font-size:16pt;color:#111}.ftag{text-align:right;font-size:9pt}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
 .ci{display:flex;gap:.5em;align-items:center;font-size:10pt}.ci img{width:90px;border:2px solid #111}.tick{font-size:14pt}.small{font-size:8pt;color:#64748b}
+.sigs{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;margin:1em 0}.sigp{text-align:center;font-size:10pt}.sigp img{max-height:90px;display:block;margin:0 auto}
 .foot{margin-top:2em;font:9pt Arial,sans-serif;color:#64748b;border-top:1px solid #cbd5e1;padding-top:.4em}`;
 
 const page = (title, body) => `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PRINT_CSS}</style></head><body>${body}</body></html>`;
@@ -313,6 +376,7 @@ export function sectionHtml(section, { base = '', values = {} } = {}) {
             table: () => tableHtml(b),
             chart: () => chartHtml((section.charts || []).find((c) => c.id === b.chart), base),
             form: () => formHtml((section.forms || []).find((f) => f.id === b.form), values[b.form] || {}, base),
+            signatures: () => signaturesHtml((section.signatures || []).find((x) => x.id === b.signatures), base),
         }[b.type];
         return marker + (inner ? inner() : '');
     }).join('\n');

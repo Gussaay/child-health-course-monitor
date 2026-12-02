@@ -1,6 +1,21 @@
 // The Sudan National Neonatal Guidelines as the PDF prints its contents (pp. vii-xi):
 // every chapter and section with its printed page. Typed from the PDF; kept as
 // printed, including the surgical chapter labelled "(12)" with sections 11.x.
+// The pages before Chapter 1, as the contents lists them (the cover and
+// Declaimer page, ii, is not in the printed contents). The printed contents
+// itself (vii-xi) is the app's contents page.
+export const FRONT_MATTER = { label: '', title: 'Front matter', page: 'ii', front: true, sections: [
+    { id: 'cover', title: 'Cover and Declaimer', page: 'ii' },
+    { id: 'preface', title: 'Preface:', page: 'iii' },
+    { id: 'forward', title: 'Forward', page: 'iv' },
+    { id: 'acknowledgement', title: 'Acknowledgement:', page: 'v' },
+    { id: 'committee', title: 'Editorial committee:', page: 'vi' },
+    { id: 'contributors', title: 'Contributors', page: 'xii' },
+    { id: 'chapter-authors', title: 'Chapter authors:', page: 'xvi' },
+    { id: 'section-authors', title: 'Section Authors:', page: 'xvii' },
+    { id: 'abbreviations', title: 'Abbreviations', page: 'xxiii' },
+] };
+
 export const CHAPTERS = [
     { label: 'CHAPTER (1)', title: 'PERINATOLOGY ISSUES', page: 1, sections: [
         { id: '1.1', title: 'Infrastructure for a Comprehensive Neonatal Care:', page: 2 },

@@ -17,7 +17,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from
 import { useTranslation } from 'react-i18next';
 import {
     Activity, Baby, BookOpen, ChevronRight, ClipboardList, FileText, HeartPulse, Home, Library, Settings2,
-    Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck,
+    Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart,
 } from 'lucide-react';
 import { MenuGrid, MenuTile, PageHeader, Spinner } from '../CommonComponents';
 import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library/libraryModel';
@@ -77,6 +77,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
     const secName = (s) => ({
         protocol: division && isGuidelineBook(division.key) ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
         forms: t('guidelines.sections.forms', 'Forms'),
+        charts: t('guidelines.sections.charts', 'Charts & flowcharts'),
         records: t('guidelines.records.title', 'Patient records & reports'),
         manage: t('guidelines.sections.manage', 'Manage'),
     }[s] || s);
@@ -102,7 +103,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
         body = (
             <Suspense fallback={<Spinner />}>
                 <div key={`${place.div}-${place.sec}`}>
-                    {(place.sec === 'protocol' || place.sec === 'forms') && isGuidelineBook(place.div) && (
+                    {['protocol', 'forms', 'charts'].includes(place.sec) && isGuidelineBook(place.div) && (
                         <NeonatalGuideline place={place} go={go} />
                     )}
                     {place.sec === 'protocol' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
@@ -174,7 +175,7 @@ function DivisionHome({ division, canManage, onOpen }) {
                 <SectionCard icon={Stethoscope} testId="pg-sec-protocol" onClick={() => onOpen('protocol')}
                     title={book ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol')}
                     desc={book
-                        ? t('guidelines.sections.guideline_desc', 'The Sudan National Neonatal Guidelines as printed, section by section, with its charts and flowcharts. Search all of it.')
+                        ? t('guidelines.sections.guideline_desc', 'The Sudan National Neonatal Guidelines as printed: the contents, every section with its tables, charts, flowcharts and forms in place. Search all of it, or go to a page.')
                         : ready
                         ? t('guidelines.sections.protocol_desc', 'The full protocol as printed: every illness, classification, dose and treatment box. Search all of it, assess a child, find a dose by weight or age.')
                         : t('guidelines.sections.protocol_soon', 'Not in the app yet. The printed guidelines are listed inside.')} />
@@ -186,6 +187,14 @@ function DivisionHome({ division, canManage, onOpen }) {
                         ? t('guidelines.sections.forms_desc', 'The recording forms and approved checklists and SOPs: open, fill in, print or share.')
                         : t('guidelines.sections.forms_soon', 'Not in the app yet.')} />
             </div>
+            {book && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                    <span className="hidden sm:block" aria-hidden="true" />
+                    <SectionCard icon={LineChart} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-charts" onClick={() => onOpen('charts')}
+                        title={t('guidelines.sections.charts', 'Charts & flowcharts')}
+                        desc={t('guidelines.sections.charts_desc', 'Every chart and flowchart of the guideline, such as the Sudan Neonatal Resuscitation Flowchart.')} />
+                </div>
+            )}
             {division.key === 'IMNCI' && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={ClipboardCheck} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-records" onClick={() => onOpen('records')}

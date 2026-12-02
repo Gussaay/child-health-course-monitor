@@ -9,7 +9,8 @@ image), the charts drawn as pictures in the PDF are added from charts.py,
 and the result is written to
 src/components/guidelines/neonatal/content/<id>.json.
 
-Printed page = PDF page - 24 (the front matter is i-xxiii plus a cover).
+Printed page = PDF page - 24 in the chapters; the front matter (PDF pages
+1-24) is numbered ii-xxv in roman numerals.
 """
 import json, os, re, sys
 
@@ -18,6 +19,7 @@ sys.path.insert(0, HERE)
 from extract import build  # noqa: E402
 from charts import CHARTS  # noqa: E402
 from forms import FORMS  # noqa: E402
+from signatures import SIGNATURES  # noqa: E402
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'components', 'guidelines', 'neonatal', 'content')
 OFFSET = 24
@@ -30,7 +32,33 @@ OFFSET = 24
 #   after_text     charts / forms placed after the block starting with a text
 #   cells          table cells the line-wrap rule cannot read: (page, nth table
 #                  on the page, row, column, lines)
+def roman(n):
+    out = ''
+    for v, r in ((10, 'x'), (9, 'ix'), (5, 'v'), (4, 'iv'), (1, 'i')):
+        while n >= v: out += r; n -= v
+    return out
+
+
+def page_label(pdf_page):
+    return roman(pdf_page + 1) if pdf_page <= OFFSET else pdf_page - OFFSET
+
+
+def pdf_range(sid):
+    first, last, fixes = SECTIONS[sid]
+    return fixes.get('pdf') or (first + OFFSET, last + OFFSET)
+
+
 SECTIONS = {
+    # front matter (pdf: PDF pages); the printed contents (vii-xi) is the app's contents page
+    'cover': ('ii', 'ii', {'pdf': (1, 1), 'title': 'Sudan National Neonatal Guidelines'}),
+    'preface': ('iii', 'iii', {'pdf': (2, 2), 'after_page': {'iii': ['signatures-preface']}}),
+    'forward': ('iv', 'iv', {'pdf': (3, 3), 'signatures': {'Prof Eisa Osman Elamin Abdalla': 'signatures-forward'}}),
+    'acknowledgement': ('v', 'v', {'pdf': (4, 4), 'signatures': {'Dr Qusay Mohamed Osman Dr Esmehan Elkheir babiker': 'signatures-acknowledgement'}}),
+    'committee': ('vi', 'vi', {'pdf': (5, 5)}),
+    'contributors': ('xii', 'xv', {'pdf': (11, 14)}),
+    'chapter-authors': ('xvi', 'xvi', {'pdf': (15, 15)}),
+    'section-authors': ('xvii', 'xxii', {'pdf': (16, 21)}),
+    'abbreviations': ('xxiii', 'xxv', {'pdf': (22, 24)}),
     '1.1': (2, 18, {
         'after_page': {16: ['levels-of-care']},
     }),
@@ -91,13 +119,16 @@ def flatten_false_nesting(items):
 
 def thing(xid):
     if xid in CHARTS: return {'type': 'chart', 'page': CHARTS[xid]['page'], 'chart': xid}
-    return {'type': 'form', 'page': FORMS[xid]['page'], 'form': xid}
+    if xid in FORMS: return {'type': 'form', 'page': FORMS[xid]['page'], 'form': xid}
+    return {'type': 'signatures', 'page': SIGNATURES[xid]['page'], 'signatures': xid}
 
 
 def build_section(pdf, sid):
     first, last, fixes = SECTIONS[sid]
-    blocks = build(pdf, first + OFFSET, last + OFFSET, OFFSET)
+    a, b = pdf_range(sid)
+    blocks = build(pdf, a, b, OFFSET, page_label)
     out = []
+    skip = 0
     seen_tables = {}
     for b in blocks:
         b.pop('x', None)
@@ -106,8 +137,27 @@ def build_section(pdf, sid):
         if b['type'] == 'ul':
             walk_items(b['items'], lambda it: it.update(text=clean_text(it['text'], fixes)))
             b['items'] = flatten_false_nesting(b['items'])
+        if skip:
+            skip -= 1
+            continue
+        # a name line printed under a signature: the signature block holds it (and the title line after it)
+        if b.get('text') in fixes.get('signatures', {}):
+            out.append(thing(fixes['signatures'][b['text']]))
+            skip = 1
+            continue
         if b['type'] == 'table':
             n = seen_tables.get(b['page'], 0); seen_tables[b['page']] = n + 1
+            # a table at the top of a page that goes on from the one before has no header of its own
+            prev = out[-1] if out else None
+            # (a new table starts with its own bold title row; a repeated column-header row goes on)
+            filled = [c for c in b['header'] if c]
+            own_title = filled and all(all(x.startswith('**') for x in c) for c in filled) and b['header'] not in prev_rows(prev)
+            if prev and prev['type'] == 'table' and prev['page'] != b['page'] and len(prev['rows'][0]) == len(b['header']) and not seen_text_on_page(out, b['page']) and not own_title:
+                b['rows'] = [b['header']] + b['rows']
+                b['header'] = []
+                b['cont'] = True
+                # the column headings it goes on under (for labels on a phone; not printed again)
+                b['headerOf'] = prev.get('headerOf') or prev['header']
             b['header'] = [[clean_text(x, fixes) for x in c] for c in b['header']]
             b['rows'] = [[[clean_text(x, fixes) for x in c] for c in r] for r in b['rows']]
             for pg, nth, ri, ci, lines in fixes.get('cells', []):
@@ -132,14 +182,23 @@ def build_section(pdf, sid):
                 placed.extend(thing(x) for x in ids)
     for n, b in enumerate(placed, 1):
         b['id'] = f'{sid}-{n}'
-    title = next(b['text'] for b in placed if b['type'] == 'h2')
+    title = fixes.get('title') or next(b['text'] for b in placed if b['type'] == 'h2')
     return {
         'id': sid, 'title': title, 'pages': [first, last],
         'source': 'Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026',
         'blocks': placed,
         'charts': [CHARTS[b['chart']] for b in placed if b['type'] == 'chart'],
         'forms': [FORMS[b['form']] for b in placed if b['type'] == 'form'],
+        'signatures': [SIGNATURES[b['signatures']] for b in placed if b['type'] == 'signatures'],
     }
+
+
+def prev_rows(prev):
+    return ([prev['header']] + prev['rows']) if prev and prev.get('type') == 'table' else []
+
+
+def seen_text_on_page(blocks, page):
+    return any(x['page'] == page for x in blocks)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,48 @@
+{
+ "id": "forward",
+ "title": "Forward",
+ "pages": [
+  "iv",
+  "iv"
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": "iv",
+   "text": "Forward",
+   "id": "forward-1"
+  },
+  {
+   "type": "p",
+   "page": "iv",
+   "text": "Neonatal mortality in Sudan is still unacceptably high and it is the major contributor to the under-five mortality rate. In 2015, the world set out new targets in the Sustainable Development Goals (SDG) to be achieved by 2030.The SDG target is to reduce neonatal mortality to 12 deaths per 1,000 live births and the under-five mortality to 25 deaths per 1,000 live births. One of the ways to tackle this problem is to empower clinicians to develop and implement best practices guided by national guidelines and protocols. The Ministry of Health has strongly prioritized decreasing neonatal mortality rates, and this impetus has led to the development of this guidelines. In fact, the initiative was born in the neonatal society proceedings and nested in the actions of the Child Health Program. This guidelines has been developed as an aide memoire for all staff concerned with the management of neonates to work towards a better and more uniform standard of neonatal care across the country. The topics selected are the major and most frequent issues encountered in neonatology, and have been formulated from various global sources and tailored to the needs and health practices of the country. They are designed to serve as a guide to all healthcare providers who provide neonatal care at different levels- from primary to tertiary. It is quite straightforward, easy to read and understand. At the end of each topic, a further reading section is provided for additional reference and in-depth explanation. The information given may not absolutely apply to every infant, even where the diagnosis is clear-cut. There will always be exceptions, but any deviation in practice should be recorded in the infant’s notes with reasons for deviation. DO NOT attempt to carry out any of the explained procedures unless you have been trained to do so and have demonstrated your competence. The care of at-risk newborns is a team effort, with neonatologists taking the lead role. This requires the coordination of care between a numbers of specialists, who only see one part of the picture. Therefore, it is the neonatologist's responsibility to oversee the infant's care and to ensure that the varied practitioners' activities come together for the best management and benefit of the infant. Providing the adequate prompt management and care to the critically ill infant is priority since the first hours (“Golden Hours”) of life will determine the infant’s fate. There is so much to learn and neonatal care is constantly evolving; these changes should be embraced as they occur for the well-being of these precious infants, and we pledge to upgrade the guidelines every five years.",
+   "id": "forward-2"
+  },
+  {
+   "type": "signatures",
+   "page": "iv",
+   "signatures": "signatures-forward",
+   "id": "forward-3"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": [
+  {
+   "id": "signatures-forward",
+   "page": "iv",
+   "layout": "people",
+   "people": [
+    {
+     "image": "neonatal-guideline/sig-eisa.webp",
+     "name": "Prof Eisa Osman Elamin Abdalla",
+     "title": [
+      "Head of the Sudanese neonatal society",
+      "Head of the national advisory committee for neonatal health"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,32 +1,36 @@
 // Protocols and Guidelines > Small & Sick Newborn: the Sudan National
-// Neonatal Guidelines, interactive.
-//
-// Three tabs:
-//   Guideline text         the sections as printed, one at a time, chosen from
-//                          the book's contents; printed page marks; previous /
-//                          next; print
-//   Charts & flowcharts    every chart and flowchart of the sections in the app
-//   Forms                  every form of the sections, to fill in and print
+// Neonatal Guidelines, interactive. What it shows follows the section of the
+// division (?sec=):
+//   protocol   the interactive guideline. With no section chosen: the
+//              contents page, every chapter folding open to its sections,
+//              their sub-headings, charts and forms, each opening at its
+//              place; "Go to page" for a printed page. With a section
+//              (&topic=1.3): the section as printed, its tables, charts,
+//              flowcharts and forms in place, printed page marks, print,
+//              previous / next and back to the contents.
+//   forms      every form of the guideline, to fill in and print
+//   charts     every chart and flowchart of the guideline
 // One search box looks through all of it and opens the place it found, with
-// the words marked. Where you are is kept in the address
-// (?div=…&sec=protocol&part=text&topic=1.2), so a link opens the same place.
+// the words marked. `part` holds the place inside a section (a block, or
+// p-30 for a printed page), so a link opens exactly there.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, ChevronLeft, ChevronRight, ClipboardList, FileText, LineChart, Printer, Search, X } from 'lucide-react';
+import {
+    BookOpen, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, CornerDownRight, FileText, LineChart, ListTree, Printer, Search, X,
+} from 'lucide-react';
 import '../arabic';
 import { Spinner } from '../../CommonComponents';
 import { useHighlight, HIGHLIGHT_CSS } from '../useSearchHighlight';
-import { CHAPTERS } from './contents';
 import {
-    BOOK_SUBTITLE, BOOK_TITLE, BUILT, builtIds, buildIndex, chartsOf, formsOf, isBuilt, neighbours, pickSection,
-    plain, searchBook, sectionHtml, SSN_DIVISION, TABS,
+    BOOK_SUBTITLE, BOOK_TITLE, BUILT, PARTS, builtIds, buildIndex, chartsOf, findPage, formsOf, isBuilt, neighbours, pickSection,
+    plain, searchBook, sectionHtml, sectionOutline, SSN_DIVISION,
 } from './neonatalModel';
 import { BlockView } from './BlockView';
 import { ChartView } from './ChartView';
 import { FormView, FormValuesProvider, readFormValues } from './FormView';
 
 // Every built section, loaded once (they are small) for the search, the
-// charts and the forms. `preloaded` lets tests and print pass them in.
+// contents, the charts and the forms. `preloaded` lets tests pass them in.
 function useSections(preloaded) {
     const [sections, setSections] = useState(preloaded || null);
     const [failed, setFailed] = useState(false);
@@ -41,47 +45,46 @@ function useSections(preloaded) {
     return { sections, failed };
 }
 
-export default function NeonatalGuideline({ place, go, initialTab = 'text', preloaded = null }) {
+const shortTitle = (x) => plain(x.title || x.sectionTitle || '').replace(/^\d+\.\d+\s*/, '').replace(/:$/, '');
+const where = (x) => (/^\d+\.\d+$/.test(x.section || x.id) ? `${x.section || x.id} ` : '');
+
+export default function NeonatalGuideline({ place, go, preloaded = null }) {
     const { t } = useTranslation();
     const { sections, failed } = useSections(preloaded);
-    const tab = place.sec === 'forms' ? 'forms' : (TABS.includes(place.part) ? place.part : initialTab);
+    const mode = ['forms', 'charts'].includes(place.sec) ? place.sec : 'protocol';
     const [query, setQuery] = useState(place.q || '');
     const [highlight, setHighlight] = useState('');
-    const [jumpTo, setJumpTo] = useState('');
     const bodyRef = useRef(null);
     const index = useMemo(() => buildIndex(sections || []), [sections]);
     const results = useMemo(() => searchBook(index, query), [index, query]);
-    const sectionId = pickSection(place.topic);
-    const section = (sections || []).find((s) => s.id === sectionId) || null;
+    const sectionId = place.topic ? pickSection(place.topic) : '';
+    const section = (sections || []).find((x) => x.id === sectionId) || null;
     const charts = useMemo(() => chartsOf(sections || []), [sections]);
     const forms = useMemo(() => formsOf(sections || []), [sections]);
 
-    useHighlight(bodyRef, highlight, [tab, sectionId, sections]);
-    // A search result opens its block: scroll to it once it is on the page.
+    useHighlight(bodyRef, highlight, [mode, sectionId, sections]);
+    // Open at the place asked for (a block, or a printed page), once it is on the screen.
     useEffect(() => {
-        if (!jumpTo) return undefined;
+        if (!place.part || !sections) return undefined;
         const timer = setTimeout(() => {
-            const el = document.getElementById(`ng-${jumpTo}`);
-            if (el && !highlight) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setJumpTo('');
+            const el = document.getElementById(`ng-${place.part}`);
+            if (el && !highlight) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                el.classList.add('pg-hit');
+                setTimeout(() => el.classList.remove('pg-hit'), 2500);
+            }
         }, 150);
         return () => clearTimeout(timer);
-    }, [jumpTo, highlight, sections]);
+    }, [place.part, sectionId, sections, highlight]);
 
     const typing = (v) => { setQuery(v); setHighlight(''); go({ q: v }, { keep: true, replace: true }); };
-    const toTab = (next) => {
-        setHighlight('');
-        if (next === 'forms') go({ div: SSN_DIVISION, sec: 'forms', topic: place.topic });
-        else go({ div: SSN_DIVISION, sec: 'protocol', part: next, topic: place.topic });
-    };
-    const toSection = (id) => { setHighlight(''); go({ div: SSN_DIVISION, sec: 'protocol', part: 'text', topic: id }); };
+    const open = (id, part = '') => { setHighlight(''); go({ div: SSN_DIVISION, sec: 'protocol', topic: id, part }); };
+    const toContents = () => { setHighlight(''); go({ div: SSN_DIVISION, sec: 'protocol' }); };
     const openResult = (r) => {
         const term = query;
         setQuery('');
         setHighlight(term);
-        setJumpTo(r.id);
-        if (r.kind === 'form') { go({ div: SSN_DIVISION, sec: 'forms', topic: r.section, q: '' }); return; }
-        go({ div: SSN_DIVISION, sec: 'protocol', part: r.kind === 'chart' ? 'charts' : 'text', topic: r.section, q: '' });
+        go({ div: SSN_DIVISION, sec: 'protocol', topic: r.section, part: r.id, q: '' });
     };
 
     if (!sections) {
@@ -91,53 +94,35 @@ export default function NeonatalGuideline({ place, go, initialTab = 'text', prel
         return <Spinner />;
     }
 
-    const tabs = [
-        { id: 'text', icon: BookOpen, label: t('guidelines.neonatal.tab_text', 'Guideline text') },
-        { id: 'charts', icon: LineChart, label: t('guidelines.neonatal.tab_charts', 'Charts & flowcharts'), count: charts.length },
-        { id: 'forms', icon: ClipboardList, label: t('guidelines.neonatal.tab_forms', 'Forms'), count: forms.length },
-    ];
+    const searchBox = (
+        <div className="relative">
+            <Search size={18} className="absolute top-1/2 -translate-y-1/2 start-3 text-slate-400" />
+            <input type="search" value={query} onChange={(e) => typing(e.target.value)} data-testid="ng-search"
+                placeholder={t('guidelines.neonatal.search', 'Search the whole guideline: a condition, drug, equipment, staffing...')}
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 ps-10 pe-10 text-base focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            {query && (
+                <button type="button" onClick={() => typing('')} aria-label={t('guidelines.clear', 'Clear')} className="absolute top-1/2 -translate-y-1/2 end-3 text-slate-400 hover:text-slate-700"><X size={18} /></button>
+            )}
+        </div>
+    );
+
+    let body;
+    if (query.trim()) body = <SearchResults results={results} onOpen={openResult} />;
+    else if (mode === 'forms') body = <FormsPage forms={forms} onOpen={open} />;
+    else if (mode === 'charts') body = <ChartsPage charts={charts} onOpen={open} />;
+    else if (section) body = <SectionReader section={section} sectionId={sectionId} onOpen={open} onContents={toContents} />;
+    else body = <Contents sections={sections} onOpen={open} />;
 
     return (
         <FormValuesProvider>
-        <div className="space-y-3" data-testid="neonatal-guideline">
-            <style>{HIGHLIGHT_CSS}</style>
-            <p className="text-xs text-slate-500" data-testid="ng-source">
-                <span className="font-semibold text-slate-700">{BOOK_TITLE}</span> · {BOOK_SUBTITLE}
-            </p>
-            <div className="flex flex-col gap-3 md:flex-row md:items-center">
-                <div className="grid grid-cols-3 w-full md:inline-flex md:w-auto rounded-xl bg-slate-200/70 p-1" role="tablist" data-testid="ng-tabs">
-                    {tabs.map(({ id, icon: Icon, label, count }) => {
-                        const on = tab === id;
-                        return (
-                            <button key={id} type="button" role="tab" aria-selected={on} onClick={() => toTab(id)} data-testid={`ng-tab-${id}`}
-                                className={`min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-lg px-1.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold leading-tight text-center transition ${on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}>
-                                <Icon size={15} className="shrink-0" />
-                                <span>{label}{count !== undefined && <span className="ms-1 rounded-full bg-slate-100 px-1.5 text-[11px] text-slate-600">{count}</span>}</span>
-                            </button>
-                        );
-                    })}
-                </div>
-                <div className="relative flex-1">
-                    <Search size={18} className="absolute top-1/2 -translate-y-1/2 start-3 text-slate-400" />
-                    <input type="search" value={query} onChange={(e) => typing(e.target.value)} data-testid="ng-search"
-                        placeholder={t('guidelines.neonatal.search', 'Search the whole guideline: a condition, drug, equipment, staffing...')}
-                        className="w-full rounded-xl border border-slate-300 bg-white py-2.5 ps-10 pe-10 text-base focus:ring-2 focus:ring-sky-500 focus:outline-none" />
-                    {query && (
-                        <button type="button" onClick={() => typing('')} aria-label={t('guidelines.clear', 'Clear')} className="absolute top-1/2 -translate-y-1/2 end-3 text-slate-400 hover:text-slate-700"><X size={18} /></button>
-                    )}
-                </div>
+            <div className="space-y-3" data-testid="neonatal-guideline" data-mode={mode}>
+                <style>{HIGHLIGHT_CSS}</style>
+                <p className="text-xs text-slate-500" data-testid="ng-source">
+                    <span className="font-semibold text-slate-700">{BOOK_TITLE}</span> · {BOOK_SUBTITLE}
+                </p>
+                {searchBox}
+                <div ref={bodyRef} dir="ltr" lang="en">{body}</div>
             </div>
-
-            {query.trim() ? (
-                <SearchResults results={results} onOpen={openResult} />
-            ) : (
-                <div ref={bodyRef} dir="ltr" lang="en">
-                    {tab === 'text' && <SectionReader section={section} sectionId={sectionId} onSection={toSection} />}
-                    {tab === 'charts' && <ChartsTab charts={charts} onSection={toSection} />}
-                    {tab === 'forms' && <FormsTab forms={forms} onSection={toSection} />}
-                </div>
-            )}
-        </div>
         </FormValuesProvider>
     );
 }
@@ -155,7 +140,7 @@ function SearchResults({ results, onOpen }) {
                     <li key={r.id}>
                         <button type="button" onClick={() => onOpen(r)} className="w-full text-start rounded-xl border border-slate-200 bg-white p-3 hover:border-sky-400 hover:shadow-sm">
                             <span className="block text-[11px] font-semibold uppercase tracking-wide text-sky-700">
-                                {[`${r.section} ${r.sectionTitle.replace(/^\d+\.\d+\s*/, '').replace(/:$/, '')}`, r.heading, { chart: 'Chart', form: 'Form' }[r.kind] || ''].filter(Boolean).join(' › ')} · p. {r.page}
+                                {[`${where(r)}${shortTitle(r)}`, r.heading, { chart: 'Chart', form: 'Form' }[r.kind] || ''].filter(Boolean).join(' › ')} · p. {r.page}
                             </span>
                             <span className="block text-sm text-slate-800 line-clamp-2">{r.snippet}</span>
                         </button>
@@ -166,8 +151,126 @@ function SearchResults({ results, onOpen }) {
     );
 }
 
-// The book's contents as one drop-down: every chapter and section, those not
-// in the app yet shown but not selectable.
+// ---- The contents page -----------------------------------------------------------
+const KIND_ICON = { heading: CornerDownRight, chart: LineChart, form: ClipboardList };
+
+function Contents({ sections, onOpen }) {
+    const { t } = useTranslation();
+    const byId = useMemo(() => Object.fromEntries(sections.map((x) => [x.id, x])), [sections]);
+    const firstOpen = PARTS.find((ch) => !ch.front && ch.sections.some((x) => isBuilt(x.id)));
+    const [openParts, setOpenParts] = useState(() => new Set(firstOpen ? [firstOpen.label] : []));
+    const [openSections, setOpenSections] = useState(() => new Set());
+    const [pageInput, setPageInput] = useState('');
+    const [pageMsg, setPageMsg] = useState('');
+    const partKey = (ch) => ch.label || ch.title;
+    const toggle = (set, setter, key) => setter((cur) => { const next = new Set(cur); if (next.has(key)) next.delete(key); else next.add(key); return next; });
+    const expandAll = () => { setOpenParts(new Set(PARTS.map(partKey))); setOpenSections(new Set(sections.map((x) => x.id))); };
+    const collapseAll = () => { setOpenParts(new Set()); setOpenSections(new Set()); };
+
+    const goToPage = (e) => {
+        e.preventDefault();
+        const hit = findPage(pageInput, sections);
+        if (!hit) { setPageMsg(t('guidelines.neonatal.no_page', 'The book has no page {{page}}.', { page: pageInput })); return; }
+        if (hit.missing) { setPageMsg(t('guidelines.neonatal.page_soon', 'Page {{page}} is in {{section}}, not in the app yet.', { page: pageInput, section: `${hit.missing.id} ${hit.missing.title}` })); return; }
+        setPageMsg('');
+        onOpen(hit.section, `p-${hit.page}`);
+    };
+
+    return (
+        <div className="space-y-3" data-testid="ng-contents">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900"><ListTree size={20} className="text-sky-700" /> {t('guidelines.contents', 'Contents')}</h3>
+                <div className="flex flex-wrap items-center gap-2">
+                    <form onSubmit={goToPage} className="flex items-center gap-1.5" data-testid="ng-goto">
+                        <label htmlFor="ng-page-input" className="text-sm font-semibold text-slate-700">{t('guidelines.neonatal.go_to_page', 'Go to page')}</label>
+                        <input id="ng-page-input" value={pageInput} onChange={(e) => setPageInput(e.target.value)} inputMode="text" placeholder="30"
+                            className="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+                        <button type="submit" className="rounded-lg bg-sky-700 px-3 py-1.5 text-sm font-bold text-white hover:bg-sky-800">{t('guidelines.neonatal.go', 'Go')}</button>
+                    </form>
+                    <button type="button" onClick={expandAll} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-expand-all">{t('guidelines.neonatal.expand_all', 'Expand all')}</button>
+                    <button type="button" onClick={collapseAll} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">{t('guidelines.neonatal.collapse_all', 'Collapse all')}</button>
+                </div>
+            </div>
+            {pageMsg && <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="ng-page-msg">{pageMsg}</p>}
+
+            <ol className="space-y-2">
+                {PARTS.map((ch) => {
+                    const key = partKey(ch);
+                    const isOpen = openParts.has(key);
+                    const built = ch.sections.filter((x) => isBuilt(x.id)).length;
+                    return (
+                        <li key={key} className="rounded-xl border border-slate-200 bg-white" data-testid="ng-toc-part">
+                            <button type="button" onClick={() => toggle(openParts, setOpenParts, key)} aria-expanded={isOpen}
+                                className="flex w-full items-center gap-2 px-3 py-2.5 text-start">
+                                <ChevronDown size={18} className={`shrink-0 text-slate-500 transition ${isOpen ? '' : '-rotate-90 rtl:rotate-90'}`} />
+                                <span className="min-w-0 flex-1">
+                                    <span className={`block font-bold ${built ? 'text-[#1f497d]' : 'text-slate-500'}`}>{[ch.label, ch.title].filter(Boolean).join(' ')}</span>
+                                    <span className="block text-[11px] text-slate-500">
+                                        {built
+                                            ? t('guidelines.neonatal.n_in_app', '{{built}} of {{total}} in the app', { built, total: ch.sections.length })
+                                            : t('guidelines.neonatal.soon_part', 'Not in the app yet')}
+                                    </span>
+                                </span>
+                                <span className="shrink-0 text-xs text-slate-500">p. {ch.page}</span>
+                            </button>
+                            {isOpen && (
+                                <ol className="border-t border-slate-100 px-2 pb-2">
+                                    {ch.sections.map((x) => {
+                                        const sec = byId[x.id];
+                                        const outline = sectionOutline(sec);
+                                        const secOpen = openSections.has(x.id);
+                                        return (
+                                            <li key={x.id} className="border-b border-slate-100 last:border-0" data-toc-section={x.id}>
+                                                <div className="flex items-center gap-1">
+                                                    {sec && outline.length ? (
+                                                        <button type="button" onClick={() => toggle(openSections, setOpenSections, x.id)} aria-expanded={secOpen}
+                                                            aria-label={t('guidelines.neonatal.show_parts', 'Show what this section holds')} className="shrink-0 rounded p-1 text-slate-500 hover:bg-slate-100">
+                                                            <ChevronDown size={16} className={`transition ${secOpen ? '' : '-rotate-90 rtl:rotate-90'}`} />
+                                                        </button>
+                                                    ) : <span className="w-6 shrink-0" />}
+                                                    {sec ? (
+                                                        <button type="button" onClick={() => onOpen(x.id)} className="flex min-w-0 flex-1 items-baseline gap-2 py-2 text-start hover:text-sky-700" data-testid="ng-toc-open">
+                                                            <span className="min-w-0 flex-1 text-sm font-semibold text-slate-900">{where(x)}{x.title.replace(/:$/, '')}</span>
+                                                            <span className="shrink-0 text-xs text-slate-500">p. {x.page}</span>
+                                                        </button>
+                                                    ) : (
+                                                        <span className="flex min-w-0 flex-1 items-baseline gap-2 py-2 text-slate-400">
+                                                            <span className="min-w-0 flex-1 text-sm">{where(x)}{x.title.replace(/:$/, '')} <span className="text-[11px]">({t('guidelines.neonatal.soon', 'coming')})</span></span>
+                                                            <span className="shrink-0 text-xs">p. {x.page}</span>
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                {secOpen && outline.length > 0 && (
+                                                    <ul className="mb-2 ms-7 space-y-0.5 border-s-2 border-sky-100 ps-2">
+                                                        {outline.map((o) => {
+                                                            const Icon = KIND_ICON[o.kind];
+                                                            return (
+                                                                <li key={o.id}>
+                                                                    <button type="button" onClick={() => onOpen(x.id, o.id)} className="flex w-full items-baseline gap-2 rounded px-1 py-1 text-start text-[13px] hover:bg-sky-50 hover:text-sky-800" data-toc-kind={o.kind}>
+                                                                        <Icon size={13} className={`shrink-0 translate-y-0.5 ${o.kind === 'heading' ? 'text-slate-400' : o.kind === 'chart' ? 'text-indigo-600' : 'text-emerald-600'}`} />
+                                                                        <span className={`min-w-0 flex-1 ${o.kind === 'heading' ? 'text-slate-700' : 'font-semibold text-slate-800'}`}>{o.text.replace(/:$/, '')}</span>
+                                                                        <span className="shrink-0 text-[11px] text-slate-500">p. {o.page}</span>
+                                                                    </button>
+                                                                </li>
+                                                            );
+                                                        })}
+                                                    </ul>
+                                                )}
+                                            </li>
+                                        );
+                                    })}
+                                </ol>
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
+        </div>
+    );
+}
+
+// The book's contents as one drop-down, inside a section: every chapter and
+// section, those not in the app yet shown but not selectable.
 function SectionSelect({ value, onChange }) {
     const { t } = useTranslation();
     const soon = t('guidelines.neonatal.soon', 'coming');
@@ -176,13 +279,13 @@ function SectionSelect({ value, onChange }) {
             <span className="sr-only">{t('guidelines.contents', 'Contents')}</span>
             <select value={value} onChange={(e) => onChange(e.target.value)} data-testid="ng-section-select"
                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 focus:outline-none">
-                {CHAPTERS.map((ch) => (
-                    <optgroup key={`${ch.label}-${ch.page}`} label={`${ch.label} ${ch.title}`}>
-                        {ch.sections.map((s) => {
-                            const built = isBuilt(s.id);
+                {PARTS.map((ch) => (
+                    <optgroup key={`${ch.label}-${ch.page}`} label={[ch.label, ch.title].filter(Boolean).join(' ')}>
+                        {ch.sections.map((x) => {
+                            const built = isBuilt(x.id);
                             return (
-                                <option key={s.id} value={s.id} disabled={!built}>
-                                    {`${s.id}  ${s.title.replace(/:$/, '')}${built ? '' : ` (${soon})`}`}
+                                <option key={x.id} value={x.id} disabled={!built}>
+                                    {`${where(x) ? `${x.id}  ` : ''}${x.title.replace(/:$/, '')}${built ? '' : ` (${soon})`}`}
                                 </option>
                             );
                         })}
@@ -201,18 +304,21 @@ function printSection(section) {
     w.document.write(html);
     w.document.close();
     w.focus();
-    setTimeout(() => w.print(), 300);
+    setTimeout(() => w.print(), 400);
 }
 
-function SectionReader({ section, sectionId, onSection }) {
+function SectionReader({ section, sectionId, onOpen, onContents }) {
     const { t } = useTranslation();
     const { prev, next } = neighbours(sectionId);
-    if (!section) return <p className="text-sm text-slate-500 p-4">{t('guidelines.neonatal.none', 'No section is in the app yet.')}</p>;
     let page = null;
     return (
         <article className="space-y-4" data-testid="ng-section" data-section={section.id}>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <SectionSelect value={sectionId} onChange={onSection} />
+                <button type="button" onClick={onContents} data-testid="ng-back-contents"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold text-sky-800 hover:bg-sky-50">
+                    <ListTree size={16} /> {t('guidelines.contents', 'Contents')}
+                </button>
+                <SectionSelect value={sectionId} onChange={(id) => onOpen(id)} />
                 <button type="button" onClick={() => printSection(section)} data-testid="ng-print"
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">
                     <Printer size={16} /> {t('guidelines.neonatal.print', 'Print this section')}
@@ -226,30 +332,30 @@ function SectionReader({ section, sectionId, onSection }) {
                     return (
                         <React.Fragment key={b.id}>
                             {mark && (
-                                <div className="flex items-center gap-2 pt-3 font-sans text-[11px] text-slate-400 first:pt-0" data-testid="ng-page">
+                                <div id={`ng-p-${b.page}`} className="flex items-center gap-2 pt-3 font-sans text-[11px] text-slate-400 first:pt-0 scroll-mt-4" data-testid="ng-page">
                                     <span className="h-px flex-1 border-t border-dashed border-slate-200" />
                                     <span>p. {b.page}</span>
                                 </div>
                             )}
-                            <BlockView block={b} charts={section.charts} forms={section.forms} />
+                            <BlockView block={b} charts={section.charts} forms={section.forms} signatures={section.signatures} />
                         </React.Fragment>
                     );
                 })}
                 <p className="mt-6 border-t border-slate-200 pt-2 font-sans text-[11px] text-slate-500">
-                    {BOOK_TITLE} · {t('guidelines.neonatal.pages', 'Printed pages')} {section.pages[0]}–{section.pages[1]}
+                    {BOOK_TITLE} · {t('guidelines.neonatal.pages', 'Printed pages')} {section.pages[0]}{section.pages[1] !== section.pages[0] ? `–${section.pages[1]}` : ''}
                 </p>
             </div>
 
             <footer className="grid grid-cols-2 gap-3 pt-1" data-testid="ng-pager">
                 {prev ? (
-                    <button type="button" onClick={() => onSection(prev.id)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-start hover:border-sky-400">
+                    <button type="button" onClick={() => onOpen(prev.id)} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-start hover:border-sky-400">
                         <ChevronLeft size={18} className="text-slate-400 shrink-0" />
-                        <span className="min-w-0"><span className="block text-[11px] text-slate-500">{t('guidelines.previous', 'Previous')}</span><span className="block text-sm font-semibold text-slate-800 truncate">{`${prev.id} ${plain(prev.title)}`}</span></span>
+                        <span className="min-w-0"><span className="block text-[11px] text-slate-500">{t('guidelines.previous', 'Previous')}</span><span className="block text-sm font-semibold text-slate-800 truncate">{`${where(prev)}${plain(prev.title)}`}</span></span>
                     </button>
                 ) : <span />}
                 {next ? (
-                    <button type="button" onClick={() => onSection(next.id)} className="flex items-center justify-end gap-2 rounded-xl border border-slate-200 bg-white p-3 text-end hover:border-sky-400">
-                        <span className="min-w-0"><span className="block text-[11px] text-slate-500">{t('guidelines.next', 'Next')}</span><span className="block text-sm font-semibold text-slate-800 truncate">{`${next.id} ${plain(next.title)}`}</span></span>
+                    <button type="button" onClick={() => onOpen(next.id)} className="flex items-center justify-end gap-2 rounded-xl border border-slate-200 bg-white p-3 text-end hover:border-sky-400">
+                        <span className="min-w-0"><span className="block text-[11px] text-slate-500">{t('guidelines.next', 'Next')}</span><span className="block text-sm font-semibold text-slate-800 truncate">{`${where(next)}${plain(next.title)}`}</span></span>
                         <ChevronRight size={18} className="text-slate-400 shrink-0" />
                     </button>
                 ) : <span />}
@@ -258,18 +364,24 @@ function SectionReader({ section, sectionId, onSection }) {
     );
 }
 
-function ChartsTab({ charts, onSection }) {
+// Where a chart or form is printed, opening the guideline at that place.
+function InBook({ item, onOpen }) {
+    return (
+        <button type="button" onClick={() => onOpen(item.section, item.block)} className="inline-flex items-center gap-1 text-sm font-semibold text-sky-700 hover:underline" data-testid="ng-in-book">
+            <BookOpen size={14} /> {`${where(item)}${shortTitle(item)}`} · p. {item.page}
+        </button>
+    );
+}
+
+function ChartsPage({ charts, onOpen }) {
     const { t } = useTranslation();
     if (!charts.length) return <p className="text-sm text-slate-500 p-4">{t('guidelines.neonatal.no_charts', 'No charts in the sections added so far.')}</p>;
     return (
         <div className="space-y-6" data-testid="ng-charts">
+            <p className="text-sm text-slate-600">{t('guidelines.neonatal.charts_note', 'Every chart and flowchart of the guideline, as printed. Each is also in its place in the guideline.')}</p>
             {charts.map((c) => (
                 <section key={c.id} className="space-y-2" id={`ng-chart-${c.id}`}>
-                    <div className="flex justify-end">
-                        <button type="button" onClick={() => onSection(c.section)} className="text-sm font-semibold text-sky-700 hover:underline">
-                            {`${c.section} ${c.sectionTitle.replace(/^\d+\.\d+\s*/, '').replace(/:$/, '')}`} · p. {c.page}
-                        </button>
-                    </div>
+                    <div className="flex justify-end"><InBook item={c} onOpen={onOpen} /></div>
                     <ChartView chart={c} />
                 </section>
             ))}
@@ -277,7 +389,7 @@ function ChartsTab({ charts, onSection }) {
     );
 }
 
-function FormsTab({ forms, onSection }) {
+function FormsPage({ forms, onOpen }) {
     const { t } = useTranslation();
     if (!forms.length) {
         return (
@@ -290,13 +402,10 @@ function FormsTab({ forms, onSection }) {
     }
     return (
         <div className="space-y-6" data-testid="ng-forms">
+            <p className="text-sm text-slate-600">{t('guidelines.neonatal.forms_note', 'Every form of the guideline, to fill in and print. Each is also in its place in the guideline.')}</p>
             {forms.map((f) => (
                 <div key={f.id} className="space-y-2">
-                    <div className="flex justify-end">
-                        <button type="button" onClick={() => onSection(f.section)} className="text-sm font-semibold text-sky-700 hover:underline">
-                            {`${f.section} ${f.sectionTitle.replace(/^\d+\.\d+\s*/, '').replace(/:$/, '')}`} · p. {f.page}
-                        </button>
-                    </div>
+                    <div className="flex justify-end"><InBook item={f} onOpen={onOpen} /></div>
                     <FormView form={f} />
                 </div>
             ))}

@@ -9,6 +9,7 @@ FORMS = {
         'id': 'kmc-positioning-checklist', 'section': '1.4', 'page': 46, 'kind': 'checklist',
         'title': 'KMC positioning checklist', 'tag': 'JOB AID F',
         'brand': 'رعاية الكنغر للأطفال حديثي الولادة',
+        'brandImage': 'neonatal-guideline/kmc-brand.webp',
         'columns': 2,
         'items': [
             {'id': 'chest', 'photo': 'chest-to-chest', 'en': 'Chest-to-chest with mother (naked and nappy)', 'ar': 'ملامسة صدر الرضيع لصدر الأم (الرضيع عارٍ ما عدا الحفاض)'},
@@ -27,6 +28,7 @@ FORMS = {
             {'id': 'socks', 'photo': 'socks-on-hands', 'en': 'Rather place socks on hands like mittens to keep hands warm', 'ar': 'من الأفضل وضع جوارب على اليدين مثل القفازات لإبقاء اليدين دافئتين'},
             {'id': 'binder-tight', 'photo': 'binder-tight-head', 'en': 'Binder tight across head and shoulders', 'ar': 'يكون الرباط مشدوداً عند الرأس والكتفين'},
         ],
-        'logos': 'Federal Ministry of Health · National Child Health Programme · UNICEF',
+        'logosImage': 'neonatal-guideline/kmc-logos.webp',
+        'logos': 'وزارة الصحة الاتحادية · CH البرنامج القومي لصحة الطفل · unicef for every child',
     },
 }

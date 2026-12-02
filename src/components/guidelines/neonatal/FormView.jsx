@@ -50,9 +50,12 @@ function Checklist({ form, values, onTick }) {
     return (
         <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-semibold text-slate-600" aria-live="polite" data-testid="ng-form-count">
-                    {t('guidelines.neonatal.ticked', '{{done}} of {{total}} ticked', { done, total: form.items.length })}
-                </p>
+                <div className="flex items-center gap-3">
+                    {form.brandImage && <img src={asset(form.brandImage)} alt={form.brand || ''} loading="lazy" className="h-16 w-auto" />}
+                    <p className="text-sm font-semibold text-slate-600" aria-live="polite" data-testid="ng-form-count">
+                        {t('guidelines.neonatal.ticked', '{{done}} of {{total}} ticked', { done, total: form.items.length })}
+                    </p>
+                </div>
                 {form.tag && <span className="text-xs font-semibold text-slate-500">{form.tag}</span>}
             </div>
             <ul className="grid gap-2 sm:grid-cols-2">
@@ -74,7 +77,7 @@ function Checklist({ form, values, onTick }) {
                     );
                 })}
             </ul>
-            {form.logos && <p className="text-[11px] text-slate-400">{form.logos}</p>}
+            {form.logosImage && <img src={asset(form.logosImage)} alt={form.logos || ''} loading="lazy" className="ms-auto h-12 w-auto" />}
         </div>
     );
 }

@@ -13,7 +13,7 @@ import pdfplumber
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from build_sections import SECTIONS, OFFSET, OUT  # noqa: E402
+from build_sections import SECTIONS, OFFSET, OUT, pdf_range, page_label  # noqa: E402
 from extract import table_regions  # noqa: E402
 
 PUA = re.compile('[\U000F0000-\U0010FFFF-]')
@@ -44,7 +44,7 @@ def words_of_page(pdf, plumber, page):
             toks = [t for t in toks if t not in MARK]
             tw = tablewords[i]
             # a word broken at a line end in the same cell (lines start at the same x)
-            if toks and tw and tw[-1].endswith('-') and toks[0][:1].isalpha() and abs(ws[0][0] - laststart.get(i, -99)) < 15:
+            if toks and tw and len(tw[-1]) > 1 and tw[-1].endswith('-') and toks[0][:1].isalpha() and abs(ws[0][0] - laststart.get(i, -99)) < 15:
                 tw[-1] += toks.pop(0)
             laststart[i] = ws[0][0]
             tw += toks
@@ -72,6 +72,13 @@ def built_words(sec):
         if b['type'] == 'ul': items(b['items'])
         elif b['type'] == 'table':
             tables.append((b['page'], collections.Counter(w for c in [*b['header'], *(x for r in b['rows'] for x in r)] for line in c for w in split(line))))
+        elif b['type'] == 'signatures':
+            sig = next(x for x in sec.get('signatures', []) if x['id'] == b['signatures'])
+            if sig['layout'] == 'people':   # names and titles printed as text, names line first
+                people = [x for x in sig['people'] if x.get('name')]
+                for x in people: flow.extend(split(x['name']))
+                for x in people:
+                    for t in x.get('title', []): flow.extend(split(t))
         elif b.get('text'): flow.extend(split(b['text']))
     return flow, tables
 
@@ -81,12 +88,12 @@ if __name__ == '__main__':
     plumber = pdfplumber.open(pdf)
     bad = 0
     for sid in (sys.argv[2:] or list(SECTIONS)):
-        first, last, _ = SECTIONS[sid]
         sec = json.load(open(os.path.join(OUT, f'{sid}.json'), encoding='utf-8'))
         a, ptables = [], []
-        for p in range(first, last + 1):
-            f, t = words_of_page(pdf, plumber, p + OFFSET)
-            a += f; ptables += [(p, c) for c in t]
+        lo, hi = pdf_range(sid)
+        for pp in range(lo, hi + 1):
+            f, t = words_of_page(pdf, plumber, pp)
+            a += f; ptables += [(page_label(pp), c) for c in t]
         # the section's own documented corrections (build_sections.py) apply to the PDF side too
         joined = ' '.join(a)
         for x, y in SECTIONS[sid][2].get('replace', []):
@@ -110,6 +117,12 @@ if __name__ == '__main__':
                 if sep and missing.get(head + '-') and missing.get(tail):
                     for k in (head + '-', tail): missing[k] -= 1
                     extra[w] -= 1
+            missing, extra = +missing, +extra
+            # a word pdftotext splits in two by its letter spacing ("A" "lnazier"), printed as one
+            for w in list(extra):
+                for k in range(1, len(w)):
+                    if extra[w] and missing.get(w[:k]) and missing.get(w[k:]):
+                        missing[w[:k]] -= 1; missing[w[k:]] -= 1; extra[w] -= 1
             missing, extra = +missing, +extra
             status = 'same words' if not missing and not extra else f'missing {dict(missing)} extra {dict(extra)}'
             print(f'   table p.{pp}: {sum(pc.values())} words, {status}')

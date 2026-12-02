@@ -1224,6 +1224,7 @@
    "title": "KMC positioning checklist",
    "tag": "JOB AID F",
    "brand": "رعاية الكنغر للأطفال حديثي الولادة",
+   "brandImage": "neonatal-guideline/kmc-brand.webp",
    "columns": 2,
    "items": [
     {
@@ -1318,7 +1319,9 @@
      "ar": "يكون الرباط مشدوداً عند الرأس والكتفين"
     }
    ],
-   "logos": "Federal Ministry of Health · National Child Health Programme · UNICEF"
+   "logosImage": "neonatal-guideline/kmc-logos.webp",
+   "logos": "وزارة الصحة الاتحادية · CH البرنامج القومي لصحة الطفل · unicef for every child"
   }
- ]
+ ],
+ "signatures": []
 }

@@ -4,7 +4,7 @@
 // tables (blue header, banded rows, merged cells as printed), charts and
 // fillable forms.
 import React from 'react';
-import { boldParts, tableGrid } from './neonatalModel';
+import { boldParts, plain, tableGrid } from './neonatalModel';
 import { ChartView } from './ChartView';
 import { FormView } from './FormView';
 
@@ -67,14 +67,16 @@ function Cell({ lines = [] }) {
 // tables stay tables, with fixed columns that wrap.
 function Table({ block }) {
     const g = tableGrid(block);
-    const cols = (block.header || []).length;
-    const heads = g.header.flatMap((h) => Array.from({ length: h.colSpan }, () => h.lines.join(' ')));
+    const cols = (block.header?.length ? block.header : block.rows?.[0] || []).length;
+    // card labels: the column headings (of the table it goes on from, for a page that goes on), plain; a number column (1., #) gets none
+    const heads = (block.header?.length ? g.header : tableGrid({ header: block.headerOf || [], rows: [] }).header).flatMap((h) => Array.from({ length: h.colSpan }, () => plain(h.lines.join(' ')).trim()))
+        .map((h) => (/^(\d+\.?|#)$/.test(h) ? '' : h));
     const table = (
         <table className="w-full table-fixed border-collapse text-[13px] sm:text-sm font-sans" data-testid="ng-table">
             {cols === 2 && <colgroup><col className="w-[30%]" /><col /></colgroup>}
-            <thead>
+            {g.header.length > 0 && <thead>
                 <tr>{g.header.map((h, i) => <th key={i} colSpan={h.colSpan > 1 ? h.colSpan : undefined} className="border border-[#95b3d7] bg-[#4f81bd] px-2 py-1 text-start font-bold text-white align-top"><Cell lines={h.lines} /></th>)}</tr>
-            </thead>
+            </thead>}
             <tbody>
                 {g.rows.map((r, ri) => (
                     <tr key={ri} className={ri % 2 === 0 ? 'bg-[#dbe5f1]' : 'bg-white'}>
@@ -93,7 +95,12 @@ function Table({ block }) {
             <div className="space-y-2 sm:hidden">
                 {(block.rows || []).map((r, ri) => (
                     <div key={ri} className="rounded-lg border border-[#95b3d7] bg-white p-2 text-[13px] font-sans">
-                        {r.map((c, ci) => (c.length ? <div key={ci} className="py-0.5"><span className="font-semibold text-[#1f497d]">{heads[ci]}: </span><Cell lines={c} /></div> : null))}
+                        {r.map((c, ci) => (c.length ? (
+                            <div key={ci} className="py-0.5">
+                                {heads[ci] ? <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#1f497d]">{heads[ci]}</span> : null}
+                                <Cell lines={c} />
+                            </div>
+                        ) : null))}
                     </div>
                 ))}
             </div>
@@ -101,7 +108,32 @@ function Table({ block }) {
     );
 }
 
-export function BlockView({ block: b, charts = [], forms = [] }) {
+const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
+
+// Signatures and stamps, kept as pictures, with the names and titles they carry as text.
+function Signatures({ sig }) {
+    if (sig.layout === 'picture') {
+        return (
+            <figure className="font-sans" data-testid="ng-signatures">
+                <img src={asset(sig.image)} alt="" loading="lazy" className="mx-auto w-full max-w-2xl" />
+                <figcaption className="sr-only">{sig.people.map((x) => [x.name, ...x.title].join(', ')).join('; ')}</figcaption>
+            </figure>
+        );
+    }
+    return (
+        <div className="flex flex-wrap items-end justify-between gap-4 pt-4 font-sans" data-testid="ng-signatures">
+            {sig.people.map((x, i) => (
+                <div key={i} className="min-w-[9rem] flex-1 text-center text-sm">
+                    {x.image && <img src={asset(x.image)} alt={x.stamp ? x.stamp.join(' · ') : ''} loading="lazy" className={`mx-auto ${x.stamp ? 'h-24' : 'h-16'} object-contain`} />}
+                    {x.name && <div className="font-bold text-[#1f497d]">{x.name}</div>}
+                    {(x.title || []).map((tl) => <div key={tl} className="text-slate-700">{tl}</div>)}
+                </div>
+            ))}
+        </div>
+    );
+}
+
+export function BlockView({ block: b, charts = [], forms = [], signatures = [] }) {
     const id = `ng-${b.id}`;
     switch (b.type) {
         case 'h2':
@@ -131,6 +163,10 @@ export function BlockView({ block: b, charts = [], forms = [] }) {
         case 'form': {
             const form = forms.find((f) => f.id === b.form);
             return <div id={id} className="py-3">{form ? <FormView form={form} compact /> : null}</div>;
+        }
+        case 'signatures': {
+            const sig = signatures.find((x) => x.id === b.signatures);
+            return <div id={id} className="py-3">{sig ? <Signatures sig={sig} /> : null}</div>;
         }
         default:
             return null;

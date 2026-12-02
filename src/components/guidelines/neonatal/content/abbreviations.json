@@ -1,0 +1,805 @@
+{
+ "id": "abbreviations",
+ "title": "Abbreviations",
+ "pages": [
+  "xxiii",
+  "xxv"
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": "xxiii",
+   "text": "Abbreviations",
+   "id": "abbreviations-1"
+  },
+  {
+   "type": "table",
+   "page": "xxiii",
+   "header": [
+    [
+     "Acronym"
+    ],
+    [
+     "Definition"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**ABCD**"
+     ],
+     [
+      "Airway, Breathing, Circulation, Device"
+     ]
+    ],
+    [
+     [
+      "**AC**"
+     ],
+     [
+      "Assist Control"
+     ]
+    ],
+    [
+     [
+      "**ACTH**"
+     ],
+     [
+      "Adrenocorticotropic hormone"
+     ]
+    ],
+    [
+     [
+      "**AGA**"
+     ],
+     [
+      "Appropriate for gestational age"
+     ]
+    ],
+    [
+     [
+      "**ARV**"
+     ],
+     [
+      "Antiretroviral"
+     ]
+    ],
+    [
+     [
+      "**ASD**"
+     ],
+     [
+      "Atrial septal defect"
+     ]
+    ],
+    [
+     [
+      "**AXR**"
+     ],
+     [
+      "Abdominal X-ray"
+     ]
+    ],
+    [
+     [
+      "**BP**"
+     ],
+     [
+      "Blood pressure"
+     ]
+    ],
+    [
+     [
+      "**BPD**"
+     ],
+     [
+      "Bronchopulmonary dysplasia"
+     ]
+    ],
+    [
+     [
+      "**BPM**"
+     ],
+     [
+      "Beats per minute"
+     ]
+    ],
+    [
+     [
+      "**CAH**"
+     ],
+     [
+      "Congenital adrenal hyperplasia"
+     ]
+    ],
+    [
+     [
+      "**CHF**"
+     ],
+     [
+      "Congestive heart failure"
+     ]
+    ],
+    [
+     [
+      "**CMP**"
+     ],
+     [
+      "Calcium, magnesium, phosphorus"
+     ]
+    ],
+    [
+     [
+      "**CMV**"
+     ],
+     [
+      "Cytomegalovirus"
+     ]
+    ],
+    [
+     [
+      "**CNS**"
+     ],
+     [
+      "Central nervous system"
+     ]
+    ],
+    [
+     [
+      "**CO2**"
+     ],
+     [
+      "Carbon dioxide"
+     ]
+    ],
+    [
+     [
+      "**CPAP**"
+     ],
+     [
+      "Continuous positive airway pressure"
+     ]
+    ],
+    [
+     [
+      "**CRP**"
+     ],
+     [
+      "C-reactive protein"
+     ]
+    ],
+    [
+     [
+      "**CXR**"
+     ],
+     [
+      "Chest X-ray"
+     ]
+    ],
+    [
+     [
+      "**DA**"
+     ],
+     [
+      "Ductus arteriosus"
+     ]
+    ],
+    [
+     [
+      "**DAT**"
+     ],
+     [
+      "Direct antiglobulin test"
+     ]
+    ],
+    [
+     [
+      "**DNA**"
+     ],
+     [
+      "Deoxyribonucleic acid"
+     ]
+    ],
+    [
+     [
+      "**DW**"
+     ],
+     [
+      "Dextrose water"
+     ]
+    ],
+    [
+     [
+      "**ECG**"
+     ],
+     [
+      "Electrocardiogram"
+     ]
+    ],
+    [
+     [
+      "**EEG**"
+     ],
+     [
+      "Electroencephalogram"
+     ]
+    ],
+    [
+     [
+      "**ELBW**"
+     ],
+     [
+      "Extremely low birth weight"
+     ]
+    ],
+    [
+     [
+      "**ETT**"
+     ],
+     [
+      "Endotracheal tube"
+     ]
+    ],
+    [
+     [
+      "**FFP**"
+     ],
+     [
+      "Fresh frozen plasma"
+     ]
+    ],
+    [
+     [
+      "**FiO2**"
+     ],
+     [
+      "Fraction of inspired oxygen"
+     ]
+    ],
+    [
+     [
+      "**GA**"
+     ],
+     [
+      "Gestational age"
+     ]
+    ]
+   ],
+   "id": "abbreviations-2"
+  },
+  {
+   "type": "table",
+   "page": "xxiv",
+   "header": [],
+   "rows": [
+    [
+     [
+      "**GBS**"
+     ],
+     [
+      "Group B streptococcus"
+     ]
+    ],
+    [
+     [
+      "**Hb**"
+     ],
+     [
+      "Haemoglobin"
+     ]
+    ],
+    [
+     [
+      "**HDN**"
+     ],
+     [
+      "Haemolytic disease of the newborn"
+     ]
+    ],
+    [
+     [
+      "**HFOV**"
+     ],
+     [
+      "High-frequency oscillatory ventilation"
+     ]
+    ],
+    [
+     [
+      "**HIE**"
+     ],
+     [
+      "Hypoxic ischaemic encephalopathy"
+     ]
+    ],
+    [
+     [
+      "**HIV**"
+     ],
+     [
+      "Human immunodeficiency virus"
+     ]
+    ],
+    [
+     [
+      "**Hr**"
+     ],
+     [
+      "Hour"
+     ]
+    ],
+    [
+     [
+      "**IAP**"
+     ],
+     [
+      "Intrapartum antibiotic prophylaxis"
+     ]
+    ],
+    [
+     [
+      "**IM**"
+     ],
+     [
+      "Intramuscular"
+     ]
+    ],
+    [
+     [
+      "**IMV**"
+     ],
+     [
+      "Intermittent mechanical ventilation"
+     ]
+    ],
+    [
+     [
+      "**INR**"
+     ],
+     [
+      "International normalized ratio"
+     ]
+    ],
+    [
+     [
+      "**IV**"
+     ],
+     [
+      "Intravenous"
+     ]
+    ],
+    [
+     [
+      "**IVH**"
+     ],
+     [
+      "Intraventricular haemorrhage"
+     ]
+    ],
+    [
+     [
+      "**K**"
+     ],
+     [
+      "Potassium"
+     ]
+    ],
+    [
+     [
+      "**KMC**"
+     ],
+     [
+      "Kangaroo mother care"
+     ]
+    ],
+    [
+     [
+      "**LBW**"
+     ],
+     [
+      "Low birth weight"
+     ]
+    ],
+    [
+     [
+      "**LFT**"
+     ],
+     [
+      "Liver function test"
+     ]
+    ],
+    [
+     [
+      "**LGA**"
+     ],
+     [
+      "Large for gestational age"
+     ]
+    ],
+    [
+     [
+      "**MAP**"
+     ],
+     [
+      "Mean airway pressure"
+     ]
+    ],
+    [
+     [
+      "**MAS**"
+     ],
+     [
+      "Meconium aspiration syndrome"
+     ]
+    ],
+    [
+     [
+      "**Max**"
+     ],
+     [
+      "Maximum"
+     ]
+    ],
+    [
+     [
+      "**Mg**"
+     ],
+     [
+      "Magnesium"
+     ]
+    ],
+    [
+     [
+      "**mg**"
+     ],
+     [
+      "Milligram"
+     ]
+    ],
+    [
+     [
+      "**MgSO4**"
+     ],
+     [
+      "Magnesium sulphate"
+     ]
+    ],
+    [
+     [
+      "**Mmol**"
+     ],
+     [
+      "Millimol"
+     ]
+    ],
+    [
+     [
+      "**MRI**"
+     ],
+     [
+      "Magnetic resonance imaging"
+     ]
+    ],
+    [
+     [
+      "**Na**"
+     ],
+     [
+      "Sodium"
+     ]
+    ],
+    [
+     [
+      "**NE**"
+     ],
+     [
+      "Neonatal encephalopathy"
+     ]
+    ],
+    [
+     [
+      "**NICU**"
+     ],
+     [
+      "Neonatal intensive care unit"
+     ]
+    ],
+    [
+     [
+      "**NO**"
+     ],
+     [
+      "Nitric oxide"
+     ]
+    ],
+    [
+     [
+      "**NPO**"
+     ],
+     [
+      "Nil per os"
+     ]
+    ],
+    [
+     [
+      "**PaCO2**"
+     ],
+     [
+      "Partial pressure of carbon dioxide"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "Acronym"
+    ],
+    [
+     "Definition"
+    ]
+   ],
+   "id": "abbreviations-3"
+  },
+  {
+   "type": "table",
+   "page": "xxv",
+   "header": [],
+   "rows": [
+    [
+     [
+      "**PaO2**"
+     ],
+     [
+      "Partial pressure of oxygen"
+     ]
+    ],
+    [
+     [
+      "**PDA**"
+     ],
+     [
+      "Patent ductus arteriosus"
+     ]
+    ],
+    [
+     [
+      "**PEEP**"
+     ],
+     [
+      "Positive end-expiratory pressure"
+     ]
+    ],
+    [
+     [
+      "**PIP**"
+     ],
+     [
+      "Peak inspiratory pressure"
+     ]
+    ],
+    [
+     [
+      "**PMTCT**"
+     ],
+     [
+      "Prevention of mother to child transmission"
+     ]
+    ],
+    [
+     [
+      "**PO**"
+     ],
+     [
+      "Per os"
+     ]
+    ],
+    [
+     [
+      "**PPHN**"
+     ],
+     [
+      "Persistent pulmonary hypertension of the newborn"
+     ]
+    ],
+    [
+     [
+      "**PSV**"
+     ],
+     [
+      "Pressure support ventilation"
+     ]
+    ],
+    [
+     [
+      "**PUV**"
+     ],
+     [
+      "Posterior urethral valves"
+     ]
+    ],
+    [
+     [
+      "**RBC**"
+     ],
+     [
+      "Red blood cells"
+     ]
+    ],
+    [
+     [
+      "**RDS**"
+     ],
+     [
+      "Respiratory distress syndrome"
+     ]
+    ],
+    [
+     [
+      "**Rh**"
+     ],
+     [
+      "Rhesus"
+     ]
+    ],
+    [
+     [
+      "**ROP**"
+     ],
+     [
+      "Retinopathy of prematurity"
+     ]
+    ],
+    [
+     [
+      "**SGA**"
+     ],
+     [
+      "Small for gestational age"
+     ]
+    ],
+    [
+     [
+      "**SIADH**"
+     ],
+     [
+      "Syndrome of inappropriate antidiuretic hormone secretion"
+     ]
+    ],
+    [
+     [
+      "**SIMV**"
+     ],
+     [
+      "Synchronized intermittent mandatory ventilation"
+     ]
+    ],
+    [
+     [
+      "**SpO2**"
+     ],
+     [
+      "Oxygen saturation by pulse oximetry"
+     ]
+    ],
+    [
+     [
+      "**TB**"
+     ],
+     [
+      "Tuberculosis"
+     ]
+    ],
+    [
+     [
+      "**TPN**"
+     ],
+     [
+      "Total parenteral nutrition"
+     ]
+    ],
+    [
+     [
+      "**TSB**"
+     ],
+     [
+      "Total serum bilirubin"
+     ]
+    ],
+    [
+     [
+      "**TSH**"
+     ],
+     [
+      "Thyroid-stimulating hormone"
+     ]
+    ],
+    [
+     [
+      "**TTN**"
+     ],
+     [
+      "Transient tachypnea of the newborn"
+     ]
+    ],
+    [
+     [
+      "**U&E**"
+     ],
+     [
+      "Urinalysis and electrolytes"
+     ]
+    ],
+    [
+     [
+      "**UTI**"
+     ],
+     [
+      "Urinary tract infection"
+     ]
+    ],
+    [
+     [
+      "**VILI**"
+     ],
+     [
+      "Ventilator-induced lung injury"
+     ]
+    ],
+    [
+     [
+      "**VLBW**"
+     ],
+     [
+      "Very low birth weight"
+     ]
+    ],
+    [
+     [
+      "**VSD**"
+     ],
+     [
+      "Ventricular septal defect"
+     ]
+    ],
+    [
+     [
+      "**Vt**"
+     ],
+     [
+      "Tidal volume"
+     ]
+    ],
+    [
+     [
+      "**VTV**"
+     ],
+     [
+      "Volume-targeted ventilation"
+     ]
+    ],
+    [
+     [
+      "**WBC**"
+     ],
+     [
+      "White blood cells"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "Acronym"
+    ],
+    [
+     "Definition"
+    ]
+   ],
+   "id": "abbreviations-4"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

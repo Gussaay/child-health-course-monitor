@@ -7,16 +7,27 @@ import s13 from '../src/components/guidelines/neonatal/content/1.3.json';
 import s14 from '../src/components/guidelines/neonatal/content/1.4.json';
 import s15 from '../src/components/guidelines/neonatal/content/1.5.json';
 import s16 from '../src/components/guidelines/neonatal/content/1.6.json';
-import { CHAPTERS } from '../src/components/guidelines/neonatal/contents';
+import cover from '../src/components/guidelines/neonatal/content/cover.json';
+import preface from '../src/components/guidelines/neonatal/content/preface.json';
+import forward from '../src/components/guidelines/neonatal/content/forward.json';
+import acknowledgement from '../src/components/guidelines/neonatal/content/acknowledgement.json';
+import committee from '../src/components/guidelines/neonatal/content/committee.json';
+import contributors from '../src/components/guidelines/neonatal/content/contributors.json';
+import chapterAuthors from '../src/components/guidelines/neonatal/content/chapter-authors.json';
+import sectionAuthors from '../src/components/guidelines/neonatal/content/section-authors.json';
+import abbreviations from '../src/components/guidelines/neonatal/content/abbreviations.json';
+import { CHAPTERS, FRONT_MATTER } from '../src/components/guidelines/neonatal/contents';
 import {
     builtIds, buildIndex, searchBook, neighbours, pickSection, chartsOf, formsOf, countLines, blockLines, boldParts, sectionHtml,
-    tableGrid, flowOrder, chartLines, formPageHtml,
+    tableGrid, flowOrder, chartLines, formPageHtml, sectionOutline, findPage,
 } from '../src/components/guidelines/neonatal/neonatalModel';
 import { interactiveKeyOf } from '../src/components/library/libraryInteractive';
 import { readPlace, hasInteractive, isGuidelineBook } from '../src/components/guidelines/guidelinesModel';
 
+const front = [cover, preface, forward, acknowledgement, committee, contributors, chapterAuthors, sectionAuthors, abbreviations];
 const sections = [s11, s12, s13, s14, s15, s16];
-const all = (sec) => sec.blocks.flatMap((b) => blockLines(b, sec.charts, sec.forms)).join('\n');
+const book = [...front, ...sections];
+const all = (sec) => sec.blocks.flatMap((b) => blockLines(b, sec.charts, sec.forms, sec.signatures)).join('\n');
 
 describe('National neonatal guidelines: contents', () => {
     it('lists the 13 chapters and 104 sections of the printed contents, in order', () => {
@@ -30,13 +41,51 @@ describe('National neonatal guidelines: contents', () => {
         pages.slice(1).forEach((p, i) => expect(p).toBeGreaterThanOrEqual(pages[i]));
     });
 
-    it('has the whole of chapter 1 in the app, and only that so far', () => {
-        expect(builtIds()).toEqual(['1.1', '1.2', '1.3', '1.4', '1.5', '1.6']);
-        expect(builtIds()).toEqual(CHAPTERS[0].sections.map((x) => x.id));
-        expect(pickSection('9.3')).toBe('1.1');
+    it('has the front matter and the whole of chapter 1 in the app, in book order, and only that so far', () => {
+        const ids = [...FRONT_MATTER.sections, ...CHAPTERS[0].sections].map((x) => x.id);
+        expect(builtIds()).toEqual(ids);
+        expect(book.map((x) => x.id)).toEqual(ids);
         expect(pickSection('1.4')).toBe('1.4');
+        expect(neighbours('abbreviations').next.id).toBe('1.1');
+        expect(neighbours('1.1').prev.id).toBe('abbreviations');
         expect(neighbours('1.2').next.id).toBe('1.3');
         expect(neighbours('1.6').next).toBeNull();
+    });
+
+    it('has the front matter pages ii-vi and xii-xxv (the printed contents, vii-xi, is the contents page)', () => {
+        const pages = front.flatMap((x) => [...new Set(x.blocks.map((b) => b.page))]);
+        expect(pages).toEqual(['ii', 'iii', 'iv', 'v', 'vi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx', 'xxi', 'xxii', 'xxiii', 'xxiv', 'xxv']);
+        expect(all(cover)).toContain('These organizations assume no responsibility'.replace('These', 'these'));
+        // 64 contributors (1. is the header row), 13 chapter authors, all abbreviations
+        const rows = (x) => x.blocks.filter((b) => b.type === 'table').flatMap((b) => b.rows);
+        expect(rows(contributors)).toHaveLength(64);
+        expect(rows(contributors).at(-1)[1]).toEqual(['Zeinelabdeen Karar']);
+        expect(rows(chapterAuthors)).toHaveLength(13);
+        expect(rows(abbreviations).length).toBeGreaterThan(85);
+        expect(sectionAuthors.blocks.filter((b) => b.type === 'table' && !b.cont)).toHaveLength(13);
+        expect(rows(committee).map((r) => r[1][0])).toContain('**Dr. Qusay Mohamed Osman Hagelsheikh Eltayeb**');
+    });
+
+    it('keeps the signatures and stamps as pictures with their names and titles', () => {
+        expect(all(preface)).toContain('Dr. Haider Mohamed Abd alnabi\nDirector General of Curative Medicine');
+        expect(all(forward)).toContain('Prof Eisa Osman Elamin Abdalla\nHead of the Sudanese neonatal society');
+        expect(all(acknowledgement)).toContain('Dr Qusay Mohamed Osman\nNational Child Health Program Manager');
+        expect(all(acknowledgement)).toContain('البرنامج القومي لصحة الطفل');
+        const imgs = [...preface.signatures, ...forward.signatures, ...acknowledgement.signatures].flatMap((x) => [x.image, ...x.people.map((p) => p.image)]).filter(Boolean);
+        expect(imgs).toHaveLength(5);
+    });
+
+    it('lists what each section holds and finds a printed page', () => {
+        expect(sectionOutline(s13).filter((o) => o.kind !== 'heading').map((o) => [o.kind, o.text, o.page])).toEqual([
+            ['chart', 'Positioning of Thumbs or Fingers', 30], ['chart', 'EPINEPHRINE INDICATIONS', 30],
+            ['chart', 'RESUSCITATION EFFECTIVENESS ASSESSMENT', 32], ['chart', 'SUDAN NEONATAL RESUSCITATION FLOWCHART', 33],
+        ]);
+        expect(sectionOutline(s14).find((o) => o.kind === 'form')).toMatchObject({ text: 'KMC positioning checklist', page: 46 });
+        expect(sectionOutline(s11).filter((o) => o.kind === 'heading').map((o) => o.text)).toEqual(['1.1.1 At home:', '1.1.2 At the first order health facility:', '1.1.3 At the rural Hospitals:', '1.1.4 At tertiary care level:']);
+        expect(findPage('33', book)).toEqual({ section: '1.3', page: 33 });
+        expect(findPage('XII', book)).toEqual({ section: 'contributors', page: 'xii' });
+        expect(findPage('120', book).missing.id).toBe('2.8');
+        expect(findPage('900', book)).toBeNull();
     });
 
     it('covers every printed page of chapter 1 (pp. 2-55) once, in order', () => {
@@ -219,7 +268,9 @@ describe('Place in the app and the library link', () => {
         expect(hasInteractive('Small & Sick Newborn')).toBe(true);
         expect(isGuidelineBook('Small & Sick Newborn')).toBe(true);
         expect(isGuidelineBook('IMNCI')).toBe(false);
-        expect(readPlace('?div=Small+%26+Sick+Newborn&sec=protocol&part=charts&topic=1.2')).toMatchObject({ div: 'Small & Sick Newborn', sec: 'protocol', part: 'charts', topic: '1.2' });
+        expect(readPlace('?div=Small+%26+Sick+Newborn&sec=protocol&part=1.2-4&topic=1.2')).toMatchObject({ div: 'Small & Sick Newborn', sec: 'protocol', part: '1.2-4', topic: '1.2' });
+        expect(readPlace('?div=Small+%26+Sick+Newborn&sec=charts').sec).toBe('charts');
+        expect(readPlace('?div=IMNCI&sec=charts').sec).toBe('');
     });
     it('links the library book of the guidelines to it by name', () => {
         const book = (name) => ({ name, service: 'Small & Sick Newborn', category: 'guidelines' });
@@ -243,32 +294,53 @@ describe('The page', async () => {
     const { default: NeonatalGuideline } = await import('../src/components/guidelines/neonatal/NeonatalGuideline');
     const place = (p = {}) => ({ div: 'Small & Sick Newborn', sec: 'protocol', part: '', topic: '', form: '', q: '', ...p });
     const go = () => {};
-    it('reads a section with the contents drop-down, page marks, print and previous / next', () => {
-        const html = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.2' })} go={go} preloaded={sections} />);
-        ['ng-tabs', 'ng-search', 'ng-section-select', 'ng-print', 'ng-pager', 'ng-page', 'ng-callout'].forEach((id) => expect(html).toContain(id));
+    it('opens on the contents page: chapters that fold open, go to page, no tabs', () => {
+        const html = renderToStaticMarkup(<NeonatalGuideline place={place()} go={go} preloaded={book} />);
+        ['ng-contents', 'ng-search', 'ng-goto', 'ng-expand-all'].forEach((id) => expect(html).toContain(id));
+        expect(html).not.toContain('ng-tabs');
+        expect(html).not.toContain('role="tab"');
+        expect(html.match(/data-testid="ng-toc-part"/g)).toHaveLength(14);
+        // chapter 1 opens by itself, listing its six sections
+        ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6'].forEach((id) => expect(html).toContain(`data-toc-section="${id}"`));
+        expect(html).toContain('6 of 6 in the app');
+        expect(html).toContain('Not in the app yet');
+        expect(html).not.toContain('ng-section"');
+    });
+    it('reads a section with contents, the drop-down, page marks, print and previous / next', () => {
+        const html = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.2' })} go={go} preloaded={book} />);
+        ['ng-back-contents', 'ng-search', 'ng-section-select', 'ng-print', 'ng-pager', 'ng-page', 'ng-callout'].forEach((id) => expect(html).toContain(id));
         expect(html).toContain('data-section="1.2"');
-        expect(html).toContain('1.2 Essential Newborn Care');
+        expect(html).toContain('id="ng-p-19"');
         // sections not in the app yet are listed but cannot be chosen
         expect(html).toMatch(/<option value="2.1" disabled="">2.1 {2}Oxygen Delivery in Neonates \(coming\)<\/option>/);
         expect(html).toMatch(/<option value="1.3">1.3 {2}Neonatal Resuscitation<\/option>/);
+        expect(html).toMatch(/<option value="preface">Preface<\/option>/);
         expect(html).not.toContain('<input type="text"');
     });
-    it('shows the charts tab and the forms tab', () => {
-        const charts = renderToStaticMarkup(<NeonatalGuideline place={place({ part: 'charts' })} go={go} preloaded={sections} />);
+    it('has the charts and the forms on pages of their own, each linked to its place in the book', () => {
+        const charts = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'charts' })} go={go} preloaded={book} />);
         expect(charts).toContain('ng-charts');
+        expect(charts.match(/data-testid="ng-chart"/g)).toHaveLength(5);
+        expect(charts.match(/data-testid="ng-in-book"/g)).toHaveLength(5);
         expect(charts).toContain('Specialised follow-up of infants at high risk (including preterm infants)');
-        const forms = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms' })} go={go} preloaded={sections} />);
+        const forms = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms' })} go={go} preloaded={book} />);
         expect(forms).toContain('ng-forms');
         expect(forms.match(/type="checkbox"/g)).toHaveLength(15);
         expect(forms).toContain('0 of 15 ticked');
+        expect(forms).toContain('kmc-logos.webp');
         expect(renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms' })} go={go} preloaded={[s11, s12]} />)).toContain('ng-no-forms');
     });
-    it('draws the flowchart, tables and the form in the 1.3 and 1.4 text', () => {
-        const h3 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.3' })} go={go} preloaded={sections} />);
-        ['ng-table', 'ng-caption', 'data-chart="sudan-resuscitation-flowchart"', 'data-chart="resuscitation-effectiveness"', 'ng-aside', 'ng-check'].forEach((x) => expect(h3).toContain(x));
-        expect(h3).toContain('rowSpan="3"'.toLowerCase());
-        const h4 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.4' })} go={go} preloaded={sections} />);
+    it('keeps every chart and form in its place in the guideline too', () => {
+        const h3 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.3' })} go={go} preloaded={book} />);
+        ['ng-table', 'ng-caption', 'data-chart="sudan-resuscitation-flowchart"', 'data-chart="resuscitation-effectiveness"', 'data-chart="epinephrine-indications"', 'data-chart="thumb-position"', 'ng-aside', 'ng-check'].forEach((x) => expect(h3).toContain(x));
+        expect(h3).toContain('rowspan="3"');
+        const h4 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.4' })} go={go} preloaded={book} />);
         expect(h4.match(/data-testid="ng-table"/g)).toHaveLength(7);
         expect(h4).toContain('data-form="kmc-positioning-checklist"');
+        const h11 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.1' })} go={go} preloaded={book} />);
+        expect(h11).toContain('data-chart="levels-of-care"');
+        const ack = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: 'acknowledgement' })} go={go} preloaded={book} />);
+        expect(ack).toContain('ng-signatures');
+        expect(ack).toContain('stamp-child-health.webp');
     });
 });

@@ -135,12 +135,12 @@ def join(a, b):
     if a.endswith('-') and b[:1].islower(): return a + b
     return a + ' ' + b
 
-def build(pdf_path, first, last, offset):
+def build(pdf_path, first, last, offset, label=None):
     pdf = pdfplumber.open(pdf_path)
     blocks = []
     last_line = None
     for pn in range(first, last + 1):
-        printed = pn - offset
+        printed = label(pn) if label else pn - offset
         page = pdf.pages[pn - 1]
         words = page_words(page)
         regions = table_regions(page)
