@@ -1,0 +1,1449 @@
+{
+ "id": "1.3",
+ "title": "1.3 Neonatal Resuscitation",
+ "pages": [
+  26,
+  34
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 26,
+   "text": "1.3 Neonatal Resuscitation",
+   "id": "1.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 26,
+   "text": "Before delivery of the baby the team should do:",
+   "id": "1.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 26,
+   "items": [
+    {
+     "text": "A) Antenatal counseling",
+     "style": "disc"
+    },
+    {
+     "text": "B) Ask OB/GY 4 Q?",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Gestational age?",
+       "style": "circle"
+      },
+      {
+       "text": "Clear amniotic fluid?",
+       "style": "circle"
+      },
+      {
+       "text": "Any additional risk factors?",
+       "style": "circle"
+      },
+      {
+       "text": "What is the umbilical management plan?",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "C) Team briefing",
+     "style": "disc"
+    },
+    {
+     "text": "D) Equipment check",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 26,
+   "text": "1.3.1 Initiate cord management plan",
+   "id": "1.3-4"
+  },
+  {
+   "type": "p",
+   "page": 26,
+   "text": "For most newborn infants who do not require immediate resuscitation, clamping the umbilical cord should be deferred for at least 60 seconds.",
+   "id": "1.3-5"
+  },
+  {
+   "type": "h3",
+   "page": 26,
+   "text": "1.3.2 INITIAL ASSESMENT:",
+   "id": "1.3-6"
+  },
+  {
+   "type": "p",
+   "page": 26,
+   "text": "The order of the 3 assessment questions:",
+   "id": "1.3-7"
+  },
+  {
+   "type": "ul",
+   "page": 26,
+   "items": [
+    {
+     "text": "Term gestation?",
+     "style": "num",
+     "num": "(1)"
+    },
+    {
+     "text": "Good tone?",
+     "style": "num",
+     "num": "(2)"
+    },
+    {
+     "text": "Breathing or crying?",
+     "style": "num",
+     "num": "(3)"
+    }
+   ],
+   "id": "1.3-8"
+  },
+  {
+   "type": "p",
+   "page": 26,
+   "text": "If the answer is yes",
+   "id": "1.3-9"
+  },
+  {
+   "type": "ul",
+   "page": 26,
+   "items": [
+    {
+     "text": "Skin to skin contact with parents",
+     "style": "disc"
+    },
+    {
+     "text": "Routine care",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain normal temperature",
+     "style": "disc"
+    },
+    {
+     "text": "Ongoing evaluation",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-10"
+  },
+  {
+   "type": "p",
+   "page": 26,
+   "text": "If the answer is No",
+   "id": "1.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 26,
+   "items": [
+    {
+     "text": "Perform the initial steps",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-12"
+  },
+  {
+   "type": "h4",
+   "page": 26,
+   "text": "INITIAL STEPS",
+   "id": "1.3-13"
+  },
+  {
+   "type": "ul",
+   "page": 26,
+   "items": [
+    {
+     "text": "Provide warmth and maintain normal temperature during resuscitation",
+     "style": "disc"
+    },
+    {
+     "text": "Dry thoroughly (Remove wet linen)",
+     "style": "disc"
+    },
+    {
+     "text": "Positioning (sniffing or neutral position)",
+     "style": "disc"
+    },
+    {
+     "text": "Tactile stimulation if needed",
+     "style": "disc"
+    },
+    {
+     "text": "Clear the airway only if copious secretions obstructing the airway",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-14"
+  },
+  {
+   "type": "h4",
+   "page": 27,
+   "text": "Evaluation:",
+   "id": "1.3-15"
+  },
+  {
+   "type": "p",
+   "page": 27,
+   "text": "Subsequent evaluations and decision making are based on:",
+   "id": "1.3-16"
+  },
+  {
+   "type": "ul",
+   "page": 27,
+   "items": [
+    {
+     "text": "Respiratory effort",
+     "style": "num",
+     "num": "a)"
+    },
+    {
+     "text": "Heart rate",
+     "style": "num",
+     "num": "b)"
+    },
+    {
+     "text": "Oxygenation based on Pulse Oximetry",
+     "style": "num",
+     "num": "c)"
+    }
+   ],
+   "id": "1.3-17"
+  },
+  {
+   "type": "h3",
+   "page": 27,
+   "text": "1.3.3 Ventilation",
+   "id": "1.3-18"
+  },
+  {
+   "type": "p",
+   "page": 27,
+   "text": "Ventilation Indications",
+   "id": "1.3-19"
+  },
+  {
+   "type": "ul",
+   "page": 27,
+   "items": [
+    {
+     "text": "Apnea /Gasping",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Heart rate <100 even with strong respiratory drive",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Oxygen saturation cannot be maintained within target range despite free flow oxygen or CPAP.",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "1.3-20"
+  },
+  {
+   "type": "p",
+   "page": 27,
+   "text": "Ventilation process",
+   "id": "1.3-21"
+  },
+  {
+   "type": "ul",
+   "page": 27,
+   "items": [
+    {
+     "text": "Adjust the flowmeter to 10 L/min.",
+     "style": "disc"
+    },
+    {
+     "text": "Inflation pressure should be monitored; an initial inflation pressure of 25 cm H2O may be effective,",
+     "style": "disc",
+     "items": [
+      {
+       "text": "25 to 30 cm H2O may be required in term and preterm babies ≥ 32 weeks.",
+       "style": "dash"
+      },
+      {
+       "text": "20 to 25 cmH2O for preterm newborns < 32 weeks.",
+       "style": "dash"
+      }
+     ]
+    },
+    {
+     "text": "recommendation that, when assisted ventilation is administered to newborns, approximately 5 cm H2O PEEP is suggested.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-22"
+  },
+  {
+   "type": "caption",
+   "page": 27,
+   "text": "Table 1 Initial Settings for Ventilation",
+   "id": "1.3-23"
+  },
+  {
+   "type": "table",
+   "page": 27,
+   "header": [
+    [
+     "**Component**"
+    ],
+    [],
+    [
+     "**Initial Setting**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Oxygen concentration**"
+     ],
+     [
+      "≥ 35 weeks’ gestation:"
+     ],
+     [
+      "21%"
+     ]
+    ],
+    [
+     [],
+     [
+      "32–34 weeks’ gestation:"
+     ],
+     [
+      "21%–30%"
+     ]
+    ],
+    [
+     [],
+     [
+      "< 32 weeks’ gestation"
+     ],
+     [
+      "≥ 30%"
+     ]
+    ],
+    [
+     [
+      "**Gas flow**"
+     ],
+     [],
+     [
+      "10 L/minute"
+     ]
+    ],
+    [
+     [
+      "**Rate**"
+     ],
+     [],
+     [
+      "30–60 breaths/minute"
+     ]
+    ],
+    [
+     [
+      "**PIP**"
+     ],
+     [],
+     [
+      "25 cm H₂O",
+      "Range:",
+      "• 25–30 cm H₂O ≥ 32 weeks",
+      "• 20–25 cm H₂O < 32 weeks"
+     ]
+    ],
+    [
+     [
+      "**PEEP**"
+     ],
+     [],
+     [
+      "5 cm H₂O"
+     ]
+    ]
+   ],
+   "id": "1.3-24"
+  },
+  {
+   "type": "ul",
+   "page": 28,
+   "items": [
+    {
+     "text": "Start with oxygen concentration 21% for Full Term and 30% for Preterm and adjust later.",
+     "style": "disc"
+    },
+    {
+     "text": "Assisted ventilation should be delivered at a rate of 30 to 60 breaths per minute to promptly achieve or maintain a heart rate >100 per minute.",
+     "style": "disc"
+    },
+    {
+     "text": "When Ventilation begins, consider using an electronic cardiac monitor for accurate assessment of the heart rate.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-25"
+  },
+  {
+   "type": "h4",
+   "page": 28,
+   "text": "Ventilation Rate",
+   "id": "1.3-26"
+  },
+  {
+   "type": "ul",
+   "page": 28,
+   "items": [
+    {
+     "text": "Rate of Ventilation 30-60 / minute.",
+     "style": "disc"
+    },
+    {
+     "text": "Song Breathe, two, three……. Breathe, two, three……….",
+     "style": "disc"
+    },
+    {
+     "text": "Duration of effective ventilation 30 seconds then assessment.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-27"
+  },
+  {
+   "type": "h4",
+   "page": 28,
+   "text": "Ventilation Assessment",
+   "id": "1.3-28"
+  },
+  {
+   "type": "ul",
+   "page": 28,
+   "items": [
+    {
+     "text": "Best indicator that you are bagging correctly is a rising heart rate",
+     "style": "disc"
+    },
+    {
+     "text": "Increase in HR should be evident for the first 15 to 30 seconds of Ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "If heart rate not rising you assess chest movement and bilateral breath sounds with ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "If not-then following the corrective actions : MR SOPA",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-29"
+  },
+  {
+   "type": "h4",
+   "page": 28,
+   "text": "MR. SOPA",
+   "id": "1.3-30"
+  },
+  {
+   "type": "p",
+   "page": 28,
+   "text": "(ventilation corrective steps)",
+   "id": "1.3-31"
+  },
+  {
+   "type": "ul",
+   "page": 28,
+   "items": [
+    {
+     "text": "**M**- Adjust **M**ask in the face",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**R**- **R**eposition the head to open airway",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**S**- **S**uction mouth then nose",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "**O**- **O**pen mouth and lift jaw forward",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "**P**- Gradually increase **P**ressure every few breaths until visible chest rise is noted",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "Maximum PIP 30 for Preterm and 40cmH2O for Full Term newborns.",
+     "style": "num",
+     "num": "6."
+    },
+    {
+     "text": "If still not effective then…",
+     "style": "num",
+     "num": "7."
+    },
+    {
+     "text": "**6. A**- Artificial **A**irway (ETT or LMA)",
+     "style": "num",
+     "num": "8."
+    }
+   ],
+   "id": "1.3-32"
+  },
+  {
+   "type": "p",
+   "page": 28,
+   "text": "Note:",
+   "id": "1.3-33"
+  },
+  {
+   "type": "ul",
+   "page": 28,
+   "items": [
+    {
+     "text": "Based on your assessment you may choose the steps that are most likely to be helpful and prioritize the order in which you perform them",
+     "style": "disc"
+    },
+    {
+     "text": "After performing corrective steps, attempt ventilation and reassess the chest movement.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-34"
+  },
+  {
+   "type": "caption",
+   "page": 29,
+   "text": "Table 2 Endotracheal Tube Size for Babies of Various Weights and Gestational Ages",
+   "id": "1.3-35"
+  },
+  {
+   "type": "table",
+   "page": 29,
+   "header": [
+    [
+     "Weight"
+    ],
+    [
+     "Gestational Age"
+    ],
+    [
+     "Endotracheal Tube Size"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "< 800 g"
+     ],
+     [
+      "22–25 weeks"
+     ],
+     [
+      "2.5 mm ID"
+     ]
+    ],
+    [
+     [
+      "800–1200 g"
+     ],
+     [
+      "26–28 weeks"
+     ],
+     [
+      "2.5 mm ID"
+     ]
+    ],
+    [
+     [
+      "1201–2200 g"
+     ],
+     [
+      "29–34 weeks"
+     ],
+     [
+      "3.0 mm ID"
+     ]
+    ],
+    [
+     [
+      "> 2200 g"
+     ],
+     [
+      "> 34 weeks"
+     ],
+     [
+      "3.5 mm ID"
+     ]
+    ]
+   ],
+   "id": "1.3-36"
+  },
+  {
+   "type": "h3",
+   "page": 29,
+   "text": "1.3.4 Chest Compressions",
+   "id": "1.3-37"
+  },
+  {
+   "type": "ul",
+   "page": 29,
+   "items": [
+    {
+     "text": "HR < 60bpm despite effective ventilation",
+     "style": "disc"
+    },
+    {
+     "text": "Coordinate with ventilations for at least 60sec before assessment of heart rate",
+     "style": "disc"
+    },
+    {
+     "text": "2 hands wrapped around chest with 2 thumb technique is preferred method of chest compressions",
+     "style": "disc"
+    },
+    {
+     "text": "Be careful to concentrate pressure on the heart not over entire chest",
+     "style": "disc"
+    },
+    {
+     "text": "Note your thumb position",
+     "style": "disc"
+    },
+    {
+     "text": "Compress 1/3 diameter of chest",
+     "style": "disc"
+    },
+    {
+     "text": "90 compressions to 30 ventilations/minute (120 events)",
+     "style": "disc"
+    },
+    {
+     "text": "(3:1) One & two & three & breathe & one & two & three & breathe &…",
+     "style": "disc"
+    },
+    {
+     "text": "rescuers may consider using higher ratios (e.g., 15:2) if the arrest is believed to be of cardiac origin.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase FiO2 to 100% once you begin compressions",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust FiO2 to pulse oximetry readings",
+     "style": "disc"
+    },
+    {
+     "text": "To reduce the risks of complications associated with hyperoxia the supplementary oxygen concentration should be weaned as soon as the heart rate recovers.",
+     "style": "disc"
+    },
+    {
+     "text": "Pulse oximetry may not work while newborn is receiving chest compressions",
+     "style": "disc"
+    },
+    {
+     "text": "Intubation is strongly recommended when compressions begin",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-38"
+  },
+  {
+   "type": "h4",
+   "page": 29,
+   "text": "Compression Techniques",
+   "id": "1.3-39"
+  },
+  {
+   "type": "ul",
+   "page": 29,
+   "items": [
+    {
+     "text": "2 Thumb Technique (Preferred) : Better control of compression depth",
+     "style": "disc"
+    },
+    {
+     "text": "2 Finger Technique",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Provides access to umbilicus for medications",
+       "style": "circle"
+      },
+      {
+       "text": "Compression depth should be approximately one third of the anterior-posterior diameter of the **chest.**",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "1.3-40"
+  },
+  {
+   "type": "p",
+   "page": 30,
+   "text": "Positioning of Thumbs or Fingers",
+   "id": "1.3-41"
+  },
+  {
+   "type": "chart",
+   "page": 30,
+   "chart": "thumb-position",
+   "id": "1.3-42"
+  },
+  {
+   "type": "h4",
+   "page": 30,
+   "text": "Coordination With Ventilation",
+   "id": "1.3-43"
+  },
+  {
+   "type": "p",
+   "page": 30,
+   "text": "One cycle (3 compressions + 1 breath) takes 2 seconds",
+   "id": "1.3-44"
+  },
+  {
+   "type": "ul",
+   "page": 30,
+   "items": [
+    {
+     "text": "-The breathing rate is 30 / minute",
+     "style": "dash"
+    },
+    {
+     "text": "-Compression rate is 90 / minute.",
+     "style": "dash"
+    }
+   ],
+   "id": "1.3-45"
+  },
+  {
+   "type": "p",
+   "page": 30,
+   "text": "This equals 120 “events” / minute",
+   "id": "1.3-46"
+  },
+  {
+   "type": "h3",
+   "page": 30,
+   "text": "1.3.5 Drugs",
+   "id": "1.3-47"
+  },
+  {
+   "type": "p",
+   "page": 30,
+   "text": "Epinephrine",
+   "id": "1.3-48"
+  },
+  {
+   "type": "ul",
+   "page": 30,
+   "items": [
+    {
+     "text": "Epinephrine is indicated when heart rate remains <60",
+     "style": "dash"
+    },
+    {
+     "text": "after 30 seconds of effective ventilations",
+     "style": "dash"
+    },
+    {
+     "text": "and another 60sec of coordinated compressions and ventilations",
+     "style": "dash"
+    }
+   ],
+   "id": "1.3-49"
+  },
+  {
+   "type": "p",
+   "page": 30,
+   "text": "**Note: Epinephrine is not indicated before adequate ventilation is established**",
+   "id": "1.3-50"
+  },
+  {
+   "type": "chart",
+   "page": 30,
+   "chart": "epinephrine-indications",
+   "id": "1.3-51"
+  },
+  {
+   "type": "h4",
+   "page": 31,
+   "text": "Epinephrine Routes",
+   "id": "1.3-52"
+  },
+  {
+   "type": "p",
+   "page": 31,
+   "text": "ETT route",
+   "id": "1.3-53"
+  },
+  {
+   "type": "ul",
+   "page": 31,
+   "items": [
+    {
+     "text": "Unreliable absorption",
+     "style": "disc"
+    },
+    {
+     "text": "Less effective",
+     "style": "disc"
+    },
+    {
+     "text": "But readily available so give while establishing UVC",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-54"
+  },
+  {
+   "type": "p",
+   "page": 31,
+   "text": "UVC route",
+   "id": "1.3-55"
+  },
+  {
+   "type": "ul",
+   "page": 31,
+   "items": [
+    {
+     "text": "Preferred method",
+     "style": "disc"
+    },
+    {
+     "text": "Requires skills to place line",
+     "style": "disc"
+    },
+    {
+     "text": "May give dose soon as line is placed even after just giving via ETT",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-56"
+  },
+  {
+   "type": "p",
+   "page": 31,
+   "text": "Epinephrine Administration",
+   "id": "1.3-57"
+  },
+  {
+   "type": "ul",
+   "page": 31,
+   "items": [
+    {
+     "text": "Give rapidly",
+     "style": "disc"
+    },
+    {
+     "text": "Concentration 1:10,000 (0.1mg/ml)",
+     "style": "disc"
+    },
+    {
+     "text": "ETT dose 0.5 – 1 ml/kg",
+     "style": "disc"
+    },
+    {
+     "text": "UVC / IV (or Intraosseous) dose 0.1- 0.3 ml/kg (0.2ml/kg) follow with a 3ml flush NS",
+     "style": "disc"
+    },
+    {
+     "text": "Re-check heart rate after 1minute of compressions and ventilations",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat dose every 3 – 5 minutes",
+     "style": "disc"
+    },
+    {
+     "text": "Epinephrine can be given again immediately after UVC placement if given initially through ETT do not wait 3 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Poor Response to Resuscitation: **Hypovolemia**",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-58"
+  },
+  {
+   "type": "h4",
+   "page": 31,
+   "text": "Volume Expansion",
+   "id": "1.3-59"
+  },
+  {
+   "type": "ul",
+   "page": 31,
+   "items": [
+    {
+     "text": "Volume expansion should be considered when blood loss is known or suspected (pale skin, poor perfusion, weak pulse) and the infant’s heart rate has not responded adequately to other resuscitative measures.",
+     "style": "disc"
+    },
+    {
+     "text": "An isotonic crystalloid solution or blood O-ve may be useful for volume expansion in the delivery room.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-60"
+  },
+  {
+   "type": "h4",
+   "page": 31,
+   "text": "Indications for volume expansion",
+   "id": "1.3-61"
+  },
+  {
+   "type": "ul",
+   "page": 31,
+   "items": [
+    {
+     "text": "No /poor response to resuscitation",
+     "style": "disc"
+    },
+    {
+     "text": "Shock",
+     "style": "disc"
+    },
+    {
+     "text": "Fetal blood loss &Hypovolemia",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-62"
+  },
+  {
+   "type": "h4",
+   "page": 31,
+   "text": "Recommended Volume Expanders:",
+   "id": "1.3-63"
+  },
+  {
+   "type": "ul",
+   "page": 31,
+   "items": [
+    {
+     "text": "Normal saline",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-64"
+  },
+  {
+   "type": "h4",
+   "page": 31,
+   "text": "Acceptable:",
+   "id": "1.3-65"
+  },
+  {
+   "type": "ul",
+   "page": 31,
+   "items": [
+    {
+     "text": "Ringer’s lactate",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-66"
+  },
+  {
+   "type": "ul",
+   "page": 32,
+   "items": [
+    {
+     "text": "O Rh-negative blood",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-67"
+  },
+  {
+   "type": "p",
+   "page": 32,
+   "text": "Blood Volume Expansion:",
+   "id": "1.3-68"
+  },
+  {
+   "type": "ul",
+   "page": 32,
+   "items": [
+    {
+     "text": "Dose = 10 mL/kg",
+     "style": "disc"
+    },
+    {
+     "text": "Route = Umbilical vein",
+     "style": "disc"
+    },
+    {
+     "text": "Preparation = Correct volume in large syringe",
+     "style": "disc"
+    },
+    {
+     "text": "Rate = Over 5 to 10 minutes",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-69"
+  },
+  {
+   "type": "h4",
+   "page": 32,
+   "text": "Medication Given & No Improvement",
+   "id": "1.3-70"
+  },
+  {
+   "type": "chart",
+   "page": 32,
+   "chart": "resuscitation-effectiveness",
+   "id": "1.3-71"
+  },
+  {
+   "type": "chart",
+   "page": 33,
+   "chart": "sudan-resuscitation-flowchart",
+   "id": "1.3-72"
+  },
+  {
+   "type": "h4",
+   "page": 34,
+   "text": "References:",
+   "id": "1.3-73"
+  },
+  {
+   "type": "ul",
+   "page": 34,
+   "items": [
+    {
+     "text": "Liley HG, Weiner GM, Wyckoff MH, Rabi Y, Schmölzer GM, de Almeida MF, et al. 2025 International Liaison Committee on Resuscitation Consensus on Science With Treatment Recommendations: Neonatal Life Support. ILCOR; 2025. Available from: https://ilcor.org/uploads/NLS-2025-COSTR-Full-Chapter.pdf ilcor.org",
+     "style": "disc"
+    },
+    {
+     "text": "Australian and New Zealand Committee on Resuscitation (ANZCOR). Guideline 13.5 – Tracheal Intubation and Ventilation of the Newborn. ANZCOR; 2024 [updated 2025]. Available from: https://www.anzcor.org anzcor.org",
+     "style": "disc"
+    },
+    {
+     "text": "Lee HC, Strand ML, Finan E, Illuzzi J, Kamath-Rayne BD, Kapadia V, et al. Part 5: Neonatal Resuscitation: 2025 American Heart Association and American Academy of Pediatrics Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(5 Suppl 2):S325–S350. Available from: https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001367 AHA/ASA Jour...",
+     "style": "disc"
+    },
+    {
+     "text": "Resuscitation Council UK. 2025 Resuscitation Guidelines: Neonatal Life Support. London: Resuscitation Council UK; 2025. Available from: https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines Resuscitatio...",
+     "style": "disc"
+    },
+    {
+     "text": "European Resuscitation Council. ERC Guidelines for Resuscitation 2025 – Neonatal Life Support. Brussels: ERC; 2025. Available from: https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-english European Res...",
+     "style": "disc"
+    }
+   ],
+   "id": "1.3-74"
+  }
+ ],
+ "charts": [
+  {
+   "id": "thumb-position",
+   "section": "1.3",
+   "page": 30,
+   "kind": "figure",
+   "title": "Positioning of Thumbs or Fingers",
+   "image": "neonatal-guideline/thumb-position.webp",
+   "labels": [
+    "Sternum",
+    "Nipple line",
+    "Compression area",
+    "Xyphoid"
+   ]
+  },
+  {
+   "id": "epinephrine-indications",
+   "section": "1.3",
+   "page": 30,
+   "kind": "sum",
+   "title": "EPINEPHRINE INDICATIONS",
+   "subtitle": "DURING RESUSCITATION",
+   "parts": [
+    "30 SEC ASSISTED VENTILATION",
+    "60 SEC COORDINATED COMPRESSIONS AND VENTILATION"
+   ],
+   "total": "TOTAL = 90 SEC"
+  },
+  {
+   "id": "resuscitation-effectiveness",
+   "section": "1.3",
+   "page": 32,
+   "kind": "tree",
+   "title": "RESUSCITATION EFFECTIVENESS ASSESSMENT",
+   "root": {
+    "lines": [
+     {
+      "text": "1. Recheck Effectiveness of Resuscitation",
+      "bold": true
+     },
+     {
+      "text": "Ventilation",
+      "bullet": true
+     },
+     {
+      "text": "Chest compressions",
+      "bullet": true
+     },
+     {
+      "text": "Endotracheal intubation",
+      "bullet": true
+     },
+     {
+      "text": "Epinephrine delivery",
+      "bullet": true
+     },
+     {
+      "text": "Assess for possible:",
+      "bold": true
+     },
+     {
+      "text": "Hypovolemia",
+      "bullet": true
+     }
+    ]
+   },
+   "branches": [
+    {
+     "when": "If HR < 60 bpm OR persistent cyanosis OR ineffective ventilation",
+     "then": [
+      {
+       "text": "Evaluate for underlying causes:",
+       "bold": true
+      },
+      {
+       "text": "Airway malformations",
+       "bullet": true
+      },
+      {
+       "text": "Lung pathology:",
+       "bullet": true
+      },
+      {
+       "text": "Pneumothorax",
+       "bullet": true,
+       "level": 2
+      },
+      {
+       "text": "Diaphragmatic hernia",
+       "bullet": true,
+       "level": 2
+      },
+      {
+       "text": "Congenital heart disease",
+       "bullet": true
+      }
+     ]
+    },
+    {
+     "when": "If Heart Rate absent",
+     "then": [
+      {
+       "text": "Consider discontinuing resuscitation",
+       "bold": true
+      },
+      {
+       "text": "(According to clinical condition, duration of resuscitation, and local/WHO guidelines)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sudan-resuscitation-flowchart",
+   "section": "1.3",
+   "page": 33,
+   "kind": "flow",
+   "title": "SUDAN NEONATAL RESUSCITATION FLOWCHART",
+   "subtitle": "January 2026",
+   "nodes": {
+    "questions": {
+     "shape": "box",
+     "lines": [
+      "Questions before delivery:",
+      "1.Gestational age 2.Amniotic fluid/meconium 3.Risk factors",
+      "4.Cord management plan"
+     ]
+    },
+    "birth": {
+     "shape": "bar",
+     "lines": [
+      "Birth"
+     ]
+    },
+    "cord": {
+     "shape": "bar",
+     "lines": [
+      "Initiate cord management"
+     ]
+    },
+    "term": {
+     "shape": "box",
+     "lines": [
+      "Term gestation",
+      "Breathing or crying",
+      "Good tone"
+     ]
+    },
+    "routine": {
+     "shape": "box",
+     "lines": [
+      "Routine care",
+      "Keep warm by skin to skin contact",
+      "Ongoing evaluation"
+     ]
+    },
+    "initial": {
+     "shape": "box",
+     "lines": [
+      "Maintain normal temperature",
+      "Dry, remove wet liven, Position, Stimulate and Clear airway if obstructed or meconium"
+     ]
+    },
+    "gasping": {
+     "shape": "decision",
+     "lines": [
+      "Gesping or apnona",
+      "Heart rate below 100/min?"
+     ]
+    },
+    "labored": {
+     "shape": "box",
+     "lines": [
+      "Labored breathing or",
+      "Persistent cyanosis"
+     ]
+    },
+    "spo2": {
+     "shape": "box",
+     "lines": [
+      "SpO2 and O2 if needed",
+      "Consider CPAP"
+     ]
+    },
+    "bmv": {
+     "shape": "oval",
+     "lines": [
+      "Start Bag-mask ventilation(21-90% O2) and SpO2 monitoring,Observe chest movement(15-30 sec)"
+     ]
+    },
+    "nochest": {
+     "shape": "decision",
+     "lines": [
+      "No chest movement Or",
+      "Heart rate below 100/min?"
+     ]
+    },
+    "post": {
+     "shape": "oval",
+     "lines": [
+      "Post-resuscitation care",
+      "Maintain normothermia and normoglyceamia",
+      "Monitor Spo2, HR.Temp,glucose",
+      "NICU admission"
+     ]
+    },
+    "corrective": {
+     "shape": "box",
+     "lines": [
+      "Ventilation corrective steps",
+      "Consider intubation or larnygeal mask.",
+      "Check HR after 50ses of effective vent"
+     ]
+    },
+    "hr60a": {
+     "shape": "decision",
+     "lines": [
+      "Heart rate below 60/min?"
+     ]
+    },
+    "compressions": {
+     "shape": "box",
+     "lines": [
+      "3:1 coordinated chest compressions/PPV+100%O2",
+      "intubation or laryngeal mask",
+      "UVE or I/O",
+      "Check HR after 60 sec of effective ventitation and chest compression"
+     ]
+    },
+    "hr60b": {
+     "shape": "decision",
+     "lines": [
+      "Heart rate below 60/min?"
+     ]
+    },
+    "adrenaline": {
+     "shape": "box",
+     "lines": [
+      "IV adrenaline 1:10000 (0.1- 0.3 ml/kg) follow with a 3nd flush NK every 3-5min",
+      "If HR remains±60/min, consider volume expansion(10ml/kg NS)",
+      "Consider pneumothorax"
+     ]
+    }
+   },
+   "main": [
+    "questions",
+    "birth",
+    "cord",
+    "term",
+    "initial",
+    "gasping",
+    "bmv",
+    "nochest",
+    "corrective",
+    "hr60a",
+    "compressions",
+    "hr60b",
+    "adrenaline"
+   ],
+   "edges": [
+    {
+     "from": "questions",
+     "to": "birth"
+    },
+    {
+     "from": "birth",
+     "to": "cord"
+    },
+    {
+     "from": "cord",
+     "to": "term"
+    },
+    {
+     "from": "term",
+     "to": "routine",
+     "label": "YES"
+    },
+    {
+     "from": "term",
+     "to": "initial",
+     "label": "NO"
+    },
+    {
+     "from": "initial",
+     "to": "routine",
+     "label": "Crying/Breathing normal HR-100/min"
+    },
+    {
+     "from": "initial",
+     "to": "gasping"
+    },
+    {
+     "from": "gasping",
+     "to": "labored",
+     "label": "NO"
+    },
+    {
+     "from": "labored",
+     "to": "routine",
+     "label": "NO"
+    },
+    {
+     "from": "labored",
+     "to": "spo2",
+     "label": "YES"
+    },
+    {
+     "from": "spo2",
+     "to": "post"
+    },
+    {
+     "from": "gasping",
+     "to": "bmv",
+     "label": "YES"
+    },
+    {
+     "from": "bmv",
+     "to": "nochest"
+    },
+    {
+     "from": "nochest",
+     "to": "post",
+     "label": "Good Response"
+    },
+    {
+     "from": "nochest",
+     "to": "corrective",
+     "label": "YES"
+    },
+    {
+     "from": "corrective",
+     "to": "hr60a"
+    },
+    {
+     "from": "hr60a",
+     "to": "compressions",
+     "label": "YES"
+    },
+    {
+     "from": "compressions",
+     "to": "hr60b"
+    },
+    {
+     "from": "hr60b",
+     "to": "adrenaline",
+     "label": "YES"
+    }
+   ],
+   "bracket": {
+    "from": "birth",
+    "to": "bmv",
+    "label": "1 min"
+   },
+   "aside": [
+    {
+     "title": "Targeted preductal SpO2",
+     "rows": [
+      [
+       "2min",
+       "65%-70%"
+      ],
+      [
+       "3min",
+       "70%-75%"
+      ],
+      [
+       "4min",
+       "75%-80%"
+      ],
+      [
+       "5min",
+       "80%-85%"
+      ],
+      [
+       "10min",
+       "85%-85%"
+      ]
+     ]
+    }
+   ],
+   "check": [
+    "As printed on the chart. Section 1.3.5 of this guideline reads: “UVC / IV (or Intraosseous) dose 0.1- 0.3 ml/kg (0.2ml/kg) follow with a 3ml flush NS” and “Epinephrine is indicated when heart rate remains <60”."
+   ]
+  }
+ ],
+ "forms": []
+}

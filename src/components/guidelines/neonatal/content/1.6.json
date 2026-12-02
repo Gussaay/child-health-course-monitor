@@ -1,0 +1,205 @@
+{
+ "id": "1.6",
+ "title": "1.6 Antenatal Conditions Requiring Pediatric Counseling",
+ "pages": [
+  54,
+  55
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 54,
+   "text": "1.6 Antenatal Conditions Requiring Pediatric Counseling",
+   "id": "1.6-1"
+  },
+  {
+   "type": "p",
+   "page": 54,
+   "text": "Pediatric counseling is essential in high-risk pregnancies, serving to coordinate care, prepare for delivery, and inform parents about the prognosis and necessary management for the newborn. Counseling is warranted for conditions involving significant maternal risks or the presence of fetal abnormalities.",
+   "id": "1.6-2"
+  },
+  {
+   "type": "h3",
+   "page": 54,
+   "text": "1.6.1 Maternal/Pregnancy-Related Conditions (High-Risk Factors)",
+   "id": "1.6-3"
+  },
+  {
+   "type": "p",
+   "page": 54,
+   "text": "These conditions complicate the course of the pregnancy and increase the risk for the newborn, necessitating immediate pediatric planning:",
+   "id": "1.6-4"
+  },
+  {
+   "type": "ul",
+   "page": 54,
+   "items": [
+    {
+     "text": "Pre-term Delivery Risk",
+     "style": "disc"
+    },
+    {
+     "text": "Multiple Gestation",
+     "style": "disc"
+    },
+    {
+     "text": "Significant Maternal Medical Conditions:",
+     "style": "disc"
+    },
+    {
+     "text": "Uncontrolled Diabetes (pre-gestational or gestational).",
+     "style": "disc"
+    },
+    {
+     "text": "Autoimmune diseases (e.g., Lupus, severe Rheumatoid Arthritis).",
+     "style": "disc"
+    },
+    {
+     "text": "Chronic Hypertension or history of severe pre-eclampsia/eclampsia.",
+     "style": "disc"
+    },
+    {
+     "text": "Infections (e.g., HIV, Hepatitis B/C, active Herpes).",
+     "style": "disc"
+    },
+    {
+     "text": "Rh Incompatibility (Isoimmunization): Risk of fetal anemia and jaundice.",
+     "style": "disc"
+    },
+    {
+     "text": "Previous History: Stillbirth, neonatal death, or a child with a congenital anomaly.",
+     "style": "disc"
+    },
+    {
+     "text": "Amniotic Fluid Issues: Oligohydramnios or Polyhydramnios",
+     "style": "disc"
+    },
+    {
+     "text": "Prolonged Rupture of Membranes (PROM).",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal Substance Use/Exposure",
+     "style": "disc"
+    }
+   ],
+   "id": "1.6-5"
+  },
+  {
+   "type": "h3",
+   "page": 54,
+   "text": "1.6.2 Fetal Conditions and Abnormalities",
+   "id": "1.6-6"
+  },
+  {
+   "type": "p",
+   "page": 54,
+   "text": "These are structural or genetic defects diagnosed in the fetus that require specialist intervention and long-term planning:",
+   "id": "1.6-7"
+  },
+  {
+   "type": "ul",
+   "page": 54,
+   "items": [
+    {
+     "text": "Structural/Congenital Anomalies",
+     "style": "disc"
+    },
+    {
+     "text": "Central Nervous System (CNS) Defects: Neural Tube Defects (e.g., Spina Bifida), Hydrocephalus, Ventriculomegaly.",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac Defects: Complex congenital heart disease (e.g., Hypoplastic Left Heart Syndrome (HLHS), Tetralogy of Fallot), significant Arrhythmias.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.6-8"
+  },
+  {
+   "type": "ul",
+   "page": 55,
+   "items": [
+    {
+     "text": "Pulmonary (Lung) Abnormalities: Congenital Diaphragmatic Hernia (CDH), Congenital Pulmonary Airway Malformation (CPAM).",
+     "style": "disc"
+    },
+    {
+     "text": "Gastrointestinal/Abdominal Wall Defects: Gastroschisis, Omphalocoele, Esophageal or Duodenal Atresia.",
+     "style": "disc"
+    },
+    {
+     "text": "Genitourinary Defects: Severe Hydronephrosis, Bladder Exstrophy.",
+     "style": "disc"
+    },
+    {
+     "text": "Craniofacial Defects: Cleft Lip and Palate.",
+     "style": "disc"
+    },
+    {
+     "text": "Skeletal Anomalies.",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic and Chromosomal Abnormalities",
+     "style": "disc"
+    },
+    {
+     "text": "Aneuploidies: Abnormal number of chromosomes (e.g., Down Syndrome/Trisomy 21, Edwards Syndrome/Trisomy 18).",
+     "style": "disc"
+    },
+    {
+     "text": "Known Genetic or Metabolic Disorders (e.g., Inborn Errors of Metabolism).",
+     "style": "disc"
+    },
+    {
+     "text": "Other High-Risk Fetal Findings such as Fetal Growth Restriction (FGR), Large for Gestational Age (LGA).",
+     "style": "disc"
+    }
+   ],
+   "id": "1.6-9"
+  },
+  {
+   "type": "h3",
+   "page": 55,
+   "text": "1.6.3 Purpose of Pediatric Counseling",
+   "id": "1.6-10"
+  },
+  {
+   "type": "p",
+   "page": 55,
+   "text": "The consultation ensures comprehensive, multidisciplinary planning and care involving the neonatologist, pediatric surgeon, and other subspecialists together with the obstetrician and fetal medicine consultants to:",
+   "id": "1.6-11"
+  },
+  {
+   "type": "ul",
+   "page": 55,
+   "items": [
+    {
+     "text": "Provide Information to the parents to gain a clear understanding of the condition, its potential severity, and the expected long-term outcomes.",
+     "style": "disc"
+    },
+    {
+     "text": "Plan Care by determining the appropriate delivery location (often a facility with a Neonatal Intensive Care Unit, NICU) and timing, and map out immediate postnatal management, including potential surgeries.",
+     "style": "disc"
+    },
+    {
+     "text": "Clarify concerns about quality of life, disability, necessary investigations, and follow-up care.",
+     "style": "disc"
+    },
+    {
+     "text": "Establish a relationship with the parents, fostering trust and rapport before the stress of delivery begins.",
+     "style": "disc"
+    },
+    {
+     "text": "Hence multidisciplinary care will optimize the outcome for both the mother and fetus.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.6-12"
+  }
+ ],
+ "charts": [],
+ "forms": []
+}

@@ -23,6 +23,7 @@ import {
 } from './neonatalModel';
 import { BlockView } from './BlockView';
 import { ChartView } from './ChartView';
+import { FormView, FormValuesProvider, readFormValues } from './FormView';
 
 // Every built section, loaded once (they are small) for the search, the
 // charts and the forms. `preloaded` lets tests and print pass them in.
@@ -79,6 +80,7 @@ export default function NeonatalGuideline({ place, go, initialTab = 'text', prel
         setQuery('');
         setHighlight(term);
         setJumpTo(r.id);
+        if (r.kind === 'form') { go({ div: SSN_DIVISION, sec: 'forms', topic: r.section, q: '' }); return; }
         go({ div: SSN_DIVISION, sec: 'protocol', part: r.kind === 'chart' ? 'charts' : 'text', topic: r.section, q: '' });
     };
 
@@ -96,6 +98,7 @@ export default function NeonatalGuideline({ place, go, initialTab = 'text', prel
     ];
 
     return (
+        <FormValuesProvider>
         <div className="space-y-3" data-testid="neonatal-guideline">
             <style>{HIGHLIGHT_CSS}</style>
             <p className="text-xs text-slate-500" data-testid="ng-source">
@@ -131,10 +134,11 @@ export default function NeonatalGuideline({ place, go, initialTab = 'text', prel
                 <div ref={bodyRef} dir="ltr" lang="en">
                     {tab === 'text' && <SectionReader section={section} sectionId={sectionId} onSection={toSection} />}
                     {tab === 'charts' && <ChartsTab charts={charts} onSection={toSection} />}
-                    {tab === 'forms' && <FormsTab forms={forms} />}
+                    {tab === 'forms' && <FormsTab forms={forms} onSection={toSection} />}
                 </div>
             )}
         </div>
+        </FormValuesProvider>
     );
 }
 
@@ -151,7 +155,7 @@ function SearchResults({ results, onOpen }) {
                     <li key={r.id}>
                         <button type="button" onClick={() => onOpen(r)} className="w-full text-start rounded-xl border border-slate-200 bg-white p-3 hover:border-sky-400 hover:shadow-sm">
                             <span className="block text-[11px] font-semibold uppercase tracking-wide text-sky-700">
-                                {[`${r.section} ${r.sectionTitle.replace(/^\d+\.\d+\s*/, '').replace(/:$/, '')}`, r.heading, r.kind === 'chart' ? 'Chart' : ''].filter(Boolean).join(' › ')} · p. {r.page}
+                                {[`${r.section} ${r.sectionTitle.replace(/^\d+\.\d+\s*/, '').replace(/:$/, '')}`, r.heading, { chart: 'Chart', form: 'Form' }[r.kind] || ''].filter(Boolean).join(' › ')} · p. {r.page}
                             </span>
                             <span className="block text-sm text-slate-800 line-clamp-2">{r.snippet}</span>
                         </button>
@@ -190,7 +194,7 @@ function SectionSelect({ value, onChange }) {
 }
 
 function printSection(section) {
-    const html = sectionHtml(section);
+    const html = sectionHtml(section, { base: window.location.href, values: readFormValues() });
     const w = window.open('', '_blank');
     if (!w) return;
     w.document.open();
@@ -227,7 +231,7 @@ function SectionReader({ section, sectionId, onSection }) {
                                     <span>p. {b.page}</span>
                                 </div>
                             )}
-                            <BlockView block={b} charts={section.charts} />
+                            <BlockView block={b} charts={section.charts} forms={section.forms} />
                         </React.Fragment>
                     );
                 })}
@@ -273,7 +277,7 @@ function ChartsTab({ charts, onSection }) {
     );
 }
 
-function FormsTab({ forms }) {
+function FormsTab({ forms, onSection }) {
     const { t } = useTranslation();
     if (!forms.length) {
         return (
@@ -284,5 +288,18 @@ function FormsTab({ forms }) {
             </div>
         );
     }
-    return null;
+    return (
+        <div className="space-y-6" data-testid="ng-forms">
+            {forms.map((f) => (
+                <div key={f.id} className="space-y-2">
+                    <div className="flex justify-end">
+                        <button type="button" onClick={() => onSection(f.section)} className="text-sm font-semibold text-sky-700 hover:underline">
+                            {`${f.section} ${f.sectionTitle.replace(/^\d+\.\d+\s*/, '').replace(/:$/, '')}`} · p. {f.page}
+                        </button>
+                    </div>
+                    <FormView form={f} />
+                </div>
+            ))}
+        </div>
+    );
 }

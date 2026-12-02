@@ -1,20 +1,91 @@
 """Draft structured blocks from pages of the Sudan National Neonatal Guidelines PDF.
 usage: extract.py PDF FIRST_PDF_PAGE LAST_PDF_PAGE PAGE_OFFSET > draft.json
 Blocks: h2 (section title), h3 (blue numbered sub-heading), h4 (bold line),
-p (paragraph), ul (list, items may nest), each with the printed page."""
+p (paragraph), ul (list, items may nest), caption (small table/figure
+caption), table (rows from the table's own rulings), each with the printed
+page."""
 import sys, json, re, pdfplumber
 
 XTOL = 2.2
-MARKERS = {'•': 'disc', 'o': 'circle', '▪': 'square', '': 'disc', '': 'square', '': 'arrow', '➢': 'arrow', '-': 'dash', '': 'check', '✓': 'check'}
+MARKERS = {'•': 'disc', '●': 'disc', 'o': 'circle', '◦': 'circle', '▪': 'square', '': 'disc', '': 'square', '': 'arrow', '➢': 'arrow', '-': 'dash', '⁃': 'dash', '': 'check', '✓': 'check'}
 def is_bold(fn): return 'Bold' in fn or 'Black' in fn
 def color_of(c):
     if not c or len(c) == 1: return 'black' if (not c or c[0] == 0) else 'other'
     return 'blue' if (len(c) == 3 and c[2] > 0.45 and c[0] < 0.4) else 'other'
 
-def page_lines(page):
+def page_words(page):
     words = page.extract_words(extra_attrs=['fontname', 'size', 'non_stroking_color'], keep_blank_chars=False, x_tolerance=XTOL, use_text_flow=False)
-    words = [w for w in words if 40 < w['top'] < 775 and w['text'].strip()]
-    words.sort(key=lambda w: (round(w['top']), w['x0']))
+    return [w for w in words if 40 < w['top'] < 775 and w['text'].strip()]
+
+
+def inside(w, box, pad=1.5):
+    cx, cy = (w['x0'] + w['x1']) / 2, (w['top'] + w['bottom']) / 2
+    return box[0] - pad <= cx <= box[2] + pad and box[1] - pad <= cy <= box[3] + pad
+
+
+def table_regions(page):
+    """Ruled tables on the page (a table drawn inside another one's cell is part of it)."""
+    boxes = [t.bbox for t in page.find_tables()]
+    keep = [b for b in boxes if not any(o != b and o[0] - 2 <= b[0] and o[1] - 2 <= b[1] and o[2] + 2 >= b[2] and o[3] + 2 >= b[3] for o in boxes)]
+    return sorted(keep, key=lambda b: b[1])
+
+
+def merge(vals, tol):
+    out = []
+    for v in sorted(vals):
+        if out and v - out[-1] <= tol: continue
+        out.append(v)
+    return out
+
+
+def table_block(page, box, words):
+    x0, top, x1, bot = box
+    # a row ends where a ruling starts at the table's left border
+    ys = merge([e['top'] for e in page.edges if e['orientation'] == 'h' and top - 2 <= e['top'] <= bot + 2 and e['x0'] <= x0 + 3], 2.5)
+    if not ys or ys[0] > top + 3: ys = [top] + ys
+    if ys[-1] < bot - 3: ys.append(bot)
+    # columns: thin vertical rulings inside the table
+    xs = merge([(r['x0'] + r['x1']) / 2 for r in page.rects if r['width'] < 2 and r['height'] > 3 and top - 2 <= r['top'] <= bot + 2 and x0 + 4 < (r['x0'] + r['x1']) / 2 < x1 - 4], 3)
+    cols = [x0] + xs + [x1]
+    rows = []
+    for ya, yb in zip(ys, ys[1:]):
+        if yb - ya < 4: continue
+        row = []
+        for xa, xb in zip(cols, cols[1:]):
+            cw = [w for w in words if inside(w, (xa, ya, xb, yb), 0)]
+            lines = cell_lines(cw, xb)
+            # the first column holds labels: one phrase, however it wrapped
+            if xa == x0 and len(cols) > 2 and lines and not any(l.startswith('• ') for l in lines):
+                lines = [' '.join(lines).replace('** **', ' ')]
+            row.append(lines)
+        if any(row): rows.append(row)
+    return {'header': rows[0], 'rows': rows[1:]} if rows else None
+
+
+def cell_lines(ws, right):
+    """The lines of a table cell: a wrapped line joins the one before, a bullet starts a new one."""
+    out = []
+    prev_end = None
+    for ln in line_texts(ws):
+        t = f"**{ln['text']}**" if ln['bold'] else ln['text']
+        bullet = ln['marker'] in ('disc', 'square', 'circle', 'dash')
+        if ln['marker'] == 'num': t = f"{ln['num']} {t}"
+        if bullet: t = '• ' + t
+        # wrapped: the first word would not have fitted at the end of the line above
+        if out and not bullet and ln['marker'] != 'num' and prev_end is not None and prev_end + 3 + ln['w0'] > right - 4:
+            out[-1] = join(out[-1], t)
+        else:
+            out.append(t)
+        prev_end = ln['x1']
+    return out
+
+
+def page_lines(page, words=None):
+    return line_texts(page_words(page) if words is None else words)
+
+
+def line_texts(words):
+    words = sorted(words, key=lambda w: (round(w['top']), w['x0']))
     lines = []
     for w in words:
         if lines and abs(lines[-1]['top'] - w['top']) < 4:
@@ -36,16 +107,19 @@ def page_lines(page):
         bold_all = all(is_bold(w['fontname']) for w in textw)
         parts = []
         cur_b = None
+        prev_x1 = None
         for w in textw:
             b = is_bold(w['fontname']) and not bold_all
             if b != cur_b:
+                glued = prev_x1 is not None and w['x0'] - prev_x1 < 0.8
                 if cur_b: parts.append('**')
-                if b: parts.append(' **' if parts else '**')
-                else: parts.append(' ' if parts else '')
+                if b: parts.append(('' if glued else ' ') + '**' if parts else '**')
+                else: parts.append(('' if glued else ' ') if parts else '')
                 cur_b = b
             else:
-                parts.append(' ')
+                parts.append('' if (prev_x1 is not None and w['x0'] - prev_x1 < 0.8) else ' ')
             parts.append(w['text'])
+            prev_x1 = w['x1']
         if cur_b: parts.append('**')
         text = re.sub(r'\s+', ' ', ''.join(parts)).strip().replace('** **', ' ').replace('****', '')
         text = re.sub(r'\*\* ([.,:;)])', r'**\1', text)
@@ -53,7 +127,7 @@ def page_lines(page):
             'top': ln['top'], 'x': textw[0]['x0'], 'mx': marker['x0'] if marker else None,
             'marker': (MARKERS.get(marker['text']) if marker and not num else ('num' if num else None)), 'num': num,
             'size': max(w['size'] for w in textw), 'bold': bold_all, 'color': color_of(textw[0]['non_stroking_color']),
-            'text': text,
+            'text': text, 'x1': max(w['x1'] for w in textw), 'w0': textw[0]['x1'] - textw[0]['x0'],
         })
     return out
 
@@ -67,11 +141,26 @@ def build(pdf_path, first, last, offset):
     last_line = None
     for pn in range(first, last + 1):
         printed = pn - offset
-        for ln in page_lines(pdf.pages[pn - 1]):
+        page = pdf.pages[pn - 1]
+        words = page_words(page)
+        regions = table_regions(page)
+        flow = [w for w in words if not any(inside(w, r) for r in regions)]
+        items = [dict(ln, kind='line') for ln in page_lines(page, flow)]
+        for r in regions:
+            tb = table_block(page, r, [w for w in words if inside(w, r)])
+            if tb: items.append({'kind': 'table', 'top': r[1], **tb})
+        items.sort(key=lambda it: it['top'])
+        for ln in items:
+            if ln['kind'] == 'table':
+                blocks.append({'type': 'table', 'page': printed, 'header': ln['header'], 'rows': ln['rows']})
+                last_line = {'page': printed, 'top': ln['top'] + 999}
+                continue
             t = ln['text']
             prev = blocks[-1] if blocks else None
             gap = (ln['top'] - last_line['top']) if (last_line and last_line['page'] == printed) else 99
-            if ln['size'] >= 15:
+            if ln['size'] <= 10 and not ln['marker']:
+                blocks.append({'type': 'caption', 'page': printed, 'text': t})
+            elif ln['size'] >= 15:
                 if prev and prev['type'] == 'h2' and gap < 40: prev['text'] = join(prev['text'], t)
                 else: blocks.append({'type': 'h2', 'page': printed, 'text': t})
             elif ln['color'] == 'blue' and ln['bold'] and not ln['marker']:
