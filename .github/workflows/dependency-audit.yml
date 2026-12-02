@@ -1,0 +1,29 @@
+name: Dependency audit
+
+# Weekly and on dependency changes. Reports only (does not block deploys) until
+# the known critical issues are cleared; then drop continue-on-error.
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  pull_request:
+    paths: ['package-lock.json', 'functions/package-lock.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: ['.', 'functions']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: npm audit (production dependencies, high and above)
+        working-directory: ${{ matrix.dir }}
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
