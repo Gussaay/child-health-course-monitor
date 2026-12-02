@@ -1,0 +1,76 @@
+{
+ "id": "acknowledgement",
+ "title": "Acknowledgement:",
+ "pages": [
+  "v",
+  "v"
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": "v",
+   "text": "Acknowledgement:",
+   "id": "acknowledgement-1"
+  },
+  {
+   "type": "p",
+   "page": "v",
+   "text": "The Federal Ministry of Health extends its sincere appreciation and gratitude **to all professionals** who contributed to the development of the National guidelines for the Management of Sick and Small Newborns. This represents a collective national effort grounded in professional commitment, scientific rigor, and a shared vision to improve neonatal survival and quality of care in Sudan.",
+   "id": "acknowledgement-2"
+  },
+  {
+   "type": "p",
+   "page": "v",
+   "text": "We congratulate the team that worked with zeal and commitment to ensure that this initiative was a success. **Our chapter authors and section editors** have worked diligently to create the contents, ensuring that it is evidence-based, context-appropriate, and aligned with national and international standards. Everyone in our neonatal network wanted to contribute but the pressure of workload and the current Sudanese social situation hampered their desires. Nevertheless, those who could not write did take part in discussion and critique of the written material. Our thanks to all of them.",
+   "id": "acknowledgement-3"
+  },
+  {
+   "type": "p",
+   "page": "v",
+   "text": "Special thanks and deep appreciation are extended to **Professor Eisa Osman Elamin**, Head of the National Advisory Committee for Neonatal Health and President of the Sudanese Association of Neonatologists, in recognition of his outstanding leadership and steadfast commitment to advancing neonatal health in Sudan. His strategic guidance, technical oversight, and continuous advocacy have been pivotal in shaping national directions for neonatal care and in supporting the development of high-quality, evidence-based policies and guidelines. His contributions have significantly strengthened collaborative efforts and reinforced national commitment to improving outcomes for sick and small newborns. Appreciations are extended to **Dr. Murtada Abdalazim**, Head of the Neonatal Unit and **his team**, for their exemplary leadership and unwavering support throughout the development and finalization process of this document, Lastly, the Federal Ministry of Health (FMOH) expresses its sincere gratitude to the **UNICEF** and **World Health Organization (WHO)** for its valuable support of the technical editing and endorsement workshop.",
+   "id": "acknowledgement-4"
+  },
+  {
+   "type": "signatures",
+   "page": "v",
+   "signatures": "signatures-acknowledgement",
+   "id": "acknowledgement-5"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": [
+  {
+   "id": "signatures-acknowledgement",
+   "page": "v",
+   "layout": "people",
+   "people": [
+    {
+     "image": "neonatal-guideline/sig-qusay.webp",
+     "name": "Dr Qusay Mohamed Osman",
+     "title": [
+      "National Child Health Program Manager"
+     ]
+    },
+    {
+     "image": "neonatal-guideline/stamp-child-health.webp",
+     "stamp": [
+      "وزارة الصحة الاتحادية",
+      "البرنامج القومي لصحة الطفل",
+      "CH",
+      "National Child Health Program",
+      "Federal Ministry Of Health"
+     ]
+    },
+    {
+     "image": "neonatal-guideline/sig-esmehan.webp",
+     "name": "Dr Esmehan Elkheir babiker",
+     "title": [
+      "Maternal and Child Health Director"
+     ]
+    }
+   ]
+  }
+ ]
+}

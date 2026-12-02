@@ -1,0 +1,430 @@
+{
+ "id": "2.2",
+ "title": "2.2 High-flow nasal cannula (HFNC)",
+ "pages": [
+  62,
+  65
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 62,
+   "text": "2.2 High-flow nasal cannula (HFNC)",
+   "id": "2.2-1"
+  },
+  {
+   "type": "h4",
+   "page": 62,
+   "text": "Synopsis",
+   "id": "2.2-2"
+  },
+  {
+   "type": "p",
+   "page": 62,
+   "text": "High-Flow Nasal Cannula (HFNC) is important in noninvasive respiratory support, is increasingly being used in critically ill neonates with respiratory distress for delivery of humidified, heated, and blended air-oxygen mixture through nasal prongs at flow rates of 1-8 L/min.",
+   "id": "2.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 62,
+   "text": "2.2.1 Indications",
+   "id": "2.2-4"
+  },
+  {
+   "type": "p",
+   "page": 62,
+   "text": "Used for preterm and term infants to:",
+   "id": "2.2-5"
+  },
+  {
+   "type": "ul",
+   "page": 62,
+   "items": [
+    {
+     "text": "Prevent or treat apnea of prematurity",
+     "style": "disc"
+    },
+    {
+     "text": "Provide respiratory support in:",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory distress syndrome",
+     "style": "disc"
+    },
+    {
+     "text": "Meconium aspiration",
+     "style": "disc"
+    },
+    {
+     "text": "Pneumonia",
+     "style": "disc"
+    },
+    {
+     "text": "Pulmonary edema",
+     "style": "disc"
+    },
+    {
+     "text": "Chronic lung disease",
+     "style": "disc"
+    },
+    {
+     "text": "Pulmonary hypoplasia",
+     "style": "disc"
+    },
+    {
+     "text": "Post-extubation support",
+     "style": "disc"
+    },
+    {
+     "text": "Weaning from nasal CPAP",
+     "style": "disc"
+    },
+    {
+     "text": "Nasal trauma from CPAP use",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-6"
+  },
+  {
+   "type": "h3",
+   "page": 62,
+   "text": "2.2.2 Settings and Flow Rates When using a Nasal catheter:",
+   "id": "2.2-7"
+  },
+  {
+   "type": "ul",
+   "page": 62,
+   "items": [
+    {
+     "text": "Temperature: 36–38 °C",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust flow rate as for nasal prongs: 4–6 L/min (for infants < 2 kg, use < 6 L/min) Up to 8 L/min (for infants ≥ 2 kg)",
+     "style": "disc"
+    },
+    {
+     "text": "Use French size 8 oxygen catheter with lateral eyes to disperse oxygen.",
+     "style": "disc"
+    },
+    {
+     "text": "Measure the appropriate depth to insert - Length between the inner margin of the eyebrow to the side of the nose.",
+     "style": "disc"
+    },
+    {
+     "text": "Insert the nasal catheter to the marked depth gently into the nostril. It should easily slide into the nostril, if you feel resistance, remove and try the other nostril.",
+     "style": "disc"
+    },
+    {
+     "text": "Secure the catheter with tape above the upper lip.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure prongs allow free air leak around the nostrils to avoid pressure buildup.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-8"
+  },
+  {
+   "type": "ul",
+   "page": 63,
+   "items": [
+    {
+     "text": "A nasogastric tube should also be inserted when using high flow oxygen to help release excess air from the stomach. NG tube should be inserted in the same nostril so as not to obstruct both nostrils",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-9"
+  },
+  {
+   "type": "chart",
+   "page": 63,
+   "chart": "fig-63-1",
+   "id": "2.2-10"
+  },
+  {
+   "type": "h4",
+   "page": 63,
+   "text": "Monitoring",
+   "id": "2.2-11"
+  },
+  {
+   "type": "p",
+   "page": 63,
+   "text": "Continuous monitoring of:",
+   "id": "2.2-12"
+  },
+  {
+   "type": "ul",
+   "page": 63,
+   "items": [
+    {
+     "text": "General condition",
+     "style": "disc"
+    },
+    {
+     "text": "Heart rate (with ECG if available)",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory rate",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen saturation (SpO₂)",
+     "style": "disc"
+    },
+    {
+     "text": "Blood gases (if possible)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-13"
+  },
+  {
+   "type": "h3",
+   "page": 63,
+   "text": "2.2.3 Initiation Steps",
+   "id": "2.2-14"
+  },
+  {
+   "type": "ul",
+   "page": 63,
+   "items": [
+    {
+     "text": "Select correct cannula size (occupying 50–80% of nostril diameter).",
+     "style": "disc"
+    },
+    {
+     "text": "Connect to humidifier and oxygen blender.",
+     "style": "disc"
+    },
+    {
+     "text": "Set flow:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "32–34 weeks: start 3 L/min",
+       "style": "disc"
+      },
+      {
+       "text": "34–36 weeks: start 4 L/min",
+       "style": "disc"
+      },
+      {
+       "text": "36 weeks: start 4–5 L/min",
+       "style": "disc"
+      },
+      {
+       "text": "Max: 6 L/min for stable, 7-8L/min for unstable (pending CPAP)",
+       "style": "disc"
+      }
+     ]
+    },
+    {
+     "text": "Handle the baby gently and limit interventions.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-15"
+  },
+  {
+   "type": "h3",
+   "page": 63,
+   "text": "2.2.4 Weaning Guidelines",
+   "id": "2.2-16"
+  },
+  {
+   "type": "p",
+   "page": 63,
+   "text": "Should be gradually according to improvement",
+   "id": "2.2-17"
+  },
+  {
+   "type": "p",
+   "page": 64,
+   "text": "Mainly advisable for infants < 34 weeks gestation.",
+   "id": "2.2-18"
+  },
+  {
+   "type": "ul",
+   "page": 64,
+   "items": [
+    {
+     "text": "If FiO₂ > 0.3, weaning may not be possible.",
+     "style": "disc"
+    },
+    {
+     "text": "If FiO₂ < 0.25:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "≥ 1 kg: decrease flow by 1 L/min every 24 h",
+       "style": "circle"
+      },
+      {
+       "text": "< 1 kg: decrease flow by 1 L/min every 48 h",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "If FiO₂ = 0.25–0.3 and flow < 4 L/min, reduce by 1 L/min every 48 h.",
+     "style": "disc"
+    },
+    {
+     "text": "Stop HFNC when infant is in room air.",
+     "style": "disc"
+    },
+    {
+     "text": "If still requiring oxygen, switch to 0.2 L/min nasal prong O₂.",
+     "style": "disc"
+    },
+    {
+     "text": "If instability or increasing oxygen demand occurs, escalate support and consider pneumothorax.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-19"
+  },
+  {
+   "type": "h3",
+   "page": 64,
+   "text": "2.2.5 Contraindications",
+   "id": "2.2-20"
+  },
+  {
+   "type": "ul",
+   "page": 64,
+   "items": [
+    {
+     "text": "Upper airway obstruction or abnormalities",
+     "style": "disc"
+    },
+    {
+     "text": "Ventilatory failure",
+     "style": "disc"
+    },
+    {
+     "text": "Severe cardiovascular instability",
+     "style": "disc"
+    },
+    {
+     "text": "Recurrent apnea despite caffeine therapy (preterm)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-21"
+  },
+  {
+   "type": "h3",
+   "page": 64,
+   "text": "2.2.6 Benefits of HFNC",
+   "id": "2.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 64,
+   "items": [
+    {
+     "text": "Comfortable and well-tolerated, easy to setup,",
+     "style": "disc"
+    },
+    {
+     "text": "Easier feeding and handling",
+     "style": "disc"
+    },
+    {
+     "text": "Less abdominal distension compared to CPAP",
+     "style": "disc"
+    },
+    {
+     "text": "Minimal nasal trauma, no need for “nose breaks”",
+     "style": "disc"
+    },
+    {
+     "text": "Allows better facial visibility and cranial ultrasound access",
+     "style": "disc"
+    },
+    {
+     "text": "Flow-based system (unlike CPAP which is pressure-based)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-23"
+  },
+  {
+   "type": "h3",
+   "page": 64,
+   "text": "2.2.7 Failure of HFNC (indications to escalate)",
+   "id": "2.2-24"
+  },
+  {
+   "type": "ul",
+   "page": 64,
+   "items": [
+    {
+     "text": "FiO₂ > 60% to maintain SpO₂ > 90% pH < 7.2 (respiratory acidosis)",
+     "style": "disc"
+    },
+    {
+     "text": "Recurrent apnea needing bag-mask ventilation",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-25"
+  },
+  {
+   "type": "h4",
+   "page": 65,
+   "text": "References",
+   "id": "2.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 65,
+   "items": [
+    {
+     "text": "Huang Y, Zhao J, Hua X, Luo K, Shi Y, Lin Z, Tang J, Feng Z, Mu D. Guidelines for high-flow nasal cannula oxygen therapy in neonates. J Evid Based Med. 2023;16(5):394-413. DOI:10.1111/jebm.12546",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal Guidelines 2025 -28 The Bedside Clinical Guidelines Partnership in association with the West Midlands Perinatal Network",
+     "style": "disc"
+    }
+   ],
+   "id": "2.2-27"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-63-1",
+   "section": "2.2",
+   "page": 63,
+   "kind": "figure",
+   "title": "Nasal Oxygen Catheter",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-63-1.webp",
+   "pdfText": [
+    "Nasal Oxygen Catheter with Correct distance and insertion of the nasal catheter",
+    "lateral eyes to disperse oxygen"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 87,
+    "box": [
+     70,
+     130,
+     526,
+     312
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

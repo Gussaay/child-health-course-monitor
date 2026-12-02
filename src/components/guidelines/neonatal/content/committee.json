@@ -1,0 +1,115 @@
+{
+ "id": "committee",
+ "title": "Editorial committee:",
+ "pages": [
+  "vi",
+  "vi"
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": "vi",
+   "text": "Editorial committee:",
+   "id": "committee-1"
+  },
+  {
+   "type": "table",
+   "page": "vi",
+   "header": [
+    [
+     "**#**"
+    ],
+    [
+     "**MEMBER NAME**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**1**"
+     ],
+     [
+      "**Prof. Zeinelabdeen Karar**"
+     ]
+    ],
+    [
+     [
+      "**2**"
+     ],
+     [
+      "**Prof. Mohamed Ahmed Abdalla**"
+     ]
+    ],
+    [
+     [
+      "**3**"
+     ],
+     [
+      "**Prof. Eisa Osman Elamin Abdalla**"
+     ]
+    ],
+    [
+     [
+      "**4.**"
+     ],
+     [
+      "**Prof. Suhair Abdelraheem Othman Hasan**"
+     ]
+    ],
+    [
+     [
+      "**5**"
+     ],
+     [
+      "**Dr. Omer Bashir Abdelbasit**"
+     ]
+    ],
+    [
+     [
+      "**6.**"
+     ],
+     [
+      "**Dr. Ali Mohamed Arabi**"
+     ]
+    ],
+    [
+     [
+      "**7**"
+     ],
+     [
+      "**Dr. Rasha Sidahmed Elhassan Omar**"
+     ]
+    ],
+    [
+     [
+      "**8.**"
+     ],
+     [
+      "**Dr. Nuha Abdelghafar Mohamed Ali Nimeri**"
+     ]
+    ],
+    [
+     [
+      "**9**"
+     ],
+     [
+      "**Dr. Abdalla Hussein Elwasila Eltayeb**"
+     ]
+    ],
+    [
+     [
+      "**10.**"
+     ],
+     [
+      "**Dr. Qusay Mohamed Osman Hagelsheikh Eltayeb**"
+     ]
+    ]
+   ],
+   "id": "committee-2"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

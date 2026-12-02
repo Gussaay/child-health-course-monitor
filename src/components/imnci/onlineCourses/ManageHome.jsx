@@ -13,7 +13,7 @@
 import React, { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-    Plus, Pencil, Trash2, DownloadCloud, GraduationCap, RefreshCw, Library, Stethoscope, Syringe, BarChart3, UserCheck, Users, Eye, Unlock, Lock,
+    Plus, Pencil, Trash2, DownloadCloud, GraduationCap, RefreshCw, Library, Stethoscope, Syringe, BarChart3, UserCheck, Users, Unlock, Lock,
 } from 'lucide-react';
 import { Card, CardBody, PageHeader, Button, Spinner, PageTabs } from '../../CommonComponents';
 import { ImportModal } from './ImportModal';
@@ -25,6 +25,7 @@ import { usePageAddButton } from '../../../utils/pageChrome';
 import { GroupedCourses, CourseCardBody, Pill } from './CourseList';
 import { EnrolmentPanel, GroupsPanel, useEnrolmentAdmin } from './ManageEnrolment';
 import { isOpenCourse } from './enrolment';
+import AreaSwitch from './AreaSwitch';
 
 export function ManageHome() {
     const { t } = useTranslation();
@@ -52,7 +53,7 @@ export function ManageHome() {
     return (
         <div className="space-y-4">
             <PageHeader
-                title={t('landing.modules.online_courses_manage', 'Course Manager')}
+                title={t('landing.modules.online_courses', 'Online Courses')}
                 subtitle={t('imnci_ui.manage.subtitle', 'Courses, enrolment, groups and learner progress')}
                 actions={
                     <div className="flex flex-wrap gap-2 items-center">
@@ -61,11 +62,7 @@ export function ManageHome() {
                             <RefreshCw size={16} className={syncing || admin.loading ? 'animate-spin' : ''} />
                             <span className="hidden sm:inline">{t('imnci_ui.courses.main.refresh', 'Refresh')}</span>
                         </Button>
-                        {openOtherArea && (
-                            <Button variant="secondary" onClick={openOtherArea} title={t('imnci_ui.manage.learner_view', 'Open the learners\' Online Courses page')}>
-                                <Eye size={16} /> <span className="hidden sm:inline">{t('imnci_ui.manage.learner_view_short', 'Learner view')}</span>
-                            </Button>
-                        )}
+                        {openOtherArea && <AreaSwitch area="manage" onSwitch={openOtherArea} />}
                         {canManage && shownTab === 'courses' && (
                             <Button variant="secondary" onClick={() => setImportOpen(true)}>
                                 <DownloadCloud size={16} /> <span className="hidden sm:inline">{t('imnci_ui.courses.import.import', 'Import')}</span>
@@ -102,15 +99,15 @@ export function ManageHome() {
                                 <GroupedCourses list={learnerCourses} render={(c) => <AuthorCourseCard key={c.id} course={c} enrolled={admin.enrolledIn(c.id)} waiting={admin.waitingFor(c.id)} />} />
                             )}
                             {/* A facilitator guide is a guideline, not a course: it is read in
-                                Protocol & Course Management > the service > Facilitator guide.
+                                Online Courses > Facilitator guides.
                                 Its text is still edited here. */}
                             {/* Course annexes (SOPs, skill checklists, chart booklet ...) are not
-                                courses: they are kept in Protocol & Course Management > a service >
+                                courses: they are kept in Protocols and Guidelines > a division > Manage >
                                 Annexes, like the protocol, and any lesson opens them with a button. */}
                             {guideDocs.length > 0 && (
                                 <div className="space-y-2" data-testid="manage-guides">
                                     <h3 className="text-base font-bold text-slate-900">{t('imnci_ui.manage.guides_title', 'Facilitator guides')}</h3>
-                                    <p className="text-sm text-slate-500">{t('imnci_ui.manage.guides_hint', 'Guidelines for running a course, not courses: facilitators read them in Protocol & Course Management. Edit their text here.')}</p>
+                                    <p className="text-sm text-slate-500">{t('imnci_ui.manage.guides_hint', 'Guidelines for running a course, not courses: facilitators read them in Online Courses > Facilitator guides. Edit their text here.')}</p>
                                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                         {guideDocs.map((c) => <AuthorCourseCard key={c.id} course={c} guide />)}
                                     </div>

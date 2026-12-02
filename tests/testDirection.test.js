@@ -18,6 +18,8 @@ describe('test direction', () => {
         expect(m.isArabicQuestionSet(m.IMNCI_TEST_QUESTIONS)).toBe(false);
         expect(m.isArabicQuestionSet(m.EENC_TEST_QUESTIONS)).toBe(false);
         expect(m.isArabicQuestionSet(m.SSNB_SEPSIS_TEST_QUESTIONS)).toBe(false);
+        expect(m.isArabicQuestionSet(m.SSNB_CPAP_TEST_QUESTIONS)).toBe(false);
+        expect(m.SSNB_CPAP_TEST_QUESTIONS).toHaveLength(15);
     });
 
     it('each question follows its own script', async () => {

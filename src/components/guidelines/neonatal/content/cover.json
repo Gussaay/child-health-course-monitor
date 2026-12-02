@@ -1,0 +1,44 @@
+{
+ "id": "cover",
+ "title": "Sudan National Neonatal Guidelines",
+ "pages": [
+  "ii",
+  "ii"
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": "ii",
+   "text": "SUDAN",
+   "id": "cover-1"
+  },
+  {
+   "type": "h2",
+   "page": "ii",
+   "text": "National Neonatal Guidelines",
+   "id": "cover-2"
+  },
+  {
+   "type": "h2",
+   "page": "ii",
+   "text": "For managing Sick and Small Newborn 2026-2030 First edition June 2026",
+   "id": "cover-3"
+  },
+  {
+   "type": "h2",
+   "page": "ii",
+   "text": "Declaimer",
+   "id": "cover-4"
+  },
+  {
+   "type": "p",
+   "page": "ii",
+   "text": "\"This publication was collaboratively authored by the **Federal Ministry of Health, Sudan**, and the **Sudanese Association of Neonatologists**. Development of this document was supported by **UNICEF Sudan** and **WHO Sudan**; however, these organizations assume no responsibility or liability for the clinical recommendations, views, or opinions expressed within this guidelines.\"",
+   "id": "cover-5"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

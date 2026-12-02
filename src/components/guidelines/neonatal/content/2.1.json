@@ -1,0 +1,568 @@
+{
+ "id": "2.1",
+ "title": "2.1 Oxygen Delivery in Neonates",
+ "pages": [
+  57,
+  61
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 57,
+   "text": "2.1 Oxygen Delivery in Neonates",
+   "id": "2.1-1"
+  },
+  {
+   "type": "h4",
+   "page": 57,
+   "text": "SYNOPSIS",
+   "id": "2.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 57,
+   "items": [
+    {
+     "text": "Oxygen is the most used therapy in the neonatal intensive care units.",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen (O2) is vital for cellular development, function, proliferation, and repair, underscoring its critical role in organogenesis.",
+     "style": "disc"
+    },
+    {
+     "text": "Both hypoxia (reduced tissue O2) and hyperoxia (excess tissue O2), when prolonged, can trigger inflammation and oxidative stress, contributing to acute and long-term cardiopulmonary and neurodevelopmental morbidity.",
+     "style": "disc"
+    },
+    {
+     "text": "In sick neonates, immature defense mechanisms and coexisting morbidities demand nuanced and sometimes opposing strategies for O2 saturation targets and therapeutic titration. Careful monitoring is required to minimize pulmonary toxicity or the consequences.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 57,
+   "text": "2.1.1 Goals of oxygen therapy",
+   "id": "2.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 57,
+   "items": [
+    {
+     "text": "Maintain adequate oxygen delivery for metabolic needs",
+     "style": "disc"
+    },
+    {
+     "text": "Prevent hypoxemia related mortality and brain injury",
+     "style": "disc"
+    },
+    {
+     "text": "Prevent Hyperoxia related lung injury and ROP",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-5"
+  },
+  {
+   "type": "h3",
+   "page": 57,
+   "text": "2.1.2 Determinants of tissue oxygenation",
+   "id": "2.1-6"
+  },
+  {
+   "type": "ul",
+   "page": 57,
+   "items": [
+    {
+     "text": "Inspired oxygen concentration",
+     "style": "disc"
+    },
+    {
+     "text": "Lung gas exchange",
+     "style": "disc"
+    },
+    {
+     "text": "Hemoglobin concentration and function",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac output",
+     "style": "disc"
+    },
+    {
+     "text": "Tissue perfusion and edema",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-7"
+  },
+  {
+   "type": "h3",
+   "page": 57,
+   "text": "2.1.3 Monitoring",
+   "id": "2.1-8"
+  },
+  {
+   "type": "ul",
+   "page": 57,
+   "items": [
+    {
+     "text": "Pulse oximetry is the standard method",
+     "style": "disc"
+    },
+    {
+     "text": "Continuous monitoring for all neonates on oxygen Normal SpO2:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Healthy term infants around 97 percent",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "Healthy preterm infants around 95 percent",
+       "style": "num",
+       "num": "2."
+      }
+     ]
+    }
+   ],
+   "id": "2.1-9"
+  },
+  {
+   "type": "h3",
+   "page": 58,
+   "text": "2.1.4 Oxygen saturation targets in NICU and setting alarm limits",
+   "id": "2.1-10"
+  },
+  {
+   "type": "ul",
+   "page": 58,
+   "items": [
+    {
+     "text": "Avoid unnecessary high oxygen exposure",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid sustained values <85 or >95 percent",
+     "style": "disc"
+    },
+    {
+     "text": "Preterm infants: 90 to 94% or 91 to 95% alarm limits",
+     "style": "disc"
+    },
+    {
+     "text": "Term infants: 92 to 96% alarm limits",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-11"
+  },
+  {
+   "type": "h4",
+   "page": 58,
+   "text": "Important practical NICU points:",
+   "id": "2.1-12"
+  },
+  {
+   "type": "ul",
+   "page": 58,
+   "items": [
+    {
+     "text": "Avoid prolonged SpO₂ >95% in preterm babies because of risk of:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Retinopathy of prematurity",
+       "style": "circle"
+      },
+      {
+       "text": "Bronchopulmonary dysplasia",
+       "style": "circle"
+      },
+      {
+       "text": "Oxidative injury",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Avoid SpO₂ <90% because mortality and NEC risk increase",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-13"
+  },
+  {
+   "type": "p",
+   "page": 58,
+   "text": "Special situations",
+   "id": "2.1-14"
+  },
+  {
+   "type": "ul",
+   "page": 58,
+   "items": [
+    {
+     "text": "BPD. Maintain higher range within target such as 92 to 94 percent to support pulmonary circulation",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-15"
+  },
+  {
+   "type": "h3",
+   "page": 58,
+   "text": "2.1.5 Respiratory support devices",
+   "id": "2.1-16"
+  },
+  {
+   "type": "h4",
+   "page": 58,
+   "text": "Available modalities",
+   "id": "2.1-17"
+  },
+  {
+   "type": "ul",
+   "page": 58,
+   "items": [
+    {
+     "text": "Low flow nasal cannula",
+     "style": "disc"
+    },
+    {
+     "text": "High flow nasal cannula",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen hood",
+     "style": "disc"
+    },
+    {
+     "text": "Face mask",
+     "style": "disc"
+    },
+    {
+     "text": "nCPAP",
+     "style": "disc"
+    },
+    {
+     "text": "NIPPV",
+     "style": "disc"
+    },
+    {
+     "text": "Invasive mechanical ventilation",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-18"
+  },
+  {
+   "type": "h4",
+   "page": 58,
+   "text": "General approach by gestational age",
+   "id": "2.1-19"
+  },
+  {
+   "type": "ul",
+   "page": 58,
+   "items": [
+    {
+     "text": "Very preterm <32 weeks = nCPAP as preferred initial support",
+     "style": "disc"
+    },
+    {
+     "text": "Moderate preterm 32 to <34 weeks :",
+     "style": "disc",
+     "items": [
+      {
+       "text": "nCPAP for respiratory distress",
+       "style": "circle"
+      },
+      {
+       "text": "LFNC for isolated hypoxemia",
+       "style": "circle"
+      },
+      {
+       "text": "Oxygen hood or LFNC for TTN or pneumonia",
+       "style": "circle"
+      },
+      {
+       "text": "Positive pressure only with significant lung disease",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.1-20"
+  },
+  {
+   "type": "h3",
+   "page": 59,
+   "text": "2.1.6 Low flow nasal cannula:",
+   "id": "2.1-21"
+  },
+  {
+   "type": "p",
+   "page": 59,
+   "text": "**Indication** Use short nasal cannula for:",
+   "id": "2.1-22"
+  },
+  {
+   "type": "ul",
+   "page": 59,
+   "items": [
+    {
+     "text": "Neonates with mild to moderate hypoxemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Appropriate for spontaneously breathing infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Not suitable for severe respiratory distress or apnea.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-23"
+  },
+  {
+   "type": "h4",
+   "page": 59,
+   "text": "Equipment:",
+   "id": "2.1-24"
+  },
+  {
+   "type": "ul",
+   "page": 59,
+   "items": [
+    {
+     "text": "Short nasal cannula sized for neonates.",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen source with flowmeter.",
+     "style": "disc"
+    },
+    {
+     "text": "Humidifier for flows above 1 L per minute.",
+     "style": "disc"
+    },
+    {
+     "text": "Pulse oximeter with continuous monitoring.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-25"
+  },
+  {
+   "type": "h4",
+   "page": 59,
+   "text": "Cannula size and position",
+   "id": "2.1-26"
+  },
+  {
+   "type": "ul",
+   "page": 59,
+   "items": [
+    {
+     "text": "Choose prongs that occupy less than 50 percent of each nostril.",
+     "style": "disc"
+    },
+    {
+     "text": "Prongs should not cause blanching or nasal stretch. Secure gently to avoid pressure injury.",
+     "style": "disc"
+    },
+    {
+     "text": "Flow rates: term neonates Start 0.5 to 1 L per minute. Maximum 2 L per minute. Flows above these levels risk unintended positive pressure.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-27"
+  },
+  {
+   "type": "h4",
+   "page": 59,
+   "text": "Oxygen concentration",
+   "id": "2.1-28"
+  },
+  {
+   "type": "ul",
+   "page": 59,
+   "items": [
+    {
+     "text": "Start with lowest FiO2 that achieves target saturation.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase gradually in small steps. Avoid sudden large increases.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-29"
+  },
+  {
+   "type": "p",
+   "page": 59,
+   "text": "Monitoring",
+   "id": "2.1-30"
+  },
+  {
+   "type": "ul",
+   "page": 59,
+   "items": [
+    {
+     "text": "Continuous pulse oximetry Monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Assess respiratory rate, work of breathing, heart rate.",
+     "style": "disc"
+    },
+    {
+     "text": "Check nasal skin and septum every shift.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor abdominal distension due to swallowed air.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-31"
+  },
+  {
+   "type": "p",
+   "page": 59,
+   "text": "**Humidification** Mandatory if flow exceeds 1 L per minute. Reduces nasal mucosal injury and secretion thickening. **Weaning** Reduce FiO2 first to room air. Then reduce flow gradually. Stop oxygen once stable on room air with target SpO2. Failure criteria increasing oxygen requirement. Persistent tachypnea or retractions. Recurrent apnea or desaturation. Rising carbon dioxide or acidosis. **Escalation** Consider CPAP or high flow nasal cannula. Evaluate for underlying lung or cardiac disease.",
+   "id": "2.1-32"
+  },
+  {
+   "type": "h4",
+   "page": 60,
+   "text": "Key safety points",
+   "id": "2.1-33"
+  },
+  {
+   "type": "ul",
+   "page": 60,
+   "items": [
+    {
+     "text": "Avoid tight prongs.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid high flow through short cannula.",
+     "style": "disc"
+    },
+    {
+     "text": "Prevent Hyperoxia.",
+     "style": "disc"
+    },
+    {
+     "text": "Document flow, FiO2, and SpO2 regularly.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-34"
+  },
+  {
+   "type": "h3",
+   "page": 60,
+   "text": "2.1.7 Face mask",
+   "id": "2.1-35"
+  },
+  {
+   "type": "ul",
+   "page": 60,
+   "items": [
+    {
+     "text": "Limited to delivery room or brief desaturation episodes",
+     "style": "disc"
+    },
+    {
+     "text": "Used as temporary free flow oxygen",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-36"
+  },
+  {
+   "type": "h4",
+   "page": 60,
+   "text": "Key practical points",
+   "id": "2.1-37"
+  },
+  {
+   "type": "ul",
+   "page": 60,
+   "items": [
+    {
+     "text": "Use the lowest FiO2 that maintains target SpO2",
+     "style": "disc"
+    },
+    {
+     "text": "Continuous monitoring with prompt adjustment if needed",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid prolonged saturation outside target range.",
+     "style": "disc"
+    },
+    {
+     "text": "Choose device based on gestation, disease, and illness phase.",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust oxygen quickly based on saturation trends.",
+     "style": "disc"
+    },
+    {
+     "text": "Devices used according to conditions.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-38"
+  },
+  {
+   "type": "h4",
+   "page": 61,
+   "text": "REFERENCES",
+   "id": "2.1-39"
+  },
+  {
+   "type": "ul",
+   "page": 61,
+   "items": [
+    {
+     "text": "International Liaison Committee on Resuscitation Neonatal Life Support Task Force. 2025 International Consensus on Cardiopulmonary Resuscitation and Emergency Cardiovascular Care Science With Treatment Recommendations. ILCOR; 2025.",
+     "style": "disc"
+    },
+    {
+     "text": "Royal Children’s Hospital Melbourne. Oxygen Saturation SpO2 Level Targeting in Neonates. Clinical Practice Guideline. Royal Children’s Hospital; 2025.",
+     "style": "disc"
+    },
+    {
+     "text": "Nguyen TC, Patel S, Chawla D, Dargaville PA. Oxygen saturation targets in neonatal care. Early Hum Dev. 2024;190:105917.",
+     "style": "disc"
+    },
+    {
+     "text": "Huang Y, Zhao J, Hua X, Liu X, Zhang L. Guidelines for high flow nasal cannula oxygen therapy in neonates. J Evid Based Med. 2023;16(4):394 to 413.",
+     "style": "disc"
+    },
+    {
+     "text": "Kapadia VS, Wyckoff MH. Oxygen therapy strategies for preterm infants. Front Pediatr. 2020;8:590331.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.1-40"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

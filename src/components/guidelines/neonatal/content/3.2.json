@@ -1,0 +1,468 @@
+{
+ "id": "3.2",
+ "title": "3.2 Patent Ductus Arteriosus (PDA) in Preterm Infants ≤28 weeks",
+ "pages": [
+  183,
+  188
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 183,
+   "text": "3.2 Patent Ductus Arteriosus (PDA) in Preterm Infants ≤28 weeks",
+   "id": "3.2-1"
+  },
+  {
+   "type": "h3",
+   "page": 183,
+   "text": "3.2.1 Definition & Epidemiology",
+   "id": "3.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 183,
+   "items": [
+    {
+     "text": "Patent Ductus Arteriosus (PDA) is a frequent complication in preterm infants that can cause significant hemodynamic instability and increase the risk of morbidities such as BPD, IVH, and NEC if left untreated.",
+     "style": "arrow"
+    },
+    {
+     "text": "Echocardiography remains the gold standard for diagnosis and assessment, guiding individualized management strategies from supportive care to medical (ibuprofen or paracetamol) or surgical/device closure.",
+     "style": "arrow"
+    },
+    {
+     "text": "Early recognition and timely intervention are essential to prevent complications and optimize neonatal outcomes.",
+     "style": "arrow"
+    },
+    {
+     "text": "PDA: The Ductus Arteriosus (DA) is a fetal vascular connection between the pulmonary artery and the aorta.",
+     "style": "disc"
+    },
+    {
+     "text": "PDA is a common congenital vascular defect in preterm infants, especially in those with respiratory distress syndrome (RDS). PDA is associated with multiple comorbidities in premature infants.",
+     "style": "disc"
+    },
+    {
+     "text": "The association between the PDA and morbidities has biologic plausibility as, like any cardiac mixing lesion, a significant systemic to pulmonic shunt may lead to pulmonary over-circulation and systemic hypoperfusion",
+     "style": "disc"
+    },
+    {
+     "text": "Incidence: up to **60% in infants <28 weeks GA**; associated with BPD, NEC, IVH, pulmonary hemorrhage, and higher mortality.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 183,
+   "text": "3.2.2 Risk Factors / Aetiology",
+   "id": "3.2-4"
+  },
+  {
+   "type": "h4",
+   "page": 183,
+   "text": "Risk factors associated with a persistent PDA include",
+   "id": "3.2-5"
+  },
+  {
+   "type": "p",
+   "page": 183,
+   "text": "1- lower gestational age, 2- lack of exposure to antenatal corticosteroid therapy, 3- Increased severity of respiratory distress and intrauterine infection; these factors may be associated with increased cyclooxygenase activity. The various factors contributing to an increased incidence of PDA in preterm infants include: 1- Increased sensitivity of the ductus arteriosus to prostaglandin E2 as compared to term. 2- Sensitivity to prostaglandin E2 is sustained for a more extended period. 3- Higher incidence of hypoxia and acidosis. 4- Defective smooth muscle migration resulting in compromised anatomical closure.",
+   "id": "3.2-6"
+  },
+  {
+   "type": "h3",
+   "page": 184,
+   "text": "3.2.3 Clinical Presentation",
+   "id": "3.2-7"
+  },
+  {
+   "type": "h4",
+   "page": 184,
+   "text": "Symptoms: Often absent.",
+   "id": "3.2-8"
+  },
+  {
+   "type": "p",
+   "page": 184,
+   "text": "However, can present with",
+   "id": "3.2-9"
+  },
+  {
+   "type": "ul",
+   "page": 184,
+   "items": [
+    {
+     "text": "Tachypnea and increased work of breathing.",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding difficulties and poor weight gain",
+     "style": "disc"
+    },
+    {
+     "text": "Recurrent apnea or desaturations.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-10"
+  },
+  {
+   "type": "h4",
+   "page": 184,
+   "text": "Signs:",
+   "id": "3.2-11"
+  },
+  {
+   "type": "ul",
+   "page": 184,
+   "items": [
+    {
+     "text": "Bounding pulses, wide pulse pressure (>25 mmHg)",
+     "style": "disc"
+    },
+    {
+     "text": "Hyperdynamic precordium",
+     "style": "disc"
+    },
+    {
+     "text": "Systolic/continuous murmur (**may be absent**)",
+     "style": "disc"
+    },
+    {
+     "text": "Signs of CHF (tachypnea, hepatomegaly, oedema, pulmonary oedema)",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-12"
+  },
+  {
+   "type": "h3",
+   "page": 184,
+   "text": "3.2.4 Diagnosis & Workup",
+   "id": "3.2-13"
+  },
+  {
+   "type": "p",
+   "page": 184,
+   "text": "**Investigations:** Echocardiogram is the gold standard for diagnosing PDA, and it is indicated in any of the following situations: - 1- Clinical suspicion of PDA at any age. 2- Persistent or increasing need for ventilatory support beyond 72 hours of age, including rising ventilation requirements (MAP 9–12), failure to wean from support after one week, or ongoing oxygenation difficulty (OI 7–14). 3- Any episode of Pulmonary haemorrhage. 4- Frequent episodes of oxygen desaturation, bradycardia or apnea not explained by another pathology. 5- Inability to feed due to marked abdominal distension or emesis. 6- Oliguria with mild elevation in plasma creatinine. 7- Radiological evidence of cardiomegaly, pulmonary oedema or cardiac failure",
+   "id": "3.2-14"
+  },
+  {
+   "type": "p",
+   "page": 184,
+   "text": "**NB** echo screening is advisable before extubation for any preterm babies below 28 weeks to rule out PDA Echocardiographic findings in moderate and large HDs PDA",
+   "id": "3.2-15"
+  },
+  {
+   "type": "table",
+   "page": 185,
+   "header": [
+    [],
+    [
+     "**A-PDA Diameter**"
+    ],
+    [
+     "**B- Pulmonary over–circulation**"
+    ],
+    [
+     "**C- Systemic Hypo-perfusion**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Moderate size- moderate volume shunt**"
+     ],
+     [
+      "1- PDA 1.5-3 mm",
+      "2- PDA: LPA =0.5-1 3- Unrestrictive pulsatile shunt flow (V max <2m/s)"
+     ],
+     [
+      "**At least 2 of the following: -** 1-LA:AO ratio 1.5-2",
+      "2-IVRT 35-40 ms",
+      "3-E:A ratio 1.0",
+      "4-LVO 300-400ml/kg/min",
+      "5- PA diastolic flow (m/s) 0.3 – 0.5"
+     ],
+     [
+      "Absent Diastolic flow in at least 2 of the following: 1-Abdominal Aorta",
+      "2- Celiac artery"
+     ]
+    ],
+    [
+     [
+      "**Large size- large volume shunt**"
+     ],
+     [
+      "1- PDA >3 mm",
+      "2- PDA: LPA >1",
+      "3- Unrestrictive pulsatile flow",
+      "(V max <2 m/s)"
+     ],
+     [
+      "**At least 2 of the following** 1-LA:AO ratio >2",
+      "2- IVRT <35 ms",
+      "3-E:A ratio >1",
+      "4-LVO >400ml/kg/min",
+      "5- PA diastolic flow (m/s) > 0.5"
+     ],
+     [
+      "Reversed diastolic flow in at least 2 of the following 1-Abdominal Aorta",
+      "2- Celiac trunk"
+     ]
+    ]
+   ],
+   "id": "3.2-16"
+  },
+  {
+   "type": "h3",
+   "page": 185,
+   "text": "3.2.5 Treatment Details (see algorithm)",
+   "id": "3.2-17"
+  },
+  {
+   "type": "p",
+   "page": 185,
+   "text": "Conservative Management:",
+   "id": "3.2-18"
+  },
+  {
+   "type": "ul",
+   "page": 185,
+   "items": [
+    {
+     "text": "Optimise respiratory support (CPAP/ventilation)",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain Hct 35–40%, keep HB above 12 mg/dl",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid excessive fluids (>170 ml/kg/day)",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid furosemide (loop diuretics stimulate renal synthesis of prostaglandin E2, a potent vasodilator that maintains DA patency); thiazides only if fluid overload.",
+     "style": "disc"
+    },
+    {
+     "text": "Furosemide can be given as a stat dose if the baby is in heart failure",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-19"
+  },
+  {
+   "type": "h4",
+   "page": 185,
+   "text": "Pharmacotherapy:",
+   "id": "3.2-20"
+  },
+  {
+   "type": "ul",
+   "page": 185,
+   "items": [
+    {
+     "text": "Ibuprofen IV (if PDA is diagnosed at <7 days of age): 10 mg/kg → 5 mg/kg q24h × 2 doses (3-day course).",
+     "style": "disc"
+    },
+    {
+     "text": "High-dose oral ibuprofen (if PDA is diagnosed at >7 days of age): 20 mg/kg followed by 10 mg/kg q24h × 2 doses.",
+     "style": "disc"
+    },
+    {
+     "text": "**Paracetamol:** 15 mg/kg IV q6h × 5–7 days (for contraindications to ibuprofen or treatment failure).",
+     "style": "disc"
+    },
+    {
+     "text": "**Monitoring:** urine output, creatinine, platelets, sodium, drug toxicity.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-21"
+  },
+  {
+   "type": "h3",
+   "page": 185,
+   "text": "3.2.6 Persistent PDA:",
+   "id": "3.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 185,
+   "items": [
+    {
+     "text": "If PDA persists >4 weeks despite three medical courses → consider **device closure or surgical ligation**.",
+     "style": "disc"
+    },
+    {
+     "text": "A conservative approach may be acceptable if the infant is clinically improving despite persistent PDA.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-23"
+  },
+  {
+   "type": "h3",
+   "page": 186,
+   "text": "3.2.7 PDA Management Algorithm",
+   "id": "3.2-24"
+  },
+  {
+   "type": "chart",
+   "page": 186,
+   "chart": "fig-186-1",
+   "id": "3.2-25"
+  },
+  {
+   "type": "p",
+   "page": 186,
+   "text": "**NB Precautions before starting ibuprofen**. 1-Proven or suspected infection. 2-Active bleeding, Thrombocytopenia (<60,000/mm3)and/or coagulation defects. 3-Necrotising enterocolitis or suspected of having necrotising enterocolitis. 4-Significant impairment of renal function (urine output <0.6ml/kg/hour, blood urea >30 mg/dl, creatinine >160umol/l)",
+   "id": "3.2-26"
+  },
+  {
+   "type": "h3",
+   "page": 187,
+   "text": "Evidence Summary",
+   "id": "3.2-27"
+  },
+  {
+   "type": "ul",
+   "page": 187,
+   "items": [
+    {
+     "text": "**BeNeDuctus Trial (NEJM 2023):** Expectant vs early ibuprofen; no survival benefit with early routine treatment.",
+     "style": "disc"
+    },
+    {
+     "text": "**Hillier et al., 2021 (J Perinatol):** High-dose oral ibuprofen effective for late PDA closure.",
+     "style": "disc"
+    },
+    {
+     "text": "**Mitra et al., 2018 (JAMA):** Meta-analysis – ibuprofen, indomethacin, paracetamol effective; placebo associated with higher persistent PDA.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-28"
+  },
+  {
+   "type": "h3",
+   "page": 187,
+   "text": "References & Further Reading",
+   "id": "3.2-29"
+  },
+  {
+   "type": "ul",
+   "page": 187,
+   "items": [
+    {
+     "text": "W.P. de Boode,for the BeNeDuctus Trial Investigators .Expectant Management or Early Ibuprofen for Patent Ductus Arteriosus. N Engl J Med 2023;388:980-90",
+     "style": "disc"
+    },
+    {
+     "text": "Katelyn Hillier, Karlee Jones, Melanie MacInnis, Souvik Mitra. Comparison of standard versus high-dose ibuprofen for the treatment of hemodynamically significant patent ductus arteriosus in preterm infants, Journal of Perinatology (2021) 41:1142– 1148 https://doi.org/10.1038/s41372-021-01046-1.",
+     "style": "disc"
+    },
+    {
+     "text": "Gupta, S. et al. ‘The Baby-OSCAR Collaborative Group’. Study protocol: baby- OSCAR trial: Outcome after Selective early treatment for Closure of patent ductus Arteriosus in preterm babies, a multicentre, masked, randomized placebo-controlled parallel group trial. BMC Pediatr. 2021;21:100.",
+     "style": "disc"
+    },
+    {
+     "text": "Ruoss J, Bazacliu C, Giesinger RE, McNamara P, Patent Ductus Arteriosus and Cerebral, Cardiac, and Gut Hemodynamics in Premature Neonates, Seminars in Fetal and Neonatal Medicine, https://doi.org/10.1016/j.siny.2020.101120.",
+     "style": "disc"
+    },
+    {
+     "text": "Pourarian S, Takmil F, Cheriki S, Amoozgar H. The effect of oral high-dose ibuprofen on patent ductus arteriosus closure in preterm infants. Am J Perinatol. 2015;32:1158– 63",
+     "style": "disc"
+    },
+    {
+     "text": "Mitra S, Florez I, Tamayo M, Mbuagbaw L, Vanniyasingam T, Veroniki A, et al. Association of placebo, indomethacin, ibuprofen, and acetaminophen with closure of hemodynamically significant patent ductus arteriosus in preterm infants: a systematic review and meta-analysis. JAMA. 2018;319:1221–38.",
+     "style": "disc"
+    },
+    {
+     "text": "Saldeño YP, Favareto V, Mirpuri J. Prolonged persistent patent ductus arteriosus: potential perdurable anomalies in premature infants. Journal of Perinatology [Internet]. 2012 Mar 29 [cited 2021 Jan 11];32(12):953–8. Available from: https://www.nature.com/articles/jp201231",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-30"
+  },
+  {
+   "type": "ul",
+   "page": 188,
+   "items": [
+    {
+     "text": "Lee JH, Lee HJ, Park H-K, Ahn J-H, Kim HS, Jang HJ, et al. Surgical ligation of patent ductus arteriosus in preterm neonates weighing less than 1500g: a 9-year single center experience. Journal of Cardiothoracic Surgery [Internet]. 2020 Jun 17 [cited 2021 Dec 26];15(1). Available from: https://cardiothoracicsurgery.biomedcentral.com/articles/10.1186/s13019-020-01191- 2",
+     "style": "disc"
+    },
+    {
+     "text": "Anna Sellmer, Jesper Vandborg Bjerre, Michael Rahbek Schmidt, et al. Morbidity and mortality in preterm neonates with patent ductus arteriosus on day 3published online July 26, 2013 Arch Dis Child Fetal Neonatal Ed 2013 98: F505-F510.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.2-31"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-186-1",
+   "section": "3.2",
+   "page": 186,
+   "kind": "figure",
+   "title": "Patent Ductus Arteriosus (PDA) — Management Algorithm",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-186-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Patent Ductus Arteriosus (PDA) — Management Algorithm",
+    "Preterm Infant ≤ 28 Weeks Gestation",
+    "> **PDA confirmed by Echocardiography**",
+    "Preterm infant ≤ 28 weeks gestation",
+    "# PATHWAY A HEMODYNAMICALLY INSIGNIFICANT PDA",
+    "> **A1** Hemodynamically Insignificant PDA",
+    "> **A2** **Conservative Management**",
+    "- Consider fluid restriction",
+    "- Optimise haematocrit (HCT)",
+    "- Optimise ventilation including PEEP (Positive End-Expiratory Pressure)",
+    "> **A3** **Scheduled Follow-Up Echocardiography**",
+    "# PATHWAY B HEMODYNAMICALLY SIGNIFICANT PDA, MEDICAL TREATMENT",
+    "> **B1** Hemodynamically Significant PDA",
+    "> **B2** Medical Treatment Indicated",
+    "> **B3** **Ibuprofen Course**",
+    "- If PDA diagnosed at < 7 days of age:",
+    "-- IV Ibuprofen: 10 mg/kg initial dose, then 5 mg/kg at 24-hour intervals × 2 doses",
+    "- If PDA diagnosed at ≥ 7 days of age:",
+    "-- Oral Ibuprofen: 20 mg/kg on Day 1, then 10 mg/kg daily × 2 days",
+    "> **B4** **Failure of Second Ibuprofen Course**",
+    "- Start Paracetamol 15 mg/kg every 6 hours for 5–7 days",
+    "- Re-evaluate with echocardiography",
+    "- Consider resuming conservative management",
+    "# PATHWAY C CONTRAINDICATION TO MEDICAL TREATMENT",
+    "> **C1** **Contraindication to Ibuprofen**",
+    "- Start Paracetamol 15 mg/kg every 6 hours for 5–7 days",
+    "> **C2** **Persistent Contraindication to Medical Treatment**",
+    "Proceed to definitive intervention",
+    "# CONVERGENCE",
+    "> **Surgical / Device Closure**",
+    "- Surgical ligation of PDA",
+    "- Or transcatheter device closure",
+    "- After failure of medical treatment or when medical treatment is contraindicated",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 210,
+    "box": [
+     72.0,
+     96.7,
+     449.1,
+     658.6
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

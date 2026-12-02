@@ -1,0 +1,77 @@
+{
+ "id": "preface",
+ "title": "Preface:",
+ "pages": [
+  "iii",
+  "iii"
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": "iii",
+   "text": "Preface:",
+   "id": "preface-1"
+  },
+  {
+   "type": "p",
+   "page": "iii",
+   "text": "In Sudan, neonatal mortality remains a major public health challenge and a significant contributor to under-five mortality. In 2023, Sudan’s neonatal mortality rate was estimated at 24.8 per 1,000 live births, translating into approximately 41,690 neonatal deaths annually. In parallel, the stillbirth rate was estimated at 21.5 per 1,000 total births, corresponding to nearly 36,973 stillbirths each year. These figures reflect not only the scale of the challenge but also the urgent need for coordinated, evidence-based, and system-wide action.",
+   "id": "preface-2"
+  },
+  {
+   "type": "p",
+   "page": "iii",
+   "text": "In response to this burden, the Federal Ministry of Health has prioritized newborn survival as a national agenda and established the **Sudan Newborn Action Plan (SuNAP) 2022–2030**. This strategic framework aims to address perinatal and neonatal mortality through high-impact interventions across the continuum of care to accelerate progress toward SDG goals 2030.",
+   "id": "preface-3"
+  },
+  {
+   "type": "p",
+   "page": "iii",
+   "text": "This is the **first comprehensive National Neonatal Guidelines for the Management of Sick and Small Newborns** designed to reduce preventable neonatal deaths through standardized, evidence-based clinical practices, adapted to the Sudanese context and responsive to current health system realities, including humanitarian and resource constraints.",
+   "id": "preface-4"
+  },
+  {
+   "type": "p",
+   "page": "iii",
+   "text": "This guidelines is not merely a clinical document; it is a strategic tool to scale up quality services and bridge equity gaps, through strengthening Essential Newborn Care, Special Care Newborn Units (SCNUs) and Neonatal Intensive Care Units (NICUs) in all Sudan localities, and represents a national commitment to safeguarding Sudan’s newborns and ensuring every child receives the best possible start in life.",
+   "id": "preface-5"
+  },
+  {
+   "type": "signatures",
+   "page": "iii",
+   "signatures": "signatures-preface",
+   "id": "preface-6"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": [
+  {
+   "id": "signatures-preface",
+   "page": "iii",
+   "layout": "picture",
+   "image": "neonatal-guideline/sig-preface.webp",
+   "people": [
+    {
+     "name": "Dr. Mousab Siddig Elhag Ali",
+     "title": [
+      "Director General of PHC"
+     ]
+    },
+    {
+     "name": "Dr. Haider Mohamed Abd alnabi",
+     "title": [
+      "Director General of Curative Medicine"
+     ]
+    },
+    {
+     "name": "Dr. Ali Babiker Sayed Ahmed",
+     "title": [
+      "Undersecretary of Ministry of Health"
+     ]
+    }
+   ]
+  }
+ ]
+}

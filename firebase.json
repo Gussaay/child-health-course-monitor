@@ -4,6 +4,7 @@
     "indexes": "firestore.indexes.json"
   },
   "storage": {
+    "bucket": "imnci-courses-monitor.firebasestorage.app",
     "rules": "storage.rules"
   },
   "emulators": {
@@ -44,6 +45,35 @@
         "**/node_modules/**"
       ],
       "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(self), geolocation=(self), microphone=(), payment=(), usb=()"
+            },
+            {
+              "key": "Content-Security-Policy-Report-Only",
+              "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.googletagmanager.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+            }
+          ]
+        },
         {
           "source": "**/!(*.*)",
           "headers": [
@@ -236,6 +266,20 @@
           }
         },
         {
+          "source": "/public/library",
+          "function": {
+            "functionId": "libraryLinkPage",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/public/library/**",
+          "function": {
+            "functionId": "libraryLinkPage",
+            "region": "us-central1"
+          }
+        },
+        {
           "regex": "^/($|[^a].*|a($|[^s].*)|as($|[^s].*)|ass($|[^e].*)|asse($|[^t].*)|asset($|[^s].*)|assets($|[^/].*))$",
           "destination": "/index.html"
         }
@@ -253,6 +297,35 @@
         "latest-*/*.zip"
       ],
       "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(self), geolocation=(self), microphone=(), payment=(), usb=()"
+            },
+            {
+              "key": "Content-Security-Policy-Report-Only",
+              "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.googletagmanager.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+            }
+          ]
+        },
         {
           "source": "**/!(*.*)",
           "headers": [
@@ -426,6 +499,20 @@
           }
         },
         {
+          "source": "/public/library",
+          "function": {
+            "functionId": "libraryLinkPage",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/public/library/**",
+          "function": {
+            "functionId": "libraryLinkPage",
+            "region": "us-central1"
+          }
+        },
+        {
           "regex": "^/($|[^a].*|a($|[^s].*)|as($|[^s].*)|ass($|[^e].*)|asse($|[^t].*)|asset($|[^s].*)|assets($|[^/].*))$",
           "destination": "/ch.html"
         }
@@ -443,6 +530,35 @@
         "latest-*/*.zip"
       ],
       "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(self), geolocation=(self), microphone=(), payment=(), usb=()"
+            },
+            {
+              "key": "Content-Security-Policy-Report-Only",
+              "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.googletagmanager.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+            }
+          ]
+        },
         {
           "source": "**/!(*.*)",
           "headers": [
@@ -603,6 +719,20 @@
           "source": "/learn/**",
           "function": {
             "functionId": "courseLinkPage",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/public/library",
+          "function": {
+            "functionId": "libraryLinkPage",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/public/library/**",
+          "function": {
+            "functionId": "libraryLinkPage",
             "region": "us-central1"
           }
         },

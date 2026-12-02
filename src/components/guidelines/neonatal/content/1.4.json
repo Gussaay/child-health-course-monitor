@@ -1,0 +1,1327 @@
+{
+ "id": "1.4",
+ "title": "1.4 Kangaroo Mother Care in Neonatal Care Units and Postnatal Ward",
+ "pages": [
+  35,
+  48
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 35,
+   "text": "1.4 Kangaroo Mother Care in Neonatal Care Units and Postnatal Ward",
+   "id": "1.4-1"
+  },
+  {
+   "type": "h4",
+   "page": 35,
+   "text": "Key Points",
+   "id": "1.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 35,
+   "items": [
+    {
+     "text": "KMC is a comprehensive care package that minimizes separation between mother and baby, involving prolonged skin-to-skin contact and exclusive breast milk feeding, with close monitoring after discharge from a health facility.",
+     "style": "disc"
+    },
+    {
+     "text": "KMC should be initiated as soon as possible after birth for all preterm and low-birth-weight (LBW) newborns, regardless of weight or gestational age.",
+     "style": "disc"
+    },
+    {
+     "text": "The goal is continuous KMC (as close to 24 hours as possible, minimum 8 hours daily) with zero mother-baby separation.",
+     "style": "disc"
+    },
+    {
+     "text": "KMC provides immediate and long-term benefits for newborns, mothers, families, and the health system, including improved survival, neurodevelopment, breastfeeding outcomes, and reduced hospital stay.",
+     "style": "disc"
+    },
+    {
+     "text": "KMC is safe for both stable and unstable babies, can be practiced everywhere (labor room, NICU, postnatal ward, and home), and requires no additional staff.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfer of babies should ideally occur in the skin-to-skin position, and discharge criteria focus on feeding competence and maternal readiness rather than weight alone.",
+     "style": "disc"
+    },
+    {
+     "text": "KMC is equally important for late preterm infants (34–36+6 weeks), who are often cared for in postnatal wards and may not receive adequate skin-to-skin support.",
+     "style": "disc"
+    },
+    {
+     "text": "**Note:** The feeding guidance in this section should be read in conjunction with the comprehensive guidelines for preterm and LBW newborn feeding, fluid and electrolyte management provided in Chapter 4 (Fluids, Electrolytes, and Nutrition) of this guidelines",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 35,
+   "text": "1.4.1 Definition of Kangaroo Mother Care",
+   "id": "1.4-4"
+  },
+  {
+   "type": "ul",
+   "page": 35,
+   "items": [
+    {
+     "text": "**Kangaroo Mother Care (KMC) is defined as:** The care of preterm and low-birth-weight newborns in prolonged skin-to-skin contact (as close to 24 hours a day as possible, with a minimum of 8 hours a day), initiated as soon as possible after birth, with support for exclusive breast milk feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "An additional feature of KMC initiated in health facilities is timely discharge from the neonatal intensive or special care unit to a lower level of care within the facility or at home, with continued skin-to-skin contact and close monitoring.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-5"
+  },
+  {
+   "type": "ul",
+   "page": 36,
+   "items": [
+    {
+     "text": "KMC is a comprehensive care package that includes the mother-baby pair and their family, supported by healthcare workers, aimed at minimizing separation between mother and baby during hospitalization. It is not merely an intervention but a fundamental standard of care for all preterm and LBW newborns.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-6"
+  },
+  {
+   "type": "h3",
+   "page": 36,
+   "text": "1.4.2 Benefits of KMC",
+   "id": "1.4-7"
+  },
+  {
+   "type": "p",
+   "page": 36,
+   "text": "KMC is a highly effective, evidence-based intervention that improves survival, health, breastfeeding, and bonding outcomes for preterm and low-birth-weight (LBW) newborns. It benefits not only infants but also mothers, families, communities, and health systems. Supported by strong evidence from randomized controlled trials and systematic reviews, KMC is one of the most cost-effective strategies in neonatal care, especially in low-resource settings.",
+   "id": "1.4-8"
+  },
+  {
+   "type": "h4",
+   "page": 36,
+   "text": "Key Evidence Highlights:",
+   "id": "1.4-9"
+  },
+  {
+   "type": "ul",
+   "page": 36,
+   "items": [
+    {
+     "text": "Immediate KMC significantly reduces neonatal mortality, particularly within the first 72 hours of life.",
+     "style": "disc"
+    },
+    {
+     "text": "KMC reduces the incidence of severe infections, including sepsis and necrotizing enterocolitis (NEC).",
+     "style": "disc"
+    },
+    {
+     "text": "KMC improves thermoregulation, reduces hypoglycemia, and stabilizes vital signs.",
+     "style": "disc"
+    },
+    {
+     "text": "Long-term benefits include improved neurodevelopmental outcomes, better academic performance, and reduced behavioral disorders.",
+     "style": "disc"
+    },
+    {
+     "text": "Mothers practicing KMC experience less anxiety, reduced postpartum depression, and improved breastfeeding success.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-10"
+  },
+  {
+   "type": "h4",
+   "page": 37,
+   "text": "Benefits of Kangaroo Mother Care:",
+   "id": "1.4-11"
+  },
+  {
+   "type": "table",
+   "page": 37,
+   "header": [
+    [
+     "**Category**"
+    ],
+    [
+     "**Benefits**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Immediate benefits for newborns**"
+     ],
+     [
+      "• Better chance of survival.",
+      "• Better immunity.",
+      "• Decreased incidence of severe infections or sepsis (including NEC).",
+      "• More stable vital signs because of improved overall physiological regulation.",
+      "• Improved thermoregulation (less hypothermia).",
+      "• Fewer episodes of hypoglycemia.",
+      "• Earlier initiation of breastfeeding, better feeding and increased duration of exclusive breastfeeding.",
+      "• Better growth and weight gain.",
+      "• Decreased length of hospital stay;",
+      "• Protection from pain and decreased pain with procedures.",
+      "• Less crying and decreased stress (lower cortisol levels).",
+      "• Improved somatosensory system maturation (better sleep cycles).",
+      "• Optimal developmentally supportive care (neuroprotective)."
+     ]
+    ],
+    [
+     [
+      "**Longer-term benefits for newborns**"
+     ],
+     [
+      "• Better long-term neurodevelopmental outcomes with improved brain development and function (e.g. intelligence, attention, memory, coordination).",
+      "• Improved academic performance.",
+      "• Reduced school absenteeism, hyperactivity, aggressiveness and externalization disorders.",
+      "• Likely to be more protective and nurturing as parents.",
+      "• Likely to receive higher hourly wages."
+     ]
+    ],
+    [
+     [
+      "**Benefits for mothers**"
+     ],
+     [
+      "• Facilitates respectful maternity and newborn care, with the mother gaining greater confidence and competence as primary caregiver.",
+      "• More sensitivity to the infant's signals and early social behavior.",
+      "• Promotes mother-newborn bonding and attachment.",
+      "• Decreased maternal anxiety and postpartum depression.",
+      "• Lactation: better breast milk supply and longer breastfeeding duration."
+     ]
+    ],
+    [
+     [
+      "**Benefits for parents and the family**"
+     ],
+     [
+      "• Promotes meaningful participation of parents and family members as part of quality care for small and/or sick newborns.",
+      "• Enhanced mental health and well-being, and less anxiety in parents and other family members – increased confidence as caregivers.",
+      "• Increased bonding and attachment of fathers and other family members with their newborn.",
+      "• Cost savings: fewer readmissions of newborns to a hospital because of the better health outcomes of the babies."
+     ]
+    ],
+    [
+     [
+      "**Health system workforce and health facilities**"
+     ],
+     [
+      "• Enhanced job satisfaction and empowerment of the health workforce improve staff morale.",
+      "• Reduced health-care expenditure (fewer equipment, shorter hospital stays, and fewer readmissions).",
+      "• Promotes sustainable development."
+     ]
+    ]
+   ],
+   "id": "1.4-12"
+  },
+  {
+   "type": "h3",
+   "page": 38,
+   "text": "1.4.3 Where to Provide KMC",
+   "id": "1.4-13"
+  },
+  {
+   "type": "p",
+   "page": 38,
+   "text": "KMC should be practiced everywhere where newborns receive care:",
+   "id": "1.4-14"
+  },
+  {
+   "type": "ul",
+   "page": 38,
+   "items": [
+    {
+     "text": "**Labor room:** Initiate immediately after birth.",
+     "style": "disc"
+    },
+    {
+     "text": "**Postnatal ward:** Continue KMC as the standard of care.",
+     "style": "disc"
+    },
+    {
+     "text": "**Newborn care unit and NICU:** Mothers should have a bed at the baby's bedside to enable continuous KMC.",
+     "style": "disc"
+    },
+    {
+     "text": "**Home:** After discharge, KMC continues until at least 40 weeks corrected gestational age or until the baby reaches 2.5–3 kg.",
+     "style": "disc"
+    },
+    {
+     "text": "**No additional staff is required** to implement KMC, as the mother or caregiver provides the care with support from healthcare workers.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-15"
+  },
+  {
+   "type": "p",
+   "page": 38,
+   "text": "**In humanitarian and conflict settings,** KMC is particularly valuable as it requires no sophisticated equipment, can be practiced in temporary shelters, and empowers families to provide life-saving care even when health facilities are disrupted.",
+   "id": "1.4-16"
+  },
+  {
+   "type": "h3",
+   "page": 38,
+   "text": "1.4.4 When to Provide KMC",
+   "id": "1.4-17"
+  },
+  {
+   "type": "p",
+   "page": 38,
+   "text": "KMC should be initiated as soon as possible after birth for **all** preterm or LBW newborns. Weight is **not** a barrier to initiation. KMC is recommended for 8–24 hours per day (as many hours as possible).",
+   "id": "1.4-18"
+  },
+  {
+   "type": "h4",
+   "page": 38,
+   "text": "Immediate KMC",
+   "id": "1.4-19"
+  },
+  {
+   "type": "ul",
+   "page": 38,
+   "items": [
+    {
+     "text": "Place the baby skin-to-skin immediately after birth, unless:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "The baby is hemodynamically unstable or unable to breathe.",
+       "style": "circle"
+      },
+      {
+       "text": "The mother is critically ill, and no substitute caregiver is available.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Attempt direct feeding at the breast within the first hour.",
+     "style": "disc"
+    },
+    {
+     "text": "If unsuccessful, provide expressed colostrum within the first hour of birth.",
+     "style": "disc"
+    },
+    {
+     "text": "**Delay weighing and measuring** the newborn for 60–90 minutes after birth to allow uninterrupted skin-to-skin contact.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-20"
+  },
+  {
+   "type": "h4",
+   "page": 38,
+   "text": "Continuous KMC",
+   "id": "1.4-21"
+  },
+  {
+   "type": "ul",
+   "page": 38,
+   "items": [
+    {
+     "text": "Continuation of immediate KMC for both stable and unstable babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide skin-to-skin care for **at least 18 hours per day** with **zero separation** between mother and baby.",
+     "style": "disc"
+    },
+    {
+     "text": "For stable babies ≥32 weeks, continue KMC in a step-down low-care ward where the mother and baby stay together, with the baby in the KMC position.",
+     "style": "disc"
+    },
+    {
+     "text": "The baby should be on enteral and oral feeds (direct breastfeeding with supplementary expressed breast milk via cup and/or gastric tube).",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-22"
+  },
+  {
+   "type": "h4",
+   "page": 39,
+   "text": "Intermittent KMC",
+   "id": "1.4-23"
+  },
+  {
+   "type": "ul",
+   "page": 39,
+   "items": [
+    {
+     "text": "Practice intermittent KMC when immediate continuous KMC is not possible in the NICU or newborn care unit.",
+     "style": "disc"
+    },
+    {
+     "text": "The mother or other caregiver should provide skin-to-skin contact sessions of **at least 65–70 minutes** or longer, as many times as possible each day.",
+     "style": "disc"
+    },
+    {
+     "text": "Skin-to-skin contact sessions should coincide with feeding times, with the baby in the skin-to-skin position when receiving gastric tube feeding.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-24"
+  },
+  {
+   "type": "h3",
+   "page": 39,
+   "text": "1.4.5 Equipment and Supplies",
+   "id": "1.4-25"
+  },
+  {
+   "type": "p",
+   "page": 39,
+   "text": "Use available, affordable equipment and supplies to help mothers stay more comfortable during KMC.",
+   "id": "1.4-26"
+  },
+  {
+   "type": "table",
+   "page": 39,
+   "header": [
+    [
+     "**Item**"
+    ],
+    [
+     "**Recommendation**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Beds**"
+     ],
+     [
+      "• Comfortable bed for each mother if a continuous KMC space is available.",
+      "• An adjustable bed is not necessary – two pillows allow a semi-recumbent position."
+     ]
+    ],
+    [
+     [
+      "**Chairs**"
+     ],
+     [
+      "• Comfortable chairs with armrests facilitate good posture during breastfeeding.",
+      "• A chair next to the mother's bed is desirable.",
+      "• Chairs should have wipeable fabric for infection control."
+     ]
+    ],
+    [
+     [
+      "**Privacy**"
+     ],
+     [
+      "• Foldable mobile medical privacy screens with solid or washable surfaces are practical.",
+      "• Traditional curtains may have infection prevention challenges."
+     ]
+    ],
+    [
+     [
+      "**Wraps**"
+     ],
+     [
+      "• Special wraps to tie babies in the KMC position are useful but not essential; local cloths, big towels and draw sheets can also be used.",
+      "• If a special wrap is used, the ideal is for the mother to take it home to continue with KMC. If not, counsel her on how to use what is locally available."
+     ]
+    ],
+    [
+     [
+      "**Feeding supplies**"
+     ],
+     [
+      "• Feeding tubes, syringes, and feeding cups."
+     ]
+    ],
+    [
+     [
+      "**Monitoring equipment**"
+     ],
+     [
+      "• Thermometer and baby weighing scales, pulse oximeter"
+     ]
+    ],
+    [
+     [
+      "**Resuscitation equipment**"
+     ],
+     [
+      "• Basic resuscitation equipment and oxygen where possible."
+     ]
+    ],
+    [
+     [
+      "**Medications**"
+     ],
+     [
+      "• Drugs for preventing and treating frequent problems of preterm newborns may be added according to local protocols."
+     ]
+    ]
+   ],
+   "id": "1.4-27"
+  },
+  {
+   "type": "h3",
+   "page": 40,
+   "text": "1.4.6 How to Practice KMC",
+   "id": "1.4-28"
+  },
+  {
+   "type": "h4",
+   "page": 40,
+   "text": "Skin-to-Skin Positioning",
+   "id": "1.4-29"
+  },
+  {
+   "type": "table",
+   "page": 40,
+   "header": [
+    [
+     "Step"
+    ],
+    [
+     "Action"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1"
+     ],
+     [
+      "Transfer the baby, well supported in two hands, from the cot. Place the baby in the fetal position (flexed arms and hips with slight hip abduction) on the mother's or caregiver's bare chest in an upright position."
+     ]
+    ],
+    [
+     [
+      "2"
+     ],
+     [
+      "Baby should only wear a hat and a nappy."
+     ]
+    ],
+    [
+     [
+      "3"
+     ],
+     [
+      "Turn the baby's head to one side in a 'sniffing' position to keep the airway open."
+     ]
+    ],
+    [
+     [
+      "4"
+     ],
+     [
+      "Secure the baby to the mother's or caregiver's chest with a cloth or wrap."
+     ]
+    ],
+    [
+     [
+      "5"
+     ],
+     [
+      "The baby's head (at ear level) should be secured to prevent neck hyperextension or flexion and avoid obstructive apnea."
+     ]
+    ],
+    [
+     [
+      "6"
+     ],
+     [
+      "The baby's stomach (diaphragm) must be able to move freely to enable unrestricted breathing."
+     ]
+    ],
+    [
+     [
+      "7"
+     ],
+     [
+      "Baby and parent may be covered with a shirt or blanket."
+     ]
+    ],
+    [
+     [
+      "8"
+     ],
+     [
+      "The parent may sit upright, walk around, or lie down as long as the baby is securely fastened."
+     ]
+    ]
+   ],
+   "id": "1.4-30"
+  },
+  {
+   "type": "h4",
+   "page": 40,
+   "text": "Monitoring During KMC",
+   "id": "1.4-31"
+  },
+  {
+   "type": "p",
+   "page": 40,
+   "text": "Monitoring should take place 4- or 6-hourly in unstable and high-risk infants and 6- or 12-hourly in stable infants in a low-care step-down ward. Parameters to monitor include temperature, pulse, respiratory rate, respiratory movements, oxygen saturation, skin color, muscle tone, urine output (typically 6 to 7 wet nappies per day), and passing of stools.",
+   "id": "1.4-32"
+  },
+  {
+   "type": "h4",
+   "page": 40,
+   "text": "Danger Signs to Report Immediately",
+   "id": "1.4-33"
+  },
+  {
+   "type": "p",
+   "page": 40,
+   "text": "The mother or caregiver should be taught to recognize and immediately report the following danger signs to healthcare staff:",
+   "id": "1.4-34"
+  },
+  {
+   "type": "ul",
+   "page": 40,
+   "items": [
+    {
+     "text": "**Apnea:** Stopping breathing for more than 20 seconds or gasping for breath, or any episode requiring stimulation to resume breathing.",
+     "style": "disc"
+    },
+    {
+     "text": "**Temperature instability:** For hypothermia, the baby’s extremity (foot) is cold compared to the abdomen by touch (cold stress) or the whole body is cold when touched (hypothermia). For fever, the baby’s body feels hot when touched. (The definition of hypothermia is a body temperature below 36.5°C, or for fever, a body temperature above 37.5°C.)",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-35"
+  },
+  {
+   "type": "ul",
+   "page": 41,
+   "items": [
+    {
+     "text": "**Lethargy or floppiness:** Baby is difficult to wake, appears excessively sleepy, or feels limp.",
+     "style": "disc"
+    },
+    {
+     "text": "**Convulsions:** Jerking movements, stiffening, or unusual eye movements not present during normal awake periods.",
+     "style": "disc"
+    },
+    {
+     "text": "**Poor feeding:** Baby refuses to feed, or there are signs that the baby is unable to coordinate suckle-swallow-breathe, which may include the following signs during a feeding session:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Breathing changes: Fast breathing, flaring nostrils, or noisy, grunting breaths.",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "Feeding distress: Frequent coughing, choking, or gagging.",
+       "style": "num",
+       "num": "2."
+      },
+      {
+       "text": "Milk leakage or spilling: Milk pooling in the mouth or leaking from the mouth.",
+       "style": "num",
+       "num": "3."
+      },
+      {
+       "text": "Exhaustion: Falling asleep very quickly or taking an unusually long time to finish a feed.",
+       "style": "num",
+       "num": "4."
+      },
+      {
+       "text": "Agitation: Arching the back or pulling away frequently from the breast or cup.",
+       "style": "num",
+       "num": "5."
+      }
+     ]
+    },
+    {
+     "text": "**Diarrhea and/or vomiting:** Distinguish between posseting (bringing up a wind with milk) and vomiting, which is a danger sign.",
+     "style": "disc"
+    },
+    {
+     "text": "**Redness, swelling and pussy discharge from the eyes, umbilical cord or skin**.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-36"
+  },
+  {
+   "type": "p",
+   "page": 41,
+   "text": "**Note:** If any danger sign is observed, the mother should immediately call for medical assistance while keeping the baby in the skin-to-skin position, unless the baby requires emergency resuscitation.",
+   "id": "1.4-37"
+  },
+  {
+   "type": "h3",
+   "page": 41,
+   "text": "1.4.7 A Mother's Responsibilities during KMC",
+   "id": "1.4-38"
+  },
+  {
+   "type": "p",
+   "page": 41,
+   "text": "The mother should be taught about what will be expected of her regarding the care of her baby.",
+   "id": "1.4-39"
+  },
+  {
+   "type": "ul",
+   "page": 41,
+   "items": [
+    {
+     "text": "Keep the baby in the KMC position as much as possible or swaddled when not in the KMC position.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure the baby's head and neck remain in the correct position (unobstructed airway) when secured in the KMC position.",
+     "style": "disc"
+    },
+    {
+     "text": "Check that breathing is regular and the baby’s color remains normal.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain temperature by practicing KMC consistently.",
+     "style": "disc"
+    },
+    {
+     "text": "Check that the baby is alert with a normal tone when awake.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure baby is fed every three hours (breast, cup and/or tube) and completes the full volume of prescribed feeds.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-40"
+  },
+  {
+   "type": "ul",
+   "page": 42,
+   "items": [
+    {
+     "text": "Ensure umbilical cord care is done, the nappy changed and the baby topped and tailed when instructed.",
+     "style": "disc"
+    },
+    {
+     "text": "Observe the baby for signs of stress and apply calming hand hugs when necessary.",
+     "style": "disc"
+    },
+    {
+     "text": "Observe the baby for any danger signs.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-41"
+  },
+  {
+   "type": "p",
+   "page": 42,
+   "text": "**Note:** If any deviation from the above occurs, or if the baby becomes unstable, seek medical help immediately.",
+   "id": "1.4-42"
+  },
+  {
+   "type": "h4",
+   "page": 42,
+   "text": "Feeding and Growth",
+   "id": "1.4-43"
+  },
+  {
+   "type": "table",
+   "page": 42,
+   "header": [
+    [
+     "Action"
+    ],
+    [
+     "Details"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Feeding session"
+     ],
+     [
+      "A feeding session may include direct breastfeeding, cup feeding and tube feeding or a combination of two or three of these,"
+     ]
+    ],
+    [
+     [
+      "Feeding frequency"
+     ],
+     [
+      "3-hourly × 8 feeds in 24 hours."
+     ]
+    ],
+    [
+     [
+      "Non-nutritive suckling"
+     ],
+     [
+      "Prepare for a feeding session on the breast by letting a swaddled baby suckle on the mother’s clean little finger before placing the baby on the breast."
+     ]
+    ],
+    [
+     [
+      "Direct breastfeeding"
+     ],
+     [
+      "Always start a feeding session by feeding directly at the breast."
+     ]
+    ],
+    [
+     [
+      "Supplementary feeding"
+     ],
+     [
+      "Provide expressed breast milk via cup and/or tube."
+     ]
+    ],
+    [
+     [
+      "Cup feeding"
+     ],
+     [
+      "When the baby is able to suckle on the breast for a few minutes and shows no signs of suckle-swallow-breath incoordination, introduce cup feeding after each breastfeed.",
+      "Perform cup-feeding with the baby swaddled and held in the cradle-hold breastfeeding position."
+     ]
+    ],
+    [
+     [
+      "Tube feeding"
+     ],
+     [
+      "Always tube feed the baby upright in the KMC position.",
+      "Always end the feeding session with tube feeding if the prescribed expressed breast milk volume cannot be finished with cup feeding only."
+     ]
+    ],
+    [
+     [
+      "Transitioning from tube to cup"
+     ],
+     [
+      "Slowly decrease the tube milk volume and increase the cup milk volume until the baby can finish the full cup volume; only then remove the tube."
+     ]
+    ],
+    [
+     [
+      "Weight monitoring"
+     ],
+     [
+      "Monitor daily and plot on a growth chart."
+     ]
+    ],
+    [
+     [
+      "Weight loss >10%"
+     ],
+     [
+      "Baby must receive supplementary expressed breast milk via cup and/or tube."
+     ]
+    ],
+    [
+     [
+      "Supplementary feeding volume"
+     ],
+     [
+      "Calculate 40–100% of a single feed volume, depending on the baby's ability to suckle and gestational age."
+     ]
+    ]
+   ],
+   "id": "1.4-44"
+  },
+  {
+   "type": "p",
+   "page": 43,
+   "text": "**Note (cup feeding technique):** Cup feeding should be performed with the baby in an upright or semi-upright position. The cup is held to the baby's lower lip, allowing the baby to lap the milk with the tongue. Do not pour milk into the baby's mouth.",
+   "id": "1.4-45"
+  },
+  {
+   "type": "h4",
+   "page": 43,
+   "text": "Coaching Mothers and Parents",
+   "id": "1.4-46"
+  },
+  {
+   "type": "table",
+   "page": 43,
+   "header": [
+    [
+     "Area"
+    ],
+    [
+     "Content"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Counselling"
+     ],
+     [
+      "KMC benefits, correct handwashing procedure."
+     ]
+    ],
+    [
+     [
+      "Teaching"
+     ],
+     [
+      "Correct positioning; identifying stress signs; monitoring vital signs; identifying danger signs."
+     ]
+    ],
+    [
+     [
+      "Skill coaching"
+     ],
+     [
+      "Handling and calming the baby; non-nutritive suckling; breast-, cup-, and tube-feeding; changing nappy; cord care; top-and-tail washing of the baby; CPR for apnea or sudden collapse."
+     ]
+    ]
+   ],
+   "id": "1.4-47"
+  },
+  {
+   "type": "p",
+   "page": 43,
+   "text": "**Note:** Fathers and other family members should be encouraged to provide skin-to-skin care when the mother is resting or unavailable, as this promotes bonding and shares the caregiving responsibility.",
+   "id": "1.4-48"
+  },
+  {
+   "type": "h3",
+   "page": 43,
+   "text": "1.4.8 KMC Transfer",
+   "id": "1.4-49"
+  },
+  {
+   "type": "h4",
+   "page": 43,
+   "text": "Transfers in the Skin-to-Skin Position",
+   "id": "1.4-50"
+  },
+  {
+   "type": "ul",
+   "page": 43,
+   "items": [
+    {
+     "text": "Transfer to a higher level of care in the skin-to-skin position whenever possible.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfer from the labor ward to the newborn care unit or NICU.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfer from the NICU or newborn care unit to a lower level of care (intra-hospital or inter-hospital).",
+     "style": "disc"
+    },
+    {
+     "text": "A baby born at home should be transferred in the skin-to-skin position to a health facility.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-51"
+  },
+  {
+   "type": "h4",
+   "page": 43,
+   "text": "Criteria for Down-Referral Transfer",
+   "id": "1.4-52"
+  },
+  {
+   "type": "table",
+   "page": 43,
+   "header": [
+    [
+     "Destination"
+    ],
+    [
+     "Criteria"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Rural, locality, or secondary general hospital with KMC-trained staff"
+     ],
+     [
+      "Gestational age: ≥32 weeks.",
+      "Feeding: Baby is on enteral (gastric tube) and oral feeds (breast and cup); mother is healthy and skilled in feeding."
+     ]
+    ],
+    [
+     [
+      "Primary Health Care (PHC) unit with KMC-trained staff"
+     ],
+     [
+      "Gestational age: ≥35 weeks.",
+      "Feeding: Baby on oral feeds (breast and cup); mother is healthy and skilled in feeding."
+     ]
+    ]
+   ],
+   "id": "1.4-53"
+  },
+  {
+   "type": "h4",
+   "page": 44,
+   "text": "Intra-Hospital Transfer",
+   "id": "1.4-54"
+  },
+  {
+   "type": "ul",
+   "page": 44,
+   "items": [
+    {
+     "text": "Baby is secured in the skin-to-skin position; mother may walk or be transferred with a wheelchair, or another caregiver could carry the baby skin-to-skin.",
+     "style": "disc"
+    },
+    {
+     "text": "Mother and baby are accompanied by a healthcare worker.",
+     "style": "disc"
+    },
+    {
+     "text": "A summary of the mother's and baby's health history should be available.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-55"
+  },
+  {
+   "type": "h4",
+   "page": 44,
+   "text": "Inter-Hospital Transfer",
+   "id": "1.4-56"
+  },
+  {
+   "type": "ul",
+   "page": 44,
+   "items": [
+    {
+     "text": "Baby is transferred secured skin-to-skin to the mother or other caregiver in an ambulance or ordinary motor vehicle.",
+     "style": "disc"
+    },
+    {
+     "text": "A healthcare worker accompanies the mother and baby.",
+     "style": "disc"
+    },
+    {
+     "text": "A summary of the mother's and baby's health history and follow-up arrangements should be available.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-57"
+  },
+  {
+   "type": "h3",
+   "page": 44,
+   "text": "1.4.9 Preparing for KMC Discharge",
+   "id": "1.4-58"
+  },
+  {
+   "type": "h4",
+   "page": 44,
+   "text": "Discharge Criteria",
+   "id": "1.4-59"
+  },
+  {
+   "type": "p",
+   "page": 44,
+   "text": "Babies who have been receiving **continuous** KMC can be discharged if the following criteria are met:",
+   "id": "1.4-60"
+  },
+  {
+   "type": "table",
+   "page": 44,
+   "header": [
+    [
+     "**Category**"
+    ],
+    [
+     "**Criteria**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "All small babies"
+     ],
+     [
+      "Able to breastfeed directly and finish all expressed breast milk given by cup.",
+      "Normal vital signs and no danger signs.",
+      "**Note:** Almost all small newborns need supplementary cup feeds with expressed breast milk until weight reaches 3 kg."
+     ]
+    ],
+    [
+     [
+      "Babies ≤1.8 kg"
+     ],
+     [
+      "Regained birthweight or reached 1.8 kg.",
+      ">34 weeks of gestational age.",
+      "Consistent weight gain for ≥3 days (average 20g/day).",
+      "Off gastric tube and doing well on breast and cup feeds."
+     ]
+    ],
+    [
+     [
+      "Babies >1.8 kg"
+     ],
+     [
+      "Late preterm (34 to <37 weeks) must be observed for ≥72 hours to establish feeding and KMC skills.",
+      "Weight loss <10% of birthweight. (If >10%, introduce cup feeding and keep baby in hospital until weight loss <10% or birthweight regained.)"
+     ]
+    ],
+    [
+     [
+      "Mother"
+     ],
+     [
+      "Practices KMC consistently; has good breast milk supply; skilled in direct breast- and cup-feeding; handles baby safely; recognizes stress signs; knows how to calm the baby; comfortable as primary caregiver; educated on danger signs and CPR."
+     ]
+    ]
+   ],
+   "id": "1.4-61"
+  },
+  {
+   "type": "p",
+   "page": 45,
+   "text": "**Note:** The discharge criteria must be confirmed by the attending doctors, while nurses may assess readiness and schedule follow-up visits at 1 week, 2 weeks, 1 month, and then monthly until the baby reaches 3 kg or 40 weeks corrected gestational age, or earlier if any concerns arise.",
+   "id": "1.4-62"
+  },
+  {
+   "type": "h4",
+   "page": 45,
+   "text": "Arrangements before Discharge",
+   "id": "1.4-63"
+  },
+  {
+   "type": "ul",
+   "page": 45,
+   "items": [
+    {
+     "text": "If the mother is very young or inexperienced, identify a supporting family member.",
+     "style": "disc"
+    },
+    {
+     "text": "Baby should be immunized and be provided with an immunization document and date for next immunization.",
+     "style": "disc"
+    },
+    {
+     "text": "Follow-up visits should be arranged and communicated effectively.",
+     "style": "disc"
+    },
+    {
+     "text": "The mother should receive the following **in writing**:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Prescription for multivitamins and iron supplementation for the baby.",
+       "style": "circle"
+      },
+      {
+       "text": "Discharge date and weight on discharge documents or immunization card.",
+       "style": "circle"
+      },
+      {
+       "text": "Feeding instructions for home.",
+       "style": "circle"
+      },
+      {
+       "text": "Date and place of the first follow-up visit.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "1.4-64"
+  },
+  {
+   "type": "p",
+   "page": 45,
+   "text": "**Note:** Before the day of discharge, the discharge plan should be discussed with the mother and family, including the expectation that the baby will usually be cared for in the KMC position at home until at least 40 weeks of gestational age or attaining a weight of 2.5 to 3 kg, or according to the baby's needs and cues.",
+   "id": "1.4-65"
+  },
+  {
+   "type": "form",
+   "page": 46,
+   "form": "kmc-positioning-checklist",
+   "id": "1.4-66"
+  },
+  {
+   "type": "h4",
+   "page": 47,
+   "text": "References",
+   "id": "1.4-67"
+  },
+  {
+   "type": "ul",
+   "page": 47,
+   "items": [
+    {
+     "text": "World Health Organization. Kangaroo mother care: a clinical practice guide. Geneva: World Health Organization; 2025. Available from: https://www.who.int/publications/m/item/kangaroo-mother-care--a-clinical-practice-guide",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization. Parent counselling guide on kangaroo mother care (KMC). Geneva: World Health Organization; 2025. Available from: https://iris.who.int/server/api/core/bitstreams/8c0e3631-4292-46ba-bd21- 97a0fa4cc242/content",
+     "style": "disc"
+    },
+    {
+     "text": "Van Rooyen E (compiler). Feeding preterm and low-birthweight newborns: a one-stop resource document for developing country-specific implementation guidelines, protocols, standard operating procedures and job aids (version 1.2). UNICEF & University of Pretoria; October 2023. Available from: https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10-23.zp243054.pdf",
+     "style": "disc"
+    },
+    {
+     "text": "WHO Immediate KMC Study Group. Immediate \"Kangaroo Mother Care\" and survival of infants with low birth weight. The New England Journal of Medicine. 2021;384(21):2028-2038. doi: 10.1056/NEJMoa2026486",
+     "style": "disc"
+    },
+    {
+     "text": "Mazumder S, Taneja S, Dube B, et al. Effect of community-initiated kangaroo mother care on survival of infants with low birthweight: a randomised controlled trial. The Lancet. 2019;394(10210):1724-1736. doi: 10.1016/s0140- 6736(19)32223-8",
+     "style": "disc"
+    },
+    {
+     "text": "Sivanandan S, Sankar MJ. Kangaroo mother care for preterm or low birth weight infants: a systematic review and meta-analysis. BMJ Global Health. 2023;8(6):e010728. doi: 10.1136/bmjgh-2022-010728",
+     "style": "disc"
+    },
+    {
+     "text": "Tumukunde V, Medvedev MM, Tann CJ, et al. Effectiveness of kangaroo mother care before clinical stabilisation versus standard care among neonates at five hospitals in Uganda (OMWaNA): a parallel-group, individually randomised controlled trial and economic evaluation. Lancet. 2024;403(10443):2520-2532. doi: 10.1016/s0140-6736(24)00064-3",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-68"
+  },
+  {
+   "type": "ul",
+   "page": 48,
+   "items": [
+    {
+     "text": "Nyqvist K, Anderson C, Bergman N, et al. State of the art and recommendations: Kangaroo mother care: application in a high-tech environment. Acta Paediatrica. 2010;99:812-819. doi: 10.1111/j.1651-2227.2010.01794.x",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization. Kangaroo mother care: a transformative innovation in health care. Global position paper. Geneva: World Health Organization; 2023. Available from: https://apps.who.int/iris/rest/bitstreams/1501089/retrieve",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization. Kangaroo mother care: implementation strategy for scale-up adaptable to different country contexts. Geneva: World Health Organization; 2023. Available from: https://apps.who.int/iris/rest/bitstreams/1501085/retrieve",
+     "style": "disc"
+    }
+   ],
+   "id": "1.4-69"
+  }
+ ],
+ "charts": [],
+ "forms": [
+  {
+   "id": "kmc-positioning-checklist",
+   "section": "1.4",
+   "page": 46,
+   "kind": "checklist",
+   "title": "KMC positioning checklist",
+   "tag": "JOB AID F",
+   "brand": "رعاية الكنغر للأطفال حديثي الولادة",
+   "brandImage": "neonatal-guideline/kmc-brand.webp",
+   "columns": 2,
+   "items": [
+    {
+     "id": "chest",
+     "photo": "chest-to-chest",
+     "en": "Chest-to-chest with mother (naked and nappy)",
+     "ar": "ملامسة صدر الرضيع لصدر الأم (الرضيع عارٍ ما عدا الحفاض)"
+    },
+    {
+     "id": "mouth",
+     "photo": "mouth-nose-uncovered",
+     "en": "Mouth and nose not covered",
+     "ar": "الفم والأنف غير مغطّيين"
+    },
+    {
+     "id": "legs",
+     "photo": "legs-hips-flexed",
+     "en": "Legs and hips flexed (foetal position)",
+     "ar": "الساقان والوركان مثنيان (وضعية الجنين)"
+    },
+    {
+     "id": "head",
+     "photo": "head-turned",
+     "en": "Head turned to left or right side",
+     "ar": "الرأس مائل إلى الجانب الأيسر أو الأيمن"
+    },
+    {
+     "id": "face",
+     "photo": "face-seen",
+     "en": "Face should be seen by mother",
+     "ar": "يجب أن ترى الأم وجه طفلها"
+    },
+    {
+     "id": "neck",
+     "photo": "neck-straight",
+     "en": "Neck straight, not bent forward in flexion",
+     "ar": "الرقبة مستقيمة، غير منحنية إلى الأمام"
+    },
+    {
+     "id": "sniffing",
+     "photo": "head-sniffing",
+     "en": "Head in ‘sniffing’ position",
+     "ar": "الرأس في وضعية \"الشم\" (إمالة الرأس قليلاً إلى الخلف لفتح مجرى الهواء)"
+    },
+    {
+     "id": "hands",
+     "photo": "hands-flexed",
+     "en": "Hands flexed upwards next to face",
+     "ar": "اليدان مثنيتان إلى الأعلى بجانب الوجه"
+    },
+    {
+     "id": "hanging",
+     "photo": "legs-not-hanging",
+     "wrong": true,
+     "en": "Legs not hanging out below the binder/wrap",
+     "ar": "يجب أن لا تتدلى ساقا الطفل أسفل الرباط/اللفافة"
+    },
+    {
+     "id": "back",
+     "photo": "back-covered",
+     "en": "Back of baby covered with another blanket",
+     "ar": "يُغطّى ظهر الطفل ببطانية أخرى"
+    },
+    {
+     "id": "binder-ear",
+     "photo": "binder-top-ear",
+     "en": "Top of the binder is at the baby’s ear",
+     "ar": "يجب أن يكون أعلى الرباط عند مستوى أذن الطفل"
+    },
+    {
+     "id": "cap",
+     "photo": "cap-on",
+     "en": "Baby has cap / hat on, especially in wintertime",
+     "ar": "الطفل يرتدي قبعة، خاصة في فصل الشتاء"
+    },
+    {
+     "id": "binder-loose",
+     "photo": "binder-loose-abdomen",
+     "en": "Binder loose across abdomen – baby must have freedom to breathe",
+     "ar": "يكون الرباط مرتخياً عند البطن – يجب أن يتمكّن الطفل من التنفّس بحرية"
+    },
+    {
+     "id": "socks",
+     "photo": "socks-on-hands",
+     "en": "Rather place socks on hands like mittens to keep hands warm",
+     "ar": "من الأفضل وضع جوارب على اليدين مثل القفازات لإبقاء اليدين دافئتين"
+    },
+    {
+     "id": "binder-tight",
+     "photo": "binder-tight-head",
+     "en": "Binder tight across head and shoulders",
+     "ar": "يكون الرباط مشدوداً عند الرأس والكتفين"
+    }
+   ],
+   "logosImage": "neonatal-guideline/kmc-logos.webp",
+   "logos": "وزارة الصحة الاتحادية · CH البرنامج القومي لصحة الطفل · unicef for every child"
+  }
+ ],
+ "signatures": []
+}

@@ -1473,7 +1473,7 @@
       "human_resources": "Facilitators, teams and partners",
       "facilities": "Facilities and service coverage",
       "mentorship": "Mentorship visits and skills",
-      "imci": "Assess and classify a sick child",
+      "imci": "Interactive protocols, decision support and forms",
       "projects": "Track project tasks",
       "meetings": "Meetings and attendance",
       "planning": "The annual master plan",
@@ -1486,7 +1486,9 @@
       "about": "The programme team",
       "survey": "Field surveys and mapping",
       "online_courses_manage": "Courses, enrolment, groups and progress",
-      "protocol_manager": "Protocols, facilitator guides and online courses by service"
+      "protocol_manager": "Protocols, facilitator guides and online courses by service",
+      "mentorship_dashboard": "Mentorship results at a glance",
+      "library": "Training, guidelines, protocols and SOPs"
     },
     "welcome": "Welcome",
     "subtitle": "Select a module to get started",
@@ -1497,7 +1499,7 @@
       "human_resources": "Human Resources",
       "facilities": "Child Health Services",
       "mentorship": "Skills Mentorship",
-      "imci": "IMNCI Protocol",
+      "imci": "Protocols and Guidelines",
       "projects": "Project Tracker",
       "planning": "Master Plan",
       "supply": "Supply Management",
@@ -1518,7 +1520,9 @@
       "monitoring": "Monitoring",
       "survey": "Surveys",
       "online_courses_manage": "Course Manager",
-      "protocol_manager": "Protocol & Course Management"
+      "protocol_manager": "Protocol & Course Management",
+      "mentorship_dashboard": "Mentorship Dashboard",
+      "library": "Child Health Library"
     }
   },
   "auth": {
@@ -5009,7 +5013,9 @@
       "bulk_upload": "Bulk Upload",
       "assign_projects_title": "Give each past visit the project that covered its facility on the visit date",
       "assigning_projects": "Assigning projects…",
-      "assign_projects": "Assign projects to past visits ({{count}})"
+      "assign_projects": "Assign projects to past visits ({{count}})",
+      "back_to_list": "Back to the mentorship list",
+      "back_to_main_page": "Back to the main page"
     },
     "mentor_info": {
       "title": "Mentor Information"
@@ -5122,7 +5128,8 @@
     "record_view": {
       "title": "Viewing Individual Record",
       "not_found_or_loading": "Record not found or loading...",
-      "open_in_popup": "The record details are open in the popup window."
+      "open_in_popup": "The record details are open in the popup window.",
+      "sign_in": "Individual health worker and facility records are not shared on the public link. Sign in to the app to open this record."
     },
     "migration": {
       "title": "Backfill Facility Data (Super User)"
@@ -5139,6 +5146,10 @@
       "IPC": "Infection Prevention and Control in Neonatal Units (IPC)",
       "IMNCI_MOTHERS": "Mother's Knowledge & Satisfaction Survey (IMNCI)",
       "EENC_MOTHERS": "Mother's Survey (EENC)"
+    },
+    "public": {
+      "load_failed": "The dashboard data could not be loaded. Check the connection and refresh the page.",
+      "preparing": "Preparing the dashboard… this can take up to a minute the first time. It opens at once on your next visit."
     }
   },
   "monitoring_page": {
@@ -7747,6 +7758,15 @@
       "lessons_done": "{{done}} of {{total}} lessons finished",
       "n_started": "{{n}} started"
     },
+    "ch_hero": {
+      "greeting_morning": "Good morning",
+      "greeting_evening": "Good evening",
+      "overall": "Overall progress",
+      "continue": "Continue learning",
+      "start": "Start learning",
+      "courses_done": "Courses finished",
+      "tagline": "Your training, in one place"
+    },
     "my_progress": {
       "tab": "My progress",
       "tab_short": "Mine",
@@ -7889,6 +7909,9 @@
         "n_found": "Sections found: {{n}}"
       },
       "course_modal": {
+        "testers": "Testers (invited by email)",
+        "testers_placeholder": "One email address per line",
+        "testers_hint": "While this course is a draft, only managers and these people can see and open it, so it can be tested before publishing. They sign in with this email address. Publishing the course opens it to everyone as usual.",
         "add": "Add course",
         "edit": "Edit course",
         "enter_title": "Enter a course title.",
@@ -7996,7 +8019,12 @@
         "any_order": "Reference module: its lessons open in any order",
         "any_order_help": "For procedures or equipment that other lessons link to."
       },
+      "soon": {
+        "text": "This course is still being prepared. It will open here as soon as it is published."
+      },
       "main": {
+        "available_soon": "Will be available soon",
+        "draft_testing": "Draft — for testing",
         "tab_courses": "Courses",
         "page_title": "Online Courses",
         "page_subtitle": "Self-paced training",
@@ -9307,5 +9335,196 @@
     "annexes_intro": "Shared by every course of this service. A lesson opens a page with a button: in the lesson editor, add \"Annex (SOP, checklist)\" and pick the page.",
     "annex_kicker": "Course annex · opened from the lessons",
     "annex_edit": "Edit or add pages"
+  },
+  "mentorship_problems": {
+    "title": "Facility problems: overview and categories",
+    "total": "Total problems",
+    "resolved_rate": "Problems resolved: {{pct}}%",
+    "none": "No problems recorded for the selected filters.",
+    "by_category": "Problems by category and status",
+    "cat_line": "{{total}} problems · {{pct}}% resolved",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "resolved": "Resolved / done"
+    },
+    "category": {
+      "medicines_supplies": "Medicines & supplies",
+      "staff_training": "Staff & training",
+      "equipment": "Equipment",
+      "infrastructure": "Building & utilities",
+      "records_reporting": "Records & reporting",
+      "funding_logistics": "Funding & transport",
+      "community": "Community & caregivers",
+      "other": "Other"
+    }
+  },
+  "library": {
+    "title": "Child Health Library",
+    "subtitle": "Training materials, guidelines, protocols, operational guides and SOPs for each child health service.",
+    "entry_hint": "Training, guidelines, protocols and SOPs. No sign-in needed.",
+    "choose_category": "Choose a section.",
+    "n_items": "{{count}} items",
+    "search": "Search this section",
+    "no_match": "Nothing matches your search.",
+    "empty": "No content has been added to this section yet.",
+    "add": "Add content",
+    "edit": "Edit",
+    "delete": "Remove",
+    "open": "Open",
+    "close": "Close",
+    "draft_badge": "Draft",
+    "open_interactive": "Open interactive version",
+    "interactive_soon": "The interactive version of this book is coming soon.",
+    "reader": {
+      "page_of": "Page {{current}} of {{count}}",
+      "opening": "Opening the book…",
+      "failed": "This book could not be opened in the app. You can still open it in another app."
+    },
+    "download": {
+      "button": "Download",
+      "downloaded": "Downloaded",
+      "done": "Downloaded. You can read it any time, even without a connection.",
+      "already": "This book is already downloaded on this device.",
+      "failed": "The download could not finish. Check your connection and try again.",
+      "on_device": "This book is saved on this device, so it opens without a connection.",
+      "read": "Read the book",
+      "send": "Send to others",
+      "open_other": "Open in another app",
+      "open_failed": "Could not open the book.",
+      "share_failed": "Could not send the book.",
+      "remove": "Remove download",
+      "removed": "The downloaded copy was removed.",
+      "remove_failed": "Could not remove the download."
+    },
+    "draft_note": "This book is still being prepared, so it cannot be opened yet. Leave your email address and we will send it to you as soon as it is final.",
+    "notify_me": "Notify me",
+    "waiting": "{{count}} people waiting for this book",
+    "upload": {
+      "uploaded": "Uploaded",
+      "uploading": "Uploading… {{percent}}%",
+      "paused": "Paused",
+      "pause": "Pause",
+      "resume": "Resume",
+      "cancel": "Cancel upload",
+      "canceled": "Upload cancelled",
+      "failed": "Upload failed: {{message}}",
+      "interrupted": "Still uploading when the form closed — pick the file again.",
+      "remove": "Remove"
+    },
+    "wip": {
+      "restored": "Restored your unfinished draft from {{time}}.",
+      "progress_saved": "Your progress is saved on this device as you go. You can close this form and continue later — nothing is published until you press Save.",
+      "discard": "Discard draft"
+    },
+    "notify": {
+      "already": "You are already on the list for this book.",
+      "auto_done": "Done — we will email \"{{name}}\" to {{email}} as soon as it is final.",
+      "title": "Get this book by email",
+      "text": "\"{{name}}\" is still being prepared. Leave your details and we will email you the book as soon as it is final.",
+      "name": "Your name",
+      "email": "Email address",
+      "phone": "Phone (optional)",
+      "submit": "Notify me",
+      "done": "You are on the list. We will email \"{{name}}\" to {{email}} as soon as it is final.",
+      "name_required": "Enter your name.",
+      "email_invalid": "Enter a valid email address.",
+      "failed": "Could not save your request. Please try again."
+    },
+    "save": "Save",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "delete_confirm": "Remove \"{{name}}\" from the library?",
+    "deleted": "Removed from the library.",
+    "saved": "Saved to the library.",
+    "save_failed": "Could not save: {{message}}",
+    "load_failed": "Could not load the library.",
+    "add_title": "Add library content",
+    "edit_title": "Edit library content",
+    "services": {
+      "imnci": "Integrated Management of Newborn and Childhood Illnesses (IMNCI)",
+      "iccm": "Integrated Community Case Management for under 5 children (iCCM)",
+      "etat": "Emergency Triage, Assessment & Treatment (ETAT)",
+      "eenc": "Early Essential Newborn Care (EENC)",
+      "emonc": "Emergency Obstetric and Newborn Care (EmONC)",
+      "ssnc": "Small & Sick Newborn Care",
+      "ipc": "Infection Prevention & Control (Neonatal Unit)",
+      "midwives": "Comprehensive Package For Community Midwives",
+      "program_management": "Program Management",
+      "short": {
+        "imnci": "IMNCI",
+        "iccm": "iCCM",
+        "etat": "ETAT",
+        "eenc": "EENC",
+        "emonc": "EmONC",
+        "ssnc": "Small & Sick Newborn",
+        "ipc": "IPC",
+        "midwives": "Community Midwives",
+        "program_management": "Program Management"
+      }
+    },
+    "categories": {
+      "training": "Training",
+      "training_hint": "Training packages, modules and materials",
+      "guidelines": "Guidelines & Protocols",
+      "guidelines_hint": "National guidelines and clinical protocols",
+      "operational": "Operational Guides & SOP",
+      "operational_hint": "Operational guides and standard operating procedures"
+    },
+    "form": {
+      "service": "Service",
+      "category": "Section",
+      "name": "Name",
+      "description": "Description",
+      "photo": "Photo",
+      "upload": "Upload",
+      "upload_file": "Upload file",
+      "direct_link": "Direct link",
+      "remove_photo": "Remove photo",
+      "photo_hint": "Optional. PNG, JPEG, WebP or GIF, up to 5 MB.",
+      "content": "Content",
+      "current_file": "Current file: {{name}}",
+      "file_hint": "PDF, Word, PowerPoint, Excel, MP4 video or image, up to 50 MB.",
+      "status": "Status",
+      "status_final": "Final — everyone can open it",
+      "status_draft": "Draft — shown, but cannot be opened yet",
+      "status_final_hint": "A final item can be opened by everyone.",
+      "status_draft_hint": "A draft appears in the library with its photo and description, but nobody can open it. Visitors can leave their email address, and the book is emailed to them automatically when you save it as final. Its content file can be added later."
+    },
+    "errors": {
+      "name": "Enter a name.",
+      "description": "The description is too long (3000 characters at most).",
+      "service": "Choose a service.",
+      "category": "Choose a section.",
+      "image": "Enter a valid web address for the photo (https://...).",
+      "content": "Upload a file or add a direct link to the content.",
+      "name_long": "The name is too long (200 characters at most).",
+      "link": "Enter a valid web address (https://...)."
+    },
+    "share": "Share link",
+    "link_copied": "Link copied. Anyone can open it without signing in.",
+    "share_failed": "Could not share the link.",
+    "more_in_section": "More in this section",
+    "item_missing": "This item is no longer in the library.",
+    "browse": "Browse the library",
+    "dash": {
+      "open": "Dashboard",
+      "title": "Library dashboard",
+      "subtitle": "Downloads, visitors and sharing of the Child Health Library.",
+      "refresh": "Refresh",
+      "export": "Export Excel",
+      "export_failed": "Could not export: {{message}}",
+      "period_7": "Last 7 days",
+      "period_30": "Last 30 days",
+      "period_90": "Last 90 days",
+      "period_365": "Last 12 months",
+      "period_all": "All time",
+      "all_services": "All services",
+      "everyone": "Everyone",
+      "signed_in": "Signed-in users",
+      "public": "Public (no sign-in)",
+      "load_failed": "Could not load the library activity.",
+      "empty": "No library activity in this period yet."
+    }
   }
 }

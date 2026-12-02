@@ -1,0 +1,1264 @@
+{
+ "id": "2.4",
+ "title": "2.4 Respiratory Care of the Ventilated Newborn",
+ "pages": [
+  73,
+  81
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 73,
+   "text": "2.4 Respiratory Care of the Ventilated Newborn",
+   "id": "2.4-1"
+  },
+  {
+   "type": "h3",
+   "page": 73,
+   "text": "Purpose",
+   "id": "2.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 73,
+   "items": [
+    {
+     "text": "Ensure safe and effective mechanical ventilation in newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "Reduce ventilator-associated lung injury, morbidity, and mortality.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide a structured, physiology-based approach to assessment and troubleshooting of ventilated newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "Optimize respiratory care using available resources rather than technology-dependent strategies.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 73,
+   "text": "2.4.1 Scope of Service",
+   "id": "2.4-4"
+  },
+  {
+   "type": "ul",
+   "page": 73,
+   "items": [
+    {
+     "text": "This guideline applies to **term and preterm newborns** requiring invasive mechanical ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "It is intended for **physicians, nurses, respiratory therapists, and trainees** involved in neonatal care.",
+     "style": "disc"
+    },
+    {
+     "text": "It is applicable in NICUs with **basic ventilators**, limited blood gas availability, and limited imaging resources.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-5"
+  },
+  {
+   "type": "h3",
+   "page": 73,
+   "text": "2.4.2 Essential Definitions and Abbreviations",
+   "id": "2.4-6"
+  },
+  {
+   "type": "ul",
+   "page": 73,
+   "items": [
+    {
+     "text": "**Mechanical Ventilation:** Delivery of positive pressure ventilation via an endotracheal tube to support or replace spontaneous breathing.",
+     "style": "disc"
+    },
+    {
+     "text": "**Ventilator-Induced Lung Injury (VILI):** Lung injury caused by mechanical ventilation due to volutrauma, barotrauma, atelectotrauma, and biotrauma.",
+     "style": "disc"
+    },
+    {
+     "text": "**Volutrauma:** Lung injury caused by excessive tidal volume delivery, regardless of airway pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "**Atelectotrauma:** Injury resulting from repetitive opening and closing of unstable alveoli due to inadequate end-expiratory lung volume.",
+     "style": "disc"
+    },
+    {
+     "text": "**Open Lung Strategy:** A ventilation approach using adequate PEEP to maintain alveolar recruitment and even tidal volume distribution.",
+     "style": "disc"
+    },
+    {
+     "text": "**Permissive Hypercapnia:** A ventilation strategy allowing higher PaCO₂ levels to reduce lung injury while maintaining acceptable pH.",
+     "style": "disc"
+    },
+    {
+     "text": "**Patient–Ventilator Asynchrony:** Mismatch between the patient’s respiratory effort and ventilator-delivered breaths.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-7"
+  },
+  {
+   "type": "h3",
+   "page": 74,
+   "text": "2.4.3 Staff Responsibilities in Respiratory Care",
+   "id": "2.4-8"
+  },
+  {
+   "type": "h4",
+   "page": 74,
+   "text": "Medical Staff",
+   "id": "2.4-9"
+  },
+  {
+   "type": "ul",
+   "page": 74,
+   "items": [
+    {
+     "text": "Assess indications for mechanical ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "Select appropriate ventilation mode and initial settings.",
+     "style": "disc"
+    },
+    {
+     "text": "Review ventilator settings and clinical status regularly.",
+     "style": "disc"
+    },
+    {
+     "text": "Lead management during acute deterioration.",
+     "style": "disc"
+    },
+    {
+     "text": "Interpret blood gases, imaging, and echocardiography when available.",
+     "style": "disc"
+    },
+    {
+     "text": "Guide weaning and extubation decisions.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure clear documentation and daily ventilation goals.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide supervision and education to junior staff.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-10"
+  },
+  {
+   "type": "h4",
+   "page": 74,
+   "text": "Nursing Staff",
+   "id": "2.4-11"
+  },
+  {
+   "type": "ul",
+   "page": 74,
+   "items": [
+    {
+     "text": "Continuous monitoring of SpO₂, HR, BP, and respiratory effort.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure proper positioning and secure fixation of ETT.",
+     "style": "disc"
+    },
+    {
+     "text": "Perform suctioning only when clinically indicated.",
+     "style": "disc"
+    },
+    {
+     "text": "Identify early signs of deterioration and escalate promptly.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor ventilator alarms and circuit integrity.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain humidification and infection prevention measures.",
+     "style": "disc"
+    },
+    {
+     "text": "Accurate documentation of ventilator parameters and observations.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-12"
+  },
+  {
+   "type": "h4",
+   "page": 74,
+   "text": "Respiratory Therapists (Where Available)",
+   "id": "2.4-13"
+  },
+  {
+   "type": "ul",
+   "page": 74,
+   "items": [
+    {
+     "text": "Assist in ventilator setup and troubleshooting.",
+     "style": "disc"
+    },
+    {
+     "text": "Support optimization of ventilator settings.",
+     "style": "disc"
+    },
+    {
+     "text": "Assist in recruitment manoeuvres and weaning strategies.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure equipment maintenance and staff education.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-14"
+  },
+  {
+   "type": "h3",
+   "page": 74,
+   "text": "2.4.4 Core Principles of Neonatal Ventilation",
+   "id": "2.4-15"
+  },
+  {
+   "type": "ul",
+   "page": 74,
+   "items": [
+    {
+     "text": "Mechanical ventilation is **supportive, not curative**; treat the underlying disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Use the **lowest effective pressures and oxygen** to achieve acceptable gas exchange.",
+     "style": "disc"
+    },
+    {
+     "text": "**Volutrauma is the primary cause of VILI**, more important than pressure alone.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid both **atelectasis and over-distension**, as both worsen lung injury and pulmonary vascular resistance.",
+     "style": "disc"
+    },
+    {
+     "text": "Frequent **clinical assessment and physiology** are more important than ventilator numbers.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-16"
+  },
+  {
+   "type": "h3",
+   "page": 75,
+   "text": "2.4.5 Initial Assessment of the Ventilated Newborn",
+   "id": "2.4-17"
+  },
+  {
+   "type": "h4",
+   "page": 75,
+   "text": "Clinical Assessment (Always First)",
+   "id": "2.4-18"
+  },
+  {
+   "type": "ul",
+   "page": 75,
+   "items": [
+    {
+     "text": "Chest movement symmetry and adequacy.",
+     "style": "disc"
+    },
+    {
+     "text": "Work of breathing and chest wall distortion.",
+     "style": "disc"
+    },
+    {
+     "text": "Colour and peripheral perfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Heart rate and blood pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Pre-ductal oxygen saturation.",
+     "style": "disc"
+    },
+    {
+     "text": "Comfort, agitation, and ventilator synchrony.",
+     "style": "disc"
+    },
+    {
+     "text": "Any deterioration should be considered real until proven otherwise.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-19"
+  },
+  {
+   "type": "h4",
+   "page": 75,
+   "text": "Ventilator Assessment",
+   "id": "2.4-20"
+  },
+  {
+   "type": "ul",
+   "page": 75,
+   "items": [
+    {
+     "text": "Mode of ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "PIP, PEEP, respiratory rate.",
+     "style": "disc"
+    },
+    {
+     "text": "FiO₂.",
+     "style": "disc"
+    },
+    {
+     "text": "Delivered tidal volume (if available).",
+     "style": "disc"
+    },
+    {
+     "text": "Alarm settings and trends.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-21"
+  },
+  {
+   "type": "h4",
+   "page": 75,
+   "text": "Airway Assessment",
+   "id": "2.4-22"
+  },
+  {
+   "type": "ul",
+   "page": 75,
+   "items": [
+    {
+     "text": "Appropriate ETT size.",
+     "style": "disc"
+    },
+    {
+     "text": "Correct ETT depth.",
+     "style": "disc"
+    },
+    {
+     "text": "Secure fixation.",
+     "style": "disc"
+    },
+    {
+     "text": "Assess air leak (<40% acceptable).",
+     "style": "disc"
+    },
+    {
+     "text": "Assess need for suctioning.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-23"
+  },
+  {
+   "type": "h3",
+   "page": 75,
+   "text": "2.4.6 Monitoring in Resource-Limited Settings",
+   "id": "2.4-24"
+  },
+  {
+   "type": "h4",
+   "page": 75,
+   "text": "Essential Monitoring",
+   "id": "2.4-25"
+  },
+  {
+   "type": "ul",
+   "page": 75,
+   "items": [
+    {
+     "text": "Continuous SpO₂.",
+     "style": "disc"
+    },
+    {
+     "text": "Heart rate.",
+     "style": "disc"
+    },
+    {
+     "text": "Blood pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Urine output.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-26"
+  },
+  {
+   "type": "h4",
+   "page": 75,
+   "text": "Monitoring When Available",
+   "id": "2.4-27"
+  },
+  {
+   "type": "ul",
+   "page": 75,
+   "items": [
+    {
+     "text": "Capillary or arterial blood gases.",
+     "style": "disc"
+    },
+    {
+     "text": "Chest X-ray only when clinically indicated.",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical assessment takes priority over laboratory results.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-28"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Target Ranges",
+   "id": "2.4-29"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "SpO₂ term: 92–96%. SpO₂ preterm: 90–95%.",
+     "style": "disc"
+    },
+    {
+     "text": "PaCO₂: 40–55 mmHg (permissive hypercapnia acceptable).",
+     "style": "disc"
+    },
+    {
+     "text": "pH ≥7.25.",
+     "style": "disc"
+    },
+    {
+     "text": "FiO₂: lowest possible; avoid prolonged 100%.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-30"
+  },
+  {
+   "type": "h3",
+   "page": 76,
+   "text": "2.4.7 Routine Respiratory Care Practices",
+   "id": "2.4-31"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Positioning",
+   "id": "2.4-32"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "Supine with neutral head alignment.",
+     "style": "disc"
+    },
+    {
+     "text": "Side-lying or prone positioning with close monitoring.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-33"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Suctioning",
+   "id": "2.4-34"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "Not routine. Perform only when clinically indicated.",
+     "style": "disc"
+    },
+    {
+     "text": "Use gentle technique.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-35"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Humidification",
+   "id": "2.4-36"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "Always humidify inspired gases.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-37"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Sedation",
+   "id": "2.4-38"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "Use minimal effective sedation. Avoid deep or prolonged sedation.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor for hypotension and CO₂ retention.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-39"
+  },
+  {
+   "type": "h3",
+   "page": 76,
+   "text": "2.4.8 Mechanical Ventilation Strategy: Initiation and Optimization",
+   "id": "2.4-40"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Physiology-Based Initiation (Four Questions)",
+   "id": "2.4-41"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "Does the infant require significant ventilatory support?",
+     "style": "num",
+     "num": "1."
+    }
+   ],
+   "id": "2.4-42"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Definition of “Yes”:",
+   "id": "2.4-43"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "FiO₂ > 40%.",
+     "style": "disc"
+    },
+    {
+     "text": "Poor lung compliance (e.g. RDS, MAS, pulmonary haemorrhage).",
+     "style": "disc"
+    },
+    {
+     "text": "Significant work of breathing or respiratory failure.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-44"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Needed Action if YES:",
+   "id": "2.4-45"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "Initiate invasive mechanical ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "Use adequate PEEP (usually 5–8 cmH₂O) to achieve lung recruitment.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider brief sedation to improve synchrony and prevent air leak.",
+     "style": "disc"
+    },
+    {
+     "text": "Closely monitor delivered tidal volume and oxygenation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-46"
+  },
+  {
+   "type": "h4",
+   "page": 76,
+   "text": "Needed Action if NO:",
+   "id": "2.4-47"
+  },
+  {
+   "type": "ul",
+   "page": 76,
+   "items": [
+    {
+     "text": "Avoid escalation of ventilatory support.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider non-invasive support.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassess frequently esp. in the first two hours after delivery.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-48"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "Can the infant trigger breaths?",
+     "style": "num",
+     "num": "2."
+    }
+   ],
+   "id": "2.4-49"
+  },
+  {
+   "type": "h4",
+   "page": 77,
+   "text": "Definition of “Yes”:",
+   "id": "2.4-50"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "Adequate spontaneous respiratory drive.",
+     "style": "disc"
+    },
+    {
+     "text": "Reliable triggering of ventilator breaths.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-51"
+  },
+  {
+   "type": "h4",
+   "page": 77,
+   "text": "Needed Action if YES:",
+   "id": "2.4-52"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "Use patient-triggered modes (AC or PSV).",
+     "style": "disc"
+    },
+    {
+     "text": "Set a low backup rate.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid unnecessary sedation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-53"
+  },
+  {
+   "type": "h4",
+   "page": 77,
+   "text": "Needed Action if NO:",
+   "id": "2.4-54"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "Use SIMV or controlled ventilation initially.",
+     "style": "disc"
+    },
+    {
+     "text": "Assess causes of poor drive (sedation, acidosis, sepsis, neurologic status).",
+     "style": "disc"
+    },
+    {
+     "text": "Reassess triggering ability regularly.",
+     "style": "disc"
+    },
+    {
+     "text": "Are the lungs adequately recruited and ETT leak < 40%?",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "2.4-55"
+  },
+  {
+   "type": "h4",
+   "page": 77,
+   "text": "Definition of “Yes”:",
+   "id": "2.4-56"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "Good chest expansion.",
+     "style": "disc"
+    },
+    {
+     "text": "Acceptable oxygenation at reasonable FiO₂.",
+     "style": "disc"
+    },
+    {
+     "text": "ETT leak ≤ 40%.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-57"
+  },
+  {
+   "type": "h4",
+   "page": 77,
+   "text": "Needed Action if YES:",
+   "id": "2.4-58"
+  },
+  {
+   "type": "p",
+   "page": 77,
+   "text": "Use **volume-targeted ventilation** if available.",
+   "id": "2.4-59"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "Target tidal volume 4–6 mL/kg (5–6 mL/kg in extremely low birth weight).",
+     "style": "disc"
+    },
+    {
+     "text": "Allow automatic pressure adjustment (“self-weaning”).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-60"
+  },
+  {
+   "type": "h4",
+   "page": 77,
+   "text": "Needed Action if NO:",
+   "id": "2.4-61"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "Optimize lung recruitment (adjust PEEP, consider recruitment maneuver).",
+     "style": "disc"
+    },
+    {
+     "text": "Correct excessive ETT leak (check tube size/position).",
+     "style": "disc"
+    },
+    {
+     "text": "Delay volume-targeted ventilation until conditions are met.",
+     "style": "disc"
+    },
+    {
+     "text": "Is gas exchange stable?",
+     "style": "num",
+     "num": "4."
+    }
+   ],
+   "id": "2.4-62"
+  },
+  {
+   "type": "h4",
+   "page": 77,
+   "text": "Definition of “Yes”:",
+   "id": "2.4-63"
+  },
+  {
+   "type": "ul",
+   "page": 77,
+   "items": [
+    {
+     "text": "SpO₂ within target range.",
+     "style": "disc"
+    },
+    {
+     "text": "PaCO₂ 40–55 mmHg.",
+     "style": "disc"
+    },
+    {
+     "text": "pH ≥ 7.25.",
+     "style": "disc"
+    },
+    {
+     "text": "No frequent desaturations or large swings.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-64"
+  },
+  {
+   "type": "h4",
+   "page": 78,
+   "text": "Needed Action if YES:",
+   "id": "2.4-65"
+  },
+  {
+   "type": "ul",
+   "page": 78,
+   "items": [
+    {
+     "text": "Maintain current ventilator settings.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid frequent or unnecessary adjustments.",
+     "style": "disc"
+    },
+    {
+     "text": "Begin gradual weaning when clinically appropriate.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-66"
+  },
+  {
+   "type": "h4",
+   "page": 78,
+   "text": "Needed Action if NO:",
+   "id": "2.4-67"
+  },
+  {
+   "type": "ul",
+   "page": 78,
+   "items": [
+    {
+     "text": "Identify cause using ABCD approach (Airway, Breathing, Circulation, and Device).",
+     "style": "disc"
+    },
+    {
+     "text": "Make **small, stepwise adjustments** (rate first, then pressure/ Volume).",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid rapid or multiple changes.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassess clinically after each intervention.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-68"
+  },
+  {
+   "type": "h4",
+   "page": 78,
+   "text": "Volume-Targeted Ventilation (When Available)",
+   "id": "2.4-69"
+  },
+  {
+   "type": "p",
+   "page": 78,
+   "text": "Preferred to reduce volutrauma and hypocarbia. Target tidal volume:",
+   "id": "2.4-70"
+  },
+  {
+   "type": "ul",
+   "page": 78,
+   "items": [
+    {
+     "text": "RDS/acute lung disease: 4–5 mL/kg.",
+     "style": "disc"
+    },
+    {
+     "text": "Extremely low birth weight (ELBW) neonates: 5–6 mL/kg.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid tidal volume >6 mL/kg.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid VTV if ETT leak >40%, (Identify the cause of huge leak.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-71"
+  },
+  {
+   "type": "h4",
+   "page": 78,
+   "text": "PEEP and Open Lung Strategy",
+   "id": "2.4-72"
+  },
+  {
+   "type": "ul",
+   "page": 78,
+   "items": [
+    {
+     "text": "Minimum PEEP 5 cmH₂O.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase PEEP (6–8 cmH₂O) for atelectasis/poor compliance.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid excessive PEEP causing reduced venous return.",
+     "style": "disc"
+    },
+    {
+     "text": "Individualize PEEP—no single safe value.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-73"
+  },
+  {
+   "type": "h3",
+   "page": 78,
+   "text": "2.4.9 Troubleshooting Desaturation in Ventilated Newborns",
+   "id": "2.4-74"
+  },
+  {
+   "type": "p",
+   "page": 78,
+   "text": "**Immediate actions:** look at baby, increase FiO₂ temporarily, call for help. **Airway:** check ETT position, obstruction, suction, reposition head.",
+   "id": "2.4-75"
+  },
+  {
+   "type": "h4",
+   "page": 78,
+   "text": "Breathing:",
+   "id": "2.4-76"
+  },
+  {
+   "type": "ul",
+   "page": 78,
+   "items": [
+    {
+     "text": "Atelectasis → increase PEEP",
+     "style": "disc"
+    },
+    {
+     "text": "Pneumothorax → urgent decompression",
+     "style": "disc"
+    },
+    {
+     "text": "Over-distension → reduce PIP/rate",
+     "style": "disc"
+    },
+    {
+     "text": "Secretions → suction",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-77"
+  },
+  {
+   "type": "p",
+   "page": 78,
+   "text": "**Circulation:** assess BP, perfusion, reduce excessive MAP; support BP; correct acidosis. **Device:** check circuit, oxygen supply, humidifier, SpO₂ probe.",
+   "id": "2.4-78"
+  },
+  {
+   "type": "h4",
+   "page": 79,
+   "text": "Common Ventilation Problems",
+   "id": "2.4-79"
+  },
+  {
+   "type": "ul",
+   "page": 79,
+   "items": [
+    {
+     "text": "**Hypoxemia:** optimize PEEP, treat cause, and avoid FiO₂ escalation alone.",
+     "style": "disc"
+    },
+    {
+     "text": "**Hypercapnia:** increase rate first, then PIP cautiously.",
+     "style": "disc"
+    },
+    {
+     "text": "**Respiratory alkalosis:** reduce rate or PIP.",
+     "style": "disc"
+    },
+    {
+     "text": "**Frequent alarms:** always assess the baby first.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-80"
+  },
+  {
+   "type": "h4",
+   "page": 79,
+   "text": "Weaning from Mechanical Ventilation",
+   "id": "2.4-81"
+  },
+  {
+   "type": "ul",
+   "page": 79,
+   "items": [
+    {
+     "text": "Reduce FiO₂ first.",
+     "style": "disc"
+    },
+    {
+     "text": "Allow gradual pressure reduction.",
+     "style": "disc"
+    },
+    {
+     "text": "Reduce rate last.",
+     "style": "disc"
+    },
+    {
+     "text": "Extubate when stable gas exchange, minimal settings, and good respiratory drive.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-82"
+  },
+  {
+   "type": "h4",
+   "page": 79,
+   "text": "Infection Prevention",
+   "id": "2.4-83"
+  },
+  {
+   "type": "ul",
+   "page": 79,
+   "items": [
+    {
+     "text": "Hand hygiene.",
+     "style": "disc"
+    },
+    {
+     "text": "Closed suction where available.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid unnecessary circuit changes.",
+     "style": "disc"
+    },
+    {
+     "text": "Daily extubation readiness assessment.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-84"
+  },
+  {
+   "type": "h4",
+   "page": 79,
+   "text": "Key Safety Messages",
+   "id": "2.4-85"
+  },
+  {
+   "type": "ul",
+   "page": 79,
+   "items": [
+    {
+     "text": "Treat the baby, not the ventilator.",
+     "style": "disc"
+    },
+    {
+     "text": "Sudden deterioration equals airway problem until proven otherwise.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid excessive tidal volume and prolonged high oxygen.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassess frequently.",
+     "style": "disc"
+    },
+    {
+     "text": "Physiology-based care saves lives.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-86"
+  },
+  {
+   "type": "h4",
+   "page": 80,
+   "text": "Clinical ALGORITHM of Troubleshooting Desaturation in Ventilated Newborns",
+   "id": "2.4-87"
+  },
+  {
+   "type": "chart",
+   "page": 80,
+   "chart": "desaturation-ventilated",
+   "id": "2.4-88"
+  },
+  {
+   "type": "h4",
+   "page": 81,
+   "text": "References:",
+   "id": "2.4-89"
+  },
+  {
+   "type": "ul",
+   "page": 81,
+   "items": [
+    {
+     "text": "Keszler M. Volume-targeted ventilation. NeoReviews. 2006;7(5):e250–e257.",
+     "style": "disc"
+    },
+    {
+     "text": "Sweet DG, Carnielli V, Greisen G, Hallman M, Ozek E, te Pas A, et al. European consensus guidelines on the management of respiratory distress syndrome – 2023 update. Neonatology. 2023;120(1):3–26.",
+     "style": "disc"
+    },
+    {
+     "text": "American Academy of Pediatrics. Neonatal mechanical ventilation and lung-protective strategies. NeoReviews. American Academy of Pediatrics; [latest update].",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization. Standards for improving the quality of care for small and sick newborns in health facilities. Geneva: World Health Organization; 2020.",
+     "style": "disc"
+    },
+    {
+     "text": "Cochrane Neonatal Group. Mechanical ventilation strategies for neonates. Cochrane Database of Systematic Reviews. Cochrane Collaboration; [most recent update].",
+     "style": "disc"
+    },
+    {
+     "text": "Keszler M, Abubakar K, editors. Essentials of Neonatal Ventilation. 1st ed. Cham (CH): Springer; 2019. Chapters 11A–13.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.4-90"
+  }
+ ],
+ "charts": [
+  {
+   "id": "desaturation-ventilated",
+   "section": "2.4",
+   "page": 80,
+   "kind": "figure",
+   "title": "Clinical ALGORITHM of Troubleshooting Desaturation in Ventilated Newborns",
+   "group": "chart",
+   "image": "neonatal-guideline/book/desaturation-ventilated.webp",
+   "pdfText": [
+    "Acute Clinical Deterioration",
+    "sudden onset of hypoxia followed by bradycardia",
+    "Rule Out:",
+    "D: Displacement of ETT.",
+    "Do:",
+    "O: Obstruction of ETT e.g. sticky",
+    "secretion.",
+    "Clinical assessment (air entry",
+    "P: Pneumothorax.",
+    "and chest movement).",
+    "E: Equipment (Ventilator) Failure.",
+    "Chest X-ray, blood gas.",
+    "Do:",
+    "Review the ventilator graphics",
+    "Clinical assessment (Air entry and chest",
+    "(Pressure-Volume Loop).",
+    "movement)",
+    "Adjust the ventilator setting",
+    "Suction of ETT.",
+    "Transillumination test or needling of the",
+    "Chest.",
+    "Urgent Chest X-ray.",
+    "Check by CO2 detector.",
+    "Consider Extubation and re-intubation.",
+    "After ruling out pulmonary haemorrhage",
+    "and pneumothorax."
+   ],
+   "text": [
+    "- Acute Clinical Deterioration",
+    "- sudden onset of hypoxia followed by bradycardia",
+    "> Disconnect from the ventilator, suction and bagging",
+    "# Improvement",
+    "**Do:**",
+    "- Clinical assessment (air entry and chest movement).",
+    "- Chest X-ray, blood gas.",
+    "- Review the ventilator graphics (Pressure-Volume Loop).",
+    "- Adjust the ventilator setting",
+    "# No improvement",
+    "**Rule Out:**",
+    "- D: Displacement of ETT.",
+    "- O: Obstruction of ETT e.g. sticky secretion.",
+    "- P: Pneumothorax.",
+    "- E: Equipment (Ventilator) Failure.",
+    "**Do:**",
+    "- Clinical assessment (Air entry and chest movement)",
+    "- Suction of ETT.",
+    "- Transillumination test or needling of the Chest.",
+    "- Urgent Chest X-ray.",
+    "- Check by CO2 detector.",
+    "- Consider Extubation and re-intubation. After ruling out pulmonary haemorrhage and pneumothorax."
+   ],
+   "region": {
+    "pdf_page": 104,
+    "box": [
+     34,
+     100,
+     568,
+     744
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

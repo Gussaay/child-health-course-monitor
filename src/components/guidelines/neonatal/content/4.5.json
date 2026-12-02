@@ -1,0 +1,2370 @@
+{
+ "id": "4.5",
+ "title": "4.5 Feeding of Small Newborns",
+ "pages": [
+  239,
+  255
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 239,
+   "text": "4.5 Feeding of Small Newborns",
+   "id": "4.5-1"
+  },
+  {
+   "type": "h4",
+   "page": 239,
+   "text": "Key Points",
+   "id": "4.5-2"
+  },
+  {
+   "type": "ul",
+   "page": 239,
+   "items": [
+    {
+     "text": "Providing adequate nutrition to satisfy the growth needs of preterm babies, to achieve postnatal growth approximately that of a normal foetus of the same postmenstrual age. Failure to do this will result in irreversible deficits and long-term sequelae.",
+     "style": "disc"
+    },
+    {
+     "text": "To establish feeding guidelines for preterm infants based on a consensus on nutritional support utilizing the best available evidence.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-3"
+  },
+  {
+   "type": "h3",
+   "page": 239,
+   "text": "4.5.1 Goals and objectives",
+   "id": "4.5-4"
+  },
+  {
+   "type": "ul",
+   "page": 239,
+   "items": [
+    {
+     "text": "The goal is to minimize the differences in clinical practice of feeding preterm infants by having standardized enteral feeding guidelines.",
+     "style": "disc"
+    },
+    {
+     "text": "In combination C early TPN the nutrition of preterm infants should fulfill the following objectives:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Provide nutrient intake that permits the rate of postnatal growth and to approximate that of a normal foetus of the same postmenstrual age.",
+       "style": "circle"
+      },
+      {
+       "text": "Ensure that the transition from the intrauterine to the extrauterine environment occurs with minimal disruption in nutritional support by utilizing early TPN and enteral nutritional strategies.",
+       "style": "circle"
+      },
+      {
+       "text": "Initiate trophic feeding within the 1st 48 hrs of life if clinically stable and advance to full feed according to guidelines.",
+       "style": "circle"
+      },
+      {
+       "text": "Ensure adequate supplementation of vitamins C minerals.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-5"
+  },
+  {
+   "type": "h3",
+   "page": 239,
+   "text": "4.5.2 Initiation of Feeding for Preterm Newborns",
+   "id": "4.5-6"
+  },
+  {
+   "type": "ul",
+   "page": 239,
+   "items": [
+    {
+     "text": "It is important to provide special breastfeeding support to mothers who have delivered a preterm newborn.",
+     "style": "disc"
+    },
+    {
+     "text": "Breast milk production relies on supply and demand. If the baby cannot feed directly, frequent expression and complete emptying of the breasts are essential to preserve the mother’s milk supply.",
+     "style": "disc"
+    },
+    {
+     "text": "Practice skin-to-skin position and kangaroo care.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide early lactation counseling and maternal nutritional support.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-7"
+  },
+  {
+   "type": "h3",
+   "page": 240,
+   "text": "4.5.3 When to Start Feeding",
+   "id": "4.5-8"
+  },
+  {
+   "type": "p",
+   "page": 240,
+   "text": "In all stable preterm, start with enteral feeds as soon as possible after birth. If there are no contraindications (refere to section 4.4)",
+   "id": "4.5-9"
+  },
+  {
+   "type": "h3",
+   "page": 240,
+   "text": "4.5.4 How to Feed:",
+   "id": "4.5-10"
+  },
+  {
+   "type": "ul",
+   "page": 240,
+   "items": [
+    {
+     "text": "**Orogastric tubes are preferred in preterm** with respiratory complications or who are receiving nasal CPAP, as nasogastric tubes can interfere with a baby’s ease of breathing.",
+     "style": "disc"
+    },
+    {
+     "text": "To improve absorption of the enteral feeds, all preterm babies should receive their enteral feeds while upright in the KMC (skin-to-skin) position.",
+     "style": "disc"
+    },
+    {
+     "text": "Intermittent bolus feeds are preferred to continuous feeds.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Intermittent bolus feeds are considered more physiological because it mimics normal feeding, promoting natural cycles of gut hormone release (like gastrin and insulin) and normal digestion .",
+       "style": "circle"
+      },
+      {
+       "text": "It also allows for smaller stomach volumes at any given time, which can reduce reflux and associated respiratory issues (like apnea or oxygen desaturation).",
+       "style": "circle"
+      },
+      {
+       "text": "Continuous feeding may be an acceptable method in certain circumstances",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Push/Gravity for Intermittent Feeding:** When giving expressed breast milk using the intermittent bolus feeding method, the milk should run in by gravity. The flow of milk can speed up or slow down by raising or lowering the syringe connected to the feeding tube. It is dangerous to push the milk into the baby using a syringe plunger. If the feed is pushed, it may lead to respiratory aspiration and severe complications.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-11"
+  },
+  {
+   "type": "h3",
+   "page": 240,
+   "text": "4.5.5 Trophic (minimal enteral) Feeding:",
+   "id": "4.5-12"
+  },
+  {
+   "type": "ul",
+   "page": 240,
+   "items": [
+    {
+     "text": "Trophic feeding is the practice of supplying small volumes of enteral milk feeds (10– 24 mL/kg/day) to the infant to promote the development of the immature gastrointestinal tract and is not considered to contribute to nutrition.",
+     "style": "disc"
+    },
+    {
+     "text": "In clinically stable infants, it is recommended to initiate trophic feeding within the first 24 hrs of life.",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluate feeding tolerance daily, and judgment should be made whether trophic feeds should continue or to introduce the standard progression of feeds according to protocol .",
+     "style": "disc"
+    },
+    {
+     "text": "Introduce progression of feeds no later than the fourth day of life, except if there are clinical reasons to prevent the advancement.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-13"
+  },
+  {
+   "type": "h3",
+   "page": 241,
+   "text": "4.5.6 Rate of Advancement of Enteral Feeds",
+   "id": "4.5-14"
+  },
+  {
+   "type": "ul",
+   "page": 241,
+   "items": [
+    {
+     "text": "In babies weighing <1 kg at birth and other high-risk infants, start nutritional feeds at 15–20 mL/kg/day and increase by 15–20 mL/kg/day (trophic feeds). If the feeds are tolerated for about 2–3 days, contemplate faster advancement of feeding volumes (30– 40 mL/kg/day) .",
+     "style": "disc"
+    },
+    {
+     "text": "For babies weighing ≥1 kg at birth, consider starting with nutritional feeds at 30 mL/kg/day and increasing by 30 mL/kg/day,.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-15"
+  },
+  {
+   "type": "h3",
+   "page": 241,
+   "text": "4.5.7 What to Feed",
+   "id": "4.5-16"
+  },
+  {
+   "type": "h4",
+   "page": 241,
+   "text": "Human Milk:",
+   "id": "4.5-17"
+  },
+  {
+   "type": "ul",
+   "page": 241,
+   "items": [
+    {
+     "text": "Human breast milk reduces rates of life-threatening conditions (NEC, sepsis).",
+     "style": "disc"
+    },
+    {
+     "text": "Shortens hospital stay.",
+     "style": "disc"
+    },
+    {
+     "text": "Improves long-term neurodevelopmental outcome.",
+     "style": "disc"
+    },
+    {
+     "text": "Colostrum has a positive effect on immune function of preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Pumped breast milk should be labeled C kept refrigerated rather than frozen, as it has more anti-infective properties.",
+     "style": "disc"
+    },
+    {
+     "text": "Freshly expressed breast milk should be used:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Within 4 hours if left in room temperature.",
+       "style": "circle"
+      },
+      {
+       "text": "5–7 days if refrigerated.",
+       "style": "circle"
+      },
+      {
+       "text": "3–4 months if frozen.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-18"
+  },
+  {
+   "type": "h4",
+   "page": 241,
+   "text": "Human Milk Substitutes",
+   "id": "4.5-19"
+  },
+  {
+   "type": "ul",
+   "page": 241,
+   "items": [
+    {
+     "text": "Special preterm formulas (22, 24, 26 C 30 kcal/oz) can be used. Other forms of diluted milk, dextrose, or oral rehydration solutions are not recommended.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-20"
+  },
+  {
+   "type": "h4",
+   "page": 241,
+   "text": "Human Milk Fortification",
+   "id": "4.5-21"
+  },
+  {
+   "type": "ul",
+   "page": 241,
+   "items": [
+    {
+     "text": "While mature breast milk is the most ideal, protective food for preventing complications like necrotizing enterocolitis (NEC) in premature infants, it lacks sufficient protein, calcium, and phosphorus for a very preterm newborn (birthweight <1500g) to thrive and grow at the rate they would inside the womb.",
+     "style": "disc"
+    },
+    {
+     "text": "Very preterm and VLBW infants fed on human milk should be supplemented with protein, calcium, phosphorus, and micronutrients.",
+     "style": "disc"
+    },
+    {
+     "text": "Human milk fortifiers (HMFs): These are typically commercially prepared powders or liquids (made from cow’s milk or human milk) that contain concentrated protein, calcium, phosphorus, and vitamins.",
+     "style": "disc"
+    },
+    {
+     "text": "Fortification should be started when the infant is tolerating at least 120 mL/kg/day.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-22"
+  },
+  {
+   "type": "ul",
+   "page": 242,
+   "items": [
+    {
+     "text": "Fortification should be continued until the infant is at least 2 kg or is established at breastfeeding and growing well.",
+     "style": "disc"
+    },
+    {
+     "text": "It can be used for longer periods of time in nutritionally compromised infants.",
+     "style": "disc"
+    },
+    {
+     "text": "If commercial fortifiers are unavailable or unobtainable, expressed breast milk can be fortified by using newborn standard formula or premature formula.",
+     "style": "disc"
+    },
+    {
+     "text": "If no fortification products or formula is available the volume of expressed breast milk that is fed to the baby could be increased to 200mL/kg/day divided into 8 feeds. One should do this under close medical supervision to avoid any complications of fluid volume overload.",
+     "style": "disc"
+    },
+    {
+     "text": "Even a volume of 220mL/kg/day can be considered if the following conditions are excluded: a patent ductus arteriosus, congenital cardiac conditions, or chronic lung disease, where high feeding volumes should be avoided.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-23"
+  },
+  {
+   "type": "p",
+   "page": 242,
+   "text": "Vitamin and Mineral Supplementation",
+   "id": "4.5-24"
+  },
+  {
+   "type": "ul",
+   "page": 242,
+   "items": [
+    {
+     "text": "Preterm newborns require targeted vitamin and mineral supplementation due to low nutrient stores at birth, rapid postnatal growth, and immature digestive systems.",
+     "style": "disc"
+    },
+    {
+     "text": "Preterm infants, growth-restricted infants and term infants who have been very ill all need supplementation of vitamins and certain minerals.",
+     "style": "disc"
+    },
+    {
+     "text": "Vitamin and iron supplementation starts as soon as a baby is on full enteral or oral **feeds and continues until age 6 to 12 months**.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-25"
+  },
+  {
+   "type": "h3",
+   "page": 242,
+   "text": "4.5.8 Core vitamins requiring supplementation",
+   "id": "4.5-26"
+  },
+  {
+   "type": "ul",
+   "page": 242,
+   "items": [
+    {
+     "text": "**Vitamin D:** Promotes intestinal mineral absorption and prevents metabolic bone disease of prematurity. The American Academy of Paediatrics (AAP) recommends 400 IU/day for infants weighing less than 1500 grams, while European bodies (ESPGHAN) advise 800–1000 IU/day.",
+     "style": "disc"
+    },
+    {
+     "text": "**Vitamin A:** Essential for tissue differentiation, eye health, and lung development. It significantly lowers the risk of bronchopulmonary dysplasia (BPD) in very low birth weight (VLBW) infants. Recommended intakes range from 700 to 1500 IU/kg/day.",
+     "style": "disc"
+    },
+    {
+     "text": "**Routine multivitamins:** Preterm newborns (especially those born <34 weeks’ gestation or <1.8 kg) require daily multivitamin drops once they tolerate full enteral volumes. This ensures adequate ingestion of water-soluble and fat-soluble vitamins.",
+     "style": "disc"
+    },
+    {
+     "text": "**Folic acid (Vitamin B9):** Frequently supplemented to reduce the severity of anemia of prematurity, particularly in infants experiencing rapid catch-up growth or hemolysis.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-27"
+  },
+  {
+   "type": "ul",
+   "page": 243,
+   "items": [
+    {
+     "text": "**Vitamin K:** Given as a prophylactic injection at birth to prevent hemorrhagic disease. Breastfed preterm infants require continued intake via milk fortifiers, as unfortified breast milk lacks adequate ongoing levels.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-28"
+  },
+  {
+   "type": "h3",
+   "page": 243,
+   "text": "4.5.9 Essential minerals requiring supplementation",
+   "id": "4.5-29"
+  },
+  {
+   "type": "ul",
+   "page": 243,
+   "items": [
+    {
+     "text": "**Iron:** Preterm infants miss out on third-trimester iron accumulation and face rapid red blood cell production.",
+     "style": "disc"
+    },
+    {
+     "text": "Iron supplemental dosage is usually given in elemental iron (eFe+).",
+     "style": "disc"
+    },
+    {
+     "text": "Routine oral iron supplementation at 2–3 mg elemental iron per kg/day is introduced by 2–4 weeks of age. It is routinely continued until 6 to 12 months of chronological age to avoid neurodevelopmental delays.",
+     "style": "disc"
+    },
+    {
+     "text": "Different forms of iron supplements have varying percentages of eFe+ per mL dosage.",
+     "style": "disc"
+    },
+    {
+     "text": "**Ferrous sulphate** (150mg in 5 mL = 30mg elemental iron ⇨6mg/1mL).",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Prophylaxis: 2–3mg eFe+/kg/day (0.3–0.5mL/kg/day).",
+       "style": "circle"
+      },
+      {
+       "text": "Treatment dose: 3–6mg eFe+ /kg/day (0.5–1mL/kg/day).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Ferrous gluconate** (350mg in 5 mL = 42mg eFe+⇨8.4mg/1mL).",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Prophylaxis: 2–3mg eFe+/kg/d (0.2–0.4mL/kg/day).",
+       "style": "circle"
+      },
+      {
+       "text": "Treatment dose: 3–6 eFe+/kg/d (0.4–0.7mL/kg/day).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Calcium and phosphorus:** Over 80% of bone mineralization occurs in the final trimester. To achieve normal bone growth and avoid osteopenia.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Enterally fed preterm infants require a goal of 120–220 mg/kg/day of calcium and 70–140 mg/kg/day of phosphorus. This is primarily achieved via human milk fortifiers or premature infant formulas.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Zinc:** Necessary for overall linear growth and cellular immunity. While preterm formulas include zinc, exclusive, unfortified breast milk fails to meet the higher intrauterine accretion requirements of extremely low birth weight infants.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "The recommended daily dosage of elemental zinc typically ranges from 1–3 mg/kg/day (ESPGHAN) for oral (enteral) supplementation once full feeds are established.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-30"
+  },
+  {
+   "type": "h3",
+   "page": 244,
+   "text": "4.5.1 Feeding volumes per birthweight category",
+   "id": "4.5-31"
+  },
+  {
+   "type": "h4",
+   "page": 244,
+   "text": "Birthweight category from 500g to 1000g",
+   "id": "4.5-32"
+  },
+  {
+   "type": "chart",
+   "page": 244,
+   "chart": "fig-244-1",
+   "id": "4.5-33"
+  },
+  {
+   "type": "h4",
+   "page": 244,
+   "text": "Birthweight category from 1100g to 1500g",
+   "id": "4.5-34"
+  },
+  {
+   "type": "chart",
+   "page": 244,
+   "chart": "fig-244-2",
+   "id": "4.5-35"
+  },
+  {
+   "type": "h4",
+   "page": 245,
+   "text": "Birthweight category from 1600 to 2500g",
+   "id": "4.5-36"
+  },
+  {
+   "type": "chart",
+   "page": 245,
+   "chart": "fig-245-1",
+   "id": "4.5-37"
+  },
+  {
+   "type": "h3",
+   "page": 245,
+   "text": "4.5.10 Assessment of Gastrointestinal Readiness for Enteral Feeds",
+   "id": "4.5-38"
+  },
+  {
+   "type": "p",
+   "page": 245,
+   "text": "Prioritize the early initiation of enteral feeds (gavage feeds via a gastric tube) in all sick and small newborns. Upon ward admission, immediately assess the infant for feed readiness to initiate trophic feeding safely and quickly.",
+   "id": "4.5-39"
+  },
+  {
+   "type": "ul",
+   "page": 245,
+   "items": [
+    {
+     "text": "For gastrointestinal readiness, a soft, non-tender and non-distended abdomen is a key indicator of gastrointestinal (GI) tolerance and readiness.",
+     "style": "disc"
+    },
+    {
+     "text": "Conversely, a rigid or distended abdomen combined with profuse vomiting often signals feeding intolerance or obstruction.",
+     "style": "disc"
+    },
+    {
+     "text": "Historically, routine checks of gastric residuals were practiced when feeding very ill or preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "However, routine checks of gastric residuals often do more harm than good for premature babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Why does this practice cause harm?",
+     "style": "disc",
+     "items": [
+      {
+       "text": "It disrupts acid production: Drawing out stomach contents stops the natural creation of hydrochloric acid.",
+       "style": "circle"
+      },
+      {
+       "text": "It increases infection risk: Without strong stomach acid, dangerous bacteria can easily grow and multiply.",
+       "style": "circle"
+      },
+      {
+       "text": "It harms milk digestion: Low acid levels deactivate pepsin, the main enzyme needed to break down milk proteins.",
+       "style": "circle"
+      },
+      {
+       "text": "It causes feeding problems: Inactive enzymes and bacterial overgrowth ultimately lead to worse feeding intolerance.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-40"
+  },
+  {
+   "type": "ul",
+   "page": 246,
+   "items": [
+    {
+     "text": "Only check for gastric residual volume (GRV) if there are clear signs of gastrointestinal pathology. Do not stop feeding a baby just because of a GRV, unless the baby also shows clear signs of illness like bile-stained vomit, severe abdominal distention, bloody stools and systemic instability (abnormal vitals).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-41"
+  },
+  {
+   "type": "h3",
+   "page": 246,
+   "text": "4.5.11 Assessment of Oral Feeding Readiness",
+   "id": "4.5-42"
+  },
+  {
+   "type": "p",
+   "page": 246,
+   "text": "A baby must be able to manage their own saliva before oral feeding can be considered. Determine oral feeding readiness by assessing the following:",
+   "id": "4.5-43"
+  },
+  {
+   "type": "ul",
+   "page": 246,
+   "items": [
+    {
+     "text": "Presence of rooting and sucking reflexes, and feeding cues (open mouth, bringing hands to mouth, sucking on fingers). These obvious feeding cues may be reduced or absent in sick or very preterm newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "The key to safe feeding is watching for behavioral signs such as quiet alertness and rooting reflexes, motor and suckling signs, and physiological stability such as stable breathing before progressing to breast or cup feeds.",
+     "style": "disc"
+    },
+    {
+     "text": "Observing the right cues ensures that the baby does not experience physiological stress (like a drop in heart rate or oxygen) while trying to feed.",
+     "style": "disc"
+    },
+    {
+     "text": "Recognizing feeding readiness in a preterm newborn is about assessing their overall neurological, motor, and physiological stability.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-44"
+  },
+  {
+   "type": "h4",
+   "page": 246,
+   "text": "Behavioral signs (state of alertness)",
+   "id": "4.5-45"
+  },
+  {
+   "type": "ul",
+   "page": 246,
+   "items": [
+    {
+     "text": "Preterm infants need to reach a wakeful, organized state before they can feed.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Quiet alertness: The baby is awake, their eyes are open, and they are engaged without being overly fussy or agitated.",
+       "style": "circle"
+      },
+      {
+       "text": "Increased activity: There may be increased movement of their arms, legs, and facial expressions.",
+       "style": "circle"
+      },
+      {
+       "text": "Rooting: When the baby's cheek or lip is gently touched, they turn their head toward the touch and open their mouth.",
+       "style": "circle"
+      },
+      {
+       "text": "Mouth movements: Smacking the lips, opening and closing the mouth, or sticking the tongue out.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-46"
+  },
+  {
+   "type": "h4",
+   "page": 246,
+   "text": "Motor and suckling signs (oral readiness)",
+   "id": "4.5-47"
+  },
+  {
+   "type": "ul",
+   "page": 246,
+   "items": [
+    {
+     "text": "These signs show that the baby has the muscle coordination to draw and hold onto milk:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Hand-to-mouth movements: The baby repeatedly brings their fingers or hands to their mouth and sucks on them.",
+       "style": "circle"
+      },
+      {
+       "text": "Muscle tone: The baby maintains a gently flexed, normal resting posture rather than being entirely limp or overly rigid.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-48"
+  },
+  {
+   "type": "ul",
+   "page": 247,
+   "items": [
+    {
+     "text": "Strong non-nutritive suckle (NNS): When a caregiver's gloved finger is placed in the baby's mouth, the baby closes their lips around it and pulls strongly.",
+     "style": "circle"
+    }
+   ],
+   "id": "4.5-49"
+  },
+  {
+   "type": "h4",
+   "page": 247,
+   "text": "Physiological stability (the core system)",
+   "id": "4.5-50"
+  },
+  {
+   "type": "ul",
+   "page": 247,
+   "items": [
+    {
+     "text": "Stable vital signs:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Stable breathing: The baby can breathe comfortably (usually between 40–60 breaths per minute) without increased effort or flaring their nostrils.",
+       "style": "circle"
+      },
+      {
+       "text": "Stable heart rate: No sudden slowing of the heart rate (bradycardia) or drops in blood oxygen levels.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Well-coordinated suck-swallow-breathe (SSB) pattern.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Even if cues are present, a sick or preterm baby is only ready to feed if their body is strong enough to coordinate SSB. This involves observing the baby during active feeding.",
+       "style": "circle"
+      },
+      {
+       "text": "If a baby struggles to coordinate SSB, they are at risk of choking or aspirating milk into their airways.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Watch out for these SSB incoordination signs during or after feeds:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Stress cues**: Forehead furrowing, splayed fingers, watery eyes, or turning away.",
+       "style": "circle"
+      },
+      {
+       "text": "**Increased work of breathing**: Flaring nostrils, rapid breathing, or chest retractions during breaks.",
+       "style": "circle"
+      },
+      {
+       "text": "**Clinical distress**: Coughing, gagging, or wheezing during the feed.",
+       "style": "circle"
+      },
+      {
+       "text": "**Fatigue**: Falling asleep very quickly or taking over 30 minutes to finish a minimal amount of milk.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-51"
+  },
+  {
+   "type": "p",
+   "page": 247,
+   "text": "Signs that a baby is NOT ready for oral feeding",
+   "id": "4.5-52"
+  },
+  {
+   "type": "ul",
+   "page": 247,
+   "items": [
+    {
+     "text": "If the baby shows stress signals during an attempt to feed, it is best to stop the oral feed attempt entirely.",
+     "style": "disc"
+    },
+    {
+     "text": "Watch out for:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Color changes**: Turning pale, bluish, or greyish.",
+       "style": "circle"
+      },
+      {
+       "text": "**Respiratory distress**: Gulping, coughing, choking, or having apnea",
+       "style": "circle"
+      },
+      {
+       "text": "**Agitation and fatigue**: Becoming excessively floppy, falling asleep immediately, or displaying panicked, strained fussing.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-53"
+  },
+  {
+   "type": "h3",
+   "page": 248,
+   "text": "4.5.12 Feeding Intolerance",
+   "id": "4.5-54"
+  },
+  {
+   "type": "p",
+   "page": 248,
+   "text": "Episodes of feeding intolerance are common in preterm infants, contributor factors include poor peristalsis, poor esophageal sphincter tone, delayed gastric emptying, increased reflux, significant gastric feed residues, immature digestive enzymes, and structural immaturity of the intestine contributing to intolerance.",
+   "id": "4.5-55"
+  },
+  {
+   "type": "ul",
+   "page": 248,
+   "items": [
+    {
+     "text": "Feeding intolerance is commonly experienced in ELBW and very preterm newborns and frequently interferes with the progression of the enteral feeding strategy.",
+     "style": "disc"
+    },
+    {
+     "text": "The causes of feeding intolerance may include microbiota imbalance, colonization of uncommon and sometimes pathological intestinal microflora, and reduced immune response.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-56"
+  },
+  {
+   "type": "h4",
+   "page": 248,
+   "text": "Signs of feeding intolerance include:",
+   "id": "4.5-57"
+  },
+  {
+   "type": "ul",
+   "page": 248,
+   "items": [
+    {
+     "text": "**Vomiting:** A small volume of altered milk is usually benign while significant and frequent vomiting, bile, or blood-stained vomitus should be assessed. **Continued** vomiting of bile-stained fluid may be a sign of bowel obstruction or ileus.",
+     "style": "disc"
+    },
+    {
+     "text": "**Abdominal Distension:** abdominal distension is considered significant if more than 2 cm compared to previous measurement or associated with bilious gastric residual or erythema on the abdominal wall, Mild abdominal fullness with increase in girth less than 2 cm after bolus feeds or use of nasal CPAP is not uncommon.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastric residuals:",
+     "style": "disc"
+    },
+    {
+     "text": "Blood stained, or maximum residual volumes correlate with feeding intolerance and subsequent development of NEC. Gastric residuals are considered significant if:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Greater than 50% of the previous feed.",
+       "style": "circle"
+      },
+      {
+       "text": "Blood or bile stained.",
+       "style": "circle"
+      },
+      {
+       "text": "Associated with significant systemic manifestations.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Bloody stools",
+     "style": "disc"
+    },
+    {
+     "text": "Systemic features include:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Thermal instability",
+       "style": "circle"
+      },
+      {
+       "text": "Apnea",
+       "style": "circle"
+      },
+      {
+       "text": "Bradycardia",
+       "style": "circle"
+      },
+      {
+       "text": "Lethargy",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-58"
+  },
+  {
+   "type": "chart",
+   "page": 249,
+   "chart": "feeding-intolerance-approach",
+   "id": "4.5-59"
+  },
+  {
+   "type": "h3",
+   "page": 249,
+   "text": "4.5.13 Management of Feeding Intolerance",
+   "id": "4.5-60"
+  },
+  {
+   "type": "p",
+   "page": 249,
+   "text": "Following are management steps for different situations of feeding intolerance:",
+   "id": "4.5-61"
+  },
+  {
+   "type": "ul",
+   "page": 249,
+   "items": [
+    {
+     "text": "**Gastric residual volume is low**, non-bile, no blood, benign abdominal exam:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Continue feeding",
+       "style": "circle"
+      },
+      {
+       "text": "Monitor and follow up",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Gastric residual volume is moderate (30–50%),** no bile or blood, benign abdominal exam:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Reduce feed volume",
+       "style": "circle"
+      },
+      {
+       "text": "Monitor and follow up",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Gastric residual is large (>50%),** no bile or blood, benign abdominal exam:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Stop 2–4 feeds",
+       "style": "circle"
+      },
+      {
+       "text": "Assess clinically C investigate if indicated",
+       "style": "circle"
+      },
+      {
+       "text": "Monitor C follow up",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Gastric residual is bile or blood-stained:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Stop feeds",
+       "style": "circle"
+      },
+      {
+       "text": "Assess clinically",
+       "style": "circle"
+      },
+      {
+       "text": "Request septic workup, laboratory investigations and abdominal X-ray",
+       "style": "circle"
+      },
+      {
+       "text": "Consider inserting a gastric tube for free drainage.",
+       "style": "circle"
+      },
+      {
+       "text": "Consider starting intravenous fluids and antibiotics.",
+       "style": "circle"
+      },
+      {
+       "text": "Consider initiating TPN.",
+       "style": "circle"
+      },
+      {
+       "text": "Follow up",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-62"
+  },
+  {
+   "type": "chart",
+   "page": 250,
+   "chart": "feeding-intolerance-risk",
+   "id": "4.5-63"
+  },
+  {
+   "type": "h3",
+   "page": 250,
+   "text": "4.5.14 Monitoring Nutritional Intake",
+   "id": "4.5-64"
+  },
+  {
+   "type": "p",
+   "page": 250,
+   "text": "Monitoring nutritional intake in small and sick newborns requires a precise, multi-layered approach to balance their high metabolic demands against fragile metabolic systems. Clinical protocols require tracking daily physical inputs alongside specific chemical and physiological markers to prevent severe complications. The essential protocols for tracking and evaluating neonatal nutritional health include:",
+   "id": "4.5-65"
+  },
+  {
+   "type": "h4",
+   "page": 250,
+   "text": "Input and output tracking (fluid balances)",
+   "id": "4.5-66"
+  },
+  {
+   "type": "ul",
+   "page": 250,
+   "items": [
+    {
+     "text": "Total fluid intake: Make precise calculations of mL/kg/day, ensuring amounts do not exceed 200 mL/kg/day without senior specialist consultation.",
+     "style": "disc"
+    },
+    {
+     "text": "Enteral vs. parenteral volumes: Measure the explicit split between IV fluids / total parenteral nutrition (TPN) and milk volumes (EBM or formula) for enteral feeds.",
+     "style": "disc"
+    },
+    {
+     "text": "Excretions logging: Record the absolute number of wet nappies and stools daily to determine fluid retention status and systemic hydration.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-67"
+  },
+  {
+   "type": "h4",
+   "page": 250,
+   "text": "Serial anthropometric growth charts",
+   "id": "4.5-68"
+  },
+  {
+   "type": "ul",
+   "page": 250,
+   "items": [
+    {
+     "text": "Weight monitoring: Track body mass daily for critical infants, or at least three times a week for stable infants.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Limit initial birth weight loss to ≤ 10%, for both term and preterm newborns.",
+       "style": "circle"
+      },
+      {
+       "text": "Aim for a steady daily weight gain target of 25–30 g/day in term infants and 15–20 g/day for preterm newborns, once stable and on full feeds.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Time in days to regain birthweight:",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-69"
+  },
+  {
+   "type": "ul",
+   "page": 251,
+   "items": [
+    {
+     "text": "Preterm baby – between 10 and 16 days.",
+     "style": "circle"
+    },
+    {
+     "text": "Term baby – between 7 and 13 days.",
+     "style": "circle"
+    },
+    {
+     "text": "Skeletal and brain growth: Measure length and head circumference weekly; a healthy neonate should increase by roughly 0.75 cm/week for both measurements.",
+     "style": "disc"
+    },
+    {
+     "text": "Specialized plotting: Plot measurements on specialized growth curves such as the Fenton preterm growth charts (see annex).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-70"
+  },
+  {
+   "type": "h4",
+   "page": 251,
+   "text": "Biochemical markers and metabolic screening",
+   "id": "4.5-71"
+  },
+  {
+   "type": "ul",
+   "page": 251,
+   "items": [
+    {
+     "text": "Blood glucose levels: Test serum glucose frequently (e.g., every 1 to 3 hours during feeding adjustments) to keep values stable between 2.6 and 7.0 mmol/L.",
+     "style": "disc"
+    },
+    {
+     "text": "Protein status: Evaluate blood urea nitrogen (BUN) and short-term visceral proteins like prealbumin to verify if current protein intake (2.5–4.0 g/kg/day based on gestational age) is sufficient.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Check s-urea and bicarbonate in all small babies <1500 g or babies who have poor weight gain.",
+       "style": "circle"
+      },
+      {
+       "text": "Urea <1.8 mmol/L indicates too little protein in the diet. Consider increasing milk volume or fortifying feeds.",
+       "style": "circle"
+      },
+      {
+       "text": "If the baby is acidotic (HCO less than 18 mmol/L or mEq/L), consider oral bicarbonate of soda treatment.",
+       "style": "circle"
+      },
+      {
+       "text": "Dosage of sodium bicarbonate 85%: 05–1mL/feed x8/24hours. Continue until acidosis has improved.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Bone mineral chemistry: Check serum alkaline phosphatase alongside serum phosphate levels regularly to screen for metabolic bone disease of prematurity.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "s-Phosphate levels: All infants who are very preterm (<30 weeks of gestation) or with a birth weight <1301g; lose phosphate through their immature kidneys and develop hypophosphatemic rickets (metabolic bone disease of prematurity).",
+       "style": "circle"
+      },
+      {
+       "text": "Do a screening s-phosphate level at 3–4 weeks of age or before discharge.",
+       "style": "circle"
+      },
+      {
+       "text": "Normal values for preterm infants are >1.9 mmol/L. If the s-phosphate level is <1.8mmol/L, the infant should receive oral phosphate supplementation.",
+       "style": "circle"
+      },
+      {
+       "text": "Fleet enemas contain high phosphate levels and can be used to treat babies with low s-phosphate levels. The fleet enema fluid is sterile and can be given orally to the infant.",
+       "style": "circle"
+      },
+      {
+       "text": "Fleet enema dosage 0.2mL with each feed x 8 = 1.6 mL/day for 7–10 days. (A once-off large volume of fleet enema orally may cause vomiting in the baby.)",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.5-72"
+  },
+  {
+   "type": "ul",
+   "page": 252,
+   "items": [
+    {
+     "text": "Repeat s-phosphate blood test after 5–7 days on therapy. If the s-phosphate level is above 1.90 mmol/L, supplementation can be stopped.",
+     "style": "circle"
+    },
+    {
+     "text": "Too much and too high a dosage of phosphate may cause hypocalcemia with tetany as a complication.",
+     "style": "circle"
+    }
+   ],
+   "id": "4.5-73"
+  },
+  {
+   "type": "h4",
+   "page": 252,
+   "text": "Clinical feeding tolerance assessments",
+   "id": "4.5-74"
+  },
+  {
+   "type": "ul",
+   "page": 252,
+   "items": [
+    {
+     "text": "Physical red flags: Examine the newborn continuously for danger signs such as abdominal distention, visibly looped bowels, vomiting, or absent bowel sounds.",
+     "style": "disc"
+    },
+    {
+     "text": "When any of these clinical signs are evident, check gastric residuals before the next bolus feed is given. Large gastric residuals together with the above red flag signs may indicate feeding intolerance or NEC. See Section 4.5.20 for more on diagnosing and managing feeding intolerance and Section 4.5.21 for signs of NEC.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-75"
+  },
+  {
+   "type": "h4",
+   "page": 252,
+   "text": "Post-Discharge Feeding",
+   "id": "4.5-76"
+  },
+  {
+   "type": "ul",
+   "page": 252,
+   "items": [
+    {
+     "text": "Preterm Infants are in state of suboptimal nutrition at or after discharge. It is likely that improving their nutritional status would be beneficial in the short C long term health C development.",
+     "style": "disc"
+    },
+    {
+     "text": "Preterm formulas contain more protein and sufficient energy, it also contains extra calcium, phosphorous C zinc.",
+     "style": "disc"
+    },
+    {
+     "text": "It is advised to Continue Breast Feeding with mineral Supplement. If on preterm formula this should continue for 9–12 Month post term.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-77"
+  },
+  {
+   "type": "h4",
+   "page": 253,
+   "text": "Annex (1) Fenton Growth Chart for premature Boys",
+   "id": "4.5-78"
+  },
+  {
+   "type": "p",
+   "page": 253,
+   "text": "With permission from professor Tanis R Fenton",
+   "id": "4.5-79"
+  },
+  {
+   "type": "chart",
+   "page": 253,
+   "chart": "fig-253-1",
+   "id": "4.5-80"
+  },
+  {
+   "type": "h4",
+   "page": 254,
+   "text": "Annex (2) Fenton Growth Chart for premature Girls",
+   "id": "4.5-81"
+  },
+  {
+   "type": "p",
+   "page": 254,
+   "text": "With permission from professor Tanis R Fenton",
+   "id": "4.5-82"
+  },
+  {
+   "type": "chart",
+   "page": 254,
+   "chart": "fig-254-1",
+   "id": "4.5-83"
+  },
+  {
+   "type": "h4",
+   "page": 255,
+   "text": "References",
+   "id": "4.5-84"
+  },
+  {
+   "type": "ul",
+   "page": 255,
+   "items": [
+    {
+     "text": "Saudi Neonatology Society Guidelines of Enteral Feeding for Preterm Infants in Saudi Arabia.",
+     "style": "disc"
+    },
+    {
+     "text": "Suhair A. Othman. A Practical Guide to Neonatal Care. 3rd edition.",
+     "style": "disc"
+    },
+    {
+     "text": "Salas AA, Travers CP. The practice of enteral nutrition: Clinical evidence for feeding protocols. Clinics in Perinatology. 2023;50(6):607-623. doi: 10.1016/j.clp.2023.04.005",
+     "style": "disc"
+    },
+    {
+     "text": "McCain GC. An evidence-based guideline for introducing oral feeding to healthy preterm infants. Neonatal Network. 2003;22(5):45-50. doi: 10.1891/0730- 0832.22.5.45",
+     "style": "disc"
+    },
+    {
+     "text": "Lau C, Smith EO, Schanler RJ. Coordination of suck-swallow and swallow respiration in preterm infants. Acta Paediatrica. 2003;92(6):721-7.",
+     "style": "disc"
+    },
+    {
+     "text": "Thoyre SM, Shaker CS, Pridham KF. The early feeding skills assessment for preterm infants. Neonatal Network. 2005;24(3):7-16. doi: 10.1891/0730-0832.24.3.7",
+     "style": "disc"
+    },
+    {
+     "text": "Astuti DD, Rustina Y, Wanda D. Oral feeding skills in premature infants: A concept analysis. Belitung Nursing Journal. 2022;8(4):280-286. doi: 10.33546/bnj.2107",
+     "style": "disc"
+    },
+    {
+     "text": "Dutta S, Singh B, Chessell L, Wilson J, Janes M, McDonald K, Shahid S, Gardner VA, Hjartarson A, Purcha M, Watson J, de Boer C, Gaal B, Fusch C. Guidelines for feeding very low birth weight infants. Nutrients. 2015;7(1):423-42. doi: 10.3390/nu7010423",
+     "style": "disc"
+    },
+    {
+     "text": "SIFT Investigators Group. The speed of increasing milk feeds: a randomised controlled trial. BMC Pediatrics. 2017;17(1):39. doi: doi: 10.1186/s12887-017-0794-z",
+     "style": "disc"
+    },
+    {
+     "text": "Snyder R, Herdt A, Mejias-Cepeda N, Ladino, J., Crowley, K., & Levy, P. Early Provision of Oropharyngeal Colostrum Leads to Sustained Breast Milk Feedings in Preterm Infants. Pediatrics & Neonatology. 2017;58(6), 534–540. doi: 10.1016/j.pedneo.2017.04.003",
+     "style": "disc"
+    },
+    {
+     "text": "Thoyre SM, Shaker CS, Pridham KF. The early feeding skills assessment for preterm infants. Neonatal Network. 2005;24(3):7–16. doi: 10.1891/0730-0832.24.3.7",
+     "style": "disc"
+    },
+    {
+     "text": "Van Rooyen E. (compiler). Feeding preterm and low-birthweight newborns: a one-stop resource document for developing country-specific implementation guidelines, protocols, standard operating procedures and job aids (version 1.2). UNICEF & University of Pretoria, August 2023. Available from: https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10- 23.zp243054.pdf?VersionId=Z8dr23D74k__u_kS1qNgjzifSLAXiob_",
+     "style": "disc"
+    }
+   ],
+   "id": "4.5-85"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-244-1",
+   "section": "4.5",
+   "page": 244,
+   "kind": "figure",
+   "title": "Feeding volume in ml to be given every 3 hours x 8 times in 24 hours (birthweight 500g to 1000g)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-244-1.webp",
+   "pdfText": [],
+   "text": [
+    "Feeding volume in ml to be given every 3 hours x 8 times in 24 hours",
+    "Birthweight in gram"
+   ],
+   "region": {
+    "pdf_page": 268,
+    "box": [
+     72.0,
+     114.4,
+     498.1,
+     364.9
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "Day of life"
+     ],
+     [
+      "ml/kg/ day"
+     ],
+     [
+      "500g"
+     ],
+     [
+      "600g"
+     ],
+     [
+      "700g"
+     ],
+     [
+      "750g"
+     ],
+     [
+      "ml/kg/ day"
+     ],
+     [
+      "800g"
+     ],
+     [
+      "900g"
+     ],
+     [
+      "1000g"
+     ],
+     [
+      "Comments"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "1"
+      ],
+      [
+       "**12**"
+      ],
+      [
+       "0.5"
+      ],
+      [
+       "1"
+      ],
+      [
+       "1"
+      ],
+      [
+       "1"
+      ],
+      [
+       "**16**"
+      ],
+      [
+       "1.5"
+      ],
+      [
+       "1.5"
+      ],
+      [
+       "2"
+      ],
+      [
+       "{{span:2}}",
+       "Advance trophic feeds every day if there are no signs of feeding intolerance"
+      ]
+     ],
+     [
+      [
+       "2"
+      ],
+      [
+       "**24**"
+      ],
+      [
+       "1.5"
+      ],
+      [
+       "2"
+      ],
+      [
+       "2"
+      ],
+      [
+       "2"
+      ],
+      [
+       "**32**"
+      ],
+      [
+       "3"
+      ],
+      [
+       "3"
+      ],
+      [
+       "4"
+      ],
+      []
+     ],
+     [
+      [
+       "3"
+      ],
+      [
+       "**36**"
+      ],
+      [
+       "2"
+      ],
+      [
+       "2.5"
+      ],
+      [
+       "3"
+      ],
+      [
+       "3"
+      ],
+      [
+       "**48**"
+      ],
+      [
+       "5"
+      ],
+      [
+       "5"
+      ],
+      [
+       "6"
+      ],
+      [
+       "{{span:4}}",
+       "From day 6, IV fluids can be stopped if the baby is capable of taking these volumes via a gastric tube"
+      ]
+     ],
+     [
+      [
+       "4"
+      ],
+      [
+       "**50**"
+      ],
+      [
+       "3"
+      ],
+      [
+       "4"
+      ],
+      [
+       "4"
+      ],
+      [
+       "4.5"
+      ],
+      [
+       "**70**"
+      ],
+      [
+       "7"
+      ],
+      [
+       "8"
+      ],
+      [
+       "9"
+      ],
+      []
+     ],
+     [
+      [
+       "5"
+      ],
+      [
+       "**80**"
+      ],
+      [
+       "5"
+      ],
+      [
+       "6"
+      ],
+      [
+       "7"
+      ],
+      [
+       "7.5"
+      ],
+      [
+       "**100**"
+      ],
+      [
+       "10"
+      ],
+      [
+       "11"
+      ],
+      [
+       "12"
+      ],
+      []
+     ],
+     [
+      [
+       "6"
+      ],
+      [
+       "**110**"
+      ],
+      [
+       "7"
+      ],
+      [
+       "8"
+      ],
+      [
+       "9.5"
+      ],
+      [
+       "10"
+      ],
+      [
+       "**130**"
+      ],
+      [
+       "13"
+      ],
+      [
+       "15"
+      ],
+      [
+       "16"
+      ],
+      []
+     ],
+     [
+      [
+       "7"
+      ],
+      [
+       "**140**"
+      ],
+      [
+       "9"
+      ],
+      [
+       "10.5"
+      ],
+      [
+       "12"
+      ],
+      [
+       "13"
+      ],
+      [
+       "**160**"
+      ],
+      [
+       "16"
+      ],
+      [
+       "18"
+      ],
+      [
+       "20"
+      ],
+      [
+       "{{span:4}}",
+       "From day 7, IV fluids can be stopped if the baby is capable of taking these volumes via a gastric tube"
+      ]
+     ],
+     [
+      [
+       "8"
+      ],
+      [
+       "**170**"
+      ],
+      [
+       "10.5"
+      ],
+      [
+       "13"
+      ],
+      [
+       "15"
+      ],
+      [
+       "16"
+      ],
+      [
+       "**180**"
+      ],
+      [
+       "18"
+      ],
+      [
+       "20"
+      ],
+      [
+       "22"
+      ],
+      []
+     ],
+     [
+      [
+       "9"
+      ],
+      [
+       "**180**"
+      ],
+      [
+       "11"
+      ],
+      [
+       "13.5"
+      ],
+      [
+       "16"
+      ],
+      [
+       "17"
+      ],
+      [
+       "**200***"
+      ],
+      [
+       "20"
+      ],
+      [
+       "22"
+      ],
+      [
+       "25"
+      ],
+      []
+     ],
+     [
+      [
+       "10"
+      ],
+      [
+       "**200***"
+      ],
+      [
+       "12.5"
+      ],
+      [
+       "15"
+      ],
+      [
+       "17.5"
+      ],
+      [
+       "19"
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+     ]
+    ],
+    "note": "* If there is poor growth and no breastmilk fortification is possible, increase feed volume to 200ml per kg per day."
+   }
+  },
+  {
+   "id": "fig-244-2",
+   "section": "4.5",
+   "page": 244,
+   "kind": "figure",
+   "title": "Feeding volume in ml to be given every 3 hours x 8 times in 24 hours (birthweight 1100g to 1500g)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-244-2.webp",
+   "pdfText": [],
+   "text": [
+    "Feeding volume in ml to be given every 3 hours x 8 times in 24 hours",
+    "Birthweight in gram"
+   ],
+   "region": {
+    "pdf_page": 268,
+    "box": [
+     72.0,
+     382.9,
+     522.2,
+     586.2
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "Day of life"
+     ],
+     [
+      "ml/kg/ day"
+     ],
+     [
+      "1100g"
+     ],
+     [
+      "1200g"
+     ],
+     [
+      "1250g"
+     ],
+     [
+      "1300g"
+     ],
+     [
+      "1400g"
+     ],
+     [
+      "1500g"
+     ],
+     [
+      "Comments"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "1"
+      ],
+      [
+       "**30**"
+      ],
+      [
+       "4"
+      ],
+      [
+       "4"
+      ],
+      [
+       "5"
+      ],
+      [
+       "5"
+      ],
+      [
+       "5"
+      ],
+      [
+       "6"
+      ],
+      []
+     ],
+     [
+      [
+       "2"
+      ],
+      [
+       "**60**"
+      ],
+      [
+       "8"
+      ],
+      [
+       "9"
+      ],
+      [
+       "9"
+      ],
+      [
+       "10"
+      ],
+      [
+       "10"
+      ],
+      [
+       "11"
+      ],
+      [
+       "{{span:4}}",
+       "From day 4, IV fluids can be stopped if the baby is capable of taking these volumes via gastric tube and/or orally"
+      ]
+     ],
+     [
+      [
+       "3"
+      ],
+      [
+       "**90**"
+      ],
+      [
+       "12"
+      ],
+      [
+       "13"
+      ],
+      [
+       "14"
+      ],
+      [
+       "15"
+      ],
+      [
+       "16"
+      ],
+      [
+       "17"
+      ],
+      []
+     ],
+     [
+      [
+       "4"
+      ],
+      [
+       "**120**"
+      ],
+      [
+       "16"
+      ],
+      [
+       "18"
+      ],
+      [
+       "19"
+      ],
+      [
+       "20"
+      ],
+      [
+       "21"
+      ],
+      [
+       "23"
+      ],
+      []
+     ],
+     [
+      [
+       "5"
+      ],
+      [
+       "**150**"
+      ],
+      [
+       "20"
+      ],
+      [
+       "23"
+      ],
+      [
+       "23"
+      ],
+      [
+       "24"
+      ],
+      [
+       "26"
+      ],
+      [
+       "28"
+      ],
+      []
+     ],
+     [
+      [
+       "6"
+      ],
+      [
+       "**180**"
+      ],
+      [
+       "25"
+      ],
+      [
+       "27"
+      ],
+      [
+       "28"
+      ],
+      [
+       "29"
+      ],
+      [
+       "31"
+      ],
+      [
+       "34"
+      ],
+      []
+     ],
+     [
+      [
+       "7"
+      ],
+      [
+       "**200***"
+      ],
+      [
+       "28"
+      ],
+      [
+       "30"
+      ],
+      [
+       "31"
+      ],
+      [
+       "32"
+      ],
+      [
+       "35"
+      ],
+      [
+       "38"
+      ],
+      []
+     ]
+    ],
+    "note": "* If there is poor growth and no breastmilk fortification is possible, increase feed volume to 200ml per kg per day."
+   }
+  },
+  {
+   "id": "fig-245-1",
+   "section": "4.5",
+   "page": 245,
+   "kind": "figure",
+   "title": "Feeding volume in ml to be given every 3 hours x 8 times in 24 hours (birthweight 1600g to 2500g)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-245-1.webp",
+   "pdfText": [],
+   "text": [
+    "Feeding volume in ml to be given every 3 hours x 8 times in 24 hours",
+    "Birthweight in gram"
+   ],
+   "region": {
+    "pdf_page": 269,
+    "box": [
+     72.0,
+     87.9,
+     522.7,
+     282.0
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "Day of life"
+     ],
+     [
+      "ml/kg/ day"
+     ],
+     [
+      "1600g"
+     ],
+     [
+      "1700g"
+     ],
+     [
+      "1800g"
+     ],
+     [
+      "1900g"
+     ],
+     [
+      "2000g"
+     ],
+     [
+      "2250g"
+     ],
+     [
+      "2500g"
+     ],
+     [
+      "Comments"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "1"
+      ],
+      [
+       "**60**"
+      ],
+      [
+       "12"
+      ],
+      [
+       "13"
+      ],
+      [
+       "14"
+      ],
+      [
+       "14"
+      ],
+      [
+       "15"
+      ],
+      [
+       "17"
+      ],
+      [
+       "19"
+      ],
+      [
+       "{{span:2}}",
+       "No drip is necessary if the baby can finish these feeds orally or via a gastric tube"
+      ]
+     ],
+     [
+      [
+       "2"
+      ],
+      [
+       "**90**"
+      ],
+      [
+       "18"
+      ],
+      [
+       "19"
+      ],
+      [
+       "20"
+      ],
+      [
+       "21"
+      ],
+      [
+       "23"
+      ],
+      [
+       "25"
+      ],
+      [
+       "28"
+      ],
+      []
+     ],
+     [
+      [
+       "3"
+      ],
+      [
+       "**120**"
+      ],
+      [
+       "24"
+      ],
+      [
+       "25"
+      ],
+      [
+       "27"
+      ],
+      [
+       "28"
+      ],
+      [
+       "30"
+      ],
+      [
+       "34"
+      ],
+      [
+       "38"
+      ],
+      [
+       "{{span:4}}",
+       "From day 3, IV fluids can be stopped if the baby is capable of taking these volumes orally or via a gastric tube"
+      ]
+     ],
+     [
+      [
+       "4"
+      ],
+      [
+       "**150**"
+      ],
+      [
+       "30"
+      ],
+      [
+       "32"
+      ],
+      [
+       "34"
+      ],
+      [
+       "36"
+      ],
+      [
+       "38"
+      ],
+      [
+       "42"
+      ],
+      [
+       "47"
+      ],
+      []
+     ],
+     [
+      [
+       "5"
+      ],
+      [
+       "**180**"
+      ],
+      [
+       "36"
+      ],
+      [
+       "38"
+      ],
+      [
+       "41"
+      ],
+      [
+       "43"
+      ],
+      [
+       "45"
+      ],
+      [
+       "51"
+      ],
+      [
+       "56"
+      ],
+      []
+     ],
+     [
+      [
+       "6"
+      ],
+      [
+       "**200***"
+      ],
+      [
+       "40"
+      ],
+      [
+       "43"
+      ],
+      [
+       "45"
+      ],
+      [
+       "48"
+      ],
+      [
+       "50"
+      ],
+      [
+       "56"
+      ],
+      [
+       "63"
+      ],
+      []
+     ]
+    ],
+    "note": "* If there is poor growth and no breastmilk fortification is possible, increase feed volume to 200ml per kg per day."
+   }
+  },
+  {
+   "id": "feeding-intolerance-approach",
+   "section": "4.5",
+   "page": 249,
+   "kind": "figure",
+   "title": "Approach to suspected feeding intolerance",
+   "group": "chart",
+   "image": "neonatal-guideline/book/feeding-intolerance-approach.webp",
+   "pdfText": [
+    "-",
+    "-",
+    "-",
+    "-",
+    "-"
+   ],
+   "text": [
+    "# Approach to suspected feeding intolerance",
+    "**Suspected feeding intolerance**",
+    "- Vomiting",
+    "- GRV > 50% of previous 4 hours’ feed volume",
+    "- Persistent or increasing GRV",
+    "- Abdominal distension/increasing abdominal girth",
+    "- Abdominal tenderness",
+    "- Presence, absence or poorer quality of bowel sounds",
+    "- Presence of abnormal stools",
+    "**Signs of necrotising enterocolitis**",
+    "- Bile-stained or bloody vomitus and/or aspirates",
+    "- Severe abdominal distention",
+    "- Visual bowel loops or abdominal discolouration",
+    "- Severe abdominal tenderness",
+    "- Abnormal stools, either watery or macroscopically bloody",
+    "- Quick decline in infant’s clinical condition",
+    "> Aspirate stomach and assess the nature, volume of GRV",
+    "# Clear/digested/partially digested; no blood or bile-stained residuals",
+    "> **Assess gastric residual volume**",
+    "- <50% of feeding volume → Assess clinically and if reassuring → Continue feeding → **Evaluate at next feed**",
+    "- >50% of feeding volume → Assess clinically and if reassuring → Stop 2-4 feeds & investigate",
+    "# Blood or bile-stained, or if clinical condition is not reassuring together with residuals",
+    "- Assess clinically",
+    "- Stop feeds",
+    "- Septic work-up",
+    "- Imaging",
+    "- Consider gastric free drainage if abdomen very distended",
+    "**Manage accordingly**",
+    "GRV = gastric residual volume"
+   ],
+   "region": {
+    "pdf_page": 273,
+    "box": [
+     70,
+     70,
+     527,
+     320
+    ]
+   }
+  },
+  {
+   "id": "feeding-intolerance-risk",
+   "section": "4.5",
+   "page": 250,
+   "kind": "figure",
+   "title": "Feeding intolerance risk assessment",
+   "group": "chart",
+   "image": "neonatal-guideline/book/feeding-intolerance-risk.webp",
+   "pdfText": [
+    "-",
+    "-",
+    "-"
+   ],
+   "text": [
+    "# Feeding intolerance risk assessment",
+    "# Higher risk",
+    "- More serious",
+    "- More concerning",
+    "- Higher risk of subsequent NEC",
+    "- Large volume gastric residuals (GR)",
+    "-- Bloody/Blood-stained",
+    "-- Greenish (persistent)",
+    "- Abdominal distension",
+    "- Abnormal abdominal examination",
+    "- Systemic manifestations",
+    "# Lower risk",
+    "- Small volume GR",
+    "- Clear / digested / semi-digested",
+    "- Not bloody or bile-stained",
+    "- Benign abdominal examination",
+    "- No systemic manifestations",
+    "- Less serious",
+    "- Less concerning",
+    "- Lower risk of subsequent NEC",
+    "> **Feeding intolerance risk assessment**",
+    "GR = gastric residuals; NEC = necrotising enterocolitis"
+   ],
+   "region": {
+    "pdf_page": 274,
+    "box": [
+     70,
+     70,
+     527,
+     333
+    ]
+   }
+  },
+  {
+   "id": "fig-253-1",
+   "section": "4.5",
+   "page": 253,
+   "kind": "figure",
+   "title": "Annex: Fenton Growth Chart for premature Boys",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-253-1.webp",
+   "pdfText": [],
+   "text": [
+    "Fenton third-generation preterm growth chart - Boys",
+    "Length · Head Circumference · Weight (3rd, 10th, 50th, 90th, 97th centiles)",
+    "Centimeters · Weight (Kilograms) · Gestational age (weeks) 22 to 50 · Date:",
+    "Curves equal the WHO Growth Standard at 50 weeks.",
+    "Sources: Preterm section - Netherlands (Hoftiezer 2019), Australia (Joseph 2020), US vital statistics (2014-2022), Finland (Sankilami 2013), iNeo International Consortium 2025, Japan (Itabashi 2014), and China (Zong 2021). Post term section - the World Health Organization Growth Standard, 2026",
+    "FentonGrowth.ca · www.ucalgary.ca/fenton · F 2025"
+   ],
+   "region": {
+    "pdf_page": 277,
+    "box": [
+     72.0,
+     134.1,
+     523.0,
+     717.6
+    ]
+   }
+  },
+  {
+   "id": "fig-254-1",
+   "section": "4.5",
+   "page": 254,
+   "kind": "figure",
+   "title": "Annex: Fenton Growth Chart for premature Girls",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-254-1.webp",
+   "pdfText": [],
+   "text": [
+    "Fenton third-generation preterm growth chart - Girls",
+    "Length · Head Circumference · Weight (3rd, 10th, 50th, 90th, 97th centiles)",
+    "Centimeters · Weight (Kilograms) · Gestational age (weeks) 22 to 50 · Date:",
+    "Curves equal the WHO Growth Standard at 50 weeks.",
+    "Sources: Preterm section - Netherlands (Hoftiezer 2019), Australia (Joseph 2020), US vital statistics (2014-2022), Finland (Sankilami 2013), iNeo International Consortium 2025, Japan (Itabashi 2014), and China (Zong 2021). Post term section - the World Health Organization Growth Standard, 2026",
+    "FentonGrowth.ca · www.ucalgary.ca/fenton · F 2025"
+   ],
+   "region": {
+    "pdf_page": 278,
+    "box": [
+     72.0,
+     154.8,
+     523.0,
+     738.3
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

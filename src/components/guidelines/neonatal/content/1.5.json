@@ -1,0 +1,492 @@
+{
+ "id": "1.5",
+ "title": "1.5 Neonatal Referral System",
+ "pages": [
+  49,
+  53
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 49,
+   "text": "1.5 Neonatal Referral System",
+   "id": "1.5-1"
+  },
+  {
+   "type": "h4",
+   "page": 49,
+   "text": "Synopsis:",
+   "id": "1.5-2"
+  },
+  {
+   "type": "ul",
+   "page": 49,
+   "items": [
+    {
+     "text": "Neonatal referral is an integral part of perinatal care programs. The goal is to reduce neonatal mortality and morbidity when the management of a sick infant exceeds the ability of the level of care provided in a health facility.",
+     "style": "disc"
+    },
+    {
+     "text": "It varies by region, but generally involves referring newborns with concerning symptoms or conditions to a higher level of care All hospitals with established maternity services and level I or II neonatal care units should have agreements with higher perinatal care centers for perinatal consultations and neonatal transfer.",
+     "style": "disc"
+    },
+    {
+     "text": "Referral pathways should be established from the community to primary care facilities and hospitals, as well as from lower level to higher level care.",
+     "style": "disc"
+    },
+    {
+     "text": "A well-organized and functional referral system includes clear protocols with defining criteria and pathways for referral, trained staff, reliable transportation and a communication system",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-3"
+  },
+  {
+   "type": "h4",
+   "page": 49,
+   "text": "Purpose:",
+   "id": "1.5-4"
+  },
+  {
+   "type": "ul",
+   "page": 49,
+   "items": [
+    {
+     "text": "To define referral criteria and how to transport a newborn from one level of care to another",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-5"
+  },
+  {
+   "type": "h3",
+   "page": 49,
+   "text": "1.5.1 Referral criteria:",
+   "id": "1.5-6"
+  },
+  {
+   "type": "ul",
+   "page": 49,
+   "items": [
+    {
+     "text": "Newborn with condition which is not managed at a certain level should be referred to an appropriate level of care determined by referring provider in communication with receiving physician.",
+     "style": "disc"
+    },
+    {
+     "text": "All babies should be transported in **Kangaroo care** or **previously warmed, purpose-built, transport incubator** unless they have a temperature greater than 38C.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonates with big Omphalocoele, Gastroschisis or Spina bifida **should not** be placed in a skin-to-skin position. Keep the defect away from applied pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Attention should be paid to thermoregulation and ensuring the newborn temperature is maintained during transfer.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-7"
+  },
+  {
+   "type": "h3",
+   "page": 49,
+   "text": "1.5.2 Qualification and role of transport nurse/ team:",
+   "id": "1.5-8"
+  },
+  {
+   "type": "ul",
+   "page": 49,
+   "items": [
+    {
+     "text": "The nurse should be competent in Neonatal Resuscitation",
+     "style": "disc"
+    },
+    {
+     "text": "Competent at putting up an intravenous line and to administer oxygen",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-9"
+  },
+  {
+   "type": "ul",
+   "page": 50,
+   "items": [
+    {
+     "text": "Should have all required referral documents (neonatal referral form and patient monitoring transfer form).",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare the neonate for transport including taking vital signs and stabilization as needed.",
+     "style": "disc"
+    },
+    {
+     "text": "Place an IV line.",
+     "style": "disc"
+    },
+    {
+     "text": "Check a glucose (if a glucometer is available) and treat with 2-3cc/kg D10% if less than 45 mg/dl and continue to treat hypoglycemia according to the protocol",
+     "style": "disc"
+    },
+    {
+     "text": "Check the oxygen saturation of the neonate and place on oxygen according to protocol. Check the oxygen tank to ensure enough oxygen will be available",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-10"
+  },
+  {
+   "type": "p",
+   "page": 50,
+   "text": "The referring team must instruct the mother to let him/her know if the neonate is not breathing, having any abnormal movements or has an irregular breathing pattern while the team visualize the neonate’s face every 5 minutes for the first 15 minutes and every 30 minutes until arriving at the hospital.",
+   "id": "1.5-11"
+  },
+  {
+   "type": "h3",
+   "page": 50,
+   "text": "1.5.3 Arranging for transport:",
+   "id": "1.5-12"
+  },
+  {
+   "type": "p",
+   "page": 50,
+   "text": "Communication with the referral center is done prior to transport to ensure the availability of a bed and availability of the services required for the baby (e.g. surfactant, surgery, etc.). Information that should be available at the time of the consultation call:",
+   "id": "1.5-13"
+  },
+  {
+   "type": "ul",
+   "page": 50,
+   "items": [
+    {
+     "text": "Parent’s consent for referral and documented in the patient’s medical record.",
+     "style": "disc"
+    },
+    {
+     "text": "Patient’s name and date of birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Names of the patient’s mother and father.",
+     "style": "disc"
+    },
+    {
+     "text": "Prenatal history.",
+     "style": "disc"
+    },
+    {
+     "text": "Labor and delivery record.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal resuscitation record.",
+     "style": "disc"
+    },
+    {
+     "text": "Apgar scores.",
+     "style": "disc"
+    },
+    {
+     "text": "Gestational age and birth weight.",
+     "style": "disc"
+    },
+    {
+     "text": "Vital signs (temperature, heart rate, respiratory rate, BP).",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen/and if there is ventilatory support requirements.",
+     "style": "disc"
+    },
+    {
+     "text": "Laboratory data obtained (glucose, calcium, hematocrit, blood gas value).",
+     "style": "disc"
+    },
+    {
+     "text": "Vascular access.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-14"
+  },
+  {
+   "type": "p",
+   "page": 50,
+   "text": "**Transport team**: consist of a combination of preferably two fully skilled personnel in the care of the high-risk neonate for adequate stabilization before, and effective management during, transportation.",
+   "id": "1.5-15"
+  },
+  {
+   "type": "h4",
+   "page": 51,
+   "text": "Vehicle, equipment and ambulance should be prepared with the following:",
+   "id": "1.5-16"
+  },
+  {
+   "type": "ul",
+   "page": 51,
+   "items": [
+    {
+     "text": "Transport incubator.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Monitors for heart rate, respiratory rate, temperature blood pressure.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Inspired oxygen concentration.",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "1.5-17"
+  },
+  {
+   "type": "h4",
+   "page": 51,
+   "text": "Record all findings and treatments",
+   "id": "1.5-18"
+  },
+  {
+   "type": "p",
+   "page": 51,
+   "text": "Make sure the birth details are recorded to facilitate issuance of birth certificate and appropriate follow up if required.",
+   "id": "1.5-19"
+  },
+  {
+   "type": "h3",
+   "page": 51,
+   "text": "1.5.4 Key Components of Neonatal Referral:",
+   "id": "1.5-20"
+  },
+  {
+   "type": "h4",
+   "page": 51,
+   "text": "Identification of Danger Signs:",
+   "id": "1.5-21"
+  },
+  {
+   "type": "p",
+   "page": 51,
+   "text": "Recognizing specific symptoms and signs that indicate a serious illness in a newborn is crucial. These include:",
+   "id": "1.5-22"
+  },
+  {
+   "type": "ul",
+   "page": 51,
+   "items": [
+    {
+     "text": "Difficulty breathing (fast breathing, severe chest indrawing, grunting)",
+     "style": "disc"
+    },
+    {
+     "text": "Lethargy or difficulty feeding",
+     "style": "disc"
+    },
+    {
+     "text": "Convulsions",
+     "style": "disc"
+    },
+    {
+     "text": "Abnormal body temperature (too cold or too hot)",
+     "style": "disc"
+    },
+    {
+     "text": "Jaundice",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical cord infection (redness, pus)",
+     "style": "disc"
+    },
+    {
+     "text": "Very Low birth weight or prematurity",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-23"
+  },
+  {
+   "type": "h4",
+   "page": 51,
+   "text": "Initial Assessment:",
+   "id": "1.5-24"
+  },
+  {
+   "type": "p",
+   "page": 51,
+   "text": "A thorough assessment of the newborn's condition is necessary to determine the severity of the illness and the need for referral. This may involve:",
+   "id": "1.5-25"
+  },
+  {
+   "type": "ul",
+   "page": 51,
+   "items": [
+    {
+     "text": "Measuring temperature, heart rate and respiratory rate",
+     "style": "disc"
+    },
+    {
+     "text": "Observing for signs of distress or infection",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluating feeding and hydration status",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-26"
+  },
+  {
+   "type": "h4",
+   "page": 51,
+   "text": "Stabilization:",
+   "id": "1.5-27"
+  },
+  {
+   "type": "p",
+   "page": 51,
+   "text": "Before transfer, efforts should be made to stabilize the newborn's condition. This may include:",
+   "id": "1.5-28"
+  },
+  {
+   "type": "ul",
+   "page": 51,
+   "items": [
+    {
+     "text": "Ensuring a warm environment and preventing hypothermia",
+     "style": "disc"
+    },
+    {
+     "text": "Providing oxygen if needed",
+     "style": "disc"
+    },
+    {
+     "text": "Managing hypoglycemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Administering antibiotics if infection is suspected",
+     "style": "disc"
+    },
+    {
+     "text": "Supporting breastfeeding or providing expressed breast milk or formula",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-29"
+  },
+  {
+   "type": "p",
+   "page": 52,
+   "text": "In circumstances where transfer is to another booking hospital, with the parents providing transport, the baby should be alert, active, feeding adequately and have normal neonatal early warning score (NEWs score) on an appropriate chart before leaving.",
+   "id": "1.5-30"
+  },
+  {
+   "type": "ul",
+   "page": 52,
+   "items": [
+    {
+     "text": "There should be no change in clinical condition, and the baby should remain well, alert and feeding adequately.",
+     "style": "disc"
+    },
+    {
+     "text": "Acceptable investigation results (including blood glucose).",
+     "style": "disc"
+    },
+    {
+     "text": "Observations should be repeated prior to leaving the center and must remain within normal limits.",
+     "style": "disc"
+    },
+    {
+     "text": "Parents must have reliable own transport (car) or have a hospital taxi organized if available.",
+     "style": "disc"
+    },
+    {
+     "text": "Situation, Background, Assessment and recommendation (SBAR) handover to accepting neonatal team including patient’s CHI and accurate parental contact phone number.",
+     "style": "disc"
+    },
+    {
+     "text": "Parents should be advised exactly where to go and be given accepting neonatal units ward phone number in case of any issues on route.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-31"
+  },
+  {
+   "type": "h3",
+   "page": 52,
+   "text": "1.5.5 Retro-transfers (“counter-referral”):",
+   "id": "1.5-32"
+  },
+  {
+   "type": "ul",
+   "page": 52,
+   "items": [
+    {
+     "text": "If the neonate does not require the level of care of the facility, the care should be transferred to a lower-level facility",
+     "style": "disc"
+    },
+    {
+     "text": "A discussion with the parents about the condition of the newborn and the management plan should be done prior to decision to retro-transfer",
+     "style": "disc"
+    },
+    {
+     "text": "The facility that will receive the patient should be called and accept the retro-transfer",
+     "style": "disc"
+    },
+    {
+     "text": "A medical report (detailing the hospital course, the condition of the child on discharge, the plan for follow-up etc..) should be done for each patient being retro-transferred",
+     "style": "disc"
+    },
+    {
+     "text": "A full assessment of the patient must be done prior to the transfer (including vital signs)",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-33"
+  },
+  {
+   "type": "h4",
+   "page": 53,
+   "text": "References",
+   "id": "1.5-34"
+  },
+  {
+   "type": "ul",
+   "page": 53,
+   "items": [
+    {
+     "text": "Royal Children’s Hospital Melbourne, Guidelines for Referral to PIPER neonatal [Internet]. 2022 July (Cited 2025 Nov 22). Available from: https://www.rch.org.au/.",
+     "style": "disc"
+    },
+    {
+     "text": "Paediatrics for Health Professionals, Unscheduled Acute Referrals to the Neonatal Team in Greater Glasgow and Clyde (GGC) [Internet].2025 Jun 30 (Cited on 2025 Nov 22). Available from: https://www.clinicalguidelines.scot.nhs.uk/",
+     "style": "disc"
+    },
+    {
+     "text": "Quality Coordinator NNU. Referral of inpatient neonates to the paediatrics service. Hauora, June 2024; 6:1-6.",
+     "style": "disc"
+    },
+    {
+     "text": "Ministry of Health, Trinidad and Tobago. Directorate of Women's Health. National Neonatal Transfer Protocol. Port of Spain: Ministry of Health; September 2020.",
+     "style": "disc"
+    },
+    {
+     "text": "Available from: https://www.health.gov.tt/sites/default/files/womenshealth/National%20Neonatal%20Transfer%20Protocol.pdf.",
+     "style": "disc"
+    },
+    {
+     "text": "Newborn Field Guide, The Newborn Care Referral System in a Crisis Setting [Internet] 2018 (Cited on 2025 Nov 22). Available from: https://newbornfieldguide.com/en/",
+     "style": "disc"
+    }
+   ],
+   "id": "1.5-35"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

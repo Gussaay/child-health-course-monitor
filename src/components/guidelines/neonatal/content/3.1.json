@@ -1,0 +1,624 @@
+{
+ "id": "3.1",
+ "title": "3.1 Initial Management of Suspected Congenital Heart Disease in Neonates",
+ "pages": [
+  176,
+  182
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 176,
+   "text": "3.1 Initial Management of Suspected Congenital Heart Disease in Neonates",
+   "id": "3.1-1"
+  },
+  {
+   "type": "h3",
+   "page": 176,
+   "text": "Synopsis & Key points:",
+   "id": "3.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 176,
+   "items": [
+    {
+     "text": "Careful & detailed Neonatal clinical exam should detect most of the serious Complex CHD in the neonates (**Femoral Pulse check + CVS exam**)",
+     "style": "disc"
+    },
+    {
+     "text": "**Pulse Oximetry screening test** for all neonates before discharge is mandatory.",
+     "style": "disc"
+    },
+    {
+     "text": "**Hyperoxia test** to be done for all the babies who failed the Pulse Oximetry test or who have an unexplained respiratory distress (100% O2 for 10 min & check the O2 sat).",
+     "style": "disc"
+    },
+    {
+     "text": "Always suspect CHD in neonates with cyanosis, shock, or unexplained respiratory distress.",
+     "style": "disc"
+    },
+    {
+     "text": "Stabilize first: airway, breathing, circulation, prostaglandin infusion if duct-dependent lesion suspected.",
+     "style": "disc"
+    },
+    {
+     "text": "Early cardiology referral & NICU admission is critical.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 176,
+   "text": "3.1.1 Definition & Epidemiology",
+   "id": "3.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 176,
+   "items": [
+    {
+     "text": "Structural abnormality of the heart or great vessels present at birth that alters normal physiology.",
+     "style": "disc"
+    },
+    {
+     "text": "Incidence ~8 per 1,000 live births. Critical CHD ~2–3 per 1,000 live births.",
+     "style": "disc"
+    },
+    {
+     "text": "Leading cause of infant morbidity and mortality due to birth defects",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-5"
+  },
+  {
+   "type": "h3",
+   "page": 176,
+   "text": "3.1.2 Risk factors /Etiology:",
+   "id": "3.1-6"
+  },
+  {
+   "type": "ul",
+   "page": 176,
+   "items": [
+    {
+     "text": "**Genetic syndromes** (e.g., Trisomy 21, DiGeorge).",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal infections (e.g., rubella).",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal illnesses (e.g., **diabetes**, SLE, PKU).",
+     "style": "disc"
+    },
+    {
+     "text": "Teratogenic exposures (alcohol, retinoic acid, lithium).",
+     "style": "disc"
+    },
+    {
+     "text": "Family history of CHD.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-7"
+  },
+  {
+   "type": "p",
+   "page": 176,
+   "text": "**NB:** all at risk babies should have an **ECHO screening** before discharge home.",
+   "id": "3.1-8"
+  },
+  {
+   "type": "h3",
+   "page": 177,
+   "text": "3.1.3 Clinical Presentation:",
+   "id": "3.1-9"
+  },
+  {
+   "type": "p",
+   "page": 177,
+   "text": "**Symptoms:** Poor feeding, sweating, tachypnea, cyanosis, irritability, lethargy, shock. **Signs:** Central cyanosis, **weak/absent pulses**, hepatomegaly, **differential oxygen saturation** (pre- vs post-ductal).",
+   "id": "3.1-10"
+  },
+  {
+   "type": "h3",
+   "page": 177,
+   "text": "3.1.4 Neonate present as Cardiac Emergencies:",
+   "id": "3.1-11"
+  },
+  {
+   "type": "ul",
+   "page": 177,
+   "items": [
+    {
+     "text": "Neonate Presenting with Circulatory Collapse.",
+     "style": "dash"
+    },
+    {
+     "text": "Neonates Presenting with Cyanosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonate Presenting with Heart Failure.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal Arrhythmia",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-12"
+  },
+  {
+   "type": "h3",
+   "page": 177,
+   "text": "3.1.5 Diagnosis & Workup:",
+   "id": "3.1-13"
+  },
+  {
+   "type": "ul",
+   "page": 177,
+   "items": [
+    {
+     "text": "**Bedside**: Pre- and post-ductal SpO2, 4-limb BP, perfusion, careful CVS clinical exam.",
+     "style": "disc"
+    },
+    {
+     "text": "**Labs**: ABG, lactate, glucose, CBC, electrolytes.",
+     "style": "disc"
+    },
+    {
+     "text": "**Imaging**: Chest X-ray, ECG.",
+     "style": "disc"
+    },
+    {
+     "text": "Confirmatory: Urgent echocardiogram.",
+     "style": "disc"
+    },
+    {
+     "text": "**Algorithm**: see below",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-14"
+  },
+  {
+   "type": "h3",
+   "page": 177,
+   "text": "3.1.6 Treatment Details:",
+   "id": "3.1-15"
+  },
+  {
+   "type": "ul",
+   "page": 177,
+   "items": [
+    {
+     "text": "**Stabilization**: Airway + O2 if hypoxemic, mechanical ventilation/respiratory support if needed.",
+     "style": "disc"
+    },
+    {
+     "text": "**Circulation**: IV access (IO if no IV access till stabilization), cautious fluid bolus (10 mL/kg), inotropes if in shock.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-16"
+  },
+  {
+   "type": "h3",
+   "page": 177,
+   "text": "3.1.7 Medication:",
+   "id": "3.1-17"
+  },
+  {
+   "type": "ul",
+   "page": 177,
+   "items": [
+    {
+     "text": "**Prostaglandin E1 (alprostadil):** Start 0.05–0.1 mcg/kg/min IV infusion; titrate to lowest effective dose guided by the clinical exam & sings, ABG & ECHO.",
+     "style": "disc"
+    },
+    {
+     "text": "**Inotropes**; **Dopamin**e 5–10 mcg/kg/min, **Epinephrine** 0.05–0.1 mcg/kg/min, **Milrinone** 0.3 -0.7 mcq/kg/min",
+     "style": "disc"
+    },
+    {
+     "text": "**Labs/Monitoring:** ABG every 4–6 hrs, lactate trend, glucose.",
+     "style": "disc"
+    },
+    {
+     "text": "**Procedures**: Umbilical venous/arterial line/ PICC line, early **ECHO**",
+     "style": "disc"
+    },
+    {
+     "text": "**NB: -** Be aware of the side effects the Prostaglandin. (mainly Apnea at the 1st 6 hours).",
+     "style": "disc"
+    },
+    {
+     "text": "**Inotrops** to be used under the guidance of the Consultant Neonatologist/Cardiologist",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-18"
+  },
+  {
+   "type": "chart",
+   "page": 178,
+   "chart": "fig-178-1",
+   "id": "3.1-19"
+  },
+  {
+   "type": "p",
+   "page": 179,
+   "text": "Recommended Algorithm for Newborn screening for critical congenital heart disease using pulse oximetry",
+   "id": "3.1-20"
+  },
+  {
+   "type": "chart",
+   "page": 179,
+   "chart": "fig-179-1",
+   "id": "3.1-21"
+  },
+  {
+   "type": "h3",
+   "page": 180,
+   "text": "3.1.8 Summery Initial Management of Suspected Congenital Heart Disease in Neonates",
+   "id": "3.1-22"
+  },
+  {
+   "type": "table",
+   "page": 180,
+   "header": [
+    [
+     "No."
+    ],
+    [
+     "Guideline Element"
+    ],
+    [
+     "Content"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "2"
+     ],
+     [
+      "Synopsis & Key Points"
+     ],
+     [
+      "1. Always suspect CHD in neonates with cyanosis, shock, or unexplained respiratory distress.",
+      "2. Stabilize first: airway, breathing, circulation, prostaglandin infusion if duct-dependent lesion suspected.",
+      "3. Early NICU admission & Cardiology referral is critical."
+     ]
+    ],
+    [
+     [
+      "3"
+     ],
+     [
+      "Definition & Epidemiology"
+     ],
+     [
+      "Definition: Structural abnormality of the heart or great vessels present at birth that alters normal physiology.",
+      "Epidemiology: Incidence ~8 per 1,000 live births. Critical CHD ~2–3 per 1,000 live births.",
+      "Leading cause of infant morbidity and mortality due to birth defects."
+     ]
+    ],
+    [
+     [
+      "4"
+     ],
+     [
+      "Risk factors / Aetiology"
+     ],
+     [
+      "1. Genetic syndromes (e.g., Trisomy 21, DiGeorge).",
+      "2. Maternal infections (e.g., rubella).",
+      "3. Maternal illnesses (e.g., diabetes, SLE, PKU).",
+      "4. Teratogenic exposures (alcohol, retinoic acid, lithium).",
+      "5. Family history of CHD."
+     ]
+    ],
+    [
+     [
+      "5"
+     ],
+     [
+      "Clinical Presentation"
+     ],
+     [
+      "Symptoms: Poor feeding, sweating, tachypnea, cyanosis, irritability, lethargy, shock.",
+      "Signs: Central cyanosis, weak/absent pulses, hepatomegaly, differential oxygen saturation (pre- vs post-ductal)."
+     ]
+    ],
+    [
+     [
+      "6"
+     ],
+     [
+      "Diagnosis & Workup"
+     ],
+     [
+      "Bedside: Pre- and post-ductal SpO2, 4-limb BP, perfusion.",
+      "Labs: ABG, lactate, glucose, CBC, electrolytes.",
+      "Imaging: Chest X-ray, ECG.",
+      "Confirmatory: Urgent **echocardiogram.**",
+      "Algorithm: Clinical suspicion → SpO**2** screening → Basic labs & imaging → Cardiology consult/ECHO."
+     ]
+    ],
+    [
+     [
+      "7"
+     ],
+     [
+      "Treatment Details"
+     ],
+     [
+      "Stabilization: Airway + O**2** if hypoxemic, mechanical ventilation if needed. Circulation: IV access, cautious fluid bolus (10 mL/kg), inotropes if shock."
+     ]
+    ]
+   ],
+   "id": "3.1-23"
+  },
+  {
+   "type": "table",
+   "page": 181,
+   "header": [],
+   "rows": [
+    [
+     [],
+     [],
+     [
+      "Medication:",
+      "• Prostaglandin E1 (alprostadil): Start 0.05–0.1 mcg/kg/min IV infusion;titrate to lowest effective dose.",
+      "• Inotropes: Epinephrine 0.05–0.1 mcg/kg/min IV; Dopamine 5– 10mcg/kg/min.",
+      "Labs/Monitoring: ABG every 4–6 hrs, lactate trend, glucose. Procedures: Umbilical venous/PICC/arterial lines, early ECHO."
+     ]
+    ],
+    [
+     [
+      "8"
+     ],
+     [
+      "Management Algorithm"
+     ],
+     [
+      "Flowchart:",
+      "Neonate with cyanosis/shock → Exclude sepsis/respiratory causes → If CHD suspected → Start PGE1 infusion + stabilize ABC → Basic workup (ABG, CXR, ECG, 4-limb BP) → Urgent ECHO → Transfer to NICU/Cardiology team."
+     ]
+    ],
+    [
+     [
+      "9"
+     ],
+     [
+      "Evidence Summary"
+     ],
+     [
+      "GRADE: Moderate to High quality evidence for pulse oximetry screening and PGE1 in duct-dependent CHD.",
+      "Key trials:",
+      "• Mahle WT, et al. N Engl J Med. 2009 (Pulse oximetry screening reducesmissed CHD).",
+      "• Ewer AK, et al. Lancet. 2011 (UK screening trial).",
+      "• ELSO & AHA guidelines for neonatal resuscitation and CHD management."
+     ]
+    ],
+    [
+     [
+      "10"
+     ],
+     [
+      "References & Further Re**ading**"
+     ],
+     [
+      "1. Mahle WT, et al. N Engl J Med. 2009;360:195–203.",
+      "2. Ewer AK, et al. Lancet. 2011;378:785–794.",
+      "3. AHA Guidelines for Neonatal Resuscitation and CCHD screening.",
+      "4. Hoffman JIE, Kaplan S. J Am Coll Cardiol. 2002;39:1890–900.",
+      "5. PCICS Consensus Guidelines for Critical CHD management, 2022."
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "No."
+    ],
+    [
+     "Guideline Element"
+    ],
+    [
+     "Content"
+    ]
+   ],
+   "id": "3.1-24"
+  },
+  {
+   "type": "h4",
+   "page": 182,
+   "text": "References & Further Reading:",
+   "id": "3.1-25"
+  },
+  {
+   "type": "ul",
+   "page": 182,
+   "items": [
+    {
+     "text": "Mahle WT, et al. N Engl J Med. 2009;360:195–203.",
+     "style": "disc"
+    },
+    {
+     "text": "Ewer AK, et al. Lancet. 2011;378:785–794.",
+     "style": "disc"
+    },
+    {
+     "text": "AHA Guidelines for Neonatal Resuscitation and CCHD screening.",
+     "style": "disc"
+    },
+    {
+     "text": "Hoffman JIE, Kaplan S. J Am Coll Cardiol. 2002;39:1890–900.",
+     "style": "disc"
+    },
+    {
+     "text": "Tomar M. Neonatal Cardiac Emergencies: Evaluation and Management. J Intensive & Crit Care 2016, 2:2",
+     "style": "disc"
+    },
+    {
+     "text": "http://dx.doi.org/10.1053/j.semperi.2015.12.005",
+     "style": "disc"
+    },
+    {
+     "text": "PCICS Consensus Guidelines for Critical CHD management, 2022",
+     "style": "disc"
+    },
+    {
+     "text": "app.org; Newborn screening for critical CHD Dec 2024",
+     "style": "disc"
+    }
+   ],
+   "id": "3.1-26"
+  },
+  {
+   "type": "h4",
+   "page": 182,
+   "text": "Evidence Summary:",
+   "id": "3.1-27"
+  },
+  {
+   "type": "ul",
+   "page": 182,
+   "items": [
+    {
+     "text": "GRADE: Moderate to High quality evidence for pulse oximetry screening and PGE1 in duct-dependent CHD.",
+     "style": "disc"
+    },
+    {
+     "text": "Key trials:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Mahle WT, et al. N Engl J Med. 2009 (Pulse oximetry screening reduces missed CHD).",
+       "style": "circle"
+      },
+      {
+       "text": "Ewer AK, et al. Lancet. 2011 (UK screening trial).",
+       "style": "circle"
+      },
+      {
+       "text": "ELSO & AHA guidelines for neonatal resuscitation and CHD ma",
+       "style": "circle"
+      },
+      {
+       "text": ". app.org; Newborn screening for critical CHD Dec 2024",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "3.1-28"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-178-1",
+   "section": "3.1",
+   "page": 178,
+   "kind": "figure",
+   "title": "Management Algorithm: Neonate Presenting with Cyanosis / Apnoea",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-178-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management Algorithm",
+    "**Neonate Presenting with Cyanosis / Apnoea**",
+    "> ① **Neonate with Cyanosis or Apnoea**",
+    "Initial clinical presentation requiring urgent assessment",
+    "> ② **Exclude Sepsis / Respiratory Causes**",
+    "Assess for infectious, pulmonary, and metabolic aetiology",
+    "# Sepsis / Respiratory cause identified",
+    "> ③ **Stabilise — ABC**",
+    "- Airway management",
+    "- Breathing support",
+    "- Circulation stabilisation",
+    "# No sepsis / respiratory cause — cardiac suspected",
+    "> ③ **Congenital Heart Disease (CHD) Suspected**",
+    "Proceed with cardiac workup and urgent management",
+    "> **Basic Cardiac Workup**",
+    "- Arterial Blood Gas (ABG)",
+    "- Chest X-Ray (CXR)",
+    "- Electrocardiogram (ECG)",
+    "- Four-limb blood pressure measurement",
+    "> **Start Prostaglandin E1 (PGE1) Infusion**",
+    "- Maintain ductal patency",
+    "- Simultaneously stabilise Airway, Breathing, Circulation",
+    "> **Urgent Echocardiography (ECHO)**",
+    "- Confirm structural cardiac defect",
+    "- Define anatomy for management planning",
+    "> ④ **Transfer to NICU & Cardiology Referral**",
+    "- Neonatal Intensive Care Unit (NICU) admission",
+    "- Urgent paediatric cardiology referral",
+    "- Ongoing haemodynamic monitoring",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 202,
+    "box": [
+     72.0,
+     72.0,
+     522.8,
+     744.4
+    ]
+   }
+  },
+  {
+   "id": "fig-179-1",
+   "section": "3.1",
+   "page": 179,
+   "kind": "figure",
+   "title": "Newborn Pulse Oximetry Screening Protocol",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-179-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Newborn Pulse Oximetry Screening Protocol",
+    "~ Critical Congenital Heart Disease (CCHD) Screening",
+    "> **Birth**",
+    "> **Off supplemental oxygen?** — **No** (defer screening) · **Yes** ↓",
+    "> **Age ≥ 24 hours OR pending discharge?** — **No** (repeat when criteria met) · **Yes** ↓",
+    "> **Pulse Oximetry — Screen 1**",
+    "- Right hand (pre-ductal)",
+    "- One foot (post-ductal)",
+    "> **SpO₂ < 90% in right hand OR foot?** — **Yes** → Fail · **No** ↓",
+    "> **SpO₂ ≥ 95% at BOTH sites AND saturation difference ≤ 3%?** — **Yes** → Pass · **No** ↓",
+    "> **Retest in 1 Hour**",
+    "- Pulse Oximetry — Screen 2",
+    "- Right hand **AND** one foot",
+    "> **SpO₂ ≥ 95% at BOTH sites AND saturation difference ≤ 3%?** — **Yes** → Pass · **No** → Fail",
+    "# ✓ Pass",
+    "- Do **NOT** repeat pulse oximetry",
+    "- Provide routine newborn care",
+    "# ✕ Fail",
+    "- Do **NOT** repeat pulse oximetry",
+    "- Proceed with immediate clinical assessment",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 203,
+    "box": [
+     72.0,
+     113.4,
+     487.1,
+     732.5
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

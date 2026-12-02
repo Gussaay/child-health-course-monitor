@@ -9,7 +9,10 @@
 // Read here like a guide: contents, search, print.
 import React, { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pencil } from 'lucide-react';
+import { Pencil, BadgeCheck } from 'lucide-react';
+import { setOnlineCourseApproval } from '../../data';
+import { notify } from '../dialogs';
+import { auth } from '../../firebase';
 import { useDataCache } from '../../DataContext';
 import { dropReplacedLeftovers } from '../../utils/replacedLeftovers';
 import { CourseScreen } from './onlineCourses/screen';
@@ -66,13 +69,44 @@ export default function CourseAnnexes({ category = '', canEdit = false }) {
                     <GuideReader key={current.id} course={current} items={items} place={place} go={go}
                         kicker={t('protocol_manager.annex_kicker', 'Course annex · opened from the lessons')}
                         actions={canEdit ? (
-                            <button type="button" onClick={() => openInEditor(current.id)}
-                                className="text-sm font-semibold text-sky-700 hover:underline inline-flex items-center gap-1">
-                                <Pencil size={14} /> {t('protocol_manager.annex_edit', 'Edit or add pages')}
-                            </button>
+                            <span className="inline-flex flex-wrap items-center gap-3">
+                                <button type="button" onClick={() => openInEditor(current.id)}
+                                    className="text-sm font-semibold text-sky-700 hover:underline inline-flex items-center gap-1">
+                                    <Pencil size={14} /> {t('protocol_manager.annex_edit', 'Edit or add pages')}
+                                </button>
+                                <AnnexApproval annex={current} onChanged={() => fetchOnlineCourses(true)} />
+                            </span>
                         ) : null} />
                 )}
             </div>
         </CourseScreen.Provider>
+    );
+}
+
+// Approved for users: the annex shows under Forms in Protocols and Guidelines.
+function AnnexApproval({ annex, onChanged }) {
+    const { t } = useTranslation();
+    const [busy, setBusy] = React.useState(false);
+    const approved = annex.approvedForUsers === true;
+    const toggle = async () => {
+        setBusy(true);
+        try {
+            await setOnlineCourseApproval(annex.id, !approved, auth?.currentUser?.email || null);
+            notify(approved
+                ? t('protocol_manager.annex_withdrawn', 'Withdrawn: users no longer see it in Protocols and Guidelines.')
+                : t('protocol_manager.annex_approved', 'Approved: users see it under Forms in Protocols and Guidelines.'), 'success');
+            await onChanged?.();
+        } catch (e) {
+            notify(`${t('protocol_manager.annex_approve_failed', 'Could not change the approval.')} ${e?.message || ''}`.trim(), 'error');
+        } finally { setBusy(false); }
+    };
+    return (
+        <button type="button" onClick={toggle} disabled={busy} data-testid="annex-approval"
+            className={`text-sm font-semibold inline-flex items-center gap-1 rounded-full px-2 py-0.5 border ${approved ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-slate-300 text-slate-700 hover:border-emerald-400'}`}>
+            <BadgeCheck size={14} />
+            {approved
+                ? t('protocol_manager.annex_is_approved', 'Approved for users · withdraw')
+                : t('protocol_manager.annex_approve', 'Approve for users')}
+        </button>
     );
 }

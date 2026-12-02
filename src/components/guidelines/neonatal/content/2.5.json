@@ -1,0 +1,402 @@
+{
+ "id": "2.5",
+ "title": "2.5 Inhaled Nitric Oxide Therapy",
+ "pages": [
+  82,
+  85
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 82,
+   "text": "2.5 Inhaled Nitric Oxide Therapy",
+   "id": "2.5-1"
+  },
+  {
+   "type": "h4",
+   "page": 82,
+   "text": "Key Points",
+   "id": "2.5-2"
+  },
+  {
+   "type": "ul",
+   "page": 82,
+   "items": [
+    {
+     "text": "**iNO** improves oxygenation and decreases the need for **ECMO** in term and near-term neonates with severe persistent pulmonary hypertension of the newborn (**PPHN).** It improves survival but may not improve neurodevelopmental outcome.",
+     "style": "disc"
+    },
+    {
+     "text": "The diagnosis of **PPHN** should be confirmed with echocardiography before initiating **iNO** if possible, or if not possible, **ECHO** should be arranged after **iNO** is initiated.",
+     "style": "disc"
+    },
+    {
+     "text": "**iNO** in combination with Milrinone in infants with Congenital Diaphragmatic Hernia improves the oxygenation, while waiting for **ECMO**.",
+     "style": "disc"
+    },
+    {
+     "text": "**iNO** have a limited rule in treating acute episodes of severe pulmonary hypertension in babies with chronic lung disease. There is no role for it in the long-term treatment.",
+     "style": "disc"
+    },
+    {
+     "text": "**iNO** is not of a proven value in the prevention of chronic lung disease in preterm babies, or improvement in their survival.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-3"
+  },
+  {
+   "type": "h3",
+   "page": 82,
+   "text": "2.5.1 Indications of iNO in Term and Near-term Babies (≥ 34 weeks):",
+   "id": "2.5-4"
+  },
+  {
+   "type": "ul",
+   "page": 82,
+   "items": [
+    {
+     "text": "Hypoxic Respiratory Failure despite implementation of maximum appropriate strategies to optimize oxygenation and ventilation, **plus**",
+     "style": "disc"
+    },
+    {
+     "text": "Echocardiographic evidence of Pulmonary Hypertension.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-5"
+  },
+  {
+   "type": "h4",
+   "page": 82,
+   "text": "*In the absence of Echocardiographic service any of the following may be used:",
+   "id": "2.5-6"
+  },
+  {
+   "type": "ul",
+   "page": 82,
+   "items": [
+    {
+     "text": "Hypoxic Respiratory Failure with Oxygenation Index (**OI**) of ≥15 or **PaO2** <100 mmHg in 100% oxygen, despite implementation of maximum appropriate strategies to optimize oxygenation and ventilation. Oxygenation Index is cannulated by the formula: (**OI**) = Mean Airway pressure (**MAP**) × **FiO2** × 100 **÷ PaO2**",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen Saturation Index (**OSI**) of more than 7.5-10, despite implementation of maximum appropriate strategies to optimize oxygenation and ventilation. **OSI** is calculated by the formula: **OSI** = **MAP** × **FiO2** × 100 **÷** Pre-ductal **SpO2.**",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical judgement as evident the fluctuating hypoxia of ≥ 10% in **SpO2** on stable oxygen requirement and or Pre and post ductal **SpO2** difference >10%.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-7"
+  },
+  {
+   "type": "p",
+   "page": 83,
+   "text": "**2.5.2 Indications of iNO in Preterm babies** < **34 weeks:**",
+   "id": "2.5-8"
+  },
+  {
+   "type": "ul",
+   "page": 83,
+   "items": [
+    {
+     "text": "Rescue therapy in early onset Hypoxic Respiratory Failure associated with prolonged rupture of membranes or oligohydramnios. The baby should have already received Surfactant. Echocardiographic evidence of Pulmonary Hypertension is required.",
+     "style": "disc"
+    },
+    {
+     "text": "In the absence of Echocardiographic service, use **OI** of > 20 or **OSI** ≥ 10.",
+     "style": "disc"
+    },
+    {
+     "text": "Rescue therapy in Hypoxic Respiratory Failure or severe Right Ventricular Failure in the context of Chronic Lung Disease and evident Pulmonary Hypertension. It should only be considered if other respiratory management strategies have failed to resolve the hypoxemic crisis or Right Ventricular Failure. Echocardiogram is essential",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-9"
+  },
+  {
+   "type": "h3",
+   "page": 83,
+   "text": "2.5.3 Indications of iNO in babies with Diaphragmatic Hernia:",
+   "id": "2.5-10"
+  },
+  {
+   "type": "ul",
+   "page": 83,
+   "items": [
+    {
+     "text": "Rescue therapy in Hypoxic respiratory failure despite optimal lung recruitment. It is ideal to obtain echocardiographic evidence of supra-systemic Pulmonary Hypertension and adequate Left Ventricular function before commencing **iNO.**",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-11"
+  },
+  {
+   "type": "h3",
+   "page": 83,
+   "text": "2.5.4 iNO Dose and Weaning:",
+   "id": "2.5-12"
+  },
+  {
+   "type": "ul",
+   "page": 83,
+   "items": [
+    {
+     "text": "Start **iNO** at 20 ppm. Increase after 30 minutes to 30 -40 ppm if there is no positive response. The responders may require **iNO** for 2-4 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Discontinue **iNO** if there is no demonstrable positive response after one hour.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-13"
+  },
+  {
+   "type": "h4",
+   "page": 83,
+   "text": "Definition of positive response to iNO:",
+   "id": "2.5-14"
+  },
+  {
+   "type": "ul",
+   "page": 83,
+   "items": [
+    {
+     "text": "≥10% increase in **PaO₂**, or",
+     "style": "disc"
+    },
+    {
+     "text": "≥10% decrease in Oxygenation Index (**O**I) or (**OSI**) within 60 minutes of commencing **iNO**.",
+     "style": "disc"
+    },
+    {
+     "text": "The response to **iNO** usually takes 5-15 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Stop **iNO** without weaning if no response after 60 minutes.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-15"
+  },
+  {
+   "type": "h3",
+   "page": 83,
+   "text": "2.5.5 Weaning in Responders:",
+   "id": "2.5-16"
+  },
+  {
+   "type": "ul",
+   "page": 83,
+   "items": [
+    {
+     "text": "Set the target Pre-ductal **SpO2** is to 96% or Pre-ductal **PaO2** > 60 mm.Hg.",
+     "style": "disc"
+    },
+    {
+     "text": "Reduce **FiO2** as appropriate to achieve the target Pre-ductal oxygen saturation values.",
+     "style": "disc"
+    },
+    {
+     "text": "Start to wean **iNO** when the target Pre-ductal value is achieved in **FiO2** of 60%.",
+     "style": "disc"
+    },
+    {
+     "text": "Reduce **iNO** to 10 **ppm** as the first step. There is no need to wait for any length of time if the target **SpO**2 is consistently achieved on **iNO** 20 **ppm**.",
+     "style": "disc"
+    },
+    {
+     "text": "Assess the baby parameters while on 10 **ppm** for 60 minutes and reduce **iNO** to 5ppm, if the target Pre-ductal oxygen value is achieved.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-17"
+  },
+  {
+   "type": "ul",
+   "page": 84,
+   "items": [
+    {
+     "text": "Expect and tolerate an increment of required **FiO2** of up to 20%.",
+     "style": "disc"
+    },
+    {
+     "text": "Thereafter, try to reduce **iNO** by one **ppm** every 60-120 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Withdraw **iNO** after 1-2 hours on 1 **ppm** of **iNO**.",
+     "style": "disc"
+    },
+    {
+     "text": "Note some babies may require 1-4 **ppm** of **iNO** for up to 24 hours.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-18"
+  },
+  {
+   "type": "p",
+   "page": 84,
+   "text": "**Challenging Weaning**: Some babies may demonstrate one the following during weaning:",
+   "id": "2.5-19"
+  },
+  {
+   "type": "ul",
+   "page": 84,
+   "items": [
+    {
+     "text": ">5% reduction in **SpO2** despite an increase of up to 20% in **FiO2.**",
+     "style": "disc"
+    },
+    {
+     "text": "Require > 20% increment in their preweaning **FiO2** to maintain target **O2** saturations.",
+     "style": "disc"
+    },
+    {
+     "text": "Development of >10% difference between pre- and post-ductal **SpO2**",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-20"
+  },
+  {
+   "type": "p",
+   "page": 84,
+   "text": "In these circumstances, increase **iNO** to previous dose and wait for 2-4 hours before trying to wean again",
+   "id": "2.5-21"
+  },
+  {
+   "type": "h3",
+   "page": 84,
+   "text": "2.5.6 Monitoring during iNO Treatment:",
+   "id": "2.5-22"
+  },
+  {
+   "type": "ul",
+   "page": 84,
+   "items": [
+    {
+     "text": "Continuous cardiorespiratory monitoring. Check **BP** hourly if not measured invasively.",
+     "style": "disc"
+    },
+    {
+     "text": "Base line **CBC**, Urea &Electrolytes, Methaemoglobin, and Cranial **USS**: Before starting **iNO**.",
+     "style": "disc"
+    },
+    {
+     "text": "Check **CBC** daily while on **iNO**. Monitor the Platelets Count.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange Cranial **USS** before starting **iNO**, whenever possible.",
+     "style": "disc"
+    },
+    {
+     "text": "Arterial blood gases should be assessed 4-6 hourly after stabilisation on **iNO**.",
+     "style": "disc"
+    },
+    {
+     "text": "The i**NO2** concentration should be maintained < 1 ppm.",
+     "style": "disc"
+    },
+    {
+     "text": "If the i**NO2** is ≥ 0.5 ppm, assess delivery system for malfunction and the **iNO2** analyser should be recalibrated.",
+     "style": "disc"
+    },
+    {
+     "text": "Check Methaemoglobin before starting **iNO**, at 1 and 8 hours after **iNO** initiation, then every 12 hours for the duration of **iNO**. The normal level is ≤ 1%. The acceptable Methaemoglobin levels during **iNO** therapy is 2-3%.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-23"
+  },
+  {
+   "type": "h4",
+   "page": 84,
+   "text": "Actions if the baby develops Methemoglobinemia:",
+   "id": "2.5-24"
+  },
+  {
+   "type": "ul",
+   "page": 84,
+   "items": [
+    {
+     "text": "4 %: Reduce **iNO**. Consider stopping **iNO** if Methemoglobin does not reduce to < 4% after 2-4 hours of reduction of **iNO** dose.",
+     "style": "disc"
+    },
+    {
+     "text": "5%: Decrease **iNO** to 5 ppm. Repeat in 2 hours. Stop **iNO** if ≥ 5%.",
+     "style": "disc"
+    },
+    {
+     "text": "≥ 6%: Stop **iNO** immediately, treat with **Methylene Blue** 1mg/kg over 1 hour.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-25"
+  },
+  {
+   "type": "h3",
+   "page": 84,
+   "text": "2.5.7 Absolute Contraindications to iNO:",
+   "id": "2.5-26"
+  },
+  {
+   "type": "ul",
+   "page": 84,
+   "items": [
+    {
+     "text": "Cardiac anomalies with dependent right-to-left, or left-to-right shunt.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe left ventricular dysfunction.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe congenital methemoglobinemia.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-27"
+  },
+  {
+   "type": "h4",
+   "page": 85,
+   "text": "References:",
+   "id": "2.5-28"
+  },
+  {
+   "type": "ul",
+   "page": 85,
+   "items": [
+    {
+     "text": "Sherlock LG, et al. Inhaled nitric oxide use in neonates: Balancing what is evidence-based and what is physiologically sound. Nitric Oxide. **2020** Feb 1; 95:12-16. doi: 10.1016/j.niox.2019.12.001. Epub 2019 Dec 19. PMID: 31866361; PMCID: PMC7594166.",
+     "style": "disc"
+    },
+    {
+     "text": "Gien, J., Kinsella, J. Management of pulmonary hypertension in infants with congenital diaphragmatic hernia. J Perinatol 36 (Suppl 2), S28–S31 (**2016**). https://doi.org/10.1038/jp.2016.46.",
+     "style": "disc"
+    },
+    {
+     "text": "Chandrasekharan P, et al. When to say no to inhaled nitric oxide in neonates? Semin Fetal Neonatal Med. 2021 Apr;26(2):101200. doi: 10.1016/j.siny.2021.101200. Epub 2021 Jan 22. PMID: 33509680; PMCID: PMC11867762.",
+     "style": "disc"
+    },
+    {
+     "text": "Souvik Mitra MD, et al, Inhaled nitric oxide use in newborns, Paediatrics & Child Health, **2023**, 28, 119–122 htps://doi.org/10.1093/pch/pxac107",
+     "style": "disc"
+    }
+   ],
+   "id": "2.5-29"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

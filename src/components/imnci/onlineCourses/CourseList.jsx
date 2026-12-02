@@ -7,42 +7,44 @@
 import React, { Suspense, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-    BookOpen, GraduationCap, Layers, TrendingUp, Lock, Clock, Unlock, Users, Settings2, ArrowLeft, ChevronRight,
+    BookOpen, GraduationCap, Layers, TrendingUp, Lock, Clock, Unlock, Users, ArrowLeft, ChevronRight,
 } from 'lucide-react';
 import { Card, CardBody, PageHeader, Button, Spinner, PageTabs, IS_NATIVE, useInPageBack } from '../../CommonComponents';
 import { useFormTitle } from '../../../utils/pageChrome';
 import { notify } from '../../dialogs';
-import { MyProgress } from './lazyParts';
+import { MyProgress, ChHomeHero } from './lazyParts';
 import { useCourseScreen } from './screen';
 import { groupCourses } from './categories';
 import { areaOf, coursesByArea } from './areas';
 import { canStudy, groupName } from './enrolment';
+import { IS_CH_SITE } from '../../../siteMode';
+import AreaSwitch from './AreaSwitch';
+import { isFacilitatorRole } from './audience';
+
+const FacilitatorGuides = React.lazy(() => import('../FacilitatorGuides'));
 
 export function CourseList() {
     const { t } = useTranslation();
-    const { courses, openOtherArea, permissions, setTopTab, topTab } = useCourseScreen();
-    const shownTab = topTab === 'mine' ? 'mine' : 'courses';
+    const { courses, openOtherArea, permissions, setTopTab, topTab, userRoles } = useCourseScreen();
+    // Facilitator guides (how to run a course) are for facilitators and course managers.
+    const seesGuides = isFacilitatorRole(userRoles) || !!permissions.canManageOnlineLearners;
+    const shownTab = topTab === 'mine' ? 'mine' : (topTab === 'guides' && seesGuides ? 'guides' : 'courses');
     return (
         <div className="space-y-4">
+            {IS_CH_SITE && (<Suspense fallback={null}><ChHomeHero /></Suspense>)}
             <PageHeader
                 title={t('imnci_ui.courses.main.page_title', 'Online Courses')}
                 subtitle={t('imnci_ui.courses.main.page_subtitle', 'Self-paced training')}
-                actions={permissions.canManageOnlineLearners && openOtherArea ? (
-                    <div className="flex flex-wrap gap-2 items-center">
-                        {permissions.canManageOnlineLearners && openOtherArea && (
-                            <Button variant="secondary" onClick={openOtherArea}
-                                title={t('imnci_ui.manage.open', 'Manage online courses')}>
-                                <Settings2 size={16} /> <span className="hidden sm:inline">{t('imnci_ui.manage.open_short', 'Manage')}</span>
-                            </Button>
-                        )}
-                    </div>
-                ) : null}
+                actions={permissions.canManageOnlineLearners && openOtherArea ? <AreaSwitch area="learn" onSwitch={openOtherArea} /> : null}
             />
             <PageTabs active={shownTab} onChange={setTopTab} tabs={[
                 { id: 'courses', label: t('imnci_ui.courses.main.tab_courses', 'Courses'), icon: GraduationCap },
                 { id: 'mine', label: t('imnci_ui.my_progress.tab', 'My progress'), short: t('imnci_ui.my_progress.tab_short', 'Mine'), icon: TrendingUp },
+                seesGuides && { id: 'guides', label: t('imnci_ui.guides_tab', 'Facilitator guides'), short: t('imnci_ui.guides_tab_short', 'Guides'), icon: BookOpen },
             ]} />
-            {shownTab === 'mine'
+            {shownTab === 'guides'
+                ? <Suspense fallback={<Spinner />}><FacilitatorGuides /></Suspense>
+                : shownTab === 'mine'
                 ? <Suspense fallback={<Spinner />}><MyProgress /></Suspense>
                 : courses.length === 0 ? (
                     <Card><CardBody className="text-center py-12 text-slate-500">
@@ -84,6 +86,10 @@ function useAreaPlace() {
 
 // Course cards drawn as rows of a list (the service page) rather than tiles.
 const RowLayout = React.createContext(false);
+
+// The ch-sudan refresh gives each service its own colour, used for the
+// icon tint on that site only; the main site keeps the slate chip.
+const AREA_COLORS = { imnci: '#0284c7', etat: '#dc2626', newborn: '#db2777', adolescent: '#16a34a', program: '#7c3aed', other: '#475569' };
 
 /**
  * The services (areas.js) and their courses, one page each:
@@ -140,11 +146,13 @@ export function GroupedCourses({ render, list }) {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" data-testid="course-areas">
                 {areas.map(({ area, courses: cs }) => {
                     const Icon = area.icon;
+                    const color = AREA_COLORS[area.id] || AREA_COLORS.other;
                     return (
                         <button key={area.id} type="button" data-testid="course-area"
                             onClick={() => open(area.id)} disabled={!cs.length}
                             className="text-start rounded-xl border border-slate-200 bg-white p-4 transition hover:border-slate-400 disabled:opacity-50 disabled:hover:border-slate-200 flex flex-col">
-                            <span className="w-11 h-11 rounded-lg grid place-items-center bg-slate-100 text-slate-700">
+                            <span className="w-11 h-11 rounded-lg grid place-items-center bg-slate-100 text-slate-700"
+                                style={IS_CH_SITE ? { backgroundColor: `${color}1A`, color } : undefined}>
                                 <Icon size={24} strokeWidth={1.75} />
                             </span>
                             <span className="block mt-3 text-base font-bold text-slate-900 leading-tight">{name(area)}</span>
@@ -263,7 +271,11 @@ function LearnerCourseCard({ course: c }) {
             notify(t('imnci_ui.enrol.request_failed', 'Could not send your request. Check your connection and try again.'), 'error');
         } finally { setBusy(false); }
     };
-    const badge = access === 'open'
+    const badge = access === 'soon'
+        ? <Pill tone="wait"><Clock size={11} /> {t('imnci_ui.courses.main.available_soon', 'Will be available soon')}</Pill>
+        : !c.isPublished
+        ? <Pill tone="draft">{t('imnci_ui.courses.main.draft_testing', 'Draft — for testing')}</Pill>
+        : access === 'open'
         ? <Pill tone="open"><Unlock size={11} /> {t('imnci_ui.enrol.open', 'Open')}</Pill>
         : access === 'requested' ? <Pill tone="wait"><Clock size={11} /> {t('imnci_ui.enrol.waiting', 'Waiting for approval')}</Pill>
             : access === 'none' || access === 'declined' ? <Pill tone="lock"><Lock size={11} /> {t('imnci_ui.enrol.needs_enrolment', 'Enrolment needed')}</Pill>
@@ -278,7 +290,11 @@ function LearnerCourseCard({ course: c }) {
                             {group.facilitator?.name && <> · {t('imnci_ui.groups.facilitator', 'Facilitator')}: {group.facilitator.name}</>}
                         </div>
                     )}
-                    {canStudy(access) ? (
+                    {access === 'soon' ? (
+                        <Button variant="secondary" className="w-full justify-center" onClick={() => notify(t('imnci_ui.courses.soon.text', 'This course is still being prepared. It will open here as soon as it is published.'), 'info')}>
+                            <Clock size={15} /> {t('imnci_ui.courses.main.available_soon', 'Will be available soon')}
+                        </Button>
+                    ) : canStudy(access) ? (
                         <Button className="w-full justify-center" onClick={open}>
                             {done ? t('imnci_ui.courses.main.continue', 'Continue') : t('imnci_ui.courses.main.start', 'Start')}
                         </Button>

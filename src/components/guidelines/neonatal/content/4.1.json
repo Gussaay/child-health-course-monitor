@@ -1,0 +1,509 @@
+{
+ "id": "4.1",
+ "title": "4.1 Fluids and Electrolytes Management in Newborn Infant.",
+ "pages": [
+  203,
+  208
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 203,
+   "text": "4.1 Fluids and Electrolytes Management in Newborn Infant.",
+   "id": "4.1-1"
+  },
+  {
+   "type": "h3",
+   "page": 203,
+   "text": "General perspective",
+   "id": "4.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 203,
+   "items": [
+    {
+     "text": "The fluid of choice in the 1st 24 hrs is D10 W, then D10 1/4 NS (10% dextrose water with 1/4 strength normal saline) till one month of age.",
+     "style": "disc"
+    },
+    {
+     "text": "**Fluid management for term infants**:",
+     "style": "disc"
+    },
+    {
+     "text": "The usual start dose for term infant is 60 - 80 ml/kg/day, reaching to 150 ml/kg/day on the 7th day of birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Fluid management for preterm infants",
+     "style": "disc"
+    },
+    {
+     "text": "Preterm infant needs more fluid, start with 80 – 100 ml/kg/day and reach 160 -180ml/ kg/day on day 7, or even more (up to 200 ml / kg / day), due to its high insensible water loss (IWL) from premature baby skin (2/3) and respiratory system (1/3),",
+     "style": "disc"
+    },
+    {
+     "text": "The IWL ranging from 65 ml/kg/day in those weighing 750 – 1000 gm, to 20 ml/kg/day in 1750 – 2000 gm .",
+     "style": "disc"
+    },
+    {
+     "text": "IWL increases if there is phototherapy, tachypnoea, and fever. It decreases if you humidify the O2 and incubator.",
+     "style": "disc"
+    },
+    {
+     "text": "The daily fluid increment is 10 -20 ml/kg/day, depending on many factors like the expected wt loss in the 1st 5 -7 days (normally 10 -15% of birth wt in term infant and 15 -20% in preterm), urine output (normal: 1 – 2ml/kg/hr), and tolerance of feeds.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 203,
+   "text": "4.1.1 Dextrose concentrations:",
+   "id": "4.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 203,
+   "items": [
+    {
+     "text": "1 ml D5 = 50 mg glucose",
+     "style": "disc"
+    },
+    {
+     "text": "1 ml D10 = 100 mg glucose",
+     "style": "disc"
+    },
+    {
+     "text": "1 ml D50 = 500 mg glucose.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-5"
+  },
+  {
+   "type": "p",
+   "page": 203,
+   "text": "The glucose flow rate is 6 – 8 mg/kg/min, is calculated as follows:",
+   "id": "4.1-6"
+  },
+  {
+   "type": "chart",
+   "page": 203,
+   "chart": "fig-203-1",
+   "id": "4.1-7"
+  },
+  {
+   "type": "p",
+   "page": 204,
+   "text": "e.g. a baby of (3 kg) body wt, you want to give (D10 w) at (70 ml/kg/day). The glucose flow rate/min calculated as follows:",
+   "id": "4.1-8"
+  },
+  {
+   "type": "ul",
+   "page": 204,
+   "items": [
+    {
+     "text": "1ml of D10 = 100 mg glucose.",
+     "style": "disc"
+    },
+    {
+     "text": "So total fluid this infant will receive = 70 ml x3 =210 ml/day, = 210ml x100gm = 21000mg of glucose /day, = 21000 / (3kgx24x60) i.e. (100mg x70mlx 3 kg) / (3 kg x 24 x 60 min) = 4.86 mg glucose /kg/min.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-9"
+  },
+  {
+   "type": "p",
+   "page": 204,
+   "text": "Sometimes you need to give high glucose concentrations like in infants of diabetic mothers (IDM), familial hyperinsulinemia hypoglycemia (FHH), depending on the degree of hypoglycemia. Since we have in our country only the above-mentioned concentrations, you have to prepare higher concentration as follows:",
+   "id": "4.1-10"
+  },
+  {
+   "type": "h4",
+   "page": 204,
+   "text": "Preparation of different dextrose concentrations",
+   "id": "4.1-11"
+  },
+  {
+   "type": "table",
+   "page": 204,
+   "header": [
+    [
+     "• **To make D5 1/2 NS**: add 250 ml D10w to 250 NS,"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "• **To make D5 1/5 NS:** remove 200 ml from D5w and add 100 ml D10w + 100ml NS,"
+     ]
+    ],
+    [
+     [
+      "• **To make D10 1/4 NS:** remove 155ml from D10w and add 30 ml D50 + 125ml NS,"
+     ]
+    ],
+    [
+     [
+      "• **To make D12.5% W:** remove 32ml from D10 and add 32 ml D50,"
+     ]
+    ],
+    [
+     [
+      "• **To make D12 ¼ NS.** Remove 63 ml from D10 Wand add 60 ml D50 + 125 ml NS"
+     ]
+    ],
+    [
+     [
+      "• **To make D15W**: remove 63ml from D10 and add 63 ml D50,"
+     ]
+    ],
+    [
+     [
+      "• **To make D15 1/4 NS:** remove220 ml from D10 w and add 95 ml D50 +125 ml NS,"
+     ]
+    ],
+    [
+     [
+      "• **To make D20W:** remove 125 ml from D10 and add 125 ml D50,"
+     ]
+    ],
+    [
+     [
+      "• **To make D20 1/4 NS:** remove 280 from D10 w and add 155 ml D50 +125 ml NS."
+     ]
+    ]
+   ],
+   "id": "4.1-12"
+  },
+  {
+   "type": "h4",
+   "page": 204,
+   "text": "Courtesy of Prof. Suhair Abdelraheem Othman Hasan",
+   "id": "4.1-13"
+  },
+  {
+   "type": "p",
+   "page": 204,
+   "text": "To make this easier to remember and be looked out rapidly, see the below picture:",
+   "id": "4.1-14"
+  },
+  {
+   "type": "p",
+   "page": 204,
+   "text": "Sometimes you need to give higher rate fluid to meet the requirement (hydration and urine output) as in extremely preterm infants, DI, and hot weathers like the famous summer in Port Sudan / Red Sea State, where we used to see lots of hypernatremia dehydration and AKI in neonates, or to decrease from the usual dose as in renal failure and SIADH.",
+   "id": "4.1-15"
+  },
+  {
+   "type": "chart",
+   "page": 205,
+   "chart": "fig-205-1",
+   "id": "4.1-16"
+  },
+  {
+   "type": "h3",
+   "page": 206,
+   "text": "4.1.2 Electrolytes",
+   "id": "4.1-17"
+  },
+  {
+   "type": "p",
+   "page": 206,
+   "text": "The main electrolytes add to the infant fluids are Na, K, Ca, and Mg. They should be added from the 2nd (term) to 3rd (preterm) day of birth.",
+   "id": "4.1-18"
+  },
+  {
+   "type": "h4",
+   "page": 206,
+   "text": "Sodium (Na)",
+   "id": "4.1-19"
+  },
+  {
+   "type": "ul",
+   "page": 206,
+   "items": [
+    {
+     "text": "ml of 3% saline = 0.5 mEq (or mmol).",
+     "style": "disc"
+    },
+    {
+     "text": "ml of NS (0.9%) = 0.154 mEq (or mmol).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-20"
+  },
+  {
+   "type": "p",
+   "page": 206,
+   "text": "Generally, Na conc % X 0.167 = conc in mEq / ml. E.g. 1/4 NS (0.45 NS) contains 0.45 x 0.167 = 0.075 mEq / ml. The daily Na requirement = 2 -3 mEq / kg/day. To know the amount the infant is receiving use the following formula: Conc of Na/ ml (in mEq or mmol) x total fluid/day = amount of Na/kg/day in mEq. If the infant is hyponatremic (a common problem in preterm), use the following Formula to determine the deficit:",
+   "id": "4.1-21"
+  },
+  {
+   "type": "p",
+   "page": 206,
+   "text": "E.g. an infant of 1.4 kg has a serum Na of 118, how would you correct this deficiency? First, determine the deficit by using the above equation: (135–118) x 0.6 x 1.4 = 17 x 0.84 =14.3 mEq or mmol. Then add 1/2 of this (7 mEq) to the 24 hrs fluid. Check the serum Na every day till it normalized.",
+   "id": "4.1-22"
+  },
+  {
+   "type": "h4",
+   "page": 206,
+   "text": "Potassium (K)",
+   "id": "4.1-23"
+  },
+  {
+   "type": "ul",
+   "page": 206,
+   "items": [
+    {
+     "text": "The daily requirement is 1 – 2 mEq/kg/day for term infant, and 2-3 mEq / kg /day for preterm infant.",
+     "style": "disc"
+    },
+    {
+     "text": "It should be supplemented after urine output is established.",
+     "style": "disc"
+    },
+    {
+     "text": "Note: 1 ml of KCL = 2 mEq (mmol) of K.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-24"
+  },
+  {
+   "type": "h4",
+   "page": 206,
+   "text": "Calcium (Ca)",
+   "id": "4.1-25"
+  },
+  {
+   "type": "ul",
+   "page": 206,
+   "items": [
+    {
+     "text": "Use calcium gluconate 10%.",
+     "style": "disc"
+    },
+    {
+     "text": "The daily requirement in neonate is 6 – 8 ml/kg/day i.e. 600 – 800 mg/kg/day.",
+     "style": "disc"
+    },
+    {
+     "text": "The preterm infant and IUGR need the higher dose as they have no store",
+     "style": "disc"
+    },
+    {
+     "text": "Some infants, especially IDM, born with symptomatic hypocalcaemia like jitteriness or rarely convulsion need to be given an initial bolus of Ca gluconate 1 – 2 ml/kg.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-26"
+  },
+  {
+   "type": "p",
+   "page": 207,
+   "text": "Precaution to use IV Ca infusion",
+   "id": "4.1-27"
+  },
+  {
+   "type": "ul",
+   "page": 207,
+   "items": [
+    {
+     "text": "Use a large vein or, if possible, a central line.",
+     "style": "disc"
+    },
+    {
+     "text": "Infuse slowly over 20 min, using syringe pump if possible",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid extravasations, as it causes slaving of the soft tissue",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor the patient for arrhythmia during infusion (increase of HR by ≥ 20 beats) then D/C infusion till it return to the basic rate, then infuse more slowly.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-28"
+  },
+  {
+   "type": "h4",
+   "page": 207,
+   "text": "Magnesium (Mg):",
+   "id": "4.1-29"
+  },
+  {
+   "type": "ul",
+   "page": 207,
+   "items": [
+    {
+     "text": "Usually is given as maintenance therapy, MgSo4 50%, (4mEq/ml), in a dose of 0.8 mEq / kg i.e. 0.2 ml/ kg added to the 24 hr fluid.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-30"
+  },
+  {
+   "type": "h3",
+   "page": 208,
+   "text": "Suggested readings:",
+   "id": "4.1-31"
+  },
+  {
+   "type": "ul",
+   "page": 208,
+   "items": [
+    {
+     "text": "John P Cloherty, Eric C. Eichenwald, Anne R. Hansen, Ann R. Stark. Manual of Neonatal Care. 7th edition. Lippincott, Williams & Wilkins.",
+     "style": "disc"
+    },
+    {
+     "text": "Tricia LG, M. Douglas c, Fabien GE, Karin EZ. Neonatology: management, procedures,",
+     "style": "disc"
+    },
+    {
+     "text": "on- call problems, diseases and drugs. 4th edition",
+     "style": "disc"
+    },
+    {
+     "text": "Suhair A. Othman. A practical Guide to Neonatal Care. 3rd edition.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal Guidelines 2025 – 28.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-32"
+  },
+  {
+   "type": "h3",
+   "page": 208,
+   "text": "Reference:",
+   "id": "4.1-33"
+  },
+  {
+   "type": "ul",
+   "page": 208,
+   "items": [
+    {
+     "text": "Suhair A. Othman. A Practical Guide to Neonatal Care. 3rd edition. Pp 72-74.",
+     "style": "disc"
+    },
+    {
+     "text": "John P Cloherty, Eric C. Eichenwald, Anne R. Hansen, Ann R. Stark. Manual of Neonatal Care. 7th edition. Lippincott, Williams & Wilkins.",
+     "style": "disc"
+    },
+    {
+     "text": "3-Tricia LG, M. Douglas c, Fabien GE, Karin EZ. Neonatology: management, procedures, on- call problems, diseases and drugs. 4th edition",
+     "style": "disc"
+    }
+   ],
+   "id": "4.1-34"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-203-1",
+   "section": "4.1",
+   "page": 203,
+   "kind": "figure",
+   "title": "Glucose infusion rate (GIR)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-203-1.webp",
+   "pdfText": [],
+   "text": [
+    "GIR (mg/kg/min) = Conc. of glucose (mg/ml) × Total Fluid (ml/kg/day) / **24 × 60**"
+   ],
+   "region": {
+    "pdf_page": 227,
+    "box": [
+     61.5,
+     641.2,
+     512.8,
+     694.5
+    ]
+   }
+  },
+  {
+   "id": "fig-205-1",
+   "section": "4.1",
+   "page": 205,
+   "kind": "figure",
+   "title": "Intravenous Fluid Preparation Guide",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-205-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Intravenous Fluid Preparation Guide",
+    "Neonatal Dextrose & Saline Solutions — Step-by-Step Recipes",
+    "D5 Dextrose 5% · D10 Dextrose 10% · D12.5 Dextrose 12.5% · D15 Dextrose 15% · D20 Dextrose 20%",
+    "**Abbreviations:**",
+    "D5W = 5% Dextrose in Water · D10W = 10% Dextrose in Water · D50W = 50% Dextrose in Water",
+    "NS = Normal Saline 0.9% · ½NS = Half Normal Saline 0.45% · ½NS = Quarter Normal Saline 0.225% · ½NS = One-Fifth Normal Saline 0.18%",
+    "# D5 ½NS",
+    "~ 5% Dextrose + Half Normal Saline",
+    "- Take 500 ml bag of Normal Saline (NS 0.9%)",
+    "- Add 250 ml of 10% Dextrose in Water (D10W) into the NS bag",
+    "# D5 ⅕NS",
+    "~ 5% Dextrose + One-Fifth Normal Saline",
+    "- Take 500 ml bag of 5% Dextrose in Water (D5W)",
+    "- Remove 200 ml from the bag",
+    "- Add 100 ml D10W + 100 ml Normal Saline (NS 0.9%)",
+    "# D10 ¼NS",
+    "~ 10% Dextrose + Quarter Normal Saline",
+    "- Take 500 ml bag of D10W",
+    "- Remove 155 ml from the bag",
+    "- Add 30 ml of 50% Dextrose (D50W) + 125 ml Normal Saline (NS 0.9%)",
+    "# D12.5%",
+    "~ 12.5% Dextrose in Water",
+    "- Take 500 ml bag of D10W",
+    "- Remove 32 ml from the bag",
+    "- Add 32 ml of 50% Dextrose (D50W)",
+    "# D12.5 ¼NS",
+    "~ 12.5% Dextrose + Quarter Normal Saline",
+    "- Take 500 ml bag of D10W",
+    "- Remove 185 ml from the bag",
+    "- Add 60 ml D50W + 125 ml Normal Saline (NS 0.9%)",
+    "# D15",
+    "~ 15% Dextrose in Water",
+    "- Take 500 ml bag of D10W",
+    "- Remove 63 ml from the bag",
+    "- Add 63 ml of 50% Dextrose (D50W)",
+    "# D15 ¼NS",
+    "~ 15% Dextrose + Quarter Normal Saline",
+    "- Take 500 ml bag of D10W",
+    "- Remove 220 ml from the bag",
+    "- Add 95 ml D50W + 125 ml Normal Saline (NS 0.9%)",
+    "# D20",
+    "~ 20% Dextrose in Water",
+    "- Take 500 ml bag of D10W",
+    "- Remove 125 ml from the bag",
+    "- Add 125 ml of 50% Dextrose (D50W)",
+    "# D20 ¼NS",
+    "~ 20% Dextrose + Quarter Normal Saline",
+    "- Take 500 ml bag of D10W",
+    "- Remove 280 ml from the bag",
+    "- Add 155 ml D50W + 125 ml Normal Saline (NS 0.9%)",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 229,
+    "box": [
+     72.0,
+     72.0,
+     524.4,
+     750.6
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

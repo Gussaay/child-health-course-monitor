@@ -31,6 +31,9 @@ import ProtocolEditor from './protocol';
 const OnlineCoursesView = lazy(() => import('./courses'));
 
 export const SERVICES = COURSE_CATEGORIES.filter((c) => c !== OTHER_CATEGORY);
+// Courses with no service ("Other") get a card too, but only when there are
+// some, so nothing the old Course Manager tile listed is left without a home.
+const ALL_PLACES = [...SERVICES, OTHER_CATEGORY];
 
 // Only IMNCI has a protocol kept in the app so far.
 export const PROTOCOL_SERVICES = ['IMNCI'];
@@ -52,7 +55,7 @@ const PARTS = ['protocol', 'guide', 'annexes', 'courses'];
 // The place (svc, part) in the address.
 const readPlace = () => {
     const p = new URLSearchParams(window.location.search);
-    const svc = SERVICES.includes(p.get('svc')) ? p.get('svc') : '';
+    const svc = ALL_PLACES.includes(p.get('svc')) ? p.get('svc') : '';
     const part = PARTS.includes(p.get('part')) ? p.get('part') : '';
     return { svc, part };
 };
@@ -79,7 +82,31 @@ function usePlace() {
     return [place, go];
 }
 
-export default function ProtocolManager({ permissions = {}, userRoles = [] }) {
+// The old Protocol & Course Management address now opens where each part
+// lives: protocol and annexes in Protocols and Guidelines > the division >
+// Manage, facilitator guides and courses in Online Courses.
+export function protocolManagerTarget(search = '') {
+    const p = new URLSearchParams(search);
+    const svc = p.get('svc') || '';
+    const part = p.get('part') || '';
+    if ((part === 'protocol' || part === 'annexes') && svc) {
+        return `/protocols-guidelines?div=${encodeURIComponent(svc)}&sec=manage&part=${part}`;
+    }
+    if (part === 'guide') return '/online-courses';
+    if (part === 'courses' || !svc) return '/online-courses-manage';
+    return `/protocols-guidelines?div=${encodeURIComponent(svc)}&sec=manage`;
+}
+
+export default function ProtocolManager() {
+    useEffect(() => {
+        window.history.replaceState(window.history.state || {}, '', protocolManagerTarget(window.location.search));
+        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    }, []);
+    return <Spinner />;
+}
+
+/** The former Protocol & Course Management page (no longer opened from the home screen). */
+export function ProtocolManagerPage({ permissions = {}, userRoles = [] }) {
     const { t } = useTranslation();
     const [place, go] = usePlace();
     const { onlineCourses, fetchOnlineCourses } = useDataCache();
@@ -165,7 +192,7 @@ function ServiceGrid({ counts, svcName, onOpen }) {
     const { t } = useTranslation();
     return (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" data-testid="pcm-services">
-            {SERVICES.map((s) => {
+            {[...SERVICES, ...(counts[OTHER_CATEGORY] ? [OTHER_CATEGORY] : [])].map((s) => {
                 const { icon: Icon, tone } = serviceLook(s);
                 const c = counts[s] || { guides: 0, courses: 0 };
                 return (

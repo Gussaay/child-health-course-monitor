@@ -1,0 +1,346 @@
+{
+ "id": "2.14",
+ "title": "2.14 Transillumination of the Neonatal Chest",
+ "pages": [
+  161,
+  163
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 161,
+   "text": "2.14 Transillumination of the Neonatal Chest",
+   "id": "2.14-1"
+  },
+  {
+   "type": "h3",
+   "page": 161,
+   "text": "2.14.1 Indications:",
+   "id": "2.14-2"
+  },
+  {
+   "type": "ul",
+   "page": 161,
+   "items": [
+    {
+     "text": "Diagnostic Aid for Pneumothorax, Pneumomediastinum, and Pneumopericardium.",
+     "style": "disc"
+    },
+    {
+     "text": "Diagnostic Aid for Hydrothorax and Chylothorax.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-3"
+  },
+  {
+   "type": "chart",
+   "page": 161,
+   "chart": "fig-161-1",
+   "id": "2.14-4"
+  },
+  {
+   "type": "h3",
+   "page": 161,
+   "text": "2.14.2 Preparations:",
+   "id": "2.14-5"
+  },
+  {
+   "type": "ul",
+   "page": 161,
+   "items": [
+    {
+     "text": "High-intensity fiber optic light (Transilluminator). (Figure below).",
+     "style": "disc"
+    },
+    {
+     "text": "Sterile glove to cover light source.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-6"
+  },
+  {
+   "type": "h3",
+   "page": 161,
+   "text": "2.14.3 Practical Steps:",
+   "id": "2.14-7"
+  },
+  {
+   "type": "ul",
+   "page": 161,
+   "items": [
+    {
+     "text": "Dim the lights in the room completely. Alternatively, you may place a dark colored blanket or cover over the incubator.",
+     "style": "disc"
+    },
+    {
+     "text": "Clean the head of the Trans-illuminator with Alcohol wipes and cover with either a disposable plastic cover or sterile glove.",
+     "style": "disc"
+    },
+    {
+     "text": "Use the maximum output of the Trans-illuminator for babies > 32 weeks or hydropic babies. Otherwise, start with lower output.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-8"
+  },
+  {
+   "type": "h4",
+   "page": 161,
+   "text": "Pneumothorax and Pneumomediastinum:",
+   "id": "2.14-9"
+  },
+  {
+   "type": "ul",
+   "page": 161,
+   "items": [
+    {
+     "text": "Place the Trans-illuminator head over the Liver area. This should give a minimal halo (< 2 cm) around the head of the Trans-illuminator. Use this for later comparison.",
+     "style": "disc"
+    },
+    {
+     "text": "Place the Transilluminator head along the posterior axillary line of the baby’s chest wall on the side where air collection is suspected.",
+     "style": "disc"
+    },
+    {
+     "text": "Place the Transilluminator head over the right side first if you are not sure of the side of suspected Pneumothorax.",
+     "style": "disc"
+    },
+    {
+     "text": "Move the Transilluminator up and down along the posterior axillary line and then to the frontal area to detect any areas of increased light transmission.",
+     "style": "disc"
+    },
+    {
+     "text": "Compare the light halo with the contralateral corresponding point of the chest.( Figure Below)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-10"
+  },
+  {
+   "type": "chart",
+   "page": 162,
+   "chart": "fig-162-1",
+   "id": "2.14-11"
+  },
+  {
+   "type": "p",
+   "page": 162,
+   "text": "(**Positive Transillumination left Hemi Thorax**). **Pneumopericardium**:",
+   "id": "2.14-12"
+  },
+  {
+   "type": "ul",
+   "page": 162,
+   "items": [
+    {
+     "text": "Place the Transilluminator head in the third or fourth intercostal space on the left midclavicular line and angle toward the xiphoid process. The pericardium will light up. It will appear as a crown in the lower left chest.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-13"
+  },
+  {
+   "type": "h4",
+   "page": 162,
+   "text": "Hydrothorax and Chylothorax:",
+   "id": "2.14-14"
+  },
+  {
+   "type": "ul",
+   "page": 162,
+   "items": [
+    {
+     "text": "Place the Transilluminator head over the side of suspected fluid collection first. Tilting the baby slightly towards the suspected side helps in increasing the volume of fluid (if present) and hence identification.",
+     "style": "disc"
+    },
+    {
+     "text": "Compare the light halo with the contralateral corresponding point of the chest.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-15"
+  },
+  {
+   "type": "h3",
+   "page": 162,
+   "text": "2.14.4 Interpretation of Results",
+   "id": "2.14-16"
+  },
+  {
+   "type": "h4",
+   "page": 162,
+   "text": "Pneumothorax and Pneumomediastinum:",
+   "id": "2.14-17"
+  },
+  {
+   "type": "ul",
+   "page": 162,
+   "items": [
+    {
+     "text": "The affected side will appear hyperlucent and the halo (> 2 cm) radiates across the chest as compared with the unaffected side.",
+     "style": "disc"
+    },
+    {
+     "text": "In large Pneumothorax the whole hemi chest will trans illuminate (I, e Appears hyperlucent).",
+     "style": "disc"
+    },
+    {
+     "text": "Large Pneumomediastinum cannot be differentiated from Pneumothorax.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-18"
+  },
+  {
+   "type": "h4",
+   "page": 162,
+   "text": "Hydrothorax and Chylothorax:",
+   "id": "2.14-19"
+  },
+  {
+   "type": "ul",
+   "page": 162,
+   "items": [
+    {
+     "text": "The area of fluid accumulation shows increased halo in comparison to the contralateral side (unless the collections are bilateral)",
+     "style": "disc"
+    },
+    {
+     "text": "Movement of the halo with a change of baby’s position is highly suggestive of presence of excessive fluid in the pleural space.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-20"
+  },
+  {
+   "type": "h4",
+   "page": 162,
+   "text": "Pneumopericardium:",
+   "id": "2.14-21"
+  },
+  {
+   "type": "ul",
+   "page": 162,
+   "items": [
+    {
+     "text": "The pericardium will light up. It will appear as a crown in the lower left chest.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-22"
+  },
+  {
+   "type": "h4",
+   "page": 163,
+   "text": "Caution and limitations:",
+   "id": "2.14-23"
+  },
+  {
+   "type": "ul",
+   "page": 163,
+   "items": [
+    {
+     "text": "Consider Transillumination as an emergency procedure if tension pneumothorax or large pericardia effusion is suspected. The time between suspicion of the diagnosis and application of Transillumination should ideally not exceed 2 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Limit skin contact time with light source as burns and blisters could occur.",
+     "style": "disc"
+    },
+    {
+     "text": "Handheld Transilluminator without a fibreoptic cord may be used but their emission is less than machines and may lead to false negative results. Use a handheld Transilluminator with variable powers and a fiber optic cord if a standard traditional Transilluminator is not available.",
+     "style": "disc"
+    },
+    {
+     "text": "Completely normal result (No hyperlucency) does not exclude significant air or fluid collection.",
+     "style": "disc"
+    },
+    {
+     "text": "A small pneumothorax may not be detected.",
+     "style": "disc"
+    },
+    {
+     "text": "False positive diagnosis of Pneumothorax occurs in the presence of subcutaneous air or oedema, severe pulmonary interstitial emphysema, lobar emphysema, Pneumomediastinum, large stomach air bubble.",
+     "style": "disc"
+    },
+    {
+     "text": "False negative diagnosis of Pneumothorax occurs in small air leaks, thick chest wall with oedema, thick skin folds on a large baby, darkly pigmented skin, and when the room is not dark enough.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-24"
+  },
+  {
+   "type": "h4",
+   "page": 163,
+   "text": "Post -Procedure Care:",
+   "id": "2.14-25"
+  },
+  {
+   "type": "ul",
+   "page": 163,
+   "items": [
+    {
+     "text": "Document the Transillumination results in the notes.",
+     "style": "disc"
+    },
+    {
+     "text": "A Translucent Hemi Chest indicates Large Pneumothorax: Emergency needle aspiration should be considered without CXR confirmation. This must be decided upon assessment of the baby cardiorespiratory status.",
+     "style": "disc"
+    },
+    {
+     "text": "Continue to monitor the baby and may repeat the test if required.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.14-26"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-161-1",
+   "section": "2.14",
+   "page": 161,
+   "kind": "figure",
+   "title": "Trans-illuminator",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-161-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 185,
+    "box": [
+     411.5,
+     197.7,
+     510.9,
+     310.5
+    ]
+   }
+  },
+  {
+   "id": "fig-162-1",
+   "section": "2.14",
+   "page": 162,
+   "kind": "figure",
+   "title": "Transillumination of the chest",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-162-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 186,
+    "box": [
+     227.1,
+     72.0,
+     368.2,
+     185.8
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

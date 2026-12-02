@@ -1,0 +1,303 @@
+{
+ "id": "2.11",
+ "title": "2.11 Pneumothorax",
+ "pages": [
+  146,
+  149
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 146,
+   "text": "2.11 Pneumothorax",
+   "id": "2.11-1"
+  },
+  {
+   "type": "h4",
+   "page": 146,
+   "text": "General Points:",
+   "id": "2.11-2"
+  },
+  {
+   "type": "ul",
+   "page": 146,
+   "items": [
+    {
+     "text": "Prematurity with HMD is the main risk factor for Pneumothorax. Other risk factors include Meconium Aspiration Syndrome, Mechanical Ventilation, PPV, CPAP, Pneumonia, Transient Respiratory Distress of the Newborn (TRDN), Pulmonary Hypoplasia and any form of respiratory support (Invasive and Non-Invasive).",
+     "style": "disc"
+    },
+    {
+     "text": "Spontaneous Pneumothorax occur in 1-2% of term babies.",
+     "style": "disc"
+    },
+    {
+     "text": "A Tension Pneumothorax is characterized by collapse of the ipsilateral lung which leads to mediastinal shift towards the contralateral side and increased intrathoracic pressure. Extreme tachycardia, Brady cardia, weak pulses, pulsus paradoxus and hypotension are inevitable without emergency intervention.",
+     "style": "disc"
+    },
+    {
+     "text": "The neonatal nurses and doctors should maintain a high index of suspicion of Pneumothorax if a ventilated new-born or a baby on CPAP has a sudden increase in O2 or ventilatory requirements or has cardiovascular compromise. Hypotension is a late sign.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-3"
+  },
+  {
+   "type": "h3",
+   "page": 146,
+   "text": "2.11.1 Presentation:",
+   "id": "2.11-4"
+  },
+  {
+   "type": "ul",
+   "page": 146,
+   "items": [
+    {
+     "text": "**At and Following Birth:** Suspect Pneumothorax in babies who receive PPV or CPAP at birth, then develop a respiratory distress out of proportion to their condition, fail to maintain oxygen saturation or develop sudden worsening of their respiratory distress. Some babies develop spontaneous pneumothorax without prior PPV or CPAP.",
+     "style": "disc"
+    },
+    {
+     "text": "In equal chest movement and decreased air entry is a helpful sign in unilateral Pneumothorax. The baby is usually tachypenic, grunting and recessing.",
+     "style": "disc"
+    },
+    {
+     "text": "**In Babies Receiving NIV or Mechanical Ventilation**: Suspect Pneumothorax in babies who abruptly require increasing FiO2, worsening blood gases, unexplained Hypercapnia, or steep worsening of respiratory distress. The baby is usually tachypnoeic, grunting and develop new or worsening recessions. Inspect closely for asymmetric chest expansion. Many babies with small Pneumothorax are asymptomatic.",
+     "style": "disc"
+    },
+    {
+     "text": "**Tension Pneumothorax**: Impending or existing Tension Pneumothorax is heralded by sudden increase in respiratory rate, steep increase in oxygen requirement with marked irritability and fluctuating hear rate. Pallor and hypotension are late signs. **There is** mediastinal shift with the apical impulse displaced away from the side of a **unilateral pneumothorax**. The decreased chest expansion and reduced air entry are more noticeable than in small Pneumothorax.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-5"
+  },
+  {
+   "type": "ul",
+   "page": 147,
+   "items": [
+    {
+     "text": "Tension pneumothorax rarely occur de novo in a baby not receiving Mechanical Ventilation or CPAP. However, small pneumothorax may progress to tension Pneumothorax in ventilated or non-ventilated babies.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-6"
+  },
+  {
+   "type": "p",
+   "page": 147,
+   "text": "2.11.2 **Examination:** (*Note many babies with small Pneumothorax are asymptomatic)",
+   "id": "2.11-7"
+  },
+  {
+   "type": "ul",
+   "page": 147,
+   "items": [
+    {
+     "text": "**General Signs:** look for Tachypnea, Tachycardia (or bradycardia in Tension Pneumothorax), Grunting, Hypoxaemia, new or worsening recessions, pallor and or irritability. Hypotension is a late sign. Babies with tension pneumothorax look extremely ill, pale and may progress rapidly to uncompensated shock or cardiac arrest.",
+     "style": "disc"
+    },
+    {
+     "text": "**Specific Signs:** Shift in the apex beat position (High sensitivity), Tracheal Shift, chest movement asymmetry, and decreased or absent air entry on the affected side.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-8"
+  },
+  {
+   "type": "h3",
+   "page": 147,
+   "text": "2.11.3 Diagnosis:",
+   "id": "2.11-9"
+  },
+  {
+   "type": "ul",
+   "page": 147,
+   "items": [
+    {
+     "text": "The gold standard for Pneumothorax diagnosis is chest **X-ray**. However, Chest **USS** in experienced hands, diagnose Pneumothorax with 100% Sensitivity and Specificity.",
+     "style": "disc"
+    },
+    {
+     "text": "Chest Transillumination with a fibreoptic light is of help in emergency Situations When Intervention Is Required Immediately.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-10"
+  },
+  {
+   "type": "h3",
+   "page": 147,
+   "text": "2.11.4 Management of Tension Pneumothorax:",
+   "id": "2.11-11"
+  },
+  {
+   "type": "ul",
+   "page": 147,
+   "items": [
+    {
+     "text": "Priority is to restore cardiovascular stability and normal Oxygen Saturation.",
+     "style": "disc"
+    },
+    {
+     "text": "Make a quick clinical assessment as further management lines differ according to the baby clinical condition:",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-12"
+  },
+  {
+   "type": "table",
+   "page": 147,
+   "header": [
+    [
+     "**Normal BP and O2 Saturations ≥ 90%**"
+    ],
+    [
+     "**Low BP, Shock or O2 Saturations** < **90%**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "• Minimise PIP and PEEP if ventilated.",
+      "• Provide or increase O2 with a target of achieving O2 saturation ≥ 95%",
+      "• Switch babies on CPAP to O2 100% by HFNC 2 l/minute.",
+      "• Insert chest drain within 5 minutes of diagnosis.",
+      "• Blood gas after 15 minutes of chest drain.",
+      "• Adjust ventilatory parameters to optimise Ventilation and Oxygenation.",
+      "• Chest X ray after one hour of chest drain.",
+      "• Flucloxacillin Plus Gentamicin Until removal of the drain."
+     ],
+     [
+      "• Provide or increase O2 with a target of achieving O2 saturation ≥ 95%",
+      "• Immediate Needle Thoracocentesis.",
+      "• Insert chest drain within 10 minutes of diagnosis.",
+      "• Give 10 ml per kg bolus saline if",
+      "Hypotension persists.",
+      "• Blood gas after 15 minutes of chest drain.",
+      "• Adjust ventilatory parameters to optimise Ventilation and Oxygenation.",
+      "• Chest X ray after one hour of chest drain.",
+      "• Flucloxacillin Plus Gentamicin Until removal of the drain."
+     ]
+    ]
+   ],
+   "id": "2.11-13"
+  },
+  {
+   "type": "h4",
+   "page": 148,
+   "text": "Suspected Tension Pneumothorax during Resuscitation:",
+   "id": "2.11-14"
+  },
+  {
+   "type": "ul",
+   "page": 148,
+   "items": [
+    {
+     "text": "Perform Needle Thoracocentesis on the side of decreased movement or decreased air entry.",
+     "style": "disc"
+    },
+    {
+     "text": "Insert needle on the right side first if equivocal findings. This may be followed by left side Needle Thoracocentesis if there is no Pneumothorax on the right side or the baby does not improve after air drainage on the right side due to presence of bilateral Pneumothoraces.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not remove the needle until a chest drain is inserted. Intubation is likely to be required.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-15"
+  },
+  {
+   "type": "h3",
+   "page": 148,
+   "text": "2.11.5 Management of Non-Tension Pneumothorax:",
+   "id": "2.11-16"
+  },
+  {
+   "type": "ul",
+   "page": 148,
+   "items": [
+    {
+     "text": "Further management lines differ according to the baby respiratory support:",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-17"
+  },
+  {
+   "type": "table",
+   "page": 148,
+   "header": [
+    [
+     "**Baby With No Respiratory Support OR on Low Flow Nasal Cannula**"
+    ],
+    [
+     "**Baby on Mechanical Ventilation, CPAP or HFNC**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "• Try to avoid **MV, CPAP** or **HFNC**.",
+      "• Maintain saturations 94-95% in preterm babies < 32 weeks. If necessary start **LFNC** 0.5 lpm 100 % FiO2 in babies ≥ 32 weeks.",
+      "• Use Needle thoracocentesis for large air leaks only if the O2 saturations are unstable or there is hypercapnoea.",
+      "• Observe closely without aspiration in stable babies.",
+      "• For small leaks observe closely without aspiration",
+      "• Repeat the cxr after 12-24 hours.",
+      "• Blood gases 6 hourly for 24 hours."
+     ],
+     [
+      "• Decrease **PIP**, **PEEP**, **CPAP** or **HFNC.**",
+      "• For small leaks observe closely. No intervention is necessary.",
+      "• Perform immediate Needle thoracocentesis for large air leaks. CXR after 30 minutes.",
+      "• Observe closely following needle aspiration.",
+      "• Switch to HFOV if on m. Ventilation.",
+      "• May repeat needle aspiration up to a total of 3 times if air leak recurs.",
+      "• Insert chest drain if the baby requires a 4th needle aspiration.",
+      "• Repeat CXR after 12 and 24 hours.",
+      "• Transillumination ±urgent CXR if clinical suspicion of tension pneumothorax.",
+      "• Blood gases 6 hourly"
+     ]
+    ]
+   ],
+   "id": "2.11-18"
+  },
+  {
+   "type": "h3",
+   "page": 149,
+   "text": "2.11.6 Nursing the baby with Pneumothorax:",
+   "id": "2.11-19"
+  },
+  {
+   "type": "ul",
+   "page": 149,
+   "items": [
+    {
+     "text": "Babies with no chest drains should be nursed lying on the lateral decubitus position with the Pneumothorax side facing downwards.",
+     "style": "disc"
+    },
+    {
+     "text": "Nurse the baby with chest drains in situ as per developmental needs.",
+     "style": "disc"
+    },
+    {
+     "text": "Minimise handling of babies with Pneumothorax.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the BP every 10-30 minutes in babies with no chest drain until the repeat CXR is reassuring.",
+     "style": "disc"
+    },
+    {
+     "text": "Keep the Transilluminator by the side of the baby until removal of chest drain resolution of the Pneumothorax in babies receiving conservative measures.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.11-20"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

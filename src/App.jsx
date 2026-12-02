@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 
 import {
-    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Settings2, Share2
+    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library
 } from 'lucide-react';
 
 import { Capacitor } from '@capacitor/core';
@@ -74,7 +74,7 @@ const ProgramTeamView = lazy(() => import('./components/ProgramTeamView.jsx'));
 const PublicTeamMemberProfileView = lazy(() => import('./components/ProgramTeamView.jsx').then(module => ({ default: module.PublicTeamMemberProfileView })));
 const TeamMemberApplicationForm = lazy(() => import('./components/ProgramTeamView.jsx').then(module => ({ default: module.TeamMemberApplicationForm })));
 
-const IMNCIRecordingForm = lazy(() => import('./components/imnci').then(m => ({ default: m.IMNCIRecordingForm })));
+const ProtocolsGuidelines = lazy(() => import('./components/guidelines/ProtocolsGuidelines'));
 
 const CertificateVerificationView = lazy(() => import('./components/CertificateGenerator').then(module => ({ default: module.CertificateVerificationView })));
 const PublicCertificateDownloadView = lazy(() => import('./components/CertificateGenerator').then(module => ({ default: module.PublicCertificateDownloadView })));
@@ -98,6 +98,7 @@ const NewFacilityEntryForm = lazy(() => import('./components/FacilityForms.jsx')
 const SkillsMentorshipView = lazy(() => import('./components/mentorship/SkillsMentorshipView.jsx'));
 
 const ProjectTrackerView = lazy(() => import('./components/ProjectTrackerView'));
+const ChildHealthLibraryView = lazy(() => import('./components/library/ChildHealthLibraryView.jsx'));
 const SupplyManagementView = lazy(() => import('./components/SupplyManagementView'));
 const SupervisionView = lazy(() => import('./components/SupervisionView'));
 const SurveyView = lazy(() => import('./components/SurveyView'));
@@ -179,7 +180,6 @@ import {
     recordHandledError,
 } from './data.js';
 import { setUsageView } from './utils/usageLedger';
-import { STATE_LOCALITIES } from './components/constants.js';
 import SudanMiniMap from './components/SudanMiniMap';
 import { Card, Button, Spinner, Toast, Modal, Input, PageSkeleton, Skeleton, MenuTile, MenuGrid } from './components/CommonComponents';
 import { auth, db, isOnline, getConnectivity } from './firebase';
@@ -197,8 +197,10 @@ import ErrorBoundary, { QuietBoundary } from './components/ErrorBoundary.jsx';
 import { publicBaseUrl } from './utils/publicLink';
 import { DataAssistantCard, PageAddButton } from './components/DataAssistantLauncher';
 import { ScanQrCard } from './components/QrScanLauncher';
+import { LibraryEntryCard } from './components/library/LibraryEntryCard.jsx';
+import { parseLibraryPath } from './components/library/libraryModel';
 import { isPublicAppPath, parseScannedCode } from './utils/appLinks';
-import { courseLocationText } from './components/constants';
+import { courseLocationText } from './utils/coursePlaceText.js';
 import GetAppBanner from './components/GetAppBanner';
 import { shareApp } from './utils/shareApp';
 import { findLinkedParticipant, rememberLinkedParticipant } from './utils/linkedParticipant';
@@ -425,12 +427,13 @@ function pageTitles(t) {
     return {
     dashboard: t('landing.modules.dashboard', 'Dashboard'), courses: t('landing.modules.courses', 'Courses'),
     humanResources: t('landing.modules.human_resources', 'Human Resources'), childHealthServices: t('landing.modules.facilities', 'Child Health Services'),
-    skillsMentorship: t('landing.modules.mentorship', 'Skills Mentorship'), imciForm: t('landing.modules.imci', 'IMNCI Protocol'),
+    skillsMentorship: t('landing.modules.mentorship', 'Skills Mentorship'), mentorshipDashboard: t('landing.modules.mentorship_dashboard', 'Mentorship Dashboard'), imciForm: t('landing.modules.imci', 'Protocols and Guidelines'),
     projects: t('landing.modules.projects', 'Project Tracker'), meetings: t('landing.modules.meetings', 'Meeting Tracker'),
     planning: t('landing.modules.planning', 'Master Plan'), localityPlan: t('landing.modules.locality_plan', 'Bottom-up Planning'),
     supplyManagement: t('landing.modules.supply', 'Supply Management'), supervision: t('landing.modules.supervision', 'Supervision'), survey: t('landing.modules.survey', 'Surveys'),
     onlineCourses: t('landing.modules.online_courses', 'Online Courses'), onlineCoursesManage: t('landing.modules.online_courses_manage', 'Course Manager'), protocolManager: t('landing.modules.protocol_manager', 'Protocol & Course Management'), downloads: t('landing.modules.downloads', 'App Files & Downloads'),
     admin: t('landing.modules.admin', 'Admin'), about: t('landing.modules.about', 'About Team'),
+    library: t('landing.modules.library', 'Child Health Library'),
     courseReport: t('landing.modules.course_report', 'Course Report'), participantReport: t('landing.modules.participant_report', 'Participant Report'),
     facilitatorReport: t('landing.modules.facilitator_report', 'Facilitator Report'), facilitatorForm: t('landing.modules.facilitator_form', 'Facilitator'),
     finalReport: t('landing.modules.final_report', 'Final Report'), attendanceManager: t('landing.modules.attendance', 'Attendance'),
@@ -448,14 +451,18 @@ function allModules(t, permissions) {
     const tile = (key, fallback) => t(`landing.taglines.${key}`, fallback);
     return [
         { label: t('landing.modules.dashboard', 'Dashboard'), tagline: tile('dashboard', 'Key indicators at a glance'), view: 'dashboard', group: 'services', icon: Home, permission: true },
+        { label: t('landing.modules.mentorship_dashboard', 'Mentorship Dashboard'), tagline: tile('mentorship_dashboard', 'Mentorship results at a glance'), view: 'mentorshipDashboard', group: 'services', icon: TrendingUp, permission: true },
         { label: t('landing.modules.courses', 'Courses'), tagline: tile('courses', 'Courses, participants and reports'), view: 'courses', group: 'training', icon: Book, permission: permissions.canViewCourse },
         { label: t('landing.modules.human_resources', 'Human Resources'), tagline: tile('human_resources', 'Facilitators, teams and partners'), view: 'humanResources', group: 'training', icon: Users, permission: permissions.canViewHumanResource },
         { label: t('landing.modules.facilities', 'Child Health Services'), tagline: tile('facilities', 'Facilities and service coverage'), view: 'childHealthServices', group: 'services', icon: Hospital, permission: permissions.canViewFacilities },
         { label: t('landing.modules.mentorship', 'Skills Mentorship'), tagline: tile('mentorship', 'Mentorship visits and skills'), view: 'skillsMentorship', group: 'services', icon: ClipboardCheck, permission: permissions.canViewSkillsMentorship },
-        { label: t('landing.modules.imci', 'IMNCI Protocol'), tagline: tile('imci', 'Assess and classify a sick child'), view: 'imciForm', group: 'training', icon: Activity, permission: permissions.canViewCourse },
+        { label: t('landing.modules.imci', 'Protocols and Guidelines'), tagline: tile('imci', 'Interactive protocols, decision support and forms'), view: 'imciForm', group: 'training', icon: Activity, permission: permissions.canViewCourse },
+        { label: t('landing.modules.library', 'Child Health Library'), tagline: tile('library', 'Training, guidelines, protocols and SOPs'), view: 'library', group: 'training', icon: Library, permission: true },
         { label: t('landing.modules.online_courses', 'Online Courses'), tagline: tile('online_courses', 'Learn and practise online'), view: 'onlineCourses', group: 'training', icon: BookOpen, permission: permissions.canViewOnlineCourses },
-        { label: t('landing.modules.online_courses_manage', 'Course Manager'), tagline: tile('online_courses_manage', 'Courses, enrolment, groups and progress'), view: 'onlineCoursesManage', group: 'training', icon: Settings2, permission: permissions.canManageOnlineLearners },
-        { label: t('landing.modules.protocol_manager', 'Protocol & Course Management'), tagline: tile('protocol_manager', 'Protocols, facilitator guides and online courses by service'), view: 'protocolManager', group: 'training', icon: ClipboardCheck, permission: permissions.canManageOnlineLearners },
+        // No Course Manager tile: everything in it is under Protocol & Course Management > a service > Online courses.
+        // The page itself (/online-courses-manage) stays, for links and the Learner view switch.
+        // No Protocol & Course Management tile: protocol management is in Protocols and Guidelines > a division > Manage,
+        // course management in Online Courses > Manage. The old page stays for old links.
         { label: t('landing.modules.supervision', 'Supervision'), tagline: tile('supervision', 'Supervision checklists'), view: 'supervision', group: 'services', icon: ClipboardCheck, permission: permissions.canViewSupervision },
         { label: t('landing.modules.survey', 'Surveys'), tagline: tile('survey', 'Field surveys and mapping'), view: 'survey', group: 'services', icon: MapPin, permission: permissions.canViewSupervision },
         { label: t('landing.modules.supply', 'Supply Management'), tagline: tile('supply', 'Stock and distribution'), view: 'supplyManagement', group: 'services', icon: Package, permission: permissions.canViewSupplyChain },
@@ -1212,6 +1219,9 @@ export default function App() {
     
     // --- ADDED FOR PUBLIC PROJECT DASHBOARD SHARED LINKS ---
     const [isPublicProjectsView, setIsPublicProjectsView] = useState(false);
+    // /public/library: the Child Health Library, open to everyone.
+    const [isPublicLibraryView, setIsPublicLibraryView] = useState(false);
+    const [publicLibraryTarget, setPublicLibraryTarget] = useState(null);
 
     const [operationCounts, setOperationCounts] = useState({ reads: 0, writes: 0 });
     const [isMonitorVisible, setIsMonitorVisible] = useState(true);
@@ -1369,6 +1379,7 @@ export default function App() {
             setIsPublicMeetingView(false); setPublicMeetingId(null); setPublicMeetingData(null); setPublicMeetingTargetDate(null);
 
             setIsPublicProjectsView(false);
+            setIsPublicLibraryView(false);
 
             setPublicSupervisionFormId(null);
             setPublicSurveyId(null);
@@ -1381,6 +1392,13 @@ export default function App() {
             // link that does not.
             const connectRequest = searchParamsPath.get('connect_claude');
             if (connectRequest) { setConnectClaudeId(connectRequest); return; }
+
+            const libraryTarget = parseLibraryPath(path);
+            if (libraryTarget) {
+                setPublicLibraryTarget(libraryTarget);
+                setIsPublicLibraryView(true);
+                return;
+            }
 
             const publicProjectsMatch = path.match(/^\/public\/projects\/?$/);
             const isSharedProjectQuery = searchParamsPath.get('view') === 'dashboard' || searchParamsPath.get('tab') === 'active' || searchParamsPath.get('tab') === 'completed' || searchParamsPath.has('project');
@@ -1962,10 +1980,10 @@ export default function App() {
         if (['courseForm', 'humanResources'].includes(view)) fetchFunders();
         if (['courseForm'].includes(view)) fetchCoordinators();
         if (view === 'courses' || view === 'facilitatorReport') fetchCourses();
-        if (view === 'skillsMentorship') { fetchHealthFacilities(); fetchSkillMentorshipSubmissions(); }
+        if (view === 'skillsMentorship' || (view === 'mentorshipDashboard' && permissions.canViewSkillsMentorship)) { fetchHealthFacilities(); fetchSkillMentorshipSubmissions(); }
         if (view === 'childHealthServices') fetchHealthFacilities();
         if (view === 'courseReport') fetchHealthFacilities();
-    }, [view, isSharedView, user, fetchCourses, fetchFacilitators, fetchFunders, fetchCoordinators, fetchHealthFacilities, fetchSkillMentorshipSubmissions, isPublicMentorshipDashboardView]);
+    }, [view, isSharedView, user, fetchCourses, fetchFacilitators, fetchFunders, fetchCoordinators, fetchHealthFacilities, fetchSkillMentorshipSubmissions, isPublicMentorshipDashboardView, permissions.canViewSkillsMentorship]);
 
     // The main menu's highlight counts courses, participants, mentorship visits
     // and facilitators; coordinators give the person's unit (IMNCI, newborn...)
@@ -2221,7 +2239,7 @@ export default function App() {
             'courseForm': permissions.canManageCourse || permissions.canAddCourse, 'participantForm': permissions.canManageCourse, 'facilitatorForm': permissions.canManageHumanResource,
             'courseReport': permissions.canViewCourse, 'participantReport': permissions.canViewCourse, 'facilitatorReport': permissions.canViewHumanResource,
             'finalReport': permissions.canViewCourse, 'participantMigration': permissions.canUseSuperUserAdvancedFeatures, 'childHealthServices': permissions.canViewFacilities,
-            'skillsMentorship': permissions.canViewSkillsMentorship, 'facilitators': permissions.canViewHumanResource, 'programTeams': permissions.canViewHumanResource,
+            'skillsMentorship': permissions.canViewSkillsMentorship, 'mentorshipDashboard': true, 'facilitators': permissions.canViewHumanResource, 'programTeams': permissions.canViewHumanResource,
             'partnersPage': permissions.canViewHumanResource, 'attendanceManager': permissions.canManageCourse, 
             'projects': permissions.canUseFederalManagerAdvancedFeatures,
 'meetings': permissions.canUseFederalManagerAdvancedFeatures,
@@ -2234,7 +2252,9 @@ export default function App() {
             'onlineCourses': permissions.canViewOnlineCourses,
             'onlineCoursesManage': permissions.canManageOnlineLearners,
             'protocolManager': permissions.canManageOnlineLearners,
-            'downloads': Capacitor.isNativePlatform(), 'about': true, 
+            'downloads': Capacitor.isNativePlatform(), 'about': true,
+            // The Child Health Library is open to everyone.
+            'library': true,
         };
 
         if (user && !viewPermissions[newView]) {
@@ -2262,9 +2282,9 @@ export default function App() {
         if (state.openParticipantReport) { setSelectedParticipantId(state.openParticipantReport); setSelectedCourseId(state.openCourseReport); }
         if (state.caseToEdit) setEditingCaseFromReport(state.caseToEdit);
 
-        if (['courses', 'humanResources', 'dashboard', 'admin', 'landing', 'skillsMentorship', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) {
+        if (['courses', 'humanResources', 'dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) {
             setSelectedCourseId(null); setSelectedParticipantId(null); setFinalReportCourse(null);
-            if (['dashboard', 'admin', 'landing', 'skillsMentorship', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) setActiveCourseType(null);
+            if (['dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) setActiveCourseType(null);
         }
         if ((view === 'observe' || view === 'participantReport') && !['observe', 'participantReport'].includes(newView)) setSelectedParticipantId(null);
         return true;
@@ -2694,6 +2714,13 @@ export default function App() {
     const handleResetMonitor = useCallback(() => { setOperationCounts({ reads: 0, writes: 0 }); }, []);
     const handleDismissMonitor = useCallback(() => { setIsMonitorVisible(false); }, []);
 
+    // Who is using the library, for its usage dashboard (libraryTracking.js).
+    const libraryViewer = useMemo(() => (user ? {
+        role: userRole || (userRoles || [])[0] || '',
+        state: (userStates || []).filter(Boolean).join(', '),
+        locality: (userLocalities || []).filter(Boolean).join(', '),
+    } : null), [user, userRole, userRoles, userStates, userLocalities]);
+
     const renderView = () => {
         const currentParticipant = (courseDetails.participants || []).find(p => p.id === selectedParticipantId);
         const viewToRender = view;
@@ -2703,7 +2730,7 @@ export default function App() {
             case 'admin': return <AdminDashboard appRoles={userRoles} />;
             case 'about': return <AboutDeveloperPage permissions={permissions} />;
             case 'imciForm': 
-                return permissions.canViewCourse ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><IMNCIRecordingForm permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
+                return permissions.canViewCourse ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
 
             case 'humanResources': return <HumanResourcesPage
                 activeTab={activeHRTab} setActiveTab={setActiveHRTab}
@@ -2746,9 +2773,26 @@ export default function App() {
                     />
                 ) : null;
 
+            case 'library':
+                return <ChildHealthLibraryView permissions={permissions} user={user} viewer={libraryViewer} onBack={goBack} />;
+
+            case 'mentorshipDashboard':
+                // Straight to the mentorship dashboard: pick a service, see its
+                // dashboard. Everyone may open it: people with mentorship access
+                // get the full dashboard, everyone else the public one, which is
+                // built from the anonymous copy (functions/publicMentorshipCopy.js).
+                // Staff with mentorship access get the full dashboard (all
+                // filters, and the Admin tab for those allowed); everyone else the
+                // public one, from anonymous data (functions/publicMentorshipCopy.js).
+                return permissions.canViewSkillsMentorship ? (
+                    <SkillsMentorshipView key="mentorshipDashboard" openDashboard onExitToMain={() => navigate('landing')} setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} canBulkUploadMentorships={permissions.canUseSuperUserAdvancedFeatures} />
+                ) : (
+                    <SkillsMentorshipView key="mentorshipDashboardPublic" setToast={setToast} permissions={{ canViewSkillsMentorship: true, manageScope: 'none' }} userStates={[]} userLocalities={[]} publicDashboardMode publicDashboardParams={{}} />
+                );
+
             case 'skillsMentorship':
                 return permissions.canViewSkillsMentorship ? (
-                    <SkillsMentorshipView setToast={setToast} permissions={permissions} userStates={userStates} userLocalities={userLocalities} canBulkUploadMentorships={permissions.canUseSuperUserAdvancedFeatures} />
+                    <SkillsMentorshipView key="skillsMentorship" setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} canBulkUploadMentorships={permissions.canUseSuperUserAdvancedFeatures} />
                 ) : null;
 
            case 'supplyManagement':
@@ -2809,7 +2853,7 @@ case 'meetings':
 
             case 'facilitatorReport': return permissions.canViewHumanResource ? (selectedFacilitator && <FacilitatorReportView facilitator={selectedFacilitator} allCourses={allCourses || []} onBack={goBack} />) : null;
 
-            case 'dashboard': return <DashboardView onOpenCourseReport={handleOpenCourseReport} onOpenParticipantReport={(pId, cId) => navigate('participantReport', { openParticipantReport: pId, openCourseReport: cId })} onOpenFacilitatorReport={(id) => { setSelectedFacilitatorId(id); navigate('facilitatorReport'); }} permissions={permissions} userStates={userStates} userLocalities={userLocalities} STATE_LOCALITIES={STATE_LOCALITIES} />;
+            case 'dashboard': return <DashboardView onOpenCourseReport={handleOpenCourseReport} onOpenParticipantReport={(pId, cId) => navigate('participantReport', { openParticipantReport: pId, openCourseReport: cId })} onOpenFacilitatorReport={(id) => { setSelectedFacilitatorId(id); navigate('facilitatorReport'); }} permissions={permissions} userStates={userStates} userLocalities={userLocalities} />;
 
             case 'finalReport':
                 return (
@@ -2850,7 +2894,7 @@ case 'meetings':
     // window. Drawn with the full app chrome — header, navigation, bottom bar —
     // the consent card is pushed below the fold of a 600px popup and the window
     // looks empty, which is exactly how it was reported.
-    const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId;
+    const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || isPublicLibraryView || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId;
 
     let mainContent;
 
@@ -2886,6 +2930,17 @@ case 'meetings':
                     authLoading={authLoading}
                     onDone={() => { setConnectClaudeId(null); window.history.replaceState({}, '', '/'); }}
                 />
+            </Suspense>
+        );
+    }
+    else if (isPublicLibraryView) {
+        // A signed-in federal manager or super user opening the shared link
+        // gets the same page with the add / edit tools.
+        mainContent = (
+            <Suspense fallback={<PageSkeleton />}>
+                <div className="max-w-6xl mx-auto w-full p-3 md:p-6">
+                    <ChildHealthLibraryView key={JSON.stringify(publicLibraryTarget)} permissions={user ? permissions : {}} user={user} viewer={user ? libraryViewer : null} entry="link" isPublic={!user} initial={publicLibraryTarget} syncAddress onBack={scannedPublicOpen ? leaveScannedPage : undefined} />
+                </div>
             </Suspense>
         );
     }
@@ -3071,7 +3126,7 @@ case 'meetings':
         } else {
             mainContent = (
                 <SkillsMentorshipView
-                    setToast={setToast} permissions={permissions} userStates={userStates} userLocalities={userLocalities} 
+                    setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} 
                     publicSubmissionMode={true} publicServiceType={publicMentorshipProps.serviceType} canBulkUploadMentorships={permissions.canUseSuperUserAdvancedFeatures}
                 />
             );
@@ -3128,7 +3183,14 @@ case 'meetings':
     else if (!user && !authLoading) {
         // The phone app offers the QR scanner before sign-in too: a
         // participant opening their pre-test needs no account.
-        mainContent = <SignInBox above={QR_SCAN_ENABLED ? <ScanQrCard onOpen={openQrScanner} /> : null} />;
+        // The library needs no account, so it is offered above the sign-in box.
+        const openLibrary = () => openScannedLink({ path: '/public/library', public: true });
+        mainContent = <SignInBox above={(
+            <div className="space-y-2">
+                {QR_SCAN_ENABLED && <ScanQrCard onOpen={openQrScanner} />}
+                <LibraryEntryCard onOpen={openLibrary} />
+            </div>
+        )} />;
     }
     else if (user && isProfileIncomplete) {
         mainContent = <SignInBox />;

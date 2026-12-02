@@ -1,0 +1,653 @@
+{
+ "id": "2.3",
+ "title": "2.3 Use of Continuous Positive Airway Pressure (CPAP) in the NICU",
+ "pages": [
+  66,
+  72
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 66,
+   "text": "2.3 Use of Continuous Positive Airway Pressure (CPAP) in the NICU",
+   "id": "2.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 66,
+   "text": "Introduction",
+   "id": "2.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 66,
+   "items": [
+    {
+     "text": "Respiratory distress is a leading cause of morbidity and mortality in neonates, especially preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Early initiation of respiratory support reduces hypoxemia, prevents atelectasis, and improves survival outcomes.",
+     "style": "disc"
+    },
+    {
+     "text": "Continuous Positive Airway Pressure (CPAP) is a non-invasive respiratory support modality.",
+     "style": "disc"
+    },
+    {
+     "text": "CPAP is used when baby is breathing spontaneously but needs airway support and oxygenation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 66,
+   "text": "2.3.1 MECHANISM OF ACTION",
+   "id": "2.3-4"
+  },
+  {
+   "type": "ul",
+   "page": 66,
+   "items": [
+    {
+     "text": "Maintains airway patency by delivering mild continuous pressure throughout the respiratory cycle",
+     "style": "disc"
+    },
+    {
+     "text": "Provides positive end-expiratory pressure (PEEP), preventing alveolar collapse",
+     "style": "disc"
+    },
+    {
+     "text": "Improves gas exchange and reduces work of breathing",
+     "style": "disc"
+    },
+    {
+     "text": "Reduces apnea by stabilizing upper airway function and lowering resistance",
+     "style": "disc"
+    },
+    {
+     "text": "Minimizes oxygen consumption and respiratory fatigue",
+     "style": "disc"
+    },
+    {
+     "text": "Conserves surfactant and reduces alveolar edema",
+     "style": "disc"
+    },
+    {
+     "text": "Improves lung compliance, diaphragmatic tone, and tidal volume delivery.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-5"
+  },
+  {
+   "type": "h3",
+   "page": 66,
+   "text": "2.3.2 Modes of CPAP delivery",
+   "id": "2.3-6"
+  },
+  {
+   "type": "ul",
+   "page": 66,
+   "items": [
+    {
+     "text": "Flow-driven CPAP: continuous flow from ventilator or CPAP machine, adjusted by expiratory resistance.",
+     "style": "disc"
+    },
+    {
+     "text": "Bubble CPAP: Expiratory limb submerged in water; bubbling enhances gas exchange.",
+     "style": "disc"
+    },
+    {
+     "text": "Ventilator-derived CPAP: delivered via neonatal ventilators with pressure transducers.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-7"
+  },
+  {
+   "type": "h3",
+   "page": 66,
+   "text": "2.3.3 Indications",
+   "id": "2.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 66,
+   "items": [
+    {
+     "text": "Post-resuscitation stabilization in delivery room",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory Distress Syndrome (RDS)",
+     "style": "disc"
+    },
+    {
+     "text": "Apnea of prematurity",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-9"
+  },
+  {
+   "type": "ul",
+   "page": 67,
+   "items": [
+    {
+     "text": "Transient tachypnea of the newborn (TTN)",
+     "style": "disc"
+    },
+    {
+     "text": "Meconium aspiration syndrome (with caution)",
+     "style": "disc"
+    },
+    {
+     "text": "Congenital pneumonia",
+     "style": "disc"
+    },
+    {
+     "text": "Sepsis with severe respiratory distress",
+     "style": "disc"
+    },
+    {
+     "text": "Tracheomalacia",
+     "style": "disc"
+    },
+    {
+     "text": "Post-extubation support",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent Pulmonary Hypertension of the Newborn",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-10"
+  },
+  {
+   "type": "h3",
+   "page": 67,
+   "text": "2.3.4 Contraindications",
+   "id": "2.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 67,
+   "items": [
+    {
+     "text": "Severe apnea / gasping / no spontaneous effort → needs intubation",
+     "style": "disc"
+    },
+    {
+     "text": "Upper airway obstruction (Choanal atresia, cleft palate, unrepaired TEF)",
+     "style": "disc"
+    },
+    {
+     "text": "Gastroschisis",
+     "style": "disc"
+    },
+    {
+     "text": "Congenital diaphragmatic hernia (pre-repair)",
+     "style": "disc"
+    },
+    {
+     "text": "Severe cardiovascular instability or impending arrest",
+     "style": "disc"
+    },
+    {
+     "text": "Frequent apnea with bradycardia not corrected by CPAP",
+     "style": "disc"
+    },
+    {
+     "text": "Severe ventilatory failure (PaCO₂ > 60 mmHg, pH < 7.25)",
+     "style": "disc"
+    },
+    {
+     "text": "Pneumothorax (unless chest tube inserted)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-12"
+  },
+  {
+   "type": "h3",
+   "page": 67,
+   "text": "2.3.5 CPAP in the delivery room",
+   "id": "2.3-13"
+  },
+  {
+   "type": "ul",
+   "page": 67,
+   "items": [
+    {
+     "text": "Start at 5–6 cm H₂O in premature infants with spontaneous breathing but distressed>",
+     "style": "disc"
+    },
+    {
+     "text": "Early CPAP reduces intubation and surfactant need, reduces risk of BPD and mortality",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-14"
+  },
+  {
+   "type": "h3",
+   "page": 67,
+   "text": "2.3.6 Procedure",
+   "id": "2.3-15"
+  },
+  {
+   "type": "ul",
+   "page": 67,
+   "items": [
+    {
+     "text": "Assemble and check equipment.",
+     "style": "disc"
+    },
+    {
+     "text": "Interface: Nasal prongs or nasal mask.",
+     "style": "disc"
+    },
+    {
+     "text": "Fixing nasal CPAP device: Short binasal prongs (preferred), to avoid loss of pressure, use largest prongs that fit nostrils comfortably. Ensure it is straight and not pressed hard against nasal septum or lateral walls of nostrils, excessive pressure can cause tissue damage. (Consider alternating mask with prongs, particularly if the baby developing excoriation or erosion of the nasal septum).",
+     "style": "disc"
+    },
+    {
+     "text": "Nasal mask fit securely over nose with lower CPAP failure rates compared to prongs but can also result in trauma, usually at the junction between the nasal septum and philtrum.",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare infant: hand hygiene, suction, insert orogastric tube (OGT)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-16"
+  },
+  {
+   "type": "ul",
+   "page": 68,
+   "items": [
+    {
+     "text": "Position baby prone position is preferable avoid excessive extension, flexion, or rotation of the head",
+     "style": "disc"
+    },
+    {
+     "text": "Start at 5–6 cm H₂O, increase by 1–2 cm H2O if needed",
+     "style": "disc"
+    },
+    {
+     "text": "Most infants respond at 5–8 cm H₂O, >8 cm rarely needed (High pressures ≥10 cmH2Omay restrict pulmonary blood flow, increase air leak risk and cause over-distension)",
+     "style": "disc"
+    },
+    {
+     "text": "Optimum pressure depends on illness type and severity – watch baby and use lowest pressure required to improve work of breathing",
+     "style": "disc"
+    },
+    {
+     "text": "For bubble CPAP, ensure visible bubbling most of the time",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-17"
+  },
+  {
+   "type": "h3",
+   "page": 68,
+   "text": "2.3.7 Monitoring",
+   "id": "2.3-18"
+  },
+  {
+   "type": "ul",
+   "page": 68,
+   "items": [
+    {
+     "text": "Continuous SpO₂ and vital signs monitoring every 30–60 minutes",
+     "style": "disc"
+    },
+    {
+     "text": "Work of breathing, nasal prong fit, and leaks",
+     "style": "disc"
+    },
+    {
+     "text": "Blood gases if available",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-19"
+  },
+  {
+   "type": "h3",
+   "page": 68,
+   "text": "2.3.8 Nursing Care",
+   "id": "2.3-20"
+  },
+  {
+   "type": "ul",
+   "page": 68,
+   "items": [
+    {
+     "text": "Suction airway as required",
+     "style": "disc"
+    },
+    {
+     "text": "Proper positioning and skin care",
+     "style": "disc"
+    },
+    {
+     "text": "Keep OGT open between feeds",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain thermoregulation",
+     "style": "disc"
+    },
+    {
+     "text": "Provide nutrition as tolerated",
+     "style": "disc"
+    },
+    {
+     "text": "Watch for complications (nasal trauma, CPAP belly, barotrauma)",
+     "style": "disc"
+    },
+    {
+     "text": "Educate and support parents",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-21"
+  },
+  {
+   "type": "h3",
+   "page": 68,
+   "text": "2.3.9 Factors to exclude before accepting failure of CPAP:",
+   "id": "2.3-22"
+  },
+  {
+   "type": "ul",
+   "page": 68,
+   "items": [
+    {
+     "text": "insufficient pressure",
+     "style": "disc"
+    },
+    {
+     "text": "insufficient circuit flow",
+     "style": "disc"
+    },
+    {
+     "text": "inappropriate prong size, placement or open mouth",
+     "style": "disc"
+    },
+    {
+     "text": "airway obstruction from secretions",
+     "style": "disc"
+    },
+    {
+     "text": "pneumothorax",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-23"
+  },
+  {
+   "type": "h3",
+   "page": 68,
+   "text": "2.3.10 Weaning from CPAP",
+   "id": "2.3-24"
+  },
+  {
+   "type": "ul",
+   "page": 68,
+   "items": [
+    {
+     "text": "Should promote safe and effective weaning.",
+     "style": "disc"
+    },
+    {
+     "text": "FiO₂ ≤ 30%",
+     "style": "disc"
+    },
+    {
+     "text": "No distress (RR < 60/min, minimal retractions)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-25"
+  },
+  {
+   "type": "ul",
+   "page": 69,
+   "items": [
+    {
+     "text": "No sepsis, significant apnea or bradycardia/PDA treatment on going",
+     "style": "disc"
+    },
+    {
+     "text": "Non-BPD infants can be considered to be safe to trial off CPAP if they meet",
+     "style": "disc",
+     "items": [
+      {
+       "text": "PMA ≥ 32 weeks if GA ≤ 28 weeks, or ≥ 30 weeks if GA > 28 weeks",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Process: Reduce CPAP by 1 cm H₂O every 12–24 hrs",
+     "style": "disc"
+    },
+    {
+     "text": "Stop CPAP once stable at 5 cm H₂O with FiO₂ ≤ 30%",
+     "style": "disc"
+    },
+    {
+     "text": "Transition to nasal cannula if required",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-26"
+  },
+  {
+   "type": "h3",
+   "page": 69,
+   "text": "2.3.11 Key Safety Points",
+   "id": "2.3-27"
+  },
+  {
+   "type": "ul",
+   "page": 69,
+   "items": [
+    {
+     "text": "Ensure equipment function and oxygen blending",
+     "style": "disc"
+    },
+    {
+     "text": "Always insert OGT to prevent gastric distension",
+     "style": "disc"
+    },
+    {
+     "text": "Escalate to mechanical ventilation if:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "FiO₂ > 40% required",
+       "style": "circle"
+      },
+      {
+       "text": "Severe apnea persists",
+       "style": "circle"
+      },
+      {
+       "text": "Hypercapnia and acidosis worse",
+       "style": "circle"
+      },
+      {
+       "text": "Hemodynamic instability develops",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.3-28"
+  },
+  {
+   "type": "h3",
+   "page": 69,
+   "text": "2.3.12 Bubble continuous positive airway pressure (BCPAP)",
+   "id": "2.3-29"
+  },
+  {
+   "type": "p",
+   "page": 69,
+   "text": "Is a low-cost nasal CPAP delivery system with benefits to developing nations. (Bubble CPAP devices use a pump to provide a blend of air and oxygen at a continuous positive pressure. This pressure keeps airway spaces open and increases alveolar recruitment throughout the respiratory cycle in a spontaneously breathing infant, which improves oxygenation and reduces work of breathing).",
+   "id": "2.3-30"
+  },
+  {
+   "type": "chart",
+   "page": 70,
+   "chart": "fig-70-1",
+   "id": "2.3-31"
+  },
+  {
+   "type": "chart",
+   "page": 71,
+   "chart": "fig-71-1",
+   "id": "2.3-32"
+  },
+  {
+   "type": "p",
+   "page": 72,
+   "text": "REFERENCES",
+   "id": "2.3-33"
+  },
+  {
+   "type": "ul",
+   "page": 72,
+   "items": [
+    {
+     "text": "Sweet DG, Carnielli V, Greisen G, et al. European Consensus Guidelines on RDS – 2023",
+     "style": "disc"
+    },
+    {
+     "text": "Update. Neonatology. 2023;120(1):3–23.",
+     "style": "disc"
+    },
+    {
+     "text": "Martin RJ, Fanaroff AA, Walsh MC. Fanaroff and Martin’s Neonatal-Perinatal Medicine. 11th ed. Elsevier, 2020.",
+     "style": "disc"
+    },
+    {
+     "text": "Koyamaibole L, Kado J, Qovu JD, Duke T. Nurse-driven bubble CPAP in resource-limited settings. J Trop Pediatr. 2006;52(4):249–253.",
+     "style": "disc"
+    },
+    {
+     "text": "4.Guidelines for ACute Care of the Neonate Edition 33,2025-2026",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal Guidelines 2025–28 Bedside Clinical Guidelines Partnership (University Hospital of North Midlands NHS Trust England.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.3-34"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-70-1",
+   "section": "2.3",
+   "page": 70,
+   "kind": "figure",
+   "title": "CPAP: Procedure, Monitoring and Nursing Care",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-70-1.webp",
+   "pdfText": [],
+   "text": [
+    "# PROCEDURE",
+    "- **Assemble** and check equipment.",
+    "- **Interface**: Nasal prongs or nasal mask.",
+    "- **Fixing nasal CPAP device:** Short binasal prongs (preferred).",
+    "- Use **largest** prongs that fit nostrils comfortably.",
+    "- **Ensure** straight positioning, avoid excessive pressure on nasal septum.",
+    "- **Consider** alternating mask with prongs to prevent excoriation.",
+    "- **Nasal mask:** Lower CPAP failure rates but trauma risk at nasal septum-philtrum junction.",
+    "- **Prepare infant:** Hand hygiene, suction, insert OGT.",
+    "- **Position baby:** Prone position preferable, avoid excessive head extension/flexion.",
+    "- **Start at 5-6 cm** H₂O, increase by 1-2 cm H₂O if needed.",
+    "- Most infants respond at 5-8 cm H₂O, >8 cm rarely needed.",
+    "- High pressures ≥10 cmH₂O may restrict pulmonary blood flow.",
+    "- Use lowest pressure required to improve work of breathing.",
+    "- For **bubble CPAP:** Ensure visible bubbling most of the time.",
+    "# MONITORING",
+    "- Continuous SpO₂ and vital signs monitoring every 30-60 minutes.",
+    "- Work of breathing, nasal prong fit, and leaks.",
+    "- Blood gases if available.",
+    "# NURSING CARE",
+    "- Suction airway as required.",
+    "- Proper positioning and skin care.",
+    "- Keep OGT open between feeds.",
+    "- Maintain thermoregulation.",
+    "- Provide nutrition as tolerated.",
+    "- Watch for complications (nasal trauma, CPAP belly, barotrauma).",
+    "- Educate and support parents."
+   ],
+   "region": {
+    "pdf_page": 94,
+    "box": [
+     28.3,
+     117.9,
+     567.0,
+     723.4
+    ]
+   }
+  },
+  {
+   "id": "fig-71-1",
+   "section": "2.3",
+   "page": 71,
+   "kind": "figure",
+   "title": "CPAP Weaning Protocol",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-71-1.webp",
+   "pdfText": [],
+   "text": [
+    "# CPAP WEANING PROTOCOL",
+    "Sudan Neonatal Protocol for Sick and Small Newborn",
+    "# WEANING CRITERIA",
+    "- **FiO₂ ≤ 30%**",
+    "- No distress (RR < 60/min, minimal retractions)",
+    "- No sepsis, significant apnea or bradycardia/PDA treatment ongoing",
+    "# NON-BPD INFANTS",
+    "- Non-BPD infants can be considered safe to trial off CPAP if they meet:",
+    "-- PMA ≥ 32 weeks if GA ≤ 28 weeks, or ≥ 30 weeks if GA > 28 weeks",
+    "# WEANING PROCESS",
+    "1. **Process:** Reduce CPAP by 1 cm H₂O every 12-24 hrs",
+    "2. Stop CPAP once stable at 5 cm H₂O with FiO₂ ≤ 30%",
+    "3. Transition to nasal cannula if required",
+    "# KEY SAFETY POINTS",
+    "- Ensure equipment function and oxygen blending",
+    "- Always insert OGT to prevent gastric distension",
+    "- Escalate to mechanical ventilation if:",
+    "-- FiO₂ > 40% required",
+    "-- Severe apnea persists",
+    "-- Hypercapnia and acidosis worse",
+    "-- Hemodynamic instability develops"
+   ],
+   "region": {
+    "pdf_page": 95,
+    "box": [
+     38.0,
+     94.0,
+     539.8,
+     766.0
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

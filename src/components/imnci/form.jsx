@@ -1,5 +1,5 @@
 import { isFacilitatorRole } from './onlineCourses/audience';
-import React, { useState, useMemo, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useMemo, useEffect, useRef, Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTraining, SignCircleStyles, MarkStyles, LockStyles } from './training';
 import { rememberProtocols } from './vocabulary';
@@ -19,6 +19,15 @@ import { saveIMNCIPatientRecord } from '../../data';
 import { evaluateProtocol, mergeCategories, computeChildFindings, computeInfantFindings, infantAgeInMonths } from './engine';
 
 // Back arrow that points the way the page reads: right in Arabic, left in English.
+// In Protocols and Guidelines a visit is classified with the protocol users
+// read there (the approved copy, approved_<formType>), not the working copy.
+export const approvedView = (p) => {
+    if (!p || Array.isArray(p)) return p;
+    const out = { ...p };
+    Object.keys(p).forEach((k) => { if (k.startsWith('approved_')) out[k.slice('approved_'.length)] = p[k]; });
+    return out;
+};
+
 const BackArrow = (props) => {
     const { i18n } = useTranslation();
     return i18n.dir() === 'rtl' ? <ArrowRight {...props} /> : <ArrowLeft {...props} />;
@@ -475,13 +484,13 @@ const IMNCIDashboard = ({ onNavigate, records, isLoading }) => {
 // --- Reusable Grid Row Component for IMNCI Layout ---
 // `hidden`, `classifyOverride`, `treatmentOverride` and `treatmentDisabled` are
 // set only in training mode (training.jsx); every patient-form row leaves them off.
-const AssessmentRow = ({ title, isConditional = false, yesNoValue, onYesNoChange, children, classifyData = [], treatmentData = [], selectedTreatments = {}, onToggleTreatment, hidden = false, classifyOverride = null, treatmentOverride = null, treatmentDisabled = false }) => {
+const AssessmentRow = ({ section = null, title, isConditional = false, yesNoValue, onYesNoChange, children, classifyData = [], treatmentData = [], selectedTreatments = {}, onToggleTreatment, hidden = false, classifyOverride = null, treatmentOverride = null, treatmentDisabled = false }) => {
     const { t, i18n } = useTranslation();
     const isActive = isConditional ? yesNoValue === true : true;
     if (hidden) return null;
 
     return (
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-300 bg-white">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-300 bg-white scroll-mt-48 sm:scroll-mt-44" data-section={section || undefined}>
             <div className="lg:col-span-6 p-4 border-r-0 lg:border-r border-slate-300 flex flex-col justify-start">
                 {title && isConditional ? (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between bg-slate-100 p-3 rounded-md mb-3 border border-slate-200">
@@ -574,6 +583,63 @@ const AssessmentRow = ({ title, isConditional = false, yesNoValue, onYesNoChange
     );
 };
 
+// ---- The form in the Protocols and Guidelines pop-up ----------------------
+// `focus` opens it at the section of the chart chapter being read; `onState`
+// tells the chart what is filled in (for its red circles, classification and
+// doses); `renderTop` / `renderBottom` add the follow-up chart and the
+// counselling around the form; `noSave` leaves out the Save button (the
+// protocol's form is a working aid, not a patient record). A strip of the measurements and the visit type
+// stays at the top of the pop-up while the form scrolls.
+function usePopupForm({ focus, onState, data, assessments }) {
+    const ref = useRef(null);
+    useEffect(() => {
+        if (!focus) return undefined;
+        const id = setTimeout(() => ref.current?.querySelector(`[data-section="${focus}"]`)?.scrollIntoView({ block: 'start' }), 80);
+        return () => clearTimeout(id);
+    }, [focus]);
+    const report = useRef(onState);
+    report.current = onState;
+    useEffect(() => { if (report.current) report.current(data, assessments); }, [data, assessments]);
+    return ref;
+}
+
+const QuickStrip = ({ fields, data, onChange }) => {
+    const { t } = useTranslation();
+    const label = {
+        sex: t('imci.common.sex'), ageMonths: t('imci.common.age_months'), ageDaysWeeks: t('imci.common.age_days_weeks'),
+        weightKg: t('imci.common.weight'), lengthCm: t('imci.common.length'), tempC: t('imci.common.temp'),
+    };
+    const set = (name, value) => onChange({ target: { name, value } });
+    const cls = 'mt-0.5 block w-full rounded-md border border-slate-300 bg-white p-1.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none';
+    return (
+        <div className="sticky -top-4 z-20 -mx-4 !-mt-4 border-b border-slate-200 bg-white/95 px-4 py-2 shadow-sm backdrop-blur" data-testid="form-quick">
+            <div className="flex flex-wrap items-end gap-2">
+                <div role="radiogroup" aria-label={t('imci.common.visit_type')} className="inline-flex rounded-lg bg-slate-100 p-0.5">
+                    {[['initial', t('imci.common.initial_visit')], ['followup', t('imci.common.follow_up')]].map(([v, text]) => (
+                        <button key={v} type="button" role="radio" aria-checked={data.visitType === v} onClick={() => set('visitType', v)} data-testid={`form-visit-${v}`}
+                            className={`rounded-md px-3 py-1.5 text-sm font-bold ${data.visitType === v ? 'bg-sky-700 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}>
+                            {text}
+                        </button>
+                    ))}
+                </div>
+                {fields.map((f) => (
+                    <label key={f} className={`${f === 'sex' ? 'w-24' : 'w-[5.5rem]'} text-[11px] font-bold leading-tight text-slate-500`}>{label[f]}
+                        {f === 'sex' ? (
+                            <select name="sex" value={data.sex} onChange={onChange} className={cls}>
+                                <option value="male">{t('imci.common.male')}</option>
+                                <option value="female">{t('imci.common.female')}</option>
+                            </select>
+                        ) : (
+                            <input name={f} value={data[f] ?? ''} onChange={onChange} className={cls} data-field={f}
+                                type={f === 'ageDaysWeeks' ? 'text' : 'number'} inputMode="decimal" step={f === 'lengthCm' ? '0.5' : f === 'ageMonths' ? '1' : '0.1'} />
+                        )}
+                    </label>
+                ))}
+            </div>
+        </div>
+    );
+};
+
 // ============================================================================
 // FORM 1: SICK YOUNG INFANT (UP TO 2 MONTHS)
 // ============================================================================
@@ -603,9 +669,10 @@ const TrainingShell = ({ trainingCase, trainingMarks, trainingLocked, children }
     </div>
 );
 
-export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function InfantForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, noSave = false, focus = null, onState = null, renderTop = null, renderBottom = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
-    const { protocols } = useDataCache();
+    const { protocols: allProtocols } = useDataCache();
+    const protocols = useMemo(() => (approved ? approvedView(allProtocols) : allProtocols), [approved, allProtocols]);
     const [isSaving, setIsSaving] = useState(false);
     const [statusModal, setStatusModal] = useState(null);
     const [selectedTreatments, setSelectedTreatments] = useState({});
@@ -631,8 +698,10 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
         hasOtherProblems: null, otherProblemsText: '', followUpDays: ''
     };
 
-    const [infantData, setInfantData] = useState({ ...initialInfantData });
-    const [assessments, setAssessments] = useState({ ...initialAssessments });
+    // `prefill`: what was already found on the interactive chart
+    // (Protocols and Guidelines), so it is not asked again.
+    const [infantData, setInfantData] = useState({ ...initialInfantData, ...(prefill?.patientData || {}) });
+    const [assessments, setAssessments] = useState({ ...initialAssessments, ...(prefill?.assessments || {}) });
 
     const handleDataChange = (e) => setInfantData(prev => ({ ...prev, [e.target.name]: e.target.value }));
     const handleCheckboxChange = (e) => setAssessments(prev => ({ ...prev, [e.target.name]: e.target.checked }));
@@ -652,6 +721,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
     }, [assessments, infantData, protocols, i18n.language]);
 
     const lang = i18n.language === 'ar' ? 'ar' : 'en';
+    const tableRef = usePopupForm({ focus, onState, data: infantData, assessments });
     rememberProtocols(protocols);
     const training = useTraining({ trainingCase, trainingMarks, protocols, t, lang, sectionLabel: (s) => t(`imnci_ui.exercises.infant_sections.${s}`, INFANT_SECTION_LABELS[s] || s) });
     const handleTrainingCheck = () => onTrainingCheck && onTrainingCheck({
@@ -697,8 +767,10 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
     return (
         <TrainingShell trainingCase={trainingCase} trainingMarks={trainingMarks} trainingLocked={trainingLocked}>
             <SaveStatusPopup status={statusModal} onClose={() => setStatusModal(null)} onBack={onBack} />
-            {!IS_NATIVE && !trainingCase && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
-            
+            {!IS_NATIVE && !trainingCase && !prefill && !focus && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
+            {focus && <QuickStrip fields={['ageDaysWeeks', 'weightKg', 'tempC']} data={infantData} onChange={handleDataChange} />}
+            {renderTop && renderTop({ data: infantData, assessments, results })}
+
             <Card>
                 {trainingHeader}
                 <div className={`${trainingCase ? 'bg-amber-600' : 'bg-sky-700'} text-white p-3 rounded-t-md font-bold text-center uppercase tracking-wide flex items-center justify-center gap-2`}><Baby /> {trainingCase ? t('imci.training.mode_banner', 'TRAINING MODE — no patient record is saved') : t('imci.infant_title')}</div>
@@ -706,25 +778,27 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
                         <div className="space-y-1 lg:col-span-2"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><UserSquare2 size={14}/> {t('imci.common.child_name')}</label><input type="text" name="childName" value={infantData.childName} onChange={handleDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.child_name')} /></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><CalendarDays size={14}/> {t('imci.common.date')}</label><input type="date" name="date" value={infantData.date} onChange={handleDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" /></div>
+                        {!focus && <>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><CalendarDays size={14}/> {t('imci.common.age_days_weeks')}</label><input type="text" name="ageDaysWeeks" value={infantData.ageDaysWeeks} onChange={handleDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.age_days')} /></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><Weight size={14}/> {t('imci.common.weight')}</label><input type="number" inputMode="decimal" step="0.1" name="weightKg" value={infantData.weightKg} onChange={handleDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.weight')} /></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><Thermometer size={14}/> {t('imci.common.temp')}</label><input type="number" inputMode="decimal" step="0.1" name="tempC" value={infantData.tempC} onChange={handleDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.temp')} /></div>
+                        </>}
                     </div>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 border-t border-slate-200 pt-4">
                         <div className="lg:col-span-2 space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">{t('imci.common.ask_problems')}</label><input type="text" name="problems" value={infantData.problems} onChange={handleDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.problems')} /></div>
-                        <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">{t('imci.common.visit_type')}</label><div className="flex gap-4 p-2 bg-white rounded-md border border-slate-200 shadow-sm items-center h-[42px]"><label className="flex items-center gap-1.5 text-sm cursor-pointer"><input type="radio" name="visitType" value="initial" checked={infantData.visitType === 'initial'} onChange={handleDataChange} className="text-sky-600"/> {t('imci.common.initial_visit')}</label><label className="flex items-center gap-1.5 text-sm cursor-pointer"><input type="radio" name="visitType" value="followup" checked={infantData.visitType === 'followup'} onChange={handleDataChange} className="text-sky-600"/> {t('imci.common.follow_up')}</label></div></div>
+                        {!focus && <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">{t('imci.common.visit_type')}</label><div className="flex gap-4 p-2 bg-white rounded-md border border-slate-200 shadow-sm items-center h-[42px]"><label className="flex items-center gap-1.5 text-sm cursor-pointer"><input type="radio" name="visitType" value="initial" checked={infantData.visitType === 'initial'} onChange={handleDataChange} className="text-sky-600"/> {t('imci.common.initial_visit')}</label><label className="flex items-center gap-1.5 text-sm cursor-pointer"><input type="radio" name="visitType" value="followup" checked={infantData.visitType === 'followup'} onChange={handleDataChange} className="text-sky-600"/> {t('imci.common.follow_up')}</label></div></div>}
                     </div>
                 </div>
             </Card>
 
-            <div className="border border-slate-300 rounded-md overflow-hidden shadow-sm">
+            <div ref={tableRef} className="border border-slate-300 rounded-md overflow-hidden shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 bg-slate-800 font-bold text-sm text-center text-white border-b border-slate-300 hidden lg:grid">
                     <div className="lg:col-span-6 p-3 border-r border-slate-600">{t('imci.common.ask_look')}</div>
                     <div className="lg:col-span-2 p-3 border-r border-slate-600">{t('imci.common.classify')}</div>
                     <div className="lg:col-span-4 p-3">{t('imci.common.identify_treatment')}</div>
                 </div>
 
-                <AssessmentRow {...training.rowProps('infection')} title={<span className="text-slate-800 font-bold flex items-center gap-2">{t('imci.infant.check_severe_disease')}</span>} active={true} classifyData={results.bacterial_infection?.c} treatmentData={results.bacterial_infection?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('infection')} section="bacterial_infection" title={<span className="text-slate-800 font-bold flex items-center gap-2">{t('imci.infant.check_severe_disease')}</span>} active={true} classifyData={results.bacterial_infection?.c} treatmentData={results.bacterial_infection?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                         <div className="space-y-3 bg-slate-50 p-3 rounded border border-slate-200">
                             <h4 className="font-bold text-sm text-slate-700 uppercase border-b pb-1 mb-2">{t('imci.infant.ask')}</h4>
@@ -749,7 +823,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
                     </div>
                 </AssessmentRow>
 
-                <AssessmentRow {...training.rowProps('jaundice')} title={t('imci.infant.check_jaundice')} isConditional yesNoValue={assessments.hasJaundice} onYesNoChange={(val) => setAssessments(p => ({...p, hasJaundice: val}))} classifyData={results.jaundice?.c} treatmentData={results.jaundice?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('jaundice')} section="jaundice" title={t('imci.infant.check_jaundice')} isConditional yesNoValue={assessments.hasJaundice} onYesNoChange={(val) => setAssessments(p => ({...p, hasJaundice: val}))} classifyData={results.jaundice?.c} treatmentData={results.jaundice?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                         <div className="space-y-3 bg-slate-50 p-3 rounded border border-slate-200">
                             <label className="flex items-center space-x-2 text-sm cursor-pointer"><input type="checkbox" name="jaundiceFirst24h" checked={assessments.jaundiceFirst24h} onChange={handleCheckboxChange} className="rounded text-sky-600 w-4 h-4" /><span>{t('imci.infant.jaundice_24h')}</span></label>
@@ -763,7 +837,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
 
                 {/* Young-infant diarrhoea: the booklet's dehydration, persistent
                     diarrhoea and blood-in-stool tables, shown together. */}
-                <AssessmentRow {...training.rowProps('diarrhea')} title={t('imci.infant.check_diarrhea')} isConditional yesNoValue={assessments.hasDiarrhea} onYesNoChange={(val) => setAssessments(p => ({...p, hasDiarrhea: val}))} classifyData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).c} treatmentData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('diarrhea')} section="diarrhea" title={t('imci.infant.check_diarrhea')} isConditional yesNoValue={assessments.hasDiarrhea} onYesNoChange={(val) => setAssessments(p => ({...p, hasDiarrhea: val}))} classifyData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).c} treatmentData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 bg-slate-50 p-3 rounded">
                         <div className="space-y-3">
                             <div className="flex items-center gap-2"><span className="text-sm font-medium">{t('imci.common.duration')}</span><input type="number" inputMode="decimal" name="diarrheaDays" value={assessments.diarrheaDays} onChange={(e) => setAssessments(p => ({...p, diarrheaDays: e.target.value}))} className="w-16 rounded border-slate-300 sm:text-sm p-1" /><span className="text-sm font-medium">{t('imci.common.days')}</span></div>
@@ -783,7 +857,7 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
                     </div>
                 </AssessmentRow>
 
-                <AssessmentRow {...training.rowProps(['feeding', 'breast'])} title={t('imci.infant.check_feeding')} active={true} classifyData={results.feeding_problem?.c} treatmentData={results.feeding_problem?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps(['feeding', 'breast'])} section="feeding_problem" title={t('imci.infant.check_feeding')} active={true} classifyData={results.feeding_problem?.c} treatmentData={results.feeding_problem?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                         <div className="space-y-3 bg-slate-50 p-3 rounded border border-slate-200">
                             <div className="flex justify-between items-center text-sm border-b pb-2"><span>{t('imci.infant.any_diff_feeding')}</span><div className="flex gap-3"><label className="cursor-pointer"><input type="radio" name="diffFeeding" value="yes" checked={assessments.diffFeeding==='yes'} onChange={handleRadioChange}/> {t('imci.common.yes')}</label><label className="cursor-pointer"><input type="radio" name="diffFeeding" value="no" checked={assessments.diffFeeding==='no'} onChange={handleRadioChange}/> {t('imci.common.no')}</label></div></div>
@@ -829,12 +903,13 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
             </div>
 
             {trainingFeedback}
-            
-            <FormActions className="md:pb-8">
+            {renderBottom && renderBottom({ data: infantData, assessments, results })}
+
+            {!noSave && <FormActions className="md:pb-8">
                 <Button variant="primary" onClick={handleSave} disabled={isSaving || trainingLocked} className="w-full md:w-auto py-3.5 shadow-lg px-12 text-lg font-bold">
                     <ClipboardList className="w-5 h-5 me-2 inline-block"/> {isSaving ? t('imci.common.saving', 'Saving...') : (trainingCase ? (trainingLocked ? t('imci.training.submitted', 'Already submitted') : t('imci.training.submit_form', 'Submit form')) : t('imci.common.save_infant', 'Save Infant Record'))}
                 </Button>
-            </FormActions>
+            </FormActions>}
         </TrainingShell>
     );
 }
@@ -842,9 +917,10 @@ export function InfantForm({ selectedState, selectedLocality, selectedFacility, 
 // ============================================================================
 // FORM 2: SICK CHILD (2 MONTHS UP TO 5 YEARS)
 // ============================================================================
-export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
+export function ChildForm({ selectedState, selectedLocality, selectedFacility, onBack, onSaveSuccess, prefill = null, approved = false, noSave = false, focus = null, onState = null, renderTop = null, renderBottom = null, trainingCase = null, onTrainingCheck = null, trainingFeedback = null, trainingHeader = null, trainingMarks = null, trainingLocked = false }) {
     const { t, i18n } = useTranslation();
-    const { protocols } = useDataCache();
+    const { protocols: allProtocols } = useDataCache();
+    const protocols = useMemo(() => (approved ? approvedView(allProtocols) : allProtocols), [approved, allProtocols]);
     const [isSaving, setIsSaving] = useState(false);
     const [statusModal, setStatusModal] = useState(null);
     const [selectedTreatments, setSelectedTreatments] = useState({});
@@ -873,8 +949,8 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
         followUpDays: ''
     };
 
-    const [childData, setChildData] = useState({ ...initialChildData });
-    const [assessments, setAssessments] = useState({ ...initialAssessments });
+    const [childData, setChildData] = useState({ ...initialChildData, ...(prefill?.patientData || {}) });
+    const [assessments, setAssessments] = useState({ ...initialAssessments, ...(prefill?.assessments || {}) });
 
     const handleChildDataChange = (e) => setChildData(prev => ({ ...prev, [e.target.name]: e.target.value }));
     const handleCheckboxChange = (e) => setAssessments(prev => ({ ...prev, [e.target.name]: e.target.checked }));
@@ -900,6 +976,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
     }, [assessments, protocols, zScoreResult, childData, i18n.language]);
 
     const lang = i18n.language === 'ar' ? 'ar' : 'en';
+    const tableRef = usePopupForm({ focus, onState, data: childData, assessments });
     rememberProtocols(protocols);
     const training = useTraining({ trainingCase, trainingMarks, protocols, t, lang, sectionLabel: (s) => t(`imnci_ui.exercises.sections.${s}`, SECTION_LABELS[s] || s) });
     const handleTrainingCheck = () => onTrainingCheck && onTrainingCheck({
@@ -943,8 +1020,10 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
     return (
         <TrainingShell trainingCase={trainingCase} trainingMarks={trainingMarks} trainingLocked={trainingLocked}>
             <SaveStatusPopup status={statusModal} onClose={() => setStatusModal(null)} onBack={onBack} />
-            {!IS_NATIVE && !trainingCase && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
-            
+            {!IS_NATIVE && !trainingCase && !prefill && !focus && <div className="flex justify-start"><Button variant="secondary" onClick={onBack} className="flex items-center gap-2 font-bold bg-white text-slate-700 shadow-sm border border-slate-200"><BackArrow size={18} /> {t('imci.ui.back_main', 'Back to main menu')}</Button></div>}
+            {focus && <QuickStrip fields={['sex', 'ageMonths', 'weightKg', 'lengthCm', 'tempC']} data={childData} onChange={handleChildDataChange} />}
+            {renderTop && renderTop({ data: childData, assessments, results })}
+
             <Card>
                 {trainingHeader}
                 <div className={`${trainingCase ? 'bg-amber-600' : 'bg-indigo-700'} text-white p-3 rounded-t-md font-bold text-center uppercase tracking-wide flex items-center justify-center gap-2`}><User /> {trainingCase ? t('imci.training.mode_banner', 'TRAINING MODE — no patient record is saved') : t('imci.child_title')}</div>
@@ -952,23 +1031,25 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                         <div className="space-y-1 lg:col-span-2"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><UserSquare2 size={14}/> {t('imci.common.child_name')}</label><input type="text" name="childName" value={childData.childName} onChange={handleChildDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.child_name')} /></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><CalendarDays size={14}/> {t('imci.common.date')}</label><input type="date" name="date" value={childData.date} onChange={handleChildDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" /></div>
+                        {!focus && <>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><User size={14}/> {t('imci.common.sex')}</label><select name="sex" value={childData.sex} onChange={handleChildDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white">{trainingCase && <option value="">{t('imci.training.choose', '— choose —')}</option>}<option value="male">{t('imci.common.male')}</option><option value="female">{t('imci.common.female')}</option></select></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><CalendarDays size={14}/> {t('imci.common.age_months')}</label><input type="number" inputMode="decimal" name="ageMonths" value={childData.ageMonths} onChange={handleChildDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.age_months')} /></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><Weight size={14}/> {t('imci.common.weight')}</label><input type="number" inputMode="decimal" step="0.1" name="weightKg" value={childData.weightKg} onChange={handleChildDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.weight')} /></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><Ruler size={14}/> {t('imci.common.length')}</label><input type="number" inputMode="decimal" step="0.5" name="lengthCm" value={childData.lengthCm} onChange={handleChildDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.length')} /></div>
                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1"><Thermometer size={14}/> {t('imci.common.temp')}</label><input type="number" inputMode="decimal" step="0.1" name="tempC" value={childData.tempC} onChange={handleChildDataChange} className="block w-full rounded-md border-slate-200 shadow-sm focus:ring-sky-500 sm:text-sm p-2.5 bg-white" placeholder={t('imci.placeholders.temp')} /></div>
+                        </>}
                     </div>
                 </div>
             </Card>
 
-            <div className="border border-slate-300 rounded-md overflow-hidden shadow-sm">
+            <div ref={tableRef} className="border border-slate-300 rounded-md overflow-hidden shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 bg-slate-800 font-bold text-sm text-center text-white border-b border-slate-300 hidden lg:grid">
                     <div className="lg:col-span-6 p-3 border-r border-slate-600">{t('imci.common.ask_look')}</div>
                     <div className="lg:col-span-2 p-3 border-r border-slate-600">{t('imci.common.classify')}</div>
                     <div className="lg:col-span-4 p-3">{t('imci.common.identify_treatment')}</div>
                 </div>
 
-                <AssessmentRow {...training.rowProps('danger')} title={<span className="text-red-700 font-bold flex items-center gap-2"><AlertCircle size={16}/> {t('imci.child.danger_signs')}</span>} isConditional={false} classifyData={results.danger?.c} treatmentData={results.danger?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('danger')} section="danger" title={<span className="text-red-700 font-bold flex items-center gap-2"><AlertCircle size={16}/> {t('imci.child.danger_signs')}</span>} isConditional={false} classifyData={results.danger?.c} treatmentData={results.danger?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                         <label className="flex items-center space-x-2 text-sm cursor-pointer"><input type="checkbox" name="notAbleToDrink" checked={assessments.notAbleToDrink} onChange={handleCheckboxChange} className="rounded text-sky-600 w-4 h-4 cursor-pointer" /><span>{t('imci.child.not_able_drink')}</span></label>
                         <label className="flex items-center space-x-2 text-sm cursor-pointer"><input type="checkbox" name="lethargicUnconscious" checked={assessments.lethargicUnconscious} onChange={handleCheckboxChange} className="rounded text-sky-600 w-4 h-4 cursor-pointer" /><span>{t('imci.child.lethargic_unconscious')}</span></label>
@@ -978,7 +1059,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
                     </div>
                 </AssessmentRow>
 
-                <AssessmentRow {...training.rowProps('cough')} title={t('imci.child.cough_title')} isConditional={true} yesNoValue={assessments.hasCough} onYesNoChange={(val) => setAssessments(p => ({...p, hasCough: val}))} classifyData={results.cough?.c} treatmentData={results.cough?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('cough')} section="cough" title={t('imci.child.cough_title')} isConditional={true} yesNoValue={assessments.hasCough} onYesNoChange={(val) => setAssessments(p => ({...p, hasCough: val}))} classifyData={results.cough?.c} treatmentData={results.cough?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 bg-slate-50 p-3 rounded">
                         <div className="flex items-center gap-2"><span className="text-sm font-medium">{t('imci.common.duration')}</span><input type="number" inputMode="decimal" name="coughDays" value={assessments.coughDays} onChange={(e) => setAssessments(p => ({...p, coughDays: e.target.value}))} className="w-16 rounded border-slate-300 sm:text-sm p-1" /><span className="text-sm font-medium">{t('imci.common.days')}</span></div>
                         <div className="space-y-3">
@@ -993,7 +1074,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
                     </div>
                 </AssessmentRow>
 
-                <AssessmentRow {...training.rowProps('diarrhea')} title={t('imci.child.diarrhea_title')} isConditional={true} yesNoValue={assessments.hasDiarrhea} onYesNoChange={(val) => setAssessments(p => ({...p, hasDiarrhea: val}))} classifyData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).c} treatmentData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('diarrhea')} section="diarrhea" title={t('imci.child.diarrhea_title')} isConditional={true} yesNoValue={assessments.hasDiarrhea} onYesNoChange={(val) => setAssessments(p => ({...p, hasDiarrhea: val}))} classifyData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).c} treatmentData={mergeCategories(results, ['diarrhea', 'persistent_diarrhea', 'dysentery']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 bg-slate-50 p-3 rounded">
                         <div className="space-y-3">
                             <div className="flex items-center gap-2"><span className="text-sm font-medium">{t('imci.common.duration')}</span><input type="number" inputMode="decimal" name="diarrheaDays" value={assessments.diarrheaDays} onChange={(e) => setAssessments(p => ({...p, diarrheaDays: e.target.value}))} className="w-16 rounded border-slate-300 sm:text-sm p-1" /><span className="text-sm font-medium">{t('imci.common.days')}</span></div>
@@ -1020,7 +1101,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
                     </div>
                 </AssessmentRow>
 
-                <AssessmentRow {...training.rowProps('fever')} title={<span>{t('imci.child.fever_title')}</span>} isConditional={true} yesNoValue={assessments.hasFever} onYesNoChange={(val) => setAssessments(p => ({...p, hasFever: val}))} classifyData={mergeCategories(results, ['fever', 'measles']).c} treatmentData={mergeCategories(results, ['fever', 'measles']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('fever')} section="fever" title={<span>{t('imci.child.fever_title')}</span>} isConditional={true} yesNoValue={assessments.hasFever} onYesNoChange={(val) => setAssessments(p => ({...p, hasFever: val}))} classifyData={mergeCategories(results, ['fever', 'measles']).c} treatmentData={mergeCategories(results, ['fever', 'measles']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 mb-4 bg-slate-50 p-3 rounded">
                         <div className="space-y-3">
                             <label className="flex items-center space-x-2 text-sm cursor-pointer"><input type="checkbox" name="dailyFever7Days" checked={assessments.dailyFever7Days} onChange={handleCheckboxChange} className="rounded text-sky-600 w-4 h-4" /><span>{t('imci.child.daily_fever_7')}</span></label>
@@ -1042,7 +1123,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
                     </div>
                 </AssessmentRow>
 
-                <AssessmentRow {...training.rowProps('ear')} title={t('imci.child.ear_title')} isConditional={true} yesNoValue={assessments.hasEarProblem} onYesNoChange={(val) => setAssessments(p => ({...p, hasEarProblem: val}))} classifyData={results.ear?.c} treatmentData={results.ear?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps('ear')} section="ear" title={t('imci.child.ear_title')} isConditional={true} yesNoValue={assessments.hasEarProblem} onYesNoChange={(val) => setAssessments(p => ({...p, hasEarProblem: val}))} classifyData={results.ear?.c} treatmentData={results.ear?.t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 bg-slate-50 p-3 rounded">
                         <div className="space-y-3">
                             <label className="flex items-center space-x-2 text-sm cursor-pointer"><input type="checkbox" name="earPain" checked={assessments.earPain} onChange={handleCheckboxChange} className="rounded text-sky-600 w-4 h-4" /><span>{t('imci.child.ear_pain')}</span></label>
@@ -1055,7 +1136,7 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
                     </div>
                 </AssessmentRow>
 
-                <AssessmentRow {...training.rowProps(['malnutrition', 'anemia'])} title={t('imci.child.malnutrition_title')} isConditional={false} classifyData={mergeCategories(results, ['malnutrition', 'anemia']).c} treatmentData={mergeCategories(results, ['malnutrition', 'anemia']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
+                <AssessmentRow {...training.rowProps(['malnutrition', 'anemia'])} section="malnutrition" title={t('imci.child.malnutrition_title')} isConditional={false} classifyData={mergeCategories(results, ['malnutrition', 'anemia']).c} treatmentData={mergeCategories(results, ['malnutrition', 'anemia']).t} selectedTreatments={selectedTreatments} onToggleTreatment={toggleTreatment}>
                     <div className="space-y-4 mt-2">
                         <label className="flex items-center space-x-2 text-sm font-semibold text-slate-800 cursor-pointer"><input type="checkbox" name="edema" checked={assessments.edema} onChange={handleCheckboxChange} className="rounded text-sky-600 w-4 h-4" /><span>{t('imci.child.edema')}</span></label>
                         <div className="text-sm flex flex-col sm:flex-row gap-4 items-start sm:items-center bg-slate-50 p-2 rounded">
@@ -1144,13 +1225,14 @@ export function ChildForm({ selectedState, selectedLocality, selectedFacility, o
             </div>
 
             {trainingFeedback}
+            {renderBottom && renderBottom({ data: childData, assessments, results })}
 
-            <FormActions className="md:pb-8">
+            {!noSave && <FormActions className="md:pb-8">
                 <Button variant="primary" onClick={handleSave} disabled={isSaving || trainingLocked} className="w-full md:w-auto py-3.5 shadow-lg px-12 text-lg font-bold">
                     <ClipboardList className="w-5 h-5 me-2 inline-block"/> 
                     {isSaving ? t('imci.common.saving', 'Saving...') : (trainingCase ? (trainingLocked ? t('imci.training.submitted', 'Already submitted') : t('imci.training.submit_form', 'Submit form')) : t('imci.common.save_child', 'Save Child Record'))}
                 </Button>
-            </FormActions>
+            </FormActions>}
         </TrainingShell>
     );
 }
@@ -1183,16 +1265,20 @@ const TONES = {
     amber: { border: 'border-t-amber-500', bg: 'bg-amber-100', text: 'text-amber-600', title: 'text-amber-900' },
 };
 
-export default function IMNCIRecordingForm({ permissions = {}, userRoles = [] }) {
+// `embedded`: shown inside Protocols and Guidelines > IMNCI > Patient records
+// and reports. The protocol tile is left out there (the protocol has its own
+// sections) and the page is named for what it holds. `startView` opens a
+// level straight away ('patients' for "Assess a child").
+export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], embedded = false, startView = 'hub' }) {
     // Facilitators open Protocol management to read the facilitator guides
     // (and the protocol and photograph booklet); only editors can change it.
-    const canOpenProtocol = !!permissions.canManageProtocols || isFacilitatorRole(userRoles);
+    const canOpenProtocol = !embedded && (!!permissions.canManageProtocols || isFacilitatorRole(userRoles));
     const { t, i18n } = useTranslation();
     const dir = i18n.dir();
     const isAr = dir === 'rtl';
     // 'hub' is the three-way entry: protocol, reports, patients. 'patients' is
     // the age split that used to be the entry point.
-    const [activeView, setActiveView] = useState('hub');
+    const [activeView, setActiveView] = useState(startView);
     // Phones: once a facility is picked, the picker folds to one line.
     const [facilityPickerOpen, setFacilityPickerOpen] = useState(false);
     // Android app: the top-bar arrow steps back inside the protocol (form -> patients -> hub).
@@ -1241,7 +1327,9 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [] })
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-12">
-            {activeView === 'hub' && <PageHeader title={t('imci.ui.hub_title', 'IMNCI Protocol')} subtitle={t('imci.ui.hub_subtitle', 'Protocol, reports and patient records')} />}
+            {activeView === 'hub' && (embedded
+                ? <PageHeader title={t('guidelines.records.title', 'Patient records & reports')} subtitle={t('guidelines.records.subtitle', 'Record a sick child or young infant, and IMNCI statistics')} />
+                : <PageHeader title={t('imci.ui.hub_title', 'IMNCI Protocol')} subtitle={t('imci.ui.hub_subtitle', 'Protocol, reports and patient records')} />)}
             {activeView === 'patients' && <PageHeader title={t('imci.ui.patients_title', 'Patient management')} subtitle={t('imci.ui.patients_subtitle', 'Choose the age group to start recording')} />}
             {activeView === 'reports' && <PageHeader title={t('imci.ui.reports_title', 'Reports management')} subtitle={t('imci.ui.reports_subtitle', 'IMNCI statistics and reports')} />}
             {(activeView === 'infant' || activeView === 'child') && <PageHeader title={t('imci.form_title')} subtitle={activeFacilities.find(f => f.id === selectedFacility)?.['اسم_المؤسسة'] || t('imci.ui.data_entry', 'Data entry')} />}
@@ -1342,8 +1430,8 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [] })
             )}
 
             {activeView === 'reports' && <IMNCIDashboard onNavigate={(view) => setActiveView(view)} records={filteredRecords} isLoading={isLoading?.imnciPatientRecords} />}
-            {activeView === 'infant' && <InfantForm selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
-            {activeView === 'child' && <ChildForm selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
+            {activeView === 'infant' && <InfantForm approved={embedded} selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
+            {activeView === 'child' && <ChildForm approved={embedded} selectedState={selectedState} selectedLocality={selectedLocality} selectedFacility={selectedFacility} onBack={() => setActiveView('patients')} onSaveSuccess={() => fetchIMNCIPatientRecords(true)} />}
         </div>
     );
 }

@@ -1,0 +1,728 @@
+{
+ "id": "3.3",
+ "title": "3.3 Neonatal Shock",
+ "pages": [
+  189,
+  195
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 189,
+   "text": "3.3 Neonatal Shock",
+   "id": "3.3-1"
+  },
+  {
+   "type": "h3",
+   "page": 189,
+   "text": "Synopsis & Key points:",
+   "id": "3.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 189,
+   "items": [
+    {
+     "text": "Stabilize first: airway, breathing, circulation, and medication are mandatory.",
+     "style": "disc"
+    },
+    {
+     "text": "Rapid intervention is needed in neonatal shock management regardless of the cause.",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluation of the cause should be done concomitantly during the initial evaluation.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 189,
+   "text": "3.3.1 Definition & Epidemiology",
+   "id": "3.3-4"
+  },
+  {
+   "type": "ul",
+   "page": 189,
+   "items": [
+    {
+     "text": "Shock, or circulatory failure, is defined as a physiologic state characterized by tissue hypoxia due to reduced oxygen delivery and/or increased oxygen consumption or inadequate oxygen utilization.",
+     "style": "disc"
+    },
+    {
+     "text": "Shock is often initially reversible, but must be recognized and treated immediately to prevent progression to irreversible organ dysfunction.",
+     "style": "disc"
+    },
+    {
+     "text": "Hypotension is a late sign",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-5"
+  },
+  {
+   "type": "h3",
+   "page": 189,
+   "text": "3.3.2 Causes of neonatal shock:",
+   "id": "3.3-6"
+  },
+  {
+   "type": "ul",
+   "page": 189,
+   "items": [
+    {
+     "text": "Hypovolemic",
+     "style": "disc"
+    },
+    {
+     "text": "Distributive",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiogenic",
+     "style": "disc"
+    },
+    {
+     "text": "Obstructive",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-7"
+  },
+  {
+   "type": "p",
+   "page": 189,
+   "text": "May be result from more than one cause (multifactorial).",
+   "id": "3.3-8"
+  },
+  {
+   "type": "h3",
+   "page": 189,
+   "text": "3.3.3 Clinical Presentation:",
+   "id": "3.3-9"
+  },
+  {
+   "type": "ul",
+   "page": 189,
+   "items": [
+    {
+     "text": "Signs of infections such as lethargy, poor feeding, and—rarely—with fever.",
+     "style": "disc"
+    },
+    {
+     "text": "A history of acute blood loss or fluid loss may be present in hypovolemic shock.",
+     "style": "disc"
+    },
+    {
+     "text": "Brief review of the history",
+     "style": "disc"
+    },
+    {
+     "text": "Focused physical examination",
+     "style": "disc"
+    },
+    {
+     "text": "Basic laboratory tests (electrolytes, blood gas, complete blood count, lactate, blood culture, renal and liver function tests, and blood group and cross matching)",
+     "style": "disc"
+    },
+    {
+     "text": "Chest radiograph if respiratory symptoms are present",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-10"
+  },
+  {
+   "type": "h3",
+   "page": 189,
+   "text": "3.3.4 Diagnosis & Workup:",
+   "id": "3.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 189,
+   "items": [
+    {
+     "text": "**Bedside:** vital signs, RBG, careful clinical evaluation.",
+     "style": "disc"
+    },
+    {
+     "text": "**Labs:** ABG, lactate, glucose, CBC, electrolytes.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-12"
+  },
+  {
+   "type": "ul",
+   "page": 190,
+   "items": [
+    {
+     "text": "**Imaging:** Chest X-ray, ECG and echo, and US: abdominal and cranial.",
+     "style": "disc"
+    },
+    {
+     "text": "**Confirmatory:** Clinical improvement to management, final lab results.",
+     "style": "disc"
+    },
+    {
+     "text": "**Algorithm:** Clinical suspicion → start management, ABCD → fluids Resuscitation, assess response → Identify shock type → Start management accordingly/ take labs. +/- ECG, Echo, Images if possible→ continue monitoring, evaluation and management.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-13"
+  },
+  {
+   "type": "h3",
+   "page": 190,
+   "text": "3.3.5 Treatment Details:",
+   "id": "3.3-14"
+  },
+  {
+   "type": "ul",
+   "page": 190,
+   "items": [
+    {
+     "text": "**Stabilization**: Airway + O2 supplementation, and consider mechanical ventilation/respiratory support if needed.",
+     "style": "disc"
+    },
+    {
+     "text": "**Circulation**: IV access, initial lab samples, central line (if possible: for frequent blood samples and Arterial line: for central BP measurement).",
+     "style": "disc"
+    },
+    {
+     "text": "**Ongoing evaluation:** continues evaluation is necessary, management may change frequently.",
+     "style": "disc"
+    },
+    {
+     "text": "Fluids:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Normal Saline or Ringer’s lactate can be used",
+       "style": "circle"
+      },
+      {
+       "text": "Amount of fluids different according to the shock type: start with 20 ml/ kg, over 15-30 minutes.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Indicators of Clinical Improvement:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Improved heart rate and blood pressure.",
+       "style": "circle"
+      },
+      {
+       "text": "Stronger central and peripheral pulses with better skin perfusion.",
+       "style": "circle"
+      },
+      {
+       "text": "Correction of metabolic acidosis and reduced lactate levels.",
+       "style": "circle"
+      },
+      {
+       "text": "Enhanced neurological responsiveness and normal reflexes.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "3.3-15"
+  },
+  {
+   "type": "p",
+   "page": 190,
+   "text": "**Cardiogenic shock:** fluids may not improve the shock and may deteriorate the condition so, cautious fluid bolus (10 mL/kg), and use inotropes.",
+   "id": "3.3-16"
+  },
+  {
+   "type": "p",
+   "page": 190,
+   "text": "**Antibiotics:** empirical antibiotics is needed for septic type of shock, better after Blood culture, consider acyclovir if herpes is suspected. Local antibiotic guidelines can be used initially until blood culture results obtained.",
+   "id": "3.3-17"
+  },
+  {
+   "type": "ul",
+   "page": 190,
+   "items": [
+    {
+     "text": "Other interventions :",
+     "style": "disc"
+    },
+    {
+     "text": "Treat other physiologic disturbance, if present, abnormal glucose levels, hypothermia/ hyperthermia, electrolyte disturbances, thrombocytopenia, coagulopathy, tension pneumothorax…etc.",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-18"
+  },
+  {
+   "type": "h4",
+   "page": 191,
+   "text": "Inotropes:",
+   "id": "3.3-19"
+  },
+  {
+   "type": "table",
+   "page": 191,
+   "header": [
+    [
+     "**Medication**"
+    ],
+    [
+     "**Mechanism / Main Effect**"
+    ],
+    [
+     "**Indication / Type of Shock**"
+    ],
+    [
+     "**Starting Dose**"
+    ],
+    [
+     "**Titration / Maximu m Dose**"
+    ],
+    [
+     "**Key Consideratio ns**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Dopamine**"
+     ],
+     [
+      "Inotropic",
+      "(↑CO) at 5–10 mcg/kg/min; Vasoconstricti ve (↑SVR) at >10 mcg/kg/min"
+     ],
+     [
+      "First-line for **distributive or cardiogenic shock**"
+     ],
+     [
+      "5 mcg/kg/ min"
+     ],
+     [
+      "Up to 15 mcg/kg/ min"
+     ],
+     [
+      "Unpredictable response and clearance in neonates; titrate carefully based on clinical response"
+     ]
+    ],
+    [
+     [
+      "**Epinephrine**"
+     ],
+     [
+      "Potent inotrope and vasoconstricto r; ↑CO and",
+      "↑SVR at",
+      "higher doses"
+     ],
+     [
+      "Second-line for **distributive shock**",
+      "or first-line for **severe cardiogenic shock**"
+     ],
+     [
+      "0.05 mcg/kg/ min"
+     ],
+     [
+      "Up to 1 mcg/kg/ min; titrate by 0.01 mcg/kg/ min increments"
+     ],
+     [
+      "Monitor for tachycardia, arrhythmia, and increased afterload"
+     ]
+    ],
+    [
+     [
+      "**Norepinephr ine**"
+     ],
+     [
+      "Potent vasoconstricto r; ↑SVR, moderate inotropy"
+     ],
+     [
+      "**Vasodilatory/distrib utive shock** with hypotension"
+     ],
+     [
+      "0.05–0.1 mcg/kg/ min"
+     ],
+     [
+      "Up to 2 mcg/kg/ min"
+     ],
+     [
+      "Use central line; monitor for peripheral ischemia"
+     ]
+    ],
+    [
+     [
+      "**Dobutamine**"
+     ],
+     [
+      "Inotropic",
+      "(↑CO) with mild vasodilation"
+     ],
+     [
+      "**Low cardiac output** with normal/↑SVR (e.g., myocardial dysfunction)"
+     ],
+     [
+      "5 mcg/kg/ min"
+     ],
+     [
+      "Up to 20 mcg/kg/ min"
+     ],
+     [
+      "May cause hypotension if SVR is low; monitor perfusion"
+     ]
+    ],
+    [
+     [
+      "**Milrinone**"
+     ],
+     [
+      "Phosphodieste rase inhibitor; ↑contractility, ↓PVR/SVR"
+     ],
+     [
+      "**Myocardial dysfunction**, **post-cardiac surgery**, or **pulmonary hypertension** (with cardiology input)"
+     ],
+     [
+      "Specialist guided"
+     ],
+     [
+      "Specialist guided"
+     ],
+     [
+      "Risk of **hypotension**; use after **ECHO** and cardiology consultation only"
+     ]
+    ],
+    [
+     [
+      "**Hydrocortis one**"
+     ],
+     [
+      "Enhances catecholamine sensitivity; anti-inflammatory"
+     ],
+     [
+      "**Catecholamine-resistant shock**, possible adrenal insufficiency"
+     ],
+     [
+      "1 mg/kg IV bolus"
+     ],
+     [
+      "0.5–1 mg/kg IV every 8 hours"
+     ],
+     [
+      "Taper/disconti nue within 5 days once stable; monitor for hyperglycemia and infection"
+     ]
+    ]
+   ],
+   "id": "3.3-20"
+  },
+  {
+   "type": "h3",
+   "page": 192,
+   "text": "3.3.6 Management Algorithm",
+   "id": "3.3-21"
+  },
+  {
+   "type": "chart",
+   "page": 192,
+   "chart": "fig-192-1",
+   "id": "3.3-22"
+  },
+  {
+   "type": "h3",
+   "page": 193,
+   "text": "Types of shock causes",
+   "id": "3.3-23"
+  },
+  {
+   "type": "table",
+   "page": 193,
+   "header": [
+    [
+     "1. **Hypovolemic**"
+    ],
+    []
+   ],
+   "rows": [
+    [
+     [
+      "**Hemorrhage**"
+     ],
+     [
+      "• FoetoMaternal hemorrhage",
+      "• Severe bleeding (e.g., Subgaleal hemorrhage, umbilical cord rupture, internal bleeding),",
+      "• Twin-twin transfusion"
+     ]
+    ],
+    [
+     [
+      "**Non-hemorrhage**"
+     ],
+     [
+      "• Third spacing from acute intestinal injury (e.g., volvulus, necrotizing enterocolitis)",
+      "• Gastrointestinal fluid loss from congenital chloridorrhea.",
+      "• Polyuria due to congenital diabetes insipidus"
+     ]
+    ],
+    [
+     [
+      "2. **Distributive**"
+     ],
+     []
+    ],
+    [
+     [
+      "**Sepsis**"
+     ],
+     []
+    ],
+    [
+     [
+      "**Non-sepsis**"
+     ],
+     [
+      "• Adrenal insufficiency",
+      "• Hydrops fetalis",
+      "Neonatal toxic shock syndrome"
+     ]
+    ],
+    [
+     [
+      "3. **Cardiogenic**"
+     ],
+     []
+    ],
+    [
+     [
+      "**Cardiomyopathic**"
+     ],
+     [
+      "• Myocardial ischemia/hypoxemia",
+      "• Myocarditis",
+      "• Congenital cardiomyopathy"
+     ]
+    ],
+    [
+     [
+      "**Arrhythmogenic**"
+     ],
+     [
+      "• Congenital complete heart block",
+      "• Tachyarrhythmia (e.g., SVT, VT)"
+     ]
+    ],
+    [
+     [
+      "**Structural**"
+     ],
+     [
+      "Congenital heart disease:",
+      "• Hypoplastic left heart syndrome",
+      "• Critical aortic stenosis",
+      "• Critical Coarctation of the aorta",
+      "• Interrupted aortic arch",
+      "• Obstructed total anomalous pulmonary venous connection"
+     ]
+    ],
+    [
+     [
+      "4. **Obstructive**"
+     ],
+     []
+    ],
+    [
+     [
+      "**Pulmonary vascular**"
+     ],
+     [
+      "• Severe pulmonary hypertension",
+      "• Pulmonary embolus"
+     ]
+    ],
+    [
+     [
+      "**Mechanical**"
+     ],
+     [
+      "• Tension pneumothorax",
+      "• Pericardial tamponade",
+      "• Constrictive pericarditis"
+     ]
+    ]
+   ],
+   "id": "3.3-24"
+  },
+  {
+   "type": "chart",
+   "page": 194,
+   "chart": "fig-194-1",
+   "id": "3.3-25"
+  },
+  {
+   "type": "h3",
+   "page": 195,
+   "text": "References:",
+   "id": "3.3-26"
+  },
+  {
+   "type": "ul",
+   "page": 195,
+   "items": [
+    {
+     "text": "AHA Guidelines for Neonatal Resuscitation.",
+     "style": "disc"
+    },
+    {
+     "text": "https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations and evaluation?search=neonatal%20shock&source=search_result&selectedTitle=2~28&u sage_type=default&display_rank=2",
+     "style": "disc"
+    },
+    {
+     "text": "Mahle WT, et al. N Engl J Med. 2009; 360:195–203.",
+     "style": "disc"
+    },
+    {
+     "text": "Ewer AK, et al. Lancet. 2011; 378:785–794.",
+     "style": "disc"
+    },
+    {
+     "text": "Hoffman JIE, Kaplan S. J Am Coll Cardiol. 2002; 39:1890–900.",
+     "style": "disc"
+    },
+    {
+     "text": "http://dx.doi.org/10.1053/j.semperi.2015.12.005",
+     "style": "disc"
+    },
+    {
+     "text": "https://www.uptodate.com/contents/neonatal-shock-management?search=neonatal%20shock&source=search_result&selectedTitle=1~28 &usage_type=default&display_rank=1",
+     "style": "disc"
+    },
+    {
+     "text": "Tomar M. Neonatal Cardiac Emergencies: Evaluation and Management. J Intensive & Crit Care 2016, 2:2",
+     "style": "disc"
+    },
+    {
+     "text": "https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation?search=neonatal%20shock&source=search_result&selectedTitle=2~28&u sage_type=default&display_rank=2",
+     "style": "disc"
+    },
+    {
+     "text": "https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation?search=neonatal%20shock&source=search_result&selectedTitle=2~28&u sage_type=default&display_rank=2",
+     "style": "disc"
+    }
+   ],
+   "id": "3.3-27"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-192-1",
+   "section": "3.3",
+   "page": 192,
+   "kind": "figure",
+   "title": "Simplified Algorithm: Initial Evaluation and Management of Neonatal Shock",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-192-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Simplified Algorithm: Initial Evaluation and Management of Neonatal Shock",
+    "> **Initial Stabilization**",
+    "- Maintain alrway, breathing, an circulation (provide oxygen, start ventilation if needed)",
+    "- Monitor HR. BP, spO , and urine output",
+    "- Secure IV/umbilical access",
+    "- Administer 10–20 mL/kg isotonic saline bolus if perfusion poor",
+    "- Start emplric ambiotics (sepsis is common cause)",
+    "> **Initial Investigations**",
+    "- CBC, electrolytes, glucose, lactate, CRP",
+    "- Blood culture, possibly CSE if sepsis suspected",
+    "- Chest/abdominal X-ray",
+    "- Consider bedside ECHO (if cardiac cause suspected)",
+    "> **Assess Response to Initial Fluid Bolus**",
+    "# If improved:",
+    "- Continue supportive care, monitor clos-ely",
+    "# If poor response:",
+    "- Give 2nd bolus (10–20 mL/kg)",
+    "- If still no improvenet + start vasopressor/ intorepe (e.g). clopamine, epinephrine)",
+    "- Evaluate for cause of shock (cardlac, septic, adrenal, or other)",
+    "> **Targeted Management** (Based on Type of Shock)",
+    "# Cardlogenic",
+    "- Oxygen cautious fluids. monitor closely",
+    "# Septic",
+    "- Continue antiblotics. fluid resuscitation, start vasopre-sors if neeale, identify infec.",
+    "# Adrenal / Cortisol Deficiency",
+    "- Givc Hydrocortisone 1 mg/kg 1V repeat every & hours if responsive",
+    "> **Ongoing Monitoring**",
+    "- Reassess vitals, perfusion, lactate, urine outpot. +, glucose.",
+    "- Adjust fluids and intoropes based on response",
+    "- Repeat ECHO/labs if shock persists to improve reonatal survival."
+   ],
+   "region": {
+    "pdf_page": 216,
+    "box": [
+     50.8,
+     107.6,
+     555.5,
+     686.8
+    ]
+   }
+  },
+  {
+   "id": "fig-194-1",
+   "section": "3.3",
+   "page": 194,
+   "kind": "figure",
+   "title": "Management of the Different Causes of Shock",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-194-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management of the Different Causes of Shock",
+    "# ① Suspected Cardiac Disease",
+    "- Obtain / Review Chest X-Ray (CXR)",
+    "- Obtain Electrocardiogram (ECG)",
+    "- Measure Four-Extremity Blood Pressure (BP)",
+    "- Measure Pre- and Post-Ductal Oxygen (O₂) Saturation",
+    "- Consult Cardiology",
+    "- Perform Echocardiography",
+    "> **What Cardiac Problem Is Suspected?**",
+    "**Structural Heart Disease / Cardiomyopathy**",
+    "- Start Prostaglandin E1 (PGE1) Infusion if ductal-dependent lesion is identified or suspected",
+    "- Provide additional interventions in consultation with cardiologist",
+    "**Arrhythmia**",
+    "- Provide treatment for arrhythmia in consultation with cardiologist",
+    "# ② Septic Shock",
+    "- Continue supportive care as needed (see footnote)",
+    "- Consider Hydrocortisone for shock refractory to fluid resuscitation and vasopressor therapy",
+    "- Address focal sources of infection (e.g., remove central venous catheter if possible)",
+    "- Consider broadening antimicrobial coverage if neonate is not improving – consult Infectious Disease (ID)",
+    "- Additional evaluation may include: Echocardiography, Lumbar Puncture, and/or Abdominal Imaging",
+    "# ③ Evidence of Acute Blood Loss Anemia",
+    "- Provide additional volume as needed with Red Blood Cell (RBC) Transfusion and isotonic crystalloid",
+    "- Identify source of bleeding",
+    "# ④ Suspected Adrenal Insufficiency (Primary or Secondary)",
+    "- Administer Hydrocortisone",
+    "# ⑤ Other or Uncertain Aetiology",
+    "- Continue supportive care as needed (see footnote)",
+    "- Consider Hydrocortisone for shock refractory to fluid resuscitation and vasopressor therapy",
+    "- Continue close monitoring",
+    "- Additional evaluation may include: Echocardiography, Abdominal Imaging, Lumbar Puncture, and/or Head Ultrasonography",
+    "~ * Additional fluid resuscitation, respiratory support, vasopressor support, and antimicrobial therapy",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 218,
+    "box": [
+     78.5,
+     35.9,
+     484.9,
+     759.3
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

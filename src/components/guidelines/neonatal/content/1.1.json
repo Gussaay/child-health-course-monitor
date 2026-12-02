@@ -1,0 +1,1935 @@
+{
+ "id": "1.1",
+ "title": "1.1 Infrastructure for a Comprehensive Neonatal Care:",
+ "pages": [
+  2,
+  18
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 2,
+   "text": "1.1 Infrastructure for a Comprehensive Neonatal Care:",
+   "id": "1.1-1"
+  },
+  {
+   "type": "h4",
+   "page": 2,
+   "text": "Key points:",
+   "id": "1.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 2,
+   "items": [
+    {
+     "text": "Delivery of any newborn should be in an appropriate physical environment, with adequate water, sanitation, waste management, energy supply, medicines, medical supplies and equipment for routine care and management of complications in small and sick newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "The following are quality statements for different levels of care:",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 2,
+   "text": "1.1.1 At home:",
+   "id": "1.1-4"
+  },
+  {
+   "type": "h4",
+   "page": 2,
+   "text": "Setting:",
+   "id": "1.1-5"
+  },
+  {
+   "type": "p",
+   "page": 2,
+   "text": "Expected mothers should be made aware of choosing the right place in their given circumstances. This place is away from animals’ habitat and shelter, secure, clean and warm.",
+   "id": "1.1-6"
+  },
+  {
+   "type": "ul",
+   "page": 2,
+   "items": [
+    {
+     "text": "A trained midwife should be available or within reach. In some areas, community midwives, either sedentary or nomadic, take this role.",
+     "style": "disc"
+    },
+    {
+     "text": "This midwife is responsible for the antenatal checks and she advises on the home delivery or the health facility according to her knowledge of the high-risk pregnancy.",
+     "style": "disc"
+    },
+    {
+     "text": "A community female health worker should be involved",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-7"
+  },
+  {
+   "type": "h4",
+   "page": 2,
+   "text": "Materials and equipment:",
+   "id": "1.1-8"
+  },
+  {
+   "type": "p",
+   "page": 2,
+   "text": "Tools necessary for the community health workers are:",
+   "id": "1.1-9"
+  },
+  {
+   "type": "ul",
+   "page": 2,
+   "items": [
+    {
+     "text": "Scissors and cord clamps.",
+     "style": "disc"
+    },
+    {
+     "text": "Clean gloves",
+     "style": "disc"
+    },
+    {
+     "text": "Weighing scales with high precision of 10g",
+     "style": "disc"
+    },
+    {
+     "text": "Measuring tape",
+     "style": "disc"
+    },
+    {
+     "text": "Thermometer",
+     "style": "disc"
+    },
+    {
+     "text": "Registers and pen for taking records for babies",
+     "style": "disc"
+    },
+    {
+     "text": "Reporting and Referral forms",
+     "style": "disc"
+    },
+    {
+     "text": "Reliable means of transport in case of transfer.",
+     "style": "disc"
+    },
+    {
+     "text": "Phone",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-10"
+  },
+  {
+   "type": "h4",
+   "page": 3,
+   "text": "Preparation for safe delivery:",
+   "id": "1.1-11"
+  },
+  {
+   "type": "ul",
+   "page": 3,
+   "items": [
+    {
+     "text": "Plenty of clean clothing should be available at the time of delivery for the use of mother and baby.",
+     "style": "disc"
+    },
+    {
+     "text": "Boiled warm water and soap should be available as possible for hand cleaning and hygiene.",
+     "style": "disc"
+    },
+    {
+     "text": "The midwife should be prepared with a suitable kit, having cleaned and sterilized her tools; especially those for cord care plus a cord plastic clamp and chlorhexidine solution.",
+     "style": "disc"
+    },
+    {
+     "text": "The community health worker should keep clean suction bulbs and if possible, an Ambu bag.",
+     "style": "disc"
+    },
+    {
+     "text": "Both midwife and community health worker should have received training on HBB. They should keep vitamin K injections for routine use and an antibiotic eye ointment if needed.",
+     "style": "disc"
+    },
+    {
+     "text": "Initial vaccinations are either performed by the community health worker or liaised with the nearest health facility.",
+     "style": "disc"
+    },
+    {
+     "text": "The family is advised to keep a means of transport to the nearest health station if the need arises.",
+     "style": "disc"
+    },
+    {
+     "text": "If the mother is in a refugee shelter or a nomadic setting, effort should be made by local health to enable pregnant women of safe deliveries. This might be facilitated by assigning a special room or tent for this purpose",
+     "style": "disc"
+    },
+    {
+     "text": "The local health team provides postnatal care by repeated visits to the baby and mother especially during the 1st week of life and provide the necessary advice",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-12"
+  },
+  {
+   "type": "h3",
+   "page": 3,
+   "text": "1.1.2 At the first order health facility:",
+   "id": "1.1-13"
+  },
+  {
+   "type": "h4",
+   "page": 3,
+   "text": "Setting:",
+   "id": "1.1-14"
+  },
+  {
+   "type": "ul",
+   "page": 3,
+   "items": [
+    {
+     "text": "A dedicated area with supportive elements, including adequate space for kangaroo mother care, family-centered care, privacy for mothers to express breast milk. It should be as near as possible to the delivery area.",
+     "style": "disc"
+    },
+    {
+     "text": "Water, sanitation, hand hygiene and waste disposal facilities are easily accessible, functional, reliable, safe and sufficient to ensure strict infection control and meet the needs of newborns, carers and staff.",
+     "style": "disc"
+    },
+    {
+     "text": "All NBUs have power back-up to ensure instantaneous uninterrupted power supply during blackout.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-15"
+  },
+  {
+   "type": "h4",
+   "page": 4,
+   "text": "Staffing:",
+   "id": "1.1-16"
+  },
+  {
+   "type": "ul",
+   "page": 4,
+   "items": [
+    {
+     "text": "At least one doctor and four nurses trained in essential newborn care and HBB should be available.",
+     "style": "disc"
+    },
+    {
+     "text": "A trained midwife",
+     "style": "disc"
+    },
+    {
+     "text": "One clerk and one cleaner should be available per shift",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-17"
+  },
+  {
+   "type": "h4",
+   "page": 4,
+   "text": "Materials and equipment:",
+   "id": "1.1-18"
+  },
+  {
+   "type": "ul",
+   "page": 4,
+   "items": [
+    {
+     "text": "Oxygen source (cylinders), masks and Ambu bags neonatal size",
+     "style": "disc"
+    },
+    {
+     "text": "Radiant warmer",
+     "style": "disc"
+    },
+    {
+     "text": "Facilities for I.V. medications and lines",
+     "style": "disc"
+    },
+    {
+     "text": "Measuring tape",
+     "style": "disc"
+    },
+    {
+     "text": "Glucometer with glucose test strips",
+     "style": "disc"
+    },
+    {
+     "text": "Thermometer",
+     "style": "disc"
+    },
+    {
+     "text": "Infant identifier stickers in adequate number",
+     "style": "disc"
+    },
+    {
+     "text": "Clean pieces of clothes",
+     "style": "disc"
+    },
+    {
+     "text": "Disinfection solution (chlorine solution)",
+     "style": "disc"
+    },
+    {
+     "text": "Breast pumps",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-19"
+  },
+  {
+   "type": "h4",
+   "page": 4,
+   "text": "Medications:",
+   "id": "1.1-20"
+  },
+  {
+   "type": "ul",
+   "page": 4,
+   "items": [
+    {
+     "text": "Tetracycline Eye ointment 1%",
+     "style": "disc"
+    },
+    {
+     "text": "Vitamin K 1mg (injection form)",
+     "style": "disc"
+    },
+    {
+     "text": "Antibiotics: ampicillin (injection); Gentamicin (injection); Penicillin (injection).",
+     "style": "disc"
+    },
+    {
+     "text": "Phenobarbital IM to treat newborn convulsion before referral",
+     "style": "disc"
+    },
+    {
+     "text": "Nystatin oral solution",
+     "style": "disc"
+    },
+    {
+     "text": "Normal saline",
+     "style": "disc"
+    },
+    {
+     "text": "D5W and D10W fluids",
+     "style": "disc"
+    },
+    {
+     "text": "Access to preliminary lab service including CBC and test for CRP and billirubin",
+     "style": "disc"
+    },
+    {
+     "text": "Access for doing a plain X-Ray",
+     "style": "disc"
+    },
+    {
+     "text": "Means of transport of sick newborn with their mother in case of referral.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-21"
+  },
+  {
+   "type": "h3",
+   "page": 4,
+   "text": "1.1.3 At the rural Hospitals:",
+   "id": "1.1-22"
+  },
+  {
+   "type": "p",
+   "page": 4,
+   "text": "A specific unit for special baby care should be established near to the delivery suite and theatre with all the specifications of modern units concerning the safety and preparedness to receive sick newborns both inborn and out-born.",
+   "id": "1.1-23"
+  },
+  {
+   "type": "h4",
+   "page": 5,
+   "text": "Setting:",
+   "id": "1.1-24"
+  },
+  {
+   "type": "ul",
+   "page": 5,
+   "items": [
+    {
+     "text": "One resuscitation area in each delivery room, post-partum ward and in the operating room",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal unit close to the delivery rooms, theatre maternity and post-partum wards. It accommodates 6-10 incubators with full facilities for supporting and monitoring neonatal care with at least CPAP facilities.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-25"
+  },
+  {
+   "type": "h4",
+   "page": 5,
+   "text": "This neonatal unit should include:",
+   "id": "1.1-26"
+  },
+  {
+   "type": "ul",
+   "page": 5,
+   "items": [
+    {
+     "text": "Resuscitation area, Incubators room and room for infectious babies- observing the infection control guidelines of (Tiling, Roofing and Ground treatment with epoxy as possible -- clean filtered water supply-- adequate lighting and safe air flow)",
+     "style": "disc"
+    },
+    {
+     "text": "Kangaroo care room (at least 6 hospital beds), breastfeeding room (for pumping milk);",
+     "style": "disc"
+    },
+    {
+     "text": "Nurse work station for observation and preparation of medications",
+     "style": "disc"
+    },
+    {
+     "text": "Room/ corner for family/ parents’ counselling,",
+     "style": "disc"
+    },
+    {
+     "text": "Areas at the entrance of the unit for hand washing and for change of clothing",
+     "style": "disc"
+    },
+    {
+     "text": "physician office, Nurse office / rest room",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-27"
+  },
+  {
+   "type": "h4",
+   "page": 5,
+   "text": "Staffing:",
+   "id": "1.1-28"
+  },
+  {
+   "type": "ul",
+   "page": 5,
+   "items": [
+    {
+     "text": "Pediatricians plus medical doctor trained in essential neonatal care>",
+     "style": "disc"
+    },
+    {
+     "text": "Qualified neonatal nurses",
+     "style": "disc"
+    },
+    {
+     "text": "Registered nurse/ midwives with a formal training/orientation in neonatal concepts",
+     "style": "disc"
+    },
+    {
+     "text": "Biomedical engineer",
+     "style": "disc"
+    },
+    {
+     "text": "Social worker.",
+     "style": "disc"
+    },
+    {
+     "text": "A clerk for registration and statistical work",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-29"
+  },
+  {
+   "type": "h4",
+   "page": 5,
+   "text": "Material and equipment:",
+   "id": "1.1-30"
+  },
+  {
+   "type": "ul",
+   "page": 5,
+   "items": [
+    {
+     "text": "Self- inflating bags/ T-piece",
+     "style": "disc"
+    },
+    {
+     "text": "Radiant warmers",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen analyzers",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen saturation monitor",
+     "style": "disc"
+    },
+    {
+     "text": "pulse oximeters",
+     "style": "disc"
+    },
+    {
+     "text": "Transcutaneous bilirubinometer",
+     "style": "disc"
+    },
+    {
+     "text": "Phototherapy units",
+     "style": "disc"
+    },
+    {
+     "text": "Non-invasive blood pressure monitors (neonatal cuffs).",
+     "style": "disc"
+    },
+    {
+     "text": "Translucent masks: 1x mask, 1 piece, round, size 1 neonate / infant.",
+     "style": "disc"
+    },
+    {
+     "text": "Translucent airways: 1x size 00 approx.: 40 mm. 1x size 0 approx.: 50 mm",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-31"
+  },
+  {
+   "type": "ul",
+   "page": 6,
+   "items": [
+    {
+     "text": "CPAP machines",
+     "style": "disc"
+    },
+    {
+     "text": "Ventilators",
+     "style": "disc"
+    },
+    {
+     "text": "Laryngoscope blade size 0,1,2 – straight",
+     "style": "disc"
+    },
+    {
+     "text": "Endotracheal Tubes size 2.5, 3. Magill’s forceps",
+     "style": "disc"
+    },
+    {
+     "text": "Suction Catheter- Disposable 12nos.",
+     "style": "disc"
+    },
+    {
+     "text": "Infant feeding tube – 12no. disposable",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen Therapy Unit and preferably an oxygen generator",
+     "style": "disc"
+    },
+    {
+     "text": "Electronic baby weighing scales",
+     "style": "disc"
+    },
+    {
+     "text": "Laboratory services for CBC, CRP, electrolytes, blood sugar, simple hematology and bilirubin check",
+     "style": "disc"
+    },
+    {
+     "text": "Plain X-Ray service and ultrasound over 24 hours plus access to CT and MRI",
+     "style": "disc"
+    },
+    {
+     "text": "Access to an echocardiography service",
+     "style": "disc"
+    },
+    {
+     "text": "Hospitals with newborn units shall constitute a multidisciplinary IPC team that will ensure strict IPC standards in the NBU and conduct regular surveillance for infections through review of lab data and regular swabbing. Health care staff in the childbirth and neonatal areas of the maternity unit should receive training in standard infection control practices at least once every 12months.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-32"
+  },
+  {
+   "type": "h3",
+   "page": 6,
+   "text": "1.1.4 At tertiary care level:",
+   "id": "1.1-33"
+  },
+  {
+   "type": "h4",
+   "page": 6,
+   "text": "Setting:",
+   "id": "1.1-34"
+  },
+  {
+   "type": "p",
+   "page": 6,
+   "text": "This is a unit or department within a hospital for all other specialties, but with separate clean water supply, stable electricity and facility for room-in services In addition to the requirements of the secondary care level the following should be met:",
+   "id": "1.1-35"
+  },
+  {
+   "type": "ul",
+   "page": 6,
+   "items": [
+    {
+     "text": "Bed capacity of >30 full functions incubators with accessories of electronic monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "A full-fledged neonatal surgery and orthopedic department with shared neonatal care",
+     "style": "disc"
+    },
+    {
+     "text": "Access to pediatric nephrology and urology consultation",
+     "style": "disc"
+    },
+    {
+     "text": "Laboratory services covering all hematological parameters, biochemical, endocrine, immunological and blood culture services",
+     "style": "disc"
+    },
+    {
+     "text": "An X-Ray and imaging department capable of invasive techniques",
+     "style": "disc"
+    },
+    {
+     "text": "In-house X-Ray, ultrasound and echocardiography service",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-36"
+  },
+  {
+   "type": "h4",
+   "page": 7,
+   "text": "The clinical area:",
+   "id": "1.1-37"
+  },
+  {
+   "type": "h4",
+   "page": 7,
+   "text": "The intensive care rooms",
+   "id": "1.1-38"
+  },
+  {
+   "type": "ul",
+   "page": 7,
+   "items": [
+    {
+     "text": "Each intensive care space must have a minimum of 12 sqm. In addition, there should be space allocated as a conceptual walkway in the center of the room, so that machines for radiography and ultrasonography can pass to the furthest cots.",
+     "style": "disc"
+    },
+    {
+     "text": "There is a need for a storage space of about 20 to 24 sqm. This recommended surface area applies equally to high dependency and to the special care area",
+     "style": "disc"
+    },
+    {
+     "text": "Handwashing is provided at troughs or sinks at one large trough for every three infants, and ceramic troughs are preferred to minimize noise.",
+     "style": "disc"
+    },
+    {
+     "text": "Elbow-operated or knee-operated taps are considered satisfactory.",
+     "style": "disc"
+    },
+    {
+     "text": "Each intensive care room should have an X-ray viewing box.",
+     "style": "disc"
+    },
+    {
+     "text": "**Storage area” or “Storage facility** is needed both to ward storage and baby’s personal storage and space in the cabinetry should be accommodated readily in each bay.",
+     "style": "disc"
+    },
+    {
+     "text": "Each intensive care space should include 3 oxygen outlets, 3 air outlets, 2 vacuum suction systems, 20-24 electric sockets, a dimmer switch, 4 computer ports and an emergency call-bell. Fibre-optic ports may be included for use in future years.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-39"
+  },
+  {
+   "type": "h4",
+   "page": 7,
+   "text": "The high dependency room:",
+   "id": "1.1-40"
+  },
+  {
+   "type": "p",
+   "page": 7,
+   "text": "The high dependency area is similar to intensive care and should be so arranged to allow intensive care to occur.",
+   "id": "1.1-41"
+  },
+  {
+   "type": "h4",
+   "page": 7,
+   "text": "The special care rooms:",
+   "id": "1.1-42"
+  },
+  {
+   "type": "ul",
+   "page": 7,
+   "items": [
+    {
+     "text": "They are not to be used at any time for intensive care functions.",
+     "style": "disc"
+    },
+    {
+     "text": "There should be 3m between each cot center. Including the central walkways, a special care room requires 9.5 sqm per cot",
+     "style": "disc"
+    },
+    {
+     "text": "There should be one large hand-washing trough for every 3 or 4 infants cared for.",
+     "style": "disc"
+    },
+    {
+     "text": "Staff should give careful thought to storage of all items of care, including the infant’s own clothes. A small wardrobe at each cot-side may be considered ideal.",
+     "style": "disc"
+    },
+    {
+     "text": "There should be facilities for bathing the infant and changing napkins.",
+     "style": "disc"
+    },
+    {
+     "text": "The whole atmosphere should be geared to normality, and encouraging parents to take more and more responsibility for their infant’s care.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-43"
+  },
+  {
+   "type": "h4",
+   "page": 7,
+   "text": "Transitional care",
+   "id": "1.1-44"
+  },
+  {
+   "type": "ul",
+   "page": 7,
+   "items": [
+    {
+     "text": "There is a group of babies who are not well enough to be looked after on regular postnatal wards and yet there are strong advantages in their parents carrying out the bulk of their care. Such infants include babies with hypoglycaemia without a serious pathology, babies of 34- and 35-weeks’ gestation who are establishing breast feeding, and babies who have mild respiratory disease who do not require oxygen supplementation. Phototherapy may safely be given in Transitional Care.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-45"
+  },
+  {
+   "type": "h4",
+   "page": 8,
+   "text": "Resuscitation",
+   "id": "1.1-46"
+  },
+  {
+   "type": "ul",
+   "page": 8,
+   "items": [
+    {
+     "text": "Facilities for neonatal resuscitation should be carefully thought out for each area in which babies are cared for. In intensive care and high dependency areas resuscitation is commonly carried out in the incubator itself, supported with an emergency mobile trolley in each room. In special care areas a designated area for resuscitation containing an open radiant-heated cot or resuscitaire, will suffice",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-47"
+  },
+  {
+   "type": "h4",
+   "page": 8,
+   "text": "Telephones:",
+   "id": "1.1-48"
+  },
+  {
+   "type": "ul",
+   "page": 8,
+   "items": [
+    {
+     "text": "communication contributes to maximizing patient safety",
+     "style": "disc"
+    },
+    {
+     "text": "There should be designated telephones to transmit emergency calls, receive emergency calls, receive inquiries from relatives and friends, and for families to telephone relatives and friends",
+     "style": "disc"
+    },
+    {
+     "text": "It is unacceptable to have ringing telephones at each cot space in the NNU. It is far preferable to have telephones in the reception area.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-49"
+  },
+  {
+   "type": "h4",
+   "page": 8,
+   "text": "Laboratory",
+   "id": "1.1-50"
+  },
+  {
+   "type": "ul",
+   "page": 8,
+   "items": [
+    {
+     "text": "It is standard to be able to test blood gas tensions within the confines of the Neonatal Unit. A major advantage to be able to measure concentrations of electrolytes, sugar, lactate, bilirubin and coagulation.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-51"
+  },
+  {
+   "type": "h4",
+   "page": 8,
+   "text": "Pharmacy",
+   "id": "1.1-52"
+  },
+  {
+   "type": "ul",
+   "page": 8,
+   "items": [
+    {
+     "text": "A central room of 8-10 sq m can be used for preparation of drugs. This is not a substitute for the central pharmacy, which can prepare total parenteral nutrition under the strictest aseptic techniques.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-53"
+  },
+  {
+   "type": "h4",
+   "page": 8,
+   "text": "Administrative work areas",
+   "id": "1.1-54"
+  },
+  {
+   "type": "h4",
+   "page": 8,
+   "text": "Reception",
+   "id": "1.1-55"
+  },
+  {
+   "type": "ul",
+   "page": 8,
+   "items": [
+    {
+     "text": "This is the organizational center of the Unit. Here families are greeted, telephone calls are received, specimens are uplifted, results delivered, and letters are sent and received. An open-plan area of 15 sq m should be close to the geographical center of the Unit.",
+     "style": "disc"
+    },
+    {
+     "text": "It is fitted with three telephones, at least one computer, and must be fitted with adequate drawers and cupboards. There are strong communication advantages in this central reception area being contiguous with the Duty Room (see below).",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-56"
+  },
+  {
+   "type": "h4",
+   "page": 9,
+   "text": "Supporting offices",
+   "id": "1.1-57"
+  },
+  {
+   "type": "ul",
+   "page": 9,
+   "items": [
+    {
+     "text": "Here relatives can have confidential discussions with senior staff. They may be individualized for a Ward Coordinator, the Service Manager and the Attending Consultant. Similarly, it could be allocated to junior medical staff, research fellows, community nurses and nurse education staff.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-58"
+  },
+  {
+   "type": "h4",
+   "page": 9,
+   "text": "Consultant offices:",
+   "id": "1.1-59"
+  },
+  {
+   "type": "ul",
+   "page": 9,
+   "items": [
+    {
+     "text": "Each full-time consultant is entitled to an individual office. This may be placed outside the NNU, but should be close at hand. The consultants’ offices should immediately adjoin each other and that of secretarial staff in order to maximize efficiency and enhance communication.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-60"
+  },
+  {
+   "type": "h4",
+   "page": 9,
+   "text": "Seminar room, meeting room and skills lab",
+   "id": "1.1-61"
+  },
+  {
+   "type": "ul",
+   "page": 9,
+   "items": [
+    {
+     "text": "In small Neonatal Units seminars and meetings may be held in the same room. In large Units two separate rooms are required. The seminar room should be sufficient for an audience of 20 people and therefore should be at least 40 sq m. It should be equipped with white-board, full projection facilities including PowerPoint, a screen, a computer, a large table and stacking chairs.",
+     "style": "disc"
+    },
+    {
+     "text": "The meeting room should be of a similar size, and is also equipped with table, stacking chairs, and projection facilities. A skills lab can be invaluable for learning and practicing simulated procedures. This should be equipped with a resuscitaire, an incubator, a ventilator, a mannequin, a storage surface, and several chairs.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-62"
+  },
+  {
+   "type": "h4",
+   "page": 9,
+   "text": "Doctors’ on-call rooms",
+   "id": "1.1-63"
+  },
+  {
+   "type": "ul",
+   "page": 9,
+   "items": [
+    {
+     "text": "On call rooms should be at least 10 sq m in size and should have a single bed, wash-basin, desk, chair and wardrobe. They should also have ready access to shower and toilet facilities. There should be a telephone in each room. Careful attention should be paid to sound-proofing so that the on-call clinicians are not recurrently disturbed at night by ward telephones and monitoring alarms.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-64"
+  },
+  {
+   "type": "h4",
+   "page": 9,
+   "text": "Staff rest room",
+   "id": "1.1-65"
+  },
+  {
+   "type": "ul",
+   "page": 9,
+   "items": [
+    {
+     "text": "Both nursing and medical staff are compelled today to take statutory rest periods. It is essential that a rest room is available in the Neonatal Unit. In addition there should be the opportunity for Neonatal Unit staff to take meal-breaks away from the Unit in the hospital canteen.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-66"
+  },
+  {
+   "type": "h4",
+   "page": 10,
+   "text": "Changing facilities",
+   "id": "1.1-67"
+  },
+  {
+   "type": "ul",
+   "page": 10,
+   "items": [
+    {
+     "text": "These do not require to be within the confines of the NNU, but should be nearby. They may be facilities which are shared with other disciplines in the hospital.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-68"
+  },
+  {
+   "type": "h4",
+   "page": 10,
+   "text": "Equipment store",
+   "id": "1.1-69"
+  },
+  {
+   "type": "ul",
+   "page": 10,
+   "items": [
+    {
+     "text": "If all incubators, ventilators, monitors and phototherapy machines are to be cleaned “in house” then this should be very carefully addressed. A large Neonatal Unit should have a store room of 300 sq m to house all the equipment which is required to provide care for a tertiary referral center. The room should be equipped with extensive shelving. It is particularly important to provide at least 20 electric sockets, because it is here that battery-operated equipment will be charged in readiness for neonatal transports.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-70"
+  },
+  {
+   "type": "h4",
+   "page": 10,
+   "text": "Transport incubator store",
+   "id": "1.1-71"
+  },
+  {
+   "type": "ul",
+   "page": 10,
+   "items": [
+    {
+     "text": "Transport incubators are bulky and should not be stored in public corridors. There should be a designated area for storing them within the Equipment Store.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-72"
+  },
+  {
+   "type": "h4",
+   "page": 10,
+   "text": "Pneumatic tube system",
+   "id": "1.1-73"
+  },
+  {
+   "type": "ul",
+   "page": 10,
+   "items": [
+    {
+     "text": "Careful thought should be put into how specimens can be transferred urgently to central laboratories in the Hospital. If a pneumatic tube system is chosen, it should be easily accessible, robust and reliable. The outlet might be best positioned at the central station next to the Unit Office. Readily available personnel can then identify problems if the system were to fail to send an urgent specimen.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-74"
+  },
+  {
+   "type": "h4",
+   "page": 10,
+   "text": "Stationery",
+   "id": "1.1-75"
+  },
+  {
+   "type": "ul",
+   "page": 10,
+   "items": [
+    {
+     "text": "There should therefore be a room of 12 sqm with extensive shelving for storage of all the paper sheets and forms necessary for the efficient running of the NNU.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-76"
+  },
+  {
+   "type": "h4",
+   "page": 10,
+   "text": "Milk kitchen",
+   "id": "1.1-77"
+  },
+  {
+   "type": "ul",
+   "page": 10,
+   "items": [
+    {
+     "text": "The milk kitchen is used for refrigeration and freezing of expressed breast milk. Parents and staff should have ready access to this area. Where NNUs strongly encourage mothers to express breast milk, four refrigerators and two large freezers are essential.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-78"
+  },
+  {
+   "type": "h4",
+   "page": 10,
+   "text": "Milk expression",
+   "id": "1.1-79"
+  },
+  {
+   "type": "ul",
+   "page": 10,
+   "items": [
+    {
+     "text": "A pleasantly furnished room of at least 8 sq m is required to encourage mothers to express breast milk for infants who are nasogastrically fed.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-80"
+  },
+  {
+   "type": "h4",
+   "page": 11,
+   "text": "Clean utility",
+   "id": "1.1-81"
+  },
+  {
+   "type": "ul",
+   "page": 11,
+   "items": [
+    {
+     "text": "The design should ensure that clean materials should not pass through the dirty utility area. In this room there are stored clean items such as sterile water, crystalloids and disposable paper towels. This room should be at least 20 sqm.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-82"
+  },
+  {
+   "type": "h4",
+   "page": 11,
+   "text": "Dirty utility",
+   "id": "1.1-83"
+  },
+  {
+   "type": "ul",
+   "page": 11,
+   "items": [
+    {
+     "text": "This room is for cleaning items which are already soiled, such as cots, incubators, humidifiers and basins. Once materials have been cleaned they should be transferred directly to the equipment store. This room should be at least 20 sqm. It must contain a trough with full hand-washing facilities. This room should have negative air pressure enabling air to be exhausted completely to the outside. It is essential that there is a one-way system of passage, so that clean equipment is removed via an exit separate from the entrance for dirty equipment.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-84"
+  },
+  {
+   "type": "h4",
+   "page": 11,
+   "text": "Disposal store",
+   "id": "1.1-85"
+  },
+  {
+   "type": "ul",
+   "page": 11,
+   "items": [
+    {
+     "text": "In this area are stored syringes, needles, ventilator circuits, humidifier taps, catheters, intravenous lines and suction tubes. This room should be at least 20 sqm.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-86"
+  },
+  {
+   "type": "h4",
+   "page": 11,
+   "text": "Waste disposal",
+   "id": "1.1-87"
+  },
+  {
+   "type": "ul",
+   "page": 11,
+   "items": [
+    {
+     "text": "Near the NNU exit should be a waste disposal room. This may be 10 sqm in size and with a door wide enough to accommodate hospital skips/rubbish trolleys.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-88"
+  },
+  {
+   "type": "h4",
+   "page": 11,
+   "text": "Cleaner’s room",
+   "id": "1.1-89"
+  },
+  {
+   "type": "ul",
+   "page": 11,
+   "items": [
+    {
+     "text": "Each NNU must have a room where domestic staff can store cleaning equipment, including mops, buckets, floor-polisher and vacuum cleaners. A room of 10 sqm is suitable, and it must have at least one sink and a waste disposal unit.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-90"
+  },
+  {
+   "type": "h4",
+   "page": 11,
+   "text": "Laundry/clothing",
+   "id": "1.1-91"
+  },
+  {
+   "type": "ul",
+   "page": 11,
+   "items": [
+    {
+     "text": "The NNU will find it convenient to clean all dirty clothes, sheets, towels and blankets, including parents bedding from the parents’ bedrooms and transitional care. Drying facilities are also contained in this room. This room should be at least 20 sqm.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-92"
+  },
+  {
+   "type": "h4",
+   "page": 11,
+   "text": "Toilets",
+   "id": "1.1-93"
+  },
+  {
+   "type": "ul",
+   "page": 11,
+   "items": [
+    {
+     "text": "It is important to plan the number and position of water closets in the Neonatal Unit. Parents’ bedrooms, Transitional Care, medical on-call rooms, and the area dedicated to counselling (Parents’ Quiet Rooms) should all have separate toilet facilities.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-94"
+  },
+  {
+   "type": "ul",
+   "page": 12,
+   "items": [
+    {
+     "text": "In a large Neonatal Unit there should be at least 3 further toilets for staff and the general public. Standard toilet facilities.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-95"
+  },
+  {
+   "type": "h4",
+   "page": 12,
+   "text": "Controlling the environment:",
+   "id": "1.1-96"
+  },
+  {
+   "type": "p",
+   "page": 12,
+   "text": "Mainly through controlling sound, light, and temperature in the clinical area:",
+   "id": "1.1-97"
+  },
+  {
+   "type": "ul",
+   "page": 12,
+   "items": [
+    {
+     "text": "These measures lead to an appropriate sensory experience, resulting in Improved physiological stability, Improved sleep patterns, improved feeding and improved neuro-developmental outcomes.",
+     "style": "disc"
+    },
+    {
+     "text": "Controlling the environment could be achieved by excluding unnecessary stimulation to the newborn. Examples are like:",
+     "style": "disc"
+    },
+    {
+     "text": "Acceptable noise levels should be maintained at 55 to 60 dB and the ambient light levels from 10 to 600 lux. Ambient temperature should be 22° to 26° C and relative humidity should be 30% to 60%.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoidance of personnel tapping on the incubator walls or using the top of the incubator as a shelf.",
+     "style": "disc"
+    },
+    {
+     "text": "Use low conversational tones, round away from the bedside, place pagers on vibrate mode.",
+     "style": "disc"
+    },
+    {
+     "text": "Promote at least one ‘rest time’ or ‘napping time’ per day. Lower light and noise levels and suspend all routine procedures/ward rounds. Leave babies undisturbed to facilitate sleep. Encourage parents to view this as a quiet time to spend with baby.",
+     "style": "disc"
+    },
+    {
+     "text": "Reduce illumination and adjust it to infant areas by the use of thick, quilted covers that have dark material on the side facing the incubator.",
+     "style": "disc"
+    },
+    {
+     "text": "Cycled lighting may be beneficial for preterm infants leading to greater weight gain, earlier oral feeding, and more regulated patterns of rest/activity after discharge.",
+     "style": "disc"
+    },
+    {
+     "text": "During procedures, the infant’s eyes should be protected from direct light using blanket tents or other methods that do not require tactile input.",
+     "style": "disc"
+    },
+    {
+     "text": "Daylight is preferable to artificial lighting, but Protect babies from direct sunlight",
+     "style": "disc"
+    },
+    {
+     "text": "Protect babies from bright light for a minimum of 18 hr following ROP screening.",
+     "style": "disc"
+    },
+    {
+     "text": "This department is part of a big setting for laboratory, imaging and life support services. Also, the surveillance and records system is for all the hospital.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-98"
+  },
+  {
+   "type": "h4",
+   "page": 12,
+   "text": "Staffing:",
+   "id": "1.1-99"
+  },
+  {
+   "type": "ul",
+   "page": 12,
+   "items": [
+    {
+     "text": "2 consultant Pediatricians/neonatologists",
+     "style": "disc"
+    },
+    {
+     "text": "4 specialist pediatrician/ neonatologists",
+     "style": "disc"
+    },
+    {
+     "text": "4 general practitioners (GP) trained in essential neonatal care",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-100"
+  },
+  {
+   "type": "ul",
+   "page": 13,
+   "items": [
+    {
+     "text": "8 Qualified neonatal nurses",
+     "style": "disc"
+    },
+    {
+     "text": "12 Registered nurse/ midwives with a formal training/ orientation in neonatal concepts",
+     "style": "disc"
+    },
+    {
+     "text": "8 qualified nurses experienced in neonatal care",
+     "style": "disc"
+    },
+    {
+     "text": "8-12 neonatal nurse under training",
+     "style": "disc"
+    },
+    {
+     "text": "2 Social workers.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-101"
+  },
+  {
+   "type": "h4",
+   "page": 13,
+   "text": "Ratios:",
+   "id": "1.1-102"
+  },
+  {
+   "type": "ul",
+   "page": 13,
+   "items": [
+    {
+     "text": "The neonatal unit should have a 24/7 coverage of a pediatrician",
+     "style": "disc"
+    },
+    {
+     "text": "Nurse to baby ratio should be 1:1 for unstable ventilated baby;",
+     "style": "disc"
+    },
+    {
+     "text": "1:2 for babies stable ventilated and CPAP or (very sick babies requiring intensive monitoring, asphyxiated babies with uncontrolled seizures on phenobarbital, babies with unstable respiratory status, neonatal sepsis)",
+     "style": "disc"
+    },
+    {
+     "text": "1:4 for nasogastric-fed babies",
+     "style": "disc"
+    },
+    {
+     "text": "1: 6 in Kangaroo care unit",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-103"
+  },
+  {
+   "type": "h4",
+   "page": 13,
+   "text": "Material and equipment:",
+   "id": "1.1-104"
+  },
+  {
+   "type": "h4",
+   "page": 13,
+   "text": "Maternity ward and operating theatre:",
+   "id": "1.1-105"
+  },
+  {
+   "type": "ul",
+   "page": 13,
+   "items": [
+    {
+     "text": "One overhead radiant warmer with working temperature skin probe in every delivery room",
+     "style": "disc"
+    },
+    {
+     "text": "2 Bag-valve-mask ventilation, Ambu bags with 250 to 500 ml volume and masks size 0 and 1 on every radiant warmer",
+     "style": "disc"
+    },
+    {
+     "text": "Airway cannula size 0, 1",
+     "style": "disc"
+    },
+    {
+     "text": "Electric suction machine + Manual suction machine",
+     "style": "disc"
+    },
+    {
+     "text": "Suction catheters size 6-8 and",
+     "style": "disc"
+    },
+    {
+     "text": "2 Clear bulb suction or Penguin suction on each radiant warmer",
+     "style": "disc"
+    },
+    {
+     "text": "Working Wall clock",
+     "style": "disc"
+    },
+    {
+     "text": "1 Oxygen concentrator or wall Oxygen source in every delivery room",
+     "style": "disc"
+    },
+    {
+     "text": "Laryngoscope with size 0 and 1 straight",
+     "style": "disc"
+    },
+    {
+     "text": "Endotracheal tube size 2.5, 3 and 3.5 •Magill forceps.",
+     "style": "disc"
+    },
+    {
+     "text": "Precision scale",
+     "style": "disc"
+    },
+    {
+     "text": "One Infant stadiometer and measuring tape in every delivery room",
+     "style": "disc"
+    },
+    {
+     "text": "One Glucometer and glucose strips",
+     "style": "disc"
+    },
+    {
+     "text": "One Pulse oximeters in every delivery room",
+     "style": "disc"
+    },
+    {
+     "text": "Infant identifier stickers in adequate number",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-106"
+  },
+  {
+   "type": "ul",
+   "page": 14,
+   "items": [
+    {
+     "text": "Plastic bag for a preterm baby",
+     "style": "disc"
+    },
+    {
+     "text": "Gloves (sterile and non-sterile",
+     "style": "disc"
+    },
+    {
+     "text": "Solution to disinfect material: Bleach (chlorine solution)",
+     "style": "disc"
+    },
+    {
+     "text": "Towels or clean pieces of cloth and Measuring tape",
+     "style": "disc"
+    },
+    {
+     "text": "Digital thermometer (electronic)",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal-sized stethoscopes on each radiant warmer",
+     "style": "disc"
+    },
+    {
+     "text": "Transport incubator",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-107"
+  },
+  {
+   "type": "h4",
+   "page": 14,
+   "text": "In the Intensive neonatal unit",
+   "id": "1.1-108"
+  },
+  {
+   "type": "ul",
+   "page": 14,
+   "items": [
+    {
+     "text": "8 Overhead radiant warmer with working skin probe for temperature",
+     "style": "disc"
+    },
+    {
+     "text": "6-10 incubators",
+     "style": "disc"
+    },
+    {
+     "text": "10 Cots/ bassinets adequate for temperature control",
+     "style": "disc"
+    },
+    {
+     "text": "Bag Valve Mask (BVM) ventilation, Ambu bags with one of 250 and another with a 500 mL volume and masks size 0 and 1 on each radiant warmer and incubator",
+     "style": "disc"
+    },
+    {
+     "text": "Source of oxygen, O2 masks (size 0, 1, 2), nasal cannula preterm and infant or Oxygen hood.",
+     "style": "disc"
+    },
+    {
+     "text": "Air-oxygen blender, flow meters, Oxygen humidifier and Sterile water for humidifier",
+     "style": "disc"
+    },
+    {
+     "text": "1 ABG machine",
+     "style": "disc"
+    },
+    {
+     "text": "4 ventilators",
+     "style": "disc"
+    },
+    {
+     "text": "8 Bubble CPAP machines with their accessories",
+     "style": "disc"
+    },
+    {
+     "text": "Intubation kits with all ETT (from the lowest Diameter possible #2.5)",
+     "style": "disc"
+    },
+    {
+     "text": "Clear, washable suction device for each baby",
+     "style": "disc"
+    },
+    {
+     "text": "1 electric suction machine",
+     "style": "disc"
+    },
+    {
+     "text": "Aspiration cath.",
+     "style": "disc"
+    },
+    {
+     "text": "Infant cardiac monitors including oxygen saturation monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "Stethoscopes on each incubator and radiant warmer, Infusion pumps + accessories",
+     "style": "disc"
+    },
+    {
+     "text": "Syringe pumps + accessories ▪Intravenous catheters size 22, 24, 26 (for peripheral and scalp placement)",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical catheters size 3.5F and 5F and sterile associated kit; 3-way stopcocks▪1 ml, 2ml, 5 ml, 10ml, 20 ml, 60ml syringes",
+     "style": "disc"
+    },
+    {
+     "text": "Flow regulators for administration of IV solutions + Venoscope transilluminators: vein finder",
+     "style": "disc"
+    },
+    {
+     "text": "Glucometers and glucose strips for each room (incubator, infectious and KMC)",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-109"
+  },
+  {
+   "type": "ul",
+   "page": 15,
+   "items": [
+    {
+     "text": "Chest tube #10-12; chest tube injection tube, and sterile insertion and tube collection system",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical venous lines, size 2.5 and 5; sterile insertion kit, 3-way stopcock",
+     "style": "disc"
+    },
+    {
+     "text": "8 Phototherapy lamps + Phototherapy eyepatches + Bilirubinometers",
+     "style": "disc"
+    },
+    {
+     "text": "Foley catheters size 6 and sterile urine bag",
+     "style": "disc"
+    },
+    {
+     "text": "Measuring tape at each incubator and radiant warmer",
+     "style": "disc"
+    },
+    {
+     "text": "Digital thermometer at each incubator and radiant warmer",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-110"
+  },
+  {
+   "type": "h4",
+   "page": 15,
+   "text": "Access to:",
+   "id": "1.1-111"
+  },
+  {
+   "type": "ul",
+   "page": 15,
+   "items": [
+    {
+     "text": "Radiology equipment: portable X-ray, mobile ultrasound machine for trans-fontanelle ultrasound and other organs",
+     "style": "disc"
+    },
+    {
+     "text": "A lab equipped with an ABG machine for frequent blood gas analyses using micro methods. Micro methods for all neonatal lab draws",
+     "style": "disc"
+    },
+    {
+     "text": "Laboratory: Hematology, biochemistry bacteriology, CRP quantitative using micro methods to avoid iatrogenic anemia",
+     "style": "disc"
+    },
+    {
+     "text": "Blood components for transfusion: PRBC, Platelets, FFP, etc.…",
+     "style": "disc"
+    },
+    {
+     "text": "2 blood warmers",
+     "style": "disc"
+    },
+    {
+     "text": "Adhesive tape in good quality",
+     "style": "disc"
+    },
+    {
+     "text": "Sterile swabs/ gauzes",
+     "style": "disc"
+    },
+    {
+     "text": "Sterile water for humidifier",
+     "style": "disc"
+    },
+    {
+     "text": "Screening for ROP service",
+     "style": "disc"
+    },
+    {
+     "text": "2 transportable incubators",
+     "style": "disc"
+    },
+    {
+     "text": "Wound dressing material package",
+     "style": "disc"
+    },
+    {
+     "text": "Emergency Trolley with emergency drugs",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-112"
+  },
+  {
+   "type": "h4",
+   "page": 15,
+   "text": "For mothers:",
+   "id": "1.1-113"
+  },
+  {
+   "type": "ul",
+   "page": 15,
+   "items": [
+    {
+     "text": "Breastmilk pumps, Special pillows to support breastfeeding, Refrigerators, Hot water dispenser, Special beds and chairs for KMC, Gown",
+     "style": "disc"
+    },
+    {
+     "text": "Clean drinking water, Blankets and sheets",
+     "style": "disc"
+    },
+    {
+     "text": "Television (for the education of mothers)",
+     "style": "disc"
+    },
+    {
+     "text": "Air conditioning and temperature control",
+     "style": "disc"
+    },
+    {
+     "text": "Equipped ambulance",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-114"
+  },
+  {
+   "type": "h4",
+   "page": 16,
+   "text": "Furniture:",
+   "id": "1.1-115"
+  },
+  {
+   "type": "ul",
+   "page": 16,
+   "items": [
+    {
+     "text": "Trolley, plate, kidney dishes, Metal wall closet with 2 doors, Desk, Visitor’s chairs for each bedside, Armchair, Metal binders, filing cabinet, Office tables, bed near neonate or near neonatal unit for family",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-116"
+  },
+  {
+   "type": "h4",
+   "page": 16,
+   "text": "Medications",
+   "id": "1.1-117"
+  },
+  {
+   "type": "ul",
+   "page": 16,
+   "items": [
+    {
+     "text": "Routine Drugs: Vitamin K, Tetracycline1% eye ointment Dextrose 10%,",
+     "style": "disc"
+    },
+    {
+     "text": "Supplemental drugs: Vitamin D, Iron, folic acid, multivitamins, Fortifiers for breast milk",
+     "style": "disc"
+    },
+    {
+     "text": "Ampicillin injection",
+     "style": "disc"
+    },
+    {
+     "text": "Penicillin G injection",
+     "style": "disc"
+    },
+    {
+     "text": "Ceftriaxone injection",
+     "style": "disc"
+    },
+    {
+     "text": "Cefotaxime injection",
+     "style": "disc"
+    },
+    {
+     "text": "Gentamicin injection",
+     "style": "disc"
+    },
+    {
+     "text": "Cloxacillin injection",
+     "style": "disc"
+    },
+    {
+     "text": "Ciprofloxacin injection",
+     "style": "disc"
+    },
+    {
+     "text": "Metronidazole injection",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-118"
+  },
+  {
+   "type": "h4",
+   "page": 16,
+   "text": "Other medications",
+   "id": "1.1-119"
+  },
+  {
+   "type": "ul",
+   "page": 16,
+   "items": [
+    {
+     "text": "Adrenaline (Epinephrine) injection",
+     "style": "disc"
+    },
+    {
+     "text": "Surfactant",
+     "style": "disc"
+    },
+    {
+     "text": "Phenobarbital injection",
+     "style": "disc"
+    },
+    {
+     "text": "Phenytoin injection",
+     "style": "disc"
+    },
+    {
+     "text": "Naloxone injection",
+     "style": "disc"
+    },
+    {
+     "text": "Midazolam injection",
+     "style": "disc"
+    },
+    {
+     "text": "Fentanyl injection",
+     "style": "disc"
+    },
+    {
+     "text": "Morphine injection",
+     "style": "disc"
+    },
+    {
+     "text": "Antipyretics-analgesics : IV, Oral and suppository Paracetamol (acetaminophen)",
+     "style": "disc"
+    },
+    {
+     "text": "Ciprofloxacin eye drops",
+     "style": "disc"
+    },
+    {
+     "text": "Ibuprofen syrup (for PDA)",
+     "style": "disc"
+    },
+    {
+     "text": "Methylxanthine drug therapy : Caffeine syrup, Aminophylline injection",
+     "style": "disc"
+    },
+    {
+     "text": "IV fluids: 10% Dextrose, 5% Dextrose, 50% Dextrose for mixing fluids (D10% ¼ RL), Normal saline and Lactated Ringer’s solution.",
+     "style": "disc"
+    }
+   ],
+   "id": "1.1-120"
+  },
+  {
+   "type": "chart",
+   "page": 17,
+   "chart": "levels-of-care",
+   "id": "1.1-121"
+  },
+  {
+   "type": "h4",
+   "page": 18,
+   "text": "Further reading:",
+   "id": "1.1-122"
+  },
+  {
+   "type": "ul",
+   "page": 18,
+   "items": [
+    {
+     "text": "Ian Laing,Tony Ducker,Alison Leaf ,Penny Newmarch. Designing a Neonatal Unit. Report for the British Association of Perinatal Medicine May 2004",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Michale, C. J., Southgate M, Taylor S, Cox T, Finch, C (2007). The Neonatal Survival Guide",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Recommended standards for newborn ICU design. Opinions of the Fifth Consensus Committee. Perinat 2003;23:S3-24",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "Maternity Department Health Building Note/Scottish Hospital Planning Note 21.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "London MSO. Pp3.183-3.225",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "Basler DS. Principles of building a perinatal center. In: Clinics in Perinatology. Innovative planning of perinatal centers. Ed Brans YW. Pp9-30. Feb 1983. WB Saunders",
+     "style": "num",
+     "num": "6."
+    },
+    {
+     "text": "Neonatal Care Protocol for Hospital Physicians, March 2010, Egypt",
+     "style": "num",
+     "num": "7."
+    },
+    {
+     "text": "Trevor Duke (2014) CPAP: a guide for clinicians in developing countries, Paediatrics and International Child Health, 34:1, 3-11, DOI:10.1179/2046905513Y.0000000102",
+     "style": "num",
+     "num": "8."
+    },
+    {
+     "text": "Weiner GM, Zaichkin J, Kattwinkel J (eds): Textbook of Neonatal Resuscitation, ed 7. Elk Grove Village, American Academy of Pediatrics, 2016.",
+     "style": "num",
+     "num": "9."
+    },
+    {
+     "text": "WHO - UNICEF technical specifications and guidance for oxygen therapy devices 2019",
+     "style": "num",
+     "num": "10."
+    },
+    {
+     "text": "Survive and thrive: transforming care for every small and sick newborn. Geneva: World Health Organization; 2019. Licence: CC BY-NC-SA 3.0 IGO.",
+     "style": "num",
+     "num": "11."
+    }
+   ],
+   "id": "1.1-123"
+  }
+ ],
+ "charts": [
+  {
+   "id": "levels-of-care",
+   "section": "1.1",
+   "page": 17,
+   "kind": "tiers",
+   "title": "Standard Interventions According to Level of Care",
+   "columns": [
+    "LEVEL",
+    "STANDARDS OF CARE & EVIDENCE-BASED INTERVENTIONS"
+   ],
+   "rows": [
+    {
+     "color": "red",
+     "level": [
+      "Tertiary",
+      "Level 3"
+     ],
+     "sub": "Intensive Newborn Care",
+     "heading": "Intensive Newborn Care — Evidence-Based Interventions",
+     "items": [
+      "Advanced feeding support (e.g. Parenteral Nutrition)",
+      "Mechanical / Assisted Ventilation including intubation",
+      "Surfactant treatment",
+      "Screening and treatment for Retinopathy of Prematurity",
+      "Investigation and management of birth defects",
+      "Paediatric surgery",
+      "Genetic services"
+     ]
+    },
+    {
+     "color": "orange",
+     "level": [
+      "Secondary",
+      "Level 2"
+     ],
+     "sub": "Special Newborn Care",
+     "heading": "Special Newborn Care — Evidence-Based Interventions",
+     "items": [
+      "Thermal care",
+      "Kangaroo Mother Care",
+      "Comfort and pain management",
+      "Assisted feeding for optimal nutrition (cup feeding and nasogastric feeding)",
+      "Safe administration of oxygen",
+      "Prevention of apnoea",
+      "Detection and management of neonatal infection",
+      "Detection and management of hypoglycaemia",
+      "Detection and management of jaundice",
+      "Detection and management of anaemia",
+      "Detection and management of neonatal encephalopathy",
+      "Detection and management of seizures",
+      "Safe administration of intravenous fluids",
+      "Detection and referral management of birth defects",
+      "Continuous Positive Airway Pressure (CPAP)",
+      "Exchange transfusion",
+      "Detection and management of Necrotising Enterocolitis (NEC)",
+      "Specialised follow-up of infants at high risk (including preterm infants)"
+     ]
+    },
+    {
+     "color": "green",
+     "level": [
+      "Primary",
+      "Level 1"
+     ],
+     "sub": "Essential Newborn Care",
+     "heading": "Essential Newborn Care — Evidence-Based Interventions",
+     "items": [
+      "Immediate newborn care: thorough drying, skin-to-skin contact, delayed cord clamping, hygienic cord care",
+      "Neonatal resuscitation (for those who need it)",
+      "Early initiation and support for exclusive breastfeeding",
+      "Routine care: Vitamin K, eye care, vaccinations, weighing and clinical examination",
+      "Prevention of mother-to-child transmission of HIV",
+      "Assessment, management and referral of bacterial infections",
+      "Assessment, management and referral of jaundice",
+      "Assessment, management and referral of diarrhoea",
+      "Assessment, management and referral of feeding problems",
+      "Assessment, management and referral of birth defects and other problems",
+      "Pre-discharge advice on mother and baby care and follow-up"
+     ]
+    }
+   ],
+   "source": "Source: Sudan National Neonatal Guideline"
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

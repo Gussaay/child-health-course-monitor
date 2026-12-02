@@ -1,0 +1,903 @@
+{
+ "id": "4.3",
+ "title": "4.3 Management of Breast Milk in the Neonatal Units",
+ "pages": [
+  217,
+  224
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 217,
+   "text": "4.3 Management of Breast Milk in the Neonatal Units",
+   "id": "4.3-1"
+  },
+  {
+   "type": "h3",
+   "page": 217,
+   "text": "4.3.1 Primary Source: Mother’s Own Milk (EBM)",
+   "id": "4.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 217,
+   "items": [
+    {
+     "text": "Encourage early initiation of breastfeeding within the first hour of birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide lactation support to help mothers express milk if the baby cannot feed directly.",
+     "style": "disc"
+    },
+    {
+     "text": "Use hygienic collection, labeling, and storage as described in the general protocol.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 217,
+   "text": "4.3.2 Wet Nurse Feeding (When Mother’s Milk is Unavailable)",
+   "id": "4.3-4"
+  },
+  {
+   "type": "ul",
+   "page": 217,
+   "items": [
+    {
+     "text": "Identify a healthy, consenting wet nurse.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure medical screening for infectious diseases (HIV, hepatitis B/C, syphilis, TB).",
+     "style": "disc"
+    },
+    {
+     "text": "Document consent of both families.",
+     "style": "disc"
+    },
+    {
+     "text": "Assign the wet nurse as a temporary or supplementary milk source under medical supervision.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain religious and cultural sensitivity (milk kinship should be clearly recorded).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-5"
+  },
+  {
+   "type": "h3",
+   "page": 217,
+   "text": "4.3.3 No Donor Human Milk Banks",
+   "id": "4.3-6"
+  },
+  {
+   "type": "ul",
+   "page": 217,
+   "items": [
+    {
+     "text": "Donor/pasteurized milk from banks is not used in Sudanese practice.",
+     "style": "disc"
+    },
+    {
+     "text": "Formula may be used only if both mother’s milk and wet nurse milk are unavailable, and under physician approval.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-7"
+  },
+  {
+   "type": "h3",
+   "page": 217,
+   "text": "4.3.4 Storage and Handling of Expressed Breast Milk (EBM)",
+   "id": "4.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 217,
+   "items": [
+    {
+     "text": "Fresh EBM at 2–4°C: safe for 48 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Frozen EBM at −20°C: safe up to 3 months.",
+     "style": "disc"
+    },
+    {
+     "text": "Warm gently, never microwave, and discard leftovers after 1 hour.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-9"
+  },
+  {
+   "type": "h3",
+   "page": 217,
+   "text": "4.3.5 Feeding Methods",
+   "id": "4.3-10"
+  },
+  {
+   "type": "ul",
+   "page": 217,
+   "items": [
+    {
+     "text": "Prefer direct breastfeeding.",
+     "style": "disc"
+    },
+    {
+     "text": "If not possible, use cup, syringe, spoon, or NG tube feeds.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid bottle use when possible to reduce infection risk.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-11"
+  },
+  {
+   "type": "h3",
+   "page": 217,
+   "text": "4.3.6 Parent Education",
+   "id": "4.3-12"
+  },
+  {
+   "type": "ul",
+   "page": 217,
+   "items": [
+    {
+     "text": "Teach mothers safe expression, storage, and handling at home",
+     "style": "disc"
+    },
+    {
+     "text": "Provide clear advice on the role of wet nursing in Islam, including milk kinship rules.",
+     "style": "disc"
+    },
+    {
+     "text": "Explain safe alternatives if milk is not available.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-13"
+  },
+  {
+   "type": "h3",
+   "page": 218,
+   "text": "4.3.7 Management When Mother Reports Insufficient Breast Milk",
+   "id": "4.3-14"
+  },
+  {
+   "type": "h4",
+   "page": 218,
+   "text": "Step 1 – Counselling on Breastfeeding Technique",
+   "id": "4.3-15"
+  },
+  {
+   "type": "ul",
+   "page": 218,
+   "items": [
+    {
+     "text": "Assess and correct attachment and positioning.",
+     "style": "disc"
+    },
+    {
+     "text": "Encourage frequent breastfeeding (8–12 times daily, including night feeds).",
+     "style": "disc"
+    },
+    {
+     "text": "Implement skin-to-skin contact to stimulate milk production.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure mother receives nutrient-rich food and enough fluid intake per day, especially in very hot climates.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassure the mother, explaining that perception of 'not enough milk' is common.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-16"
+  },
+  {
+   "type": "h4",
+   "page": 218,
+   "text": "Step 2 – Expressed Breast Milk (EBM)",
+   "id": "4.3-17"
+  },
+  {
+   "type": "ul",
+   "page": 218,
+   "items": [
+    {
+     "text": "Teach and support hand expression or pump use.",
+     "style": "disc"
+    },
+    {
+     "text": "Encourage the mother to massage and stroke her breasts and support hand expression to stimulate the milk ejection reflex",
+     "style": "disc"
+    },
+    {
+     "text": "Collect and store EBM according to hygiene and storage rules.",
+     "style": "disc"
+    },
+    {
+     "text": "Offer EBM by cup, spoon, syringe, or NG tube if the infant cannot breastfeed directly.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-18"
+  },
+  {
+   "type": "h4",
+   "page": 218,
+   "text": "Step 3 – Wet Nurse Feeding",
+   "id": "4.3-19"
+  },
+  {
+   "type": "ul",
+   "page": 218,
+   "items": [
+    {
+     "text": "If mother’s milk is still insufficient, identify a healthy consenting wet nurse.",
+     "style": "disc"
+    },
+    {
+     "text": "Conduct medical screening for safety and to exclude any infectious diseases (HIV, hepatitis B/C, syphilis, TB) in the wet nurse.",
+     "style": "disc"
+    },
+    {
+     "text": "Document consent of both families.",
+     "style": "disc"
+    },
+    {
+     "text": "Clearly record milk kinship according to Islamic rules.",
+     "style": "disc"
+    },
+    {
+     "text": "Note: Donor human milk banks are not accepted in Sudanese culture.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-20"
+  },
+  {
+   "type": "h4",
+   "page": 218,
+   "text": "Step 4 – Alternative Milk (Breast Milk Substitute, BMS)",
+   "id": "4.3-21"
+  },
+  {
+   "type": "p",
+   "page": 218,
+   "text": "Use only if Steps 1–3 are unavailable or unsuccessful. Physician approval is mandatory. The substitute should meet **AFAST** criteria:",
+   "id": "4.3-22"
+  },
+  {
+   "type": "ul",
+   "page": 218,
+   "items": [
+    {
+     "text": "**A**ffordable – families must be able to purchase without financial hardship.",
+     "style": "disc"
+    },
+    {
+     "text": "**F**easible – preparation and feeding should be realistic for the caregiver (water access, utensils, time).",
+     "style": "disc"
+    },
+    {
+     "text": "**A**ttainable – the product must be available locally without frequent shortages.",
+     "style": "disc"
+    },
+    {
+     "text": "**S**afe – prepared under strict hygiene with safe water, correct dilution, and proper storage.",
+     "style": "disc"
+    },
+    {
+     "text": "**T**olerable – infant must be able to digest and accept it without complications (diarrhea, allergy, intolerance).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-23"
+  },
+  {
+   "type": "chart",
+   "page": 219,
+   "chart": "fig-219-1",
+   "id": "4.3-24"
+  },
+  {
+   "type": "ul",
+   "page": 220,
+   "items": [
+    {
+     "text": "Parent Education:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Teach safe preparation and cup feeding only (no bottles).",
+       "style": "disc"
+      },
+      {
+       "text": "Demonstrate correct dilution and explain risks of over-dilution or contamination.",
+       "style": "disc"
+      },
+      {
+       "text": "Emphasize that substitutes are temporary and breastfeeding support should continue in parallel.",
+       "style": "disc"
+      },
+      {
+       "text": "Use formula only if none of the above are available or feasible.",
+       "style": "disc"
+      },
+      {
+       "text": "Require physician approval.",
+       "style": "disc"
+      },
+      {
+       "text": "Prepare under strict hygiene, with correct dilution.",
+       "style": "disc"
+      },
+      {
+       "text": "Educate parents about safe preparation and feeding at home.",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "4.3-25"
+  },
+  {
+   "type": "h3",
+   "page": 220,
+   "text": "4.3.8 Breast milk expression, storage and feeding",
+   "id": "4.3-26"
+  },
+  {
+   "type": "ul",
+   "page": 220,
+   "items": [
+    {
+     "text": "Hand expression is a critical breastfeeding skill that enables mothers to manually express colostrum or milk without relying on pumps. It is universally recommended because it provides immediate access to milk, is completely free, requires no electricity, and can be performed easily anywhere.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-27"
+  },
+  {
+   "type": "h3",
+   "page": 220,
+   "text": "4.3.9 Technique for the Manual Expression of Breast Milk",
+   "id": "4.3-28"
+  },
+  {
+   "type": "p",
+   "page": 220,
+   "text": "Healthcare providers should be familiar with the technique of manual breast milk expression. There are many manuals available that detail this technique.",
+   "id": "4.3-29"
+  },
+  {
+   "type": "h4",
+   "page": 220,
+   "text": "Key points",
+   "id": "4.3-30"
+  },
+  {
+   "type": "ul",
+   "page": 220,
+   "items": [
+    {
+     "text": "Fingers placed behind the nipple, not on it.",
+     "style": "disc"
+    },
+    {
+     "text": "“C-shape” hand position.",
+     "style": "disc"
+    },
+    {
+     "text": "Motion is inward and compressing, not pulling.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeated rhythmic action.",
+     "style": "disc"
+    },
+    {
+     "text": "Rotate around the breast like a clock.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-31"
+  },
+  {
+   "type": "h4",
+   "page": 220,
+   "text": "Prepare",
+   "id": "4.3-32"
+  },
+  {
+   "type": "ul",
+   "page": 220,
+   "items": [
+    {
+     "text": "Wash hands thoroughly.",
+     "style": "disc"
+    },
+    {
+     "text": "Have a clean container ready.",
+     "style": "disc"
+    },
+    {
+     "text": "Sit comfortably and relax (stress can reduce milk flow).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-33"
+  },
+  {
+   "type": "h4",
+   "page": 220,
+   "text": "Stimulate milk flow (‘let-down’ reflex)",
+   "id": "4.3-34"
+  },
+  {
+   "type": "ul",
+   "page": 220,
+   "items": [
+    {
+     "text": "Gently massage the entire breast.",
+     "style": "disc"
+    },
+    {
+     "text": "Roll the nipple between fingers.",
+     "style": "disc"
+    },
+    {
+     "text": "Apply a warm compress or take a warm shower.",
+     "style": "disc"
+    },
+    {
+     "text": "Thinking about the baby can help trigger milk flow.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-35"
+  },
+  {
+   "type": "h4",
+   "page": 221,
+   "text": "Hand position (C-hold)",
+   "id": "4.3-36"
+  },
+  {
+   "type": "ul",
+   "page": 221,
+   "items": [
+    {
+     "text": "Place the thumb above and fingers below the breast.",
+     "style": "disc"
+    },
+    {
+     "text": "Position fingers about 2–3 cm behind the nipple (on the areola, not the nipple).",
+     "style": "disc"
+    },
+    {
+     "text": "Form a “C” shape with the hand",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-37"
+  },
+  {
+   "type": "h4",
+   "page": 221,
+   "text": "Express the milk",
+   "id": "4.3-38"
+  },
+  {
+   "type": "ul",
+   "page": 221,
+   "items": [
+    {
+     "text": "Repeat this rhythm:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Press back toward the chest wall.",
+       "style": "circle"
+      },
+      {
+       "text": "Compress fingers toward each other.",
+       "style": "circle"
+      },
+      {
+       "text": "Release.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Important:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Do not slide fingers over the skin.",
+       "style": "circle"
+      },
+      {
+       "text": "Do not squeeze the nipple directly.",
+       "style": "circle"
+      },
+      {
+       "text": "Use a steady rhythm (press–compress–release).",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "4.3-39"
+  },
+  {
+   "type": "h4",
+   "page": 221,
+   "text": "Rotate position",
+   "id": "4.3-40"
+  },
+  {
+   "type": "ul",
+   "page": 221,
+   "items": [
+    {
+     "text": "Move fingers around the breast (like positioning on a clock).",
+     "style": "disc"
+    },
+    {
+     "text": "This ensures all milk ducts are drained.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-41"
+  },
+  {
+   "type": "h4",
+   "page": 221,
+   "text": "Switch breasts",
+   "id": "4.3-42"
+  },
+  {
+   "type": "ul",
+   "page": 221,
+   "items": [
+    {
+     "text": "Alternate between breasts every few minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Continue until milk flow slows from both sides.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-43"
+  },
+  {
+   "type": "h4",
+   "page": 221,
+   "text": "Tips for Success",
+   "id": "4.3-44"
+  },
+  {
+   "type": "ul",
+   "page": 221,
+   "items": [
+    {
+     "text": "Stay relaxed and patient.",
+     "style": "disc"
+    },
+    {
+     "text": "Practice improves efficiency.",
+     "style": "disc"
+    },
+    {
+     "text": "If milk doesn’t flow immediately, continue gently – let-down may take a few minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Combine with breastfeeding if needed.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-45"
+  },
+  {
+   "type": "p",
+   "page": 221,
+   "text": "Common mistakes to avoid",
+   "id": "4.3-46"
+  },
+  {
+   "type": "ul",
+   "page": 221,
+   "items": [
+    {
+     "text": "Pinching or pulling the nipple.",
+     "style": "disc"
+    },
+    {
+     "text": "Sliding fingers over the skin (can cause irritation).",
+     "style": "disc"
+    },
+    {
+     "text": "Pressing too close to the nipple (ineffective).",
+     "style": "disc"
+    },
+    {
+     "text": "Using excessive force (can cause pain or injury).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-47"
+  },
+  {
+   "type": "p",
+   "page": 221,
+   "text": "Below is a pictorial guide from Australia.",
+   "id": "4.3-48"
+  },
+  {
+   "type": "chart",
+   "page": 222,
+   "chart": "fig-222-1",
+   "id": "4.3-49"
+  },
+  {
+   "type": "chart",
+   "page": 223,
+   "chart": "fig-223-1",
+   "id": "4.3-50"
+  },
+  {
+   "type": "h3",
+   "page": 223,
+   "text": "4.3.10 Storing Expressed Breast Milk",
+   "id": "4.3-51"
+  },
+  {
+   "type": "ul",
+   "page": 223,
+   "items": [
+    {
+     "text": "Expressed breast milk should be labeled with date and time of expression and kept refrigerated or frozen (loss of live anti-infective cells).",
+     "style": "disc"
+    },
+    {
+     "text": "Freshly expressed breast milk should be used within 4 hours if left at room temperature.",
+     "style": "disc"
+    },
+    {
+     "text": "Freshly expressed breast milk should be used within 3 days when kept in a refrigerator at 2–4 °C.",
+     "style": "disc"
+    },
+    {
+     "text": "Frozen EBM at -20 °C is safe up to 3 months.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-52"
+  },
+  {
+   "type": "h3",
+   "page": 223,
+   "text": "4.3.11 Usage of Fresh or Stored Expressed Breast Milk",
+   "id": "4.3-53"
+  },
+  {
+   "type": "chart",
+   "page": 223,
+   "chart": "fig-223-2",
+   "id": "4.3-54"
+  },
+  {
+   "type": "ul",
+   "page": 223,
+   "items": [
+    {
+     "text": "The baby can be fed fresh breast milk without heating it. If the infant does not finish all the fresh breast milk, the balance can be stored in the refrigerator or freezer for later use.",
+     "style": "disc"
+    },
+    {
+     "text": "Previously refrigerated breast milk should not be heated, but should be allowed to regain room temperature prior to feeding the infant.",
+     "style": "disc"
+    },
+    {
+     "text": "Frozen breast milk should be allowed to defrost in the fridge, then allowed to regain room temperature prior to feeding the infant.",
+     "style": "disc"
+    },
+    {
+     "text": "Never microwave refrigerated or frozen milk, and discard leftovers after 1 hour. Do not refreeze breast milk that was thawed",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-55"
+  },
+  {
+   "type": "h4",
+   "page": 224,
+   "text": "References",
+   "id": "4.3-56"
+  },
+  {
+   "type": "ul",
+   "page": 224,
+   "items": [
+    {
+     "text": "World Health Organization. Guidelines on optimal feeding of low birth-weight infants in low- and middle-income countries. Geneva: World Health Organization; 2011. Available from: https://iris.who.int/server/api/core/bitstreams/a286978d-f8d8-457b-b3d8-b356edbf669e/content",
+     "style": "disc"
+    },
+    {
+     "text": "La Leche League International. Manual Expression of Breast Milk Marmet Technique; 2003. Available from: https://lllrochester.weebly.com/uploads/7/9/5/4/795404/marmet_technique_tearoff.pd f",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization. Infant and young child feeding counselling: an integrated course. Participant’s manual (2nd ed). Geneva: World Health Organization; 2021. Available from: https://apps.who.int/iris/rest/bitstreams/1380862/retrieve.",
+     "style": "disc"
+    },
+    {
+     "text": "Healthdirect. Expressing and storing breastmilk. Available from: https://www.healthdirect.gov.au/expressing-and-storing-breast-milk",
+     "style": "disc"
+    },
+    {
+     "text": "Pregnancy birth & baby. How to hand express breast milk. Available from: https://www.pregnancybirthbaby.org.au/how-to-hand-express-breast-milk",
+     "style": "disc"
+    }
+   ],
+   "id": "4.3-57"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-219-1",
+   "section": "4.3",
+   "page": 219,
+   "kind": "figure",
+   "title": "Stepwise Management of Insufficient Breast Milk",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-219-1.webp",
+   "pdfText": [],
+   "text": [
+    "# STEPWISE MANAGEMENT OF INSUFFICIENT BREAST MILK",
+    "# STEP 1 Counselling on Breastfeeding Technique",
+    "- Assess and correct attachment and positioning",
+    "- Encourage frequent breasfeeding (8–12 times daily)",
+    "- Provide skin-to-skin contact",
+    "- Reassure mother",
+    "# STEP 2 Expressed Breast Milk (EBM)",
+    "- Teach hand expression or pump use",
+    "- Collect and store EBM safely",
+    "- Offer EBM by cup, spoon, or IG tube",
+    "# STEP 3 Wet nurse Feeding",
+    "- Identify a healthy wet nurse",
+    "- Conduct medical screening for safety",
+    "# STEP 4 Alternative Milk (BMS",
+    "- Use only if none of the above options are available",
+    "- Requires physician approval"
+   ],
+   "region": {
+    "pdf_page": 243,
+    "box": [
+     56.6,
+     89.0,
+     562.8,
+     712.0
+    ]
+   }
+  },
+  {
+   "id": "fig-222-1",
+   "section": "4.3",
+   "page": 222,
+   "kind": "figure",
+   "title": "How to hand express breast milk",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-222-1.webp",
+   "pdfText": [],
+   "text": [
+    "# How to hand express breast milk",
+    "# Getting started",
+    "- Wash your hands with soap and water and dry them well",
+    "- Find a comfortable private place",
+    "- Have a glass of water handy",
+    "- Think about your baby as it can help to stimulate the let-down and help the milk start to flow",
+    "**Step 1** Massage your whole breast working towards the nipple.",
+    "**Step 2** Place your thumb and forefingers in a C shape on your breast, about 2cms behind your nipple.",
+    "**Step 3** Gently press the thumb and forefinger back into the breast tissue.",
+    "**Step 4** Then press the thumb and forefinger toward each other to compress the ducts and help move the milk out of the nipple.",
+    "**Step 5** Use a clean, sterilised container, bowl or bottle to collect your breast milk.",
+    "**Step 6** Rotate the position of your fingers/thumb on your breast and repeat the process until your breast is empty.",
+    "**Step 7** Repeat the entire process on your other breast.",
+    "~ For help and advice on feeding your baby contact your midwife, maternal child health nurse, a registered lactation consultant or the Australian Breastfeeding Association on 1800 686 268.",
+    "pregnancybirth&baby · pregnancybirthbaby.org.au · 1800 882 436"
+   ],
+   "region": {
+    "pdf_page": 246,
+    "box": [
+     73.5,
+     73.5,
+     536.4,
+     691.0
+    ]
+   }
+  },
+  {
+   "id": "fig-223-1",
+   "section": "4.3",
+   "page": 223,
+   "kind": "figure",
+   "title": "Storage of Expressed Breast Milk (EBM) in Cups",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-223-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Storage of Expressed Breast Milk (EBM) in Cups",
+    "**1. Room Temperature** (Up to 25°C)",
+    "- Store safely for up **to 4 hours.**",
+    "- Keep the cup covered and clean.",
+    "- Avoid direct sunlight or heat",
+    "**Refrigerator** (2–4°C)",
+    "- Store safely for **up to 48 hours.**",
+    "- Keep milk in a sterile, covered cup.",
+    "- Place it inside the refrigerator, not in the door",
+    "**3. Used Expressed Milk (Partially Fed)**",
+    "- Once the baby starts drinking, discard the remaining milk **after 1 hour**",
+    "- Do not refrigerate or reuse milk that has been in contact with the baby’s mouth",
+    "**Feeding Method** (WHO Recommendation)",
+    "- Use a small, clean cup to feed the newborn. Avoid bottle feeding to reduce infection risk and nipple confusion."
+   ],
+   "region": {
+    "pdf_page": 247,
+    "box": [
+     401.5,
+     72.0,
+     539.2,
+     300.1
+    ]
+   }
+  },
+  {
+   "id": "fig-223-2",
+   "section": "4.3",
+   "page": 223,
+   "kind": "figure",
+   "title": "Use Cup, Not Bottle for Expressed Breast Milk (EBM)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-223-2.webp",
+   "pdfText": [],
+   "text": [
+    "# Use Cup, Not Bottlefor Expressed Breast Milk (EBM)",
+    "**According to WHO, avoid bottle feeding for infants.**",
+    "Use a small clean cup, spoon, or syringe for feeding expressed breast milk.",
+    "Cup feeding is safer, cleaner, and supports continued breastfeeding.",
+    "**Key Reminder:**",
+    "“Always wash hands, use a clean cup, and discard any leftover milk after 1 hour.”",
+    "World Health Organization"
+   ],
+   "region": {
+    "pdf_page": 247,
+    "box": [
+     396.0,
+     308.1,
+     570.5,
+     601.6
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

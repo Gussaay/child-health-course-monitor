@@ -1,0 +1,704 @@
+{
+ "id": "2.15",
+ "title": "2.15 Systematic Approach to Reading Chest X- Ray (CXR) of Neonates",
+ "pages": [
+  164,
+  174
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 164,
+   "text": "2.15 Systematic Approach to Reading Chest X- Ray (CXR) of Neonates",
+   "id": "2.15-1"
+  },
+  {
+   "type": "h3",
+   "page": 164,
+   "text": "2.15.1 Introduction",
+   "id": "2.15-2"
+  },
+  {
+   "type": "p",
+   "page": 164,
+   "text": "Newborn respiratory distress presents a diagnostic and management challenge. Initial evaluation for which includes detailed history and physical examination, in addition to laboratory investigations. Imaging includes plain Xray, CT, Ultrasound, and Echo, complimenting the preliminary clinical assessment. When reviewing a neonatal CXR with respiratory distress we should bear in mind the causes, which could be evaluated in the Xray, namely airway causes, pulmonary disease, cardiac disease as well as other causes like chest wall deformity skeletal dysplasia, neuro muscular disease and sepsis.",
+   "id": "2.15-3"
+  },
+  {
+   "type": "h3",
+   "page": 164,
+   "text": "2.15.2 Systematic CXR Reading Approach",
+   "id": "2.15-4"
+  },
+  {
+   "type": "p",
+   "page": 164,
+   "text": "Chest Xray review is a key competency for pediatricians and health care workers. Using A,B, C, D, E approach is helpful systematic method for neonatal chest Xray reading (A: airways, B: breathing (the lungs and pleural spaces), C: circulation (cardio mediastinal contour), D: dense structures (bones especially fractures, plastic metals), E: exposure/everything else, e.g. peripheries of the film, review areas, etc.). **Clinical:** prematurity, age, onset of symptoms and signs are the most relevant differential features",
+   "id": "2.15-5"
+  },
+  {
+   "type": "h4",
+   "page": 164,
+   "text": "Technical: we should consider the technical factors which affect the image quality and",
+   "id": "2.15-6"
+  },
+  {
+   "type": "h4",
+   "page": 164,
+   "text": "consequently the diagnosis. The most important ones are:",
+   "id": "2.15-7"
+  },
+  {
+   "type": "h4",
+   "page": 164,
+   "text": "Inspiration:",
+   "id": "2.15-8"
+  },
+  {
+   "type": "chart",
+   "page": 164,
+   "chart": "fig-164-1",
+   "id": "2.15-9"
+  },
+  {
+   "type": "chart",
+   "page": 164,
+   "chart": "fig-164-2",
+   "id": "2.15-10"
+  },
+  {
+   "type": "ul",
+   "page": 164,
+   "items": [
+    {
+     "text": "Look for 8-9 posterior ribs above the diaphragm.",
+     "style": "disc"
+    },
+    {
+     "text": "Poor inspiration can falsely suggest alveolar disease like HMD or falsely suggest cardiomegaly.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.15-11"
+  },
+  {
+   "type": "table",
+   "page": 165,
+   "header": [
+    [
+     "{{img:neonatal-guideline/book/fig-165-1.webp}}",
+     "**Rotation:**",
+     "• Check for equidistant clavicles from spinous",
+     "processes.",
+     "• Rotation can affect apparent heart size or hide a",
+     "pneumothorax, or falsely suggest hilar enlargement."
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-165-2.webp}}",
+      "{{img:neonatal-guideline/book/fig-165-3.webp}}",
+      "**Tubes and Lines**",
+      "• An essential part of the assessment of the neonatal",
+      "chest Xray includes identification of the position of the",
+      "various tubes and lines: Endo tracheal tube (ETT: 1.5",
+      "cm above the carina)",
+      "• Nasogastric tube (NGT) Central venous line/ PICC",
+      "line",
+      "• Umbilical venous catheter (UVC: level of D9) Umbilical arterial catheter (UAC: level of D6 or L4) Chest drain tube",
+      "• Pig tail catheter"
+     ]
+    ]
+   ],
+   "id": "2.15-12"
+  },
+  {
+   "type": "table",
+   "page": 165,
+   "header": [
+    [
+     "{{img:neonatal-guideline/book/fig-165-4.webp}}",
+     "**Cardiac Size**",
+     "• Is there Cardiomegaly? Suggests heart failure or certain",
+     "Congenital Heart Diseases (CHD)."
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-165-5.webp}}",
+      "**Pulmonary Vasculature**",
+      "• Assess for increased (plethora) or decreased (oligemia)",
+      "pulmonary blood flow."
+     ]
+    ]
+   ],
+   "id": "2.15-13"
+  },
+  {
+   "type": "h3",
+   "page": 166,
+   "text": "2.15.3 Lung Volume",
+   "id": "2.15-14"
+  },
+  {
+   "type": "table",
+   "page": 166,
+   "header": [
+    [
+     "{{img:neonatal-guideline/book/fig-166-1.webp}}",
+     "**Low/Reduced lung volume**",
+     "• Suggests alveolar collapse, bell-shaped (e.g., Hyaline",
+     "Membrane Disease (HMD)/RDS)"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-166-2.webp}}",
+      "{{img:neonatal-guideline/book/fig-166-3.webp}}",
+      "**Normal/Mildly Increased lung volume**",
+      "• Often seen in fluid-retention diseases (e.g.,",
+      "Transient Tachypnea of the Newborn (TTN))"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-166-4.webp}}",
+      "**Large/Hyperinflated**",
+      "Suggests air trapping/obstruction (e.g., Meconium",
+      "Aspiration Syndrome (MAS), Air Leak, Congenital",
+      "Lobar Emphysema). Suggests alveolar collapse,",
+      "bell-shaped (e.g., Hyaline Membrane Disease",
+      "(HMD)/RDS)"
+     ]
+    ]
+   ],
+   "id": "2.15-15"
+  },
+  {
+   "type": "h3",
+   "page": 167,
+   "text": "2.15.4 Differentiating Features of Common Neonatal Lung Diseases (CXR)",
+   "id": "2.15-16"
+  },
+  {
+   "type": "p",
+   "page": 167,
+   "text": "The primary parenchymal and volume findings which help distinguish between the most common causes of respiratory distress:",
+   "id": "2.15-17"
+  },
+  {
+   "type": "table",
+   "page": 167,
+   "header": [
+    [
+     "{{img:neonatal-guideline/book/fig-167-1.webp}}",
+     "**Hyaline Membrane Disease (HMD) / RDS**",
+     "• Typical Patient Context Preterm (<37 weeks) Lung Volume",
+     "Low (Hypoinflated/Bell shaped) Fine, diffuse",
+     "granular/ground-glass opacities.",
+     "• Diffuse ground glass opacities- fine reticular shadows",
+     "throughout Accentuation of air bronchograms",
+     "• Confluent shadows obscuring the diaphragmatic and",
+     "cardiac contour Effusion is very rare"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-167-2.webp}}",
+      "**Pulmonary Interstitial Emphysema (PIE)**",
+      "• Baro trauma",
+      "• CXR Key Radiographic Finding:",
+      "• Persistent bubbly or streaky linear/oval lucencies (air cysts)",
+      "that do not change with respiration, usually located in one or",
+      "both lungs.",
+      "• Small cysts, branching lucencies Air leak"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-167-3.webp}}",
+      "**Bronchopulmonary Dysplasia (BPD)**",
+      "• Typical Patient Context History of HMD+ > 30-day oxygen",
+      "support Lung Volume High (Hyperinflated)",
+      "• Characteristic CXR Findings: Coarse, irregular, linear",
+      "densities (fibrosis) mixed with cystic lucencies (bubbly",
+      "appearance) and overinflation/emphysema/air trapping.",
+      "• CT: cysts, parenchymal bands, reticular opacities Differential: Wilson-Mikity: BPD without (missed?) HMD"
+     ]
+    ]
+   ],
+   "id": "2.15-18"
+  },
+  {
+   "type": "table",
+   "page": 168,
+   "header": [],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-168-1.webp}}",
+      "{{img:neonatal-guideline/book/fig-168-2.webp}}",
+      "**Transient Tachypnea of the Newborn (TTN)**",
+      "• Typical Patient Context Term/Near-term (often C-section)",
+      "Lung Volume Normal or High (Hyperinflated)",
+      "• Increased lung volume",
+      "• Streaky predominantly central opacities Usually, symmetry,",
+      "more on the right side",
+      "• Small pleural effusion or fluid within the fissure may occur",
+      "Radiographic resolution by 48-72 hrs of age (hallmark)"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-168-3.webp}}",
+      "**Meconium Aspiration Syndrome (MAS)**",
+      "• Typical Patient Context Term/Post-term (Meconium-stained",
+      "fluid) Lung Volume High (Hyperinflated)",
+      "• Coarse, patchy opacities and consolidation with interspersed",
+      "areas of atelectasis. High risk of air leak",
+      "(pneumothorax/PIE).",
+      "• Aspiration syndromes",
+      "• pneumothorax or Pneumomediastinum may occur Effusion is not typical"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-168-4.webp}}",
+      "**Air Leak**",
+      "These conditions result from air dissecting from ruptured alveoli",
+      "into various spaces, primarily due to barotrauma from positive",
+      "pressure ventilation (PPV)."
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "{{img:neonatal-guideline/book/fig-167-1.webp}}",
+     "**Hyaline Membrane Disease (HMD) / RDS**",
+     "• Typical Patient Context Preterm (<37 weeks) Lung Volume",
+     "Low (Hypoinflated/Bell shaped) Fine, diffuse",
+     "granular/ground-glass opacities.",
+     "• Diffuse ground glass opacities- fine reticular shadows",
+     "throughout Accentuation of air bronchograms",
+     "• Confluent shadows obscuring the diaphragmatic and",
+     "cardiac contour Effusion is very rare"
+    ]
+   ],
+   "id": "2.15-19"
+  },
+  {
+   "type": "table",
+   "page": 169,
+   "header": [],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-169-1.webp}}",
+      "{{img:neonatal-guideline/book/fig-169-2.webp}}",
+      "**Neonatal Pneumonia**",
+      "Typical Patient Context: Any age (risk factors like GBS, PROM)",
+      "• Lung Volume Variable (often Normal to High)",
+      "• Characteristic CXR Findings: Patchy, asymmetrical or lobar",
+      "consolidation/infiltrates. It can occasionally be diffuse and",
+      "resemble HMD. Pleural effusions may be present.",
+      "• Any pattern possible (focal opacity, multifocal opacity, focal or diffuse ground glass opacities)",
+      "• Asymmetry of the findings is more favourable Normal or increased lung volume",
+      "• Small to moderate pleural effusion is more common Maternal or",
+      "nosocomial source: E. Coli, GBS, Staph Variable pattern: ground",
+      "glass, focal opacity, interstitial Effusion in about 40%",
+      "• Bacterial: Consolidation, Effusion, Pneumatocele, Round",
+      "pneumonia, Abscess.",
+      "• Viral: Hyperinflation, peribronchial thickening, bilateral infiltrates",
+      "(not lobar), shifting atelectasisDJISJD"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-169-3.webp}}",
+      "**Tension Pneumothorax**",
+      "• Large air leak which compresses the lung and shifts the mediastinum",
+      "away from the affected side (emergency, needs urgent intervention)."
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-169-4.webp}}",
+      "**Pneumopericardium**",
+      "• Location of Free Air within the pericardial sac (membrane",
+      "surrounding the heart).",
+      "• CXR Key Radiographic Finding: \"Halo\" or \"Ring\" Sign: A",
+      "radiolucent rim of air surrounding the cardiac silhouette. May show",
+      "the Continuous Diaphragm Sign"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "{{img:neonatal-guideline/book/fig-167-1.webp}}",
+     "**Hyaline Membrane Disease (HMD) / RDS**",
+     "• Typical Patient Context Preterm (<37 weeks) Lung Volume",
+     "Low (Hypoinflated/Bell shaped) Fine, diffuse",
+     "granular/ground-glass opacities.",
+     "• Diffuse ground glass opacities- fine reticular shadows",
+     "throughout Accentuation of air bronchograms",
+     "• Confluent shadows obscuring the diaphragmatic and",
+     "cardiac contour Effusion is very rare"
+    ]
+   ],
+   "id": "2.15-20"
+  },
+  {
+   "type": "h3",
+   "page": 170,
+   "text": "2.15.5 Congenital Lung Conditions",
+   "id": "2.15-21"
+  },
+  {
+   "type": "table",
+   "page": 170,
+   "header": [
+    [
+     "{{img:neonatal-guideline/book/fig-170-1.webp}}",
+     "**Congenital Pulmonary Airway Malformation (CPAM)**",
+     "CXR Feature Type: Mass/Cystic Lesion Location: Focal (usually a lobe)",
+     "• Key Radiographic Finding: A cystic or solid mass. May initially appear",
+     "dense (fluid-filled) and later become multiloculated/bubbly (air-filled)."
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-170-2.webp}}",
+      "**Congenital Diaphragmatic Hernia (CDH)**",
+      "• Key Radiographic Finding: Loops of bowel in",
+      "the chest cavity continuous with the upper",
+      "abdomen, severe mediastinal shift to the",
+      "opposite side, and a scaphoid abdomen. (Air-",
+      "filled cystic mass with mass effect.",
+      "• Location: Posterior and to the left (Bochdalek type). Anterior and to the right (Morgagni type)"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-170-3.webp}}",
+      "**Tracheobronchomalacia**",
+      "• is the pathological collapse of the trachea +/-",
+      "main bronchi during expiration",
+      "• CXR: may or may not show tracheal",
+      "narrowing.",
+      "• CT: confirm diagnosis (inspiratory/expiratory)"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-170-4.webp}}",
+      "{{img:neonatal-guideline/book/fig-170-5.webp}}",
+      "**Tracheoesophageal fistula**",
+      "• H-type is diagnosed by contrast swallow Showing",
+      "fistula between the esophagus and trachea"
+     ]
+    ]
+   ],
+   "id": "2.15-22"
+  },
+  {
+   "type": "table",
+   "page": 171,
+   "header": [],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-171-1.webp}}",
+      "**Pulmonary hypoplasia**",
+      "• AP and lateral CXR showing hypoplastic right",
+      "lung",
+      "• Known association with Scimitar syndrome",
+      "(anomalous drainage of its veins to the IVC"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-171-2.webp}}",
+      "{{img:neonatal-guideline/book/fig-171-3.webp}}",
+      "**Congenital Lobar Overinflation (CLO)/Congenital**",
+      "**Lobar Emphysema (CLE), Formerly**.",
+      "• CXR: Increased lobar or lung transradiancy",
+      "with mediastinal shift.",
+      "• CT: confirms Overinflation/emphysema"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "{{img:neonatal-guideline/book/fig-170-1.webp}}",
+     "**Congenital Pulmonary Airway Malformation (CPAM)**",
+     "CXR Feature Type: Mass/Cystic Lesion Location: Focal (usually a lobe)",
+     "• Key Radiographic Finding: A cystic or solid mass. May initially appear",
+     "dense (fluid-filled) and later become multiloculated/bubbly (air-filled)."
+    ]
+   ],
+   "id": "2.15-23"
+  },
+  {
+   "type": "h3",
+   "page": 171,
+   "text": "2.15.6 Congenital Heart Diseases in Neonates (CXR Emphasis)",
+   "id": "2.15-24"
+  },
+  {
+   "type": "p",
+   "page": 171,
+   "text": "**Clinical:** important signs; murmur, cyanosis **CXR:** is the primary diagnostic tool.",
+   "id": "2.15-25"
+  },
+  {
+   "type": "ul",
+   "page": 171,
+   "items": [
+    {
+     "text": "Findings: enlarged heart (cardiomegaly) or certain chamber, e.g. atrial appendage, ventricular apex, etc.",
+     "style": "disc"
+    },
+    {
+     "text": "Pulmonary Plethora (increased vascular markings/engorgement). Plethora vs Oligemia",
+     "style": "disc"
+    },
+    {
+     "text": "Pulmonary edema/venous congestion, effusion Aortic Knuckle",
+     "style": "disc"
+    },
+    {
+     "text": "Pulmonary trunk/segment",
+     "style": "disc"
+    },
+    {
+     "text": "Review areas: e.g. rib notching, bronchiectasis, situs, etc.",
+     "style": "disc"
+    },
+    {
+     "text": "**Echo:** gold standard if cardiac cause or complications are suspected.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.15-26"
+  },
+  {
+   "type": "h4",
+   "page": 171,
+   "text": "Patent Ductus Arteriosus (PDA) (Large)",
+   "id": "2.15-27"
+  },
+  {
+   "type": "chart",
+   "page": 171,
+   "chart": "fig-171-4",
+   "id": "2.15-28"
+  },
+  {
+   "type": "ul",
+   "page": 171,
+   "items": [
+    {
+     "text": "CXR Findings: Cardiomegaly, Pulmonary Plethora and Promine Pulmonary artery segment.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.15-29"
+  },
+  {
+   "type": "table",
+   "page": 172,
+   "header": [
+    [
+     "{{img:neonatal-guideline/book/fig-172-1.webp}}",
+     "**Ventricular Septal Defect (VSD) (Large)**",
+     "• CXR Findings: Cardiomegaly, Pulmonary Plethora."
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-172-2.webp}}",
+      "**Coarctation (Severe CHF)**",
+      "• CXR Findings: Cardiomegaly (often severe). Pulmonary",
+      "Venous Congestion/Oedema."
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-172-3.webp}}",
+      "**Tetralogy of Fallot (ToF) (Severe)**",
+      "• CXR Findings: Boot-shaped heart (Coeur en sabot) due to",
+      "right",
+      "• Ventricular hypertrophy and small pulmonary artery.",
+      "Pulmonary",
+      "• Oligemia"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-172-4.webp}}",
+      "**Pulmonary Atresia (with VSD)**",
+      "• CXR Findings: Small/Normal Heart. Marked Pulmonary",
+      "Oligemia.",
+      "• Severe Tetralogy of Fallot with oligemia, absent main",
+      "pulmonary segment (arrow) with normal cardiac size and",
+      "right sided aortic arch"
+     ]
+    ]
+   ],
+   "id": "2.15-30"
+  },
+  {
+   "type": "table",
+   "page": 173,
+   "header": [],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-173-1.webp}}",
+      "**Transposition of the Great Arteries (TGA) (D- TGA)**",
+      "• CXR Findings: Ovoid heart (Egg-on-a-string/side",
+      "appearance) with narrow mediastinum/vascular pedicle",
+      "due to transposed great arteries",
+      "• .May have mild Cardiomegaly and increased flow",
+      "(plethora)."
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-173-2.webp}}",
+      "**Total Anomalous Pulmonary Venous Return (TAPVR)**",
+      "**(Obstructed)**",
+      "• CXR Findings: Normal Heart Size. Severe Pulmonary Venous",
+      "Congestion/Oedema leading to diffuse granular opacities that",
+      "can mimic HMD/RDS",
+      "• Snowman configuration: formed by the heart and the enlarged",
+      "supracardiac veins including the svc and left vertical vein"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-173-3.webp}}",
+      "**Cardiomyopathy**",
+      "• CXR: Showing dilated cardiomyopathy, dueto left",
+      "ventricular and atrial dilatation with pulmonary edema"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-173-4.webp}}",
+      "**Persistent pulmonary hypertension of the newborn**",
+      "**(PPHN)**"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "{{img:neonatal-guideline/book/fig-172-1.webp}}",
+     "**Ventricular Septal Defect (VSD) (Large)**",
+     "• CXR Findings: Cardiomegaly, Pulmonary Plethora."
+    ]
+   ],
+   "id": "2.15-31"
+  },
+  {
+   "type": "h3",
+   "page": 173,
+   "text": "REFERENCES",
+   "id": "2.15-32"
+  },
+  {
+   "type": "ul",
+   "page": 174,
+   "items": [
+    {
+     "text": "Liz Silverstone,Congenital heart disease chest x-ray: an approach. 27 Nov 2025. Charles B. Higgins, Radiography of Congenital Heart Disease, Radiology Key, Oct 2016, Donoghue, V. (2012). The neonatal chest. Seminars in Roentgenology, 47(4), 297–313.",
+     "style": "disc"
+    },
+    {
+     "text": "Lee, Y., et al. (2018). Medical Pulmonary Diseases That Cause Neonatal Respiratory Distress: A Radiological Pictorial Essay. Hong Kong Journal of Radiology, 23(1), 51– 57.",
+     "style": "disc"
+    },
+    {
+     "text": "Restrepo, R., et al. (2014). Neonatal Pulmonary Pathology. Pediatric Clinics of North America, 61(6), 1187–1213. Whalen, R. (2014). Neonatal Chest Radiography. Radiologic Clinics of North America, 52(6), 1159–1177.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.15-33"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-164-1",
+   "section": "2.15",
+   "page": 164,
+   "kind": "figure",
+   "title": "Chest X-ray",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-164-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 188,
+    "box": [
+     451.2,
+     611.8,
+     521.2,
+     694.3
+    ]
+   }
+  },
+  {
+   "id": "fig-164-2",
+   "section": "2.15",
+   "page": 164,
+   "kind": "figure",
+   "title": "Chest X-ray",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-164-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 188,
+    "box": [
+     378.5,
+     613.3,
+     451.2,
+     694.3
+    ]
+   }
+  },
+  {
+   "id": "fig-171-4",
+   "section": "2.15",
+   "page": 171,
+   "kind": "figure",
+   "title": "Chest X-ray: Patent Ductus Arteriosus (PDA) (Large)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-171-4.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 195,
+    "box": [
+     407.6,
+     593.3,
+     556.6,
+     724.2
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

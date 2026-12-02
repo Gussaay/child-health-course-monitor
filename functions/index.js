@@ -320,6 +320,7 @@ exports.setUserRoles = onCall(async (request) => {
 // same permissions the app applies; see claudeAccess.js.
 // Certificate emails, sent directly instead of through the Trigger Email extension.
 exports.sendCertificateEmails = require("./certificateEmail").sendCertificateEmails;
+exports.libraryNotifyOnPublish = require("./libraryNotify").libraryNotifyOnPublish;
 
 const claudeEndpoints = require("./claudeEndpoints");
 exports.claudeQuery = claudeEndpoints.claudeQuery;
@@ -368,6 +369,9 @@ exports.onlineEnrolment = require("./onlineEnrolment").onlineEnrolment;
 
 // A shared course link (/learn/<id>): the start page with the course title in its link-preview tags.
 exports.courseLinkPage = require("./courseLinkPage").courseLinkPage;
+// A shared Child Health Library link (/public/library/...): the start page with
+// the item's name, full description and photo in its link-preview tags.
+exports.libraryLinkPage = require("./libraryLinkPage").libraryLinkPage;
 
 // Google's own Firestore read/write/delete counts for a month, for the super
 // users' Usage tab (googleUsage.js). Runs as the function's service account,
@@ -381,3 +385,13 @@ exports.facilityDashboardCopy = require("./facilityDashboardCopy").facilityDashb
 // The main menu's lists as slim copies, so phones do not download every
 // course, participant, visit and facilitator for the greeting numbers.
 exports.homeCopy = require("./homeCopy").homeCopy;
+// The public mentorship dashboard link (opened without signing in): an
+// anonymous copy of the visits and visit reports (publicMentorshipCopy.js).
+exports.publicMentorshipCopy = require("./publicMentorshipCopy").publicMentorshipCopy;
+// Dashboards' numbers worked out on the server, so pages need not download
+// every record (dashboardKpis.js, docs/server-dashboard-kpis.md). Each page
+// keeps reading the lists itself as a fallback.
+exports.dashboardKpis = require("./dashboardKpis").dashboardKpis;
+// The mentorship lists for a device's first download, from a server copy
+// instead of the database (mentorshipCopy.js); later syncs read changes only.
+exports.mentorshipCopy = require("./mentorshipCopy").mentorshipCopy;

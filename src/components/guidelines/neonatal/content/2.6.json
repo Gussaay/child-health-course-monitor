@@ -1,0 +1,988 @@
+{
+ "id": "2.6",
+ "title": "2.6 Apnoea of Prematurity",
+ "pages": [
+  86,
+  95
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 86,
+   "text": "2.6 Apnoea of Prematurity",
+   "id": "2.6-1"
+  },
+  {
+   "type": "h4",
+   "page": 86,
+   "text": "Key Points:",
+   "id": "2.6-2"
+  },
+  {
+   "type": "ul",
+   "page": 86,
+   "items": [
+    {
+     "text": "Apnoea of Prematurity (**AOP**) is the most common cause of apnoea in preterm babies.",
+     "style": "disc"
+    },
+    {
+     "text": "The onset is during days 2-7 of life. Look for etiology other than Apnoea of prematurity in babies presenting with Apnoea immediately after birth or during the first 24 hours of life, and in babies who develop apnoea for the first time after the first week of life.",
+     "style": "disc"
+    },
+    {
+     "text": "Term or near- term babies rarely develop Apnoea of Prematurity, and a pathological cause should be vigorously sought before making this diagnosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Apnea of Prematurity is not associated with an increased risk of sudden infant death syndrome (**SIDS**) and home monitoring does not prevent **SIDS** in former preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "The majority of babies are symptom-free around ~35 weeks **PMA**, but baby's horn at ≤ 28 weeks may continue to have apneic episodes up to 43 weeks **PMA**.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with the diagnosis of Apnoea of prematurity require an “apnoea-free period” of 5–7 days in **NICU** before discharge.",
+     "style": "disc"
+    },
+    {
+     "text": "The use of **Caffeine**, to treat Apnoea of Prematurity, is associated with significant reduction in the risk of development of chronic lung disease and reduction of long term adverse neurodevelopmental outcomes.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-3"
+  },
+  {
+   "type": "h3",
+   "page": 86,
+   "text": "2.6.1 Definitions:",
+   "id": "2.6-4"
+  },
+  {
+   "type": "ul",
+   "page": 86,
+   "items": [
+    {
+     "text": "Apnoea of Prematurity is defined as the occurrence **and** recurrence of any of the following in a preterm baby when pathological or iatrogenic causes of Apnoea are excluded:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "A period of breathing cessation lasting for ≥ 20 seconds.",
+       "style": "circle"
+      },
+      {
+       "text": "A period of breathing cessation lasting ≥10 seconds with concomitant heart rate < 100 beats per minute or accompanied by oxygen saturation (SpO2) at or below 90% longer than 10 seconds.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.6-5"
+  },
+  {
+   "type": "h3",
+   "page": 86,
+   "text": "2.6.2 Types of Apnoea of Prematurity:",
+   "id": "2.6-6"
+  },
+  {
+   "type": "ul",
+   "page": 86,
+   "items": [
+    {
+     "text": "Central Apnoea: (40%).",
+     "style": "disc"
+    },
+    {
+     "text": "Obstructive Apnoea: (10%).",
+     "style": "disc"
+    },
+    {
+     "text": "Mixed Apnoea: (50%) Central apnoea is either preceded (usually) or followed by obstructed respiratory effort.",
+     "style": "disc"
+    },
+    {
+     "text": "NB: Short episodes of apnoea are usually central whereas prolonged ones are often mixed.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-7"
+  },
+  {
+   "type": "h3",
+   "page": 87,
+   "text": "2.6.3 Epidemiology:",
+   "id": "2.6-8"
+  },
+  {
+   "type": "ul",
+   "page": 87,
+   "items": [
+    {
+     "text": "**AOP** is likely to occur in almost all infants born at ≤28 weeks’ gestation.",
+     "style": "disc"
+    },
+    {
+     "text": "The incidence declines steadily in more mature babies as per following Table",
+     "style": "disc"
+    },
+    {
+     "text": "Appearance of Apnoea in babies born at or after 35 weeks of gestation should prompt thorough search for alternative causes (infection, seizures, airway obstruction).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-9"
+  },
+  {
+   "type": "h4",
+   "page": 87,
+   "text": "Table: Incidence of Apnoea of Prematurity by Gestational Age",
+   "id": "2.6-10"
+  },
+  {
+   "type": "table",
+   "page": 87,
+   "header": [
+    [
+     "Gestational Age (weeks)"
+    ],
+    [
+     "Incidence of AOP"
+    ],
+    [
+     "Notes"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**≤ 28 weeks or ≤ 1000 grams**"
+     ],
+     [
+      "95~100%"
+     ],
+     [
+      "Nearly all extremely preterm infants are affected."
+     ]
+    ],
+    [
+     [
+      "**29–30 weeks**"
+     ],
+     [
+      "~85–90%"
+     ],
+     [
+      "High frequency of mixed apnoea."
+     ]
+    ],
+    [
+     [
+      "**31–32 weeks**"
+     ],
+     [
+      "~50–70%"
+     ],
+     []
+    ],
+    [
+     [
+      "**33–34 weeks**"
+     ],
+     [
+      "~20–50%"
+     ],
+     [
+      "All babies should be carefully monitored."
+     ]
+    ],
+    [
+     [
+      "**≥ 35 weeks**"
+     ],
+     [
+      "Rare(<10%)"
+     ],
+     [
+      "Look for alternative diagnosis: infection, seizures, airway obstruction)."
+     ]
+    ]
+   ],
+   "id": "2.6-11"
+  },
+  {
+   "type": "h3",
+   "page": 87,
+   "text": "2.6.4 Clinical Presentations:",
+   "id": "2.6-12"
+  },
+  {
+   "type": "ul",
+   "page": 87,
+   "items": [
+    {
+     "text": "**AOP** typically presents for the first time in premature babies during day 2-7 of life.",
+     "style": "disc"
+    },
+    {
+     "text": "The baby presents with a clear pause in breathing which lasts longer than 20 seconds if not managed, followed by desaturation detected in the pulse oximeter or clinical cyanosis. Many babies start their episodes with oxygen desaturation and bradycardias to be followed by apnoea.",
+     "style": "disc"
+    },
+    {
+     "text": "Many babies present with shorter episodes of apnoea (10-19 seconds) accompanied by oxygen desaturations and or bradycardias, with heart rate below 100 beats per minute or oxygen saturation (SpO2) at or below 90% lasting longer than 10 seconds.",
+     "style": "disc"
+    },
+    {
+     "text": "The differential diagnosis of Apnoea of Prematurity is extensive. All the following conditions may present with apnoea during the course of illness: Sepsis, **NEC**, Meningitis, Subtle seizures, Anemia, Hypotension, Hypertension, **PDA**, Cardiac Failure, Hypovolemia, Acute Painful Stimuli, **IVH**, **HIE**, Congenital Brain Malformations, Pneumonia, intrinsic / extrinsic mass or lesions causing airway obstruction, upper airway collapse, Phrenic Nerve Paralysis, **RDS**, Pneumothorax, Hypoxia, chest malformations, Pulmonary Hemorrhage, Aspiration, **GORD**, Intestinal Perforation, Abdominal Distension, Hypoglycaemia, Hypocalcemia, Hyponatraemia , Hypernatraemia, Hyperammonemia, Hypothermia , Hyperthermia, Neonatal Abstinence Syndrome, Opiates, Prostin, Phenobarbitone, and Chloral Hydrate).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-13"
+  },
+  {
+   "type": "h3",
+   "page": 88,
+   "text": "2.6.5 Diagnosis:",
+   "id": "2.6-14"
+  },
+  {
+   "type": "p",
+   "page": 88,
+   "text": "The diagnosis is clinical in a preterm baby who fulfils all the following criteria:",
+   "id": "2.6-15"
+  },
+  {
+   "type": "ul",
+   "page": 88,
+   "items": [
+    {
+     "text": "Pause in breathing of ≥ 20 seconds, or ≥ 10 seconds with bradycardia (Heart rate <100 bpm) or with Oxygen desaturation (SaO**₂** drops below 85–90%) during the event.",
+     "style": "disc"
+    },
+    {
+     "text": "More than one episode is documented.",
+     "style": "disc"
+    },
+    {
+     "text": "Other causes of apnoea are excluded or are highly unlikely on clinical grounds: (Include but not limited to infection, hypoglycemia, electrolyte imbalance, airway obstruction, congenital heart disease, pneumothorax, seizures, **IVH**, anaemia, and metabolic acidosis).",
+     "style": "disc"
+    },
+    {
+     "text": "Apnoea is not due to medications prescribed for the baby or ingested through breast milk.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-16"
+  },
+  {
+   "type": "h3",
+   "page": 88,
+   "text": "2.6.6 Assessment:",
+   "id": "2.6-17"
+  },
+  {
+   "type": "ul",
+   "page": 88,
+   "items": [
+    {
+     "text": "Ensure the baby is positioned correctly in the incubator or cot. The head and neck which are poorly positioned are frequent causes of apnoea in preterm babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Review the observation chart, apnoea chart, blood glucose, blood gas, latest electrolyte panel and medications list with doses.",
+     "style": "disc"
+    },
+    {
+     "text": "Examine each baby thoroughly upon the first episode and during the worsening periods of apnoea with particular attention to:",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-18"
+  },
+  {
+   "type": "table",
+   "page": 88,
+   "header": [
+    [
+     "**Position (Obstruction)**"
+    ],
+    [
+     "**Signs of sepsis**"
+    ],
+    [
+     "**Perfusion**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Chest (Pneumothorax or** **Pneumonia)**"
+     ],
+     [
+      "Pallor (Anaemia)"
+     ],
+     [
+      "Abdomen (**NEC**)"
+     ]
+    ],
+    [
+     [
+      "**Heart murmur**"
+     ],
+     [
+      "Seizure"
+     ],
+     [
+      "Bulging fontannel (IVH)"
+     ]
+    ]
+   ],
+   "grid": true,
+   "region": {
+    "pdf_page": 112,
+    "box": [
+     71,
+     457,
+     520,
+     549
+    ]
+   },
+   "id": "2.6-19"
+  },
+  {
+   "type": "h3",
+   "page": 88,
+   "text": "2.6.7 Workup:",
+   "id": "2.6-20"
+  },
+  {
+   "type": "p",
+   "page": 88,
+   "text": "There is no mandatory work up if the clinician is expert and the baby is well apart from the apnoea. **Blood glucose** and **blood gases** are very advisable in all babies at the onset of the condition and during worsening episodes. Tests should be tailored according to clinical assessment and should not be done as a bundle. These may include:",
+   "id": "2.6-21"
+  },
+  {
+   "type": "ul",
+   "page": 88,
+   "items": [
+    {
+     "text": "CBC, Electrolyte Panel, Blood Gas.",
+     "style": "disc"
+    },
+    {
+     "text": "CXR, AXR, and Cranial USS.",
+     "style": "disc"
+    },
+    {
+     "text": "Septic Screen.",
+     "style": "disc"
+    },
+    {
+     "text": "Echocardiograph.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-22"
+  },
+  {
+   "type": "h3",
+   "page": 89,
+   "text": "2.6.8 Management:",
+   "id": "2.6-23"
+  },
+  {
+   "type": "h4",
+   "page": 89,
+   "text": "Prevention:",
+   "id": "2.6-24"
+  },
+  {
+   "type": "ul",
+   "page": 89,
+   "items": [
+    {
+     "text": "All babies ≤ 32 weeks of gestation should be loaded with a loading dose of **Caffeine** upon admission to **NICU**, followed by maintenance doses.",
+     "style": "disc"
+    },
+    {
+     "text": "Nurses should ensure the head and neck are positioned correctly during wake and sleep status. This is achieved by positioning the head and neck in neutral position to maintain a patent airway. Avoid neck hyperextension or excessive flexion, as both can compromise the airway. Support the baby with small rolls or positioning aids to maintain posture.",
+     "style": "disc"
+    },
+    {
+     "text": "All neonates < 34 weeks gestation should be routinely monitored with O2 saturation monitor for at least the first 7 days of life or until there has been no apnoeic episodes for at least 5 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Premature babies who are born at ≥ 34 weeks who did not develop apnoea by their 5th post-natal day are very unlikely to develop it later and can be safely discharged. The parents should be given the usual advice re sleep position, avoidance of co-sleeping and a **SIDS** information sheet.",
+     "style": "disc"
+    },
+    {
+     "text": "Use appropriate pain relief strategies during cannulation, blood sampling, bloodletting or other painful procedures.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-25"
+  },
+  {
+   "type": "p",
+   "page": 89,
+   "text": "**Management of Episodes of AOP**: Follow stepwise approach:",
+   "id": "2.6-26"
+  },
+  {
+   "type": "ul",
+   "page": 89,
+   "items": [
+    {
+     "text": "**Step 1:** Tactile stimulation: start by gentle rubbing of soles of feet or chest wall.",
+     "style": "disc"
+    },
+    {
+     "text": "**Step 2:** Repositioning followed by suctioning of mouth and nostrils. This is only indicated if judged necessary by assessment including inspection and auscultation. Consider a trial of prone positioning as this may reduce the frequency of apnoea.",
+     "style": "disc"
+    },
+    {
+     "text": "**Step 3:** Provision of oxygen or increase the already provided **O2**.",
+     "style": "disc"
+    },
+    {
+     "text": "**Step 4:** Provide Positive Pressure Ventilation until resumption of spontaneous respiration.",
+     "style": "disc"
+    },
+    {
+     "text": "**Step 5:** If **PPV** is required frequently start or review and optimize **LFNC**, **HFNC** or **CPAP**.",
+     "style": "disc"
+    },
+    {
+     "text": "**Step 6:** Start mechanical ventilation.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-27"
+  },
+  {
+   "type": "p",
+   "page": 89,
+   "text": "***Note**: Babies who are still apnoeic 30-60 seconds of tactile stimulation, adjustment of position and provision of oxygen requires **PPV**.",
+   "id": "2.6-28"
+  },
+  {
+   "type": "h4",
+   "page": 90,
+   "text": "Ongoing Management of babies with AOP",
+   "id": "2.6-29"
+  },
+  {
+   "type": "ul",
+   "page": 90,
+   "items": [
+    {
+     "text": "Provide continuous **Pulse Oximetry** for all babies < 34 weeks. Intermittent 4-6 hourly O2 saturation for stable babies 34-35 weeks in NICU, post-natal or Transitional Care ward may suffice.",
+     "style": "disc"
+    },
+    {
+     "text": "Limit the use of **Apnoea monitor** to babies ≥ 34 weeks who are stable. Babies with documented Apnoea during monitoring should be shifted to continuous **Pulse Oximetry**.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider investigations in cases of worsening apnoeas to exclude other pathological causes.",
+     "style": "disc"
+    },
+    {
+     "text": "**Caffeine Citrate**: Give routinely to all babies ≤ 32 weeks. It can be given orally or **IV**. A loading intravenous dose should be followed 12-24 hours later by the maintenance dose. Ideally the first dose is given as soon as practical during the first 24 hours of life. Start Caffeine as soon as possible in babies > 32 weeks if they develop **AOP**.",
+     "style": "disc"
+    },
+    {
+     "text": "**FiO2**: Some babies benefit from slight increase of inspired FiO2 either per incubator (25-30%) or Low flow nasal cannula (0.1-0.2 LPM).",
+     "style": "disc"
+    },
+    {
+     "text": "High Flow Nasal Cannula (**HFNC**) is especially effective with obstructive apnoeas and is of proven benefit as add on to Caffeine in mixed Apnoeas.",
+     "style": "disc"
+    },
+    {
+     "text": "Nasal **CPAP** is effective with mixed and obstructive apnoeas. 4-5 cm.H2O is adequate starting pressure. It may be increased in increments to 6-7 cm.H2O.",
+     "style": "disc"
+    },
+    {
+     "text": "Mechanical Ventilation: This is indicated when **Caffeine** and **HFNC** and or **CPAP** have been tried and there are still significant apnoeas. It is effective in all types of Apnoeas.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor the blood gases of babies requiring HFNC, Nasal CPAP, or mechanical ventilation. Avoid hypercarbia and hypocarbia.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-30"
+  },
+  {
+   "type": "h4",
+   "page": 90,
+   "text": "Indications of Escalation of Treatment:",
+   "id": "2.6-31"
+  },
+  {
+   "type": "p",
+   "page": 90,
+   "text": "Escalation of treatment while on **Caffeine** is indicated in the presence of any:",
+   "id": "2.6-32"
+  },
+  {
+   "type": "ul",
+   "page": 90,
+   "items": [
+    {
+     "text": "Prolonged Apnoea: single episode requiring **PPV** for ≥2 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Recurrent significant apnoeas: defined ≥ 2 Apnoea episodes in any 12 hours period requiring short period of **PPV** < 2 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Excessive moderate apnoeas or desaturations: defined as ≥ 6 episodes of apnoeas and or desaturation (O2 saturation ≤ 85%) requiring stimulation or additional O2 in any consecutive 12 hours period.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-33"
+  },
+  {
+   "type": "p",
+   "page": 91,
+   "text": "**Escalation Steps**: Evaluate and reassess the baby before applying any of the following steps singularly or in combination:",
+   "id": "2.6-34"
+  },
+  {
+   "type": "ul",
+   "page": 91,
+   "items": [
+    {
+     "text": "Suction and optimal positioning.",
+     "style": "disc"
+    },
+    {
+     "text": "Additional continuous oxygen per incubator or **LFNC** 0.1-0.2 liters.",
+     "style": "disc"
+    },
+    {
+     "text": "Start or Increase **HFNC** Flow rate or FiO2 (5-10% higher than the base line O2 requirement).",
+     "style": "disc"
+    },
+    {
+     "text": "Start or Adjust **SIPAP** or Nasal Intermittent Positive Pressure Ventilation: set peak pressures at 14 cm H2O, rates 20-30 per minute and inflation time of 0.3 seconds.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider Mechanical ventilation in babies who develop **more** than one episode requiring prolonged **PPV** > 2 minutes in any 24 hours period. Use volume guarantee of 4 ml per kg per breath and backup rate of 20 breath per minute.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider Septic screen and antibiotic as per clinical assessment especially in babies with worsening episodes.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider blood transfusion if the Haemoglobin is ≤ 9 gram per dl.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider Gastro- Oesophageal investigations or management as per associated symptoms.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider Investigations and initial therapy for Necrotising Enterocolitis in the appropriate clinical setting.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider **Doxapram** after discussion with the Consultant.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-35"
+  },
+  {
+   "type": "h4",
+   "page": 91,
+   "text": "Medications:",
+   "id": "2.6-36"
+  },
+  {
+   "type": "h4",
+   "page": 91,
+   "text": "Caffeine:",
+   "id": "2.6-37"
+  },
+  {
+   "type": "ul",
+   "page": 91,
+   "items": [
+    {
+     "text": "The **Caffeine** loading dose is 20 mg per kg of **Caffeine Citrate** per dose, intravenously.",
+     "style": "disc"
+    },
+    {
+     "text": "Start daily maintenance dose of 5 mg per kg per dose, IV, 24 hours after the loading dose. Oral route, with the same dose, is advisable only once the infant tolerate full enteral feedings.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider increasing the Caffeine maintenance dose to 10 mg per kg per dose, once daily, in babies with frequent apnoeas while on maintenance Caffeine dose.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not check Caffeine levels on a routine basis. The only indication is to exclude Toxicity. The therapeutic trough serum concentration of Caffeine is: 50 – 180 micromol per litre; levels > 260 µicromol per liter are considered toxic.",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust the maintenance dose weekly for changes in body weight.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-38"
+  },
+  {
+   "type": "ul",
+   "page": 92,
+   "items": [
+    {
+     "text": "Continue **Caffeine** until at least 33-34 weeks of gestational age. It is possible to have a trial of **Caffeine cessation at** earlier gestation when an infant has been free of clinically significant apnea/bradycardia events off **HFNC**, **CPAP** or other **NIV** for 5 - 7 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Caffeine should not be discontinued at any gestation unless the baby has no documented apnoea of prematurity for the previous 5 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with chronic lung disease are likely to require Caffeine until they are 42-43 weeks old.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies who has been on Caffeine need to be observed in the hospital with pulse oximetry for a minimum of 5 days after its discontinuation.",
+     "style": "disc"
+    },
+    {
+     "text": "Restart **Caffeine** if there are episodes of apnoea, bradycardia, or oxygen desaturation.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid discharging a baby home on **Caffeine**. This is a major decision which require multidisciplinary meeting, parents informed approval and justification.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-39"
+  },
+  {
+   "type": "h3",
+   "page": 92,
+   "text": "2.6.9 Documentation:",
+   "id": "2.6-40"
+  },
+  {
+   "type": "ul",
+   "page": 92,
+   "items": [
+    {
+     "text": "Document all episodes of Apnoea and the intervention required to correct, including no intervention.",
+     "style": "disc"
+    },
+    {
+     "text": "Use the Apnoea chart, “see Appendix 2”. Enter all the data required including duration, action taken, colour observed, oxygen saturations, heart rate and any precipitating factor.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-41"
+  },
+  {
+   "type": "h3",
+   "page": 92,
+   "text": "2.6.10 Parental Communication:",
+   "id": "2.6-42"
+  },
+  {
+   "type": "ul",
+   "page": 92,
+   "items": [
+    {
+     "text": "Explain to the parents about apnoea of prematurity, alarms as well as possible ways of treating.",
+     "style": "disc"
+    },
+    {
+     "text": "Promote parent’s involvement in the Apnoeas care of their baby.",
+     "style": "disc"
+    },
+    {
+     "text": "Explain to parents Apnoea of Prematurity is an expected occurrence in preterm babies and usually resolve by the time they are ≥ 34 weeks gestation. Explain some babies may continue to have less frequent episodes until term or beyond.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-43"
+  },
+  {
+   "type": "h4",
+   "page": 93,
+   "text": "References:",
+   "id": "2.6-44"
+  },
+  {
+   "type": "ul",
+   "page": 93,
+   "items": [
+    {
+     "text": "Eichenwald EC; Committee on Fetus and Newborn, American Academy of Pediatrics. Apnea of prematurity. Pediatrics. 2016;137(1): e20153757. doi:10.1542/peds.2015- 3757.",
+     "style": "disc"
+    },
+    {
+     "text": "Lorch SA, Srinivasan L, Escobar GJ. Epidemiology of apnea and bradycardia resolution in premature infants. Pediatrics. 2011;128(2): e366-e373. doi:10.1542/peds.2010-1567.",
+     "style": "disc"
+    },
+    {
+     "text": "Gozal D, Teng R-J, Werthammer JW. Apnea of prematurity and oxidative stress: potential implications. Antioxidants (Basel). 2024;13(11):1304. doi:10.3390/antiox13111304.",
+     "style": "disc"
+    },
+    {
+     "text": "Thach BT, et al. Immature control of breathing and apnea of prematurity. J Perinatol. 2021;41:1736-1748. doi:10.1038/s41372-021-01010-z.",
+     "style": "disc"
+    },
+    {
+     "text": "Schmidt B, Roberts RS, Davis P, et al.; Caffeine for Apnea of Prematurity Trial Group. Long-term effects of caffeine therapy for apnea of prematurity. N Engl J Med. 2007;357(19):1893-1902. doi:10.1056/NEJMoa073679.",
+     "style": "disc"
+    },
+    {
+     "text": "Schmidt B, Roberts RS, Anderson PJ, et al. Survival without disability to age 5 years after neonatal caffeine therapy for apnea of prematurity. JAMA. 2012;307(3):275-282. doi:10.1001/jama.2011.2024.",
+     "style": "disc"
+    },
+    {
+     "text": "Giannone A, et al. Apnea of prematurity: an update. Paediatr Respir Rev. 2019; 32:24-",
+     "style": "disc",
+     "items": [
+      {
+       "text": "doi:10.1055/s-0039-1678669.",
+       "style": "num",
+       "num": "29."
+      }
+     ]
+    },
+    {
+     "text": "Poets CF, et al. Apnoea of Prematurity and Neurodevelopmental Outcomes. Front Pediatr. 2021; 9:755677. doi:10.3389/fped.2021.755677.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.6-45"
+  },
+  {
+   "type": "p",
+   "page": 94,
+   "text": "Appendix 1",
+   "id": "2.6-46"
+  },
+  {
+   "type": "h4",
+   "page": 94,
+   "text": "APNOEA OF PREMATURITY FLOW CHART",
+   "id": "2.6-47"
+  },
+  {
+   "type": "chart",
+   "page": 94,
+   "chart": "apnoea-flowchart",
+   "id": "2.6-48"
+  },
+  {
+   "type": "h4",
+   "page": 95,
+   "text": "Appendix 2 Apnoea of Prematurity Record of Events",
+   "id": "2.6-49"
+  },
+  {
+   "type": "form",
+   "page": 95,
+   "form": "apnoea-record",
+   "id": "2.6-50"
+  }
+ ],
+ "charts": [
+  {
+   "id": "apnoea-flowchart",
+   "section": "2.6",
+   "page": 94,
+   "kind": "figure",
+   "title": "APNOEA OF PREMATURITY FLOW CHART",
+   "group": "chart",
+   "image": "neonatal-guideline/book/apnoea-flowchart.webp",
+   "pdfText": [
+    "Preterm Baby Identified as Fulfilling Apnoea of Prematurity Definition",
+    "Other causes of Apnoea excluded",
+    "Any",
+    "of",
+    "Cessation of breathing for Cessation of breathing for ≥10 seconds Cessation of breathing for ≥10",
+    "≥20 seconds with a heart rate < 100 bpm seconds with SpO2 < 90 %",
+    "Follow",
+    "steps",
+    "1,2,3",
+    "Step1 Step 2 Step 3",
+    "Ensure neck and head are in Remove secretions from mouth or Start Tactile",
+    "neutral position nose if present Stimulation",
+    "Assess Response after 10-15 Seconds of starting Intervention",
+    "**O2 Sat ≥ 90 % and** • **No Effective breathing or**",
+    "**Heart rate > 100 bpm and** • **O2 Sat < 90% longer than 10 seconds**",
+    "Effective breathing. • **HR< 100 bpm**",
+    "Assess Response after 10-",
+    "15 Seconds of starting • **Start free flow oxygen (100 %) or**",
+    "increase oxygen if on nasal cannula",
+    "Intervention **or CPAP.**",
+    "O2 Sat < 90% or",
+    "HR< 100 bpm",
+    "O2 Sat ≥ 90% or rising and",
+    "Heart rate > 100 bpm and",
+    "Effective breathing. • **No Effective breathing or**",
+    "O2 Sat < 90% or",
+    "HR< 100 bpm",
+    "**Continue to monitor.** • **Start PPV 16/5, 30% O2.**",
+    "**Record in Apnoea Chart.** • **Doctor to assess the baby.**",
+    "Consider mechanical ventilation",
+    "Is escalation required?",
+    "CPAP, LFNC, HFNC,",
+    "NIPPV, Ventilation?"
+   ],
+   "text": [
+    "**Preterm Baby Identified as Fulfilling Apnoea of Prematurity Definition**",
+    "**Other causes of Apnoea excluded**",
+    "> **Any of**",
+    "- Cessation of breathing for ≥20 seconds",
+    "- Cessation of breathing for ≥10 seconds with a heart rate < 100 bpm",
+    "- Cessation of breathing for ≥10 seconds with SpO2 < 90 %",
+    "> **Follow steps** 1,2,3",
+    "- **Step1** Ensure neck and head are in neutral position",
+    "- **Step 2** Remove secretions from mouth or nose if present",
+    "- **Step 3** Start Tactile Stimulation",
+    "> Assess Response after 10-15 Seconds of starting Intervention",
+    "# ",
+    "- **O₂ Sat ≥ 90 % and**",
+    "- **Heart rate > 100 bpm and**",
+    "- Effective breathing.",
+    "> **Continue to monitor.**",
+    "**Record in Apnoea Chart.**",
+    "- Is escalation required? CPAP, LFNC, HFNC, NIPPV, Ventilation?",
+    "# ",
+    "- **No Effective breathing or**",
+    "- **O₂ Sat < 90% longer than 10 seconds**",
+    "- **HR< 100 bpm**",
+    "> **Start free flow oxygen (100 %) or increase oxygen if on nasal cannula or CPAP.**",
+    "- **O₂ Sat < 90% or**",
+    "- **HR< 100 bpm**",
+    "> Assess Response after 10-15 Seconds of starting",
+    "- **O₂ Sat ≥ 90% or rising and**",
+    "- **Heart rate > 100 bpm and**",
+    "- Effective breathing.",
+    "- **No Effective breathing or**",
+    "- **O₂ Sat < 90% or**",
+    "- **HR< 100 bpm**",
+    "> **Start PPV 16/5, 30% O₂.**",
+    "**Doctor to assess the baby.**",
+    "**Consider mechanical ventilation**"
+   ],
+   "region": {
+    "pdf_page": 118,
+    "box": [
+     38,
+     104,
+     568,
+     754
+    ]
+   }
+  }
+ ],
+ "forms": [
+  {
+   "id": "apnoea-record",
+   "section": "2.6",
+   "page": 95,
+   "kind": "record",
+   "title": "Apnoea of Prematurity Record of Events",
+   "tag": "Appendix 2",
+   "rules": {
+    "title": "GENERAL RULES",
+    "lines": [
+     "Rule out mechanical obstruction as the first step in all cases of AOP.",
+     "Consider increasing the Caffeine dose in babies who have ≥ 6 desaturations in any 12 hours period.",
+     "Consider increasing or starting **LFNC**, **CPAP** or **HFNC** in babies with frequent desaturations.",
+     "Arrange blood gas analysis in babies with frequent apnoeas or desaturations.",
+     "Consider Ventilation for babies who require ≥ 2 PPV in any 12 hours period."
+    ]
+   },
+   "columns": [
+    {
+     "id": "date",
+     "label": "Date",
+     "type": "date"
+    },
+    {
+     "id": "time",
+     "label": "Time",
+     "type": "time"
+    },
+    {
+     "id": "duration",
+     "label": "Apnoea Duration in seconds",
+     "type": "number"
+    },
+    {
+     "id": "spo2",
+     "label": "Lowest O2 Saturation",
+     "type": "number"
+    },
+    {
+     "id": "hr",
+     "label": "Lowest recorded Heart Rate",
+     "type": "number"
+    },
+    {
+     "id": "description",
+     "label": "Description of Events",
+     "type": "text"
+    },
+    {
+     "id": "feed",
+     "label": "Relation to feed",
+     "type": "text"
+    },
+    {
+     "id": "action",
+     "label": "*Action, Comments and Name of Observant",
+     "type": "text"
+    }
+   ],
+   "rows": 9,
+   "footnote": "***Action Comment Glossary**: **TS**: Tactile Stimulation, **P**: Positioning, **S**: Suction, **FFO**: Free Flow Oxygen, **IO**: Increased O2",
+   "region": {
+    "pdf_page": 119,
+    "box": [
+     70,
+     94,
+     567,
+     709
+    ]
+   },
+   "pdfText": [
+    "GENERAL RULES",
+    "Rule out mechanical obstruction as the first step in all cases of AOP.",
+    "Consider increasing the Caffeine dose in babies who have ≥ 6 desaturations in any 12 hours period.",
+    "Consider increasing or starting **LFNC**, **CPAP** or **HFNC** in babies with frequent desaturations.",
+    "Arrange blood gas analysis in babies with frequent apnoeas or desaturations.",
+    "Consider Ventilation for babies who require ≥ 2 PPV in any 12 hours period.",
+    "S L H r L Description fe R *Action, Comments and",
+    "a o e e o e e",
+    "D T se D A t w a co w d l",
+    "at im c u p ur e r r e of Events at Name of Observant",
+    "e o r n a s t d s i",
+    "e nd at oe ti t R ed t on",
+    "s io a o at",
+    "n n e",
+    "in O2 to",
+    "***Action Comment Glossary**: **TS**: Tactile Stimulation, **P**: Positioning, **S**: Suction, **FFO**: Free Flow",
+    "Oxygen, **IO**: Increased O2"
+   ]
+  }
+ ],
+ "signatures": []
+}

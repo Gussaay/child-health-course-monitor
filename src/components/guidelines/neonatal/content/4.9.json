@@ -1,0 +1,1171 @@
+{
+ "id": "4.9",
+ "title": "4.9 Neonatal Acute Kidney Injury",
+ "pages": [
+  264,
+  273
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 264,
+   "text": "4.9 Neonatal Acute Kidney Injury",
+   "id": "4.9-1"
+  },
+  {
+   "type": "h3",
+   "page": 264,
+   "text": "4.9.1 Definition and epidemiology:",
+   "id": "4.9-2"
+  },
+  {
+   "type": "ul",
+   "page": 264,
+   "items": [
+    {
+     "text": "The diagnosis of AKI in neonate is problem due to difficulty in the interpretation of creatinine level, which can be highly variable. Novel biomarkers of renal damage that allow for the earlier identification of AKI in neonates include urine neutrophil gelatinase -associated lipocalin ,cystatin C, kidney injury molecule -1 and others, but these are not of proven value or in routine clinical use .",
+     "style": "disc"
+    },
+    {
+     "text": "Incidence is up to 25% in critically ill neonates",
+     "style": "disc"
+    },
+    {
+     "text": "Non-oliguric AKI is common >50%.",
+     "style": "disc"
+    },
+    {
+     "text": "Is associated with increased mortality up to 60%, hypertension, chronic kidney disease and microalbuminuria",
+     "style": "disc"
+    },
+    {
+     "text": "Acute Kidney Injury (AKI) is a sudden deuteriation in renal function leads to disturbance in the fluids and electrolytes balance of the body as well as impaired waste excretion.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-3"
+  },
+  {
+   "type": "h3",
+   "page": 264,
+   "text": "4.9.2 Risk factors for AKI:",
+   "id": "4.9-4"
+  },
+  {
+   "type": "ul",
+   "page": 264,
+   "items": [
+    {
+     "text": "Maternal exposure to NSAID and ACE inhibitors",
+     "style": "disc"
+    },
+    {
+     "text": "Low birth weight (LBW/prematurity)",
+     "style": "disc"
+    },
+    {
+     "text": "Resuscitations at birth /birth asphyxia",
+     "style": "disc"
+    },
+    {
+     "text": "Sepsis",
+     "style": "disc"
+    },
+    {
+     "text": "Nephrotoxic drugs (aminoglycosides, vancomycin, amphotericin and acyclovir)",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiothoracic and other surgery",
+     "style": "disc"
+    },
+    {
+     "text": "Extra corporeal membrane oxygenation (ECMO).",
+     "style": "disc"
+    },
+    {
+     "text": "Renal disease (usually congenital anomalies of the kidney and urinary tract (CAKUT).",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-5"
+  },
+  {
+   "type": "h3",
+   "page": 264,
+   "text": "4.9.3 Suspect neonatal AKI if:",
+   "id": "4.9-6"
+  },
+  {
+   "type": "ul",
+   "page": 264,
+   "items": [
+    {
+     "text": "Oliguria: urine output <1ml/kg/hr., or no urine output by 48hr of age.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase serum creatinine (0.2-0.3mg/dl) per day to 150-200% from base line.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-7"
+  },
+  {
+   "type": "p",
+   "page": 265,
+   "text": "Neonatal acute kidney injury KDIGO classification:",
+   "id": "4.9-8"
+  },
+  {
+   "type": "table",
+   "page": 265,
+   "header": [
+    [
+     "**stage**"
+    ],
+    [
+     "**Serum creatinine (SCr)**"
+    ],
+    [
+     "**Urine Out Put**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**0**"
+     ],
+     [
+      "No change in SCr or rise <0.3mg/dl"
+     ],
+     [
+      ">0.5ml/kg/hr"
+     ]
+    ],
+    [
+     [
+      "**1**"
+     ],
+     [
+      "SCr rise >0.3mg/dl within 48hours",
+      "or",
+      "SCr rise > 1.5 -1.9 x reference SCr within 7days"
+     ],
+     [
+      "<0.5ml/kg/hr for 6-12hr"
+     ]
+    ],
+    [
+     [
+      "**2**"
+     ],
+     [
+      "SCr rise >2.0 -2.9 x reference SCr"
+     ],
+     [
+      "<0.5ml/kg/hr for>12hr"
+     ]
+    ],
+    [
+     [
+      "**3**"
+     ],
+     [
+      "SCr rise >3.0 x reference SCr",
+      "or >2.5 mg/dl. or 0.3ml/kg/hr for >24hr or recipient of dialysis"
+     ],
+     [
+      "<0.3ml/kg/hr>24hr or anuria for>12hr."
+     ]
+    ]
+   ],
+   "id": "4.9-9"
+  },
+  {
+   "type": "h3",
+   "page": 265,
+   "text": "4.9.4 Diagnostic approach:",
+   "id": "4.9-10"
+  },
+  {
+   "type": "h4",
+   "page": 265,
+   "text": "History:",
+   "id": "4.9-11"
+  },
+  {
+   "type": "ul",
+   "page": 265,
+   "items": [
+    {
+     "text": "Review maternal creatinine, drugs profile.",
+     "style": "disc"
+    },
+    {
+     "text": "Recognize the presence of AKI and stage by using the KDIGO criteria",
+     "style": "disc"
+    },
+    {
+     "text": "Urine output monitoring.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-12"
+  },
+  {
+   "type": "h4",
+   "page": 265,
+   "text": "Examination:",
+   "id": "4.9-13"
+  },
+  {
+   "type": "ul",
+   "page": 265,
+   "items": [
+    {
+     "text": "Thorough clinical examination from head to toes and look for volume (hydration) status",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-14"
+  },
+  {
+   "type": "h4",
+   "page": 265,
+   "text": "Laboratory investigation:",
+   "id": "4.9-15"
+  },
+  {
+   "type": "ul",
+   "page": 265,
+   "items": [
+    {
+     "text": "urinary biochemistry, urine for blood, protein and cast, urine MC/S",
+     "style": "disc"
+    },
+    {
+     "text": "Fraction excretion of sodium (FeNa) :< 2.5% and urine osmolality >400mOsm /kg indicate pre renal AKI",
+     "style": "disc"
+    },
+    {
+     "text": "U&E, creatinine, plasma bicarbonate, Na, K, Ca, PO4, Mg, ALP, albumin, LFTs and glucose and electrolytes",
+     "style": "disc"
+    },
+    {
+     "text": "Full blood count including blood film",
+     "style": "disc"
+    },
+    {
+     "text": "Coagulation screen",
+     "style": "disc"
+    },
+    {
+     "text": "Blood culture /CRP",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-16"
+  },
+  {
+   "type": "h4",
+   "page": 265,
+   "text": "Imaging:",
+   "id": "4.9-17"
+  },
+  {
+   "type": "ul",
+   "page": 265,
+   "items": [
+    {
+     "text": "Chest Xray if respiratory or cardiac sign,",
+     "style": "disc"
+    },
+    {
+     "text": "Ultrasonography (U/S): see diahram below",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-18"
+  },
+  {
+   "type": "chart",
+   "page": 266,
+   "chart": "fig-266-1",
+   "id": "4.9-19"
+  },
+  {
+   "type": "h3",
+   "page": 267,
+   "text": "4.9.5 Medical management:",
+   "id": "4.9-20"
+  },
+  {
+   "type": "p",
+   "page": 267,
+   "text": "Management of AKI should be focused on modifiable factors:",
+   "id": "4.9-21"
+  },
+  {
+   "type": "ul",
+   "page": 267,
+   "items": [
+    {
+     "text": "Preventing additional kidney injury.",
+     "style": "disc"
+    },
+    {
+     "text": "Optimizing nutrition",
+     "style": "disc"
+    },
+    {
+     "text": "Minimizing fluid overload",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain normal electrolytes and acid base status, in oliguric AKI ,do not give potassium and phosphate unless there is significant hypokalemia or hypophosphatemia",
+     "style": "disc"
+    },
+    {
+     "text": "Specific treatment for underlying cause.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid antibiotics that may cause further kidney injury",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain adequate renal perfusion:",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-22"
+  },
+  {
+   "type": "p",
+   "page": 267,
+   "text": "In severely ill neonates, who at risk of ischemic AKI, correction of pre-renal factors such as dehydration, poor cardiac output, hypovolemia and acid base and electrolytes abnormalities is important to prevent development of AKI. **Volume status should be assessed**",
+   "id": "4.9-23"
+  },
+  {
+   "type": "h4",
+   "page": 267,
+   "text": "Assessment and management of intravascular volume status:",
+   "id": "4.9-24"
+  },
+  {
+   "type": "table",
+   "page": 267,
+   "header": [
+    [
+     "**Hydration status**"
+    ],
+    [
+     "**Clinical features**"
+    ],
+    [
+     "**Initial management**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Dehydrated**"
+     ],
+     [
+      "Tachycardia, cool hands, feet and nose, prolonged capillary refill, low Bp (late sign), dry mucous membrane, sunken eyes"
+     ],
+     [
+      "Fluid resuscitation 10ml/kg, normal saline over 30mintues asses urine output and repeat if necessary"
+     ]
+    ],
+    [
+     [
+      "**Euvolemic**"
+     ],
+     [],
+     [
+      "Fluid challenge 10 ml/kg 0.9% saline over I h, with Frusemide 2-4mg/kg iv, maximum 12mg/kg/day."
+     ]
+    ],
+    [
+     [
+      "**Intravascular fluid overloaded**"
+     ],
+     [
+      "Tachycardia, gallop rhythm, raised JVP and BP, palpable liver"
+     ],
+     [
+      "Restrict fluid",
+      "Frusemide 2-4mg/kg iv, maximum 12mg/kg/day.",
+      "Dialysis if no response"
+     ]
+    ]
+   ],
+   "id": "4.9-25"
+  },
+  {
+   "type": "h3",
+   "page": 267,
+   "text": "4.9.6 Equation for percent fluid overload:",
+   "id": "4.9-26"
+  },
+  {
+   "type": "p",
+   "page": 267,
+   "text": "% fluid overload =total fluid in(L)-Total fluid out (L) x100 Admission weight (kg)",
+   "id": "4.9-27"
+  },
+  {
+   "type": "ul",
+   "page": 267,
+   "items": [
+    {
+     "text": "Management of electrolytes abnormalities.",
+     "style": "disc"
+    },
+    {
+     "text": "Correct metabolic acidosis",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure adequate nutrition.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase caloric intake to 150% of maintenance need: 100x (body wt.)",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid nephrotoxic medication, and adjust the medication according to GFR.",
+     "style": "disc"
+    },
+    {
+     "text": "Aminophylline in asphyxiated neonate decrease serum creatinine",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-28"
+  },
+  {
+   "type": "chart",
+   "page": 268,
+   "chart": "fig-268-1",
+   "id": "4.9-29"
+  },
+  {
+   "type": "h3",
+   "page": 269,
+   "text": "4.9.7 Renal Replacement therapy (RRT):",
+   "id": "4.9-30"
+  },
+  {
+   "type": "h4",
+   "page": 269,
+   "text": "Indications:",
+   "id": "4.9-31"
+  },
+  {
+   "type": "ul",
+   "page": 269,
+   "items": [
+    {
+     "text": "Severe hyperkalemia un responsive to conservative therapy.",
+     "style": "disc"
+    },
+    {
+     "text": "Un controlled acidosis cannot be safely corrected because of sodium or volume overloaded risk",
+     "style": "disc"
+    },
+    {
+     "text": "Severe volume overloaded with uncontrolled hypertension, pulmonary oedema or cardiac failure",
+     "style": "disc"
+    },
+    {
+     "text": "Progressive uremia with deterioration in general condition.",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-32"
+  },
+  {
+   "type": "h4",
+   "page": 269,
+   "text": "Advantage and disadvantage of the different types of renal replacement therapy:",
+   "id": "4.9-33"
+  },
+  {
+   "type": "table",
+   "page": 269,
+   "header": [
+    [
+     "**Dialysis modalities**"
+    ],
+    [
+     "**Benefits**"
+    ],
+    [
+     "**Disadvantage**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Peritoneal Dialysis (PD)**"
+     ],
+     [
+      "Can be carried out by word nurse, easy to access, may be continued indefinitely with Tenckhoff catheter"
+     ],
+     [
+      "Risk of peritonitis, leakage, drainage problems, rapid removal of large volume is difficult."
+     ]
+    ],
+    [
+     [
+      "**Hemodialysis (HD**)"
+     ],
+     [
+      "Gold standard solute clearance, use to rapid remove large volume fluid"
+     ],
+     [
+      "Require hemodynamically stable patient, vascular access may be difficult"
+     ]
+    ],
+    [
+     [
+      "**Continuous Renal Replacement Therapy (CRRT)**"
+     ],
+     [
+      "Good ultrafiltration"
+     ],
+     [
+      "Require continuous anti coagulation vascular access may be difficult"
+     ]
+    ]
+   ],
+   "id": "4.9-34"
+  },
+  {
+   "type": "h4",
+   "page": 269,
+   "text": "Peritoneal Dialysis (PD):",
+   "id": "4.9-35"
+  },
+  {
+   "type": "p",
+   "page": 269,
+   "text": "PD catheter insertion:",
+   "id": "4.9-36"
+  },
+  {
+   "type": "ul",
+   "page": 269,
+   "items": [
+    {
+     "text": "Parents’ consent",
+     "style": "disc"
+    },
+    {
+     "text": "Insert urinary catheter to empty the urinary bladder",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure aseptic technique",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare the set of PD lines and spike the PD fluids",
+     "style": "disc"
+    },
+    {
+     "text": "Clean the area with povidone iodine",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-37"
+  },
+  {
+   "type": "ul",
+   "page": 270,
+   "items": [
+    {
+     "text": "Infiltrate insertion site (lateral to the umbilicus) with lignocaine; additional IV sedation may be needed",
+     "style": "disc"
+    },
+    {
+     "text": "Infiltrate the abdominal cavity with 10 – 15 ml/kg PD fluid using 20G or larger canula prior to catheter insertion. This will help prevent traumatic puncture of underlying viscous",
+     "style": "disc"
+    },
+    {
+     "text": "Check catheter for any breakages (by withdrawing the stylet) before insertion",
+     "style": "disc"
+    },
+    {
+     "text": "Make a small skin incision (slightly smaller than the diameter of the catheter) using a sharp pointed blade. Do not cut the muscle layer",
+     "style": "disc"
+    },
+    {
+     "text": "Introduce the catheter with the stylet perpendicular to the abdominal wall while controlling the length with the dominant hand, until the peritoneum is pierced.",
+     "style": "disc"
+    },
+    {
+     "text": "The stylet is then withdrawn and the catheter gently pushed in, directing it towards either iliac fossa until all the perforations are well within the peritoneal cavity",
+     "style": "disc"
+    },
+    {
+     "text": "Check the catheter flow",
+     "style": "disc"
+    },
+    {
+     "text": "Fix the catheter gently with one stitch suture and tightly fix a plaster",
+     "style": "disc"
+    },
+    {
+     "text": "Initially 2- 3 quick cycles are done to ensure patency and good flow",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-38"
+  },
+  {
+   "type": "h4",
+   "page": 270,
+   "text": "Prescription:",
+   "id": "4.9-39"
+  },
+  {
+   "type": "ul",
+   "page": 270,
+   "items": [
+    {
+     "text": "Flush the catheter until the effluent is clear of blood and debris",
+     "style": "disc"
+    },
+    {
+     "text": "Use continuous 24h cycling, initially with20-30mincycles (10 min fill,10min dwell ,10min drain) then varying according to response",
+     "style": "disc"
+    },
+    {
+     "text": "Start with 10ml/kg fill volume, can be build up to 40ml/kg if no leakage",
+     "style": "disc"
+    },
+    {
+     "text": "It is usual start with 1.36% dialysate, can be increased concentration if fluid removal inadequate.",
+     "style": "disc"
+    },
+    {
+     "text": "For more details click on the link: https://drive.google.com/file/d/171Mzqa77ecGdfTnSlWU7VS9c7pxXc9u3/view ?usp=drive_link",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-40"
+  },
+  {
+   "type": "h4",
+   "page": 270,
+   "text": "Contraindications:",
+   "id": "4.9-41"
+  },
+  {
+   "type": "ul",
+   "page": 270,
+   "items": [
+    {
+     "text": "Diaphragmatic hernia defects",
+     "style": "disc"
+    },
+    {
+     "text": "Intraabdominal surgery",
+     "style": "disc"
+    },
+    {
+     "text": "Necrotizing Entero Colitis NEC",
+     "style": "disc"
+    },
+    {
+     "text": "Bladder Exstrophy",
+     "style": "disc"
+    },
+    {
+     "text": "Gastroschisis",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-42"
+  },
+  {
+   "type": "h4",
+   "page": 271,
+   "text": "Reference values of serum creatinine in neonates",
+   "id": "4.9-43"
+  },
+  {
+   "type": "table",
+   "page": 271,
+   "header": [
+    [
+     "**Age**"
+    ],
+    [
+     "**10th**"
+    ],
+    [
+     "**Median**"
+    ],
+    [
+     "**90th**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Day 1**"
+     ],
+     [
+      "0.49"
+     ],
+     [
+      "0.62"
+     ],
+     [
+      "0.79"
+     ]
+    ],
+    [
+     [
+      "**Day 3**"
+     ],
+     [
+      "0.37"
+     ],
+     [
+      "0.48"
+     ],
+     [
+      "0.61"
+     ]
+    ],
+    [
+     [
+      "**Week 1**"
+     ],
+     [
+      "0.31"
+     ],
+     [
+      "0.38"
+     ],
+     [
+      "0.50"
+     ]
+    ],
+    [
+     [
+      "**Week 2**"
+     ],
+     [
+      "0.27"
+     ],
+     [
+      "0.35"
+     ],
+     [
+      "0.45"
+     ]
+    ],
+    [
+     [
+      "**Week 4**"
+     ],
+     [
+      "0.23"
+     ],
+     [
+      "0.28"
+     ],
+     [
+      "0.36"
+     ]
+    ]
+   ],
+   "id": "4.9-44"
+  },
+  {
+   "type": "h4",
+   "page": 271,
+   "text": "Normal GFR value: pre term Bbay",
+   "id": "4.9-45"
+  },
+  {
+   "type": "table",
+   "page": 271,
+   "header": [
+    [
+     "**Age**"
+    ],
+    [
+     "**Mean GFR± SD(ml/min/1.73m2)**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**1-3 days**"
+     ],
+     [
+      "14.0±5"
+     ]
+    ],
+    [
+     [
+      "**1-7days**"
+     ],
+     [
+      "18.7±5.5"
+     ]
+    ],
+    [
+     [
+      "**4-8days**"
+     ],
+     [
+      "44.3±9.3"
+     ]
+    ],
+    [
+     [
+      "**3-13 days**"
+     ],
+     [
+      "47.8±10.7"
+     ]
+    ],
+    [
+     [
+      "**8-14days**"
+     ],
+     [
+      "35.4±13.4"
+     ]
+    ],
+    [
+     [
+      "**15 days-4months**"
+     ],
+     [
+      "67.4±16.6"
+     ]
+    ]
+   ],
+   "id": "4.9-46"
+  },
+  {
+   "type": "p",
+   "page": 271,
+   "text": "GFR= Hight (cm)xk/Scr k=0.33 in infant <2.5kg.",
+   "id": "4.9-47"
+  },
+  {
+   "type": "h4",
+   "page": 271,
+   "text": "Normal GFR value: term baby",
+   "id": "4.9-48"
+  },
+  {
+   "type": "table",
+   "page": 271,
+   "header": [
+    [
+     "**Age**"
+    ],
+    [
+     "**Mean GFR± SD(ml/min/1.73m2)**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**1-3 days**"
+     ],
+     [
+      "20.8±5"
+     ]
+    ],
+    [
+     [
+      "**3-4 days**"
+     ],
+     [
+      "39.0±15.1"
+     ]
+    ],
+    [
+     [
+      "**4-14days**"
+     ],
+     [
+      "36.8±7.2"
+     ]
+    ],
+    [
+     [
+      "**6-14days**"
+     ],
+     [
+      "54.6±7.6"
+     ]
+    ],
+    [
+     [
+      "**15-19days**"
+     ],
+     [
+      "46.9±12.5"
+     ]
+    ],
+    [
+     [
+      "**1-3 months**"
+     ],
+     [
+      "85.3±35.1"
+     ]
+    ]
+   ],
+   "id": "4.9-49"
+  },
+  {
+   "type": "p",
+   "page": 271,
+   "text": "GFR= Height (cm) x k/Scr k=0.33 in infant <2.5kg.",
+   "id": "4.9-50"
+  },
+  {
+   "type": "p",
+   "page": 272,
+   "text": "**The type of catheter:** Tenckhoff catheter (double cuff, coiled swan-neck catheter).",
+   "id": "4.9-51"
+  },
+  {
+   "type": "table",
+   "page": 272,
+   "header": [
+    [
+     "**Catheter**"
+    ],
+    [
+     "**Size**"
+    ],
+    [
+     "**Priming volume**"
+    ],
+    [
+     "**Child weight**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Infant.**"
+     ],
+     [
+      "23cm"
+     ],
+     [
+      "1.7ml"
+     ],
+     [
+      "Under 5kg"
+     ]
+    ],
+    [
+     [
+      "**Paediatric.**"
+     ],
+     [
+      "42cm"
+     ],
+     [
+      "2.4ml"
+     ],
+     [
+      "5 -30kg"
+     ]
+    ]
+   ],
+   "id": "4.9-52"
+  },
+  {
+   "type": "h4",
+   "page": 272,
+   "text": "Causes of AKI :",
+   "id": "4.9-53"
+  },
+  {
+   "type": "table",
+   "page": 272,
+   "header": [
+    [
+     "**Pre renal**"
+    ],
+    [
+     "**Renal /Intrinsic**"
+    ],
+    [
+     "**Post renal**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "• **Inadequate renal perfusion**",
+      "• **Hypovolemia**",
+      "• **Hypoperfusion**",
+      "• **Hypoxia**"
+     ],
+     [
+      "Nephrotoxic agents:",
+      "• Indomethacin",
+      "• Ibuprofen",
+      "• Aminoglycosides",
+      "• Renal vein thrombosis",
+      "• Pyelonephritis"
+     ],
+     [
+      "• Posterior urethral valve",
+      "• Neurogenic bladder",
+      "• Urethral stenosis",
+      "• Ureteropelvic junction obstruction"
+     ]
+    ]
+   ],
+   "id": "4.9-54"
+  },
+  {
+   "type": "h4",
+   "page": 273,
+   "text": "References:",
+   "id": "4.9-55"
+  },
+  {
+   "type": "ul",
+   "page": 273,
+   "items": [
+    {
+     "text": "Clinical practice guideline for the prevention and management of peritoneal dialysis associated infections in children: 2024 update",
+     "style": "disc"
+    },
+    {
+     "text": "Kamath N, Borzych-Duzalka D, Kaur A, et al. Pediatric peritoneal dialysis training program and its relationship to peritonitis: a study of the International Pediatric Peritoneal Dialysis Network. Pediatr Nephrol 2023; 38: 4111–4118. 20230705.",
+     "style": "disc"
+    },
+    {
+     "text": "Zappittelli M, Ambalavanan N, Askenazi DJ, et al. Developing a neonatal acuted kidney injury definition. A report form the NIDDK neonatal AKI workshop. Pediatr Res. 2017 doi: 10.1038/pr.2017.136.",
+     "style": "disc"
+    },
+    {
+     "text": "Selewski DT, Charlton JR, Jetton JG, Guillet R, Mhanna MJ, Askenazi DJ, Kent AL.Pediatrics. 2015",
+     "style": "disc"
+    }
+   ],
+   "id": "4.9-56"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-266-1",
+   "section": "4.9",
+   "page": 266,
+   "kind": "figure",
+   "title": "Diagnostic Approach — Kidney Injury",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-266-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Diagnostic Approach — Kidney Injury",
+    "~ Ultrasound-Guided Diagnostic Pathway",
+    "> ① **Renal Ultrasound**",
+    "Initial imaging to guide diagnostic classification of kidney injury",
+    "# Dilated pelvicalyceal system or calculi",
+    "> **Dilated Pelvicalyceal System or Calculi**",
+    "Obstruction or stone disease identified on ultrasound",
+    "> ② **Urological Referral**",
+    "- Refer to urology for further evaluation",
+    "- Assess for urinary tract obstruction or nephrolithiasis",
+    "# Large, echo-bright kidneys",
+    "> **Large, Echo-Bright Kidneys**",
+    "Bilateral enlarged and hyperechoic kidneys on ultrasound",
+    "> ② **Acute Kidney Injury (AKI)**",
+    "- Investigate precipitating cause",
+    "- Optimise fluid balance and renal perfusion",
+    "- Monitor renal function closely",
+    "# Small kidney or cyst",
+    "> **Small Kidney or Renal Cyst**",
+    "Small or atrophic kidney, or cystic lesion identified",
+    "> ② **Chronic Kidney Disease (CKD)**",
+    "- Nephrology referral",
+    "- Long-term monitoring of renal function",
+    "- Manage complications of CKD",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 290,
+    "box": [
+     90.0,
+     72.0,
+     541.2,
+     744.2
+    ]
+   }
+  },
+  {
+   "id": "fig-268-1",
+   "section": "4.9",
+   "page": 268,
+   "kind": "figure",
+   "title": "Algorithm for Oliguria Management",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-268-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Algorithm for Oliguria Management",
+    "> ① **Oliguria**",
+    "Urine output below expected threshold — initiate assessment and first-line management",
+    "> ② **First-Line Management**",
+    "- Fluid therapy to restore intravascular volume",
+    "- Restoration of cardiac output",
+    "- Correct precipitating factors",
+    "- Correct acid-base imbalances",
+    "- Correct electrolyte disturbances",
+    "> **Oliguria resolved?** — **Yes — Diuresis achieved** → ✓ **Diuresis**: Urine output restored — continue monitoring · **No — persists** ↓",
+    "> ③ **Furosemide Trial**",
+    "- Administer Furosemide (loop diuretic)",
+    "- Reassess urine output response",
+    "> **Oliguria resolved after Furosemide?** — **Yes — Diuresis achieved** → ✓ **Diuresis after Furosemide**: Maintain diuresis — monitor fluid balance · **No — persists** ↓",
+    "> ④ **Kidney Replacement Therapy (KRT)**",
+    "- Indicated for refractory oliguria",
+    "- Options: peritoneal dialysis or haemodialysis",
+    "- Monitor for fluid overload > 10% body weight",
+    "→ ⚠ **Fluid Overload > 10%**: Urgent indication for Kidney Replacement Therapy — initiate promptly",
+    "> ⑤ **Chronic Kidney Disease (CKD)**",
+    "- Long-term sequela of persistent acute kidney injury",
+    "- Nephrology follow-up essential",
+    "- Monitor GFR, blood pressure, and electrolytes",
+    "→ ✓ **Recovery**: Resolution of acute episode — ongoing renal surveillance",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 292,
+    "box": [
+     72.0,
+     72.0,
+     523.2,
+     744.2
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

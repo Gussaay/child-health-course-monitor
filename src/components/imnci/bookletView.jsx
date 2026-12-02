@@ -70,6 +70,14 @@ const DOSE_TAG = /{{dose:(.*?)}}/;
 // The part's drugs by id, so a dose named in a treatment line can open its table.
 const DoseContext = createContext(null);
 
+// The interactive chart (Protocols and Guidelines), from the recording form
+// filled for the child: the classification picked out, a red circle round
+// each assess line that decided it, and each dose worked out for the child.
+// Null in Protocol management, where the chart reads as printed.
+//   { marked(pageId, englishLine) -> bool, questionMarked(pageId) -> bool,
+//     matched: { catKey: ruleIndex }, dose(drugId) -> text|'' }
+export const InteractiveChart = createContext(null);
+
 /**
  * One treatment line: the words, then the dose it points to as a small tag.
  * Tapping the tag opens that drug's dose table under the line.
@@ -83,6 +91,8 @@ const TreatmentLine = ({ line, drugLabels }) => {
     const words = m ? text.replace(DOSE_TAG, '').replace(/[\s:—-]+$/, '') : text;
     const drugId = m ? m[1].trim() : null;
     const drug = drugId && doses ? doses.byId[drugId] : null;
+    const live = useContext(InteractiveChart);
+    const childDose = live && drugId ? live.dose(drugId) : '';
     const tagCls = 'ms-1 inline-block align-middle text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/80 border border-slate-500 text-slate-800 whitespace-nowrap';
     return (
         <li className="leading-snug">
@@ -99,6 +109,11 @@ const TreatmentLine = ({ line, drugLabels }) => {
                     ) : (
                         <span className={tagCls}>{drugLabels[drugId] || drugId}</span>
                     ))}
+                    {childDose && (
+                        <span className="mt-0.5 block w-fit rounded border border-sky-700 bg-sky-50 px-1.5 py-0.5 text-[12px] font-bold text-sky-900" data-testid="child-dose">
+                            {childDose}
+                        </span>
+                    )}
                 </span>
             </span>
             {open && drug && (
@@ -337,7 +352,10 @@ const RuleCells = ({ rule, edit, catKey, index, drugLabels, t, ar, ctx }) => {
     };
 };
 
-const AssessPanel = ({ page, t, setPage }) => {
+// A red circle round a printed line, as a health worker circles the chart.
+const RED_RING = 'rounded-[999px] px-1.5 -mx-1.5 ring-[2.5px] ring-red-600 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]';
+
+const AssessPanel = ({ page, en = page, t, setPage, live = null }) => {
     if (setPage) {
         return (
             <div className="space-y-2 border-2 border-dashed border-slate-500 bg-white/60 p-2 text-[13px]">
@@ -361,7 +379,7 @@ const AssessPanel = ({ page, t, setPage }) => {
             {page.question && (
                 <div className="flex flex-col items-center">
                     <div className="w-full border-2 border-slate-800 bg-white px-3 py-2 text-center font-bold uppercase text-[13px] text-slate-900">
-                        {page.question}
+                        {live?.questionMarked(page.id) ? <span className={RED_RING} data-testid="pg-marked">{page.question}</span> : page.question}
                     </div>
                     <div className="border-x-2 border-b-2 border-slate-800 bg-white px-3 py-0.5 text-xs font-bold">
                         {t('clinical_ui.protocol.booklet.if_yes', 'IF YES')}
@@ -373,13 +391,13 @@ const AssessPanel = ({ page, t, setPage }) => {
                     {page.ask?.length > 0 && (
                         <div>
                             <div className="font-bold italic mb-1">{t('clinical_ui.protocol.booklet.ask', 'ASK:')}</div>
-                            <ul className="space-y-1">{page.ask.map((a, i) => <li key={i} className="flex gap-1.5"><span aria-hidden="true">•</span><span>{a}</span></li>)}</ul>
+                            <ul className="space-y-1.5">{page.ask.map((a, i) => <AssessLine key={i} text={a} on={!!live?.marked(page.id, en.ask?.[i])} />)}</ul>
                         </div>
                     )}
                     {page.look?.length > 0 && (
                         <div>
                             <div className="font-bold italic mb-1">{t('clinical_ui.protocol.booklet.look', 'LOOK, LISTEN, FEEL:')}</div>
-                            <ul className="space-y-1">{page.look.map((a, i) => <li key={i} className="flex gap-1.5"><span aria-hidden="true">•</span><span>{a}</span></li>)}</ul>
+                            <ul className="space-y-1.5">{page.look.map((a, i) => <AssessLine key={i} text={a} on={!!live?.marked(page.id, en.look?.[i])} />)}</ul>
                         </div>
                     )}
                 </div>
@@ -391,7 +409,21 @@ const AssessPanel = ({ page, t, setPage }) => {
     );
 };
 
+const AssessLine = ({ text, on }) => (
+    <li className="flex gap-1.5">
+        <span aria-hidden="true">•</span>
+        {on ? <span><span className={`${RED_RING} font-semibold`} data-testid="pg-marked">{text}</span></span> : <span>{text}</span>}
+    </li>
+);
+
 const ClassifyTable = ({ page, categories, drugLabels, edit, t, ar, ctx, setSide }) => {
+    const live = useContext(InteractiveChart);
+    const picked = (catKey, i) => !!live && live.matched?.[catKey] === i;
+    const pickedBadge = (
+        <span className="mt-1 block w-fit mx-auto rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-bold not-italic normal-case text-white" data-testid="pg-classified">
+            ✓ {t('guidelines.live.classified', 'This child')}
+        </span>
+    );
     const withSide = page.categories.length > 1;
     const sideLabel = (catKey) => page.sideLabels?.[catKey] || (ar ? categories[catKey]?.titleAr || arOf(categories[catKey]?.title || '') : categories[catKey]?.title) || catKey;
     const side = (catKey) => (edit
@@ -412,9 +444,10 @@ const ClassifyTable = ({ page, categories, drugLabels, edit, t, ar, ctx, setSide
                         {rules.map((rule, i) => {
                             const c = rowColor(rule.classification?.color);
                             const cells = RuleCells({ rule, edit, catKey, index: i, drugLabels, t, ar, ctx });
+                            const on = picked(catKey, i);
                             return (
-                                <div key={rule.id || i} className="border-2 text-[13px] text-slate-900" style={{ background: c.background, borderColor: c.border }}>
-                                    <div className="px-2.5 py-1.5 font-bold italic uppercase text-center border-b" style={{ borderColor: c.border }}>{cells.label}</div>
+                                <div key={rule.id || i} className={`border-2 text-[13px] text-slate-900 ${on ? 'outline outline-4 outline-slate-900' : ''}`} style={{ background: c.background, borderColor: c.border }}>
+                                    <div className="px-2.5 py-1.5 font-bold italic uppercase text-center border-b" style={{ borderColor: c.border }}>{cells.label}{on && pickedBadge}</div>
                                     <div className="px-2.5 py-1.5 font-bold border-b" style={{ borderColor: c.border }}>{cells.signs}</div>
                                     <div className="px-2.5 py-1.5">{cells.treat}</div>
                                 </div>
@@ -442,13 +475,14 @@ const ClassifyTable = ({ page, categories, drugLabels, edit, t, ar, ctx, setSide
                             const c = rowColor(rule.classification?.color);
                             const cell = { background: c.background, borderColor: c.border };
                             const cells = RuleCells({ rule, edit, catKey, index: i, drugLabels, t, ar, ctx });
+                            const on = picked(catKey, i);
                             return (
-                                <tr key={`${catKey}-${rule.id || i}`}>
+                                <tr key={`${catKey}-${rule.id || i}`} className={on ? 'outline outline-4 outline-slate-900 -outline-offset-2' : ''}>
                                     {withSide && i === 0 && (
                                         <td rowSpan={rules.length} className="border-2 border-slate-800 bg-white p-1.5 text-center text-xs font-bold align-middle">{side(catKey)}</td>
                                     )}
                                     <td className="border-2 p-2 align-top font-bold" style={cell}>{cells.signs}</td>
-                                    <td className="border-2 p-2 align-middle text-center font-bold italic uppercase" style={cell}>{cells.label}</td>
+                                    <td className="border-2 p-2 align-middle text-center font-bold italic uppercase" style={cell}>{cells.label}{on && pickedBadge}</td>
                                     <td className="border-2 p-2 align-top" style={cell}>{cells.treat}</td>
                                 </tr>
                             );
@@ -477,13 +511,14 @@ export const bookletPagesFor = (formType, categories = {}) => {
 // `heading` is the part's banner, left off when only one page is shown.
 export const BookletProtocolView = ({ formType, protocol, doses = [], edit = null, pageIds = null, heading = true }) => {
     const { t, i18n } = useTranslation();
+    const live = useContext(InteractiveChart);
     const ar = i18n.language === 'ar';
     const categories = protocol?.categories || {};
     const drugLabels = Object.fromEntries((doses || []).map((d) => [d.id, drugText(d, 'label', ar) || d.id]));
     const overrides = protocol?.pages || {};
     const pages = bookletPagesFor(formType, categories)
         .filter((p) => !pageIds || pageIds.includes(p.id))
-        .map((p) => ({ ...pageText(p, ar, overrides[p.id]), raw: p }));
+        .map((p) => ({ ...pageText(p, ar, overrides[p.id]), raw: p, en: pageText(p, false, overrides[p.id]) }));
     const listId = `treat-lines-${formType}-${ar ? 'ar' : 'en'}`;
     const ctx = edit ? {
         signOpts: signOptions(formType, protocol, ar),
@@ -537,7 +572,7 @@ export const BookletProtocolView = ({ formType, protocol, doses = [], edit = nul
                             </h3>
                         )}
                         <div className={`grid gap-4 ${hasPanel ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' : ''}`}>
-                            {hasPanel && <AssessPanel page={page} t={t} setPage={edit ? setPage(page) : null} />}
+                            {hasPanel && <AssessPanel page={page} en={page.en} t={t} setPage={edit ? setPage(page) : null} live={edit ? null : live} />}
                             <ClassifyTable page={page} categories={categories} drugLabels={drugLabels} edit={edit} t={t} ar={ar} ctx={ctx} setSide={edit ? setSide(page) : null} />
                         </div>
                     </section>

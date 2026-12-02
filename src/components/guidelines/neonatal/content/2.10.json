@@ -1,0 +1,730 @@
+{
+ "id": "2.10",
+ "title": "2.10 Meconium Aspiration Syndrome",
+ "pages": [
+  140,
+  145
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 140,
+   "text": "2.10 Meconium Aspiration Syndrome",
+   "id": "2.10-1"
+  },
+  {
+   "type": "h3",
+   "page": 140,
+   "text": "Key Points",
+   "id": "2.10-2"
+  },
+  {
+   "type": "ul",
+   "page": 140,
+   "items": [
+    {
+     "text": "Meconium aspiration syndrome (MAS) is a complex respiratory disease associated with significant morbidities and mortalities.",
+     "style": "disc"
+    },
+    {
+     "text": "Supplemental oxygen and non-invasive respiratory support are the main therapies.",
+     "style": "disc"
+    },
+    {
+     "text": "Early recognition and concomitant management is critically important.",
+     "style": "disc"
+    },
+    {
+     "text": "Some neonates present with only mild tachypnea but others can experience severe respiratory failure.",
+     "style": "disc"
+    },
+    {
+     "text": "MAS is typically is a disorder of full term, near term, and post term infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Advanced gestation is associated with high risk for MAS.",
+     "style": "disc"
+    },
+    {
+     "text": "Higher rates of MAS in infants born via emergency caesarean section.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-3"
+  },
+  {
+   "type": "h3",
+   "page": 140,
+   "text": "2.10.1 Definition",
+   "id": "2.10-4"
+  },
+  {
+   "type": "p",
+   "page": 140,
+   "text": "MAS is defined as respiratory distress in an infant born through meconium stained amniotic fluid (MSAF) whose symptoms cannot be otherwise explained.",
+   "id": "2.10-5"
+  },
+  {
+   "type": "h3",
+   "page": 140,
+   "text": "2.10.2 Incidence",
+   "id": "2.10-6"
+  },
+  {
+   "type": "p",
+   "page": 140,
+   "text": "Incidence of MSAF in term birth is 10-16%. The incidence of MAS is between 0.5-2 per 1000 live births.",
+   "id": "2.10-7"
+  },
+  {
+   "type": "h3",
+   "page": 140,
+   "text": "2.10.3 Pathophysiology",
+   "id": "2.10-8"
+  },
+  {
+   "type": "p",
+   "page": 140,
+   "text": "Meconium affects the respiratory system through multiple pathological mechanisms.",
+   "id": "2.10-9"
+  },
+  {
+   "type": "ul",
+   "page": 140,
+   "items": [
+    {
+     "text": "Local inflammation in the lung.",
+     "style": "disc"
+    },
+    {
+     "text": "Mechanical airway obstruction.",
+     "style": "disc"
+    },
+    {
+     "text": "Surfactant inactivation.",
+     "style": "disc"
+    },
+    {
+     "text": "Systemic inflammatory response.",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent pulmonary hypertension of the newborn (PPHN).",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-10"
+  },
+  {
+   "type": "chart",
+   "page": 141,
+   "chart": "fig-141-1",
+   "id": "2.10-11"
+  },
+  {
+   "type": "h3",
+   "page": 141,
+   "text": "2.10.4 Clinical presentation",
+   "id": "2.10-12"
+  },
+  {
+   "type": "ul",
+   "page": 141,
+   "items": [
+    {
+     "text": "Presentation of MAS range from asymptomatic to symptomatic",
+     "style": "circle"
+    },
+    {
+     "text": "Symptomatic infants present with tachypnea, cyanosis, grunting and increased work of breathing, occasionally hyper expanded thorax “Barrel-shaped chest”",
+     "style": "circle"
+    },
+    {
+     "text": "The spectrum ranges from vigorous infant with mild tachypnea and minimally decreased oxygen saturations to severely depressed with hypoxic ischemic encephalopathy (HIE) and hypoxic respiratory failure.",
+     "style": "circle"
+    },
+    {
+     "text": "CXR demonstrates hyperinflation with patchy infiltrates alternating with areas of atelectasis.",
+     "style": "circle"
+    },
+    {
+     "text": "The clinical presentation does not always correlate with the radiographic findings.",
+     "style": "circle"
+    },
+    {
+     "text": "The elevated pulmonary vascular pressure result in Right-to-Left shunting of blood across the ductus arteriosus. This Right-to-Left shunting produces higher Pre-ductal saturation and lower post ductal saturation.",
+     "style": "circle"
+    }
+   ],
+   "id": "2.10-13"
+  },
+  {
+   "type": "h3",
+   "page": 141,
+   "text": "2.10.5 Diagnosis",
+   "id": "2.10-14"
+  },
+  {
+   "type": "ul",
+   "page": 141,
+   "items": [
+    {
+     "text": "History of MSAF combined with postnatal hypoxemia and characteristic CXR help in narrowing the diagnosis of MAS from the other cardiac and respiratory conditions.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-15"
+  },
+  {
+   "type": "ul",
+   "page": 142,
+   "items": [
+    {
+     "text": "Respiratory distress in a neonate born through MSAF",
+     "style": "disc"
+    },
+    {
+     "text": "Supplemental oxygen required to maintain oxygen saturation.",
+     "style": "disc"
+    },
+    {
+     "text": "Absence of congenital malformations of the airway, lungs, or heart.",
+     "style": "disc"
+    },
+    {
+     "text": "PPHN can be diagnosed clinically by differential saturations between pre-ductal and post-ductal by ≥10% (pre-ductal being higher)",
+     "style": "disc"
+    },
+    {
+     "text": "Severity of MAS and PPHN can be assessed by oxygenation Index (OI) OI = ( Mean Airway Pressure X FiO2 X 100 ) / PaO2",
+     "style": "disc"
+    },
+    {
+     "text": "OI ≥ 25 reflect severe hypoxic respiratory failure",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-16"
+  },
+  {
+   "type": "h3",
+   "page": 142,
+   "text": "2.10.6 Clinical Management",
+   "id": "2.10-17"
+  },
+  {
+   "type": "p",
+   "page": 142,
+   "text": "Management of MAS start in the prenatal period and continues to post delivery.",
+   "id": "2.10-18"
+  },
+  {
+   "type": "h4",
+   "page": 142,
+   "text": "Perinatal and Delivery Room Management",
+   "id": "2.10-19"
+  },
+  {
+   "type": "ul",
+   "page": 142,
+   "items": [
+    {
+     "text": "Routine obstetric practice of suctioning the nasopharynx and oropharynx is **NO** LONGER RECOMMENDED.",
+     "style": "disc"
+    },
+    {
+     "text": "Routine amnioinfusion is **NO LONGER RECOMMENDED.**",
+     "style": "disc"
+    },
+    {
+     "text": "The routine intubation and suctioning of the airway of all infants born through thick MSAF is **NO LONGER RECOMMENDED.**",
+     "style": "disc"
+    },
+    {
+     "text": "Current recommendation is to perform initial steps",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Positioning of the airway",
+       "style": "circle"
+      },
+      {
+       "text": "Suctioning of the mouth and nose",
+       "style": "circle"
+      },
+      {
+       "text": "Drying",
+       "style": "circle"
+      },
+      {
+       "text": "Stimulation",
+       "style": "circle"
+      },
+      {
+       "text": "DO NOT DELAY Positive Pressure Ventilation",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Endotracheal intubation is indicated in non-vigorous infants for whom meconium is OBSTRUCTING the airway and preventing effective positive pressure ventilation",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-20"
+  },
+  {
+   "type": "h4",
+   "page": 142,
+   "text": "Respiratory Support",
+   "id": "2.10-21"
+  },
+  {
+   "type": "p",
+   "page": 142,
+   "text": "The gold standard of management of MAS is to give the LEAST invasive form of respiratory support while still ensuring adequate oxygenation and ventilation Oxygen delivery:",
+   "id": "2.10-22"
+  },
+  {
+   "type": "ul",
+   "page": 142,
+   "items": [
+    {
+     "text": "Oxyhood, nasal cannula, humidified High flow nasal cannula",
+     "style": "disc"
+    },
+    {
+     "text": "Non-invasive ventilation:",
+     "style": "disc"
+    },
+    {
+     "text": "Continuous Positive Airway Pressure (CPAP)",
+     "style": "disc"
+    },
+    {
+     "text": "Mechanical ventilation (Conventional)",
+     "style": "disc"
+    },
+    {
+     "text": "High frequency mechanical ventilation",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-23"
+  },
+  {
+   "type": "h4",
+   "page": 143,
+   "text": "Oxygen Therapy",
+   "id": "2.10-24"
+  },
+  {
+   "type": "ul",
+   "page": 143,
+   "items": [
+    {
+     "text": "Oxygen delivered via oxyhood or nasal cannula is satisfactory in most of the mild MAS infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Continuous positive airway pressure (CPAP)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "CPAP in the management of MAS is meant to avoid mechanical ventilation.",
+       "style": "circle"
+      },
+      {
+       "text": "CPAP will improve the atelectasis, reduce air tapping and decrease ventilation-perfusion mismatch, the net result is IMPROVED GAS EXCHANGE",
+       "style": "circle"
+      },
+      {
+       "text": "The early use of CPAP compared to oxyhood will reduce the need of mechanical ventilation",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "2.10-25"
+  },
+  {
+   "type": "h4",
+   "page": 143,
+   "text": "Indications for mechanical ventilation",
+   "id": "2.10-26"
+  },
+  {
+   "type": "ul",
+   "page": 143,
+   "items": [
+    {
+     "text": "FiO2 more than 60 %",
+     "style": "disc"
+    },
+    {
+     "text": "Hypercapnia, PCO2 more than 60 mmHg",
+     "style": "disc"
+    },
+    {
+     "text": "PH is less than 7.25",
+     "style": "disc"
+    },
+    {
+     "text": "Low B.P",
+     "style": "disc"
+    },
+    {
+     "text": "Poor perfusion",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-27"
+  },
+  {
+   "type": "h4",
+   "page": 143,
+   "text": "Pre medication for sedation before intubation conventional mechanical ventilation",
+   "id": "2.10-28"
+  },
+  {
+   "type": "ul",
+   "page": 143,
+   "items": [
+    {
+     "text": "Infants with MAS require higher Tidal volume and higher minute ventilation",
+     "style": "disc"
+    },
+    {
+     "text": "Generally PEEP of 4-7 cmH20 is optimal",
+     "style": "disc"
+    },
+    {
+     "text": "Ventilatory rate between 30-40 breath/ minute",
+     "style": "disc"
+    },
+    {
+     "text": "Inspiratory time (I.T) between 0.35-0.4 seconds",
+     "style": "disc"
+    },
+    {
+     "text": "Peak Inspiratory Pressure (PIP)",
+     "style": "disc"
+    },
+    {
+     "text": "PIP between 22-25 cmH2o",
+     "style": "disc"
+    },
+    {
+     "text": "when PIP approaches 30cmH20 high frequency ventilation should be considered",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-29"
+  },
+  {
+   "type": "h4",
+   "page": 143,
+   "text": "High frequency ventilation (HFV)",
+   "id": "2.10-30"
+  },
+  {
+   "type": "ul",
+   "page": 143,
+   "items": [
+    {
+     "text": "HFV protects the lung from OVERDISTENSION (VOLUTRAUMA) and Alveolar collapse (Atelectotrauma)",
+     "style": "disc"
+    },
+    {
+     "text": "High frequency oscillatory ventilation (HFOV) is the one most frequency used.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-31"
+  },
+  {
+   "type": "h4",
+   "page": 143,
+   "text": "Indications of HFV are",
+   "id": "2.10-32"
+  },
+  {
+   "type": "ul",
+   "page": 143,
+   "items": [
+    {
+     "text": "Persistent Hypercapnia",
+     "style": "disc"
+    },
+    {
+     "text": "Air leak",
+     "style": "disc"
+    },
+    {
+     "text": "PPHN requiring nitric oxide (iNO)",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-33"
+  },
+  {
+   "type": "h4",
+   "page": 144,
+   "text": "Surfactant therapy",
+   "id": "2.10-34"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "Exogenous surfactant administration improves oxygenation and lung compliance",
+     "style": "disc"
+    },
+    {
+     "text": "Surfactant administration reduces the duration of mechanical ventilation and reduce hospital stay",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-35"
+  },
+  {
+   "type": "h4",
+   "page": 144,
+   "text": "Management of PPHN",
+   "id": "2.10-36"
+  },
+  {
+   "type": "p",
+   "page": 144,
+   "text": "Early recognition based on",
+   "id": "2.10-37"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "labile hypoxemia",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen saturation SpO2 right upper limb greater by 10% than the lower limb.",
+     "style": "disc"
+    },
+    {
+     "text": "Echocardiography: evidence of Elevated (PVR) Pulmonary Vascular Resistance",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-38"
+  },
+  {
+   "type": "h4",
+   "page": 144,
+   "text": "Supportive Management",
+   "id": "2.10-39"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "Maintenance of temperature , electrolytes, glucose",
+     "style": "disc"
+    },
+    {
+     "text": "Maintenance of hemoglobin, B.P and pH, fluids",
+     "style": "disc"
+    },
+    {
+     "text": "Minimal handling",
+     "style": "disc"
+    },
+    {
+     "text": "Cover the eyes and ears",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-40"
+  },
+  {
+   "type": "h4",
+   "page": 144,
+   "text": "Oxygenation target",
+   "id": "2.10-41"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "Pulse oximeter in the right upper limb spo2 between 90%- 95%",
+     "style": "disc"
+    },
+    {
+     "text": "Post ductal SpO2 should be more than 80%",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-42"
+  },
+  {
+   "type": "h4",
+   "page": 144,
+   "text": "Pulmonary Vasodilators",
+   "id": "2.10-43"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "Oxygen is potent vasodilator",
+     "style": "disc"
+    },
+    {
+     "text": "Inhaled Nitric Oxide (iNO)",
+     "style": "disc"
+    },
+    {
+     "text": "sildenafil",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-44"
+  },
+  {
+   "type": "p",
+   "page": 144,
+   "text": "**Normalization of acid-base status Acidosis** exacerbates **vasoconstriction**",
+   "id": "2.10-45"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "Correct acidosis to PH between 7.25-7.40",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-46"
+  },
+  {
+   "type": "h4",
+   "page": 144,
+   "text": "Antibiotics:",
+   "id": "2.10-47"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "There is no evidence for routine use of antibiotics in MAS.",
+     "style": "disc"
+    },
+    {
+     "text": "Antibiotics is indicated if there is maternal risk factor",
+     "style": "disc"
+    },
+    {
+     "text": "If intubation and mechanical is needed,",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-48"
+  },
+  {
+   "type": "h4",
+   "page": 144,
+   "text": "Sedation and muscle relaxant",
+   "id": "2.10-49"
+  },
+  {
+   "type": "ul",
+   "page": 144,
+   "items": [
+    {
+     "text": "Fentanyl and morphine are commonly used routine use of muscle relaxant should be avoided.",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-50"
+  },
+  {
+   "type": "h4",
+   "page": 145,
+   "text": "References",
+   "id": "2.10-51"
+  },
+  {
+   "type": "ul",
+   "page": 145,
+   "items": [
+    {
+     "text": "Journal of Perinatology",
+     "style": "disc"
+    },
+    {
+     "text": "Seminars In Perinatology",
+     "style": "disc"
+    },
+    {
+     "text": "Clinics In Perinatology",
+     "style": "disc"
+    },
+    {
+     "text": "Avery’s Diseases of The Newborn 11th Edition",
+     "style": "disc"
+    },
+    {
+     "text": "Fanaroff And Martin’s Neonatal And Perinatal Medicine Twelfth Edition",
+     "style": "disc"
+    },
+    {
+     "text": "Avery & Macdonald’s Neonatology Eight Edition",
+     "style": "disc"
+    }
+   ],
+   "id": "2.10-52"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-141-1",
+   "section": "2.10",
+   "page": 141,
+   "kind": "figure",
+   "title": "Pathophysiology of meconium aspiration syndrome",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-141-1.webp",
+   "pdfText": [],
+   "text": [
+    "**Meconium aspiration** → Airway obstructio · Surfactant deactivati · Cytokines and complement activation · vasoconstriction",
+    "**Airway obstructio** → Air leak · Atelectasis",
+    "**Surfactant deactivati** → Atelectasis",
+    "**Cytokines and complement activation** → Inflammation",
+    "**Air leak** · **Atelectasis** · **Inflammation** → Respiratory failure",
+    "**vasoconstriction** → Persistent pulmonary hypertension",
+    "**Compromised fetus** → Fetal hypoxia → Persistent pulmonary hypertension",
+    "**Respiratory failure** ↔ **Persistent pulmonary hypertension**",
+    "Pathophysiology of meconium aspiration syndrome"
+   ],
+   "region": {
+    "pdf_page": 165,
+    "box": [
+     81.0,
+     72.0,
+     529.6,
+     347.0
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}
