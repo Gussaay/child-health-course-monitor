@@ -2299,9 +2299,9 @@
    "id": "7.4-107"
   },
   {
-   "type": "chart",
+   "type": "form",
    "page": 447,
-   "chart": "fig-447-1",
+   "form": "wat-1",
    "id": "7.4-108"
   }
  ],
@@ -2388,11 +2388,30 @@
    "section": "7.4",
    "page": 446,
    "kind": "figure",
-   "title": "",
-   "group": "figure",
+   "title": "Weaning Analgesics and Sedatives: Opioid and Benzodiazepine Weaning Algorithm based on Duration of Exposure",
+   "group": "chart",
    "image": "neonatal-guideline/book/fig-446-1.webp",
    "pdfText": [],
-   "text": [],
+   "text": [
+    "# WEANING ANALGESICS AND SEDATIVES",
+    "**Opioid and Benzodiazepine Weaning Algorithm based on Duration of Exposure**",
+    "> Opioid and Benzodiazepine Duration of use",
+    "**Duration of opioid and/or benzodiazepine exposure to be addressed daily on rounds**",
+    "- **1 to 3 days** → No taper necessary. For high dose may wean 20% to 50% of original dose every 6 to 12 hours → Weaning complete",
+    "- **4 to 7 days*** → 15% to 20% of original dose daily",
+    "- **8 to 14 days** → 10% to 15% of original dose daily",
+    "- **15 to 21 days** → 5% to 10% of original dose daily (OR 10% to 15% of original dose every 48 hours)",
+    "- **Greater than 21 days** → 3% to 5% of original dose daily (OR 5% to 10% of original dose every 48 hours",
+    "> N-PASS and WAT-1 scores per guidelines",
+    "# N-PASS pain score greater than 3 AND WAT-1 greater than or equal to 3",
+    "- Hold off on wean for 24 to 48 hours (may give prn dose).",
+    "- Remain at same dose or increase to previous dose until signs and symptoms well controlled and scores acceptable. Then continue recommended daily wean % as above.",
+    "- For infants with discordant scores use clinical judgment.",
+    "# N-PASS pain score less than or equal to 3 AND WAT-1 less than 3",
+    "> Continue recommended daily wean % as above → Weaning complete",
+    "~ \"Original Dose\" = maximal dose prior to weaning (pre-weaning maximal dose). Refer to \"Note 2\" for when dose converted IV to Enteral.",
+    "~ *midazolam duration of exposure 4 to 7 days: Doses less than or equal to 60 mcg/kg/hr may be weaned by 10 mcg/kg/hr daily as tolerated"
+   ],
    "region": {
     "pdf_page": 470,
     "box": [
@@ -2402,30 +2421,233 @@
      620.2
     ]
    }
-  },
+  }
+ ],
+ "forms": [
   {
-   "id": "fig-447-1",
+   "id": "wat-1",
    "section": "7.4",
    "page": 447,
-   "kind": "figure",
-   "title": "",
-   "group": "figure",
-   "image": "neonatal-guideline/book/fig-447-1.webp",
-   "pdfText": [
-    "**Appendix 8.11:** FLACC Pain Scale"
+   "kind": "score",
+   "title": "Withdrawal Assessment Tool – 1 (WAT – 1)",
+   "tag": "© 2007 L.S. Franck and M.A.Q. Curley. All Rights reserved. Reproduced by permission of Authors.",
+   "columns": 12,
+   "groups": [
+    {
+     "title": "Information from patient record, previous 12 hours",
+     "items": [
+      {
+       "id": "stools",
+       "label": "Any loose /watery stools",
+       "options": [
+        [
+         "No",
+         0
+        ],
+        [
+         "Yes",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "vomit",
+       "label": "Any vomiting/wretching/gagging",
+       "options": [
+        [
+         "No",
+         0
+        ],
+        [
+         "Yes",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "temp",
+       "label": "Temperature > 37.8°C",
+       "options": [
+        [
+         "No",
+         0
+        ],
+        [
+         "Yes",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2 minute pre-stimulus observation",
+     "items": [
+      {
+       "id": "state",
+       "label": "State",
+       "options": [
+        [
+         "SBS¹ ≤ 0 or asleep/awake/calm",
+         0
+        ],
+        [
+         "SBS¹ ≥ +1 or awake/distressed",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "tremor",
+       "label": "Tremor",
+       "options": [
+        [
+         "None/mild",
+         0
+        ],
+        [
+         "Moderate/severe",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "sweat",
+       "label": "Any sweating",
+       "options": [
+        [
+         "No",
+         0
+        ],
+        [
+         "Yes",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "movement",
+       "label": "Uncoordinated/repetitive movement",
+       "options": [
+        [
+         "None/mild",
+         0
+        ],
+        [
+         "Moderate/severe",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "yawn",
+       "label": "Yawning or sneezing",
+       "options": [
+        [
+         "None or 1",
+         0
+        ],
+        [
+         "≥2",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1 minute stimulus observation",
+     "items": [
+      {
+       "id": "startle",
+       "label": "Startle to touch",
+       "options": [
+        [
+         "None/mild",
+         0
+        ],
+        [
+         "Moderate/severe",
+         1
+        ]
+       ]
+      },
+      {
+       "id": "tone",
+       "label": "Muscle tone",
+       "options": [
+        [
+         "Normal",
+         0
+        ],
+        [
+         "Increased",
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Post-stimulus recovery",
+     "items": [
+      {
+       "id": "calm",
+       "label": "Time to gain calm state (SBS¹ ≤ 0)",
+       "options": [
+        [
+         "< 2min",
+         0
+        ],
+        [
+         "2 - 5min",
+         1
+        ],
+        [
+         "> 5 min",
+         2
+        ]
+       ]
+      }
+     ]
+    }
    ],
-   "text": [],
+   "total": "Total Score (0-12)",
+   "instructions": [
+    "# Withdrawal Assessment Tool (WAT – 1) Instructions",
+    "- Start WAT-1 scoring from the **first day of weaning** in patients who have received opioids +/or benzodiazepines by infusion or regular dosing for prolonged periods (e.g., > 5 days). Continue twice daily scoring until 72 hours after the last dose.",
+    "- The Withdrawal Assessment Tool (WAT-1) should be completed along with the SBS¹ at least once per 12 hour shift (e.g., at 08:00 and 20:00 ± 2 hours). The progressive stimulus used in the SBS¹ assessment provides a standard stimulus for observing signs of withdrawal.",
+    "**Obtain information from patient record (this can be done before or after the stimulus):**",
+    "- ✓ **Loose/watery stools**: Score 1 if any loose or watery stools were documented in the past 12 hours; score 0 if none were noted.",
+    "- ✓ **Vomiting/wretching/gagging**: Score 1 if any vomiting or spontaneous wretching or gagging were documented in the past 12 hours; score 0 if none were noted",
+    "- ✓ **Temperature > 37.8°C**: Score 1 if the modal (most frequently occurring) temperature documented was greater than 37.8 °C in the past 12 hours; score 0 if this was not the case.",
+    "**2 minute pre-stimulus observation:**",
+    "- ✓ **State**: Score 1 if awake and distress (SBS¹: ≥ +1) observed during the 2 minutes prior to the stimulus; score 0 if asleep or awake and calm/cooperative (SBS¹ ≤ 0).",
+    "- ✓ **Tremor**: Score 1 if moderate to severe tremor observed during the 2 minutes prior to the stimulus; score 0 if no tremor (or only minor, intermittent tremor).",
+    "- ✓ **Sweating**: Score 1 if any sweating during the 2 minutes prior to the stimulus; score 0 if no sweating noted.",
+    "- ✓ **Uncoordinated/repetitive movements**: Score 1 if moderate to severe uncoordinated or repetitive movements such as head turning, leg or arm flailing or torso arching observed during the 2 minutes prior to the stimulus; score 0 if no (or only mild) uncoordinated or repetitive movements.",
+    "- ✓ **Yawning or sneezing** > 1: Score 1 if more than 1 yawn or sneeze observed during the 2 minutes prior to the stimulus; score 0 if 0 to 1 yawn or sneeze.",
+    "**1 minute stimulus observation:**",
+    "- ✓ **Startle to touch**: Score 1 if moderate to severe startle occurs when touched during the stimulus; score 0 if none (or mild).",
+    "- ✓ **Muscle tone**: Score 1 if tone increased during the stimulus; score 0 if normal.",
+    "**Post-stimulus recovery:**",
+    "- ✓ **Time to gain calm state** (SBS¹ ≤ 0): Score 2 if it takes greater than 5 minutes following stimulus; score 1 if achieved within 2 to 5 minutes; score 0 if achieved in less than 2 minutes.",
+    "**Sum the 11 numbers in the column for the total WAT-1 score (0-12).**",
+    "~ ¹Curley et al. State behavioral scale: A sedation assessment instrument for infants and young children supported on mechanical ventilation. Pediatr Crit Care Med 2006;7(2):107-114."
+   ],
    "region": {
     "pdf_page": 471,
     "box": [
-     72.0,
-     92.6,
-     542.9,
-     734.2
+     70,
+     91,
+     545,
+     736
     ]
-   }
+   },
+   "pdfText": [
+    "**Appendix 8.11:** FLACC Pain Scale"
+   ]
   }
  ],
- "forms": [],
  "signatures": []
 }

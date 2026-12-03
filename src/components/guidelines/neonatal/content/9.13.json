@@ -682,11 +682,25 @@
    "section": "9.13",
    "page": 535,
    "kind": "figure",
-   "title": "",
-   "group": "figure",
+   "title": "Neonatal Syphilis: Evaluation and Treatment Algorithm Based on Maternal Serology",
+   "group": "chart",
    "image": "neonatal-guideline/book/fig-535-1.webp",
    "pdfText": [],
-   "text": [],
+   "text": [
+    "# Neonatal Syphilis",
+    "**Evaluation and Treatment Algorithm Based on Maternal Serology**",
+    "> ① **Neonate Born to Mother with Reactive Non-Treponemal Test (RPR/VDRL)**",
+    "# ② Immediate Evaluation & Risk Assessment",
+    "**Newborn Titer:**",
+    "- Perform quantitative non-treponemal test on infant serum",
+    "**Physical Examination:**",
+    "- Assess for signs of congenital syphilis",
+    "- Rash, hepatosplenomegaly, snuffles",
+    "**Maternal History:**",
+    "- Was treatment adequate? (Penicillin G, appropriate stage, ≥30 days before delivery)",
+    "- No evidence of relapse or reinfection?",
+    "> **Classify into ONE of Four Clinical Scenarios**"
+   ],
    "region": {
     "pdf_page": 559,
     "box": [
@@ -695,7 +709,85 @@
      524.5,
      750.7
     ]
-   }
+   },
+   "table": {
+    "header": [
+     [
+      "Scenario"
+     ],
+     [
+      "CRITERIA:"
+     ],
+     [
+      "EVALUATION:"
+     ],
+     [
+      "TREATMENT:"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "**SCENARIO 1 — Proven / Highly Probable Congenital Syphilis (CS)**"
+      ],
+      [
+       "Infant exam ABNORMAL →OR→ Infant titer ≥ 4× mother’s titer →OR→ Positive direct detection (Polymerase Chain Reaction [PCR] / Dark-Ground Microscopy [DGM])"
+      ],
+      [
+       "Full Workup required: Cerebrospinal Fluid (CSF) analysis · Complete Blood Count (CBC) with Platelets · Long-bone X-rays"
+      ],
+      [
+       "Aqueous Penicillin G IV OR Procaine Penicillin G IM — 10-day course"
+      ]
+     ],
+     [
+      [
+       "**SCENARIO 2 — Possible Congenital Syphilis (CS)**"
+      ],
+      [
+       "Infant exam NORMAL + Infant titer < 4× mother’s + Maternal treatment INADEQUATE OR Follow-up UNCERTAIN"
+      ],
+      [
+       "Full Workup recommended — if deferred, MUST treat with full 10-day course"
+      ],
+      [
+       "Aqueous Penicillin G IV OR Procaine Penicillin G IM — 10-day course"
+      ]
+     ],
+     [
+      [
+       "**SCENARIO 3 — Less Likely Congenital Syphilis (CS)**"
+      ],
+      [
+       "Infant exam NORMAL + Infant titer < 4× mother’s + Maternal treatment ADEQUATE + Follow-up CERTAIN"
+      ],
+      [
+       "No workup required"
+      ],
+      [
+       "Benzathine Penicillin G — Single IM dose (optional; often given when follow-up is uncertain)"
+      ]
+     ],
+     [
+      [
+       "**SCENARIO 4 — Congenital Syphilis (CS) Unlikely**"
+      ],
+      [
+       "Infant exam NORMAL + Infant titer < 4× mother’s + Mother treated BEFORE pregnancy + SEROFAST status (stable low titer: RPR ≤ 1:4)"
+      ],
+      [
+       "No workup required"
+      ],
+      [
+       "No treatment required — Close serologic follow-up is MANDATORY"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "after": [
+    "~ Source: Sudan National Neonatal Guideline"
+   ]
   }
  ],
  "forms": [],

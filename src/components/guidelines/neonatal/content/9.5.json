@@ -517,11 +517,16 @@
    "section": "9.5",
    "page": 497,
    "kind": "figure",
-   "title": "",
-   "group": "figure",
+   "title": "Neonatal Meningitis — Targeted Management",
+   "group": "chart",
    "image": "neonatal-guideline/book/fig-497-1.webp",
    "pdfText": [],
-   "text": [],
+   "text": [
+    "# Neonatal Meningitis — Targeted Management",
+    "> ⚠ **DO NOT DELAY ANTIBIOTIC TREATMENT** — Start antibiotics **IMMEDIATELY** after lumbar puncture. If lumbar puncture must be delayed, start antibiotics first.",
+    "# ① Antibiotic Choice — Based on Culture Result",
+    "~ Adjust empirical treatment once organism is identified:"
+   ],
    "region": {
     "pdf_page": 521,
     "box": [
@@ -530,7 +535,93 @@
      523.0,
      744.0
     ]
-   }
+   },
+   "table": {
+    "header": [
+     [
+      "Organism"
+     ],
+     [
+      "Treatment"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "**Group B Haemolytic Streptococcus**"
+      ],
+      [
+       "Cefotaxime 50 mg/kg twice daily — 14 days"
+      ]
+     ],
+     [
+      [
+       "***Listeria monocytogenes***"
+      ],
+      [
+       "Ampicillin 50 mg/kg twice daily — 21 days + Gentamicin 5 mg/kg once daily for first 7 days only"
+      ]
+     ],
+     [
+      [
+       "**Gram-Negative Bacteria**"
+      ],
+      [
+       "Cefotaxime — 21 days"
+      ]
+     ],
+     [
+      [
+       "***Pseudomonas aeruginosa***"
+      ],
+      [
+       "Ceftazidime (Intravenous) — 14 to 21 days"
+      ]
+     ],
+     [
+      [
+       "**Methicillin-Resistant Staphylococci**"
+      ],
+      [
+       "Vancomycin (Intravenous) — 14 days"
+      ]
+     ],
+     [
+      [
+       "**Methicillin-Sensitive Staphylococci**"
+      ],
+      [
+       "Cloxacillin (Intravenous) — 14 days"
+      ]
+     ],
+     [
+      [
+       "**Anaerobic Bacteria**"
+      ],
+      [
+       "Metronidazole — 5 to 7 days"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "after": [
+    "# ② Treatment Failure or Antibiotic Intolerance",
+    "~ Consider if: no response to empirical antibiotics after 5–7 days with negative Cerebrospinal Fluid (CSF) culture — OR patient intolerant of ampicillin and cephalosporins",
+    "- **Anaerobic infection** → Metronidazole — 5 to 7 days",
+    "- **Methicillin-Resistant Staphylococci** → Vancomycin (IV) — 14 days",
+    "- **Methicillin-Sensitive Staphylococci** → Cloxacillin (IV) — 14 days",
+    "- ***Pseudomonas aeruginosa*** → Ceftazidime (IV) — 14 to 21 days",
+    "# ③ Fever Management",
+    "**Paracetamol** — oral — 10 mg/kg per dose — every 6 hours when needed — stop when fever subsides",
+    "# ④ Convulsions",
+    "~ Manage according to the Neonatal Seizures protocol — refer to the relevant guideline section",
+    "# ⑤ Raised Intracranial Pressure / Cerebral Oedema",
+    "- **Avoid fluid overload** — monitor daily weight",
+    "- **Reduce** fluid to **two-thirds** (⅔) of calculated maintenance dose — intravenous and oral",
+    "- **Do not exceed** maintenance fluid requirements for the patient's age",
+    "~ Source: Sudan National Neonatal Guideline"
+   ]
   }
  ],
  "forms": [],

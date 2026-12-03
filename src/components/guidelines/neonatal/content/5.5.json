@@ -1089,11 +1089,26 @@
    "section": "5.5",
    "page": 306,
    "kind": "figure",
-   "title": "",
-   "group": "figure",
+   "title": "Flowchart: Neonatal Jaundice Management (Step-by-Step)",
+   "group": "chart",
    "image": "neonatal-guideline/book/fig-306-1.webp",
    "pdfText": [],
-   "text": [],
+   "text": [
+    "# Flowchart: Neonatal Jaundice Management (Step-by-Step)",
+    "> **Any Neonate with Jaundice?**",
+    "> Assess Onset Time, Severity, Risk Factors",
+    "# <24 hrs onset OR Sick Baby",
+    "> → URGENT REFERRAL (Secondary/Tertiary Care)",
+    "# ≥24 hrs onset, Feeding Well",
+    "> → MONITOR + SUPPORT (Primary Care)",
+    "> At Hospital: Check TSB, Risk Stratify",
+    "- Bilirubin < Phototherapy Threshold → Observe + Support",
+    "- Bilirubin ≥ Phototherapy Threshold → Start Phototherapy",
+    "- Bilirubin ≥ Exchange Threshold → NICU Referral for Exchange",
+    "> Recheck TSB every 6–12 hrs",
+    "- Responds to Phototherapy → Continue until safe",
+    "- No Response to Phototherapy → Refer to NICU (Exchange ± IVIG)"
+   ],
    "region": {
     "pdf_page": 330,
     "box": [
@@ -1109,11 +1124,18 @@
    "section": "5.5",
    "page": 308,
    "kind": "figure",
-   "title": "",
-   "group": "figure",
+   "title": "Example: Hour-specific Bilirubin Nomogram (Bhutani-style)",
+   "group": "chart",
    "image": "neonatal-guideline/book/fig-308-1.webp",
    "pdfText": [],
-   "text": [],
+   "text": [
+    "# Example: Hour-specific Bilirubin Nomogram (Bhutani-style)",
+    "Total Serum Bilirubin (mg/dL): 0.0 to 20.0 · Postnatal Age (hours): 0 to 80",
+    "- 95th percentile (High risk)",
+    "- 75th percentile (High-intermediate)",
+    "- 40th percentile (Low-intermediate)",
+    "- 5th percentile (Low risk)"
+   ],
    "region": {
     "pdf_page": 332,
     "box": [

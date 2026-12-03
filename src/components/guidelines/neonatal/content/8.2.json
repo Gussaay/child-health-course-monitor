@@ -1001,11 +1001,21 @@
    "section": "8.2",
    "page": 461,
    "kind": "figure",
-   "title": "",
-   "group": "figure",
+   "title": "Ambiguous Genitalia and Its Management",
+   "group": "chart",
    "image": "neonatal-guideline/book/fig-461-1.webp",
    "pdfText": [],
-   "text": [],
+   "text": [
+    "# AMBIGUOUS GENITALIA",
+    "> INITIAL ASSESSMENT",
+    "> LAB TESTS",
+    "> IMAGING",
+    "# ITS MANAGEMENT",
+    "> MULTIDISCIPLINARY TEAM",
+    "> DISCUSS TREATMENT OPTIONS",
+    "> FAMILY COUNSELLING",
+    "> SURGICAL INTERVENTTION"
+   ],
    "region": {
     "pdf_page": 485,
     "box": [
