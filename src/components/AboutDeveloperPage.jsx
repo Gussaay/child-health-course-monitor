@@ -73,7 +73,7 @@ export default function AboutDeveloperPage({ permissions }) {
             </div>
 
             {/* Upload Image Overlay - Only visible if the user has Super User permissions */}
-            {permissions?.canUseSuperUserAdvancedFeatures && (
+            {(permissions?.modulesEdit?.about ?? permissions?.canUseSuperUserAdvancedFeatures) && (
                 <label className="absolute bottom-0 right-0 bg-sky-600 hover:bg-sky-700 text-white p-2.5 rounded-full cursor-pointer shadow-lg transition-colors border-2 border-white" title={t('admin_pages.about.upload_image', 'Upload Image')}>
                     <Camera className="w-4 h-4" />
                     <input type="file" className="hidden" accept="image/*" onChange={(e) => handleImageUpload(e, member.id)} disabled={uploadingId === member.id} />

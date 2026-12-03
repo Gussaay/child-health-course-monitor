@@ -1,4 +1,5 @@
 // src/components/permissions.js
+import { mergeModuleAccess, limitToRoleWideGrants } from './moduleRegistry.js';
 
 export const ALL_PERMISSIONS = {
     canViewCourse: false,
@@ -93,6 +94,7 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
         ? rolesArray.filter(role => role !== 'user') 
         : rolesArray;
 
+    const rolePermsList = [];
     effectiveRoles.forEach(role => {
         // `globalPermissionsMap[role] || DEFAULT_ROLE_PERMISSIONS[role]` looked
         // right but an empty object is truthy. If the meta/roles blueprint was
@@ -105,6 +107,7 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
         const fallback = DEFAULT_ROLE_PERMISSIONS[role] || {};
         const hasStored = stored && typeof stored === 'object' && Object.keys(stored).length > 0;
         const perms = hasStored ? { ...fallback, ...stored } : fallback;
+        rolePermsList.push(applyDerivedPermissions(perms));
         
         Object.keys(perms).forEach(key => {
             if (typeof perms[key] === 'boolean') {
@@ -119,6 +122,11 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
             }
         });
     });
+
+    // Module switches (Admin > permissions > Modules): open if any role opens it.
+    const { moduleAccess, moduleEditAccess } = mergeModuleAccess(rolePermsList);
+    if (Object.keys(moduleAccess).length > 0) mergedPerms.moduleAccess = moduleAccess;
+    if (Object.keys(moduleEditAccess).length > 0) mergedPerms.moduleEditAccess = moduleEditAccess;
 
     return applyDerivedPermissions(mergedPerms);
 };
@@ -208,7 +216,39 @@ const FACILITATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...FACILITY_
 
 const STATE_COORDINATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...FACILITY_MGMT_VIEW_ONLY, ...HR_MGMT_VIEW_ONLY, ...MENTORSHIP_MGMT_VIEW_ONLY, ...ADVANCED_PERMS_NONE, manageScope: 'course', manageLocation: 'user_state', manageTimePeriod: 'course_period_only' };
 const COURSE_COORDINATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...FACILITY_MGMT_VIEW_ONLY, ...HR_MGMT_NONE, ...MENTORSHIP_MGMT_VIEW_ONLY, ...ADVANCED_PERMS_NONE, manageScope: 'course', manageTimePeriod: 'course_period_only' };
-const USER_PERMS = { ...BASE_PERMS, canViewCourse: true, canViewFacilities: true, canViewSkillsMentorship: false, canViewDashboard: true };
+// Standard users take the online courses only. Courses and Child Health Services
+// are granted by an administrator (Admin > Manage Role Permissions), not by default.
+const USER_PERMS = { ...BASE_PERMS, canViewCourse: false, canViewFacilities: false, canViewSkillsMentorship: false, canViewDashboard: true };
+
+// The permissions a signed-in profile actually gets. A profile written by the
+// createUserProfile Cloud Function starts with an empty permissions map; it used
+// to fall back to the hard-coded DEFAULT_ROLE_PERMISSIONS, so a new standard user
+// saw Courses and Child Health Services even after an administrator had denied
+// them on the Standard User role. The meta/roles blueprint the administrator
+// edits now decides, and the built-in defaults only fill roles it has no entry for.
+// A plain account's role settings (sign-up is open) may only open modules for
+// viewing; see limitToRoleWideGrants in moduleRegistry.js.
+export const resolveProfilePermissions = (roles, storedPerms, blueprint) => {
+    const allFalse = ALL_PERMISSION_KEYS.reduce((acc, key) => ({ ...acc, [key]: false }), {});
+    if (storedPerms && typeof storedPerms === 'object' && Object.keys(storedPerms).length > 0) {
+        return applyDerivedPermissions({ ...allFalse, ...storedPerms });
+    }
+    const roleList = Array.isArray(roles) && roles.length > 0 ? roles : ['user'];
+    const fromRoles = mergeRolePermissions(roleList, blueprint || {});
+    const resolved = isPlainAccount(roleList) ? limitToRoleWideGrants(fromRoles) : fromRoles;
+    return applyDerivedPermissions({ ...allFalse, ...resolved });
+};
+
+// The roles that administer data — the same list as staffRoles() in
+// firestore.rules. An account holding none of them is a plain account: what
+// anyone gets by signing up.
+export const STAFF_ROLES = ['super_user', 'federal_manager', 'states_manager', 'locality_manager',
+    'federal_coordinator', 'facilitator', 'state_coordinator', 'course_coordinator', 'mentor'];
+
+export const isPlainAccount = (roles) => {
+    const list = (Array.isArray(roles) ? roles : [roles]).map((r) => String(r || '').toLowerCase());
+    return !list.some((r) => STAFF_ROLES.includes(r));
+};
 
 export const DEFAULT_ROLE_PERMISSIONS = {
     'super_user': applyDerivedPermissions(SUPER_USER_PERMS),

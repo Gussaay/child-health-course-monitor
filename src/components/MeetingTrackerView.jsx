@@ -51,6 +51,9 @@ const DeletedItemsPanel = lazy(() => import('./DeletedItemsPanel.jsx'));
 
 export default function MeetingTrackerView({ permissions }) {
     const { t } = useTranslation();
+    // Edit switch for this module (Admin > permissions > Modules). Without it the
+    // meetings are read-only: the form controls are disabled and nothing saves.
+    const canEdit = permissions?.modulesEdit?.meetings ?? true;
     const unitTitle = (u) => t(`trackers.meetings.units.${u.key}`, u.title);
     const { 
         unitMeetings: rawMeetings, 
@@ -82,6 +85,7 @@ export default function MeetingTrackerView({ permissions }) {
 
     const handleCreateMeeting = async (e) => {
         e.preventDefault();
+        if (!canEdit) return;
         if (!newMeetingTitle.trim() || !selectedUnit) return;
         const payload = { 
             title: newMeetingTitle, unit: selectedUnit, 
@@ -96,6 +100,7 @@ export default function MeetingTrackerView({ permissions }) {
     };
 
     const handleUpdateActiveMeeting = async (updatedMeetingData) => {
+        if (!canEdit) return;
         try {
             const map = updatedMeetingData.inviteeNamesMap || {};
             (updatedMeetingData.invitees || []).forEach(inv => {
@@ -191,13 +196,13 @@ export default function MeetingTrackerView({ permissions }) {
                                     }}>
                                         <option value="">{t('trackers.meetings.choose_meeting', '-- Choose Meeting --')}</option>
                                         {meetings.map(m => <option key={m.id} value={m.id}>{m.title}</option>)}
-                                        <option value="NEW" className="font-bold text-sky-600">{t('trackers.meetings.add_new_meeting', '+ Add New Meeting')}</option>
+                                        {canEdit && <option value="NEW" className="font-bold text-sky-600">{t('trackers.meetings.add_new_meeting', '+ Add New Meeting')}</option>}
                                     </Select>
                                 </FormGroup>
                             )}
                         </div>
 
-                        {selectedMeetingId === 'NEW' && (
+                        {canEdit && selectedMeetingId === 'NEW' && (
                             <div className="bg-sky-50 p-4 rounded border border-sky-200 flex gap-4 items-end animate-in">
                                 <FormGroup label={t('trackers.meetings.new_title', 'New Meeting Title')} className="flex-1">
                                     <Input value={newMeetingTitle} onChange={(e) => setNewMeetingTitle(e.target.value)} placeholder={t('trackers.meetings.new_title_ph', 'e.g., Q3 Federal Strategy Review')} />
@@ -207,7 +212,7 @@ export default function MeetingTrackerView({ permissions }) {
                         )}
 
                         {activeMeeting && (
-                            <div className="space-y-6 animate-in">
+                            <fieldset disabled={!canEdit} className="space-y-6 animate-in min-w-0">
                                 <div className="p-3 md:p-4 border rounded-lg shadow-sm border-l-4 border-l-indigo-500">
                                     <h4 className="font-bold text-gray-800 border-b pb-2 mb-4">{t('trackers.meetings.settings', 'Meeting Settings')}</h4>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -277,7 +282,7 @@ export default function MeetingTrackerView({ permissions }) {
                                         <EmptyState message={t('trackers.meetings.no_sessions', 'No sessions recorded yet.')} />
                                     )}
                                 </div>
-                            </div>
+                            </fieldset>
                         )}
                     </CardBody>
                 </Card>

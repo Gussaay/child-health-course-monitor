@@ -5,6 +5,7 @@ import {
     applyDerivedPermissions,
     mergeRolePermissions,
     DEFAULT_ROLE_PERMISSIONS,
+    resolveProfilePermissions,
 } from '../src/components/permissions.js';
 
 // This module decides what every user in the system can see and do, it is pure,
@@ -125,5 +126,31 @@ describe('DEFAULT_ROLE_PERMISSIONS', () => {
                 expect(ALL_PERMISSION_KEYS, `${role}.${key}`).toContain(key);
             }
         }
+    });
+});
+
+describe('resolveProfilePermissions', () => {
+    it('gives a new standard user (empty permissions map) what the Standard User role blueprint says', () => {
+        const blueprint = { user: { canViewCourse: false, canViewFacilities: false, canViewOnlineCourses: true } };
+        const perms = resolveProfilePermissions(['user'], {}, blueprint);
+        expect(perms.canViewCourse).toBe(false);
+        expect(perms.canViewFacilities).toBe(false);
+        expect(perms.canViewOnlineCourses).toBe(true);
+    });
+
+    it('follows the blueprint when an administrator allows a module for the role', () => {
+        const perms = resolveProfilePermissions(['user'], {}, { user: { canViewFacilities: true } });
+        expect(perms.canViewFacilities).toBe(true);
+    });
+
+    it('does not show Courses or Child Health Services to a new standard user when the blueprint cannot be read', () => {
+        const perms = resolveProfilePermissions(['user'], {}, null);
+        expect(perms.canViewCourse).toBe(false);
+        expect(perms.canViewFacilities).toBe(false);
+    });
+
+    it('keeps a profile’s own saved permissions over the blueprint', () => {
+        const perms = resolveProfilePermissions(['user'], { canViewCourse: true }, { user: { canViewCourse: false } });
+        expect(perms.canViewCourse).toBe(true);
     });
 });

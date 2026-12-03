@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hiddenViewsFor, siteModulesFor, SITE_MODULES, MAIN_SITE_ONLY_VIEWS } from '../src/siteMode';
+import { MODULES } from '../src/components/moduleRegistry.js';
 
 describe('site modules', () => {
     it('main site hides nothing', () => {
@@ -78,6 +79,8 @@ describe('every module the app has is classified for sites', () => {
         const views = new Set();
         [region('function allModules', 'COVERAGE_ITEMS'), region('const navItems', 'visibleNavItems')]
             .forEach(text => [...text.matchAll(/view: '([A-Za-z]+)'/g)].forEach(m => views.add(m[1])));
+        // The tiles are built from the module registry.
+        MODULES.forEach(m => views.add(m.view));
         expect(views.size).toBeGreaterThan(15);
         const classified = new Set(['landing', ...MAIN_SITE_ONLY_VIEWS]);
         SITE_MODULES.forEach(m => m.views.forEach(v => classified.add(v)));

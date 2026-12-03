@@ -2,11 +2,12 @@ name: Deploy Firestore and Storage rules
 
 # One-off: deploys firestore.rules and storage.rules after the rules tests
 # pass. Runs only for pushes to this branch, so it never touches the main
-# deploy. (Last used for the Child Health Library: libraryItems and library/.)
+# deploy. (Last used for module View/Edit permissions, plain accounts and the
+# mentorship link; before that, the Child Health Library.)
 on:
   push:
     branches:
-      - claude/funny-knuth-m7nuu1
+      - claude/youthful-newton-s9jhkd
 
 jobs:
   rules:

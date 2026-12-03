@@ -1700,7 +1700,9 @@
       "invalid_report_type": "Invalid report type.",
       "report_load_failed": "Could not load report data.",
       "monitoring_load_failed": "Could not load monitoring session.",
-      "test_load_failed": "Could not load test session."
+      "test_load_failed": "Could not load test session.",
+      "mentorship_link_denied": "This link is for mentors only.",
+      "mentorship_link_denied_help": "Your account does not have mentorship access. Ask the programme administrator to give you access, then open the link again."
     },
     "profile": {
       "title": "My Profile Information",
@@ -6995,7 +6997,8 @@
         "facilities": "B. Child Health Service Facility Management",
         "hr": "C. Human Resource (HR) Management",
         "mentorship": "D. Skills Mentorship",
-        "system": "E. System / Advanced / Scope"
+        "system": "System / Advanced / Scope",
+        "modules": "Modules"
       },
       "derived": "Derived",
       "derived_permission": "Derived permission.",
@@ -7345,7 +7348,14 @@
         "manageTimePeriod": "manage Time Period",
         "canViewAdmin": "can View Admin",
         "canViewDashboard": "can View Dashboard"
-      }
+      },
+      "modules_hint": "For each module choose who can open it (View) and who can change its data (Edit). New modules are added to this list automatically.",
+      "module_default": "Default",
+      "module_view": "View",
+      "module_edit": "Edit",
+      "module_view_only": "View only",
+      "module_per_person": "Per person only",
+      "plain_role_note": "Anyone can sign up and becomes a Standard User, so this role can only open modules for viewing. Give edit rights, and access to Skills Mentorship, Supervision and Surveys, to a specific person in Users > Custom permissions."
     },
     "notification_sender": {
       "required": "Title and message are required",

@@ -744,7 +744,9 @@ function SurveyPicker({ responses, onSelect }) {
 export default function SurveyView({ permissions = {} }) {
     const { t, i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
-    const canEdit = !!(permissions.canManageSupervision ?? permissions.canUseFederalManagerAdvancedFeatures);
+    // Edit switch for Surveys (Admin > permissions > Modules); before it existed,
+    // the Supervision manage permission decided.
+    const canEdit = !!(permissions.modulesEdit?.survey ?? permissions.canManageSupervision ?? permissions.canUseFederalManagerAdvancedFeatures);
     const canEmptyBin = !!permissions.canUseFederalManagerAdvancedFeatures;
     const { surveyResponses, fetchSurveyResponses, isLoading } = useDataCache();
 
