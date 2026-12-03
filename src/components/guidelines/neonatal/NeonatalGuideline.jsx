@@ -34,7 +34,7 @@ import { Popup } from '../Popup';
 import { useHighlight, HIGHLIGHT_CSS } from '../useSearchHighlight';
 import { useTheme } from '../../../utils/theme';
 import {
-    BOOK_SUBTITLE, BOOK_TITLE, BUILT, CONTENTS_ORDER, PARTS, QUICK_CHARTS, SUGGESTED_SEARCHES, abbreviationRe, abbreviationsOf, builtIds, buildIndex, chapterNumber,
+    BOOK_TITLE, BUILT, CONTENTS_ORDER, PARTS, QUICK_CHARTS, SUGGESTED_SEARCHES, abbreviationRe, abbreviationsOf, builtIds, buildIndex, chapterNumber,
     chapterOf, chapterStats, chartsOf, contentsMatches, formsOf, groupByChapter, isBuilt, neighbours, pageQuery, pickSection, picturesOf, plain, searchBook,
     sectionCounts, sectionOutline, SSN_DIVISION,
 } from './neonatalModel';
@@ -179,9 +179,6 @@ export default function NeonatalGuideline({ place, go, preloaded = null }) {
             <GuideContext.Provider value={reading ? guide : null}>
                 <div className="space-y-3" data-testid="neonatal-guideline" data-mode={mode}>
                     <style>{HIGHLIGHT_CSS + DARK_CSS}</style>
-                    <p className={`text-xs text-slate-500 ${reading ? 'hidden sm:block' : ''}`} data-testid="ng-source">
-                        <span className="font-semibold text-slate-700">{BOOK_TITLE}</span> · {BOOK_SUBTITLE}
-                    </p>
                     {searchBox}
                     {!query.trim() && !section && mode === 'protocol' && (
                         <Suggestions recent={prefs.searches} onPick={typing} onForget={() => setPrefs({ searches: [] })} />
@@ -773,6 +770,8 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
     const iconBtn = 'grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-sky-50 hover:text-sky-800';
     const item = 'flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-start text-sm font-semibold text-slate-800 hover:bg-sky-50 disabled:opacity-50';
     let page = null;
+    // "In this section" stands right under the section's title (or first, when it has none).
+    const indexAfter = section.blocks.find((b) => b.type === 'h2')?.id || '';
     return (
         <article ref={articleRef} className="space-y-3" data-testid="ng-section" data-section={section.id}>
             {/* The slim bar that stays on top while reading */}
@@ -839,7 +838,9 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
                                     <span>p. {b.page}</span>
                                 </div>
                             )}
+                            {!indexAfter && b === section.blocks[0] && <SectionIndex outline={outline} onJump={jumpTo} />}
                             <BlockView block={b} charts={section.charts} forms={section.forms} signatures={section.signatures} />
+                            {b.id === indexAfter && <SectionIndex outline={outline} onJump={jumpTo} />}
                         </React.Fragment>
                     );
                 })}
@@ -891,6 +892,55 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
                 </Popup>
             )}
         </article>
+    );
+}
+
+// The section's sub-sections, listed at its start, each going straight to its
+// place; then its charts and forms. Not part of the printed text, so it is
+// left out of the PDF.
+function SectionIndex({ outline, onJump }) {
+    const { t } = useTranslation();
+    const [all, setAll] = useState(false);
+    const headings = outline.filter((o) => o.kind === 'heading');
+    const items = outline.filter((o) => o.kind !== 'heading');
+    if (headings.length + items.length < 2) return null;
+    const LIMIT = 10;
+    const shown = all ? headings : headings.slice(0, LIMIT);
+    return (
+        <nav className="my-3 rounded-xl border border-sky-100 bg-sky-50 p-3 font-sans text-sm" aria-label={t('guidelines.neonatal.in_section', 'In this section')} data-testid="ng-section-index" data-pdf-hide="">
+            <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-sky-800"><ListOrdered size={14} />{t('guidelines.neonatal.in_section', 'In this section')}</p>
+            {headings.length > 0 && (
+                <ol className="grid gap-x-4 sm:grid-cols-2">
+                    {shown.map((o) => (
+                        <li key={o.id}>
+                            <button type="button" onClick={() => onJump(o.id)} className="flex w-full items-baseline gap-2 rounded px-1 py-1 text-start text-[13px] leading-snug text-slate-800 hover:bg-white hover:text-sky-800" data-testid="ng-index-item">
+                                <CornerDownRight size={12} className="shrink-0 translate-y-0.5 text-sky-400" />
+                                <span className="min-w-0 flex-1">{o.text.replace(/:$/, '')}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ol>
+            )}
+            {headings.length > LIMIT && (
+                <button type="button" onClick={() => setAll((v) => !v)} className="mt-1 px-1 text-xs font-semibold text-sky-700 underline">
+                    {all ? t('guidelines.neonatal.show_less', 'Show fewer') : t('guidelines.neonatal.show_all_n', 'Show all {{count}}', { count: headings.length })}
+                </button>
+            )}
+            {items.length > 0 && (
+                <div className={`flex flex-wrap gap-1.5 ${headings.length ? 'mt-2 border-t border-sky-100 pt-2' : ''}`}>
+                    {items.map((o) => {
+                        const Icon = KIND_ICON[o.kind];
+                        return (
+                            <button key={o.id} type="button" onClick={() => onJump(o.id)} title={o.text} data-testid="ng-index-item"
+                                className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border bg-white px-2 py-1 text-start text-xs font-semibold text-slate-800 hover:bg-sky-50 ${o.kind === 'chart' ? 'border-indigo-200' : 'border-emerald-200'}`}>
+                                <Icon size={13} className={`shrink-0 ${o.kind === 'chart' ? 'text-indigo-600' : 'text-emerald-600'}`} />
+                                <span className="line-clamp-2">{o.text}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+        </nav>
     );
 }
 

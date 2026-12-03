@@ -19,7 +19,8 @@ import {
     Activity, Baby, BookOpen, ChevronRight, ClipboardList, FileText, HeartPulse, Home, Library, Settings2,
     Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart,
 } from 'lucide-react';
-import { MenuGrid, MenuTile, PageHeader, Spinner } from '../CommonComponents';
+import { IS_NATIVE, MenuGrid, MenuTile, PageHeader, Spinner, useInPageBack } from '../CommonComponents';
+import { useFormTitle } from '../../utils/pageChrome';
 import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library/libraryModel';
 import { listLibraryItems } from '../library/libraryData';
 import { readPlace, PLACE_KEYS, hasInteractive, isGuidelineBook } from './guidelinesModel';
@@ -82,8 +83,19 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
         manage: t('guidelines.sections.manage', 'Manage'),
     }[s] || s);
 
-    // Reading a section of a guidelines book: on a phone the path is left out, so the text starts higher.
-    const reading = !!(division && isGuidelineBook(division.key) && place.sec === 'protocol' && place.topic);
+    // Inside a guidelines book the title says where you are, so the path under it is not repeated.
+    const inBook = !!(division && isGuidelineBook(division.key) && place.sec);
+    const headTitle = division ? (place.sec ? secName(place.sec) : divTitle(division)) : title;
+    const headSub = division
+        ? (place.sec
+            ? (inBook ? `${divShort(division)} · ${t('guidelines.neonatal.book_short', 'Sudan National Neonatal Guidelines 2026–2030')}` : divShort(division))
+            : t('guidelines.division_sub', 'The protocol to read and search, and the forms to use, print or share.'))
+        : t('guidelines.subtitle', 'National protocols and guidelines by division: read, search, decide and use the forms.');
+    const goUp = division ? () => go(place.sec ? { div: division.key } : {}) : undefined;
+    // Android app: the title goes in the app's own top bar (not repeated below it),
+    // and that bar's arrow goes up one level here.
+    useFormTitle(headTitle, headSub, IS_NATIVE && !!division);
+    useInPageBack(goUp, IS_NATIVE && !!division);
     const crumbs = [{ label: title, to: {} }];
     if (division) crumbs.push({ label: divShort(division), to: { div: division.key } });
     if (division && place.sec) crumbs.push({ label: secName(place.sec), to: null });
@@ -128,19 +140,17 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
     return (
         <div className="space-y-4" data-testid="protocols-guidelines">
             <PageHeader
-                title={division ? (place.sec ? secName(place.sec) : divTitle(division)) : title}
-                subtitle={division
-                    ? (place.sec ? divShort(division) : t('guidelines.division_sub', 'The protocol to read and search, and the forms to use, print or share.'))
-                    : t('guidelines.subtitle', 'National protocols and guidelines by division: read, search, decide and use the forms.')}
+                title={headTitle}
+                subtitle={headSub}
                 // A guidelines book offers its PDF once, at its start (not on every section).
                 actions={division && hasInteractive(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
                     && !(isGuidelineBook(division.key) && (place.topic || place.sec === 'forms'))
                     ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null}
-                onBack={division ? () => go(place.sec ? { div: division.key } : {}) : undefined}
+                onBack={goUp}
                 backLabel={place.sec ? divShort(division) : title} />
 
-            {division && (
-                <nav aria-label={t('protocol_manager.you_are_here', 'You are here')} className={`${reading ? 'hidden sm:flex' : 'flex'} flex-wrap items-center gap-1 text-sm`} data-testid="pg-path">
+            {division && !inBook && (
+                <nav aria-label={t('protocol_manager.you_are_here', 'You are here')} className="flex flex-wrap items-center gap-1 text-sm" data-testid="pg-path">
                     {crumbs.map((c, i) => (
                         <React.Fragment key={i}>
                             {i > 0 && <ChevronRight size={14} className="text-slate-400 rtl:-scale-x-100" />}

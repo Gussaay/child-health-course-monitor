@@ -584,6 +584,16 @@ describe('Reading tools', async () => {
         expect(page).toContain('Go to page 245');
         expect(chartsOf(book).filter((c) => QUICK_CHARTS.includes(c.id))).toHaveLength(QUICK_CHARTS.length);
     });
+    it('lists every sub-section at the start of a section, right under its title', () => {
+        const html = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '3.1' })} go={go} preloaded={book} />);
+        expect(html).toContain('data-testid="ng-section-index"');
+        const index = html.slice(html.indexOf('data-testid="ng-section-index"'));
+        expect(index.indexOf('3.1.1 Definition')).toBeGreaterThan(-1);
+        expect(index.indexOf('3.1.8 Summery')).toBeLessThan(index.indexOf('</nav>'));
+        // it comes after the section title and before the first sub-heading in the text
+        expect(html.indexOf('ng-section-index')).toBeGreaterThan(html.indexOf('3.1 Initial Management'));
+        expect(html).not.toContain('data-testid="ng-source"');
+    });
     it('contents helpers: chapter numbers, counts, pages typed in the search, contents matches', () => {
         const byId = Object.fromEntries(book.map((x) => [x.id, x]));
         expect(CONTENTS_ORDER[CONTENTS_ORDER.length - 1].front).toBe(true);
