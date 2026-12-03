@@ -47,3 +47,4 @@ desktop.ini
 
 # Python build cache (scripts)
 __pycache__/
+scripts/neonatal-guideline/.references-cache.json

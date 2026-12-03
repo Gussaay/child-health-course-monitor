@@ -629,3 +629,39 @@ describe('Reading tools', async () => {
         expect(toggleIn([], '1.1')).toEqual(['1.1']);
     });
 });
+
+describe('Links to the references', async () => {
+    const { BlockView, GuideContext } = await import('../src/components/guidelines/neonatal/BlockView');
+    const fs = await import('node:fs');
+    const links = JSON.parse(fs.readFileSync('src/components/guidelines/neonatal/referenceLinks.json', 'utf8'));
+    const sectionFiles = Object.fromEntries(fs.readdirSync('src/components/guidelines/neonatal/content').map((f) => [f.replace(/\.json$/, ''), f]));
+    const itemAt = (block, path) => path.split('.').reduce((list, i, k, all) => (k === all.length - 1 ? list?.[Number(i)] : list?.[Number(i)]?.items), block.items);
+
+    it('points only at citations that are in the book, with a web address', () => {
+        let n = 0;
+        Object.entries(links).forEach(([sid, blocks]) => {
+            expect(sectionFiles[sid], sid).toBeTruthy();
+            const section = JSON.parse(fs.readFileSync(`src/components/guidelines/neonatal/content/${sectionFiles[sid]}`, 'utf8'));
+            Object.entries(blocks).forEach(([bid, items]) => {
+                const block = section.blocks.find((b) => b.id === bid);
+                expect(block, bid).toBeTruthy();
+                Object.entries(items).forEach(([path, link]) => {
+                    n += 1;
+                    expect(path === '' ? block.type : itemAt(block, path)?.text, `${bid} ${path}`).toBeTruthy();
+                    expect(link.url).toMatch(/^https?:\/\/\S+$/);
+                    expect(['doi', 'pubmed', 'pmc', 'web', 'openalex']).toContain(link.kind);
+                });
+            });
+        });
+        expect(n).toBeGreaterThan(150);
+    });
+    it('shows a link beside a citation found online, and none elsewhere', () => {
+        const block = { type: 'ul', id: 'x-1', page: 1, items: [{ text: 'Volpe JJ. Neurology of the newborn.', style: 'disc' }, { text: 'Another book.', style: 'disc' }] };
+        const refs = { 'x-1': { 0: { url: 'https://doi.org/10.1/abc', kind: 'doi', title: 'Neurology of the newborn' } } };
+        const html = renderToStaticMarkup(<GuideContext.Provider value={{ refs, sections: [] }}><BlockView block={block} /></GuideContext.Provider>);
+        expect(html.match(/data-testid="ng-ref-link"/g)).toHaveLength(1);
+        expect(html).toContain('href="https://doi.org/10.1/abc"');
+        expect(html).toContain('Volpe JJ. Neurology of the newborn.');
+        expect(renderToStaticMarkup(<BlockView block={block} />)).not.toContain('ng-ref-link');
+    });
+});

@@ -1,0 +1,1526 @@
+{
+ "1.1": {
+  "1.1-123": {
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Recommended Standards for Newborn ICU Design",
+    "url": "https://doi.org/10.1038/sj.jp.7210833"
+   },
+   "7": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "CPAP: a guide for clinicians in developing countries",
+    "url": "https://doi.org/10.1179/2046905513Y.0000000102"
+   }
+  }
+ },
+ "1.2": {
+  "1.2-35": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Developmental Care for Preemies and their Families: One Neonatologist’s Journey toward NIDCAP Practice",
+    "url": "https://doi.org/10.1542/neo.18-10-e568"
+   }
+  }
+ },
+ "1.3": {
+  "1.3-74": {
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://ilcor.org/uploads/NLS-2025-COSTR-Full-Chapter.pdf"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Part 5: Neonatal Resuscitation: 2025 American Heart Association and American Academy of Pediatrics Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+    "url": "https://doi.org/10.1161/CIR.0000000000001367"
+   },
+   "4": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-english"
+   }
+  }
+ },
+ "1.4": {
+  "1.4-68": {
+   "0": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.who.int/publications/m/item/kangaroo-mother-care--a-clinical-practice-guide"
+   },
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://iris.who.int/server/api/core/bitstreams/8c0e3631-4292-46ba-bd21-97a0fa4cc242/content"
+   },
+   "2": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10-23.zp243054.pdf"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Immediate “Kangaroo Mother Care” and Survival of Infants with Low Birth Weight",
+    "url": "https://doi.org/10.1056/NEJMoa2026486"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Effect of community-initiated kangaroo mother care on survival of infants with low birthweight: a randomised controlled trial",
+    "url": "https://doi.org/10.1016/s0140-6736(19)32223-8"
+   },
+   "5": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Kangaroo mother care for preterm or low birth weight infants: a systematic review and meta-analysis",
+    "url": "https://doi.org/10.1136/bmjgh-2022-010728"
+   },
+   "6": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Effectiveness of kangaroo mother care before clinical stabilisation versus standard care among neonates at five hospitals in Uganda (OMWaNA): a parallel-group, individually randomised controlled trial and economic evaluation",
+    "url": "https://doi.org/10.1016/s0140-6736(24)00064-3"
+   }
+  },
+  "1.4-69": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "State of the art and recommendationsKangaroo mother care: application in a high‐tech environment",
+    "url": "https://doi.org/10.1111/j.1651-2227.2010.01794.x"
+   },
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://apps.who.int/iris/rest/bitstreams/1501089/retrieve"
+   },
+   "2": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://apps.who.int/iris/rest/bitstreams/1501085/retrieve"
+   }
+  }
+ },
+ "1.5": {
+  "1.5-35": {
+   "0": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.rch.org.au/"
+   },
+   "2": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.clinicalguidelines.scot.nhs.uk/"
+   },
+   "4": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.health.gov.tt/sites/default/files/womenshealth/National%20Neonatal%20Transfer%20Protocol.pdf"
+   },
+   "5": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://newbornfieldguide.com/en/"
+   }
+  }
+ },
+ "10.2": {
+  "10.2-48": {
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Screening Examination of Premature Infants for Retinopathy of Prematurity",
+    "url": "https://doi.org/10.1542/9781581108224-screening4_sub01"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Tailoring Screening Guidelines for Retinopathy of Prematurity in Egypt: An Exploratory Multicentric Study",
+    "url": "https://doi.org/10.2147/opth.s383497"
+   }
+  }
+ },
+ "10.3": {
+  "10.3-24": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Recommendations for neonatologist performed echocardiography in Europe: Consensus Statement endorsed by European Society for Paediatric Research (ESPR) and European Society for Neonatology (ESN)",
+    "url": "https://doi.org/10.1038/pr.2016.126"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "International evidence-based recommendations for point-of-care lung ultrasound",
+    "url": "https://doi.org/10.1007/s00134-012-2513-4"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal lung ultrasound exam guidelines",
+    "url": "https://doi.org/10.1038/jp.2017.140"
+   }
+  }
+ },
+ "11.10": {
+  "11.10-20": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pulmonary sequestration",
+    "url": "https://doi.org/10.1016/j.prrv.2003.09.009"
+   },
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK532314/"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Evaluation of pulmonary sequestration with multidetector computed tomography angiography in a select cohort of patients: A retrospective study",
+    "url": "https://doi.org/10.6061/clinics/2016(07)07"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Antenatal diagnosis of bronchopulmonary sequestration: A case report and review of the literature",
+    "url": "https://doi.org/10.1016/j.radcr.2023.10.061"
+   }
+  }
+ },
+ "11.11": {
+  "11.11-53": {
+   "5": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1557924/"
+   }
+  }
+ },
+ "11.9": {
+  "11.9-16": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Diagnosis and management of congenital diaphragmatic hernia: a clinical practice guideline",
+    "url": "https://doi.org/10.1503/cmaj.170206"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Prenatal prediction of survival in isolated left‐sided diaphragmatic hernia",
+    "url": "https://doi.org/10.1002/uog.2688"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Standardized Postnatal Management of Infants with Congenital Diaphragmatic Hernia in Europe: The CDH EURO Consortium Consensus - 2015 Update",
+    "url": "https://doi.org/10.1159/000444210"
+   }
+  }
+ },
+ "12.2": {
+  "12.2-117": {
+   "10": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Evaluation of the Dysmorphic Infant",
+    "url": "https://doi.org/10.1016/b978-1-4377-0134-0.10019-8"
+   },
+   "13": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Congenital anomalies",
+    "url": "https://doi.org/10.1016/b978-0-323-06545-0.00038-8"
+   },
+   "7": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Extrinsic Factors Influencing Fetal Deformations and Intrauterine Growth Restriction",
+    "url": "https://doi.org/10.1155/2012/750485"
+   }
+  }
+ },
+ "2.1": {
+  "2.1-40": {
+   "0": {
+    "how": "openalex search",
+    "kind": "doi",
+    "title": "Neonatal Life Support: 2025 International Liaison Committee on Resuscitation Consensus on Science With Treatment Recommendations",
+    "url": "https://doi.org/10.1542/peds.2025-074766"
+   },
+   "3": {
+    "how": "pubmed search",
+    "kind": "pubmed",
+    "title": "Guidelines for high-flow nasal cannula oxygen therapy in neonates (2022)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37674304/"
+   }
+  }
+ },
+ "2.12": {
+  "2.12-26": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pulmonary haemorrhage in neonates: Systematic review of management",
+    "url": "https://doi.org/10.1111/apa.16127"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Pulmonary Hemorrhage in Premature Infants: Pathophysiology, Risk Factors and Clinical Management",
+    "url": "https://doi.org/10.3390/biomedicines13071744"
+   }
+  }
+ },
+ "2.13": {
+  "2.13-33": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Recent Advances in the Management of Bronchopulmonary Dysplasia",
+    "url": "https://doi.org/10.1007/s40746-025-00334-8"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Advances in the pharmacological management of bronchopulmonary dysplasia: an update of the literature",
+    "url": "https://doi.org/10.1080/14656566.2024.2383628"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Current and Emerging Therapies for Prevention and Treatment of Bronchopulmonary Dysplasia in Preterm Infants",
+    "url": "https://doi.org/10.1007/s40272-025-00697-3"
+   }
+  }
+ },
+ "2.2": {
+  "2.2-27": {
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines for high‐flow nasal cannula oxygen therapy in neonates (2022)",
+    "url": "https://doi.org/10.1111/jebm.12546"
+   }
+  }
+ },
+ "2.4": {
+  "2.4-90": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Volume-targeted Ventilation",
+    "url": "https://doi.org/10.1542/neo.7-5-e250"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update",
+    "url": "https://doi.org/10.1159/000528914"
+   }
+  }
+ },
+ "2.5": {
+  "2.5-29": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Inhaled nitric oxide use in neonates: Balancing what is evidence-based and what is physiologically sound",
+    "url": "https://doi.org/10.1016/j.niox.2019.12.001"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Management of pulmonary hypertension in infants with congenital diaphragmatic hernia",
+    "url": "https://doi.org/10.1038/jp.2016.46"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "When to say no to inhaled nitric oxide in neonates?",
+    "url": "https://doi.org/10.1016/j.siny.2021.101200"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Inhaled nitric oxide use in newborns",
+    "url": "https://doi.org/10.1093/pch/pxac107"
+   }
+  }
+ },
+ "2.6": {
+  "2.6-45": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Apnea of Prematurity",
+    "url": "https://doi.org/10.1542/peds.2015-3757"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Epidemiology of Apnea and Bradycardia Resolution in Premature Infants",
+    "url": "https://doi.org/10.1542/peds.2010-1567"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Apnea of Prematurity and Oxidative Stress: Potential Implications",
+    "url": "https://doi.org/10.3390/antiox13111304"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Immature control of breathing and apnea of prematurity: the known and unknown",
+    "url": "https://doi.org/10.1038/s41372-021-01010-z"
+   },
+   "4": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Long-Term Effects of Caffeine Therapy for Apnea of Prematurity",
+    "url": "https://doi.org/10.1056/NEJMoa073679"
+   },
+   "5": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Survival Without Disability to Age 5 Years After Neonatal Caffeine Therapy for Apnea of Prematurity",
+    "url": "https://doi.org/10.1001/jama.2011.2024"
+   },
+   "6.0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Apnea of Prematurity: An Update",
+    "url": "https://doi.org/10.1055/s-0039-1678669"
+   },
+   "7": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Apnoea of Prematurity and Neurodevelopmental Outcomes: Current Understanding and Future Prospects for Research",
+    "url": "https://doi.org/10.3389/fped.2021.755677"
+   }
+  }
+ },
+ "2.7": {
+  "2.7-71": {
+   "6": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update",
+    "url": "https://doi.org/10.1159/000528914"
+   }
+  }
+ },
+ "2.8": {
+  "2.8-109": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update",
+    "url": "https://doi.org/10.1159/000528914"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome - 2016 Update",
+    "url": "https://doi.org/10.1159/000448985"
+   },
+   "11": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Surfactant Replacement Therapy for Preterm and Term Neonates With Respiratory Distress",
+    "url": "https://doi.org/10.1542/peds.2013-3443"
+   },
+   "12": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Surfactant-Replacement Therapy for Respiratory Distress in the Preterm and Term Neonate",
+    "url": "https://doi.org/10.1542/peds.2007-3283"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Respiratory Support in Preterm Infants at Birth",
+    "url": "https://doi.org/10.1542/9781610023047-part04-respiratory"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Postnatal Corticosteroids to Prevent or Treat Bronchopulmonary Dysplasia",
+    "url": "https://doi.org/10.1542/peds.2010-1534"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Respiratory Distress Syndrome",
+    "url": "https://doi.org/10.1007/978-3-319-39839-6_69"
+   },
+   "9": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Mechanical Ventilation",
+    "url": "https://doi.org/10.1016/b978-0-323-39006-4.00023-5"
+   }
+  },
+  "2.8-110": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Antenatal Corticosteroid Therapy for Fetal Maturation",
+    "url": "https://doi.org/10.1542/peds.2017-2082"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Volume-targeted versus pressure-limited ventilation in neonates",
+    "url": "https://doi.org/10.1002/14651858.cd003666.pub4"
+   },
+   "6": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Mechanisms of Lung Injury and Bronchopulmonary Dysplasia",
+    "url": "https://doi.org/10.1055/s-0036-1586107"
+   },
+   "9": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Caffeine Therapy for Apnea of Prematurity",
+    "url": "https://doi.org/10.1056/nejmoa054065"
+   }
+  }
+ },
+ "2.9": {
+  "2.9-155": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Etiology, Diagnosis and Management of Persistent Pulmonary Hypertension of the Newborn in Resource-limited Settings",
+    "url": "https://doi.org/10.1016/j.clp.2023.11.002"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Early Pulmonary Hypertension in Preterm Infants",
+    "url": "https://doi.org/10.1016/j.clp.2023.11.005"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pulmonary Vasodilator Therapy in Persistent Pulmonary Hypertension of the Newborn",
+    "url": "https://doi.org/10.1016/j.clp.2021.11.010"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pediatric Pulmonary Hypertension",
+    "url": "https://doi.org/10.1161/cir.0000000000000329"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update",
+    "url": "https://doi.org/10.1159/000528914"
+   },
+   "6": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pulmonary Vascular Phenotypes of Prematurity: The Path to Precision Medicine",
+    "url": "https://doi.org/10.1016/j.jpeds.2023.113444"
+   }
+  }
+ },
+ "3.1": {
+  "3.1-26": {
+   "5": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal Cardiac Emergencies: Evaluation and Management",
+    "url": "https://doi.org/10.21767/2471-8505.100021"
+   }
+  }
+ },
+ "3.2": {
+  "3.2-30": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Expectant Management or Early Ibuprofen for Patent Ductus Arteriosus",
+    "url": "https://doi.org/10.1097/01.aoa.0000946404.94267.c7"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Comparison of standard versus high-dose ibuprofen for the treatment of hemodynamically significant patent ductus arteriosus in preterm infants",
+    "url": "https://doi.org/10.1038/s41372-021-01046-1"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Study protocol: baby-OSCAR trial: Outcome after Selective early treatment for Closure of patent ductus ARteriosus in preterm babies, a multicentre, masked, randomised placebo-controlled parallel group trial",
+    "url": "https://doi.org/10.1186/s12887-021-02558-7"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Patent ductus arteriosus and cerebral, cardiac, and gut hemodynamics in premature neonates",
+    "url": "https://doi.org/10.1016/j.siny.2020.101120"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "The Effect of Oral High-dose Ibuprofen on Patent Ductus Arteriosus Closure in Preterm Infants",
+    "url": "https://doi.org/10.1055/s-0035-1551671"
+   },
+   "5": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Association of Placebo, Indomethacin, Ibuprofen, and Acetaminophen With Closure of Hemodynamically Significant Patent Ductus Arteriosus in Preterm Infants",
+    "url": "https://doi.org/10.1001/jama.2018.1896"
+   },
+   "6": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.nature.com/articles/jp201231"
+   }
+  },
+  "3.2-31": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Surgical ligation of patent ductus arteriosus in preterm neonates weighing less than 1500g: a 9-year single center experience",
+    "url": "https://doi.org/10.1186/s13019-020-01191-2"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Morbidity and mortality in preterm neonates with patent ductus arteriosus on day 3",
+    "url": "https://doi.org/10.1136/archdischild-2013-303816"
+   }
+  }
+ },
+ "3.3": {
+  "3.3-27": {
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation"
+   },
+   "6": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.uptodate.com/contents/neonatal-shock-management?search=neonatal%20shock&source=search_result&selectedTitle=1~28&usage_type=default&display_rank=1"
+   },
+   "9": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation?search=neonatal%20shock&source=search_result&selectedTitle=2~28&usage_type=default&display_rank=2"
+   }
+  }
+ },
+ "3.4": {
+  "3.4-32": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal arrhythmias: diagnosis, treatment, and clinical outcome",
+    "url": "https://doi.org/10.3345/kjp.2017.60.11.344"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Arrhythmia in the Neonatal Intensive Care Unit",
+    "url": "https://doi.org/10.1007/s00246-008-9355-4"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Non Benign Neonatal Arrhythmias Observed in a Tertiary Neonatal Intensive Care Unit",
+    "url": "https://doi.org/10.1007/s12098-012-0852-3"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pediatric Dysrhythmias",
+    "url": "https://doi.org/10.1016/j.pcl.2005.10.004"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Fetal and Neonatal Arrhythmias",
+    "url": "https://doi.org/10.1016/j.clp.2015.11.007"
+   },
+   "5": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Cardiac arrhythmias in healthy children revealed by 24-hour ambulatory ECG monitoring",
+    "url": "https://doi.org/10.1007/bf02079464"
+   },
+   "6": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Ventricular arrhythmias",
+    "url": "https://doi.org/10.1016/s1058-9813(00)00034-5"
+   },
+   "7": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Outcome of newborns with asymptomatic monomorphic ventricular arrhythmia",
+    "url": "https://doi.org/10.1136/adc.2005.092932"
+   },
+   "8": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pharmacological Management of Cardiac Arrhythmias in the Fetal and Neonatal Periods: A Scientific Statement From the American Heart Association",
+    "url": "https://doi.org/10.1161/cir.0000000000001206"
+   }
+  }
+ },
+ "4.2": {
+  "4.2-41": {
+   "0": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/breastfeeding"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Breastfeeding and the Use of Human Milk",
+    "url": "https://doi.org/10.1542/peds.2011-3552"
+   },
+   "10": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10-23.zp243054.pdf"
+   },
+   "4": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.cdc.gov/breastfeeding/index.htm"
+   },
+   "5": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Gut microbiome and breast-feeding: Implications for early immune development",
+    "url": "https://doi.org/10.1016/j.jaci.2022.07.014"
+   },
+   "7": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Principles for Maintaining or Increasing Breast Milk Production",
+    "url": "https://doi.org/10.1111/j.1552-6909.2011.01313.x"
+   },
+   "8": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Breast Milk, a Source of Beneficial Microbes and Associated Benefits for Infant Health",
+    "url": "https://doi.org/10.3390/nu12041039"
+   }
+  }
+ },
+ "4.3": {
+  "4.3-57": {
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://iris.who.int/server/api/core/bitstreams/a286978d-f8d8-457b-b3d8-b356edbf669e/content"
+   },
+   "2": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://apps.who.int/iris/rest/bitstreams/1380862/retrieve"
+   },
+   "4": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.healthdirect.gov.au/expressing-and-storing-breast-milk"
+   }
+  }
+ },
+ "4.4": {
+  "4.4-110": {
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Oral feeding skills in premature infants: A concept analysis",
+    "url": "https://doi.org/10.33546/bnj.2107"
+   },
+   "10": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "An Evidence-Based Guideline for Introducing Oral Feeding to Healthy Preterm Infants",
+    "url": "https://doi.org/10.1891/0730-0832.22.5.45"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines for Feeding Very Low Birth Weight Infants",
+    "url": "https://doi.org/10.3390/nu7010423"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Nutrición enteral en el paciente crítico con inestabilidad hemodinámica",
+    "url": "https://doi.org/10.1016/j.medin.2014.04.002"
+   },
+   "4": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Human Milk Feeding in Inherited Metabolic Disorders: A Systematic Review of Growth, Metabolic Control, and Neurodevelopment Outcomes",
+    "url": "https://doi.org/10.1002/jimd.70001"
+   },
+   "7": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Nutrition of the preterm infant with persistent ductus arteriosus: existing evidence and practical implications",
+    "url": "https://doi.org/10.1038/s41390-023-02754-4"
+   },
+   "8": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Safety of enteral nutrition practices in neonates with umbilical arterial catheters in situ: current evidence to guide clinical practice",
+    "url": "https://doi.org/10.1038/s41372-025-02509-5"
+   },
+   "9": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "To Feed or Not to Feed: A Critical Overview of Enteral Feeding Management and Gastrointestinal Complications in Preterm Neonates with a Patent Ductus Arteriosus",
+    "url": "https://doi.org/10.3390/nu12010083"
+   }
+  },
+  "4.4-113": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Planned Peri-Extubation Fasting in Critically Ill Children: An International Survey of Practice",
+    "url": "https://doi.org/10.3389/fped.2022.905058"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Slow advancement of enteral feed volumes to prevent necrotising enterocolitis in very low birth weight infants",
+    "url": "https://doi.org/10.1002/14651858.CD001241.pub8"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Feeding intolerance",
+    "url": "https://doi.org/10.1016/j.earlhumdev.2022.105601"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Practice of Enteral Nutrition",
+    "url": "https://doi.org/10.1016/j.clp.2023.04.005"
+   },
+   "4": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Speed of Increasing milk Feeds: a randomised controlled trial",
+    "url": "https://doi.org/10.1186/s12887-017-0794-z"
+   },
+   "5": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Early provision of oropharyngeal colostrum leads to sustained breast milk feedings in preterm infants",
+    "url": "https://doi.org/10.1016/j.pedneo.2017.04.003"
+   },
+   "6": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Early Feeding Skills Assessment for Preterm Infants",
+    "url": "https://doi.org/10.1891/0730-0832.24.3.7"
+   },
+   "7": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10-23.zp243054.pdf"
+   }
+  }
+ },
+ "4.5": {
+  "4.5-85": {
+   "10": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Early Feeding Skills Assessment for Preterm Infants",
+    "url": "https://doi.org/10.1891/0730-0832.24.3.7"
+   },
+   "11": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10-23.zp243054.pdf"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Practice of Enteral Nutrition",
+    "url": "https://doi.org/10.1016/j.clp.2023.04.005"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "An Evidence-Based Guideline for Introducing Oral Feeding to Healthy Preterm Infants",
+    "url": "https://doi.org/10.1891/0730-0832.22.5.45"
+   },
+   "5": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Early Feeding Skills Assessment for Preterm Infants",
+    "url": "https://doi.org/10.1891/0730-0832.24.3.7"
+   },
+   "6": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Oral feeding skills in premature infants: A concept analysis",
+    "url": "https://doi.org/10.33546/bnj.2107"
+   },
+   "7": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines for Feeding Very Low Birth Weight Infants",
+    "url": "https://doi.org/10.3390/nu7010423"
+   },
+   "8": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Speed of Increasing milk Feeds: a randomised controlled trial",
+    "url": "https://doi.org/10.1186/s12887-017-0794-z"
+   },
+   "9": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Early provision of oropharyngeal colostrum leads to sustained breast milk feedings in preterm infants",
+    "url": "https://doi.org/10.1016/j.pedneo.2017.04.003"
+   }
+  }
+ },
+ "4.8": {
+  "4.8-20": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal and Pediatric Parenteral Nutrition",
+    "url": "https://doi.org/10.4037/nci.0b013e31826e8f8b"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Nutritional Strategies for the Very Low Birthweight Infant",
+    "url": "https://doi.org/10.1017/cbo9780511605444"
+   }
+  }
+ },
+ "4.9": {
+  "4.9-56": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Clinical practice guideline for the prevention and management of peritoneal dialysis associated infections in children: 2024 update",
+    "url": "https://doi.org/10.1177/08968608241274096"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pediatric peritoneal dialysis training program and its relationship to peritonitis: a study of the International Pediatric Peritoneal Dialysis Network",
+    "url": "https://doi.org/10.1007/s00467-023-05995-x"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Developing a neonatal acute kidney injury research definition: a report from the NIDDK neonatal AKI workshop",
+    "url": "https://doi.org/10.1038/pr.2017.136"
+   }
+  }
+ },
+ "5.1": {
+  "5.1-25": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Acute Inflammatory Surgical Disease",
+    "url": "https://doi.org/10.1016/j.suc.2013.10.008"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Early postoperative outcomes of surgery for intestinal perforation in NEC based on intestinal location of disease",
+    "url": "https://doi.org/10.1097/md.0000000000012234"
+   }
+  }
+ },
+ "5.3": {
+  "5.3-43": {
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.mkuh.nhs.uk"
+   },
+   "2": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://ashfordstpeters.net"
+   },
+   "4": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Oral dextrose gel for the treatment of hypoglycaemia in newborn infants",
+    "url": "https://doi.org/10.1002/14651858.CD011027.pub3"
+   },
+   "5": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Recommendations from the Pediatric Endocrine Society for Evaluation and Management of Persistent Hypoglycemia in Neonates, Infants, and Children",
+    "url": "https://doi.org/10.1016/j.jpeds.2015.03.057"
+   },
+   "6": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.neonatalnetwork.co.uk/nwnodn/wp-content/uploads/2025/01/GL-CM-04-Hypoglycaemia-Guideline.pdf"
+   },
+   "7": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://metbio.net/wp-content/uploads/MetBioNet-Guideline-Hypoglycaemia-2025-Final.pdf"
+   },
+   "8": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.nice.org.uk/guidance/ng3/ifp/chapter/care-of-your-baby"
+   },
+   "9": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Neonatal Hypoglycemia",
+    "url": "https://doi.org/10.1016/j.pcl.2025.04.002"
+   }
+  },
+  "5.3-44": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Variability in Diagnosis and Management of Hypoglycemia in Neonatal Intensive Care Unit",
+    "url": "https://doi.org/10.1055/s-0044-1785491"
+   },
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://bmjmedicine.bmj.com/content/3/1/e000544"
+   },
+   "3": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/neonatology/hypoglycaemia-term-infants-948/"
+   }
+  }
+ },
+ "5.4": {
+  "5.4-42": {
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "62 Managing transient neonatal hyperglycemia in an extreme premature baby with subcutaneous insulin Degludec: a case report",
+    "url": "https://doi.org/10.1136/bmjpo-2024-asped.62"
+   },
+   "7": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://ashfordstpeters.net/Guidelines_Neonatal/Hyperglycaemia-Feb-2025.pdf"
+   }
+  }
+ },
+ "5.5": {
+  "5.5-63": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation",
+    "url": "https://doi.org/10.1542/peds.2022-058859"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Jaundice in newborn babies under 28 days: NICE guideline 2016 (CG98)",
+    "url": "https://doi.org/10.1136/archdischild-2016-311556"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Predictive Ability of a Predischarge Hour-specific Serum Bilirubin for Subsequent Significant Hyperbilirubinemia in Healthy Term and Near-term Newborns",
+    "url": "https://doi.org/10.1542/peds.103.1.6"
+   }
+  }
+ },
+ "5.7": {
+  "5.7-25": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation",
+    "url": "https://doi.org/10.1542/peds.114.1.297"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Phototherapy for Neonatal Jaundice",
+    "url": "https://doi.org/10.1056/NEJMct0708376"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Bilirubin neurotoxicity in preterm infants: Risk and prevention",
+    "url": "https://doi.org/10.4103/2249-4847.116402"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Therapeutic Approaches to Neonatal Jaundice: An International Survey",
+    "url": "https://doi.org/10.1177/000992289603500604"
+   }
+  }
+ },
+ "5.8": {
+  "5.8-27": {
+   "5": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Hydrops fetalis: Incidence, Etiologies, Management Strategies, and Outcomes",
+    "url": "https://doi.org/10.2147/rrn.s411736"
+   }
+  }
+ },
+ "5.9": {
+  "5.9-37": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pathogenesis and Outcome of Biliary Atresia: Current Concepts",
+    "url": "https://doi.org/10.1002/j.1536-4801.2003.tb08098.x"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Newborn Direct or Conjugated Bilirubin Measurements As a Potential Screen for Biliary Atresia",
+    "url": "https://doi.org/10.1097/mpg.0000000000001097"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Biliary atresia",
+    "url": "https://doi.org/10.1016/s0140-6736(09)60946-6"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal Cholestasis",
+    "url": "https://doi.org/10.1542/neo.14-2-e63"
+   }
+  }
+ },
+ "6.1": {
+  "6.1-19": {
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines on transfusion for fetuses, neonates and older children",
+    "url": "https://doi.org/10.1111/bjh.14233"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Evidence-Based Advances in Transfusion Practice in Neonatal Intensive Care Units",
+    "url": "https://doi.org/10.1159/000365135"
+   }
+  }
+ },
+ "6.11": {
+  "6.11-33": {
+   "9": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8424792/"
+   }
+  }
+ },
+ "6.2": {
+  "6.2-27": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines on transfusion for fetuses, neonates and older children",
+    "url": "https://doi.org/10.1111/bjh.14233"
+   },
+   "1": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/neonatology/neonatal-transfusion-guideline/"
+   }
+  }
+ },
+ "6.3": {
+  "6.3-17": {
+   "0.0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "British Society of Haematology Guidelines on the spectrum of fresh frozen plasma and cryoprecipitate products: their handling and use in various patient groups in the absence of major bleeding",
+    "url": "https://doi.org/10.1111/bjh.15167"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines on transfusion for fetuses, neonates and older children",
+    "url": "https://doi.org/10.1111/bjh.14233"
+   }
+  }
+ },
+ "6.4": {
+  "6.4-12": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines on transfusion for fetuses, neonates and older children",
+    "url": "https://doi.org/10.1111/bjh.14233"
+   }
+  }
+ },
+ "6.5": {
+  "6.5-12": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Use of Cryoprecipitate in Newborn Infants",
+    "url": "https://doi.org/10.5005/jp-journals-11002-0045"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Consensus transfusion guidelines for a large neonatal intensive care network",
+    "url": "https://doi.org/10.1111/trf.17914"
+   }
+  }
+ },
+ "6.6": {
+  "6.6-16": {
+   "0": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Guidelines on transfusion for fetuses, neonates and older children",
+    "url": "https://doi.org/10.1111/bjh.14233"
+   },
+   "1": {
+    "how": "pubmed search",
+    "kind": "pubmed",
+    "title": "Prenatal Management of Pregnancies at Risk of Fetal Neonatal Alloimmune Thrombocytopenia (FNAIT): Scientific Impact Paper No. 61",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30968555/"
+   }
+  }
+ },
+ "6.7": {
+  "6.7-26": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Randomized Trial of Platelet-Transfusion Thresholds in Neonates",
+    "url": "https://doi.org/10.1056/nejmoa1807320"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "A Randomized Trial of Neonatal Platelet Transfusion Thresholds",
+    "url": "https://doi.org/10.1056/nejmc1902638"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Guidelines on transfusion for fetuses, neonates and older children",
+    "url": "https://doi.org/10.1111/bjh.14233"
+   }
+  },
+  "6.7-27": {
+   "": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Guidelines on the diagnosis and management of thrombotic thrombocytopenic purpura and other thrombotic microangiopathies",
+    "url": "https://doi.org/10.1111/j.1365-2141.2012.09167.x"
+   }
+  }
+ },
+ "6.8": {
+  "6.8-26": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Short and long term outcomes following partial exchange transfusion in the polycythaemic newborn: a systematic review",
+    "url": "https://doi.org/10.1136/adc.2004.071431"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal polycythemia: is partial exchange transfusion justified?",
+    "url": "https://doi.org/10.1016/j.clp.2004.04.020"
+   }
+  }
+ },
+ "6.9": {
+  "6.9-67": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Risk factors associated with venous and arterial neonatal thrombosis in the intensive care unit: a multicentre case-control study",
+    "url": "https://doi.org/10.1016/s2352-3026(21)00399-9"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pediatric antiphospholipid syndrome: is it the same as an adult?",
+    "url": "https://doi.org/10.1080/14767058.2024.2390637"
+   },
+   "2": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "The Hemostatic System in Newborns and the Risk of Neonatal Thrombosis",
+    "url": "https://doi.org/10.3390/ijms241813864"
+   }
+  }
+ },
+ "7.1": {
+  "7.1-51": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Pharmacological Treatment of Neonatal Seizures",
+    "url": "https://doi.org/10.1177/0883073812470734"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal status epilepticus vs recurrent neonatal seizures",
+    "url": "https://doi.org/10.1212/01.wnl.0000295674.34193.9e"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Newly emerging therapies for neonatal seizures",
+    "url": "https://doi.org/10.1016/j.siny.2013.04.005"
+   },
+   "4": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Long-term prognosis in children with neonatal seizures",
+    "url": "https://doi.org/10.1212/01.wnl.0000279335.85797.2c"
+   }
+  },
+  "7.1-53": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Seizures in the Preterm Neonate",
+    "url": "https://doi.org/10.1542/neo.18-1-e52"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neonatal Seizures",
+    "url": "https://doi.org/10.1016/b978-0-323-42876-7.00012-0"
+   },
+   "8": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://www.epilepsysociety.org.uk/sites/default/files/attachments/Chapter06Pressler2015.pdf"
+   }
+  }
+ },
+ "7.4": {
+  "7.4-69": {
+   "0": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5526063/"
+   },
+   "3": {
+    "how": "printed web address",
+    "kind": "web",
+    "title": "",
+    "url": "https://cdr.lib.unc.edu/downloads/kp78gm46j"
+   }
+  }
+ },
+ "8.2": {
+  "8.2-66": {
+   "0": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Consensus statement on management of intersex disorders",
+    "url": "https://doi.org/10.1016/j.jpurol.2006.03.004"
+   }
+  }
+ },
+ "8.3": {
+  "8.3-20": {
+   "0": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4949777/"
+   },
+   "1": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4949838/"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neurometabolic Disorders",
+    "url": "https://doi.org/10.1007/978-3-319-43153-6_14"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Diagnostic implications of pitfalls in causal variant identification based on 4577 molecularly characterized families",
+    "url": "https://doi.org/10.1038/s41467-023-40909-3"
+   }
+  }
+ },
+ "8.4": {
+  "8.4-29": {
+   "0": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4949838/"
+   },
+   "1": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4949777/"
+   },
+   "2": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Neurometabolic Disorders",
+    "url": "https://doi.org/10.1007/978-3-319-43153-6_14"
+   },
+   "3": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Diagnostic implications of pitfalls in causal variant identification based on 4577 molecularly characterized families",
+    "url": "https://doi.org/10.1038/s41467-023-40909-3"
+   }
+  },
+  "8.4-44": {
+   "0": {
+    "how": "printed PMC number",
+    "kind": "pmc",
+    "title": "",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4949838/"
+   },
+   "1": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Inborn Errors of Metabolism in the Emergency Department (Undiagnosed and Management of the Known)",
+    "url": "https://doi.org/10.1016/j.emc.2017.12.014"
+   }
+  }
+ },
+ "9.13": {
+  "9.13-35": {
+   "0": {
+    "how": "pubmed search",
+    "kind": "pubmed",
+    "title": "CDC Sexually Transmitted Infections Treatment Guidelines, 2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35230409/"
+   },
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Red Book: 2024–2027 Report of the Committee on Infectious Diseases",
+    "url": "https://doi.org/10.1542/9781610027373"
+   }
+  }
+ },
+ "9.14": {
+  "9.14-36": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Congenital Tuberculosis",
+    "url": "https://doi.org/10.1056/nejm199404143301505"
+   }
+  }
+ },
+ "9.8": {
+  "9.8-33": {
+   "1": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Antibiotic Use and Misuse in the Neonatal Intensive Care Unit",
+    "url": "https://doi.org/10.1016/j.clp.2011.12.003"
+   },
+   "3": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Medication safety in neonatal care: a review of medication errors among neonates",
+    "url": "https://doi.org/10.1177/2042098616642231"
+   },
+   "5": {
+    "how": "crossref search",
+    "kind": "doi",
+    "title": "Antibiotic stewardship in the neonatal intensive care unit",
+    "url": "https://doi.org/10.1016/j.paed.2019.03.004"
+   },
+   "9": {
+    "how": "printed DOI",
+    "kind": "doi",
+    "title": "Potential Impact of the Involvement of Clinical Pharmacists in Antimicrobial Stewardship Programs on the Incidence of Antimicrobial-Related Adverse Events in Hospitalized Patients: A Multicenter Retrospective Study",
+    "url": "https://doi.org/10.3390/antibiotics10070853"
+   }
+  }
+ }
+}

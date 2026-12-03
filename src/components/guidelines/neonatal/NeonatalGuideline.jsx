@@ -145,7 +145,15 @@ export default function NeonatalGuideline({ place, go, preloaded = null }) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setTimeout(() => searchRef.current?.focus(), 250);
     };
-    const guide = useMemo(() => ({ abbr, abbrRe, sections: sections || [], current: sectionId, onRef: open }), [abbr, abbrRe, sections, sectionId, open]);
+    // Links to the book's references found online (scripts/neonatal-guideline/references.py), loaded when a section is read.
+    const [refLinks, setRefLinks] = useState(null);
+    useEffect(() => {
+        if (!sectionId || refLinks) return undefined;
+        let alive = true;
+        import('./referenceLinks.json').then((m) => { if (alive) setRefLinks(m.default || m); }).catch(() => {});
+        return () => { alive = false; };
+    }, [sectionId, refLinks]);
+    const guide = useMemo(() => ({ abbr, abbrRe, sections: sections || [], current: sectionId, onRef: open, refs: refLinks?.[sectionId] || null }), [abbr, abbrRe, sections, sectionId, open, refLinks]);
 
     if (!sections) {
         if (failed) {
