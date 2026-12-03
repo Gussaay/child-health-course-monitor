@@ -4,7 +4,7 @@ import {
     assertFails,
     assertSucceeds,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, Timestamp, addDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, Timestamp, addDoc, serverTimestamp, arrayUnion, arrayRemove } from 'firebase/firestore';
 import fs from 'node:fs';
 
 // Run with:  npm run test:rules   (starts the Firestore emulator around them)
@@ -1376,5 +1376,88 @@ describe('signed-out visitors keep every public path', () => {
         await assertSucceeds(getDocs(collection(anonymous(), 'libraryItems')));
         await assertSucceeds(updateDoc(doc(anonymous(), 'settings', 'stats'), { openCount: 2 }));
         await assertSucceeds(updateDoc(doc(anonymous(), 'appSettings', 'facilitatorApplication'), { openCount: 6 }));
+    });
+});
+
+// =============================================================================
+// Every form that opens without signing in, with the writes its screen sends.
+// =============================================================================
+describe('forms filled without signing in still save', () => {
+    beforeEach(async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'participants', 'p2'), { courseId: 'publicCourse', name: 'Amna', attendance: [] });
+        });
+    });
+
+    it('course registration (/public/register/course) and its facility update', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'participants', 'reg1'), { courseId: 'publicCourse', name: 'New', phone: '0912345678', lastUpdatedAt: serverTimestamp() }));
+        await assertSucceeds(setDoc(doc(anonymous(), 'facilitySubmissions', 'fs1'), { facilityName: 'Clinic', submittedBy: 'Public User', status: 'pending' }));
+    });
+
+    it('pre-test and post-test (/public/test/course)', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'participantTests', 'pre2'), { courseId: 'publicCourse', participantId: 'p2', testType: 'pre-test', score: 5, total: 10 }));
+        await assertSucceeds(setDoc(doc(anonymous(), 'participantTests', 'post2'), { courseId: 'publicCourse', participantId: 'p2', testType: 'post-test', score: 9, total: 10 }));
+    });
+
+    it('daily evaluation (/public/evaluation)', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'dailyEvalResponses', 'ev2'), { formId: 'publicCourse_2026-12-01', courseId: 'publicCourse', date: '2026-12-01', dayNumber: 2, lectures: { l1: 4 }, general: { g1: 5 } }));
+    });
+
+    it('course attendance (/attendance/course)', async () => {
+        await assertSucceeds(updateDoc(doc(anonymous(), 'participants', 'p2'), { attendance: arrayUnion('2026-12-01') }));
+        await assertSucceeds(updateDoc(doc(anonymous(), 'participants', 'p2'), { attendance: arrayRemove('2026-12-01') }));
+    });
+
+    it('names for certificates (/public/course/names)', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'participants', 'p2'), { nameEn: 'Amna Ali', nameAr: 'آمنة علي', lastUpdatedAt: serverTimestamp() }, { merge: true }));
+    });
+
+    it('online exercises (/public/exercises/course)', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'exerciseAttempts', 'publicCourse__p2__ex2__1'), { courseId: 'publicCourse', participantId: 'p2', exerciseId: 'ex2', attemptNo: 1, percent: 60 }));
+    });
+
+    it('public survey (/public/survey)', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'surveyResponses', 'sv2'), { submittedVia: 'public_link', isDeleted: false, surveyId: 'cmm', createdByUid: null, village: 'X' }));
+    });
+
+    it('meeting attendance (/public/meeting)', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'unitMeetings', 'm9'), { title: 'Monthly', attendance: {} });
+        });
+        await assertSucceeds(updateDoc(doc(anonymous(), 'unitMeetings', 'm9'), { attendance: { Sara: ['2026-12-01'] }, lastUpdatedAt: serverTimestamp() }));
+    });
+
+    it('locality bulk update (/public/bulk-update) goes in for approval', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'facilitySubmissions', 'bulk1'), { facilityId: 'f1', note: 'Bulk Update (IMNCI)', status: 'pending' }));
+    });
+
+    it('library material request', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'libraryRequests', 'lr1'), { itemId: 'book1', name: 'Visitor', email: 'v@example.org', lang: 'ar', createdAt: serverTimestamp() }));
+    });
+});
+
+// The links that ask for a sign-in first: a brand-new Standard User (no role
+// permissions at all) can still send them, exactly as before.
+describe('sign-in links work for a brand-new account', () => {
+    it('mentorship visit (/mentorship/submit)', async () => {
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'skillMentorship', 'sm1'), { createdByUid: 'plainUser', serviceType: 'IMNCI' }));
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'imnciVisitReports', 'vr1'), { createdByUid: 'plainUser', mentorEmail: 'plainUser@example.org' }));
+    });
+
+    it('supervision form (/public/supervision)', async () => {
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'supervisionAssessments', 'sa1'), { submittedVia: 'public_link', status: 'submitted', createdByUid: 'plainUser' }));
+    });
+
+    it('facility data entry and new facility (/facilities/data-entry)', async () => {
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'facilitySubmissions', 'fs9'), { facilityName: 'Clinic', status: 'pending' }));
+    });
+
+    it('facilitator and team applications', async () => {
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'facilitatorSubmissions', 'fa9'), { name: 'A', phone: '1', email: 'a@x.org', status: 'pending' }));
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'coordinatorSubmissions', 'tm9'), { name: 'A', email: 'a@x.org', status: 'pending' }));
+    });
+
+    it('public survey as a signed-in person', async () => {
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'surveyResponses', 'sv9'), { submittedVia: 'public_link', isDeleted: false, surveyId: 'cmm', createdByUid: 'plainUser' }));
     });
 });
