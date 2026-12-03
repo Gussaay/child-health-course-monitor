@@ -22,6 +22,13 @@ rules_version = '2';
 //   * exerciseAttempts — an anonymous caller could rewrite another learner's
 //     score, which feeds certificates.
 //   * unitMeetings — the anonymous link marks attendance and nothing else.
+//   * Module permissions — besides its role-based branch, each module's data
+//     accepts the View/Edit permissions the admin page sets (helpers
+//     myPermissions(), hasPermission(), canViewModule(), canEditModule()), so a
+//     save the app offers is not refused. With the built-in role defaults this
+//     widens one thing: locality managers (canManageFacilities,
+//     canManageSkillsMentorship) may now edit health facilities, act on facility
+//     submissions and change mentorship visit reports, as the app already showed.
 //
 // KNOWN AND ACCEPTED: /participants is publicly readable and writable. It
 // carries health workers' names, phones and emails. Closing it would put a
@@ -132,34 +139,85 @@ service cloud.firestore {
     }
 
     // =========================================================================
+    // --- Module permissions (Admin > permissions > Modules) ---
+    //
+    // The app decides who may view and edit each module from the person's
+    // `permissions` map (src/components/moduleRegistry.js). These helpers read
+    // the same map, so a change the app offers is a change these rules accept.
+    // They only ever ADD access: every rule that uses them keeps its role-based
+    // branch as well.
+    //
+    // Trusting the map is as safe as trusting `roles`: nobody can write their
+    // own permissions (privilegedFieldsUnchanged), only managers can write
+    // someone else's — exactly as they can already write someone's roles — and
+    // meta/roles is super-user only.
+    //
+    // A new account's map is empty until an administrator syncs its role; the
+    // app then uses its role's entry in meta/roles, and so do these.
+    // Always call them behind `request.auth != null`.
+    // =========================================================================
+    function myPermissions() {
+      let u = getUserDoc();
+      let own = u.get('permissions', {});
+      let blueprint = /databases/$(database)/documents/meta/roles;
+      return own.size() > 0 ? own
+        : (exists(blueprint) ? get(blueprint).data.get(u.get('role', 'user'), {}) : {});
+    }
+
+    // A module permission such as canManageCourse is switched on.
+    function hasPermission(key) {
+      return request.auth != null && myPermissions().get(key, false) == true;
+    }
+
+    // A module's View switch: the stored choice, else the permission it
+    // defaults to (viewKey or defaultAccess in moduleRegistry.js).
+    function canViewModule(view, defaultKey) {
+      return request.auth != null && viewChoice(myPermissions(), view, defaultKey);
+    }
+    function viewChoice(p, view, defaultKey) {
+      return p.get('moduleAccess', {}).get(view, p.get(defaultKey, false)) == true;
+    }
+
+    // The Edit switch of a module that had no edit permission of its own
+    // (Library, Surveys, Projects, Meetings, Master Plan, About): the stored
+    // choice, else the permission it defaults to (editDefault in
+    // moduleRegistry.js).
+    function canEditModule(view, defaultKey) {
+      return request.auth != null && editChoice(myPermissions(), view, defaultKey);
+    }
+    function editChoice(p, view, defaultKey) {
+      return p.get('moduleEditAccess', {}).get(view, p.get(defaultKey, false)) == true;
+    }
+
+    // =========================================================================
     // --- Core Data Collections ---
     // =========================================================================
 
     match /federalCoordinators/{docId} {
       allow read: if true;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageHumanResource');
     }
 
     match /facilitators/{facilitatorId} {
       allow read: if true;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageHumanResource');
     }
 
     match /stateCoordinators/{docId} {
       allow read: if request.auth != null;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageHumanResource');
     }
     match /localityCoordinators/{docId} {
       allow read: if request.auth != null;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageHumanResource');
     }
     match /coordinators/{coordinatorId} {
       allow read: if request.auth != null;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageHumanResource');
     }
     match /funders/{funderId} {
       allow read: if request.auth != null;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageHumanResource');
     }
 
     // The mentorship submission link (/mentorship/submit/...) asks for a
@@ -179,7 +237,7 @@ service cloud.firestore {
 
     match /skillMentorship/{mentorshipId} {
       allow read: if request.auth != null;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageSkillsMentorship');
       allow create: if createsAsSelf();
       allow update: if updatesOwnKeepingAuthor();
     }
@@ -201,7 +259,7 @@ service cloud.firestore {
     // =========================================================================
     match /libraryItems/{itemId} {
       allow read: if true;
-      allow write: if request.auth != null && isSubCourseEditor();
+      allow write: if request.auth != null && (isSubCourseEditor() || canEditModule('library', 'canUseFederalManagerAdvancedFeatures'));
     }
 
     // Library usage (downloads, views, visits, shares) for the library
@@ -241,7 +299,7 @@ service cloud.firestore {
 
     match /libraryEvents/{eventId} {
       allow create: if isLibraryEvent(request.resource.data);
-      allow read: if request.auth != null && isSubCourseEditor();
+      allow read: if request.auth != null && (isSubCourseEditor() || canEditModule('library', 'canUseFederalManagerAdvancedFeatures'));
       allow update: if false;
       allow delete: if request.auth != null && isSuperUser();
     }
@@ -270,12 +328,12 @@ service cloud.firestore {
 
     match /onlineCourses/{courseId} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && isSubCourseEditor();
+      allow write: if request.auth != null && (isSubCourseEditor() || hasPermission('canManageOnlineCourses'));
     }
 
     match /onlineCourseItems/{itemId} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && isSubCourseEditor();
+      allow write: if request.auth != null && (isSubCourseEditor() || hasPermission('canManageOnlineCourses'));
     }
 
     // A learner's own progress, and nobody else's. Managers are deliberately
@@ -300,7 +358,7 @@ service cloud.firestore {
     // =========================================================================
     match /imnciProtocols/{formType} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && isSubCourseEditor();
+      allow write: if request.auth != null && (isSubCourseEditor() || hasPermission('canManageProtocols'));
     }
 
     // =========================================================================
@@ -312,8 +370,8 @@ service cloud.firestore {
     // isManager() plus isLocalityManager() already means elsewhere in this file.
     // =========================================================================
     match /supervisionAssessments/{assessmentId} {
-      allow read: if isStaff();
-      allow write: if request.auth != null && (isManager() || isLocalityManager());
+      allow read: if isStaff() || canViewModule('supervision', 'canViewSupervision');
+      allow write: if request.auth != null && (isManager() || isLocalityManager() || hasPermission('canManageSupervision'));
       // The public link (/public/supervision/<form>): any signed-in person may
       // submit a new assessment, as themselves, and cannot change it after.
       allow create: if request.auth != null
@@ -329,8 +387,8 @@ service cloud.firestore {
     // supervision: staff read, the federal/state/locality managers write.
     // =========================================================================
     match /surveyResponses/{responseId} {
-      allow read: if isStaff();
-      allow write: if request.auth != null && (isManager() || isLocalityManager());
+      allow read: if isStaff() || canViewModule('survey', 'canViewSupervision');
+      allow write: if request.auth != null && (isManager() || isLocalityManager() || canEditModule('survey', 'canManageSupervision'));
       // The public link (/public/survey/<survey id>): anyone, signed in or
       // not, may add a new response. A signed-in person only as themselves;
       // nobody can change or delete one this way.
@@ -388,7 +446,7 @@ service cloud.firestore {
     // =========================================================================
     match /populationTargets/{targetId} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && isSubCourseEditor();
+      allow write: if request.auth != null && (isSubCourseEditor() || hasPermission('canManagePopulation'));
     }
 
     // =========================================================================
@@ -406,13 +464,13 @@ service cloud.firestore {
     // =========================================================================
     match /supplyItems/{itemId} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && isSubCourseEditor();
+      allow write: if request.auth != null && (isSubCourseEditor() || hasPermission('canManageSupplyChain'));
     }
 
     // --- PROJECT TRACKER, MASTER PLAN, OPERATIONAL PLANS & MEETINGS ---
     match /projects/{projectId} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && isManager();
+      allow write: if request.auth != null && (isManager() || canEditModule('projects', 'canUseFederalManagerAdvancedFeatures'));
     }
 
     // Every read Claude makes on somebody's behalf is recorded here. Written
@@ -442,14 +500,16 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Master Plan and Bottom-up Planning both save here.
     match /masterPlans/{planId} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && (isManager() || isLocalityManager());
+      allow write: if request.auth != null && (isManager() || isLocalityManager()
+                    || canEditModule('planning', 'canUseFederalManagerAdvancedFeatures') || hasPermission('canEditLocalityPlan'));
     }
 
     match /operationalPlans/{planId} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && (isManager() || isLocalityManager());
+      allow write: if request.auth != null && (isManager() || isLocalityManager() || canEditModule('planning', 'canUseFederalManagerAdvancedFeatures'));
     }
 
     // The /public/meeting/{id} link lets an invitee mark their own attendance
@@ -463,10 +523,10 @@ service cloud.firestore {
     // unmodified field does not trip this.
     match /unitMeetings/{meetingId} {
       allow read: if true;
-      allow update: if (request.auth != null && isManager())
+      allow update: if (request.auth != null && (isManager() || canEditModule('meetings', 'canUseFederalManagerAdvancedFeatures')))
                     || request.resource.data.diff(resource.data).affectedKeys()
                          .hasOnly(['attendance', 'lastUpdatedAt']);
-      allow create, delete: if request.auth != null && isManager();
+      allow create, delete: if request.auth != null && (isManager() || canEditModule('meetings', 'canUseFederalManagerAdvancedFeatures'));
     }
 
     // --- IMNCI & EENC Visit Reports ---
@@ -480,8 +540,8 @@ service cloud.firestore {
         return request.auth.token.email == resource.data.mentorEmail;
       }
       allow create: if isStaff() || createsAsSelf();
-      allow read: if isStaff();
-      allow update, delete: if request.auth != null && (isOwner() || isManager());
+      allow read: if isStaff() || canViewModule('skillsMentorship', 'canViewSkillsMentorship');
+      allow update, delete: if request.auth != null && (isOwner() || isManager() || hasPermission('canManageSkillsMentorship'));
     }
 
     match /eencVisitReports/{reportId} {
@@ -489,8 +549,8 @@ service cloud.firestore {
         return request.auth.token.email == resource.data.mentorEmail;
       }
       allow create: if isStaff() || createsAsSelf();
-      allow read: if isStaff();
-      allow update, delete: if request.auth != null && (isOwner() || isManager());
+      allow read: if isStaff() || canViewModule('skillsMentorship', 'canViewSkillsMentorship');
+      allow update, delete: if request.auth != null && (isOwner() || isManager() || hasPermission('canManageSkillsMentorship'));
     }
 
     // =========================================================================
@@ -515,7 +575,7 @@ service cloud.firestore {
     // --- Health Facilities & Snapshots ---
     match /healthFacilities/{facilityId} {
       allow read: if true;
-      allow write: if request.auth != null && isManager();
+      allow write: if request.auth != null && (isManager() || hasPermission('canManageFacilities'));
     }
     match /facilitySnapshots/{snapshotId} {
       // Read was manager-only, but the Child Health Services screens call
@@ -525,13 +585,13 @@ service cloud.firestore {
       // healthFacilities above (readable by anyone); writes stay
       // manager-only.
       allow read: if request.auth != null;
-      allow write: if request.auth != null && isManager();
+      allow write: if request.auth != null && (isManager() || hasPermission('canManageFacilities'));
     }
 
     // --- Pending Submissions ---
     match /facilitySubmissions/{submissionId} {
       allow create: if true;
-      allow read, update: if request.auth != null && isManager();
+      allow read, update: if request.auth != null && (isManager() || hasPermission('canManageFacilities'));
     }
     // Submission queues hold applicants' names, phones and emails, and
     // approving one creates a real coordinator or facilitator record. Reading
@@ -539,19 +599,19 @@ service cloud.firestore {
     // should reach.
     match /coordinatorSubmissions/{docId} {
       allow create: if request.resource.data.name is string && request.resource.data.email is string && request.resource.data.status == 'pending';
-      allow read, update, delete: if isStaff();
+      allow read, update, delete: if isStaff() || hasPermission('canManageHumanResource');
     }
     match /federalCoordinatorSubmissions/{docId} {
       allow create: if request.resource.data.name is string && request.resource.data.email is string && request.resource.data.status == 'pending';
-      allow read, update, delete: if isStaff();
+      allow read, update, delete: if isStaff() || hasPermission('canManageHumanResource');
     }
     match /localityCoordinatorSubmissions/{docId} {
       allow create: if request.resource.data.name is string && request.resource.data.email is string && request.resource.data.status == 'pending';
-      allow read, update, delete: if isStaff();
+      allow read, update, delete: if isStaff() || hasPermission('canManageHumanResource');
     }
     match /facilitatorSubmissions/{submissionId} {
       allow create: if request.resource.data.name is string && request.resource.data.phone is string && request.resource.data.email is string && request.resource.data.status == 'pending';
-      allow read, update, delete: if isStaff();
+      allow read, update, delete: if isStaff() || hasPermission('canManageHumanResource');
     }
 
     // --- Application Settings ---
@@ -566,7 +626,10 @@ service cloud.firestore {
     }
     match /settings/{docId} {
       allow read: if true;
-      allow write: if isStaff() || (
+      // aboutTeamImages: the About Team page's Edit switch (photo uploads).
+      allow write: if isStaff()
+        || (docId == 'aboutTeamImages' && canEditModule('about', 'canUseSuperUserAdvancedFeatures'))
+        || (
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['openCount']) &&
           request.resource.data.openCount == resource.data.openCount + 1
         );
@@ -581,7 +644,8 @@ service cloud.firestore {
 
     match /courses/{courseId} {
       allow read: if true;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageCourse');
+      allow create: if hasPermission('canAddCourse');
     }
 
     // =========================================================================
@@ -745,14 +809,14 @@ service cloud.firestore {
 
     match /observations/{observationId} {
       allow read: if request.auth != null || get(/databases/$(database)/documents/courses/$(resource.data.courseId)).data.isPublic == true;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageCourse');
       allow create: if observerCreates();
       allow update: if observerUpdatesOwn();
       allow delete: if observerDeletesOwn();
     }
     match /cases/{caseId} {
       allow read: if request.auth != null || get(/databases/$(database)/documents/courses/$(resource.data.courseId)).data.isPublic == true;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageCourse');
       allow create: if observerCreates();
       allow update: if observerUpdatesOwn();
       allow delete: if observerDeletesOwn();
@@ -769,7 +833,7 @@ service cloud.firestore {
     // Public read so the anonymous link can show it; only staff set it up.
     match /dailyEvalForms/{formId} {
       allow read: if true;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageCourse');
     }
 
     // Anonymous answers: anyone may add one to a live course's form; nobody
@@ -787,14 +851,14 @@ service cloud.firestore {
 
     match /finalReports/{reportId} {
       allow read: if request.auth != null || get(/databases/$(database)/documents/courses/$(resource.data.courseId)).data.isPublic == true;
-      allow write: if isStaff();
+      allow write: if isStaff() || hasPermission('canManageCourse');
     }
 
     // Create stays public: participants sit tests from an unauthenticated link.
     match /participantTests/{testRecordId} {
       allow read: if true;
       allow create: if true;
-      allow update, delete: if isStaff();
+      allow update, delete: if isStaff() || hasPermission('canManageCourse');
     }
 
     // =========================================================================

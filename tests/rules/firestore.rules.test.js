@@ -1213,3 +1213,100 @@ describe('libraryEvents — anyone records library use, federal reads it', () =>
         await assertSucceeds(deleteDoc(doc(as('superUser'), 'libraryEvents', 'e1')));
     });
 });
+
+// =============================================================================
+// Module permissions (Admin > permissions > Modules). What the app offers a
+// person, the rules must accept — and nothing more for a plain account.
+// =============================================================================
+describe('module View/Edit permissions match the app', () => {
+    const MODULE_PROFILES = {
+        facilitiesEditor: { role: 'user', roles: ['user'], permissions: { canViewFacilities: true, canManageFacilities: true } },
+        projectsEditor:   { role: 'user', roles: ['user'], permissions: { moduleAccess: { projects: true }, moduleEditAccess: { projects: true } } },
+        projectsViewer:   { role: 'user', roles: ['user'], permissions: { moduleAccess: { projects: true }, moduleEditAccess: { projects: false } } },
+        fedNoProjects:    { role: 'user', roles: ['user'], permissions: { canUseFederalManagerAdvancedFeatures: true, moduleEditAccess: { projects: false } } },
+        surveyViewer:     { role: 'user', roles: ['user'], permissions: { moduleAccess: { survey: true } } },
+        aboutEditor:      { role: 'user', roles: ['user'], permissions: { moduleEditAccess: { about: true } } },
+        courseAdder:      { role: 'user', roles: ['user'], permissions: { canViewCourse: true, canAddCourse: true } },
+        meetingsEditor:   { role: 'user', roles: ['user'], permissions: { moduleEditAccess: { meetings: true } } },
+        newUser:          { role: 'user', roles: ['user'], permissions: {} },
+    };
+
+    beforeEach(async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            const db = context.firestore();
+            for (const [uid, profile] of Object.entries(MODULE_PROFILES)) {
+                await setDoc(doc(db, 'users', uid), { email: `${uid}@example.org`, ...profile });
+            }
+            await setDoc(doc(db, 'projects', 'pr1'), { title: 'Plan' });
+            await setDoc(doc(db, 'unitMeetings', 'm1'), { title: 'Weekly', attendance: {} });
+            await setDoc(doc(db, 'courses', 'c1'), { course_type: 'IMNCI' });
+        });
+    });
+
+    it('lets a person with a module’s manage permission save in it', async () => {
+        await assertSucceeds(setDoc(doc(as('facilitiesEditor'), 'healthFacilities', 'f1'), { name: 'Clinic' }));
+        await assertFails(setDoc(doc(as('newUser'), 'healthFacilities', 'f1'), { name: 'Clinic' }));
+    });
+
+    it('follows the Edit switch of modules that had no edit permission', async () => {
+        await assertSucceeds(updateDoc(doc(as('projectsEditor'), 'projects', 'pr1'), { title: 'Changed' }));
+        await assertFails(updateDoc(doc(as('projectsViewer'), 'projects', 'pr1'), { title: 'Changed' }));
+        await assertFails(updateDoc(doc(as('plainUser'), 'projects', 'pr1'), { title: 'Changed' }));
+    });
+
+    it('lets an explicit Edit choice override the default permission', async () => {
+        await assertFails(updateDoc(doc(as('fedNoProjects'), 'projects', 'pr1'), { title: 'Changed' }));
+    });
+
+    it('keeps the role-based access managers already had', async () => {
+        await assertSucceeds(updateDoc(doc(as('federalManager'), 'projects', 'pr1'), { title: 'Changed' }));
+        await assertSucceeds(setDoc(doc(as('statesManager'), 'healthFacilities', 'f2'), { name: 'Hospital' }));
+    });
+
+    it('lets the View switch open a module whose data was staff-only', async () => {
+        await assertSucceeds(getDocs(collection(as('surveyViewer'), 'surveyResponses')));
+        await assertFails(getDocs(collection(as('plainUser'), 'surveyResponses')));
+    });
+
+    it('limits the About Team Edit switch to the team photos', async () => {
+        await assertSucceeds(setDoc(doc(as('aboutEditor'), 'settings', 'aboutTeamImages'), { m1: 'https://x/y.png' }, { merge: true }));
+        await assertFails(setDoc(doc(as('aboutEditor'), 'settings', 'other'), { a: 1 }));
+    });
+
+    it('lets Add Course create a course but not change one', async () => {
+        await assertSucceeds(setDoc(doc(as('courseAdder'), 'courses', 'c2'), { course_type: 'ETAT' }));
+        await assertFails(updateDoc(doc(as('courseAdder'), 'courses', 'c1'), { course_type: 'ETAT' }));
+    });
+
+    it('lets the Meeting Tracker Edit switch create and change meetings', async () => {
+        await assertSucceeds(setDoc(doc(as('meetingsEditor'), 'unitMeetings', 'm2'), { title: 'New' }));
+        await assertSucceeds(updateDoc(doc(as('meetingsEditor'), 'unitMeetings', 'm1'), { title: 'Renamed' }));
+        await assertFails(updateDoc(doc(as('plainUser'), 'unitMeetings', 'm1'), { title: 'Taken over' }));
+    });
+
+    it('uses the role blueprint for a new account with no permissions of its own', async () => {
+        await assertFails(setDoc(doc(as('newUser'), 'healthFacilities', 'f3'), { name: 'Clinic' }));
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'meta', 'roles'), { user: { canManageFacilities: true } });
+        });
+        await assertSucceeds(setDoc(doc(as('newUser'), 'healthFacilities', 'f3'), { name: 'Clinic' }));
+    });
+
+    it('ignores the blueprint once a person has permissions of their own', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'meta', 'roles'), { user: { moduleEditAccess: { projects: true } } });
+        });
+        await assertFails(updateDoc(doc(as('projectsViewer'), 'projects', 'pr1'), { title: 'Changed' }));
+    });
+
+    it('still refuses anonymous writes', async () => {
+        await assertFails(setDoc(doc(anonymous(), 'healthFacilities', 'f4'), { name: 'Clinic' }));
+        await assertFails(setDoc(doc(anonymous(), 'courses', 'c3'), { course_type: 'ETAT' }));
+    });
+
+    it('still stops people granting themselves module edit rights', async () => {
+        await assertFails(updateDoc(doc(as('projectsViewer'), 'users', 'projectsViewer'), {
+            permissions: { moduleEditAccess: { projects: true } },
+        }));
+    });
+});
