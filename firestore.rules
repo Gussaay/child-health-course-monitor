@@ -24,8 +24,9 @@ rules_version = '2';
 //   * unitMeetings — the anonymous link marks attendance and nothing else.
 //   * Module permissions — besides its role-based branch, each module's data
 //     accepts the View/Edit permissions the admin page sets (helpers
-//     myPermissions(), hasPermission(), canViewModule(), canEditModule()), so a
-//     save the app offers is not refused. With the built-in role defaults this
+//     trustedPermissions(), hasPermission(), canViewModule(), canEditModule()),
+//     so a save the app offers is not refused. Plain accounts (open sign-up)
+//     only get what an administrator set for that person. With the built-in role defaults this
 //     widens one thing: locality managers (canManageFacilities,
 //     canManageSkillsMentorship) may now edit health facilities, act on facility
 //     submissions and change mentorship visit reports, as the app already showed.
@@ -152,27 +153,39 @@ service cloud.firestore {
     // someone else's — exactly as they can already write someone's roles — and
     // meta/roles is super-user only.
     //
-    // A new account's map is empty until an administrator syncs its role; the
-    // app then uses its role's entry in meta/roles, and so do these.
-    // Always call them behind `request.auth != null`.
+    // A staff account's map can be empty until an administrator syncs its
+    // role; the app then uses its role's entry in meta/roles, and so do these.
+    //
+    // PLAIN ACCOUNTS. Sign-up is open to anyone and gives role 'user', so for an
+    // account without a staff role only what an administrator set on that
+    // person's own document counts — never the Standard User entry in
+    // meta/roles, which would reach everyone who signs up. Sensitive modules
+    // (staff-only records) open for a plain account only through an explicit
+    // per-person moduleAccess choice, not an older view permission. The app
+    // applies the same limits (moduleRegistry.js: limitToRoleWideGrants,
+    // limitPlainAccountViews).
+    // Always call these behind `request.auth != null`.
     // =========================================================================
-    function myPermissions() {
+    function trustedPermissions() {
       let u = getUserDoc();
       let own = u.get('permissions', {});
       let blueprint = /databases/$(database)/documents/meta/roles;
       return own.size() > 0 ? own
-        : (exists(blueprint) ? get(blueprint).data.get(u.get('role', 'user'), {}) : {});
+        : (hasStaffRole() && exists(blueprint) ? get(blueprint).data.get(u.get('role', 'user'), {}) : {});
     }
 
     // A module permission such as canManageCourse is switched on.
     function hasPermission(key) {
-      return request.auth != null && myPermissions().get(key, false) == true;
+      return request.auth != null && trustedPermissions().get(key, false) == true;
     }
 
-    // A module's View switch: the stored choice, else the permission it
-    // defaults to (viewKey or defaultAccess in moduleRegistry.js).
+    // The View switch of a module whose records are staff-only: the stored
+    // choice, else the permission it defaults to (viewKey or defaultAccess in
+    // moduleRegistry.js). A plain account needs the explicit per-person choice.
     function canViewModule(view, defaultKey) {
-      return request.auth != null && viewChoice(myPermissions(), view, defaultKey);
+      return request.auth != null && (hasStaffRole()
+        ? viewChoice(trustedPermissions(), view, defaultKey)
+        : getUserDoc().get('permissions', {}).get('moduleAccess', {}).get(view, false) == true);
     }
     function viewChoice(p, view, defaultKey) {
       return p.get('moduleAccess', {}).get(view, p.get(defaultKey, false)) == true;
@@ -183,7 +196,7 @@ service cloud.firestore {
     // choice, else the permission it defaults to (editDefault in
     // moduleRegistry.js).
     function canEditModule(view, defaultKey) {
-      return request.auth != null && editChoice(myPermissions(), view, defaultKey);
+      return request.auth != null && editChoice(trustedPermissions(), view, defaultKey);
     }
     function editChoice(p, view, defaultKey) {
       return p.get('moduleEditAccess', {}).get(view, p.get(defaultKey, false)) == true;

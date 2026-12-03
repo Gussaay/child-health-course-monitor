@@ -1,5 +1,5 @@
 // src/components/permissions.js
-import { mergeModuleAccess } from './moduleRegistry.js';
+import { mergeModuleAccess, limitToRoleWideGrants } from './moduleRegistry.js';
 
 export const ALL_PERMISSIONS = {
     canViewCourse: false,
@@ -226,13 +226,28 @@ const USER_PERMS = { ...BASE_PERMS, canViewCourse: false, canViewFacilities: fal
 // saw Courses and Child Health Services even after an administrator had denied
 // them on the Standard User role. The meta/roles blueprint the administrator
 // edits now decides, and the built-in defaults only fill roles it has no entry for.
+// A plain account's role settings (sign-up is open) may only open modules for
+// viewing; see limitToRoleWideGrants in moduleRegistry.js.
 export const resolveProfilePermissions = (roles, storedPerms, blueprint) => {
     const allFalse = ALL_PERMISSION_KEYS.reduce((acc, key) => ({ ...acc, [key]: false }), {});
     if (storedPerms && typeof storedPerms === 'object' && Object.keys(storedPerms).length > 0) {
         return applyDerivedPermissions({ ...allFalse, ...storedPerms });
     }
     const roleList = Array.isArray(roles) && roles.length > 0 ? roles : ['user'];
-    return applyDerivedPermissions({ ...allFalse, ...mergeRolePermissions(roleList, blueprint || {}) });
+    const fromRoles = mergeRolePermissions(roleList, blueprint || {});
+    const resolved = isPlainAccount(roleList) ? limitToRoleWideGrants(fromRoles) : fromRoles;
+    return applyDerivedPermissions({ ...allFalse, ...resolved });
+};
+
+// The roles that administer data — the same list as staffRoles() in
+// firestore.rules. An account holding none of them is a plain account: what
+// anyone gets by signing up.
+export const STAFF_ROLES = ['super_user', 'federal_manager', 'states_manager', 'locality_manager',
+    'federal_coordinator', 'facilitator', 'state_coordinator', 'course_coordinator', 'mentor'];
+
+export const isPlainAccount = (roles) => {
+    const list = (Array.isArray(roles) ? roles : [roles]).map((r) => String(r || '').toLowerCase());
+    return !list.some((r) => STAFF_ROLES.includes(r));
 };
 
 export const DEFAULT_ROLE_PERMISSIONS = {

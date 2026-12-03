@@ -1284,12 +1284,38 @@ describe('module View/Edit permissions match the app', () => {
         await assertFails(updateDoc(doc(as('plainUser'), 'unitMeetings', 'm1'), { title: 'Taken over' }));
     });
 
-    it('uses the role blueprint for a new account with no permissions of its own', async () => {
-        await assertFails(setDoc(doc(as('newUser'), 'healthFacilities', 'f3'), { name: 'Clinic' }));
+    it('uses the role blueprint for a staff account with no permissions of its own', async () => {
         await testEnv.withSecurityRulesDisabled(async (context) => {
-            await setDoc(doc(context.firestore(), 'meta', 'roles'), { user: { canManageFacilities: true } });
+            const db = context.firestore();
+            await setDoc(doc(db, 'users', 'newFacilitator'), { role: 'facilitator', roles: ['facilitator'], permissions: {} });
+            await setDoc(doc(db, 'meta', 'roles'), { facilitator: { canManageFacilities: true } });
         });
-        await assertSucceeds(setDoc(doc(as('newUser'), 'healthFacilities', 'f3'), { name: 'Clinic' }));
+        await assertSucceeds(setDoc(doc(as('newFacilitator'), 'healthFacilities', 'f3'), { name: 'Clinic' }));
+    });
+
+    it('never lets the Standard User role grant edit rights to everyone who signs up', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'meta', 'roles'), {
+                user: { canManageFacilities: true, canAddCourse: true, moduleEditAccess: { projects: true }, moduleAccess: { survey: true } },
+            });
+        });
+        await assertFails(setDoc(doc(as('newUser'), 'healthFacilities', 'f3'), { name: 'Clinic' }));
+        await assertFails(setDoc(doc(as('newUser'), 'courses', 'c9'), { course_type: 'ETAT' }));
+        await assertFails(updateDoc(doc(as('newUser'), 'projects', 'pr1'), { title: 'Changed' }));
+        await assertFails(getDocs(collection(as('newUser'), 'surveyResponses')));
+    });
+
+    it('opens staff-only records to a plain account only by an explicit per-person choice', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            const db = context.firestore();
+            // An old Standard User blueprint carried canViewSkillsMentorship, and
+            // syncing copied it onto every standard user.
+            await setDoc(doc(db, 'users', 'staleViewer'), { role: 'user', roles: ['user'], permissions: { canViewSkillsMentorship: true } });
+            await setDoc(doc(db, 'users', 'chosenViewer'), { role: 'user', roles: ['user'], permissions: { moduleAccess: { skillsMentorship: true } } });
+            await setDoc(doc(db, 'imnciVisitReports', 'v1'), { mentorEmail: 'm@example.org', facility: 'Clinic' });
+        });
+        await assertFails(getDoc(doc(as('staleViewer'), 'imnciVisitReports', 'v1')));
+        await assertSucceeds(getDoc(doc(as('chosenViewer'), 'imnciVisitReports', 'v1')));
     });
 
     it('ignores the blueprint once a person has permissions of their own', async () => {
@@ -1308,5 +1334,47 @@ describe('module View/Edit permissions match the app', () => {
         await assertFails(updateDoc(doc(as('projectsViewer'), 'users', 'projectsViewer'), {
             permissions: { moduleEditAccess: { projects: true } },
         }));
+    });
+});
+
+// =============================================================================
+// Signed-out visitors: every public path the courses run on stays open,
+// whatever the module permissions say.
+// =============================================================================
+describe('signed-out visitors keep every public path', () => {
+    beforeEach(async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            const db = context.firestore();
+            await setDoc(doc(db, 'settings', 'stats'), { openCount: 1 });
+            await setDoc(doc(db, 'unitMeetings', 'm1'), { title: 'Weekly', attendance: {} });
+            await setDoc(doc(db, 'meta', 'roles'), { user: { moduleAccess: { courses: false } } });
+        });
+    });
+
+    it('register, sit pre/post tests and send evaluations', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'participants', 'v1'), { courseId: 'publicCourse', name: 'Visitor', phone: '0911111111' }));
+        await assertSucceeds(setDoc(doc(anonymous(), 'participantTests', 'pre1'), { courseId: 'publicCourse', participantId: 'v1', testType: 'pre-test', score: 7 }));
+        await assertSucceeds(setDoc(doc(anonymous(), 'participantTests', 'post1'), { courseId: 'publicCourse', participantId: 'v1', testType: 'post-test', score: 9 }));
+        await assertSucceeds(setDoc(doc(anonymous(), 'dailyEvalResponses', 'e1'), { formId: 'publicCourse_2026-11-10', courseId: 'publicCourse', date: '2026-11-10', dayNumber: 1, lectures: {}, general: {} }));
+        await assertSucceeds(setDoc(doc(anonymous(), 'exerciseAttempts', 'publicCourse__v1__ex1__1'), { courseId: 'publicCourse', participantId: 'v1', exerciseId: 'ex1', attemptNo: 1, percent: 80 }));
+    });
+
+    it('apply, submit public forms and mark meeting attendance', async () => {
+        await assertSucceeds(setDoc(doc(anonymous(), 'facilitySubmissions', 's1'), { name: 'Clinic' }));
+        await assertSucceeds(setDoc(doc(anonymous(), 'facilitatorSubmissions', 's1'), { name: 'A', phone: '1', email: 'a@x.org', status: 'pending' }));
+        for (const coll of ['coordinatorSubmissions', 'federalCoordinatorSubmissions', 'localityCoordinatorSubmissions']) {
+            await assertSucceeds(setDoc(doc(anonymous(), coll, 's1'), { name: 'A', email: 'a@x.org', status: 'pending' }));
+        }
+        await assertSucceeds(setDoc(doc(anonymous(), 'surveyResponses', 'r1'), { submittedVia: 'public_link', isDeleted: false, surveyId: 'cmm', createdByUid: null }));
+        await assertSucceeds(updateDoc(doc(anonymous(), 'unitMeetings', 'm1'), { attendance: { Ali: ['2026-11-10'] } }));
+    });
+
+    it('read public pages and count app opens', async () => {
+        await assertSucceeds(getDoc(doc(anonymous(), 'courses', 'publicCourse')));
+        await assertSucceeds(getDoc(doc(anonymous(), 'participants', 'p1')));
+        await assertSucceeds(getDocs(collection(anonymous(), 'healthFacilities')));
+        await assertSucceeds(getDocs(collection(anonymous(), 'libraryItems')));
+        await assertSucceeds(updateDoc(doc(anonymous(), 'settings', 'stats'), { openCount: 2 }));
+        await assertSucceeds(updateDoc(doc(anonymous(), 'appSettings', 'facilitatorApplication'), { openCount: 6 }));
     });
 });

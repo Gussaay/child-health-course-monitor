@@ -7351,7 +7351,9 @@
       "module_default": "Default",
       "module_view": "View",
       "module_edit": "Edit",
-      "module_view_only": "View only"
+      "module_view_only": "View only",
+      "module_per_person": "Per person only",
+      "plain_role_note": "Anyone can sign up and becomes a Standard User, so this role can only open modules for viewing. Give edit rights, and access to Skills Mentorship, Supervision and Surveys, to a specific person in Users > Custom permissions."
     },
     "notification_sender": {
       "required": "Title and message are required",

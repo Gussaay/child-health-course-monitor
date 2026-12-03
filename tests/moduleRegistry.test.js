@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { MODULES, applyModuleAccess, setModuleAccess, setModuleEdit, setModuleExtra, moduleAllowed, moduleEditAllowed, getModule } from '../src/components/moduleRegistry.js';
-import { mergeRolePermissions, resolveProfilePermissions, ALL_PERMISSION_KEYS } from '../src/components/permissions.js';
+import { mergeRolePermissions, resolveProfilePermissions, ALL_PERMISSION_KEYS, isPlainAccount } from '../src/components/permissions.js';
+import { limitToRoleWideGrants, limitPlainAccountViews, keepPersonalGrants } from '../src/components/moduleRegistry.js';
 
 describe('module registry', () => {
     it('lists each module once, with a permission the app knows when it has one', () => {
@@ -72,6 +73,7 @@ describe('module switches across roles', () => {
         const blueprint = { user: { moduleAccess: { courses: false, childHealthServices: false, imciForm: true } } };
         const p = applyModuleAccess(resolveProfilePermissions(['user'], {}, blueprint));
         expect(p.modules.courses).toBe(false);
+        expect(p.modules.library).toBe(true);
         expect(p.modules.childHealthServices).toBe(false);
         expect(p.modules.imciForm).toBe(true);
     });
@@ -129,5 +131,45 @@ describe('module Edit switches', () => {
         };
         const merged = applyModuleAccess(mergeRolePermissions(['federal_coordinator', 'facilitator'], blueprint));
         expect(merged.modulesEdit.projects).toBe(true);
+    });
+});
+
+describe('plain accounts (open sign-up)', () => {
+    it('knows a plain account from a staff one', () => {
+        expect(isPlainAccount(['user'])).toBe(true);
+        expect(isPlainAccount(['made_up'])).toBe(true);
+        expect(isPlainAccount(['user', 'facilitator'])).toBe(false);
+        expect(isPlainAccount('mentor')).toBe(false);
+    });
+
+    it('lets the Standard User role grant viewing only, and no sensitive modules', () => {
+        const blueprint = { user: { canManageFacilities: true, canAddCourse: true, canUseFederalManagerAdvancedFeatures: true, moduleEditAccess: { projects: true }, moduleAccess: { survey: true, library: true } } };
+        const p = applyModuleAccess(resolveProfilePermissions(['user'], {}, blueprint));
+        expect(p.modulesEdit.childHealthServices).toBe(false);
+        expect(p.canAddCourse).toBe(false);
+        expect(p.modulesEdit.projects).toBe(false);
+        expect(p.canUseFederalManagerAdvancedFeatures).toBe(false);
+        expect(p.modules.survey).toBe(false);
+        expect(p.modules.library).toBe(true);
+    });
+
+    it('still lets a staff role grant edit rights through its blueprint', () => {
+        const p = applyModuleAccess(resolveProfilePermissions(['facilitator'], {}, { facilitator: { canManageFacilities: true } }));
+        expect(p.modulesEdit.childHealthServices).toBe(true);
+    });
+
+    it('hides sensitive modules from a plain account unless chosen for that person', () => {
+        expect(applyModuleAccess(limitPlainAccountViews({ canViewSkillsMentorship: true })).modules.skillsMentorship).toBe(false);
+        expect(applyModuleAccess(limitPlainAccountViews({ moduleAccess: { skillsMentorship: true } })).modules.skillsMentorship).toBe(true);
+    });
+
+    it('keeps per-person grants when the Standard User role is synced again', () => {
+        const own = { canManageFacilities: true, moduleEditAccess: { projects: true }, moduleAccess: { survey: true } };
+        const synced = keepPersonalGrants(limitToRoleWideGrants({ moduleAccess: { library: true } }), own);
+        const p = applyModuleAccess(synced);
+        expect(p.modulesEdit.childHealthServices).toBe(true);
+        expect(p.modules.survey).toBe(true);
+        expect(p.modules.library).toBe(true);
+        expect(synced.moduleEditAccess.projects).toBe(true);
     });
 });

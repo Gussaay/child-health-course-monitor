@@ -152,9 +152,10 @@ import {
     ALL_PERMISSION_KEYS, 
     DEFAULT_ROLE_PERMISSIONS, 
     applyDerivedPermissions,
-    resolveProfilePermissions
+    resolveProfilePermissions,
+    isPlainAccount
 } from './components/permissions.js';
-import { MODULES, applyModuleAccess, moduleChoice } from './components/moduleRegistry.js';
+import { MODULES, applyModuleAccess, limitPlainAccountViews } from './components/moduleRegistry.js';
 import { isTrainingMode } from './training/trainingSession.js';
 import { recordTrainingView } from './training/trainingProgress.js';
 import TrainingInvite from './training/TrainingInvite.jsx';
@@ -1638,9 +1639,11 @@ export default function App() {
             }, { role: userRole }));
         }
 
-        // Standard users never saw Skills Mentorship, whatever an old stored
-        // blueprint said — unless an administrator has now switched it on.
-        if (userRole?.toLowerCase() === 'user' && moduleChoice(derivedPermissions, 'skillsMentorship') !== true) { derivedPermissions.canViewSkillsMentorship = false; derivedPermissions.canManageSkillsMentorship = false; }
+        // A plain account (what anyone gets by signing up) sees the sensitive
+        // modules — Skills Mentorship, Supervision, Surveys — only when an
+        // administrator allowed the module for that person, whatever an old
+        // stored blueprint said. firestore.rules applies the same limit.
+        if (isPlainAccount(userRoles.length ? userRoles : [userRole])) derivedPermissions = limitPlainAccountViews(derivedPermissions);
 
         const ALL_PERMISSIONS_MINIMAL = ALL_PERMISSION_KEYS.reduce((acc, key) => ({ ...acc, [key]: false }), {});
         // Online Courses is for everyone who signs in: a saved permission set that
@@ -1648,7 +1651,7 @@ export default function App() {
         // link — unless an administrator has switched the module off.
         // applyModuleAccess then applies the module switches (moduleRegistry.js).
         return applyModuleAccess({ ...ALL_PERMISSIONS_MINIMAL, ...derivedPermissions, canViewOnlineCourses: true, role: userRole });
-    }, [userRole, userPermissions]);
+    }, [userRole, userRoles, userPermissions]);
 
     useEffect(() => {
         const path = window.location.pathname;

@@ -18,6 +18,10 @@
 // viewOnly      nothing in the module can be changed, so it has no Edit switch.
 // extraKeys     further permissions the module already had (Add Course, ...),
 //               shown under it on the admin page.
+// sensitive     the module's records are staff-only in firestore.rules (names,
+//               phones, assessment findings). Sign-up is open to anyone, so a
+//               plain account sees them only when an administrator opens the
+//               module for that person, never through the Standard User role.
 //
 // Admin is deliberately not here: it stays tied to canViewAdmin, so nobody can
 // switch themselves, or everyone, out of the page that manages permissions.
@@ -30,12 +34,12 @@ export const MODULES = [
     { view: 'courses', labelKey: 'landing.modules.courses', label: 'Courses', taglineKey: 'courses', tagline: 'Courses, participants and reports', group: 'training', viewKey: 'canViewCourse', editKey: 'canManageCourse', extraKeys: ['canAddCourse', 'canManageCertificates'] },
     { view: 'humanResources', labelKey: 'landing.modules.human_resources', label: 'Human Resources', taglineKey: 'human_resources', tagline: 'Facilitators, teams and partners', group: 'training', viewKey: 'canViewHumanResource', editKey: 'canManageHumanResource' },
     { view: 'childHealthServices', labelKey: 'landing.modules.facilities', label: 'Child Health Services', taglineKey: 'facilities', tagline: 'Facilities and service coverage', group: 'services', viewKey: 'canViewFacilities', editKey: 'canManageFacilities' },
-    { view: 'skillsMentorship', labelKey: 'landing.modules.mentorship', label: 'Skills Mentorship', taglineKey: 'mentorship', tagline: 'Mentorship visits and skills', group: 'services', viewKey: 'canViewSkillsMentorship', editKey: 'canManageSkillsMentorship', extraKeys: ['canAddMentorshipVisit'] },
+    { view: 'skillsMentorship', labelKey: 'landing.modules.mentorship', label: 'Skills Mentorship', taglineKey: 'mentorship', tagline: 'Mentorship visits and skills', group: 'services', viewKey: 'canViewSkillsMentorship', editKey: 'canManageSkillsMentorship', extraKeys: ['canAddMentorshipVisit'], sensitive: true },
     { view: 'imciForm', labelKey: 'landing.modules.imci', label: 'Protocols and Guidelines', taglineKey: 'imci', tagline: 'Interactive protocols, decision support and forms', group: 'training', defaultAccess: (p) => !!p.canViewCourse, editKey: 'canManageProtocols' },
     { view: 'library', labelKey: 'landing.modules.library', label: 'Child Health Library', taglineKey: 'library', tagline: 'Training, guidelines, protocols and SOPs', group: 'training', defaultAccess: always, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures },
     { view: 'onlineCourses', labelKey: 'landing.modules.online_courses', label: 'Online Courses', taglineKey: 'online_courses', tagline: 'Learn and practise online', group: 'training', viewKey: 'canViewOnlineCourses', editKey: 'canManageOnlineCourses' },
-    { view: 'supervision', labelKey: 'landing.modules.supervision', label: 'Supervision', taglineKey: 'supervision', tagline: 'Supervision checklists', group: 'services', viewKey: 'canViewSupervision', editKey: 'canManageSupervision' },
-    { view: 'survey', labelKey: 'landing.modules.survey', label: 'Surveys', taglineKey: 'survey', tagline: 'Field surveys and mapping', group: 'services', defaultAccess: (p) => !!p.canViewSupervision, editDefault: (p) => !!(p.canManageSupervision ?? p.canUseFederalManagerAdvancedFeatures) },
+    { view: 'supervision', labelKey: 'landing.modules.supervision', label: 'Supervision', taglineKey: 'supervision', tagline: 'Supervision checklists', group: 'services', viewKey: 'canViewSupervision', editKey: 'canManageSupervision', sensitive: true },
+    { view: 'survey', labelKey: 'landing.modules.survey', label: 'Surveys', taglineKey: 'survey', tagline: 'Field surveys and mapping', group: 'services', defaultAccess: (p) => !!p.canViewSupervision, editDefault: (p) => !!(p.canManageSupervision ?? p.canUseFederalManagerAdvancedFeatures), sensitive: true },
     { view: 'supplyManagement', labelKey: 'landing.modules.supply', label: 'Supply Management', taglineKey: 'supply', tagline: 'Stock and distribution', group: 'services', viewKey: 'canViewSupplyChain', editKey: 'canManageSupplyChain' },
     { view: 'projects', labelKey: 'landing.modules.projects', label: 'Project Tracker', taglineKey: 'projects', tagline: 'Track project tasks', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures },
     { view: 'meetings', labelKey: 'landing.modules.meetings', label: 'Meeting Tracker', taglineKey: 'meetings', tagline: 'Meetings and attendance', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures },
@@ -163,4 +167,75 @@ export const mergeModuleAccess = (rolePermsList) => {
         }
     }
     return { moduleAccess, moduleEditAccess };
+};
+
+// --- Plain accounts (open sign-up) ------------------------------------------
+//
+// Anyone can create an account, and every new account is a Standard User. A
+// grant on the Standard User role therefore reaches everyone who signs up, so
+// the role may only open modules for viewing, and not the sensitive ones. Edit
+// rights and sensitive modules are given per person (Admin > Users > custom
+// permissions). firestore.rules applies the same limits (trustedPermissions).
+
+// Every permission that lets someone change data or act as a manager.
+const ADVANCED_KEYS = ['canUseFederalManagerAdvancedFeatures', 'canUseSuperUserAdvancedFeatures', 'canViewAdmin', 'canApproveSubmissions'];
+
+// What the Standard User role may grant: everything above removed. Returns a NEW object.
+export const limitToRoleWideGrants = (perms) => {
+    const out = { ...(perms || {}) };
+    const moduleAccess = { ...(out.moduleAccess || {}) };
+    for (const m of MODULES) {
+        if (m.editKey) out[m.editKey] = false;
+        (m.extraKeys || []).forEach((k) => { out[k] = false; });
+        if (m.sensitive) {
+            moduleAccess[m.view] = false;
+            if (m.viewKey) out[m.viewKey] = false;
+        }
+    }
+    ADVANCED_KEYS.forEach((k) => { out[k] = false; });
+    out.moduleAccess = moduleAccess;
+    delete out.moduleEditAccess;
+    return out;
+};
+
+// A plain account's own sensitive modules: open only when an administrator
+// explicitly allowed the module for that person. Returns a NEW object.
+export const limitPlainAccountViews = (perms) => {
+    const out = { ...(perms || {}) };
+    const moduleAccess = { ...(out.moduleAccess || {}) };
+    for (const m of MODULES) {
+        if (m.sensitive && moduleAccess[m.view] !== true) {
+            moduleAccess[m.view] = false;
+            if (m.viewKey) out[m.viewKey] = false;
+            if (m.editKey) out[m.editKey] = false;
+            (m.extraKeys || []).forEach((k) => { out[k] = false; });
+        }
+    }
+    out.moduleAccess = moduleAccess;
+    return out;
+};
+
+// The grants an administrator gave one plain account in person: Edit rights,
+// extras and sensitive modules. Kept when the Standard User role is re-synced,
+// which would otherwise overwrite them.
+export const keepPersonalGrants = (rolePerms, ownPerms) => {
+    const own = ownPerms || {};
+    const out = { ...(rolePerms || {}) };
+    const moduleAccess = { ...(out.moduleAccess || {}) };
+    const moduleEditAccess = { ...(out.moduleEditAccess || {}) };
+    for (const m of MODULES) {
+        let keepView = m.sensitive && own.moduleAccess?.[m.view] === true;
+        if (m.editKey && own[m.editKey] === true) { out[m.editKey] = true; keepView = true; }
+        (m.extraKeys || []).forEach((k) => { if (own[k] === true) { out[k] = true; keepView = true; } });
+        if (own.moduleEditAccess?.[m.view] === true) { moduleEditAccess[m.view] = true; keepView = true; }
+        // Edit and the extras need View, so a kept grant keeps the module open.
+        if (keepView) {
+            moduleAccess[m.view] = true;
+            if (m.viewKey) out[m.viewKey] = true;
+        }
+    }
+    ADVANCED_KEYS.forEach((k) => { if (own[k] === true) out[k] = true; });
+    out.moduleAccess = moduleAccess;
+    if (Object.keys(moduleEditAccess).length > 0) out.moduleEditAccess = moduleEditAccess;
+    return out;
 };
