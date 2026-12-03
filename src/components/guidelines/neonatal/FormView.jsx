@@ -1,49 +1,60 @@
-// A form of the neonatal guideline, fillable: the printed form with what
-// is filled in on it, to print or clear. It is a working aid, not a patient
-// record: what is ticked stays only on this device (and only as long as the
-// browser keeps it).
+// A form of the neonatal guideline, fillable, for learning: the printed form
+// to fill in, print (as a PDF under the program's letterhead), send on
+// WhatsApp or clear. It is not a patient record: nothing filled in is saved;
+// it is gone when the guideline is closed.
 //   checklist   items with their photo, English and Arabic, each to tick
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eraser, Printer } from 'lucide-react';
-import { formPageHtml } from './neonatalModel';
+import { CalendarDays, Eraser, Printer, Send } from 'lucide-react';
 import { Rich } from './BlockView';
 import { TypedText } from './ChartView';
 
-const KEY = 'neonatal-guideline-forms';
-export const readFormValues = () => { try { return JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } };
-const write = (v) => { try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ } };
-
+// The forms' contents live only in memory: one form filled in under Forms
+// is the same one shown in its section, until the guideline is closed.
 const FormValues = createContext({ values: {}, set: () => {}, clear: () => {} });
 
-/** What is filled in on every form, shared by a form in its section and under Forms. */
+/** What is filled in on every form, shared by a form in its section and under Forms. Not saved. */
 export function FormValuesProvider({ children }) {
-    const [values, setValues] = useState(() => (typeof window === 'undefined' ? {} : readFormValues()));
-    const set = useCallback((formId, field, value) => setValues((cur) => {
-        const next = { ...cur, [formId]: { ...(cur[formId] || {}), [field]: value } };
-        write(next);
-        return next;
-    }), []);
-    const clear = useCallback((formId) => setValues((cur) => {
-        const next = { ...cur };
-        delete next[formId];
-        write(next);
-        return next;
-    }), []);
+    const [values, setValues] = useState({});
+    const set = useCallback((formId, field, value) => setValues((cur) => ({ ...cur, [formId]: { ...(cur[formId] || {}), [field]: value } })), []);
+    const clear = useCallback((formId) => setValues((cur) => { const next = { ...cur }; delete next[formId]; return next; }), []);
     const ctx = useMemo(() => ({ values, set, clear }), [values, set, clear]);
     return <FormValues.Provider value={ctx}>{children}</FormValues.Provider>;
 }
+export const useFormValues = () => useContext(FormValues).values;
 
 const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
 
-function printForm(form, values) {
-    const w = window.open('', '_blank');
-    if (!w) return;
-    w.document.open();
-    w.document.write(formPageHtml(form, values, { base: window.location.href }));
-    w.document.close();
-    w.focus();
-    setTimeout(() => w.print(), 400);
+// ---- Dates as written in Sudan: dd/mm/yyyy ---------------------------------
+/** What is typed, as dd/mm/yyyy: digits only, the slashes put in. */
+export function asDayMonthYear(typed) {
+    const d = String(typed || '').replace(/\D/g, '').slice(0, 8);
+    return [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('/');
+}
+const fromIso = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+const toIso = (dmy) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dmy || ''); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+
+/** A date box in dd/mm/yyyy, typed or picked from the phone's calendar. */
+export function DateInput({ value = '', onChange, label, className = '' }) {
+    const { t } = useTranslation();
+    const picker = useRef(null);
+    const open = () => {
+        const el = picker.current;
+        if (!el) return;
+        try { el.showPicker(); } catch { el.focus(); el.click(); }
+    };
+    return (
+        <span className={`relative flex items-center ${className}`}>
+            <input type="text" inputMode="numeric" placeholder="dd/mm/yyyy" value={value} maxLength={10} aria-label={label} data-testid="ng-date"
+                onChange={(e) => onChange(asDayMonthYear(e.target.value))}
+                className="w-full rounded border border-slate-300 bg-white py-1.5 pe-9 ps-2 text-sm focus:border-sky-500 focus:outline-none" />
+            <button type="button" onClick={open} data-pdf-hide="" aria-label={t('guidelines.neonatal.pick_date', 'Pick a date')} className="absolute end-1 rounded p-1 text-slate-500 hover:bg-slate-100">
+                <CalendarDays size={16} />
+            </button>
+            <input ref={picker} type="date" tabIndex={-1} aria-hidden="true" value={toIso(value)} onChange={(e) => onChange(fromIso(e.target.value))}
+                className="pointer-events-none absolute bottom-0 end-0 h-0 w-0 opacity-0" data-pdf-hide="" />
+        </span>
+    );
 }
 
 function Checklist({ form, values, onTick }) {
@@ -107,14 +118,14 @@ function ScoreSheet({ form, values, onSet }) {
                     </button>
                 ))}
                 {cols < (form.columns || 1) && (
-                    <button type="button" onClick={() => { onSet('__cols', cols + 1); setCol(cols); }} className="rounded-lg border border-dashed border-slate-400 px-2.5 py-1 text-sm font-semibold text-slate-600" data-testid="ng-add-col">
+                    <button type="button" data-pdf-hide="" onClick={() => { onSet('__cols', cols + 1); setCol(cols); }} className="rounded-lg border border-dashed border-slate-400 px-2.5 py-1 text-sm font-semibold text-slate-600" data-testid="ng-add-col">
                         + {t('guidelines.neonatal.add_assessment', 'Add an assessment')}
                     </button>
                 )}
             </div>
             <div className="grid grid-cols-2 gap-2 sm:max-w-md">
                 <label className="text-xs font-semibold text-slate-600">Date:
-                    <input type="date" value={values[`${shown}.date`] || ''} onChange={(e) => onSet(`${shown}.date`, e.target.value)} className="mt-0.5 w-full rounded border border-slate-300 px-1.5 py-1 text-sm" />
+                    <DateInput value={values[`${shown}.date`] || ''} onChange={(v) => onSet(`${shown}.date`, v)} label="Date" className="mt-0.5" />
                 </label>
                 <label className="text-xs font-semibold text-slate-600">Time:
                     <input type="time" value={values[`${shown}.time`] || ''} onChange={(e) => onSet(`${shown}.time`, e.target.value)} className="mt-0.5 w-full rounded border border-slate-300 px-1.5 py-1 text-sm" />
@@ -213,7 +224,7 @@ function FieldsSheet({ form, values, onSet }) {
             if (!rows.length) {
                 return (
                     <div className="grid grid-cols-2 gap-2">
-                        {[0, 1].map((e) => <input key={e} type="date" value={values[`${f.id}.${e}`] ?? ''} onChange={(ev) => onSet(`${f.id}.${e}`, ev.target.value)} aria-label={`${plainLabel(f.label)} ${eyes[e]}`} className={cls} />)}
+                        {[0, 1].map((e) => <DateInput key={e} value={values[`${f.id}.${e}`] ?? ''} onChange={(v) => onSet(`${f.id}.${e}`, v)} label={`${plainLabel(f.label)} ${eyes[e]}`} />)}
                     </div>
                 );
             }
@@ -228,7 +239,8 @@ function FieldsSheet({ form, values, onSet }) {
                 </div>
             );
         }
-        return <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'time' ? 'time' : 'text'} value={v} onChange={(e) => onSet(f.id, e.target.value)} aria-label={plainLabel(f.label)} className={cls} />;
+        if (f.type === 'date') return <DateInput value={v} onChange={(x) => onSet(f.id, x)} label={plainLabel(f.label)} />;
+        return <input type={f.type === 'number' ? 'number' : f.type === 'time' ? 'time' : 'text'} value={v} onChange={(e) => onSet(f.id, e.target.value)} aria-label={plainLabel(f.label)} className={cls} />;
     };
     return (
         <div className="space-y-3">
@@ -306,7 +318,7 @@ function RecordSheet({ form, values, onSet }) {
                     </li>
                 ))}
             </ol>
-            <button type="button" onClick={() => onSet('__rows', rows + 1)} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-add-row">
+            <button type="button" data-pdf-hide="" onClick={() => onSet('__rows', rows + 1)} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-add-row">
                 + {t('guidelines.neonatal.add_row', 'Add a row')}
             </button>
             {form.footnote && <p className="text-sm"><Rich text={form.footnote} /></p>}
@@ -317,29 +329,54 @@ function RecordSheet({ form, values, onSet }) {
 function Input({ col, value, onChange, label }) {
     const cls = 'w-full rounded border border-slate-200 bg-white px-1.5 py-1 text-sm focus:border-sky-500 focus:outline-none';
     if (col.type === 'text') return <textarea rows={2} value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className={cls} />;
+    if (col.type === 'date') return <DateInput value={value} onChange={onChange} label={label} />;
     return <input type={col.type === 'number' ? 'number' : col.type} inputMode={col.type === 'number' ? 'decimal' : undefined} value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className={cls} />;
 }
 
 export function FormView({ form, compact = false }) {
     const { t } = useTranslation();
     const { values, set, clear } = useContext(FormValues);
+    const ref = useRef(null);
+    const [busy, setBusy] = useState('');
+    const [msg, setMsg] = useState('');
     if (!form) return null;
     const mine = values[form.id] || {};
+    const run = async (what) => {
+        setBusy(what); setMsg('');
+        try {
+            const share = await import('./ngShare');
+            const built = await share.formPdf(ref.current, form);
+            if (what === 'print') await share.savePdf(built);
+            else {
+                const r = await share.sendPdf(built, { title: form.title, text: `${form.title} — ${share.linkTo({ sec: 'forms', part: form.id })}` });
+                if (r === 'downloaded') setMsg(t('guidelines.neonatal.pdf_downloaded', 'This device cannot send files, so the PDF was downloaded. Attach it in WhatsApp.'));
+            }
+        } catch (e) {
+            console.error('Form PDF failed:', e);
+            setMsg(t('form_pdf.failed', 'Could not make the PDF: {{error}}', { error: e?.message || '' }));
+        } finally { setBusy(''); }
+    };
+    const btn = 'inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60';
     return (
-        <section className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3 sm:p-4 space-y-3 font-sans" data-testid="ng-form" data-form={form.id}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
+        <section ref={ref} className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3 sm:p-4 space-y-3 font-sans" data-testid="ng-form" data-form={form.id}>
+            <div className="flex flex-wrap items-center justify-between gap-2" data-pdf-hide="">
                 <h4 className="text-base sm:text-lg font-bold text-slate-900">{form.title}</h4>
-                <div className="flex gap-2">
-                    <button type="button" onClick={() => printForm(form, mine)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-form-print">
-                        <Printer size={15} /> {t('guidelines.neonatal.print_form', 'Print')}
+                <div className="flex flex-wrap gap-2">
+                    <button type="button" onClick={() => run('print')} disabled={!!busy} className={btn} data-testid="ng-form-print"
+                        title={t('guidelines.neonatal.print_hint', 'A PDF under the program letterhead, ready to print')}>
+                        <Printer size={15} className={busy === 'print' ? 'animate-pulse' : ''} /> {busy === 'print' ? t('form_pdf.preparing', 'Preparing PDF...') : t('form_pdf.button', 'Print / PDF')}
                     </button>
-                    <button type="button" onClick={() => clear(form.id)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-form-clear">
+                    <button type="button" onClick={() => run('send')} disabled={!!busy} className={`${btn} text-emerald-800`} data-testid="ng-form-send">
+                        <Send size={15} className={busy === 'send' ? 'animate-pulse' : ''} /> {t('guidelines.neonatal.send_whatsapp', 'Send on WhatsApp')}
+                    </button>
+                    <button type="button" onClick={() => clear(form.id)} className={btn} data-testid="ng-form-clear">
                         <Eraser size={15} /> {t('guidelines.neonatal.clear_form', 'Clear the form')}
                     </button>
                 </div>
             </div>
+            {msg && <p role="status" className="rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900" data-pdf-hide="">{msg}</p>}
             {!compact && (
-                <p className="text-xs text-slate-500">{t('guidelines.neonatal.form_note', 'A working aid: what you fill in stays on this device only. Print it to keep it.')}</p>
+                <p className="text-xs text-slate-500" data-pdf-hide="">{t('guidelines.neonatal.form_note', 'For learning and practice: what you fill in is not saved. Print it, save it as a PDF or send it to keep it.')}</p>
             )}
             {form.kind === 'checklist' && <Checklist form={form} values={mine} onTick={(id, v) => set(form.id, id, v)} />}
             {form.kind === 'record' && <RecordSheet form={form} values={mine} onSet={(k, v) => set(form.id, k, v)} />}

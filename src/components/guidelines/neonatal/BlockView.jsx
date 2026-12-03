@@ -3,10 +3,11 @@
 // (•, o, ▪, - and numbers as printed), the blue call-out box, captions,
 // tables (blue header, banded rows, merged cells as printed), charts and
 // fillable forms.
-import React from 'react';
-import { boldParts, plain, tableGrid } from './neonatalModel';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { CROSS_REF, boldParts, plain, resolveRef, tableGrid } from './neonatalModel';
 import { ChartView } from './ChartView';
 import { FormView } from './FormView';
+import { ZoomImage } from './ZoomImage';
 
 const URL_RE = /(https?:\/\/[^\s]+)/g;
 const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
@@ -17,8 +18,88 @@ function Linked({ text }) {
         : <React.Fragment key={i}>{part}</React.Fragment>));
 }
 
-export function Rich({ text }) {
-    return boldParts(text).map((p, i) => (p.bold ? <strong key={i}><Linked text={p.text} /></strong> : <Linked key={i} text={p.text} />));
+// Inside the reading page: the book's abbreviations (tap for the meaning)
+// and "Section 4.5" links to that section. Elsewhere (charts in a pop-up,
+// forms) text is shown as it is.
+export const GuideContext = createContext(null);
+
+// The meaning shows in a bubble under the word, kept inside the screen; it
+// closes on a tap elsewhere or when the page scrolls.
+function Abbr({ word, meaning }) {
+    const [at, setAt] = useState(null);
+    const ref = useRef(null);
+    useEffect(() => {
+        if (!at) return undefined;
+        const away = (e) => { if (!ref.current?.contains(e.target)) setAt(null); };
+        const shut = () => setAt(null);
+        document.addEventListener('pointerdown', away);
+        window.addEventListener('scroll', shut, { passive: true });
+        return () => { document.removeEventListener('pointerdown', away); window.removeEventListener('scroll', shut); };
+    }, [at]);
+    const toggle = () => {
+        if (at) { setAt(null); return; }
+        const r = ref.current.getBoundingClientRect();
+        const width = Math.min(256, window.innerWidth - 16);
+        setAt({ top: r.bottom + 4, left: Math.min(Math.max(8, r.left), window.innerWidth - width - 8), width });
+    };
+    return (
+        <span ref={ref} className="inline">
+            <button type="button" onClick={toggle} title={meaning} aria-expanded={!!at} data-testid="ng-abbr" data-pdf-plain=""
+                className="cursor-help font-[inherit] underline decoration-slate-400 decoration-dotted underline-offset-2">{word}</button>
+            {at && (
+                <span role="tooltip" style={{ position: 'fixed', top: at.top, left: at.left, maxWidth: at.width }}
+                    className="z-40 block w-max rounded-lg bg-slate-900 px-2.5 py-1.5 font-sans text-xs font-normal leading-snug text-white shadow-lg">
+                    <b>{word}</b>: {meaning}
+                </span>
+            )}
+        </span>
+    );
+}
+
+/** A piece of plain text with its cross-references and abbreviations made live. */
+function Live({ text, ctx, seen }) {
+    const out = [];
+    let rest = String(text);
+    let k = 0;
+    const pushText = (s) => {
+        if (!s) return;
+        if (!ctx.abbrRe) { out.push(<Linked key={k++} text={s} />); return; }
+        let last = 0;
+        s.replace(ctx.abbrRe, (m, w, at) => {
+            if (seen.has(w)) return m;
+            seen.add(w);
+            if (at > last) out.push(<Linked key={k++} text={s.slice(last, at)} />);
+            out.push(<Abbr key={k++} word={w} meaning={ctx.abbr.get(w)} />);
+            last = at + m.length;
+            return m;
+        });
+        if (last < s.length) out.push(<Linked key={k++} text={s.slice(last)} />);
+    };
+    const re = new RegExp(CROSS_REF.source, 'g');
+    let m;
+    let last = 0;
+    while ((m = re.exec(rest))) {
+        const to = resolveRef(m[2], ctx.sections);
+        if (!to || to.section === ctx.current && !to.part) continue;
+        pushText(rest.slice(last, m.index));
+        out.push(
+            <button key={k++} type="button" onClick={() => ctx.onRef(to.section, to.part)} data-testid="ng-xref" data-pdf-plain=""
+                className="font-[inherit] text-sky-700 underline decoration-sky-300 underline-offset-2 hover:decoration-sky-700">{m[0]}</button>,
+        );
+        last = m.index + m[0].length;
+    }
+    rest = rest.slice(last);
+    pushText(rest);
+    return out;
+}
+
+export function Rich({ text, still = false }) {
+    const ctx = useContext(GuideContext);
+    if (!ctx || still) return boldParts(text).map((p, i) => (p.bold ? <strong key={i}><Linked text={p.text} /></strong> : <Linked key={i} text={p.text} />));
+    const seen = new Set();
+    return boldParts(text).map((p, i) => (p.bold
+        ? <strong key={i}><Live text={p.text} ctx={ctx} seen={seen} /></strong>
+        : <React.Fragment key={i}><Live text={p.text} ctx={ctx} seen={seen} /></React.Fragment>));
 }
 
 const LIST_STYLE = { disc: 'list-disc', circle: 'list-[circle]', square: 'list-[square]', arrow: 'list-disc', check: 'list-disc' };
@@ -61,7 +142,7 @@ function Cell({ lines = [] }) {
     };
     lines.forEach((l, i) => {
         const img = IMG.exec(l);
-        if (img) { flush(i); out.push(<img key={i} src={asset(img[1])} alt="" loading="lazy" className="my-1 max-h-40 w-auto max-w-full rounded border border-slate-200" />); }
+        if (img) { flush(i); out.push(<span key={i} className="my-1 inline-block max-w-full"><ZoomImage src={asset(img[1])} className="max-h-40 w-auto max-w-full rounded border border-slate-200" /></span>); }
         else if (l.startsWith('• ')) bullets.push(l.slice(2));
         else { flush(i); out.push(<div key={i}><Rich text={l} /></div>); }
     });
@@ -150,11 +231,11 @@ export function BlockView({ block: b, charts = [], forms = [], signatures = [] }
     const id = `ng-${b.id}`;
     switch (b.type) {
         case 'h2':
-            return <h2 id={id} className="font-sans text-xl sm:text-2xl font-bold text-[#1f497d] pt-1 pb-2"><Rich text={b.text} /></h2>;
+            return <h2 id={id} className="font-sans text-xl sm:text-2xl font-bold text-[#1f497d] pt-1 pb-2 scroll-mt-20"><Rich text={b.text} still /></h2>;
         case 'h3':
-            return <h3 id={id} className="font-bold text-[#4f81bd] pt-3"><Rich text={b.text} /></h3>;
+            return <h3 id={id} className="font-bold text-[#4f81bd] pt-3 scroll-mt-20"><Rich text={b.text} still /></h3>;
         case 'h4':
-            return <h4 id={id} className="font-bold pt-2"><Rich text={b.text} /></h4>;
+            return <h4 id={id} className="font-bold pt-2 scroll-mt-20"><Rich text={b.text} still /></h4>;
         case 'p':
             return <p id={id} className="py-1"><Rich text={b.text} /></p>;
         case 'caption':

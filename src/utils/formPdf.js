@@ -12,7 +12,7 @@ import { jsPDF } from 'jspdf';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { FileOpener } from '@capacitor-community/file-opener';
-import html2canvasLight from './html2canvasLight';
+import html2canvasLight, { runInLight } from './html2canvasLight';
 import { safeFileName } from './uploadValidation';
 import fmohLogo from '../assets/print/fmoh-logo.jpg';
 import programLogo from '../assets/print/nchp-logo.jpg';
@@ -104,6 +104,8 @@ function prepareClone(clonedRoot, dir) {
     clonedRoot.style.margin = '0';
     clonedRoot.style.boxShadow = 'none';
     clonedRoot.querySelectorAll('[data-pdf-hide], button[type="submit"]').forEach((n) => { n.style.display = 'none'; });
+    // Words that are live on screen (an abbreviation to tap, a link) print as plain text.
+    clonedRoot.querySelectorAll('[data-pdf-plain]').forEach((n) => { n.style.textDecoration = 'none'; n.style.color = 'inherit'; });
     clonedRoot.querySelectorAll('*').forEach((n) => {
         const pos = win.getComputedStyle(n).position;
         if (pos !== 'sticky' && pos !== 'fixed') return;
@@ -227,80 +229,71 @@ async function saveDoc(doc, fileName) {
     return 'saved';
 }
 
-/**
- * Builds the PDF of `root` (the form element) and downloads it, or on the
- * phone app saves it to Downloads and opens it.
- * @param {HTMLElement} root
- * @param {{ formName: string, subtitle?: string, fileName?: string, footerNote?: string, dir?: 'rtl'|'ltr' }} options
- *   dir: the form's reading direction; when left out it follows the form's text.
- * @returns {Promise<'downloaded'|'saved'>}
- */
-export async function exportFormPdf(root, { formName, subtitle = '', fileName, footerNote = '', dir } = {}) {
-    if (!root) throw new Error('Form not found');
-    const unfix = fixTextBaseline();
-    let headerCanvas;
-    let formCanvas;
+/** The letterhead captured as a canvas. */
+async function letterheadCanvas(formName, subtitle) {
+    const header = buildLetterhead(formName, subtitle);
     try {
-        const header = buildLetterhead(formName, subtitle);
-        try {
-            await Promise.all([...header.querySelectorAll('img')].map(loadImage));
-            if (document.fonts?.ready) await document.fonts.ready;
-            headerCanvas = await html2canvasLight(header, { scale: SCALE, backgroundColor: '#ffffff', useCORS: true, logging: false });
-        } finally {
-            header.remove();
-        }
-        const estHeight = Math.max(root.scrollHeight, 1);
-        const formScale = Math.max(1, Math.min(SCALE, Math.sqrt(MAX_CANVAS_PIXELS / (CAPTURE_WIDTH * estHeight))));
-        formCanvas = await html2canvasLight(root, {
-            scale: formScale,
-            backgroundColor: '#ffffff',
-            useCORS: true,
-            logging: false,
-            windowWidth: Math.max(CAPTURE_WIDTH + 100, window.innerWidth),
-            scrollX: 0,
-            scrollY: -window.scrollY,
-            onclone: (_doc, clonedRoot) => prepareClone(clonedRoot, dir || textDirection(root)),
-        });
+        await Promise.all([...header.querySelectorAll('img')].map(loadImage));
+        if (document.fonts?.ready) await document.fonts.ready;
+        return await html2canvasLight(header, { scale: SCALE, backgroundColor: '#ffffff', useCORS: true, logging: false });
     } finally {
-        unfix();
+        header.remove();
     }
+}
 
+/** An element on the page captured as a canvas, laid out at A4 width. */
+async function captureElement(root, dir) {
+    const estHeight = Math.max(root.scrollHeight, 1);
+    const formScale = Math.max(1, Math.min(SCALE, Math.sqrt(MAX_CANVAS_PIXELS / (CAPTURE_WIDTH * estHeight))));
+    return html2canvasLight(root, {
+        scale: formScale,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        logging: false,
+        windowWidth: Math.max(CAPTURE_WIDTH + 100, window.innerWidth),
+        scrollX: 0,
+        scrollY: -window.scrollY,
+        onclone: (_doc, clonedRoot) => prepareClone(clonedRoot, dir || textDirection(root)),
+    });
+}
+
+/**
+ * Lays the letterhead and the captured pieces on A4 pages, one after the
+ * other, cutting a piece between lines where it runs over a page.
+ */
+function layoutPdf(headerCanvas, canvases, footerNote) {
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
     const headerH = (headerCanvas.height * CONTENT_W) / headerCanvas.width;
-    const pxPerMm = formCanvas.width / CONTENT_W;
     const bottom = PAGE_H - MARGIN - FOOTER_H;
-
-    let y = 0; // px of the form already placed
-    let page = 0;
-    while (y < formCanvas.height - 1) {
-        if (page > 0) doc.addPage();
-        let top = MARGIN;
-        if (page === 0) {
-            doc.addImage(headerCanvas.toDataURL('image/jpeg', 0.92), 'JPEG', MARGIN, top, CONTENT_W, headerH);
-            top += headerH + 4;
+    doc.addImage(headerCanvas.toDataURL('image/jpeg', 0.92), 'JPEG', MARGIN, MARGIN, CONTENT_W, headerH);
+    let top = MARGIN + headerH + 4;
+    canvases.forEach((canvas) => {
+        const pxPerMm = canvas.width / CONTENT_W;
+        let y = 0;
+        while (y < canvas.height - 1) {
+            // Less than a few lines left on this page: start the next one.
+            if (bottom - top < 12) { doc.addPage(); top = MARGIN; }
+            const roomPx = Math.floor((bottom - top) * pxPerMm);
+            let end = Math.min(canvas.height, y + roomPx);
+            if (end < canvas.height) {
+                // Look back up to a quarter of the room for a clean place to cut.
+                const cut = findBreak(canvas, Math.max(y + 1, end - Math.floor(roomPx / 4)), end);
+                if (cut > y) end = cut;
+            }
+            const sliceH = end - y;
+            const slice = document.createElement('canvas');
+            slice.width = canvas.width;
+            slice.height = sliceH;
+            const sctx = slice.getContext('2d');
+            sctx.fillStyle = '#ffffff';
+            sctx.fillRect(0, 0, slice.width, slice.height);
+            sctx.drawImage(canvas, 0, y, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+            doc.addImage(slice.toDataURL('image/jpeg', 0.9), 'JPEG', MARGIN, top, CONTENT_W, sliceH / pxPerMm);
+            top += sliceH / pxPerMm;
+            y = end;
+            if (y < canvas.height - 1) { doc.addPage(); top = MARGIN; }
         }
-        const roomPx = Math.floor((bottom - top) * pxPerMm);
-        let end = Math.min(formCanvas.height, y + roomPx);
-        if (end < formCanvas.height) {
-            // Look back up to a quarter of the page for a clean place to cut.
-            const cut = findBreak(formCanvas, Math.max(y + 1, end - Math.floor(roomPx / 4)), end);
-            if (cut > y) end = cut;
-        }
-        const sliceH = end - y;
-        const slice = document.createElement('canvas');
-        slice.width = formCanvas.width;
-        slice.height = sliceH;
-        const sctx = slice.getContext('2d');
-        sctx.fillStyle = '#ffffff';
-        sctx.fillRect(0, 0, slice.width, slice.height);
-        sctx.drawImage(formCanvas, 0, y, formCanvas.width, sliceH, 0, 0, formCanvas.width, sliceH);
-        doc.addImage(slice.toDataURL('image/jpeg', 0.9), 'JPEG', MARGIN, top, CONTENT_W, sliceH / pxPerMm);
-        y = end;
-        page += 1;
-    }
-    if (page === 0) {
-        doc.addImage(headerCanvas.toDataURL('image/jpeg', 0.92), 'JPEG', MARGIN, MARGIN, CONTENT_W, headerH);
-    }
+    });
 
     // Footer: program name, print date and page number on every page.
     const pages = doc.internal.getNumberOfPages();
@@ -315,7 +308,93 @@ export async function exportFormPdf(root, { formName, subtitle = '', fileName, f
         doc.text(`FMOH - National Child Health Program${footerNote ? ` - ${footerNote}` : ''}`, MARGIN, PAGE_H - MARGIN - 1);
         doc.text(`Printed ${printed}   |   Page ${i} of ${pages}`, PAGE_W - MARGIN, PAGE_H - MARGIN - 1, { align: 'right' });
     }
+    return doc;
+}
 
-    const name = fileName || `${safeFileName(formName)}_${printed}.pdf`;
-    return saveDoc(doc, name.endsWith('.pdf') ? name : `${name}.pdf`);
+const pdfName = (fileName, formName) => {
+    const name = fileName || `${safeFileName(formName)}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    return name.endsWith('.pdf') ? name : `${name}.pdf`;
+};
+
+/**
+ * The PDF of `root` (the form element) under the letterhead.
+ * @returns {Promise<{ doc: jsPDF, fileName: string }>}
+ */
+export async function buildFormPdf(root, { formName, subtitle = '', fileName, footerNote = '', dir } = {}) {
+    if (!root) throw new Error('Form not found');
+    return runInLight(async () => {
+        const unfix = fixTextBaseline();
+        try {
+            const header = await letterheadCanvas(formName, subtitle);
+            const body = await captureElement(root, dir);
+            return { doc: layoutPdf(header, [body], footerNote), fileName: pdfName(fileName, formName) };
+        } finally {
+            unfix();
+        }
+    });
+}
+
+/**
+ * The PDF of a long page (a guideline section) under the letterhead. The
+ * page's parts (`nodes`) are copied in turns into a box laid out like the
+ * page (`className`), each turn about a screen and a half long, so a long
+ * section never needs one canvas larger than a phone allows.
+ * @param {Element[]} nodes
+ * @param {{ formName: string, subtitle?: string, fileName?: string, footerNote?: string, className?: string, onProgress?: (done: number, total: number) => void }} options
+ */
+export async function buildNodesPdf(nodes, { formName, subtitle = '', fileName, footerNote = '', className = '', onProgress } = {}) {
+    const CHUNK = 1600;
+    return runInLight(async () => {
+        const unfix = fixTextBaseline();
+        try {
+            const header = await letterheadCanvas(formName, subtitle);
+            const canvases = [];
+            let i = 0;
+            while (i < nodes.length) {
+                const box = document.createElement('div');
+                box.className = className;
+                box.setAttribute('dir', 'ltr');
+                box.style.cssText = `position:absolute;left:-10000px;top:0;width:${CAPTURE_WIDTH}px;background:#fff;box-sizing:border-box;padding:0 16px;`;
+                document.body.appendChild(box);
+                try {
+                    do {
+                        box.appendChild(nodes[i].cloneNode(true));
+                        i += 1;
+                    } while (i < nodes.length && box.scrollHeight < CHUNK);
+                    box.querySelectorAll('[data-pdf-hide]').forEach((n) => n.remove());
+                    box.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+                    await Promise.all([...box.querySelectorAll('img')].map(loadImage));
+                    canvases.push(await html2canvasLight(box, {
+                        scale: SCALE, backgroundColor: '#ffffff', useCORS: true, logging: false,
+                        windowWidth: Math.max(CAPTURE_WIDTH + 100, window.innerWidth),
+                        onclone: (_doc, clonedRoot) => prepareClone(clonedRoot, 'ltr'),
+                    }));
+                } finally {
+                    box.remove();
+                }
+                onProgress?.(i, nodes.length);
+            }
+            return { doc: layoutPdf(header, canvases, footerNote), fileName: pdfName(fileName, formName) };
+        } finally {
+            unfix();
+        }
+    });
+}
+
+/** Saves a built PDF: a download, or in the phone app a file in Documents that opens. */
+export const savePdf = ({ doc, fileName }) => saveDoc(doc, fileName);
+
+/** A built PDF as base64, to share. */
+export const pdfBase64 = ({ doc }) => doc.output('datauristring').split('base64,')[1];
+
+/**
+ * Builds the PDF of `root` (the form element) and downloads it, or on the
+ * phone app saves it to Downloads and opens it.
+ * @param {HTMLElement} root
+ * @param {{ formName: string, subtitle?: string, fileName?: string, footerNote?: string, dir?: 'rtl'|'ltr' }} options
+ *   dir: the form's reading direction; when left out it follows the form's text.
+ * @returns {Promise<'downloaded'|'saved'>}
+ */
+export async function exportFormPdf(root, options = {}) {
+    return savePdf(await buildFormPdf(root, options));
 }

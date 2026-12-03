@@ -30,7 +30,7 @@ const ch234 = Object.entries(import.meta.glob('../src/components/guidelines/neon
     .sort((a, b) => { const x = a.id.split('.').map(Number); const y = b.id.split('.').map(Number); return x[0] - y[0] || x[1] - y[1]; });
 import {
     builtIds, buildIndex, searchBook, neighbours, pickSection, chartsOf, formsOf, countLines, blockLines, boldParts, sectionHtml,
-    tableGrid, flowOrder, chartLines, formPageHtml, sectionOutline, findPage,
+    tableGrid, flowOrder, chartLines, formPageHtml, sectionOutline, findPage, norm, groupByChapter, abbreviationsOf, abbreviationRe, resolveRef, picturesOf, QUICK_CHARTS,
 } from '../src/components/guidelines/neonatal/neonatalModel';
 import { interactiveKeyOf } from '../src/components/library/libraryInteractive';
 import { readPlace, hasInteractive, isGuidelineBook } from '../src/components/guidelines/guidelinesModel';
@@ -515,5 +515,81 @@ describe('The page', async () => {
         const ack = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: 'acknowledgement' })} go={go} preloaded={book} />);
         expect(ack).toContain('ng-signatures');
         expect(ack).toContain('stamp-child-health.webp');
+    });
+});
+
+describe('Reading tools', async () => {
+    const { default: NeonatalGuideline } = await import('../src/components/guidelines/neonatal/NeonatalGuideline');
+    const { asDayMonthYear } = await import('../src/components/guidelines/neonatal/FormView');
+    const { pushFront, toggleIn } = await import('../src/components/guidelines/neonatal/ngPrefs');
+    const fs = await import('node:fs');
+    const place = (p = {}) => ({ div: 'Small & Sick Newborn', sec: 'protocol', part: '', topic: '', form: '', q: '', ...p });
+    const go = () => {};
+    const index = buildIndex(book);
+
+    it('finds a subscript however it is typed (FiO2, FiO_2, FiO₂)', () => {
+        expect(norm('FiO_2 and SpO₂ in cmH_2O')).toBe('fio2 and spo2 in cmh2o');
+        const sec = (q) => new Set(searchBook(index, q, { limit: 500 }).map((r) => r.id));
+        const a = sec('FiO2');
+        expect(a.size).toBeGreaterThan(20);
+        expect([...sec('FiO_2')]).toEqual([...a]);
+        expect([...sec('fio₂')]).toEqual([...a]);
+        // 13.6 prints FiO_2: found by "FiO2"
+        expect(searchBook(index, 'FiO2', { limit: 500 }).some((r) => r.section === '13.6')).toBe(true);
+    });
+    it('groups the results by chapter, in book order', () => {
+        const groups = groupByChapter(searchBook(index, 'hypoglycaemia', { limit: 500 }));
+        expect(groups.length).toBeGreaterThan(1);
+        const order = groups.map((g) => CHAPTERS.indexOf(g.chapter));
+        expect(order).toEqual([...order].sort((x, y) => x - y));
+        expect(groups.reduce((n, g) => n + g.results.length, 0)).toBe(searchBook(index, 'hypoglycaemia', { limit: 500 }).length);
+    });
+    it('knows the book’s abbreviations and links "Section 4.5.12" to its heading', () => {
+        const abbr = abbreviationsOf(book);
+        expect(abbr.get('CPAP')).toBe('Continuous positive airway pressure');
+        expect(abbr.size).toBeGreaterThan(80);
+        const re = abbreviationRe(abbr);
+        expect('Use CPAP early; NICU-based.'.match(re)).toEqual(['CPAP']);
+        expect(resolveRef('7.4', book)).toEqual({ section: '7.4', part: '' });
+        const r = resolveRef('4.5.12', book);
+        expect(r).toEqual({ section: '4.5', part: '4.5-54' });
+        // the book points to 4.5.20, which 4.5 does not have: the section itself
+        expect(resolveRef('4.5.20', book)).toEqual({ section: '4.5', part: '' });
+        expect(resolveRef('99.1', book)).toBeNull();
+    });
+    it('reads a section under a slim bar: contents, sections, on this page, text size, bookmark, print / PDF / WhatsApp', () => {
+        const html = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '2.8' })} go={go} preloaded={book} />);
+        ['ng-bar', 'ng-back-contents', 'ng-section-select', 'ng-outline-open', 'ng-text-size', 'ng-bookmark', 'ng-menu', 'ng-print', 'ng-send-pdf', 'ng-send-link', 'ng-progress', 'ng-pager'].forEach((id) => expect(html).toContain(`data-testid="${id}"`));
+        expect(html).toContain('data-testid="ng-abbr"');
+        // "section 7.4 Management of Pain" opens 7.4
+        expect(html).toMatch(/data-testid="ng-xref"[^>]*>section 7\.4</);
+    });
+    it('starts with quick charts, chapter shortcuts, a contents filter and suggested searches', () => {
+        const html = renderToStaticMarkup(<NeonatalGuideline place={place()} go={go} preloaded={book} />);
+        expect(html.match(/data-quick=/g)).toHaveLength(QUICK_CHARTS.length);
+        expect(html).toContain('data-testid="ng-chapter-jump"');
+        expect(html).toContain('data-testid="ng-toc-filter"');
+        expect(html).toContain('data-testid="ng-suggestions"');
+        expect(chartsOf(book).filter((c) => QUICK_CHARTS.includes(c.id))).toHaveLength(QUICK_CHARTS.length);
+    });
+    it('knows every picture to save for offline use, and each is in the app', () => {
+        const pics = picturesOf(book);
+        expect(pics.length).toBeGreaterThan(200);
+        pics.forEach((p) => expect(fs.existsSync(`public/${p}`), p).toBe(true));
+    });
+    it('takes dates as dd/mm/yyyy', () => {
+        expect(asDayMonthYear('03122026')).toBe('03/12/2026');
+        expect(asDayMonthYear('0312')).toBe('03/12');
+        expect(asDayMonthYear('3/12/2026x')).toBe('31/22/026');
+        const html = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms', part: 'rop-request' })} go={go} preloaded={book} />);
+        expect(html).toContain('placeholder="dd/mm/yyyy"');
+        expect(html).not.toContain('type="date" value=""  class="w-full');
+        ['ng-form-print', 'ng-form-send', 'ng-form-clear'].forEach((id) => expect(html).toContain(id));
+    });
+    it('keeps reading lists newest first without repeats', () => {
+        expect(pushFront(['1.1', '2.3', '4.5'], '2.3', 3)).toEqual(['2.3', '1.1', '4.5']);
+        expect(pushFront(['a', 'b', 'c'], 'd', 3)).toEqual(['d', 'a', 'b']);
+        expect(toggleIn(['1.1'], '1.1')).toEqual([]);
+        expect(toggleIn([], '1.1')).toEqual(['1.1']);
     });
 });

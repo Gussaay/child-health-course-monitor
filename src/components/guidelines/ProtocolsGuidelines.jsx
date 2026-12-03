@@ -82,6 +82,8 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
         manage: t('guidelines.sections.manage', 'Manage'),
     }[s] || s);
 
+    // Reading a section of a guidelines book: on a phone the path is left out, so the text starts higher.
+    const reading = !!(division && isGuidelineBook(division.key) && place.sec === 'protocol' && place.topic);
     const crumbs = [{ label: title, to: {} }];
     if (division) crumbs.push({ label: divShort(division), to: { div: division.key } });
     if (division && place.sec) crumbs.push({ label: secName(place.sec), to: null });
@@ -130,13 +132,15 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
                 subtitle={division
                     ? (place.sec ? divShort(division) : t('guidelines.division_sub', 'The protocol to read and search, and the forms to use, print or share.'))
                     : t('guidelines.subtitle', 'National protocols and guidelines by division: read, search, decide and use the forms.')}
+                // A guidelines book offers its PDF once, at its start (not on every section).
                 actions={division && hasInteractive(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
+                    && !(isGuidelineBook(division.key) && (place.topic || place.sec === 'forms'))
                     ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null}
                 onBack={division ? () => go(place.sec ? { div: division.key } : {}) : undefined}
                 backLabel={place.sec ? divShort(division) : title} />
 
             {division && (
-                <nav aria-label={t('protocol_manager.you_are_here', 'You are here')} className="flex flex-wrap items-center gap-1 text-sm" data-testid="pg-path">
+                <nav aria-label={t('protocol_manager.you_are_here', 'You are here')} className={`${reading ? 'hidden sm:flex' : 'flex'} flex-wrap items-center gap-1 text-sm`} data-testid="pg-path">
                     {crumbs.map((c, i) => (
                         <React.Fragment key={i}>
                             {i > 0 && <ChevronRight size={14} className="text-slate-400 rtl:-scale-x-100" />}

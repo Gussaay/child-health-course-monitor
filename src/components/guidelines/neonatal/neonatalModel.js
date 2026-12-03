@@ -149,6 +149,14 @@ export function blockLines(block, charts = [], forms = [], signatures = []) {
 export const countLines = (section) => (section?.blocks || []).reduce((n, b) => n + blockLines(b, section.charts, section.forms, section.signatures).length, 0);
 
 /**
+ * Text folded for searching the guideline: as fold(), and a chemical or
+ * symbol subscript written any way (FiO_2, FiO2, FiO₂, SpO₂, H_2O) reads the
+ * same, so a search finds the book's own spelling whichever is typed.
+ */
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+export const norm = (s) => fold(s).replace(/[₀-₉]/g, (d) => String(SUB.indexOf(d))).replace(/([a-z])_(\d)/g, '$1$2');
+
+/**
  * One entry per block of every loaded section, and one per chart, each
  * saying where it is: section, the heading above it, printed page.
  */
@@ -168,7 +176,7 @@ export function buildIndex(sections = []) {
             out.push({
                 id: b.id, section: sec.id, sectionTitle: plain(sec.title), page: b.page,
                 kind: b.type === 'chart' ? 'chart' : b.type === 'form' ? 'form' : 'text',
-                chart: b.chart || '', form: b.form || '', heading, lines, hay: fold(lines.join(' \n ')), headingHay: fold(heading),
+                chart: b.chart || '', form: b.form || '', heading, lines, hay: norm(lines.join(' \n ')), headingHay: norm(heading),
             });
         });
     });
@@ -177,17 +185,92 @@ export function buildIndex(sections = []) {
 
 /** The entries matching a search, best first: every word must appear. */
 export function searchBook(index = [], query = '', { limit = 80 } = {}) {
-    const words = fold(query).split(' ').map((w) => w.trim()).filter((w) => w.length > 1);
+    const words = norm(query).split(' ').map((w) => w.trim()).filter((w) => w.length > 1);
     if (!words.length) return [];
     const hits = [];
     index.forEach((e) => {
         const all = `${e.hay} ${e.headingHay}`;
         if (!words.every((w) => all.includes(w))) return;
         const score = words.reduce((s, w) => s + (e.headingHay.includes(w) ? 2 : 0) + (e.hay.includes(w) ? 1 : 0), 0) + (e.kind === 'chart' ? 1 : 0);
-        const snippet = e.lines.find((l) => fold(l).includes(words[0])) || e.lines[0];
+        const snippet = e.lines.find((l) => norm(l).includes(words[0])) || e.lines[0];
         hits.push({ ...e, score, snippet });
     });
     return hits.sort((a, b) => b.score - a.score || byBook(a.section, b.section)).slice(0, limit);
+}
+
+/** Search results grouped by chapter, in book order: [{ chapter, results }]. */
+export function groupByChapter(results = []) {
+    const groups = [];
+    results.forEach((r) => {
+        const ch = chapterOf(r.section);
+        let g = groups.find((x) => x.chapter === ch);
+        if (!g) { g = { chapter: ch, results: [] }; groups.push(g); }
+        g.results.push(r);
+    });
+    return groups.sort((a, b) => PARTS.indexOf(a.chapter) - PARTS.indexOf(b.chapter));
+}
+
+/** Words offered under the search box before anything is typed. */
+export const SUGGESTED_SEARCHES = ['Resuscitation', 'Hypoglycaemia', 'Jaundice', 'Sepsis', 'CPAP', 'Apnoea', 'Hypothermia', 'KMC', 'Feeding', 'ROP', 'Ventilation', 'Seizures'];
+
+/** The charts offered on the contents page for quick use at the bedside. */
+export const QUICK_CHARTS = [
+    'sudan-resuscitation-flowchart', 'epinephrine-indications', 'hypoglycaemia-management', 'fig-306-1', 'fig-489-1', 'fig-488-1',
+    'apnoea-flowchart', 'fig-205-1', 'fig-244-1', 'fig-192-1', 'desaturation-ventilated', 'fig-71-1',
+];
+
+// ---- Abbreviations and cross-references -------------------------------------
+/** The book's own abbreviations list (front matter), as a Map: ABBR -> meaning. */
+export function abbreviationsOf(sections = []) {
+    const sec = sections.find((x) => x?.id === 'abbreviations');
+    const out = new Map();
+    (sec?.blocks || []).filter((b) => b.type === 'table').forEach((b) => [b.header, ...(b.rows || [])].forEach((r) => {
+        const key = plain((r?.[0] || []).join(' ')).trim();
+        const meaning = plain((r?.[1] || []).join(' ')).trim();
+        if (key && meaning && /[A-Z]/.test(key) && key.length > 1 && !out.has(key)) out.set(key, meaning);
+    }));
+    return out;
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** A regular expression finding the abbreviations of `map` as whole words. */
+export function abbreviationRe(map) {
+    const keys = [...(map?.keys() || [])].sort((a, b) => b.length - a.length).map(escapeRe);
+    return keys.length ? new RegExp(`(?<![\\w/-])(${keys.join('|')})(?![\\w-])`, 'g') : null;
+}
+
+/**
+ * "Section 4.5" or "section 4.5.9" in the text: the section it names (when
+ * that section is in the book) and, for a sub-heading, the heading block it
+ * opens at.
+ */
+export const CROSS_REF = /\b([Ss]ection) (\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\b/g;
+export function resolveRef(number, sections = []) {
+    const [a, b] = String(number).split('.');
+    const id = `${a}.${b}`;
+    const sec = sections.find((x) => x?.id === id);
+    if (!sec) return null;
+    if (number === id) return { section: id, part: '' };
+    const h = (sec.blocks || []).find((x) => /^h[34]$/.test(x.type) && plain(x.text).startsWith(`${number} `));
+    return { section: id, part: h ? h.id : '' };
+}
+
+// ---- Offline ---------------------------------------------------------------
+/** Every picture the loaded sections show (charts, photos, tables, forms, signatures), as paths. */
+export function picturesOf(sections = []) {
+    const out = new Set();
+    const cells = (rows = []) => rows.flat(2).forEach((l) => { const m = /^\{\{img:([^}]+)\}\}$/.exec(l || ''); if (m) out.add(m[1]); });
+    sections.filter(Boolean).forEach((s) => {
+        (s.blocks || []).forEach((b) => { if (b.type === 'table') cells([b.header, ...(b.rows || [])]); });
+        (s.charts || []).forEach((c) => { if (c.image) out.add(c.image); if (c.table) cells([c.table.header, ...(c.table.rows || [])]); });
+        (s.forms || []).forEach((f) => {
+            if (f.brandImage) out.add(f.brandImage);
+            if (f.logosImage) out.add(f.logosImage);
+            (f.items || []).forEach((it) => { if (it.photo) out.add(`neonatal-guideline/${it.photo}.webp`); });
+        });
+        (s.signatures || []).forEach((x) => { if (x.image) out.add(x.image); (x.people || []).forEach((p) => { if (p.image) out.add(p.image); }); });
+    });
+    return [...out];
 }
 
 // ---- The contents page ---------------------------------------------------------

@@ -178,6 +178,41 @@ export default defineConfig({
             },
           },
           {
+            // The neonatal guideline's pictures (charts, photos, forms): kept
+            // once seen, so a page read once opens without internet. "Save the
+            // whole guideline" on its start page fills the same cache
+            // (src/components/guidelines/neonatal/ngOffline.js).
+            urlPattern: ({ url }) => url.pathname.startsWith('/neonatal-guideline/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'neonatal-guideline-v1',
+              expiration: { maxEntries: 600, maxAgeSeconds: 365 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // The guideline's text, one file per chapter (manualChunks below):
+            // its own cache, so the 14 files never push app code out of
+            // app-chunks-v2. The names change with the text, so a saved copy
+            // is always the right one.
+            urlPattern: ({ url }) => url.pathname.startsWith('/assets/ng-text-'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'neonatal-guideline-text',
+              expiration: { maxEntries: 60, maxAgeSeconds: 365 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [200] },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    if (!response || response.status !== 200) return null;
+                    const type = response.headers.get('content-type') || '';
+                    return type.includes('text/html') ? null : response;
+                  },
+                },
+              ],
+            },
+          },
+          {
             // Route chunks and shared vendor chunks: serve from cache, refresh
             // in the background. This is what makes the app work offline
             // without paying for everything up front.
@@ -281,6 +316,11 @@ export default defineConfig({
           // service worker can precache them by name.
           const locale = id.match(/\/src\/locales\/(\w+)\.json$/);
           if (locale) return `locale-${locale[1]}`;
+          // The neonatal guideline's text: one file per chapter (and one for
+          // the front matter) instead of one per section, all loaded together
+          // when the guideline opens and kept for offline use (see above).
+          const ng = id.match(/\/guidelines\/neonatal\/content\/(?:(\d+)\.\d+|[a-z-]+)\.json$/);
+          if (ng) return `ng-text-${ng[1] ? `ch${ng[1]}` : 'front'}`;
           if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) {
             return 'firebase';
           }

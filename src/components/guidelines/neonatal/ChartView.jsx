@@ -12,6 +12,7 @@
 import React from 'react';
 import { ArrowDown, ArrowRight, CornerDownRight } from 'lucide-react';
 import { Rich, PictureTable } from './BlockView';
+import { ZoomImage } from './ZoomImage';
 
 const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
 
@@ -87,7 +88,7 @@ export function TypedText({ lines = [] }) {
 
 function Figure({ chart }) {
     const [showPicture, setShowPicture] = React.useState(false);
-    const img = <img src={asset(chart.image)} alt={chart.title || ''} loading="lazy" className="mx-auto w-full max-w-3xl" />;
+    const img = <ZoomImage src={asset(chart.image)} alt={chart.title || ''} className="mx-auto w-full max-w-3xl" />;
     if (chart.table) {
         return (
             <Frame chart={chart}>
