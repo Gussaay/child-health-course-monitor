@@ -68,7 +68,7 @@ function Tiers({ chart }) {
 // A picture of the book, with its words as text (typed from the picture):
 // a table printed as a picture is shown as the table, with the picture a tap
 // away; any other chart shows the picture and, below it, its text.
-function TypedText({ lines = [] }) {
+export function TypedText({ lines = [] }) {
     return (
         <div className="space-y-0.5 text-sm text-slate-800" data-testid="ng-typed">
             {lines.map((l, i) => {
@@ -95,6 +95,7 @@ function Figure({ chart }) {
                 {(chart.text || []).filter((l) => l !== `# ${chart.title}`).length > 0 && <TypedText lines={(chart.text || []).filter((l) => !l.startsWith('# ') || l.slice(2) !== chart.title)} />}
                 <PictureTable table={chart.table} />
                 {chart.table.note && <p className="text-xs text-slate-600"><Rich text={chart.table.note} /></p>}
+                {chart.after?.length > 0 && <TypedText lines={chart.after} />}
                 <button type="button" onClick={() => setShowPicture((v) => !v)} className="text-xs font-semibold text-sky-700 hover:underline" data-testid="ng-show-picture">
                     {showPicture ? 'Hide the picture as printed' : 'Show the picture as printed'}
                 </button>

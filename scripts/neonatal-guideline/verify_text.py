@@ -99,6 +99,11 @@ def areas_of(sec):
             out.append((c['region']['pdf_page'], c['region']['box'], c['id'], collections.Counter(w for l in c.get('pdfText', []) for w in split(l) if w not in MARK)))
     for f in sec.get('forms', []):
         if isinstance(f.get('region'), dict):   # what the form shows: its rules, column headings and footnote
+            if f.get('kind') in ('score', 'fields'):
+                # a form printed as a picture: its typed words are checked by OCR (verify_pictures.py); here,
+                # any text the PDF hides behind the picture must be what the builder kept with it (pdfText)
+                out.append((f['region']['pdf_page'], f['region']['box'], f['id'], collections.Counter(w for l in f.get('pdfText', []) for w in split(l))))
+                continue
             lines = [f.get('rules', {}).get('title', ''), *f.get('rules', {}).get('lines', []), *(c['label'] for c in f.get('columns', [])), f.get('footnote', '')]
             out.append((f['region']['pdf_page'], f['region']['box'], f['id'], collections.Counter(w for l in lines for w in split(l))))
     for b in sec['blocks']:

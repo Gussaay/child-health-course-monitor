@@ -288,6 +288,9 @@ def build_section(pdf, sid):
                 FORMS[b['id']].update(region=reg, pdfText=b['lines'])
                 out.append(thing(b['id']))
                 continue
+            if b['kind'] == 'formcont':   # a form going on from the page before: a page mark in the text
+                out.append({'type': 'formcont', 'page': b['page'], 'form': b['id']})
+                continue
             if b['kind'] == 'skip':
                 continue
             rid = b['id'] or f"fig-{b['page']}-{b['pic']}"
@@ -299,6 +302,7 @@ def build_section(pdf, sid):
                 'group': meta.get('group', 'figure'), 'image': crop(pdf, b['pdf_page'], b['box'], rid, rotate=meta.get('rotate', 0), max_w=meta.get('max_w', 1400), dpi=220 if meta.get('max_w', 0) > 1400 else 150),
                 'pdfText': [clean_text(x, fixes) for x in b['lines']], 'text': meta.get('text', []), 'region': reg,
                 **({'table': meta['table']} if meta.get('table') else {}),
+                **({'after': meta['after']} if meta.get('after') else {}),
             }
             out.append({'type': 'chart', 'page': b['page'], 'chart': rid})
             continue

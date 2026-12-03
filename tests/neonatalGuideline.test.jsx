@@ -19,6 +19,9 @@ import abbreviations from '../src/components/guidelines/neonatal/content/abbrevi
 import { CHAPTERS, FRONT_MATTER } from '../src/components/guidelines/neonatal/contents';
 
 // Chapters 2 to 4, every section (vite's glob, as the app loads them)
+const ch59all = Object.entries(import.meta.glob('../src/components/guidelines/neonatal/content/[5-9].*.json', { eager: true }))
+    .map(([, m]) => m.default || m)
+    .sort((a, b) => { const x = a.id.split('.').map(Number); const y = b.id.split('.').map(Number); return x[0] - y[0] || x[1] - y[1]; });
 const ch234 = Object.entries(import.meta.glob('../src/components/guidelines/neonatal/content/[234].*.json', { eager: true }))
     .map(([, m]) => m.default || m)
     .sort((a, b) => { const x = a.id.split('.').map(Number); const y = b.id.split('.').map(Number); return x[0] - y[0] || x[1] - y[1]; });
@@ -31,7 +34,7 @@ import { readPlace, hasInteractive, isGuidelineBook } from '../src/components/gu
 
 const front = [cover, preface, forward, acknowledgement, committee, contributors, chapterAuthors, sectionAuthors, abbreviations];
 const sections = [s11, s12, s13, s14, s15, s16];
-const book = [...front, ...sections, ...ch234];
+const book = [...front, ...sections, ...ch234, ...ch59all];
 const all = (sec) => sec.blocks.flatMap((b) => blockLines(b, sec.charts, sec.forms, sec.signatures)).join('\n');
 
 describe('National neonatal guidelines: contents', () => {
@@ -279,6 +282,64 @@ describe('Chapters 2 to 4 as printed', () => {
     });
 });
 
+describe('Chapters 5 to 9 as printed', async () => {
+    const ch59 = Object.entries(import.meta.glob('../src/components/guidelines/neonatal/content/[5-9].*.json', { eager: true }))
+        .map(([, m]) => m.default || m)
+        .sort((a, b) => { const x = a.id.split('.').map(Number); const y = b.id.split('.').map(Number); return x[0] - y[0] || x[1] - y[1]; });
+    const byId = Object.fromEntries(ch59.map((x) => [x.id, x]));
+    const { scoreTotal } = await import('../src/components/guidelines/neonatal/FormView');
+    it('has all 43 sections, every printed page from 275 to 548 once, in order', () => {
+        expect(ch59.map((x) => x.id)).toEqual(CHAPTERS.slice(4, 9).flatMap((c) => c.sections.map((x) => x.id)));
+        const pages = ch59.flatMap((x) => [...new Set(x.blocks.map((b) => b.page))]);
+        const want = Array.from({ length: 548 - 275 + 1 }, (_, i) => 275 + i).filter((p) => ![328, 398, 448, 475].includes(p));   // chapter title pages
+        expect(pages).toEqual(want);
+    });
+    it('keeps the Arabic parent page (p.285) right to left, typed from the page', () => {
+        const ar = byId['5.2'].blocks.filter((b) => b.lang === 'ar');
+        expect(ar[0].text).toBe('معلومات للوالدين حول الارتجاع المعدي المريئي');
+        expect(ar.every((b) => b.page === 285)).toBe(true);
+    });
+    it('restores the coloured status marks the PDF keeps as blank characters', () => {
+        const cells = (sec) => sec.blocks.filter((b) => b.type === 'table').flatMap((b) => b.rows.flat(2));
+        expect(cells(byId['6.4'])).toEqual(expect.arrayContaining(['✅ Safe', '❌ Unsafe']));
+        expect(cells(byId['5.5'])).toEqual(expect.arrayContaining(['🟢 Safe → Monitor', '🟡 Risk → Refer', '🔴 Urgent / High risk']));
+    });
+    it('reads the sideways labels of the 7.4 tables as whole phrases', () => {
+        const t = byId['7.4'].blocks.find((b) => b.type === 'table' && b.page === 431);
+        expect(t.header[0]).toEqual(['Environmental Stressors']);
+        expect(t.rows.map((r) => r[0][0]).filter(Boolean)).toEqual(['Medical Stressors']);
+    });
+    it('types every chart printed as a picture', () => {
+        const pics = ch59.flatMap((x) => x.charts).filter((c) => c.kind === 'figure' && c.group === 'chart');
+        expect(pics.length).toBeGreaterThanOrEqual(26);
+        pics.forEach((c) => expect((c.text || []).length + (c.table ? 1 : 0)).toBeGreaterThan(0));
+        expect(chartLines(pics.find((c) => c.id === 'fig-488-1'))).toEqual(expect.arrayContaining(['**After first week of life**: 7.5 mg/kg once daily'.replace(/\*\*/g, '')]));
+    });
+    it('has WAT-1 as a scoring form whose total adds up as printed (0-12)', () => {
+        const f = formsOf(ch59).find((x) => x.id === 'wat-1');
+        expect(f.groups.flatMap((g) => g.items)).toHaveLength(11);
+        const all = Object.fromEntries(f.groups.flatMap((g) => g.items).map((it) => [`0.${it.id}`, String(Math.max(...it.options.map((o) => o[1])))]));
+        expect(scoreTotal(f, all, 0)).toBe(12);
+        expect(scoreTotal(f, { '0.stools': '1', '0.calm': '2' }, 0)).toBe(3);
+        expect(scoreTotal(f, {}, 0)).toBe(0);
+    });
+    it('has the two-page sepsis surveillance case reporting form (pp.508-509) as one fillable form', () => {
+        const f = formsOf(ch59).find((x) => x.id === 'case-report');
+        expect(f.pages).toEqual([508, 509]);
+        expect(f.sections.map((x) => x.title).filter(Boolean)).toEqual(['Please select appropriate suspecting symptom before filling the form', 'Baby Information', 'Admission Information', 'Maternal History', 'Antibiotic History', 'Intervention', 'Signs and Symptoms of Generalized Infection', 'Laboratory Findings of Generalized Infection', 'Blood culture/CSF culture', 'Antibiotic-Sensitivity/Resistant pattern', 'Final Neonatal Sepsis case classification', 'Final clinical diagnosis', 'Final outcome']);
+        expect(byId['9.7'].blocks.find((b) => b.page === 509).type).toBe('formcont');
+    });
+    it('has the two sepsis surveillance culture forms with every printed field', () => {
+        const req = formsOf(ch59).find((x) => x.id === 'culture-request');
+        expect(req.sections[1].fields[0].options).toHaveLength(12);
+        const res = formsOf(ch59).find((x) => x.id === 'culture-result');
+        expect(res.sections.find((x) => x.title === 'Antibiotic Sensitivity/Resistant Pattern').fields).toHaveLength(11);
+        const html = formPageHtml(res, { name: 'Test baby', ab0: 'Resistant' });
+        expect(html).toContain('Test baby');
+        expect(html).toContain('☑ Resistant');
+    });
+});
+
 describe('Search', () => {
     const index = buildIndex(sections);
     it('finds a line and says where it is', () => {
@@ -387,7 +448,7 @@ describe('The page', async () => {
         expect(charts).toContain('5 charts and flowcharts');
         // chapter 1 opens by itself; the others fold
         expect(charts.match(/data-list-item=/g)).toHaveLength(5);
-        expect(chartsOf(book).length).toBe(5 + chartsOf(ch234).length);
+        expect(chartsOf(book).length).toBe(5 + chartsOf(ch234).length + chartsOf(ch59all).length);
         expect(charts).not.toContain('data-testid="ng-chart"');
         ['Standard Interventions According to Level of Care', 'SUDAN NEONATAL RESUSCITATION FLOWCHART'].forEach((x) => expect(charts).toContain(x));
         // a chart opens in a pop-up (a link to one chart opens it there)
@@ -402,7 +463,7 @@ describe('The page', async () => {
         const forms = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms' })} go={go} preloaded={book} />);
         expect(forms).toContain('ng-forms');
         expect(forms).toContain('>1 form<');
-        expect(formsOf(book).map((f) => f.id)).toEqual(['kmc-positioning-checklist', 'apnoea-record']);
+        expect(formsOf(book).map((f) => f.id)).toEqual(['kmc-positioning-checklist', 'apnoea-record', 'wat-1', 'case-report', 'culture-request', 'culture-result']);
         expect(forms).toContain('KMC positioning checklist');
         expect(forms).not.toContain('ng-popup');
         expect(forms).not.toContain('type="checkbox"');

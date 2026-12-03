@@ -123,6 +123,7 @@ def book_pictures():
             if t:
                 typed += [x for r in [t['header'], *t['rows']] for c2 in r for x in c2 if not x.startswith('{{')]
                 typed += [t.get('note', '')]
+            typed += [re.sub(r'^(#+ |> |-- |- |~ |\\d+\\. )', '', l).replace('**', '').replace('*', ' ') for l in meta.get('after', [])]
             out[c['id']] = (c['region']['pdf_page'], c['region']['box'], meta.get('rotate', 0), [x.replace('**', '').replace('\\', '') for x in typed])
     return out
 

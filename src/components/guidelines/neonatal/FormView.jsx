@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Eraser, Printer } from 'lucide-react';
 import { formPageHtml } from './neonatalModel';
 import { Rich } from './BlockView';
+import { TypedText } from './ChartView';
 
 const KEY = 'neonatal-guideline-forms';
 export const readFormValues = () => { try { return JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } };
@@ -82,6 +83,153 @@ function Checklist({ form, values, onTick }) {
         </div>
     );
 }
+
+// A scoring sheet: each item scored in each assessment column (Date / Time on
+// top), the column totals added up as printed (WAT-1).
+export const scoreTotal = (form, values, col) => form.groups.flatMap((g) => g.items)
+    .reduce((n, it) => n + (values[`${col}.${it.id}`] === undefined || values[`${col}.${it.id}`] === '' ? 0 : Number(values[`${col}.${it.id}`])), 0);
+const scored = (form, values, col) => form.groups.flatMap((g) => g.items).filter((it) => values[`${col}.${it.id}`] !== undefined && values[`${col}.${it.id}`] !== '').length;
+
+function ScoreSheet({ form, values, onSet }) {
+    const { t } = useTranslation();
+    const cols = Math.max(1, Math.min(form.columns || 1, Number(values.__cols) || 1));
+    const items = form.groups.flatMap((g) => g.items);
+    const [col, setCol] = React.useState(0);
+    const shown = Math.min(col, cols - 1);
+    return (
+        <div className="space-y-3">
+            {form.tag && <p className="text-[11px] text-slate-500">{form.tag}</p>}
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t('guidelines.neonatal.assessments', 'Assessments')}>
+                {Array.from({ length: cols }, (_, c) => (
+                    <button key={c} type="button" role="tab" aria-selected={shown === c} onClick={() => setCol(c)}
+                        className={`rounded-lg border px-2.5 py-1 text-sm font-semibold ${shown === c ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-white text-slate-700'}`}>
+                        {values[`${c}.date`] || `${t('guidelines.neonatal.assessment', 'Assessment')} ${c + 1}`} · {scoreTotal(form, values, c)}
+                    </button>
+                ))}
+                {cols < (form.columns || 1) && (
+                    <button type="button" onClick={() => { onSet('__cols', cols + 1); setCol(cols); }} className="rounded-lg border border-dashed border-slate-400 px-2.5 py-1 text-sm font-semibold text-slate-600" data-testid="ng-add-col">
+                        + {t('guidelines.neonatal.add_assessment', 'Add an assessment')}
+                    </button>
+                )}
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:max-w-md">
+                <label className="text-xs font-semibold text-slate-600">Date:
+                    <input type="date" value={values[`${shown}.date`] || ''} onChange={(e) => onSet(`${shown}.date`, e.target.value)} className="mt-0.5 w-full rounded border border-slate-300 px-1.5 py-1 text-sm" />
+                </label>
+                <label className="text-xs font-semibold text-slate-600">Time:
+                    <input type="time" value={values[`${shown}.time`] || ''} onChange={(e) => onSet(`${shown}.time`, e.target.value)} className="mt-0.5 w-full rounded border border-slate-300 px-1.5 py-1 text-sm" />
+                </label>
+            </div>
+            {form.groups.map((g) => (
+                <fieldset key={g.title} className="rounded-lg border border-slate-300 bg-white">
+                    <legend className="mx-2 px-1 text-sm font-bold italic text-slate-800">{g.title}</legend>
+                    <ul className="divide-y divide-slate-100">
+                        {g.items.map((it) => {
+                            const v = values[`${shown}.${it.id}`];
+                            return (
+                                <li key={it.id} className="flex flex-col gap-1.5 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+                                    <span className="text-sm font-semibold text-slate-900">{it.label}</span>
+                                    <span className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={it.label}>
+                                        {it.options.map(([label, score]) => {
+                                            const on = v !== undefined && v !== '' && Number(v) === score;
+                                            return (
+                                                <button key={label} type="button" role="radio" aria-checked={on} onClick={() => onSet(`${shown}.${it.id}`, on ? '' : String(score))}
+                                                    className={`rounded-lg border px-2 py-1 text-xs font-semibold ${on ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-slate-300 bg-white text-slate-700 hover:border-sky-400'}`}>
+                                                    {label} = {score}
+                                                </button>
+                                            );
+                                        })}
+                                    </span>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </fieldset>
+            ))}
+            <p className="rounded-lg border-2 border-slate-800 px-3 py-2 text-base font-bold text-slate-900" aria-live="polite" data-testid="ng-form-count">
+                {form.total}: {scoreTotal(form, values, shown)}
+                <span className="ms-2 text-xs font-semibold text-slate-500">({scored(form, values, shown)} / {items.length} {t('guidelines.neonatal.scored', 'scored')})</span>
+            </p>
+            {form.instructions?.length > 0 && (
+                <details className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                    <summary className="cursor-pointer text-sm font-semibold text-slate-700">{t('guidelines.neonatal.instructions', 'Instructions (as printed)')}</summary>
+                    <div className="pt-2"><TypedText lines={form.instructions} /></div>
+                </details>
+            )}
+        </div>
+    );
+}
+
+// A form of labelled fields in sections, as printed (the culture forms).
+function FieldsSheet({ form, values, onSet }) {
+    const cls = 'w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm focus:border-sky-500 focus:outline-none';
+    const field = (f) => {
+        const v = values[f.id] ?? '';
+        if (f.type === 'id') {
+            return (
+                <input value={v} maxLength={f.boxes} onChange={(e) => onSet(f.id, e.target.value)} aria-label={plainLabel(f.label)}
+                    className="rounded border border-slate-400 bg-white px-2 py-1 font-mono text-base tracking-[0.5em]" style={{ width: `${(f.boxes || 8) * 1.6 + 1}em` }} />
+            );
+        }
+        if (f.type === 'long') return <textarea rows={3} value={v} onChange={(e) => onSet(f.id, e.target.value)} aria-label={plainLabel(f.label) || form.title} className={cls} />;
+        if (f.type === 'check') {
+            const set = new Set(String(v).split('|').filter(Boolean));
+            return (
+                <div className={`grid gap-1.5 ${f.columns ? 'sm:grid-cols-2 lg:grid-cols-4' : 'grid-flow-col auto-cols-max'}`}>
+                    {f.options.map((o) => (
+                        <label key={o} className="flex items-start gap-2 rounded border border-slate-200 bg-white px-2 py-1.5 text-sm">
+                            <input type="checkbox" checked={set.has(o)} className="mt-0.5 h-4 w-4 accent-emerald-600"
+                                onChange={(e) => { const n = new Set(set); if (e.target.checked) n.add(o); else n.delete(o); onSet(f.id, [...n].join('|')); }} />
+                            <span>{o}</span>
+                        </label>
+                    ))}
+                </div>
+            );
+        }
+        if (f.type === 'choice') {
+            return (
+                <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label={plainLabel(f.label)}>
+                    {f.days && (
+                        <span className="order-last flex items-center gap-1 text-xs text-slate-600">
+                            <input type="number" min="0" value={values[`${f.id}_days`] ?? ''} onChange={(e) => onSet(`${f.id}_days`, e.target.value)} aria-label="days" className="w-16 rounded border border-slate-300 px-1.5 py-1 text-sm" /> days
+                        </span>
+                    )}
+                    {f.specify && <input value={values[`${f.id}_name`] ?? ''} onChange={(e) => onSet(`${f.id}_name`, e.target.value)} placeholder="…" aria-label="specify" className="w-32 rounded border border-slate-300 px-2 py-1 text-sm" />}
+                    {f.options.map((o) => {
+                        const on = v === o;
+                        return (
+                            <button key={o} type="button" role="radio" aria-checked={on} onClick={() => onSet(f.id, on ? '' : o)}
+                                className={`rounded-lg border px-2 py-1 text-xs font-semibold ${on ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-slate-300 bg-white text-slate-700 hover:border-sky-400'}`}>
+                                {on ? '☑' : '☐'} <Rich text={o} />
+                            </button>
+                        );
+                    })}
+                </div>
+            );
+        }
+        return <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'time' ? 'time' : 'text'} value={v} onChange={(e) => onSet(f.id, e.target.value)} aria-label={plainLabel(f.label)} className={cls} />;
+    };
+    return (
+        <div className="space-y-3">
+            {form.tag && <p className="text-center text-sm font-bold text-slate-800">{form.tag}</p>}
+            {form.sections.map((sec, i) => (
+                <section key={i} className="rounded-lg border border-slate-300 bg-white">
+                    {sec.page && <p className="border-b border-dashed border-slate-300 px-3 py-0.5 text-end font-sans text-[11px] text-slate-400">p. {sec.page}</p>}
+                    {sec.title && <h5 className="border-b border-slate-300 bg-slate-200 px-3 py-1.5 text-center text-sm font-bold text-slate-900">{sec.title}</h5>}
+                    <div className="divide-y divide-slate-100">
+                        {sec.fields.map((f) => (
+                            <div key={f.id} className={`px-3 py-2 ${f.label && f.type !== 'check' && f.type !== 'long' ? 'grid gap-1.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center' : 'space-y-1.5'}`}>
+                                {f.label ? <span className="text-sm text-slate-800"><Rich text={f.label} /></span> : null}
+                                {field(f)}
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            ))}
+        </div>
+    );
+}
+const plainLabel = (l) => String(l || '').replace(/\*\*/g, '');
 
 // A record sheet: the printed rules, then rows of the printed columns to fill in.
 function RecordSheet({ form, values, onSet }) {
@@ -168,6 +316,8 @@ export function FormView({ form, compact = false }) {
             )}
             {form.kind === 'checklist' && <Checklist form={form} values={mine} onTick={(id, v) => set(form.id, id, v)} />}
             {form.kind === 'record' && <RecordSheet form={form} values={mine} onSet={(k, v) => set(form.id, k, v)} />}
+            {form.kind === 'score' && <ScoreSheet form={form} values={mine} onSet={(k, v) => set(form.id, k, v)} />}
+            {form.kind === 'fields' && <FieldsSheet form={form} values={mine} onSet={(k, v) => set(form.id, k, v)} />}
         </section>
     );
 }
