@@ -1700,7 +1700,9 @@
       "invalid_report_type": "Invalid report type.",
       "report_load_failed": "Could not load report data.",
       "monitoring_load_failed": "Could not load monitoring session.",
-      "test_load_failed": "Could not load test session."
+      "test_load_failed": "Could not load test session.",
+      "mentorship_link_denied": "This link is for mentors only.",
+      "mentorship_link_denied_help": "Your account does not have mentorship access. Ask the programme administrator to give you access, then open the link again."
     },
     "profile": {
       "title": "My Profile Information",

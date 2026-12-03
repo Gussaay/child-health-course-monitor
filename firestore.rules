@@ -233,10 +233,19 @@ service cloud.firestore {
       allow write: if isStaff() || hasPermission('canManageHumanResource');
     }
 
-    // The mentorship submission link (/mentorship/submit/...) asks for a
-    // sign-in only, so a mentor there may hold a plain 'user' account. Such an
-    // account may add a visit stamped with its own uid in createdByUid, and may
-    // edit (or soft-delete) only the visits it created. Staff as before.
+    // The mentorship submission link (/mentorship/submit/...). Sign-up is open,
+    // so a signed-in account is not enough: the link is for staff, and for a
+    // plain 'user' account only when an administrator gave that person
+    // mentorship access (Skills Mentorship opened for them plus Add Mentorship
+    // Visit). Such an account may add a visit stamped with its own uid in
+    // createdByUid, and may edit (or soft-delete) only the visits it created,
+    // for as long as it keeps that access. Staff as before. The app checks the
+    // same thing before showing the form (App.jsx, canUseMentorshipLink).
+    function mayUseMentorshipLink() {
+      return request.auth != null && (hasStaffRole()
+        || (canViewModule('skillsMentorship', 'canViewSkillsMentorship') && hasPermission('canAddMentorshipVisit')));
+    }
+
     function createsAsSelf() {
       return request.auth != null
           && request.resource.data.get('createdByUid', null) == request.auth.uid;
@@ -251,8 +260,8 @@ service cloud.firestore {
     match /skillMentorship/{mentorshipId} {
       allow read: if request.auth != null;
       allow write: if isStaff() || hasPermission('canManageSkillsMentorship');
-      allow create: if createsAsSelf();
-      allow update: if updatesOwnKeepingAuthor();
+      allow create: if createsAsSelf() && mayUseMentorshipLink();
+      allow update: if updatesOwnKeepingAuthor() && mayUseMentorshipLink();
     }
 
     // =========================================================================
@@ -552,18 +561,18 @@ service cloud.firestore {
       function isOwner() {
         return request.auth.token.email == resource.data.mentorEmail;
       }
-      allow create: if isStaff() || createsAsSelf();
+      allow create: if isStaff() || (createsAsSelf() && mayUseMentorshipLink());
       allow read: if isStaff() || canViewModule('skillsMentorship', 'canViewSkillsMentorship');
-      allow update, delete: if request.auth != null && (isOwner() || isManager() || hasPermission('canManageSkillsMentorship'));
+      allow update, delete: if request.auth != null && ((isOwner() && mayUseMentorshipLink()) || isManager() || hasPermission('canManageSkillsMentorship'));
     }
 
     match /eencVisitReports/{reportId} {
       function isOwner() {
         return request.auth.token.email == resource.data.mentorEmail;
       }
-      allow create: if isStaff() || createsAsSelf();
+      allow create: if isStaff() || (createsAsSelf() && mayUseMentorshipLink());
       allow read: if isStaff() || canViewModule('skillsMentorship', 'canViewSkillsMentorship');
-      allow update, delete: if request.auth != null && (isOwner() || isManager() || hasPermission('canManageSkillsMentorship'));
+      allow update, delete: if request.auth != null && ((isOwner() && mayUseMentorshipLink()) || isManager() || hasPermission('canManageSkillsMentorship'));
     }
 
     // =========================================================================

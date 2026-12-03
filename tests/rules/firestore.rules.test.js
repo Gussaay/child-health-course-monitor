@@ -891,32 +891,61 @@ describe('cases/observations — observers on the shared monitoring link', () =>
     });
 });
 
-// The mentorship submission link also asks only for a sign-in.
+// The mentorship submission link: staff, or a plain account an administrator
+// gave mentorship access in person. Not every signed-in account — sign-up is open.
 describe('mentorship visits — mentors on the public submission link', () => {
     beforeEach(async () => {
         await testEnv.withSecurityRulesDisabled(async (context) => {
             const db = context.firestore();
-            await setDoc(doc(db, 'skillMentorship', 'mine'), { status: 'draft', createdByUid: 'plainUser' });
+            await setDoc(doc(db, 'users', 'mentor1'), { email: 'mentor1@example.org', role: 'user', roles: ['user'],
+                permissions: { moduleAccess: { skillsMentorship: true }, canViewSkillsMentorship: true, canAddMentorshipVisit: true } });
+            await setDoc(doc(db, 'skillMentorship', 'mine'), { status: 'draft', createdByUid: 'mentor1' });
+            await setDoc(doc(db, 'skillMentorship', 'plainOld'), { status: 'draft', createdByUid: 'plainUser' });
             await setDoc(doc(db, 'skillMentorship', 'theirs'), { status: 'complete', createdByUid: 'facilitator' });
         });
     });
 
-    it('lets a signed-in user add a mentorship visit and IMNCI/EENC visit reports as themselves', async () => {
+    it('does NOT let a normal signed-in account use the link', async () => {
         const db = as('plainUser');
-        await assertSucceeds(setDoc(doc(db, 'skillMentorship', 'm1'), { status: 'complete', createdByUid: 'plainUser' }));
-        await assertSucceeds(setDoc(doc(db, 'imnciVisitReports', 'v1'), { state: 'Khartoum', createdByUid: 'plainUser' }));
-        await assertSucceeds(setDoc(doc(db, 'eencVisitReports', 'v2'), { state: 'Khartoum', createdByUid: 'plainUser' }));
+        await assertFails(setDoc(doc(db, 'skillMentorship', 'm1'), { status: 'complete', createdByUid: 'plainUser' }));
+        await assertFails(setDoc(doc(db, 'imnciVisitReports', 'v1'), { state: 'Khartoum', createdByUid: 'plainUser' }));
+        await assertFails(setDoc(doc(db, 'eencVisitReports', 'v2'), { state: 'Khartoum', createdByUid: 'plainUser' }));
+        // nor keep editing a visit it sent before the link was closed to it
+        await assertFails(updateDoc(doc(db, 'skillMentorship', 'plainOld'), { status: 'complete' }));
+    });
+
+    it('does NOT let the Standard User role open it for everyone who signs up', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'meta', 'roles'), { user: { moduleAccess: { skillsMentorship: true }, canAddMentorshipVisit: true } });
+            await setDoc(doc(context.firestore(), 'users', 'brandNew'), { role: 'user', roles: ['user'], permissions: {} });
+        });
+        await assertFails(setDoc(doc(as('brandNew'), 'skillMentorship', 'm9'), { status: 'complete', createdByUid: 'brandNew' }));
+    });
+
+    it('needs both the module and Add Mentorship Visit for a normal account', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'users', 'halfMentor'), { role: 'user', roles: ['user'], permissions: { canViewSkillsMentorship: true, canAddMentorshipVisit: true } });
+        });
+        await assertFails(setDoc(doc(as('halfMentor'), 'skillMentorship', 'm8'), { status: 'complete', createdByUid: 'halfMentor' }));
+    });
+
+    it('lets staff and a mentor given access add visits and IMNCI/EENC visit reports as themselves', async () => {
+        const db = as('mentor1');
+        await assertSucceeds(setDoc(doc(db, 'skillMentorship', 'm1'), { status: 'complete', createdByUid: 'mentor1' }));
+        await assertSucceeds(setDoc(doc(db, 'imnciVisitReports', 'v1'), { state: 'Khartoum', createdByUid: 'mentor1' }));
+        await assertSucceeds(setDoc(doc(db, 'eencVisitReports', 'v2'), { state: 'Khartoum', createdByUid: 'mentor1' }));
+        await assertSucceeds(setDoc(doc(as('facilitator'), 'skillMentorship', 'm5'), { status: 'complete', createdByUid: 'facilitator' }));
     });
 
     it('does NOT let them add visits without their uid or as someone else', async () => {
-        await assertFails(setDoc(doc(as('plainUser'), 'skillMentorship', 'm2'), { status: 'complete' }));
-        await assertFails(setDoc(doc(as('plainUser'), 'skillMentorship', 'm3'), { createdByUid: 'facilitator' }));
-        await assertFails(setDoc(doc(as('plainUser'), 'imnciVisitReports', 'v3'), { state: 'Khartoum' }));
+        await assertFails(setDoc(doc(as('mentor1'), 'skillMentorship', 'm2'), { status: 'complete' }));
+        await assertFails(setDoc(doc(as('mentor1'), 'skillMentorship', 'm3'), { createdByUid: 'facilitator' }));
+        await assertFails(setDoc(doc(as('mentor1'), 'imnciVisitReports', 'v3'), { state: 'Khartoum' }));
         await assertFails(setDoc(doc(anonymous(), 'eencVisitReports', 'v4'), { createdByUid: null }));
     });
 
     it('lets them finish or soft-delete their own visit, not anyone else\'s', async () => {
-        const db = as('plainUser');
+        const db = as('mentor1');
         await assertSucceeds(setDoc(doc(db, 'skillMentorship', 'mine'), { status: 'complete' }, { merge: true }));
         await assertSucceeds(updateDoc(doc(db, 'skillMentorship', 'mine'), { isDeleted: true }));
         await assertFails(updateDoc(doc(db, 'skillMentorship', 'mine'), { createdByUid: 'facilitator' }));
@@ -1439,9 +1468,9 @@ describe('forms filled without signing in still save', () => {
 // The links that ask for a sign-in first: a brand-new Standard User (no role
 // permissions at all) can still send them, exactly as before.
 describe('sign-in links work for a brand-new account', () => {
-    it('mentorship visit (/mentorship/submit)', async () => {
-        await assertSucceeds(setDoc(doc(as('plainUser'), 'skillMentorship', 'sm1'), { createdByUid: 'plainUser', serviceType: 'IMNCI' }));
-        await assertSucceeds(setDoc(doc(as('plainUser'), 'imnciVisitReports', 'vr1'), { createdByUid: 'plainUser', mentorEmail: 'plainUser@example.org' }));
+    it('mentorship visit (/mentorship/submit) is NOT one of them: normal accounts are refused', async () => {
+        await assertFails(setDoc(doc(as('plainUser'), 'skillMentorship', 'sm1'), { createdByUid: 'plainUser', serviceType: 'IMNCI' }));
+        await assertFails(setDoc(doc(as('plainUser'), 'imnciVisitReports', 'vr1'), { createdByUid: 'plainUser', mentorEmail: 'plainUser@example.org' }));
     });
 
     it('supervision form (/public/supervision)', async () => {

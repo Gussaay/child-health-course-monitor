@@ -3143,10 +3143,26 @@ case 'meetings':
         }
     }
     else if (isMentorshipPublicView && !isPublicMentorshipDashboardView) {
-        if (authLoading) {
+        // The link is for mentors: staff, or a normal account an administrator
+        // gave mentorship access (Skills Mentorship opened for that person plus
+        // Add Mentorship Visit). Sign-up is open, so being signed in is not
+        // enough. firestore.rules checks the same (mayUseMentorshipLink).
+        const linkRoles = userRoles.length ? userRoles : [userRole];
+        const canUseMentorshipLink = !isPlainAccount(linkRoles)
+            || (!!permissions.modules?.skillsMentorship && !!permissions.canAddMentorshipVisit);
+        if (authLoading || (user && permissionsLoading)) {
             mainContent = <PageSkeleton />;
         } else if (!user) { 
             mainContent = <SignInBox message={t('app_extra.signin.mentorship', 'You must sign in to use the mentorship submission link.')} />;
+        } else if (!canUseMentorshipLink) {
+            mainContent = (
+                <Card>
+                    <div className="p-6 text-center space-y-2">
+                        <p className="font-semibold text-gray-800">{t('app_extra.errors.mentorship_link_denied', 'This link is for mentors only.')}</p>
+                        <p className="text-sm text-gray-600">{t('app_extra.errors.mentorship_link_denied_help', 'Your account does not have mentorship access. Ask the programme administrator to give you access, then open the link again.')}</p>
+                    </div>
+                </Card>
+            );
         } else {
             mainContent = (
                 <SkillsMentorshipView
