@@ -8,7 +8,7 @@ import { CROSS_REF, boldParts, plain, resolveRef, tableGrid } from './neonatalMo
 import { ChartView } from './ChartView';
 import { FormView } from './FormView';
 import { ZoomImage } from './ZoomImage';
-import { ExternalLink } from 'lucide-react';
+import { RefLink } from './RefDetails';
 
 const URL_RE = /(https?:\/\/[^\s]+)/g;
 const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
@@ -103,19 +103,7 @@ export function Rich({ text, still = false }) {
         : <React.Fragment key={i}><Live text={p.text} ctx={ctx} seen={seen} /></React.Fragment>));
 }
 
-// A reference of the book found online: a small link beside the citation (the
-// citation's own words stay as printed). Left out of the PDF.
-const REF_LABEL = { doi: 'Article', pubmed: 'PubMed', pmc: 'Full text', web: 'Website', openalex: 'Article' };
-export function RefLink({ link }) {
-    if (!link?.url) return null;
-    return (
-        <a href={link.url} target="_blank" rel="noreferrer noopener" data-testid="ng-ref-link" data-pdf-hide=""
-            title={link.title ? `${link.title} (${link.url})` : link.url}
-            className="ms-1.5 inline-flex translate-y-[-1px] items-center gap-1 whitespace-nowrap rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 align-middle font-sans text-[11px] font-semibold text-sky-800 no-underline hover:border-sky-400 hover:bg-sky-100">
-            <ExternalLink size={11} />{REF_LABEL[link.kind] || 'Open'}
-        </a>
-    );
-}
+export { RefLink };
 
 const LIST_STYLE = { disc: 'list-disc', circle: 'list-[circle]', square: 'list-[square]', arrow: 'list-disc', check: 'list-disc' };
 
@@ -128,7 +116,7 @@ function List({ items = [], depth = 0, links = null, path = '' }) {
                 {items.map((it, i) => (
                     <li key={i} className="flex gap-2">
                         <span className="shrink-0 min-w-[1.6rem] text-end">{style === 'dash' ? '-' : (it.num || `${i + 1}.`)}</span>
-                        <span className="min-w-0"><Rich text={it.text} />{links && <RefLink link={links[at(i)]} />}{it.items?.length ? <List items={it.items} depth={depth + 1} links={links} path={at(i)} /> : null}</span>
+                        <span className="min-w-0"><Rich text={it.text} />{links && <RefLink link={links[at(i)]} text={plain(it.text)} />}{it.items?.length ? <List items={it.items} depth={depth + 1} links={links} path={at(i)} /> : null}</span>
                     </li>
                 ))}
             </ol>
@@ -139,7 +127,7 @@ function List({ items = [], depth = 0, links = null, path = '' }) {
             {items.map((it, i) => (
                 <li key={i} className="ps-1">
                     <Rich text={it.text} />
-                    {links && <RefLink link={links[at(i)]} />}
+                    {links && <RefLink link={links[at(i)]} text={plain(it.text)} />}
                     {it.items?.length ? <List items={it.items} depth={depth + 1} links={links} path={at(i)} /> : null}
                 </li>
             ))}
@@ -256,7 +244,7 @@ export function BlockView({ block: b, charts = [], forms = [], signatures = [] }
         case 'h4':
             return <h4 id={id} className="font-bold pt-2 scroll-mt-20"><Rich text={b.text} still /></h4>;
         case 'p':
-            return <p id={id} className="py-1"><Rich text={b.text} />{links && <RefLink link={links['']} />}</p>;
+            return <p id={id} className="py-1"><Rich text={b.text} />{links && <RefLink link={links['']} text={plain(b.text)} />}</p>;
         case 'caption':
             return <p id={id} className="pt-2 font-sans text-xs italic text-[#4f81bd]" data-testid="ng-caption"><Rich text={b.text} /></p>;
         case 'callout':

@@ -664,4 +664,18 @@ describe('Links to the references', async () => {
         expect(html).toContain('Volpe JJ. Neurology of the newborn.');
         expect(renderToStaticMarkup(<BlockView block={block} />)).not.toContain('ng-ref-link');
     });
+    it('describes a work from OpenAlex for the pop-up, and keeps it on the device', async () => {
+        const { detailsUrl, abstractText, workDetails, keptDetails } = await import('../src/components/guidelines/neonatal/RefDetails');
+        expect(detailsUrl({ kind: 'doi', url: 'https://doi.org/10.1016/s0140-6736(19)32223-8' })).toMatch(/^https:\/\/api\.openalex\.org\/works\/doi:10\.1016\/s0140-6736\(19\)32223-8\?select=/);
+        expect(detailsUrl({ kind: 'pubmed', url: 'https://pubmed.ncbi.nlm.nih.gov/35230409/' })).toContain('/works/pmid:35230409?');
+        expect(detailsUrl({ kind: 'pmc', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC123456/' })).toContain('/works/pmcid:PMC123456?');
+        expect(detailsUrl({ kind: 'web', url: 'https://www.who.int/x' })).toBe('');
+        expect(abstractText({ seizures: [1], Neonatal: [0], are: [2], common: [3] })).toBe('Neonatal seizures are common');
+        const d = workDetails({ title: 'T', publication_year: 2013, authorships: [{ author: { display_name: 'A B' } }], primary_location: { source: { display_name: 'J Child Neurol' } }, open_access: { is_oa: true, oa_url: 'https://x/oa' }, best_oa_location: { landing_page_url: 'https://x/free', pdf_url: 'https://x/a.pdf' }, ids: { pmid: 'https://pubmed.ncbi.nlm.nih.gov/123' } });
+        expect(d).toMatchObject({ title: 'T', year: 2013, journal: 'J Child Neurol', authors: ['A B'], free: 'https://x/free', pdf: 'https://x/a.pdf', pmid: '123' });
+        expect(keptDetails('https://doi.org/10.1/none')).toBeNull();
+    });
+    it('keeps the whole citation when it was printed over several lines', () => {
+        expect(Object.values(links).flatMap((b) => Object.values(b).flatMap((i) => Object.values(i))).filter((l) => l.cite).length).toBeGreaterThan(20);
+    });
 });

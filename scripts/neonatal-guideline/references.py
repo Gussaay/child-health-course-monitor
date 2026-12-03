@@ -342,7 +342,10 @@ def main():
             block, item, _ = g['lines'][-1]
             rows.append([sid, block, item, str(len(g['lines'])), hit['how'] if hit else 'not found', hit['url'] if hit else '', (hit or {}).get('title', ''), g['text']])
             if hit:
-                links.setdefault(sid, {}).setdefault(block, {})[item] = {k: hit[k] for k in ('url', 'kind', 'title', 'how')}
+                link = {k: hit[k] for k in ('url', 'kind', 'title', 'how')}
+                if len(g['lines']) > 1:  # printed over several lines: the whole citation, for the pop-up
+                    link['cite'] = re.sub(r'\s+', ' ', g['text']).strip()
+                links.setdefault(sid, {}).setdefault(block, {})[item] = link
         json.dump(CACHED, open(CACHE, 'w'))
     json.dump(links, open(OUT, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
     with open(REPORT, 'w') as f:

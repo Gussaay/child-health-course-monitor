@@ -2,12 +2,14 @@
  "1.1": {
   "1.1-123": {
    "2": {
+    "cite": "Michale, C. J., Southgate M, Taylor S, Cox T, Finch, C (2007). The Neonatal Survival Guide Recommended standards for newborn ICU design. Opinions of the Fifth Consensus Committee. Perinat 2003;23:S3-24",
     "how": "crossref search",
     "kind": "doi",
     "title": "Recommended Standards for Newborn ICU Design",
     "url": "https://doi.org/10.1038/sj.jp.7210833"
    },
    "7": {
+    "cite": "Basler DS. Principles of building a perinatal center. In: Clinics in Perinatology. Innovative planning of perinatal centers. Ed Brans YW. Pp9-30. Feb 1983. WB Saunders Neonatal Care Protocol for Hospital Physicians, March 2010, Egypt Trevor Duke (2014) CPAP: a guide for clinicians in developing countries, Paediatrics and International Child Health, 34:1, 3-11, DOI:10.1179/2046905513Y.0000000102",
     "how": "printed DOI",
     "kind": "doi",
     "title": "CPAP: a guide for clinicians in developing countries",
@@ -18,6 +20,7 @@
  "1.2": {
   "1.2-35": {
    "1": {
+    "cite": "Sheldon RE. Developmental Care for Preemies and their Families: One Neonatologist’s Journey toward NIDCAP Practice. NeoReviews 2017;18(10):e568-75.",
     "how": "crossref search",
     "kind": "doi",
     "title": "Developmental Care for Preemies and their Families: One Neonatologist’s Journey toward NIDCAP Practice",
@@ -28,12 +31,14 @@
  "1.3": {
   "1.3-74": {
    "1": {
+    "cite": "Liley HG, Weiner GM, Wyckoff MH, Rabi Y, Schmölzer GM, de Almeida MF, et al. 2025 International Liaison Committee on Resuscitation Consensus on Science With Treatment Recommendations: Neonatal Life Support. ILCOR; 2025. Available from: https://ilcor.org/uploads/NLS-2025-COSTR-Full-Chapter.pdf ilcor.org Australian and New Zealand Committee on Resuscitation (ANZCOR). Guideline 13.5 – Tracheal Intubation and Ventilation of the Newborn. ANZCOR; 2024 [updated 2025]. Available from: https://www.anzcor.org anzcor.org",
     "how": "printed web address",
     "kind": "web",
     "title": "",
     "url": "https://ilcor.org/uploads/NLS-2025-COSTR-Full-Chapter.pdf"
    },
    "3": {
+    "cite": "Lee HC, Strand ML, Finan E, Illuzzi J, Kamath-Rayne BD, Kapadia V, et al. Part 5: Neonatal Resuscitation: 2025 American Heart Association and American Academy of Pediatrics Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(5 Suppl 2):S325–S350. Available from: https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001367 AHA/ASA Jour... Resuscitation Council UK. 2025 Resuscitation Guidelines: Neonatal Life Support. London: Resuscitation Council UK; 2025. Available from: https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines Resuscitatio...",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Part 5: Neonatal Resuscitation: 2025 American Heart Association and American Academy of Pediatrics Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
@@ -122,6 +127,7 @@
     "url": "https://www.rch.org.au/"
    },
    "2": {
+    "cite": "Paediatrics for Health Professionals, Unscheduled Acute Referrals to the Neonatal Team in Greater Glasgow and Clyde (GGC) [Internet].2025 Jun 30 (Cited on 2025 Nov 22). Available from: https://www.clinicalguidelines.scot.nhs.uk/Quality Coordinator NNU. Referral of inpatient neonates to the paediatrics service. Hauora, June 2024; 6:1-6.",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -210,6 +216,7 @@
  "11.11": {
   "11.11-53": {
    "5": {
+    "cite": "1.Managing pediatric urological conditions, including neonatal urological problems. The European Association of Urology (EAU) and European Society for Paediatric Urology (ESPU (2024) 2.Hassam R & Dunn E. Management of Antenatally Diagnosed Renal Anomalies , NHS Ashford and St. Peter Hospitals guidelines (2024). 3.Carl Bates. Congenital Anomalies of the Kidney and Urinary Tract. Congenital Anomalies of the Kidney and Urinary Tract .European Rare Kidney Disease Reference Network 4.https://www.erknet.org › PDF, 16 Apr 2020 5.Gino J. Vricella, Douglas E. Coplen. Neonatal Urogenital Issues: Evaluation and Management. Neo Reviews, Vol 18, Article| June 01 2017. 6.Prem AR. Common paediatric problems. National Institutes of Health (.gov).https://pmc.ncbi.nlm.nih.gov › articles › PMC1557924,2006",
     "how": "printed PMC number",
     "kind": "pmc",
     "title": "",
@@ -242,18 +249,21 @@
  "12.2": {
   "12.2-117": {
    "10": {
+    "cite": "Haldeman-Englert CR, Saitta SC, Zackai EH. Evaluation of the dysmorphic infant. In: Gleason CA, Devashar SU, eds. Avery’s Diseases of the Newborn. 9th ed. Philadelphia: Elsevier Saunders; 2012:186–195.",
     "how": "crossref search",
     "kind": "doi",
     "title": "Evaluation of the Dysmorphic Infant",
     "url": "https://doi.org/10.1016/b978-1-4377-0134-0.10019-8"
    },
    "13": {
+    "cite": "Martin RJ, Fanaroff AA, Walsh MC. Congenital anomalies. In: Parikh AS, Wiesner GL, eds. Neonatal-Perinatal Medicine, Diseases of the Fetus and Infant. 9th ed. Philadelphia: Elsevier; 2011:531–552.",
     "how": "crossref search",
     "kind": "doi",
     "title": "Congenital anomalies",
     "url": "https://doi.org/10.1016/b978-0-323-06545-0.00038-8"
    },
    "7": {
+    "cite": "Moh W, et al. Extrinsic factors influencing fetal deformations and intrauterine growth restriction. J Pregnancy. 2012. https://doi. org/10.1155/2012/750485.",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Extrinsic Factors Influencing Fetal Deformations and Intrauterine Growth Restriction",
@@ -318,6 +328,7 @@
  "2.2": {
   "2.2-27": {
    "1": {
+    "cite": "Huang Y, Zhao J, Hua X, Luo K, Shi Y, Lin Z, Tang J, Feng Z, Mu D. Guidelines for high-flow nasal cannula oxygen therapy in neonates. J Evid Based Med. 2023;16(5):394-413. DOI:10.1111/jebm.12546 Neonatal Guidelines 2025 -28 The Bedside Clinical Guidelines Partnership in association with the West Midlands Perinatal Network",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Guidelines for high‐flow nasal cannula oxygen therapy in neonates (2022)",
@@ -408,6 +419,7 @@
     "url": "https://doi.org/10.1001/jama.2011.2024"
    },
    "6.0": {
+    "cite": "Giannone A, et al. Apnea of prematurity: an update. Paediatr Respir Rev. 2019; 32:24- doi:10.1055/s-0039-1678669.",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Apnea of Prematurity: An Update",
@@ -552,6 +564,7 @@
  "3.1": {
   "3.1-26": {
    "5": {
+    "cite": "Tomar M. Neonatal Cardiac Emergencies: Evaluation and Management. J Intensive & Crit Care 2016, 2:2 http://dx.doi.org/10.1053/j.semperi.2015.12.005",
     "how": "crossref search",
     "kind": "doi",
     "title": "Neonatal Cardiac Emergencies: Evaluation and Management",
@@ -622,18 +635,21 @@
  "3.3": {
   "3.3-27": {
    "1": {
+    "cite": "AHA Guidelines for Neonatal Resuscitation. https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations and evaluation?search=neonatal%20shock&source=search_result&selectedTitle=2~28&u sage_type=default&display_rank=2",
     "how": "printed web address",
     "kind": "web",
     "title": "",
     "url": "https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation"
    },
    "6": {
+    "cite": "Hoffman JIE, Kaplan S. J Am Coll Cardiol. 2002; 39:1890–900. http://dx.doi.org/10.1053/j.semperi.2015.12.005 https://www.uptodate.com/contents/neonatal-shock-management?search=neonatal%20shock&source=search_result&selectedTitle=1~28 &usage_type=default&display_rank=1",
     "how": "printed web address",
     "kind": "web",
     "title": "",
     "url": "https://www.uptodate.com/contents/neonatal-shock-management?search=neonatal%20shock&source=search_result&selectedTitle=1~28&usage_type=default&display_rank=1"
    },
    "9": {
+    "cite": "Tomar M. Neonatal Cardiac Emergencies: Evaluation and Management. J Intensive & Crit Care 2016, 2:2 https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation?search=neonatal%20shock&source=search_result&selectedTitle=2~28&u sage_type=default&display_rank=2 https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation?search=neonatal%20shock&source=search_result&selectedTitle=2~28&u sage_type=default&display_rank=2",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -714,12 +730,14 @@
     "url": "https://doi.org/10.1542/peds.2011-3552"
    },
    "10": {
+    "cite": "Van Rooyen E (compiler). Feeding preterm and low-birthweight newborns: a one-stop resource document for developing country-specific implementation guidelines, protocols, standard operating procedures and job aids (version 1.2). UNICEF & University of Pretoria, August 2023. Available from: https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10- 23.zp243054.pdf?VersionId=Z8dr23D74ku_kS1qNgjzifSLAXiob_WIC Breastfeeding Support. Steps and Signs of a Good Latch. https://wicbreastfeeding.fns.usda.gov/steps-and-signs-good-latch",
     "how": "printed web address",
     "kind": "web",
     "title": "",
     "url": "https://drupalwebprod-files.up.ac.za/Public/media/452/documents/inline/2809809/feeding-for-preterm-lbw-infants_technical-resource-doc_-v1.2-2023-10-23.zp243054.pdf"
    },
    "4": {
+    "cite": "Centers for Disease Control and Prevention. Breastfeeding [Internet]. Atlanta: CDC; [cited 2025 Oct 2]. Available from: https://www.cdc.gov/breastfeeding/index.htm La Leche League International. Breastfeeding resources [Internet]. [cited 2025 Oct 2]. Available from: https://www.llli.org/National Institute of Child Health and Human Development. Breastfeeding [Internet]. Bethesda: NICHD; [cited 2025 Oct 2]. Available from: https://www.nichd.nih.gov/health/topics/breastfeeding/conditioninfo/benefits",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -732,6 +750,7 @@
     "url": "https://doi.org/10.1016/j.jaci.2022.07.014"
    },
    "7": {
+    "cite": "Kent J, Prime D, Garbin C. Principles for Maintaining or Increasing Breast Milk Production. Journal of Obstetric, Gynecologic & Neonatal Nursing. 2012; 41:114–121. doi: 10.1111/j.1552-6909.2011.01313.x Łubiech K, Twarużek M. Lactobacillus Bacteria in Breast Milk. Nutrients. 2020;12(12):3783. doi: 10.3390/nu12123783",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Principles for Maintaining or Increasing Breast Milk Production",
@@ -748,6 +767,7 @@
  "4.3": {
   "4.3-57": {
    "1": {
+    "cite": "World Health Organization. Guidelines on optimal feeding of low birth-weight infants in low- and middle-income countries. Geneva: World Health Organization; 2011. Available from: https://iris.who.int/server/api/core/bitstreams/a286978d-f8d8-457b-b3d8-b356edbf669e/content La Leche League International. Manual Expression of Breast Milk Marmet Technique; 2003. Available from: https://lllrochester.weebly.com/uploads/7/9/5/4/795404/marmet_technique_tearoff.pd f",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -760,6 +780,7 @@
     "url": "https://apps.who.int/iris/rest/bitstreams/1380862/retrieve"
    },
    "4": {
+    "cite": "Healthdirect. Expressing and storing breastmilk. Available from: https://www.healthdirect.gov.au/expressing-and-storing-breast-milk Pregnancy birth & baby. How to hand express breast milk. Available from: https://www.pregnancybirthbaby.org.au/how-to-hand-express-breast-milk",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -770,6 +791,7 @@
  "4.4": {
   "4.4-110": {
    "1": {
+    "cite": "Astuti DD, Rustina Y, Wanda D. Oral feeding skills in premature infants: A concept analysis. Belitung Nursing Journal. 2022;8(4):280–286. doi: 10.33546/bnj.2107 de Havilland A, Hariharan G. Is enteral feeding safe during therapeutic hypothermia in neonates with hypoxic-ischaemic encephalopathy? Acta Paediatrica. 2022;111:194– 195. doi: 10.1111/apa.16060",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Oral feeding skills in premature infants: A concept analysis",
@@ -996,6 +1018,7 @@
     "url": "https://ashfordstpeters.net"
    },
    "4": {
+    "cite": "Subhedar N. Identification and Management of Neonatal Hypoglycaemia in Term and Late-Preterm (>34 Weeks) Infants. North West Neonatal Operational Delivery Network; 2024. Available from: https://www.neonatalnetwork.co.uk Oral Dextrose Gel for the Treatment of Hypoglycaemia in Newborn Infants. Edwards T, Liu G, Battin M, et al. The Cochrane Database of Systematic Reviews. 2022;3:CD011027. doi:10.1002/14651858.CD011027.pub3.",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Oral dextrose gel for the treatment of hypoglycaemia in newborn infants",
@@ -1046,6 +1069,7 @@
     "url": "https://bmjmedicine.bmj.com/content/3/1/e000544"
    },
    "3": {
+    "cite": "NHS Greater Glasgow and Clyde. Hypoglycaemia: Term Infants (948). GGC Paediatric Guidelines. 2023. Available from: https://clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/neonatology/hypoglycaemia-term-infants-948/Thompson-Branch A, Havranek T. Neonatal hypoglycemia. Pediatr Rev. 2017;38(4):147–57. Available from: https://publications.aap.org/pediatricsinreview/article/38/4/147/35039/Neonatal- Hypoglycemia",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -1056,12 +1080,14 @@
  "5.4": {
   "5.4-42": {
    "4": {
+    "cite": "Ghanim RF, Omar MS, Khan A. Managing transient neonatal hyperglycemia in an extreme premature baby with subcutaneous insulin Degludec: a case report. BMJ Paediatrics Open. 2024;8(Suppl 4):A23.2. Available from: BMJ Paediatrics Case Report Thames Valley & Wessex Neonatal Network. Insulin Infusion Guideline. University Hospital Southampton NHS Foundation Trust; 2025. Available from: TVW Insulin Guideline Medusa Injectable Medicines Guide. Soluble Insulin for Neonatal Use. Royal College of Paediatrics and Child Health; 2025. Available from: Medusa Guide",
     "how": "crossref search",
     "kind": "doi",
     "title": "62 Managing transient neonatal hyperglycemia in an extreme premature baby with subcutaneous insulin Degludec: a case report",
     "url": "https://doi.org/10.1136/bmjpo-2024-asped.62"
    },
    "7": {
+    "cite": "NICE. Diabetes in Pregnancy: Management from Preconception to the Postnatal Period. NICE guideline [NG3]. London: National Institute for Health and Care Excellence; 2025. Available from: NICE NG3 Guideline Frontiers in Pediatrics. Hyperglycaemia in the Newborn Infant: Physiology Versus Pathology. 2021. Available from: Frontiers Review Article Ashford and St. Peter’s Hospitals NHS Foundation Trust. Neonatal Hyperglycemia Guideline [Internet]. Surrey: ASPH Neonatal Unit; 2025 Feb [cited 2025 Aug 28]. Available from: https://ashfordstpeters.net/Guidelines_Neonatal/Hyperglycaemia-Feb- 2025.pdf",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -1122,6 +1148,7 @@
  "5.8": {
   "5.8-27": {
    "5": {
+    "cite": "Stat Pearls – Nonimmune Hydrops Fetalis. R. Vanaparthy, E. S. Vadakekut, Heba Mahdy. Updated August 11, 2024. Summarizes definitions, types, etiology, diagnostic workup, management, prognosis. NCBI Hydrops Fetalis: Incidence, Etiologies and Outcomes (2023). T. Younge et al. RRN. A recent review of many cases, focuses on non-immune hydrops, proportions of different etiologies, outcomes. Dove Medical Press SMFM Clinical Guideline #7: Nonimmune Hydrops Fetalis. Norton ME, Chauhan SP, Dashe JS. American Journal of Obstetrics & Gynecology, 2015. Provides evidence-based guideline on evaluation & management. AJOG Nonimmune Hydrops Fetalis | NeoReviews. Review article summarizing pathophysiology, diagnosis, antenatal and postnatal management. Pediatrics A Systematic Review of Monogenic Etiologies of Nonimmune Hydrops Fetalis. Quinn AM, Valcarcel BN, Makhamreh MM, Al-Kouatly HB, Berger SI. Genetics in Medicine, 2021. Explores genetic causes, which are increasingly recognized. ScienceDirect Etiology and Outcome of Nonimmune Hydrops Fetalis in Southern China: report of 1004 cases. D. Meng et al., Scientific Reports, 2019. Large case series useful for epidemiologic data and outcomes. Nature",
     "how": "crossref search",
     "kind": "doi",
     "title": "Hydrops fetalis: Incidence, Etiologies, Management Strategies, and Outcomes",
@@ -1160,6 +1187,7 @@
  "6.1": {
   "6.1-19": {
    "1": {
+    "cite": "New HV, Berryman J, Bolton-Maggs PH, Cantwell C, Chalmers EA, Davies T, Gottstein R, Kelleher A, Kumar S, Morley SL, Stanworth SJ; British Committee for Standards in Haematology. Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol. 2016 Dec;175(5):784-828. doi: 10.1111/bjh.14233. Epub 2016 Nov 11. PMID: 27861734.ces: Bailly N, Brat R, Favrais G. The role of erythropoietin to prevent red blood cell transfusion in a 2018-2020 two-center cohort of preterm infants. Blood Transfus. 2024 Jul 1;22(4):303-311. doi: 10.2450/BloodTransfus.641. PMID: 38315537; PMCID: PMC11251825.",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Guidelines on transfusion for fetuses, neonates and older children",
@@ -1176,6 +1204,7 @@
  "6.11": {
   "6.11-33": {
    "9": {
+    "cite": "Subgaleal hemorrhage — reviews & management guidance\\\\ (NeoReviews / Pediatrics review and regional neonatal transport guideline summaries). ([AAP Publications Routine Neuroimaging of the Preterm Brain / cranial ultrasound screening guidance\\\\ — AAP policy / review on cranial ultrasound timing and IVH screening. ([AAP Publications][2]) https://pmc.ncbi.nlm.nih.gov/articles/PMC8424792/?utm_source=chatgpt.com \"Vitamin K prophylaxis in newborns - PMC\" https://publications.aap.org/pediatrics/article/146/5/e2020029082/75330/Routine- Neuroimaging-of-the-Preterm-Brain?utm_source=chatgpt.com \"Routine Neuroimaging of the Preterm Brain | Pediatrics\" https://pmc.ncbi.nlm.nih.gov/articles/PMC8415803/?utm_source=chatgpt.com \"Diagnostic Scores and Treatment Options for Acute ...\" https://publications.aap.org/pediatrics/article/149/3/e2021056036/184866/Vitamin-K-and-the-Newborn-Infant?utm_source=chatgpt.com \"Vitamin K and the Newborn Infant | Pediatrics\" https://publications.aap.org/neoreviews/article/19/8/e490/91960/Fluctuant-Mass-on-an-Infant-s-Scalp?utm_source=chatgpt.com \"Fluctuant Mass on an Infant's Scalp | NeoReviews",
     "how": "printed PMC number",
     "kind": "pmc",
     "title": "",
@@ -1202,6 +1231,7 @@
  "6.3": {
   "6.3-17": {
    "0.0": {
+    "cite": "Green, L., Bolton-Maggs, P., Beattie, C., Cardigan, R., Kallis, Y., Stanworth, S.J., Thachil, J. and Zahra, S. (2018), British Society of Haematology Guidelines on the spectrum of fresh frozen plasma and cryoprecipitate products: their handling and use in various patient groups in the absence of major bleeding. Br J Haematol, 181: 54- https://doi.org/10.1111/bjh.15167",
     "how": "printed DOI",
     "kind": "doi",
     "title": "British Society of Haematology Guidelines on the spectrum of fresh frozen plasma and cryoprecipitate products: their handling and use in various patient groups in the absence of major bleeding",
@@ -1280,6 +1310,7 @@
   },
   "6.7-27": {
    "": {
+    "cite": "Scully M, Hunt BJ, Benjamin S, Liesner R, Rose P, Peyvandi F, Cheung B, Machin SJ; British Committee for Standards in Haematology. Guidelines on the diagnosis and management of thrombotic thrombocytopenic purpura and other thrombotic microangiopathies. Br J Haematol. 2012; 158:323",
     "how": "crossref search",
     "kind": "doi",
     "title": "Guidelines on the diagnosis and management of thrombotic thrombocytopenic purpura and other thrombotic microangiopathies",
@@ -1360,12 +1391,14 @@
     "url": "https://doi.org/10.1542/neo.18-1-e52"
    },
    "2": {
+    "cite": "Abend NS, Jensen FE, Inder TE, Volpe JJ. Chapter 12: Neonatal Seizures. In: Volple JJ (and six others), editors. Volpe’s Neurology of the Newborn. Sixth ed. Philadelphia, PA; Elsevier; 2018. p. 275-318.",
     "how": "crossref search",
     "kind": "doi",
     "title": "Neonatal Seizures",
     "url": "https://doi.org/10.1016/b978-0-323-42876-7.00012-0"
    },
    "8": {
+    "cite": "Pressler RM. Neonatal seizures. Available at: https://www.epilepsysociety.org.uk/sites/default/files/attachments/Chapter06Pressler2015.pdf.",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -1382,6 +1415,7 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5526063/"
    },
    "3": {
+    "cite": "Nelson et al. Newborn Individual Development Care and Assessment Program - NIDCAP 2019. https://cdr.lib.unc.edu/downloads/kp78gm46j&ved=2ahUKEwiwluCDgLv_AhVsRK QEHZKxB5QQFnoECCcQAQ&usg=AOvVaw2o8d3aHdWGT5Z7oAlITK1V Well Newborn Guidance | Alberta Health Services - 2022 https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-mncy-well-newborn-guidance.pdf&ved=2ahUKEwjGrfOxgLv_AhUgQaQEHcEQAXkQFnoECA0QAQ& usg=AOvVaw15zVVAJ8ewmwJEWcNTx6zP",
     "how": "printed web address",
     "kind": "web",
     "title": "",
@@ -1516,6 +1550,7 @@
     "url": "https://doi.org/10.1016/j.paed.2019.03.004"
    },
    "9": {
+    "cite": "Keely Hammond, Justin Chen, Karen Doucette, Stephanie Smith, Dima Kabbani, Cecilia Lau, Serena Bains, Jackson J Stewart, Karen G Fong, 117. How Does Antimicrobial Stewardship Provider Role Affect Prospective Audit and Feedback Acceptance by the Attending Physician? Open Forum Infectious Diseases, Volume 8, Issue Supplement_1, November 2021, Pages S172–S173, Suh, Y.; Ah, Y.-M.; Chun, H.-J.; Lee, S.-M.; Kim, H.-s.; Gu, H.-J.; Kim, A.-J.; Chung, J.-E.; Cho, Y.; Lee, Y.-H.; et al. Potential Impact of the Involvement of Clinical Pharmacists in Antimicrobial Stewardship Programs on the Incidence of Antimicrobial- Related Adverse Events in Hospitalized Patients: A Multicenter Retrospective Study. Antibiotics 2021, 10, 853. https://doi.org/10.3390/antibiotics10070853",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Potential Impact of the Involvement of Clinical Pharmacists in Antimicrobial Stewardship Programs on the Incidence of Antimicrobial-Related Adverse Events in Hospitalized Patients: A Multicenter Retrospective Study",
