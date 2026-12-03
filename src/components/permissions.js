@@ -124,8 +124,9 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
     });
 
     // Module switches (Admin > permissions > Modules): open if any role opens it.
-    const moduleAccess = mergeModuleAccess(rolePermsList);
+    const { moduleAccess, moduleEditAccess } = mergeModuleAccess(rolePermsList);
     if (Object.keys(moduleAccess).length > 0) mergedPerms.moduleAccess = moduleAccess;
+    if (Object.keys(moduleEditAccess).length > 0) mergedPerms.moduleEditAccess = moduleEditAccess;
 
     return applyDerivedPermissions(mergedPerms);
 };

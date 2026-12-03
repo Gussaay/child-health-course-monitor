@@ -38,7 +38,7 @@ import {
     ROLES,
     PERMISSION_DESCRIPTIONS
 } from './permissions';
-import { MODULES, moduleAllowed, moduleChoice, setModuleAccess } from './moduleRegistry.js';
+import { MODULES, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDefault, setModuleAccess, setModuleEdit, setModuleExtra } from './moduleRegistry.js';
 import { confirmDialog } from './dialogs';
 import { useRememberedState } from '../utils/rememberedState';
 import { useTranslation } from 'react-i18next';
@@ -93,34 +93,73 @@ const AdminTabs = ({ activeTab, setActiveTab, currentUserRoles = [] }) => {
     );
 };
 
-// One switch per module in components/moduleRegistry.js, so a new module shows
-// up here without editing this page. "Default" means no administrator has
-// decided for it yet and it follows the module's built-in rule.
+// One row per module in components/moduleRegistry.js, so a new module shows up
+// here without editing this page: View, Edit, and any further permissions the
+// module has (Add Course, ...). "Default" means no administrator has decided
+// for it yet and it follows the module's built-in rule.
+// onModuleChange(kind, view, allowed, key): kind is 'view', 'edit' or 'extra'.
 const ModuleAccessSection = ({ currentPermissions, onModuleChange, disabled }) => {
     const { t } = useTranslation();
+    const perms = currentPermissions || {};
+    const yesNo = (on) => (
+        <span className={`ms-2 font-bold text-sm ${on ? 'text-green-700' : 'text-gray-600'}`}>
+            {on ? t('admin_pages.admin_dashboard.allowed', 'Allowed') : t('admin_pages.admin_dashboard.denied', 'Denied')}
+        </span>
+    );
+    const defaultTag = <span className="ms-2 text-[11px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">{t('admin_pages.admin_dashboard.module_default', 'Default')}</span>;
+    const cell = 'flex items-center min-w-[9rem]';
     return (
         <div>
             <div className="px-6 py-3 bg-gray-100 border-b border-gray-200 shadow-sm rounded-t-xl">
                 <h5 className="text-gray-800 font-black text-sm">{t('admin_pages.admin_dashboard.categories.modules', 'Modules')}</h5>
                 <p className="text-xs text-gray-500 mt-1">{t('admin_pages.admin_dashboard.modules_hint', 'Choose which modules appear on the main menu. New modules are added to this list automatically.')}</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-gray-100">
+            <div className="divide-y divide-gray-100">
                 {MODULES.map((m) => {
-                    const allowed = moduleAllowed(m, currentPermissions);
-                    const isDefault = moduleChoice(currentPermissions, m.view) === undefined;
+                    const canView = moduleAllowed(m, perms);
+                    const canEdit = moduleEditAllowed(m, perms);
                     return (
-                        <label key={m.view} className={`bg-white px-6 py-3 flex items-center justify-between gap-3 ${disabled ? 'cursor-default' : 'cursor-pointer hover:bg-sky-50/40'}`}>
-                            <span className="min-w-0">
-                                <span className="block font-bold text-gray-900">{t(m.labelKey, m.label)}</span>
-                                {isDefault && <span className="text-xs text-gray-500">{t('admin_pages.admin_dashboard.module_default', 'Default')}</span>}
-                            </span>
-                            <span className="flex items-center shrink-0">
-                                <Checkbox checked={allowed} onChange={(e) => onModuleChange(m.view, e.target.checked)} disabled={disabled} />
-                                <span className={`ms-2 font-bold text-sm ${allowed ? 'text-green-700' : 'text-gray-600'}`}>
-                                    {allowed ? t('admin_pages.admin_dashboard.allowed', 'Allowed') : t('admin_pages.admin_dashboard.denied', 'Denied')}
-                                </span>
-                            </span>
-                        </label>
+                        <div key={m.view} className="px-6 py-4 hover:bg-sky-50/40">
+                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div className="text-lg font-bold text-gray-900 min-w-0">{t(m.labelKey, m.label)}</div>
+                                <div className="flex flex-wrap gap-x-6 gap-y-2">
+                                    <label className={cell}>
+                                        <span className="text-xs font-bold text-gray-500 me-2 w-10">{t('admin_pages.admin_dashboard.module_view', 'View')}</span>
+                                        <Checkbox checked={canView} onChange={(e) => onModuleChange('view', m.view, e.target.checked)} disabled={disabled} />
+                                        {yesNo(canView)}
+                                        {moduleChoice(perms, m.view) === undefined && defaultTag}
+                                    </label>
+                                    <label className={cell}>
+                                        <span className="text-xs font-bold text-gray-500 me-2 w-10">{t('admin_pages.admin_dashboard.module_edit', 'Edit')}</span>
+                                        {m.viewOnly ? (
+                                            <span className="text-sm text-gray-400">{t('admin_pages.admin_dashboard.module_view_only', 'View only')}</span>
+                                        ) : (
+                                            <>
+                                                <Checkbox checked={canEdit} onChange={(e) => onModuleChange('edit', m.view, e.target.checked)} disabled={disabled} />
+                                                {yesNo(canEdit)}
+                                                {moduleEditIsDefault(m, perms) && defaultTag}
+                                            </>
+                                        )}
+                                    </label>
+                                </div>
+                            </div>
+                            {(m.extraKeys || []).length > 0 && (
+                                <div className="mt-2 ps-4 border-s-2 border-gray-100 space-y-1">
+                                    {m.extraKeys.map((key) => (
+                                        <label key={key} className="flex items-center justify-between gap-3">
+                                            <span className="min-w-0">
+                                                <span className="block text-sm font-bold text-gray-700">{t(`admin_pages.admin_dashboard.perm_titles.${key}`, key.replace(/([A-Z])/g, ' $1').trim())}</span>
+                                                {PERMISSION_DESCRIPTIONS[key] && <span className="block text-xs text-gray-500">{t(`admin_pages.admin_dashboard.perm_desc.${key}`, PERMISSION_DESCRIPTIONS[key])}</span>}
+                                            </span>
+                                            <span className="flex items-center shrink-0">
+                                                <Checkbox checked={canView && !!perms[key]} onChange={(e) => onModuleChange('extra', m.view, e.target.checked, key)} disabled={disabled} />
+                                                {yesNo(canView && !!perms[key])}
+                                            </span>
+                                        </label>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                     );
                 })}
             </div>
@@ -128,14 +167,19 @@ const ModuleAccessSection = ({ currentPermissions, onModuleChange, disabled }) =
     );
 };
 
+// Applies a module switch change (see ModuleAccessSection) to a permissions map.
+const applyModuleSwitch = (perms, kind, view, allowed, key) => {
+    if (kind === 'edit') return setModuleEdit(perms, view, allowed);
+    if (kind === 'extra') return setModuleExtra(perms, view, key, allowed);
+    return setModuleAccess(perms, view, allowed);
+};
+
 const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermissionChange, onModuleChange, disabled }) => {
     const { t } = useTranslation();
+    // Each module's view, edit and other permissions are in the Modules section
+    // above; what is left here applies across modules.
     const PERMISSION_CATEGORIES = useMemo(() => [
-        { title: t('admin_pages.admin_dashboard.categories.course', 'A. Course Management'), keys: ['canAddCourse', 'canManageCourse', 'canManageCertificates'] },
-        { title: t('admin_pages.admin_dashboard.categories.facilities', 'B. Child Health Service Facility Management'), keys: ['canManageFacilities'] },
-        { title: t('admin_pages.admin_dashboard.categories.hr', 'C. Human Resource (HR) Management'), keys: ['canManageHumanResource'] },
-        { title: t('admin_pages.admin_dashboard.categories.mentorship', 'D. Skills Mentorship'), keys: ['canManageSkillsMentorship', 'canAddMentorshipVisit'] },
-        { title: t('admin_pages.admin_dashboard.categories.system', 'E. System / Advanced / Scope'), keys: ['canUseSuperUserAdvancedFeatures', 'canUseFederalManagerAdvancedFeatures', 'manageLocation', 'manageTimePeriod', 'canViewAdmin', 'canViewDashboard'] }
+        { title: t('admin_pages.admin_dashboard.categories.system', 'System / Advanced / Scope'), keys: ['canUseSuperUserAdvancedFeatures', 'canUseFederalManagerAdvancedFeatures', 'manageLocation', 'manageTimePeriod', 'canViewAdmin', 'canViewDashboard'] }
     ], [t]);
     
     const handlePermissionChangeInternal = (key, value) => {
@@ -783,12 +827,12 @@ export function AdminDashboard({ appRoles = [] }) {
         });
     };
 
-    const handleModuleChange = (role, view, allowed) => {
-        setRolesAndPermissions(prev => ({ ...prev, [role]: setModuleAccess(prev[role], view, allowed) }));
+    const handleModuleChange = (role, kind, view, allowed, key) => {
+        setRolesAndPermissions(prev => ({ ...prev, [role]: applyModuleSwitch(prev[role], kind, view, allowed, key) }));
     };
 
-    const handleIndividualModuleChange = (view, allowed) => {
-        setTempUserPermissions(prev => setModuleAccess(prev, view, allowed));
+    const handleIndividualModuleChange = (kind, view, allowed, key) => {
+        setTempUserPermissions(prev => applyModuleSwitch(prev, kind, view, allowed, key));
     };
 
     const handleIndividualPermissionChange = (userId, permission, value) => {
@@ -1696,7 +1740,7 @@ export function AdminDashboard({ appRoles = [] }) {
                                 currentPermissions={rolesAndPermissions[editingPermissionRole]} 
                                 allPermissions={ALL_PERMISSIONS} 
                                 onPermissionChange={handlePermissionChange} 
-                                onModuleChange={(view, allowed) => handleModuleChange(editingPermissionRole, view, allowed)}
+                                onModuleChange={(kind, view, allowed, key) => handleModuleChange(editingPermissionRole, kind, view, allowed, key)}
                                 disabled={!currentUserRoles.includes('super_user') || editingPermissionRole === 'super_user'} 
                             />
                         </div>

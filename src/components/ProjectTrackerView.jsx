@@ -72,6 +72,9 @@ function ShareLinkModal({ isOpen, onClose, title, link }) {
 
 export default function ProjectTrackerView({ permissions }) {
     const { t } = useTranslation();
+    // Edit switch for this module (Admin > permissions > Modules). Without it the
+    // tracker is read-only: no new projects or tasks, no edits or deletions.
+    const canEdit = permissions?.modulesEdit?.projects ?? true;
     const unitLabel = (key, fallback) => key ? t(`trackers.projects.units.${key}`, fallback) : fallback;
     const statusLabel = (status) => STATUS_KEYS[status] ? t(`trackers.projects.status.${STATUS_KEYS[status]}`, status) : status;
     const { 
@@ -274,6 +277,7 @@ export default function ProjectTrackerView({ permissions }) {
     }, [fetchProjects, fetchFederalCoordinators]);
 
     const handleCreateProject = async (e) => {
+        if (!canEdit) return;
         e.preventDefault();
         if (!newProjectTitle.trim() || !selectedUnit) return;
         
@@ -294,6 +298,7 @@ export default function ProjectTrackerView({ permissions }) {
     };
 
     const handleSaveSubtask = async (e) => {
+        if (!canEdit) { e?.preventDefault?.(); return; }
         e.preventDefault();
         const targetProjectId = activeProject?.id || currentSubtask?.projectId;
         if (!targetProjectId) return;
@@ -383,6 +388,7 @@ export default function ProjectTrackerView({ permissions }) {
     };
 
     const handleDeleteSubtask = async (subtaskId, projectId) => {
+        if (!canEdit) return;
         if (await confirmDialog(t('trackers.projects.confirm_delete_task', 'Delete this task?'))) {
             const targetProjectId = projectId || activeProject?.id;
             const targetProject = allActiveProjects.find(p => p.id === targetProjectId);
@@ -668,11 +674,13 @@ export default function ProjectTrackerView({ permissions }) {
                                                             <Button size="sm" variant="ghost" onClick={() => handleShareSpecificTask(task)} title={t('trackers.projects.share.task_link', 'Share this task link')}>
                                                                 <LinkIcon className="w-4 h-4 text-gray-500 hover:text-blue-600" />
                                                             </Button>
+                                                            {canEdit && (<>
                                                             <Button size="sm" variant="secondary" onClick={() => { 
                                                                 setCurrentSubtask(task); 
                                                                 setIsSubtaskModalOpen(true); 
                                                             }}>{t('trackers.projects.edit', 'Edit')}</Button>
                                                             <Button size="sm" variant="danger" onClick={() => handleDeleteSubtask(task.id, task.projectId)}>{t('trackers.projects.delete', 'Delete')}</Button>
+                                                            </>)}
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -707,13 +715,13 @@ export default function ProjectTrackerView({ permissions }) {
                                     <Select value={selectedProjectId} onChange={(e) => setSelectedProjectId(e.target.value)}>
                                         <option value="">{t('trackers.projects.choose_project', '-- Choose Project --')}</option>
                                         {projects.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-                                        <option value="NEW" className="font-bold text-sky-600">{t('trackers.projects.add_new_project', '+ Add New Project')}</option>
+                                        {canEdit && <option value="NEW" className="font-bold text-sky-600">{t('trackers.projects.add_new_project', '+ Add New Project')}</option>}
                                     </Select>
                                 </FormGroup>
                             )}
                         </div>
 
-                        {selectedProjectId === 'NEW' && (
+                        {canEdit && selectedProjectId === 'NEW' && (
                             <div className="bg-sky-50 p-4 rounded border border-sky-200 flex gap-4 items-end animate-in">
                                 <FormGroup label={t('trackers.projects.new_project_name', 'New Project Name')} className="flex-1">
                                     <Input value={newProjectTitle} onChange={(e) => setNewProjectTitle(e.target.value)} placeholder={t('trackers.projects.new_project_ph', 'e.g., Annual Federal Strategy Plan')} />
@@ -728,7 +736,7 @@ export default function ProjectTrackerView({ permissions }) {
                                     <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
                                         <FolderKanban className="text-sky-600 w-5 h-5"/> {t('trackers.projects.project_tasks', '{{title}} Tasks', { title: activeProject.title })}
                                     </h3>
-                                    <Button size="sm" onClick={() => {
+                                    {canEdit && <Button size="sm" onClick={() => {
                                         setCurrentSubtask({ 
                                             description: '', 
                                             responsible: '', 
@@ -741,7 +749,7 @@ export default function ProjectTrackerView({ permissions }) {
                                         setIsSubtaskModalOpen(true);
                                     }}>
                                         <Plus className="w-4 h-4 me-1" /> {t('trackers.projects.add_task', 'Add Task')}
-                                    </Button>
+                                    </Button>}
                                 </div>
                                 
                                 {activeProject.subtasks && activeProject.subtasks.length > 0 ? (
@@ -764,11 +772,13 @@ export default function ProjectTrackerView({ permissions }) {
                                                         <Button size="sm" variant="ghost" onClick={() => handleShareSpecificTask(task)} title={t('trackers.projects.share.task_link', 'Share this task link')}>
                                                             <LinkIcon className="w-4 h-4 text-gray-500 hover:text-blue-600" />
                                                         </Button>
+                                                        {canEdit && (<>
                                                         <Button size="sm" variant="secondary" onClick={() => { 
                                                             setCurrentSubtask({...task, projectId: activeProject.id}); 
                                                             setIsSubtaskModalOpen(true); 
                                                         }}>{t('trackers.projects.edit', 'Edit')}</Button>
                                                         <Button size="sm" variant="danger" onClick={() => handleDeleteSubtask(task.id, activeProject.id)}>{t('trackers.projects.delete', 'Delete')}</Button>
+                                                        </>)}
                                                     </div>
                                                 </td>
                                             </tr>

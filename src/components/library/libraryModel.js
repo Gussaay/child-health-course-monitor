@@ -133,9 +133,10 @@ export const bookMimeType = (item) => MIME_BY_EXTENSION[bookExtension(item)] || 
 export const isLibraryService = (key) => LIBRARY_SERVICES.some((s) => s.key === key);
 export const isLibraryCategory = (key) => LIBRARY_CATEGORIES.some((c) => c.key === key);
 
-// Federal managers and super users add, edit and remove library content.
+// Who adds, edits and removes library content: the Library's Edit switch
+// (Admin > permissions > Modules), else federal managers and super users.
 export function canManageLibrary(permissions) {
-    return !!permissions?.canUseFederalManagerAdvancedFeatures;
+    return !!(permissions?.modulesEdit?.library ?? permissions?.canUseFederalManagerAdvancedFeatures);
 }
 
 // A web address the library will store: http(s) only, so a typed

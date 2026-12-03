@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MODULES, applyModuleAccess, setModuleAccess, moduleAllowed, getModule } from '../src/components/moduleRegistry.js';
+import { MODULES, applyModuleAccess, setModuleAccess, setModuleEdit, setModuleExtra, moduleAllowed, moduleEditAllowed, getModule } from '../src/components/moduleRegistry.js';
 import { mergeRolePermissions, resolveProfilePermissions, ALL_PERMISSION_KEYS } from '../src/components/permissions.js';
 
 describe('module registry', () => {
@@ -11,6 +11,15 @@ describe('module registry', () => {
             else expect(typeof m.defaultAccess, m.view).toBe('function');
         }
         expect(views).not.toContain('admin');
+    });
+
+    it('gives every module an Edit rule unless it is view-only', () => {
+        for (const m of MODULES) {
+            if (m.viewOnly) continue;
+            if (m.editKey) expect(ALL_PERMISSION_KEYS, m.view).toContain(m.editKey);
+            else expect(typeof m.editDefault, m.view).toBe('function');
+            (m.extraKeys || []).forEach((k) => expect(ALL_PERMISSION_KEYS, `${m.view}.${k}`).toContain(k));
+        }
     });
 
     it('follows the old rules while no administrator has decided', () => {
@@ -65,5 +74,60 @@ describe('module switches across roles', () => {
         expect(p.modules.courses).toBe(false);
         expect(p.modules.childHealthServices).toBe(false);
         expect(p.modules.imciForm).toBe(true);
+    });
+});
+
+describe('module Edit switches', () => {
+    it('keeps today’s edit rights while nobody has decided', () => {
+        const fed = applyModuleAccess({ canUseFederalManagerAdvancedFeatures: true, canViewCourse: true, canManageCourse: true });
+        expect(fed.modulesEdit.projects).toBe(true);
+        expect(fed.modulesEdit.library).toBe(true);
+        expect(fed.modulesEdit.courses).toBe(true);
+        const plain = applyModuleAccess({ canViewCourse: true });
+        expect(plain.modulesEdit.courses).toBe(false);
+        expect(plain.modulesEdit.library).toBe(false);
+        expect(plain.modulesEdit.dashboard).toBe(false);
+    });
+
+    it('writes the module’s own manage permission', () => {
+        const p = setModuleEdit({}, 'childHealthServices', true);
+        expect(p.canManageFacilities).toBe(true);
+        expect(p.canViewFacilities).toBe(true);
+        expect(applyModuleAccess(p).modulesEdit.childHealthServices).toBe(true);
+    });
+
+    it('stores a choice for modules that had no edit permission', () => {
+        const p = setModuleEdit({ canUseFederalManagerAdvancedFeatures: true }, 'projects', false);
+        const out = applyModuleAccess(p);
+        expect(out.modules.projects).toBe(true);
+        expect(out.modulesEdit.projects).toBe(false);
+    });
+
+    it('turns Edit and the extra permissions off with View', () => {
+        let p = setModuleEdit({}, 'courses', true);
+        p = setModuleExtra(p, 'courses', 'canAddCourse', true);
+        p = setModuleAccess(p, 'courses', false);
+        const out = applyModuleAccess(p);
+        expect(out.canManageCourse).toBe(false);
+        expect(out.canAddCourse).toBe(false);
+        expect(out.modulesEdit.courses).toBe(false);
+    });
+
+    it('turns View on with Edit or an extra permission', () => {
+        expect(moduleAllowed(getModule('skillsMentorship'), setModuleExtra({}, 'skillsMentorship', 'canAddMentorshipVisit', true))).toBe(true);
+        expect(moduleAllowed(getModule('projects'), setModuleEdit({}, 'projects', true))).toBe(true);
+    });
+
+    it('never gives Edit on a view-only module', () => {
+        expect(moduleEditAllowed(getModule('dashboard'), setModuleEdit({}, 'dashboard', true))).toBe(false);
+    });
+
+    it('lets edit follow any of the person’s roles', () => {
+        const blueprint = {
+            federal_coordinator: { moduleAccess: { projects: true }, moduleEditAccess: { projects: false } },
+            facilitator: { moduleAccess: { projects: true }, moduleEditAccess: { projects: true } },
+        };
+        const merged = applyModuleAccess(mergeRolePermissions(['federal_coordinator', 'facilitator'], blueprint));
+        expect(merged.modulesEdit.projects).toBe(true);
     });
 });

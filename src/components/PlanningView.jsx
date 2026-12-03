@@ -467,6 +467,9 @@ const SelectWithOther = ({ options, value, onChange, placeholder, otherLabel = '
 
 export default function PlanningView({ permissions = {} }) {
     const { t } = useTranslation();
+    // Edit switch for this module (Admin > permissions > Modules). Without it the
+    // plans are read-only: no create, edit, tracking entry, share-to-fill or delete.
+    const canEdit = permissions?.modulesEdit?.planning ?? true;
     const { 
         masterPlans: rawPlans, fetchMasterPlans, 
         operationalPlans: rawOpPlans, fetchOperationalPlans, 
@@ -961,6 +964,7 @@ export default function PlanningView({ permissions = {} }) {
 
     const handleSaveMasterPlan = async (e) => {
         if (e) e.preventDefault();
+        if (!canEdit) return;
         await upsertMasterPlan(currentPlan);
         fetchMasterPlans(true);
         setIsEditingMatrix(false);
@@ -970,6 +974,7 @@ export default function PlanningView({ permissions = {} }) {
 
     const handleSaveOpPlan = async (e) => {
         if (e) e.preventDefault();
+        if (!canEdit) return;
         let name = currentOpPlan.planType === PLAN_TYPES.QUARTERLY ? currentOpPlan.periodQuarter : 
                    currentOpPlan.planType === PLAN_TYPES.MONTHLY ? currentOpPlan.periodMonth : 
                    `${currentOpPlan.periodWeek} - ${currentOpPlan.periodMonth}`;
@@ -982,6 +987,7 @@ export default function PlanningView({ permissions = {} }) {
 
     const handleSaveTracking = async (e) => {
         if (e) e.preventDefault();
+        if (!canEdit) return;
         await upsertOperationalPlan(currentOpPlan);
         fetchOperationalPlans(true);
         setIsEditingTracking(false);
@@ -2109,9 +2115,9 @@ export default function PlanningView({ permissions = {} }) {
                             <Button onClick={exportAllMasterPlansExcel} variant="secondary" className="w-full sm:w-auto justify-center">
                                 <Download size={18} className="ms-2"/> تصدير كل الخطط (Excel)
                             </Button>
-                            <Button onClick={openCreateMasterPlan} className="w-full sm:w-auto justify-center">
+                            {canEdit && <Button onClick={openCreateMasterPlan} className="w-full sm:w-auto justify-center">
                                 <Plus size={18} className="ms-2"/> إضافة خطة نتيجة
-                            </Button>
+                            </Button>}
                         </div>
                     </div>
 
@@ -2132,9 +2138,9 @@ export default function PlanningView({ permissions = {} }) {
                                             <span className="font-bold text-base sm:text-lg text-gray-800">{plan.expectedOutcome}</span>
                                         </div>
                                         <div className="flex items-center gap-2 sm:gap-3 shrink-0 self-end sm:self-auto w-full sm:w-auto justify-end">
-                                            <Button size="sm" variant="secondary" title="مشاركة رابط الخطة للتعبئة" onClick={(e) => { e.stopPropagation(); sharePlan(plan); }}><Share2 size={14}/></Button>
-                                            <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); setCurrentPlan(plan); setIsEditingMatrix(true); }}><Edit size={14}/></Button>
-                                            <Button size="sm" variant="danger" onClick={async (e) => { e.stopPropagation(); if(await confirmDialog("حذف؟")) deleteMasterPlan(plan.id).then(()=>fetchMasterPlans(true)); }}><Trash2 size={14}/></Button>
+                                            {canEdit && <Button size="sm" variant="secondary" title="مشاركة رابط الخطة للتعبئة" onClick={(e) => { e.stopPropagation(); sharePlan(plan); }}><Share2 size={14}/></Button>}
+                                            {canEdit && <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); setCurrentPlan(plan); setIsEditingMatrix(true); }}><Edit size={14}/></Button>}
+                                            {canEdit && <Button size="sm" variant="danger" onClick={async (e) => { e.stopPropagation(); if(await confirmDialog("حذف؟")) deleteMasterPlan(plan.id).then(()=>fetchMasterPlans(true)); }}><Trash2 size={14}/></Button>}
                                             {expandedPlanId === plan.id ? <ChevronUp size={20} className="text-gray-500"/> : <ChevronDown size={20} className="text-gray-500"/>}
                                         </div>
                                     </div>
@@ -2231,9 +2237,9 @@ export default function PlanningView({ permissions = {} }) {
                             <Button onClick={exportAllOpPlansExcel} variant="secondary" className="w-full sm:w-auto justify-center">
                                 <Download size={18} className="ms-2"/> تصدير كل الخطط (Excel)
                             </Button>
-                            <Button onClick={() => openCreateOpPlan(PLAN_TYPES[activeTab.toUpperCase()])} className="w-full sm:w-auto justify-center">
+                            {canEdit && <Button onClick={() => openCreateOpPlan(PLAN_TYPES[activeTab.toUpperCase()])} className="w-full sm:w-auto justify-center">
                                 <Plus size={18} className="ms-2"/> {`إنشاء خطة ${activeTab === 'quarterly' ? 'ربعية' : activeTab === 'monthly' ? 'شهرية' : 'أسبوعية'}`}
-                            </Button>
+                            </Button>}
                         </div>
                     </div>
 
@@ -2252,13 +2258,13 @@ export default function PlanningView({ permissions = {} }) {
                                     </div>
                                     <div className="flex gap-2 shrink-0 self-end sm:self-auto w-full sm:w-auto justify-end">
                                         {/* INTEGRATED TRACKING BUTTON FOR MONTHLY/WEEKLY PLANS */}
-                                        {(op.planType === PLAN_TYPES.MONTHLY || op.planType === PLAN_TYPES.WEEKLY) && (
+                                        {canEdit && (op.planType === PLAN_TYPES.MONTHLY || op.planType === PLAN_TYPES.WEEKLY) && (
                                             <Button variant="success" size="sm" onClick={() => { setCurrentOpPlan(op); setIsEditingTracking(true); }}>
                                                 <CheckCircle2 size={16} className="ms-1"/> إدخال التنفيذ
                                             </Button>
                                         )}
-                                        <Button variant="secondary" size="sm" onClick={() => handleEditOpPlan(op)}><Edit size={16}/></Button>
-                                        <Button variant="danger" size="sm" onClick={async () => { if(await confirmDialog("حذف؟")) deleteOperationalPlan(op.id).then(()=>fetchOperationalPlans(true)); }}><Trash2 size={16}/></Button>
+                                        {canEdit && <Button variant="secondary" size="sm" onClick={() => handleEditOpPlan(op)}><Edit size={16}/></Button>}
+                                        {canEdit && <Button variant="danger" size="sm" onClick={async () => { if(await confirmDialog("حذف؟")) deleteOperationalPlan(op.id).then(()=>fetchOperationalPlans(true)); }}><Trash2 size={16}/></Button>}
                                     </div>
                                 </CardBody>
                             </Card>

@@ -11,6 +11,13 @@
 //               for this module. Switching the module keeps it in step.
 // defaultAccess who sees the module while no administrator has decided for it
 //               (the behaviour before module switches existed).
+// editKey       the stored permission that already decides who may change things
+//               in the module (canManageCourse etc.). The Edit switch writes it.
+// editDefault   for a module with no such permission: who may edit while no
+//               administrator has decided (its behaviour before the switch).
+// viewOnly      nothing in the module can be changed, so it has no Edit switch.
+// extraKeys     further permissions the module already had (Add Course, ...),
+//               shown under it on the admin page.
 //
 // Admin is deliberately not here: it stays tied to canViewAdmin, so nobody can
 // switch themselves, or everyone, out of the page that manages permissions.
@@ -18,25 +25,25 @@
 const always = () => true;
 
 export const MODULES = [
-    { view: 'dashboard', labelKey: 'landing.modules.dashboard', label: 'Dashboard', taglineKey: 'dashboard', tagline: 'Key indicators at a glance', group: 'services', defaultAccess: always },
-    { view: 'mentorshipDashboard', labelKey: 'landing.modules.mentorship_dashboard', label: 'Mentorship Dashboard', taglineKey: 'mentorship_dashboard', tagline: 'Mentorship results at a glance', group: 'services', defaultAccess: always },
-    { view: 'courses', labelKey: 'landing.modules.courses', label: 'Courses', taglineKey: 'courses', tagline: 'Courses, participants and reports', group: 'training', viewKey: 'canViewCourse' },
-    { view: 'humanResources', labelKey: 'landing.modules.human_resources', label: 'Human Resources', taglineKey: 'human_resources', tagline: 'Facilitators, teams and partners', group: 'training', viewKey: 'canViewHumanResource' },
-    { view: 'childHealthServices', labelKey: 'landing.modules.facilities', label: 'Child Health Services', taglineKey: 'facilities', tagline: 'Facilities and service coverage', group: 'services', viewKey: 'canViewFacilities' },
-    { view: 'skillsMentorship', labelKey: 'landing.modules.mentorship', label: 'Skills Mentorship', taglineKey: 'mentorship', tagline: 'Mentorship visits and skills', group: 'services', viewKey: 'canViewSkillsMentorship' },
-    { view: 'imciForm', labelKey: 'landing.modules.imci', label: 'Protocols and Guidelines', taglineKey: 'imci', tagline: 'Interactive protocols, decision support and forms', group: 'training', defaultAccess: (p) => !!p.canViewCourse },
-    { view: 'library', labelKey: 'landing.modules.library', label: 'Child Health Library', taglineKey: 'library', tagline: 'Training, guidelines, protocols and SOPs', group: 'training', defaultAccess: always },
-    { view: 'onlineCourses', labelKey: 'landing.modules.online_courses', label: 'Online Courses', taglineKey: 'online_courses', tagline: 'Learn and practise online', group: 'training', viewKey: 'canViewOnlineCourses' },
-    { view: 'supervision', labelKey: 'landing.modules.supervision', label: 'Supervision', taglineKey: 'supervision', tagline: 'Supervision checklists', group: 'services', viewKey: 'canViewSupervision' },
-    { view: 'survey', labelKey: 'landing.modules.survey', label: 'Surveys', taglineKey: 'survey', tagline: 'Field surveys and mapping', group: 'services', defaultAccess: (p) => !!p.canViewSupervision },
-    { view: 'supplyManagement', labelKey: 'landing.modules.supply', label: 'Supply Management', taglineKey: 'supply', tagline: 'Stock and distribution', group: 'services', viewKey: 'canViewSupplyChain' },
-    { view: 'projects', labelKey: 'landing.modules.projects', label: 'Project Tracker', taglineKey: 'projects', tagline: 'Track project tasks', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures },
-    { view: 'meetings', labelKey: 'landing.modules.meetings', label: 'Meeting Tracker', taglineKey: 'meetings', tagline: 'Meetings and attendance', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures },
-    { view: 'planning', labelKey: 'landing.modules.planning', label: 'Master Plan', taglineKey: 'planning', tagline: 'The annual master plan', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures },
-    { view: 'localityPlan', labelKey: 'landing.modules.locality_plan', label: 'Bottom-up Planning', taglineKey: 'locality_plan', tagline: 'Plans from the localities', group: 'planning', viewKey: 'canViewLocalityPlan' },
+    { view: 'dashboard', labelKey: 'landing.modules.dashboard', label: 'Dashboard', taglineKey: 'dashboard', tagline: 'Key indicators at a glance', group: 'services', defaultAccess: always, viewOnly: true },
+    { view: 'mentorshipDashboard', labelKey: 'landing.modules.mentorship_dashboard', label: 'Mentorship Dashboard', taglineKey: 'mentorship_dashboard', tagline: 'Mentorship results at a glance', group: 'services', defaultAccess: always, viewOnly: true },
+    { view: 'courses', labelKey: 'landing.modules.courses', label: 'Courses', taglineKey: 'courses', tagline: 'Courses, participants and reports', group: 'training', viewKey: 'canViewCourse', editKey: 'canManageCourse', extraKeys: ['canAddCourse', 'canManageCertificates'] },
+    { view: 'humanResources', labelKey: 'landing.modules.human_resources', label: 'Human Resources', taglineKey: 'human_resources', tagline: 'Facilitators, teams and partners', group: 'training', viewKey: 'canViewHumanResource', editKey: 'canManageHumanResource' },
+    { view: 'childHealthServices', labelKey: 'landing.modules.facilities', label: 'Child Health Services', taglineKey: 'facilities', tagline: 'Facilities and service coverage', group: 'services', viewKey: 'canViewFacilities', editKey: 'canManageFacilities' },
+    { view: 'skillsMentorship', labelKey: 'landing.modules.mentorship', label: 'Skills Mentorship', taglineKey: 'mentorship', tagline: 'Mentorship visits and skills', group: 'services', viewKey: 'canViewSkillsMentorship', editKey: 'canManageSkillsMentorship', extraKeys: ['canAddMentorshipVisit'] },
+    { view: 'imciForm', labelKey: 'landing.modules.imci', label: 'Protocols and Guidelines', taglineKey: 'imci', tagline: 'Interactive protocols, decision support and forms', group: 'training', defaultAccess: (p) => !!p.canViewCourse, editKey: 'canManageProtocols' },
+    { view: 'library', labelKey: 'landing.modules.library', label: 'Child Health Library', taglineKey: 'library', tagline: 'Training, guidelines, protocols and SOPs', group: 'training', defaultAccess: always, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures },
+    { view: 'onlineCourses', labelKey: 'landing.modules.online_courses', label: 'Online Courses', taglineKey: 'online_courses', tagline: 'Learn and practise online', group: 'training', viewKey: 'canViewOnlineCourses', editKey: 'canManageOnlineCourses' },
+    { view: 'supervision', labelKey: 'landing.modules.supervision', label: 'Supervision', taglineKey: 'supervision', tagline: 'Supervision checklists', group: 'services', viewKey: 'canViewSupervision', editKey: 'canManageSupervision' },
+    { view: 'survey', labelKey: 'landing.modules.survey', label: 'Surveys', taglineKey: 'survey', tagline: 'Field surveys and mapping', group: 'services', defaultAccess: (p) => !!p.canViewSupervision, editDefault: (p) => !!(p.canManageSupervision ?? p.canUseFederalManagerAdvancedFeatures) },
+    { view: 'supplyManagement', labelKey: 'landing.modules.supply', label: 'Supply Management', taglineKey: 'supply', tagline: 'Stock and distribution', group: 'services', viewKey: 'canViewSupplyChain', editKey: 'canManageSupplyChain' },
+    { view: 'projects', labelKey: 'landing.modules.projects', label: 'Project Tracker', taglineKey: 'projects', tagline: 'Track project tasks', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures },
+    { view: 'meetings', labelKey: 'landing.modules.meetings', label: 'Meeting Tracker', taglineKey: 'meetings', tagline: 'Meetings and attendance', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures },
+    { view: 'planning', labelKey: 'landing.modules.planning', label: 'Master Plan', taglineKey: 'planning', tagline: 'The annual master plan', group: 'planning', defaultAccess: (p) => !!p.canUseFederalManagerAdvancedFeatures, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures, extraKeys: ['canManagePopulation'] },
+    { view: 'localityPlan', labelKey: 'landing.modules.locality_plan', label: 'Bottom-up Planning', taglineKey: 'locality_plan', tagline: 'Plans from the localities', group: 'planning', viewKey: 'canViewLocalityPlan', editKey: 'canEditLocalityPlan' },
     // Shown only on the native app (App.jsx adds that condition).
-    { view: 'downloads', labelKey: 'landing.modules.downloads', label: 'App Files & Downloads', taglineKey: 'downloads', tagline: 'Files saved on this device', group: 'general', defaultAccess: always },
-    { view: 'about', labelKey: 'landing.modules.about', label: 'About Team', taglineKey: 'about', tagline: 'The programme team', group: 'general', defaultAccess: always },
+    { view: 'downloads', labelKey: 'landing.modules.downloads', label: 'App Files & Downloads', taglineKey: 'downloads', tagline: 'Files saved on this device', group: 'general', defaultAccess: always, viewOnly: true },
+    { view: 'about', labelKey: 'landing.modules.about', label: 'About Team', taglineKey: 'about', tagline: 'The programme team', group: 'general', defaultAccess: always, editDefault: (p) => !!p.canUseSuperUserAdvancedFeatures },
 ];
 
 export const MODULE_VIEWS = MODULES.map((m) => m.view);
@@ -64,36 +71,96 @@ export const moduleAllowed = (module, perms) => {
     return chosen === undefined ? moduleDefault(module, perms) : chosen;
 };
 
-// Returns a NEW object with `modules` ({ view: boolean } for every module) and
-// each module's viewKey set to match, so pages and checks that read
-// canViewCourse etc. agree with the module switches.
+const editChoice = (perms, view) => {
+    const chosen = perms?.moduleEditAccess?.[view];
+    return typeof chosen === 'boolean' ? chosen : undefined;
+};
+
+// Whether these permissions may change things in the module. Never without
+// view access, never for a view-only module.
+export const moduleEditAllowed = (module, perms) => {
+    const p = perms || {};
+    if (module.viewOnly || !moduleAllowed(module, p)) return false;
+    if (module.editKey) return !!p[module.editKey];
+    const chosen = editChoice(p, module.view);
+    if (chosen !== undefined) return chosen;
+    return module.editDefault ? !!module.editDefault(p) : false;
+};
+
+// Whether the module's Edit switch was set by an administrator (keyed modules
+// always count as set: their permission is stored for every role).
+export const moduleEditIsDefault = (module, perms) => !module.viewOnly && !module.editKey && editChoice(perms, module.view) === undefined;
+
+// Returns a NEW object with `modules` and `modulesEdit` ({ view: boolean } for
+// every module), and each module's own permissions set to match, so pages and
+// checks that read canViewCourse, canManageCourse etc. agree with the switches.
 export const applyModuleAccess = (perms) => {
     const source = perms || {};
     const modules = {};
-    for (const m of MODULES) modules[m.view] = moduleAllowed(m, source);
-    const out = { ...source, modules };
-    for (const m of MODULES) if (m.viewKey) out[m.viewKey] = modules[m.view];
+    const modulesEdit = {};
+    for (const m of MODULES) {
+        modules[m.view] = moduleAllowed(m, source);
+        modulesEdit[m.view] = moduleEditAllowed(m, source);
+    }
+    const out = { ...source, modules, modulesEdit };
+    for (const m of MODULES) {
+        if (m.viewKey) out[m.viewKey] = modules[m.view];
+        if (m.editKey) out[m.editKey] = modulesEdit[m.view];
+        if (!modules[m.view]) (m.extraKeys || []).forEach((k) => { out[k] = false; });
+    }
     return out;
 };
 
-// Records an administrator's choice for one module. Returns a NEW object.
-export const setModuleAccess = (perms, view, allowed) => {
+const withView = (perms, view, allowed) => {
     const module = getModule(view);
     const out = { ...(perms || {}), moduleAccess: { ...((perms && perms.moduleAccess) || {}), [view]: !!allowed } };
     if (module?.viewKey) out[module.viewKey] = !!allowed;
     return out;
 };
 
-// Combines several roles' module choices: a module is open if any of the roles
-// opens it. Only modules some role has an explicit choice for are recorded, so
-// a module added later keeps following its default until someone decides.
-// `rolePermsList` holds each role's permissions after applyDerivedPermissions.
+// Records an administrator's View choice for one module. Switching View off
+// also switches off Edit and the module's other permissions. Returns a NEW object.
+export const setModuleAccess = (perms, view, allowed) => {
+    let out = withView(perms, view, allowed);
+    if (!allowed) out = setModuleEdit(out, view, false);
+    if (!allowed) (getModule(view)?.extraKeys || []).forEach((k) => { out[k] = false; });
+    return out;
+};
+
+// Records an administrator's Edit choice. Edit needs View, so allowing Edit
+// also allows View. Returns a NEW object.
+export const setModuleEdit = (perms, view, allowed) => {
+    const module = getModule(view);
+    if (!module || module.viewOnly) return { ...(perms || {}) };
+    let out = allowed ? withView(perms, view, true) : { ...(perms || {}) };
+    if (module.editKey) out[module.editKey] = !!allowed;
+    else out = { ...out, moduleEditAccess: { ...(out.moduleEditAccess || {}), [view]: !!allowed } };
+    return out;
+};
+
+// One of the module's other permissions (Add Course, ...). Needs View too.
+export const setModuleExtra = (perms, view, key, allowed) => {
+    const out = allowed ? withView(perms, view, true) : { ...(perms || {}) };
+    out[key] = !!allowed;
+    return out;
+};
+
+// Combines several roles' module choices: a module is open (or editable) if any
+// of the roles opens (or edits) it. Only modules some role has an explicit
+// choice for are recorded, so a module added later keeps following its default
+// until someone decides. Keyed Edit permissions are merged with the other
+// booleans in mergeRolePermissions. `rolePermsList` holds each role's
+// permissions after applyDerivedPermissions.
 export const mergeModuleAccess = (rolePermsList) => {
-    const merged = {};
+    const moduleAccess = {};
+    const moduleEditAccess = {};
     for (const m of MODULES) {
-        const anyChoice = rolePermsList.some((p) => moduleChoice(p, m.view) !== undefined);
-        if (!anyChoice) continue;
-        merged[m.view] = rolePermsList.some((p) => moduleAllowed(m, p));
+        if (rolePermsList.some((p) => moduleChoice(p, m.view) !== undefined)) {
+            moduleAccess[m.view] = rolePermsList.some((p) => moduleAllowed(m, p));
+        }
+        if (!m.editKey && !m.viewOnly && rolePermsList.some((p) => editChoice(p, m.view) !== undefined)) {
+            moduleEditAccess[m.view] = rolePermsList.some((p) => moduleEditAllowed(m, p));
+        }
     }
-    return merged;
+    return { moduleAccess, moduleEditAccess };
 };
