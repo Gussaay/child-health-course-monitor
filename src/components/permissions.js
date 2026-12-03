@@ -1,4 +1,5 @@
 // src/components/permissions.js
+import { mergeModuleAccess } from './moduleRegistry.js';
 
 export const ALL_PERMISSIONS = {
     canViewCourse: false,
@@ -93,6 +94,7 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
         ? rolesArray.filter(role => role !== 'user') 
         : rolesArray;
 
+    const rolePermsList = [];
     effectiveRoles.forEach(role => {
         // `globalPermissionsMap[role] || DEFAULT_ROLE_PERMISSIONS[role]` looked
         // right but an empty object is truthy. If the meta/roles blueprint was
@@ -105,6 +107,7 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
         const fallback = DEFAULT_ROLE_PERMISSIONS[role] || {};
         const hasStored = stored && typeof stored === 'object' && Object.keys(stored).length > 0;
         const perms = hasStored ? { ...fallback, ...stored } : fallback;
+        rolePermsList.push(applyDerivedPermissions(perms));
         
         Object.keys(perms).forEach(key => {
             if (typeof perms[key] === 'boolean') {
@@ -119,6 +122,10 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
             }
         });
     });
+
+    // Module switches (Admin > permissions > Modules): open if any role opens it.
+    const moduleAccess = mergeModuleAccess(rolePermsList);
+    if (Object.keys(moduleAccess).length > 0) mergedPerms.moduleAccess = moduleAccess;
 
     return applyDerivedPermissions(mergedPerms);
 };

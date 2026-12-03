@@ -154,6 +154,7 @@ import {
     applyDerivedPermissions,
     resolveProfilePermissions
 } from './components/permissions.js';
+import { MODULES, applyModuleAccess, moduleChoice } from './components/moduleRegistry.js';
 import { isTrainingMode } from './training/trainingSession.js';
 import { recordTrainingView } from './training/trainingProgress.js';
 import TrainingInvite from './training/TrainingInvite.jsx';
@@ -448,33 +449,34 @@ function buildModules(t, permissions, hiddenViews) {
     return hiddenViews?.size ? modules.filter(m => !hiddenViews.has(m.view)) : modules;
 }
 
+// Icons for the module tiles. A module with no entry here still gets a tile.
+const MODULE_ICONS = {
+    dashboard: Home, mentorshipDashboard: TrendingUp, courses: Book, humanResources: Users,
+    childHealthServices: Hospital, skillsMentorship: ClipboardCheck, imciForm: Activity, library: Library,
+    onlineCourses: BookOpen, supervision: ClipboardCheck, survey: MapPin, supplyManagement: Package,
+    projects: FolderKanban, meetings: CalendarDays, planning: TrendingUp, localityPlan: Layers,
+    downloads: HardDrive, about: Info,
+};
+
+// Built from the module registry (components/moduleRegistry.js), which is also
+// the list on the admin permissions page: what an administrator allows for a
+// role or a person is what shows here. Admin stays on canViewAdmin.
+// No Course Manager or Protocol & Course Management tiles: those pages stay for
+// old links and are reached from Online Courses and Protocols and Guidelines.
 function allModules(t, permissions) {
-    const tile = (key, fallback) => t(`landing.taglines.${key}`, fallback);
-    return [
-        { label: t('landing.modules.dashboard', 'Dashboard'), tagline: tile('dashboard', 'Key indicators at a glance'), view: 'dashboard', group: 'services', icon: Home, permission: true },
-        { label: t('landing.modules.mentorship_dashboard', 'Mentorship Dashboard'), tagline: tile('mentorship_dashboard', 'Mentorship results at a glance'), view: 'mentorshipDashboard', group: 'services', icon: TrendingUp, permission: true },
-        { label: t('landing.modules.courses', 'Courses'), tagline: tile('courses', 'Courses, participants and reports'), view: 'courses', group: 'training', icon: Book, permission: permissions.canViewCourse },
-        { label: t('landing.modules.human_resources', 'Human Resources'), tagline: tile('human_resources', 'Facilitators, teams and partners'), view: 'humanResources', group: 'training', icon: Users, permission: permissions.canViewHumanResource },
-        { label: t('landing.modules.facilities', 'Child Health Services'), tagline: tile('facilities', 'Facilities and service coverage'), view: 'childHealthServices', group: 'services', icon: Hospital, permission: permissions.canViewFacilities },
-        { label: t('landing.modules.mentorship', 'Skills Mentorship'), tagline: tile('mentorship', 'Mentorship visits and skills'), view: 'skillsMentorship', group: 'services', icon: ClipboardCheck, permission: permissions.canViewSkillsMentorship },
-        { label: t('landing.modules.imci', 'Protocols and Guidelines'), tagline: tile('imci', 'Interactive protocols, decision support and forms'), view: 'imciForm', group: 'training', icon: Activity, permission: permissions.canViewCourse },
-        { label: t('landing.modules.library', 'Child Health Library'), tagline: tile('library', 'Training, guidelines, protocols and SOPs'), view: 'library', group: 'training', icon: Library, permission: true },
-        { label: t('landing.modules.online_courses', 'Online Courses'), tagline: tile('online_courses', 'Learn and practise online'), view: 'onlineCourses', group: 'training', icon: BookOpen, permission: permissions.canViewOnlineCourses },
-        // No Course Manager tile: everything in it is under Protocol & Course Management > a service > Online courses.
-        // The page itself (/online-courses-manage) stays, for links and the Learner view switch.
-        // No Protocol & Course Management tile: protocol management is in Protocols and Guidelines > a division > Manage,
-        // course management in Online Courses > Manage. The old page stays for old links.
-        { label: t('landing.modules.supervision', 'Supervision'), tagline: tile('supervision', 'Supervision checklists'), view: 'supervision', group: 'services', icon: ClipboardCheck, permission: permissions.canViewSupervision },
-        { label: t('landing.modules.survey', 'Surveys'), tagline: tile('survey', 'Field surveys and mapping'), view: 'survey', group: 'services', icon: MapPin, permission: permissions.canViewSupervision },
-        { label: t('landing.modules.supply', 'Supply Management'), tagline: tile('supply', 'Stock and distribution'), view: 'supplyManagement', group: 'services', icon: Package, permission: permissions.canViewSupplyChain },
-        { label: t('landing.modules.projects', 'Project Tracker'), tagline: tile('projects', 'Track project tasks'), view: 'projects', group: 'planning', icon: FolderKanban, permission: permissions.canUseFederalManagerAdvancedFeatures },
-        { label: t('landing.modules.meetings', 'Meeting Tracker'), tagline: tile('meetings', 'Meetings and attendance'), view: 'meetings', group: 'planning', icon: CalendarDays, permission: permissions.canUseFederalManagerAdvancedFeatures },
-        { label: t('landing.modules.planning', 'Master Plan'), tagline: tile('planning', 'The annual master plan'), view: 'planning', group: 'planning', icon: TrendingUp, permission: permissions.canUseFederalManagerAdvancedFeatures },
-        { label: t('landing.modules.locality_plan', 'Bottom-up Planning'), tagline: tile('locality_plan', 'Plans from the localities'), view: 'localityPlan', group: 'planning', icon: Layers, permission: permissions.canViewLocalityPlan },
-        { label: t('landing.modules.downloads', 'App Files & Downloads'), tagline: tile('downloads', 'Files saved on this device'), view: 'downloads', group: 'general', icon: HardDrive, permission: Capacitor.isNativePlatform() },
-        { label: t('landing.modules.admin', 'Admin'), tagline: tile('admin', 'Users, roles and settings'), view: 'admin', group: 'general', icon: User, permission: permissions.canViewAdmin },
-        { label: t('landing.modules.about', 'About Team'), tagline: tile('about', 'The programme team'), view: 'about', group: 'general', icon: Info, permission: true },
-    ];
+    const modules = permissions.modules || {};
+    const tiles = MODULES.map((m) => ({
+        label: t(m.labelKey, m.label),
+        tagline: t(`landing.taglines.${m.taglineKey}`, m.tagline),
+        view: m.view,
+        group: m.group,
+        icon: MODULE_ICONS[m.view] || Info,
+        permission: !!modules[m.view] && (m.view !== 'downloads' || Capacitor.isNativePlatform()),
+    }));
+    const aboutIndex = tiles.findIndex((m) => m.view === 'about');
+    const adminTile = { label: t('landing.modules.admin', 'Admin'), tagline: t('landing.taglines.admin', 'Users, roles and settings'), view: 'admin', group: 'general', icon: User, permission: permissions.canViewAdmin };
+    tiles.splice(aboutIndex === -1 ? tiles.length : aboutIndex, 0, adminTile);
+    return tiles;
 }
 
 // The four services whose coverage can appear as a highlight.
@@ -1623,24 +1625,29 @@ export default function App() {
                 acc[key] = !TRAINING_OFF.includes(key);
                 return acc;
             }, {});
-            return { ...all, manageScope: 'federal', manageLocation: 'federal_level', manageTimePeriod: 'anytime', role: userRole };
+            return applyModuleAccess({ ...all, manageScope: 'federal', manageLocation: 'federal_level', manageTimePeriod: 'anytime', role: userRole });
         }
 
         let derivedPermissions = { ...userPermissions };
         
         if (userRole?.toLowerCase() === 'super_user') {
-            return ALL_PERMISSION_KEYS.reduce((acc, key) => {
+            // Super users see every module whatever is stored for them.
+            return applyModuleAccess(ALL_PERMISSION_KEYS.reduce((acc, key) => {
                 acc[key] = key === 'canEditLocalityPlan' ? false : true;
                 return acc;
-            }, { role: userRole });
+            }, { role: userRole }));
         }
 
-        if (userRole?.toLowerCase() === 'user') { derivedPermissions.canViewSkillsMentorship = false; derivedPermissions.canManageSkillsMentorship = false; }
+        // Standard users never saw Skills Mentorship, whatever an old stored
+        // blueprint said — unless an administrator has now switched it on.
+        if (userRole?.toLowerCase() === 'user' && moduleChoice(derivedPermissions, 'skillsMentorship') !== true) { derivedPermissions.canViewSkillsMentorship = false; derivedPermissions.canManageSkillsMentorship = false; }
 
         const ALL_PERMISSIONS_MINIMAL = ALL_PERMISSION_KEYS.reduce((acc, key) => ({ ...acc, [key]: false }), {});
         // Online Courses is for everyone who signs in: a saved permission set that
-        // predates the module (or leaves it off) must not hide it or a shared course link.
-        return { ...ALL_PERMISSIONS_MINIMAL, ...derivedPermissions, canViewOnlineCourses: true, role: userRole };
+        // predates the module (or leaves it off) must not hide it or a shared course
+        // link — unless an administrator has switched the module off.
+        // applyModuleAccess then applies the module switches (moduleRegistry.js).
+        return applyModuleAccess({ ...ALL_PERMISSIONS_MINIMAL, ...derivedPermissions, canViewOnlineCourses: true, role: userRole });
     }, [userRole, userPermissions]);
 
     useEffect(() => {
@@ -2246,29 +2253,27 @@ export default function App() {
     const navigate = useCallback((requestedView, state = {}) => {
         const newView = siteHiddenViews.has(requestedView) ? 'landing' : requestedView;
         const viewPermissions = {
-            'landing': true, 'dashboard': true, 'admin': permissions.canViewAdmin, 'imciForm': permissions.canViewCourse, 'humanResources': permissions.canViewHumanResource,
+            'landing': true, 'dashboard': !!permissions.modules?.dashboard, 'admin': permissions.canViewAdmin, 'imciForm': !!permissions.modules?.imciForm, 'humanResources': permissions.canViewHumanResource,
             'courses': permissions.canViewCourse, 'courseDetails': permissions.canViewCourse, 'participants': permissions.canViewCourse, 'reports': permissions.canViewCourse,
            'observe': (permissions.canManageCourse && isCourseActive) || permissions.canUseFederalManagerAdvancedFeatures || permissions.manageTimePeriod === 'anytime',
            'monitoring': (permissions.canManageCourse && isCourseActive) || permissions.canUseFederalManagerAdvancedFeatures || permissions.manageTimePeriod === 'anytime',
             'courseForm': permissions.canManageCourse || permissions.canAddCourse, 'participantForm': permissions.canManageCourse, 'facilitatorForm': permissions.canManageHumanResource,
             'courseReport': permissions.canViewCourse, 'participantReport': permissions.canViewCourse, 'facilitatorReport': permissions.canViewHumanResource,
             'finalReport': permissions.canViewCourse, 'participantMigration': permissions.canUseSuperUserAdvancedFeatures, 'childHealthServices': permissions.canViewFacilities,
-            'skillsMentorship': permissions.canViewSkillsMentorship, 'mentorshipDashboard': true, 'facilitators': permissions.canViewHumanResource, 'programTeams': permissions.canViewHumanResource,
+            'skillsMentorship': permissions.canViewSkillsMentorship, 'mentorshipDashboard': !!permissions.modules?.mentorshipDashboard, 'facilitators': permissions.canViewHumanResource, 'programTeams': permissions.canViewHumanResource,
             'partnersPage': permissions.canViewHumanResource, 'attendanceManager': permissions.canManageCourse, 
-            'projects': permissions.canUseFederalManagerAdvancedFeatures,
-'meetings': permissions.canUseFederalManagerAdvancedFeatures,
-
-
- 'planning': permissions.canUseFederalManagerAdvancedFeatures, 'localityPlan': permissions.canViewLocalityPlan,
+            'projects': !!permissions.modules?.projects,
+            'meetings': !!permissions.modules?.meetings,
+            'planning': !!permissions.modules?.planning, 'localityPlan': permissions.canViewLocalityPlan,
             'supplyManagement': permissions.canViewSupplyChain,
             'supervision': permissions.canViewSupervision,
-            'survey': permissions.canViewSupervision,
+            'survey': !!permissions.modules?.survey,
             'onlineCourses': permissions.canViewOnlineCourses,
             'onlineCoursesManage': permissions.canManageOnlineLearners,
             'protocolManager': permissions.canManageOnlineLearners,
-            'downloads': Capacitor.isNativePlatform(), 'about': true,
+            'downloads': Capacitor.isNativePlatform() && !!permissions.modules?.downloads, 'about': !!permissions.modules?.about,
             // The Child Health Library is open to everyone.
-            'library': true,
+            'library': !!permissions.modules?.library,
         };
 
         if (user && !viewPermissions[newView]) {
@@ -2742,9 +2747,9 @@ export default function App() {
         switch (viewToRender) {
             case 'landing': return <Landing navigate={navigate} permissions={permissions} user={user} roles={userRoles} userStates={userStates} userLocalities={userLocalities} stats={IS_SITE_APP ? null : homeStats} onAskData={IS_SITE_APP ? null : openDataAssistant} showSummary={!IS_SITE_APP} onScanQr={QR_SCAN_ENABLED ? openQrScanner : null} />;
             case 'admin': return <AdminDashboard appRoles={userRoles} />;
-            case 'about': return <AboutDeveloperPage permissions={permissions} />;
+            case 'about': return permissions.modules?.about && <AboutDeveloperPage permissions={permissions} />;
             case 'imciForm': 
-                return permissions.canViewCourse ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
+                return permissions.modules?.imciForm ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
 
             case 'humanResources': return <HumanResourcesPage
                 activeTab={activeHRTab} setActiveTab={setActiveHRTab}
@@ -2788,9 +2793,11 @@ export default function App() {
                 ) : null;
 
             case 'library':
+                if (!permissions.modules?.library) return null;
                 return <ChildHealthLibraryView permissions={permissions} user={user} viewer={libraryViewer} onBack={goBack} />;
 
             case 'mentorshipDashboard':
+                if (!permissions.modules?.mentorshipDashboard) return null;
                 // Straight to the mentorship dashboard: pick a service, see its
                 // dashboard. Everyone may open it: people with mentorship access
                 // get the full dashboard, everyone else the public one, which is
@@ -2815,7 +2822,7 @@ export default function App() {
            case 'supervision':
     return permissions.canViewSupervision ? ( <Suspense fallback={<PageSkeleton />}><SupervisionView permissions={permissions} /></Suspense> ) : null;
            case 'survey':
-    return permissions.canViewSupervision ? ( <Suspense fallback={<PageSkeleton />}><SurveyView permissions={permissions} /></Suspense> ) : null;
+    return permissions.modules?.survey ? ( <Suspense fallback={<PageSkeleton />}><SurveyView permissions={permissions} /></Suspense> ) : null;
 
            case 'onlineCourses':
     return permissions.canViewOnlineCourses ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><OnlineCoursesView permissions={permissions} userRoles={userRoles} area="learn" openOtherArea={permissions.canManageOnlineLearners && !siteHiddenViews?.has('onlineCoursesManage') ? () => navigate('onlineCoursesManage') : null} /></ImnciProvider></Suspense> ) : null;
@@ -2827,13 +2834,13 @@ export default function App() {
 
 
            case 'projects':
-    return permissions.canUseFederalManagerAdvancedFeatures ? ( <Suspense fallback={<PageSkeleton />}><ProjectTrackerView permissions={permissions} /></Suspense> ) : null;
+    return permissions.modules?.projects ? ( <Suspense fallback={<PageSkeleton />}><ProjectTrackerView permissions={permissions} /></Suspense> ) : null;
 
 case 'meetings':
-    return permissions.canUseFederalManagerAdvancedFeatures ? ( <Suspense fallback={<PageSkeleton />}><MeetingTrackerView permissions={permissions} /></Suspense> ) : null;
+    return permissions.modules?.meetings ? ( <Suspense fallback={<PageSkeleton />}><MeetingTrackerView permissions={permissions} /></Suspense> ) : null;
 
             case 'planning':
-                return permissions.canUseFederalManagerAdvancedFeatures ? ( <Suspense fallback={<PageSkeleton />}><PlanningView permissions={permissions} userStates={userStates} /></Suspense> ) : null;
+                return permissions.modules?.planning ? ( <Suspense fallback={<PageSkeleton />}><PlanningView permissions={permissions} userStates={userStates} /></Suspense> ) : null;
 
             case 'localityPlan':
                 return permissions.canViewLocalityPlan ? ( <Suspense fallback={<PageSkeleton />}><LocalityPlanView permissions={permissions} userStates={userStates} userLocalities={userLocalities} /></Suspense> ) : null;
@@ -2867,7 +2874,7 @@ case 'meetings':
 
             case 'facilitatorReport': return permissions.canViewHumanResource ? (selectedFacilitator && <FacilitatorReportView facilitator={selectedFacilitator} allCourses={allCourses || []} onBack={goBack} />) : null;
 
-            case 'dashboard': return <DashboardView onOpenCourseReport={handleOpenCourseReport} onOpenParticipantReport={(pId, cId) => navigate('participantReport', { openParticipantReport: pId, openCourseReport: cId })} onOpenFacilitatorReport={(id) => { setSelectedFacilitatorId(id); navigate('facilitatorReport'); }} permissions={permissions} userStates={userStates} userLocalities={userLocalities} />;
+            case 'dashboard': return permissions.modules?.dashboard && <DashboardView onOpenCourseReport={handleOpenCourseReport} onOpenParticipantReport={(pId, cId) => navigate('participantReport', { openParticipantReport: pId, openCourseReport: cId })} onOpenFacilitatorReport={(id) => { setSelectedFacilitatorId(id); navigate('facilitatorReport'); }} permissions={permissions} userStates={userStates} userLocalities={userLocalities} />;
 
             case 'finalReport':
                 return (
@@ -2885,7 +2892,7 @@ case 'meetings':
 
     const navItems = useMemo(() => [
         { label: t('landing.modules.home', 'Home'), view: 'landing', active: view === 'landing', disabled: false },
-        { label: t('landing.modules.dashboard', 'Dashboard'), view: 'dashboard', active: view === 'dashboard', disabled: false },
+        { label: t('landing.modules.dashboard', 'Dashboard'), view: 'dashboard', active: view === 'dashboard', disabled: !permissions.modules?.dashboard },
         { label: t('landing.modules.courses', 'Courses'), view: 'courses', active: ['courses', 'courseForm', 'courseReport', 'participants', 'participantForm', 'participantReport', 'observe', 'monitoring', 'reports', 'finalReport', 'participantMigration', 'courseDetails', 'test-dashboard', 'enter-test-scores', 'attendanceManager', 'imciForm'].includes(view), disabled: !permissions.canViewCourse }, 
         { label: t('landing.modules.human_resources', 'Human Resources'), view: 'humanResources', active: ['humanResources', 'facilitatorForm', 'facilitatorReport'].includes(view), disabled: !permissions.canViewHumanResource },
         { label: t('landing.modules.facilities', 'Child Health Services'), view: 'childHealthServices', active: view === 'childHealthServices', disabled: !permissions.canViewFacilities },

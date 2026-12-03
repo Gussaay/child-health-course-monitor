@@ -6995,7 +6995,8 @@
         "facilities": "B. Child Health Service Facility Management",
         "hr": "C. Human Resource (HR) Management",
         "mentorship": "D. Skills Mentorship",
-        "system": "E. System / Advanced / Scope"
+        "system": "E. System / Advanced / Scope",
+        "modules": "Modules"
       },
       "derived": "Derived",
       "derived_permission": "Derived permission.",
@@ -7345,7 +7346,9 @@
         "manageTimePeriod": "manage Time Period",
         "canViewAdmin": "can View Admin",
         "canViewDashboard": "can View Dashboard"
-      }
+      },
+      "modules_hint": "Choose which modules appear on the main menu. New modules are added to this list automatically.",
+      "module_default": "Default"
     },
     "notification_sender": {
       "required": "Title and message are required",
