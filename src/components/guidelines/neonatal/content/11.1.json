@@ -1,0 +1,311 @@
+{
+ "id": "11.1",
+ "title": "11.1 Cleft Lip and Palate in Neonates",
+ "pages": [
+  572,
+  574
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 572,
+   "text": "11.1 Cleft Lip and Palate in Neonates",
+   "id": "11.1-1"
+  },
+  {
+   "type": "h4",
+   "page": 572,
+   "text": "Synopsis & Key Points",
+   "id": "11.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 572,
+   "items": [
+    {
+     "text": "Cleft lip/palate is among the most common congenital craniofacial anomalies.",
+     "style": "disc"
+    },
+    {
+     "text": "Early multidisciplinary assessment is essential for feeding, airway, and surgical planning.",
+     "style": "disc"
+    },
+    {
+     "text": "Associated syndromes and anomalies must be screened for early.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 572,
+   "text": "11.1.1 Definition",
+   "id": "11.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 572,
+   "items": [
+    {
+     "text": "Cleft lip (CL) is a separation of the upper lip;",
+     "style": "disc"
+    },
+    {
+     "text": "Cleft palate (CP) is a split in the roof of the mouth.",
+     "style": "disc"
+    },
+    {
+     "text": "They may occur together (CLP) or in isolation.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-5"
+  },
+  {
+   "type": "h3",
+   "page": 572,
+   "text": "11.1.2 Epidemiology:",
+   "id": "11.1-6"
+  },
+  {
+   "type": "ul",
+   "page": 572,
+   "items": [
+    {
+     "text": "Incidence: ~1 in 700 live births.",
+     "style": "disc"
+    },
+    {
+     "text": "More common in males (CLP)",
+     "style": "disc"
+    },
+    {
+     "text": "Higher prevalence in certain ethnic groups (e.g., Asians > Caucasians > Africans).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-7"
+  },
+  {
+   "type": "h3",
+   "page": 572,
+   "text": "11.1.3 Risk Factors / Aetiology",
+   "id": "11.1-8"
+  },
+  {
+   "type": "ul",
+   "page": 572,
+   "items": [
+    {
+     "text": "Genetic mutations (e.g., IRF6, TBX22).",
+     "style": "disc"
+    },
+    {
+     "text": "Syndromic associations (e.g., Van der Woude, Pierre Robin sequence, 22q11 deletion).",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal smoking, alcohol, and anticonvulsants (e.g., phenytoin).",
+     "style": "disc"
+    },
+    {
+     "text": "Nutritional deficiencies (e.g., folic acid).",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal diabetes or obesity.",
+     "style": "disc"
+    },
+    {
+     "text": "Family history (multifactorial inheritance).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-9"
+  },
+  {
+   "type": "h3",
+   "page": 572,
+   "text": "11.1.4 Clinical Presentation",
+   "id": "11.1-10"
+  },
+  {
+   "type": "ul",
+   "page": 572,
+   "items": [
+    {
+     "text": "Cleft Lip: Visible defect in upper lip ± nasal deformity.",
+     "style": "disc"
+    },
+    {
+     "text": "Cleft Palate: Feeding difficulty, nasal regurgitation, and weak cry.",
+     "style": "disc"
+    },
+    {
+     "text": "Both: Airway compromise (in syndromes), recurrent otitis media, poor weight gain.",
+     "style": "disc"
+    },
+    {
+     "text": "Often noted on prenatal ultrasound (from ~18 weeks gestation).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-11"
+  },
+  {
+   "type": "h3",
+   "page": 573,
+   "text": "11.1.5 Diagnosis & Workup",
+   "id": "11.1-12"
+  },
+  {
+   "type": "ul",
+   "page": 573,
+   "items": [
+    {
+     "text": "Clinical: Physical examination at birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Imaging: 3D ultrasound (prenatal), echocardiography (rule out CHD).",
+     "style": "disc"
+    },
+    {
+     "text": "Hearing: Newborn hearing screen ± ENT referral.",
+     "style": "disc"
+    },
+    {
+     "text": "Genetics: Karyotype, microarray if dysmorphic or syndromic.",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding assessment: Lactation consult ± SLP.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-13"
+  },
+  {
+   "type": "h3",
+   "page": 573,
+   "text": "11.1.6 Treatment Details",
+   "id": "11.1-14"
+  },
+  {
+   "type": "ul",
+   "page": 573,
+   "items": [
+    {
+     "text": "Feeding: Use special bottles (e.g., Haberman); avoid standard nipples.",
+     "style": "disc"
+    },
+    {
+     "text": "Surgical Repair:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Lip: ~3 months of age (“rule of 10s”: 10 weeks, 10 lbs, Hgb ≥10).",
+       "style": "circle"
+      },
+      {
+       "text": "Palate: ~9–12 months (before speech development).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "ENT: Monitor for recurrent otitis media; consider ear tubes.",
+     "style": "disc"
+    },
+    {
+     "text": "Speech therapy: Initiate early if speech delay.",
+     "style": "disc"
+    },
+    {
+     "text": "Dental: Long-term orthodontics and dental correction.",
+     "style": "disc"
+    },
+    {
+     "text": "Psychosocial: Family support, counselling.",
+     "style": "disc"
+    },
+    {
+     "text": "Multidisciplinary team: Plastic surgery, ENT, SLP, dental, genetics, feeding/nutrition.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-15"
+  },
+  {
+   "type": "h3",
+   "page": 573,
+   "text": "11.1.7 Management Algorithm",
+   "id": "11.1-16"
+  },
+  {
+   "type": "ul",
+   "page": 573,
+   "items": [
+    {
+     "text": "Suspected/Diagnosed CL/CP → → Assess airway and feeding →",
+     "style": "disc"
+    },
+    {
+     "text": "→ Genetic & cardiac screening →",
+     "style": "disc"
+    },
+    {
+     "text": "→ Multidisciplinary team referral →",
+     "style": "disc"
+    },
+    {
+     "text": "→ Feeding support + parental counselling →",
+     "style": "disc"
+    },
+    {
+     "text": "→ Schedule surgical interventions →",
+     "style": "disc"
+    },
+    {
+     "text": "→ Monitor growth, hearing, and speech development",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-17"
+  },
+  {
+   "type": "h4",
+   "page": 574,
+   "text": "References & Further Reading",
+   "id": "11.1-18"
+  },
+  {
+   "type": "ul",
+   "page": 574,
+   "items": [
+    {
+     "text": "Mossey PA, et al. \"Global birth prevalence of orofacial clefts: a systematic review.\" Cleft Palate Craniofac J, 2009.",
+     "style": "disc"
+    },
+    {
+     "text": "Peterson-Falzone SJ, et al. Cleft Palate Speech, 4th ed.",
+     "style": "disc"
+    },
+    {
+     "text": "American Cleft Palate-Craniofacial Association (ACPA) Guidelines.",
+     "style": "disc"
+    },
+    {
+     "text": "Cochrane Database: \"Interventions for cleft palate and speech outcomes.\"",
+     "style": "disc"
+    }
+   ],
+   "id": "11.1-19"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

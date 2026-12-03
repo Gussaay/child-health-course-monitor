@@ -1,0 +1,398 @@
+{
+ "id": "10.3",
+ "title": "10.3 Point-of-Care Ultrasound",
+ "pages": [
+  567,
+  570
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 567,
+   "text": "10.3 Point-of-Care Ultrasound",
+   "id": "10.3-1"
+  },
+  {
+   "type": "h3",
+   "page": 567,
+   "text": "10.3.1 Definition",
+   "id": "10.3-2"
+  },
+  {
+   "type": "p",
+   "page": 567,
+   "text": "Point-of-care ultrasound (POCUS) in neonatology refers to ultrasound performed by the neonatologist at the bedside to answer focused clinical questions, guide management, or provide screening in high-risk infants. It is **distinct from radiology-performed diagnostic ultrasound**, being problem-oriented, real-time, and repeatable.",
+   "id": "10.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 567,
+   "text": "10.3.2 Main Screening Applications",
+   "id": "10.3-4"
+  },
+  {
+   "type": "h4",
+   "page": 567,
+   "text": "Cranial Ultrasound",
+   "id": "10.3-5"
+  },
+  {
+   "type": "ul",
+   "page": 567,
+   "items": [
+    {
+     "text": "**Rationale:** Preterm infants are at high risk for IVH, PVL, and hydrocephalus.",
+     "style": "disc"
+    },
+    {
+     "text": "Screening Protocols :",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Routine cranial US at **day 3–7** and **day 10–14** in infants <32 weeks or <1500 g.",
+       "style": "circle"
+      },
+      {
+       "text": "Repeat at 36–40 weeks corrected gestational age for PVL.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Findings:** IVH (graded I–IV), ventricular dilatation, periventricular echogenicity, congenital malformations.",
+     "style": "disc"
+    },
+    {
+     "text": "**Evidence:** Cranial US is considered the **standard screening tool** for IVH and white matter injury in preterm neonates.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.3-6"
+  },
+  {
+   "type": "h4",
+   "page": 567,
+   "text": "Cardiac POCUS / Targeted Neonatal Echocardiography (TnECHO)",
+   "id": "10.3-7"
+  },
+  {
+   "type": "p",
+   "page": 567,
+   "text": "Functional echocardiography, not formal diagnosis of congenital heart disease.",
+   "id": "10.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 567,
+   "items": [
+    {
+     "text": "Screening Indications:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Patent ductus arteriosus (PDA) in preterm infants.",
+       "style": "circle"
+      },
+      {
+       "text": "Persistent pulmonary hypertension of the newborn (PPHN).",
+       "style": "circle"
+      },
+      {
+       "text": "Systemic or pulmonary blood flow evaluation in shock.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Academic Value:** Provides **hemodynamic screening** in critical neonates; growing evidence for use in PDA-targeted therapy trials.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.3-9"
+  },
+  {
+   "type": "h4",
+   "page": 567,
+   "text": "Lung Ultrasound",
+   "id": "10.3-10"
+  },
+  {
+   "type": "ul",
+   "page": 567,
+   "items": [
+    {
+     "text": "**Rationale:** Conventional chest X-ray has radiation risks and limited sensitivity in early neonatal lung disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Applications in Screening:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "RDS: “White lung” and compact B-lines.",
+       "style": "circle"
+      },
+      {
+       "text": "TTN: “Double lung point.”",
+       "style": "circle"
+      },
+      {
+       "text": "Pneumothorax: Absence of lung sliding, presence of lung point.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Screening Role**: Increasingly used for early identification of respiratory pathology",
+     "style": "disc"
+    }
+   ],
+   "id": "10.3-11"
+  },
+  {
+   "type": "h4",
+   "page": 568,
+   "text": "Abdominal Ultrasound",
+   "id": "10.3-12"
+  },
+  {
+   "type": "p",
+   "page": 568,
+   "text": "Uses:",
+   "id": "10.3-13"
+  },
+  {
+   "type": "ul",
+   "page": 568,
+   "items": [
+    {
+     "text": "Necrotizing enterocolitis (NEC): Detects bowel wall thickening, pneumatosis, portal venous gas, free fluid.",
+     "style": "disc"
+    },
+    {
+     "text": "Urinary tract: Hydronephrosis, congenital anomalies.",
+     "style": "disc"
+    },
+    {
+     "text": "**Screening Role:** Less standardized compared to cranial and lung US; often problem-driven rather than routine.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.3-14"
+  },
+  {
+   "type": "h4",
+   "page": 568,
+   "text": "Vascular POCUS",
+   "id": "10.3-15"
+  },
+  {
+   "type": "ul",
+   "page": 568,
+   "items": [
+    {
+     "text": "**Purpose**: Screening for vessel patency and guiding insertion of umbilical lines, PICCs, central venous catheters.",
+     "style": "circle"
+    },
+    {
+     "text": "**Benefit**: Improves safety, decreases complications.",
+     "style": "circle"
+    }
+   ],
+   "id": "10.3-16"
+  },
+  {
+   "type": "h3",
+   "page": 568,
+   "text": "10.3.3 Advantages (Academic Perspective)",
+   "id": "10.3-17"
+  },
+  {
+   "type": "ul",
+   "page": 568,
+   "items": [
+    {
+     "text": "Bedside, real-time imaging without radiation.",
+     "style": "disc"
+    },
+    {
+     "text": "Early detection of complications in fragile preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Dynamic monitoring (e.g., cerebral bleeding progression, PDA size).",
+     "style": "disc"
+    },
+    {
+     "text": "Reduces reliance on X-ray/CT scans.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.3-18"
+  },
+  {
+   "type": "h4",
+   "page": 568,
+   "text": "Limitations",
+   "id": "10.3-19"
+  },
+  {
+   "type": "ul",
+   "page": 568,
+   "items": [
+    {
+     "text": "Highly operator dependent.",
+     "style": "disc"
+    },
+    {
+     "text": "Not a substitute for comprehensive radiological imaging.",
+     "style": "disc"
+    },
+    {
+     "text": "Standardization of screening protocols still evolving (especially lung & abdominal POCUS).",
+     "style": "disc"
+    },
+    {
+     "text": "Should complement, not replace, formal radiology when indicated.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.3-20"
+  },
+  {
+   "type": "h3",
+   "page": 569,
+   "text": "10.3.4 POCUS in neonatal screening:",
+   "id": "10.3-21"
+  },
+  {
+   "type": "table",
+   "page": 569,
+   "header": [
+    [
+     "**Modality**"
+    ],
+    [
+     "**Target Condition(s)**"
+    ],
+    [
+     "**Screening Protocol**"
+    ],
+    [
+     "**Evidence Level**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Cranial Ultrasound (Neurosonography)**"
+     ],
+     [
+      "Intraventricular hemorrhage (IVH), Periventricular leukomalacia (PVL), Hydrocephalus, Congenital malformations"
+     ],
+     [
+      "Routine scans in infants <32 weeks or <1500 g: Day 3–7, Day 10–14, and at term-equivalent age; additional scans if clinically indicated"
+     ],
+     [
+      "**High** – Standard of care, supported by AAP/ESPR guidelines and multiple cohort studies"
+     ]
+    ],
+    [
+     [
+      "**Cardiac POCUS (TnECHO)**"
+     ],
+     [
+      "Patent ductus arteriosus (PDA), Pulmonary hypertension, Shock/hemodynamic instability"
+     ],
+     [
+      "Performed in preterm infants (especially <28 weeks) for PDA assessment; in term/preterm with unexplained hypoxemia or shock"
+     ],
+     [
+      "**Moderate–High** – Strong evidence for functional use, consensus guidelines (European Society for Neonatology, 2016)"
+     ]
+    ],
+    [
+     [
+      "**Lung Ultrasound**"
+     ],
+     [
+      "Respiratory distress syndrome (RDS), Transient tachypnea (TTN), Pneumothorax, Pneumonia, Pleural effusion"
+     ],
+     [
+      "Bedside assessment in neonates with respiratory distress; proposed as an alternative to routine chest X-ray in many NICUs"
+     ],
+     [
+      "**Moderate–High** – Systematic reviews and meta-analyses show high sensitivity/specificity compared with CXR"
+     ]
+    ],
+    [
+     [
+      "**Abdominal Ultrasound**"
+     ],
+     [
+      "Necrotizing enterocolitis (NEC), Free intraperitoneal fluid, Hydronephrosis, Congenital anomalies of urinary tract"
+     ],
+     [
+      "Selective use in suspected NEC or urinary tract anomalies; not routine in all neonates"
+     ],
+     [
+      "**Moderate** – Growing evidence, but not yet standardized for routine screening"
+     ]
+    ],
+    [
+     [
+      "**Vascular Ultrasound**"
+     ],
+     [
+      "Vessel patency (umbilical vein/artery, femoral, jugular), Thrombosis, Catheter tip localization"
+     ],
+     [
+      "Screening before and during central line placement; verification of catheter position; detection of thrombi"
+     ],
+     [
+      "**Moderate** – Increasingly adopted in NICUs;",
+      "evidence from RCTs shows reduction in complications"
+     ]
+    ]
+   ],
+   "id": "10.3-22"
+  },
+  {
+   "type": "h4",
+   "page": 570,
+   "text": "References",
+   "id": "10.3-23"
+  },
+  {
+   "type": "ul",
+   "page": 570,
+   "items": [
+    {
+     "text": "de Boode N, Singh Y, Gupta S, Austin T, Bohlin K, Dempsey E, et al. Recommendations for neonatologist performed echocardiography in Europe: consensus statement endorsed by European Society for Paediatric Research (ESPR) and European Society of Neonatology (ESN). Pediatr Res. 2016;80(4):465–71.",
+     "style": "disc"
+    },
+    {
+     "text": "Volpicelli G, Elbarbary M, Blaivas M, Lichtenstein DA, Mathis G, Kirkpatrick AW, et al. International evidence-based recommendations for point-of-care lung ultrasound. Intensive Care Med. 2012;38(4):577–91.",
+     "style": "disc"
+    },
+    {
+     "text": "Papile L, Burstein J, Burstein R, Koffler H. Incidence and evolution of subependymal and intraventricular hemorrhage: a study of infants with birth weight less than 1500 g. J Pediatr. 1978;92(4):529–34.",
+     "style": "disc"
+    },
+    {
+     "text": "Cuna A, Manole MD, Scafidi J. Point-of-care ultrasound in the neonatal intensive care unit. Clin Perinatol. 2018;45(2):193–208.",
+     "style": "disc"
+    },
+    {
+     "text": "Kurepa D, Zaghloul N, Watkins L, Liu J. Neonatal lung ultrasound exam guidelines. J Perinatol. 2018;38(1):11–22.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.3-24"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

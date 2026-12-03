@@ -1,0 +1,1305 @@
+{
+ "id": "12.4",
+ "title": "12.4 Neonatal Dermatology",
+ "pages": [
+  657,
+  672
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 657,
+   "text": "12.4 Neonatal Dermatology",
+   "id": "12.4-1"
+  },
+  {
+   "type": "ul",
+   "page": 657,
+   "items": [
+    {
+     "text": "Most newborn skin lesions are benign and self-resolving (Erythema Toxicum, Milia, Mongolian Spots).",
+     "style": "disc"
+    },
+    {
+     "text": "The key is to differentiate harmless conditions from infections or serious congenital disorders.",
+     "style": "disc"
+    },
+    {
+     "text": "Stepwise approach is essential for decision making. The first step is to evaluate the baby wellbeing as unwell babies require immediate admission to a suitable area which may include isolation room.",
+     "style": "disc"
+    },
+    {
+     "text": "The stepwise approach includes detailed History C Examination and planning of investigation as required. Dermatological team opinion is required in some cases.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-2"
+  },
+  {
+   "type": "h3",
+   "page": 657,
+   "text": "12.4.1 Red flags in a newborn with skin lesion",
+   "id": "12.4-3"
+  },
+  {
+   "type": "ul",
+   "page": 657,
+   "items": [
+    {
+     "text": "Concomitant signs of infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Vesicles or pustules with systemic illness → possible sepsis or HSV. Ulcerated or haemorrhagic lesions→ possible sepsis or haematology",
+     "style": "disc"
+    },
+    {
+     "text": "Widespread blisters or erosions → may indicate hereditary Epidermolysis Bullosa or infection (HSV, Staph aures)",
+     "style": "disc"
+    },
+    {
+     "text": "Extensive erosions or congenital ichthyosis→ risk of fluid or electrolyte imbalance.",
+     "style": "disc"
+    },
+    {
+     "text": "Rapidly spreading rash or necrosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Suspicion of large Vascular Malformations. disorder",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-4"
+  },
+  {
+   "type": "h3",
+   "page": 658,
+   "text": "12.4.2 ASSESSMENT COMPONENTS OF SKIN CONDITIONS OF THE NEWBORN",
+   "id": "12.4-5"
+  },
+  {
+   "type": "ul",
+   "page": 658,
+   "items": [
+    {
+     "text": "History including baby wellbeing, pregnancy, maternal medications, and family history.",
+     "style": "disc"
+    },
+    {
+     "text": "Complete physical examination and assessment of the wellbeing of the baby.",
+     "style": "disc"
+    },
+    {
+     "text": "Exclusion of syndromes or other conditions with cutaneous markers.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-6"
+  },
+  {
+   "type": "h4",
+   "page": 658,
+   "text": "Description of skin lesions: Document the following:",
+   "id": "12.4-7"
+  },
+  {
+   "type": "ul",
+   "page": 658,
+   "items": [
+    {
+     "text": "The distribution sites: Describe accurately. Use medical photographs as appropriate.",
+     "style": "disc"
+    },
+    {
+     "text": "The texture of the lesion: Smooth, indurated, rough or thick.",
+     "style": "disc"
+    },
+    {
+     "text": "The colour: Red (Erythematous), Blue, Black, Pale, Grey, Green, Yellow etc.",
+     "style": "disc"
+    },
+    {
+     "text": "Lesion type (sometimes called primary morphology): See corresponding figures below.",
+     "style": "disc"
+    },
+    {
+     "text": "Macules: non-palpable lesions ≤ 1cm",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-8"
+  },
+  {
+   "type": "chart",
+   "page": 658,
+   "chart": "fig-658-1",
+   "id": "12.4-9"
+  },
+  {
+   "type": "ul",
+   "page": 658,
+   "items": [
+    {
+     "text": "Patches: non-palpable lesions >1cm",
+     "style": "disc"
+    },
+    {
+     "text": "Papules: palpable lesions ≤ 5mm",
+     "style": "disc"
+    },
+    {
+     "text": "Plaques: palpable lesions > 5mm in length",
+     "style": "disc"
+    },
+    {
+     "text": "Nodules: palpable lesions, >5mm in both width and depth",
+     "style": "disc"
+    },
+    {
+     "text": "Telangiectasia: dilated superficial blood vessels.",
+     "style": "disc"
+    },
+    {
+     "text": "Vesicles: clear fluid-filled lesions, ≤ 5mm",
+     "style": "disc"
+    },
+    {
+     "text": "Bullae: clear fluid-filled lesions, > 5mm",
+     "style": "disc"
+    },
+    {
+     "text": "Pustules: pus-filled lesions, ≤ 5mm",
+     "style": "disc"
+    },
+    {
+     "text": "Erosions: are open areas of skin that result from loss of part or all the epidermis.",
+     "style": "disc"
+    },
+    {
+     "text": "Ulcers: deep skin loss with loss of the epidermis and at least part of the dermis.",
+     "style": "disc"
+    },
+    {
+     "text": "Petechiae: non-blanchable punctate foci of haemorrhage.",
+     "style": "disc"
+    },
+    {
+     "text": "Purpura: larger area of haemorrhage that may be palpable.",
+     "style": "disc"
+    },
+    {
+     "text": "Scars: areas of fibrosis that replace normal skin after injury Photographs demonstrating Primary Morphology",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-10"
+  },
+  {
+   "type": "h3",
+   "page": 659,
+   "text": "12.4.3 Erythema Toxicum Neonatorum (ETN)",
+   "id": "12.4-11"
+  },
+  {
+   "type": "chart",
+   "page": 659,
+   "chart": "fig-659-1",
+   "id": "12.4-12"
+  },
+  {
+   "type": "chart",
+   "page": 659,
+   "chart": "fig-659-2",
+   "id": "12.4-13"
+  },
+  {
+   "type": "chart",
+   "page": 659,
+   "chart": "fig-659-3",
+   "id": "12.4-14"
+  },
+  {
+   "type": "ul",
+   "page": 659,
+   "items": [
+    {
+     "text": "**ETN** affects 30 - 70% of all babies. It is less common in preterm babies.",
+     "style": "circle"
+    },
+    {
+     "text": "In most cases, the eruption is noted for the first time during the first 2 weeks of life.",
+     "style": "circle"
+    },
+    {
+     "text": "Characteristically, lesions are yellow or white papulovesicular, 1- 2 mm in diameter that develop primarily on the trunk, arms, and legs. Pustules may be present.",
+     "style": "circle"
+    },
+    {
+     "text": "Typically, each lesion is surrounded by an irregularly shaped erythematous area. As a result, the eruption has been described as having a \"flea-bitten\" appearance.",
+     "style": "circle"
+    },
+    {
+     "text": "**ETN** lesions **does not** affect the palms and soles.",
+     "style": "circle"
+    },
+    {
+     "text": "Reassurance and explanation to parents are the principal management",
+     "style": "circle"
+    }
+   ],
+   "id": "12.4-15"
+  },
+  {
+   "type": "h3",
+   "page": 660,
+   "text": "12.4.4 Mongolian blue spot.",
+   "id": "12.4-16"
+  },
+  {
+   "type": "chart",
+   "page": 660,
+   "chart": "fig-660-1",
+   "id": "12.4-17"
+  },
+  {
+   "type": "ul",
+   "page": 660,
+   "items": [
+    {
+     "text": "Mongolian Blue Spots are very common findings. They are benign skin pigmentations.",
+     "style": "disc"
+    },
+    {
+     "text": "Clinically known as Congenital Dermal Melanocytosis.",
+     "style": "disc"
+    },
+    {
+     "text": "It presents as flat-pigmented birthmark with wavy borders and irregular shapes. The colour is bluish grey - deep brown, black.",
+     "style": "disc"
+    },
+    {
+     "text": "Prevalence: 10% Caucasians, ≥ 60% in black neonates and 85 -100% in Asians.",
+     "style": "disc"
+    },
+    {
+     "text": "Mongolian blue spots are usually found on the sacral area, on the buttocks, back and with less frequency, on the shoulders, abdomen, ankles, or wrists.",
+     "style": "disc"
+    },
+    {
+     "text": "Mongolian blue spots may be single or multiple or cover a large area of the back.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassurance and explanation to parents are the principal management.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-18"
+  },
+  {
+   "type": "h3",
+   "page": 661,
+   "text": "12.4.5 Naevus Simplex",
+   "id": "12.4-19"
+  },
+  {
+   "type": "chart",
+   "page": 661,
+   "chart": "fig-661-1",
+   "id": "12.4-20"
+  },
+  {
+   "type": "ul",
+   "page": 661,
+   "items": [
+    {
+     "text": "**NS** is a vascular birthmark that occurs in 30-40% of all babies. They are benign lesions of no clinical significance. The lesion is composed of dilated dermal capillaries.",
+     "style": "disc"
+    },
+    {
+     "text": "The lesions are flat, salmon-coloured, present over the eyes, forehead, tip and bridge of the nose, scalp, and neck. NS lesions blanch when compressed.",
+     "style": "disc"
+    },
+    {
+     "text": "They are commonly known as “Stork bites”, “Angel kisses” or “Salmon patches”.",
+     "style": "disc"
+    },
+    {
+     "text": "Naevus Simplex often occur on both sides of the face in a symmetric pattern, in contrast with Port- Wine stains, which are usually unilateral,",
+     "style": "disc"
+    },
+    {
+     "text": "The erythema associated with NS may become more prominent when a baby cries.",
+     "style": "disc"
+    },
+    {
+     "text": "Most Angel kisses (Salmon patches in the face) will spontaneously resolve. 40% resolve in the neonatal period, and most resolve by 18 months of age.",
+     "style": "disc"
+    },
+    {
+     "text": "Stork bites (Lesions at the nape) tend to be more persistent and may remain unchanged into adult life in 50% of cases.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassurance and explanation to parents are the principal management.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-21"
+  },
+  {
+   "type": "h3",
+   "page": 662,
+   "text": "12.4.6 Congenital Milia",
+   "id": "12.4-22"
+  },
+  {
+   "type": "chart",
+   "page": 662,
+   "chart": "fig-662-1",
+   "id": "12.4-23"
+  },
+  {
+   "type": "ul",
+   "page": 662,
+   "items": [
+    {
+     "text": "Congenital Milia are tiny epidermoid cysts.",
+     "style": "disc"
+    },
+    {
+     "text": "The typical Milia lesion is a 1-3 mm white to yellow, dome shaped and smooth papule. Lesions may be associated with a faint blue hue in darkly pigmented skin.",
+     "style": "disc"
+    },
+    {
+     "text": "Congenital Milia occurs in 40 -50% of babies. It is usually present at birth but may not be noted for few days. The onset may be delayed in premature neonates.",
+     "style": "disc"
+    },
+    {
+     "text": "Milia lesions may be solitary or multiple. Milia papules are often noted on forehead, glabella, cheeks, and nose. Similar lesions in the oral cavity are known as Epstein's pearls.",
+     "style": "disc"
+    },
+    {
+     "text": "Milia spontaneously resolves within 2-3 weeks and Epstein's pearls within 3 months. **Do not** prescribe lotions, creams, or ointments.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-24"
+  },
+  {
+   "type": "h3",
+   "page": 663,
+   "text": "12.4.7 Miliaria (Heat Rash)",
+   "id": "12.4-25"
+  },
+  {
+   "type": "chart",
+   "page": 663,
+   "chart": "fig-663-1",
+   "id": "12.4-26"
+  },
+  {
+   "type": "ul",
+   "page": 663,
+   "items": [
+    {
+     "text": "**Miliaria** is the skin rash caused by blockage of the sweat ducts. It occurs in conditions of increased heat and humidity as well as fever. The commonest types are **Miliaria Rubra** and **Miliaria Crystallina.** Miliaria Rubra is the most common form of Miliaria. It may be pruritic, mildly painful.",
+     "style": "disc"
+    },
+    {
+     "text": "A bacterial infection of Miliaria Rubra is indicated by pustules formation. It is then called **Miliaria Pustulosa**. Because an inflammatory response is involved, the baby may experience pruritic and painful symptoms. It usually occurs age 1 -3 weeks. The groin, axilla, and neck are the most affected sites.",
+     "style": "disc"
+    },
+    {
+     "text": "Miliaria Rubra and Miliaria Crystallina most often occur in the intertriginous areas, on the scalp, face, and neck, or in any occluded area, such as on the back.",
+     "style": "disc"
+    },
+    {
+     "text": "Miliaria resolves following elimination of environmental and physical factors that cause sweat gland occlusion or local temperature increase.",
+     "style": "disc"
+    },
+    {
+     "text": "**Miliaria Profunda** occurs in babies living in hot countries who have recurrent episodes of Miliaria Rubra. Sweating induces a rash appearing as large bumps.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassure and explain to parents the reasons behind the rash.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure thermal environment is optimal, keeping the area cool and dry.",
+     "style": "disc"
+    },
+    {
+     "text": "Advise about dressing and avoidance of overheating.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid prescribing ointments or creams as it is very likely to make the rash worse.",
+     "style": "disc"
+    },
+    {
+     "text": "Spontaneous resolution usually occurs within 1-7 days in most cases.",
+     "style": "disc"
+    },
+    {
+     "text": "Miliaria Pustulosa may be treated with Topical Clindamycin or Fucidin.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-27"
+  },
+  {
+   "type": "h3",
+   "page": 664,
+   "text": "12.4.8 Transient (Benign) Neonatal Pustular Melanosis (TNPM)",
+   "id": "12.4-28"
+  },
+  {
+   "type": "chart",
+   "page": 664,
+   "chart": "fig-664-1",
+   "id": "12.4-29"
+  },
+  {
+   "type": "ul",
+   "page": 664,
+   "items": [
+    {
+     "text": "**TNPM** occurs in 0.2% of White babies and 4-5% of Black babies.",
+     "style": "disc"
+    },
+    {
+     "text": "**TNPM** affects both sexes equally. Lesions are usually present at birth.",
+     "style": "disc"
+    },
+    {
+     "text": "**TNPM** presents as generalized, easily ruptured, superficial pustules or pigmented macules anywhere on the body but more commonly on the chin, neck, upper chest, lower back. A ring of white scale may be present around the pigmented macule.",
+     "style": "disc"
+    },
+    {
+     "text": "Baby may present with pigmented macules only if the pustular phase occurs in utero.",
+     "style": "disc"
+    },
+    {
+     "text": "Pustules progress into pigmented macules which then resolve within 1-3 months.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-30"
+  },
+  {
+   "type": "h3",
+   "page": 665,
+   "text": "12.4.9 NAEVUS SEBACEOUS OF JADASSOHN",
+   "id": "12.4-31"
+  },
+  {
+   "type": "chart",
+   "page": 665,
+   "chart": "fig-665-1",
+   "id": "12.4-32"
+  },
+  {
+   "type": "ul",
+   "page": 665,
+   "items": [
+    {
+     "text": "**Naevus Sebaceous of Jadassohn** characteristically presents at birth as yellowish painless, hairless plaque on the scalp or face. The palpable lesions are ≥ 5mm.",
+     "style": "disc"
+    },
+    {
+     "text": "The trunk and extremities are rarely affected. It is a congenital cutaneous hamartoma. It occurs in 0.3% of newborns.",
+     "style": "disc"
+    },
+    {
+     "text": "The Naevus remains relatively static during infancy and childhood, however, at or near puberty and throughout adulthood, the lesion can be expected to thicken and usually becomes increasingly more verrucous in nature.",
+     "style": "disc"
+    },
+    {
+     "text": "Explain to the parents the benign nature of the lesion in infancy and childhood.",
+     "style": "disc"
+    },
+    {
+     "text": "Advise the parents to book an appointment with the dermatologist in few months’ time.",
+     "style": "disc"
+    },
+    {
+     "text": "Although malignancy is not reported in prepubertal children; the parents are very likely to remain anxious.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not prescribe cream or topical Hydrocortisone.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-33"
+  },
+  {
+   "type": "h3",
+   "page": 666,
+   "text": "12.4.10 Seborrhoeic Dermatitis and Cradle Cap",
+   "id": "12.4-34"
+  },
+  {
+   "type": "chart",
+   "page": 666,
+   "chart": "fig-666-1",
+   "id": "12.4-35"
+  },
+  {
+   "type": "chart",
+   "page": 666,
+   "chart": "fig-666-2",
+   "id": "12.4-36"
+  },
+  {
+   "type": "ul",
+   "page": 666,
+   "items": [
+    {
+     "text": "S**eborrhoeic Dermatitis** presents as erythematous plaques with greasy-looking, yellowish scales, distributed on scalp, external ear, centre of face, and the intertriginous areas.",
+     "style": "disc"
+    },
+    {
+     "text": "**Seborrhoeic Dermatitis** usually starts during the second- third week of life.",
+     "style": "disc"
+    },
+    {
+     "text": "The most common manifestation is \"**Cradle Cap**”. This presents as yellowish, greasy scales on the scalp. The vertex and the frontal areas are commonly involved.",
+     "style": "disc"
+    },
+    {
+     "text": "**Seborrhoeic Dermatitis** occurs in the napkin area, on the trunk, or the periumbilical area. It may occur simultaneously at multiple sites.",
+     "style": "disc"
+    },
+    {
+     "text": "The baby is generally well; feeding and sleep are not disturbed. The pruritus is absent-mild.",
+     "style": "disc"
+    },
+    {
+     "text": "Most cases eventually resolve spontaneously within weeks to a few months.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-37"
+  },
+  {
+   "type": "h3",
+   "page": 667,
+   "text": "12.4.11 SUCKING BLISTERS",
+   "id": "12.4-38"
+  },
+  {
+   "type": "chart",
+   "page": 667,
+   "chart": "fig-667-1",
+   "id": "12.4-39"
+  },
+  {
+   "type": "p",
+   "page": 667,
+   "text": "The blister is produced by the suction pressure and can occur on any part of the body that a foetus mouth can reach.",
+   "id": "12.4-40"
+  },
+  {
+   "type": "ul",
+   "page": 667,
+   "items": [
+    {
+     "text": "The lesion may be present at birth as bulla, or an erosion or a crusted lesion.",
+     "style": "disc"
+    },
+    {
+     "text": "Bullae and erosions have no surrounding erythema.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassure the parents. Prescribe Fucidin 2% Topical cream 8 hourly for 5 days for recently ruptured blisters.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-41"
+  },
+  {
+   "type": "h3",
+   "page": 668,
+   "text": "12.4.12 Strawberry Haemangiomas",
+   "id": "12.4-42"
+  },
+  {
+   "type": "chart",
+   "page": 668,
+   "chart": "fig-668-1",
+   "id": "12.4-43"
+  },
+  {
+   "type": "ul",
+   "page": 668,
+   "items": [
+    {
+     "text": "An erythematous lobulated lesion which usually develops within the first 4 weeks after birth. The lesion continues to grow until the infant is 9-12 months of age. Subsequently the lesion begins to involute. (Figure 1-4)",
+     "style": "disc"
+    },
+    {
+     "text": "The lesion often is not present at birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Over 80% of Strawberry Haemangiomas occur on the head and neck area.",
+     "style": "disc"
+    },
+    {
+     "text": "The incidence is 1-2% of all babies. It is more common in premature babies.",
+     "style": "disc"
+    },
+    {
+     "text": "in some cases, it ulcerates due to its rapid growth and the thinning of the epidermis, in addition to pressure effect of the dependent parts.",
+     "style": "disc"
+    },
+    {
+     "text": "Spontaneous resolution occurs by the age of 5 years in 50% of cases, by the age of 7 years in 70% of cases and by age of 9 years in 90% of cases.",
+     "style": "disc"
+    },
+    {
+     "text": "Watchful follow-up is sufficient in most cases.",
+     "style": "disc"
+    },
+    {
+     "text": "Multiple cutaneous lesions may be associated with visceral haemangiomas.",
+     "style": "disc"
+    },
+    {
+     "text": "Explain to the parents the nature of the haemangioma and the natural history.",
+     "style": "disc"
+    },
+    {
+     "text": "Document the findings. Obtain a medical photograph for the baby records.",
+     "style": "disc"
+    },
+    {
+     "text": "Refer lesions interfering with vision or near eye to Ophthalmologist.",
+     "style": "disc"
+    },
+    {
+     "text": "Rule out thrombocytopenia in large or multiple lesions. (Kasabach-Merritt Syndrome).",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange USS of the spine in cases of Lumbosacral Haemangiomas as they may be associated with a tethered cord.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange 1-2 monthly follow up in the Paediatric clinics.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-44"
+  },
+  {
+   "type": "h3",
+   "page": 669,
+   "text": "12.4.13 Café Au Lait Spots",
+   "id": "12.4-45"
+  },
+  {
+   "type": "chart",
+   "page": 669,
+   "chart": "fig-669-1",
+   "id": "12.4-46"
+  },
+  {
+   "type": "ul",
+   "page": 669,
+   "items": [
+    {
+     "text": "Café Au Lait are hyperpigmented macules that vary in colour from light brown",
+     "style": "disc"
+    },
+    {
+     "text": "Dark brown. The borders may be smooth or irregular.",
+     "style": "disc"
+    },
+    {
+     "text": "Solitary macules are seen in 0.3% of whites and in 18% of blacks and Asians.",
+     "style": "disc"
+    },
+    {
+     "text": "Café Au Lait are typically present at birth, although they are frequently missed.",
+     "style": "disc"
+    },
+    {
+     "text": "Suspect genetic disorder in the presence of numerous Café Au Lait macules. The most common encountered disorder is Neurofibromatosis Type 1.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with ≥ 6 Café au Lait spots which are ≥ 5 mm in greatest diameter should be assessed NF1. They are observed in 95% of cases of NF1.",
+     "style": "disc"
+    },
+    {
+     "text": "Café Au Lait macules are also seen in McCune-Albright Syndrome, Tuberous Sclerosis, Fanconi Anaemia, and Coffin-Siris Syndrome.",
+     "style": "disc"
+    },
+    {
+     "text": "Explain to the parents the association of NF1 if there is ≥ 6 lesions or other findings to suggest NF1. Measure the OFC. Look for freckling in the axillary or inguinal regions, Lisch nodules, bowed tibia, or swellings along nerve pathways suggestive of neurofibroma.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange routine follow up in cases with multiple Café Au Lait spots.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-47"
+  },
+  {
+   "type": "h3",
+   "page": 670,
+   "text": "12.4.14 Collodion Baby",
+   "id": "12.4-48"
+  },
+  {
+   "type": "chart",
+   "page": 670,
+   "chart": "fig-670-1",
+   "id": "12.4-49"
+  },
+  {
+   "type": "ul",
+   "page": 670,
+   "items": [
+    {
+     "text": "Admit to incubator care in NICU. Set the incubator humidity to 60%.",
+     "style": "dash"
+    },
+    {
+     "text": "Apply Petroleum Jelly or Liquid and White Soft Paraffin Ointment, 6 times daily.",
+     "style": "dash"
+    },
+    {
+     "text": "Ensure all medical, nursing staff and the parents watch hand hygiene very strictly.",
+     "style": "dash"
+    },
+    {
+     "text": "Arrange Paediatric Dermatology review as soon as possible.",
+     "style": "dash"
+    },
+    {
+     "text": "Take base line blood tests including Urea, Creatinine, CRP, and CBC.",
+     "style": "dash"
+    },
+    {
+     "text": "Start feeding as soon as possible. Use orogastric feeding in the first 48 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "Weigh daily. Extra fluids & nutrition are required due to energy & water loss.",
+     "style": "dash"
+    },
+    {
+     "text": "Check electrolytes daily for the first 5-7 days till the Na+ value is steady.",
+     "style": "dash"
+    },
+    {
+     "text": "Monitor the temperature hourly for the first 48 hours, then 3 hourly.",
+     "style": "dash"
+    },
+    {
+     "text": "Apply artificial tears (Hypromellose) frequently. Obtain ophthalmic Consultation.",
+     "style": "dash"
+    },
+    {
+     "text": "Treat with local and or systemic antibiotics if the skin develops infection.",
+     "style": "dash"
+    },
+    {
+     "text": "Pain score 3 hourly for the first week. Soft bedding is useful and analgesics before bathing and skin care are appropriate. Clean skin with Normal Saline.",
+     "style": "dash"
+    },
+    {
+     "text": "Start to reduce the humidity from day 7, by 5% every 24 hours as tolerated.",
+     "style": "dash"
+    },
+    {
+     "text": "Move the baby to a cot once the temperature and electrolytes are well maintained while on incubator Humidity of 40% for 1 week.",
+     "style": "dash"
+    }
+   ],
+   "id": "12.4-50"
+  },
+  {
+   "type": "h3",
+   "page": 671,
+   "text": "12.4.15 Congenital Melanocytic Naevus (CMN)",
+   "id": "12.4-51"
+  },
+  {
+   "type": "chart",
+   "page": 671,
+   "chart": "fig-671-1",
+   "id": "12.4-52"
+  },
+  {
+   "type": "ul",
+   "page": 671,
+   "items": [
+    {
+     "text": "Explain to the parents the benign nature of CMN in childhood for most babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with a large CMN plus multiple (especially >20) satellite nevi or with multiple medium-sized CMN are at risk for Neurocutaneous Melanosis. They should be followed by Neurological team. Arrange referral at the age of 1-2 months.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange appointment with Paediatric Dermatology at the age of 2 months.",
+     "style": "disc"
+    },
+    {
+     "text": "The unsightly appearance may require interventions.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.4-53"
+  },
+  {
+   "type": "h3",
+   "page": 672,
+   "text": "12.4.16 Visual Identification of Other Skin Lesions",
+   "id": "12.4-54"
+  },
+  {
+   "type": "table",
+   "page": 672,
+   "header": [
+    [
+     "{{img:neonatal-guideline/book/fig-672-2.webp}}",
+     "**Cutis Aplasia Congenita**"
+    ],
+    [
+     "{{img:neonatal-guideline/book/fig-672-1.webp}}",
+     "**Irritant Contact**",
+     "**Diaper Dermatitis**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-672-4.webp}}",
+      "**Cutis Marmorata Telangiectatica Congenita**"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-672-3.webp}}",
+      "**Candida Napkin**",
+      "**Dermatitis**"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-672-6.webp}}",
+      "**Cutis Marmorata (Marbled Skin)**"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-672-5.webp}}",
+      "**Subcutaneous Fat**",
+      "**Necrosis**"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-672-7.webp}}",
+      "**Epidermolysis Bullosa**"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-672-8.webp}}",
+      "**Bullous Impetigo**"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-672-9.webp}}",
+      "**Epidermolytic Ichthyosis**"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-672-10.webp}}",
+      "**Naevus Flammeus**",
+      "**(Port-Wine Stain)**"
+     ]
+    ],
+    [
+     [
+      "{{img:neonatal-guideline/book/fig-672-11.webp}}",
+      "**Incontinentia Pigmenti (IP)**"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-672-12.webp}}",
+      "**Molluscum**",
+      "**Contagiosum**"
+     ]
+    ]
+   ],
+   "id": "12.4-55"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-658-1",
+   "section": "12.4",
+   "page": 658,
+   "kind": "figure",
+   "title": "Neonatal skin lesions (1-14)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-658-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 682,
+    "box": [
+     312.6,
+     271.4,
+     562.0,
+     725.4
+    ]
+   },
+   "labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+   ]
+  },
+  {
+   "id": "fig-659-1",
+   "section": "12.4",
+   "page": 659,
+   "kind": "figure",
+   "title": "Erythema Toxicum Neonatorum (ETN)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-659-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 683,
+    "box": [
+     113.4,
+     117.9,
+     232.9,
+     206.7
+    ]
+   }
+  },
+  {
+   "id": "fig-659-2",
+   "section": "12.4",
+   "page": 659,
+   "kind": "figure",
+   "title": "Erythema Toxicum Neonatorum (ETN)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-659-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 683,
+    "box": [
+     384.1,
+     119.8,
+     495.6,
+     205.4
+    ]
+   }
+  },
+  {
+   "id": "fig-659-3",
+   "section": "12.4",
+   "page": 659,
+   "kind": "figure",
+   "title": "Erythema Toxicum Neonatorum (ETN)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-659-3.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 683,
+    "box": [
+     255.4,
+     121.0,
+     380.7,
+     205.5
+    ]
+   }
+  },
+  {
+   "id": "fig-660-1",
+   "section": "12.4",
+   "page": 660,
+   "kind": "figure",
+   "title": "Mongolian blue spot",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-660-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 684,
+    "box": [
+     102.2,
+     138.8,
+     516.7,
+     228.0
+    ]
+   }
+  },
+  {
+   "id": "fig-661-1",
+   "section": "12.4",
+   "page": 661,
+   "kind": "figure",
+   "title": "Naevus Simplex",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-661-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 685,
+    "box": [
+     122.8,
+     123.4,
+     498.4,
+     195.4
+    ]
+   }
+  },
+  {
+   "id": "fig-662-1",
+   "section": "12.4",
+   "page": 662,
+   "kind": "figure",
+   "title": "Congenital Milia",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-662-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 686,
+    "box": [
+     101.5,
+     132.2,
+     491.6,
+     218.6
+    ]
+   }
+  },
+  {
+   "id": "fig-663-1",
+   "section": "12.4",
+   "page": 663,
+   "kind": "figure",
+   "title": "Miliaria (Heat Rash)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-663-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 687,
+    "box": [
+     141.5,
+     128.3,
+     516.8,
+     216.1
+    ]
+   }
+  },
+  {
+   "id": "fig-664-1",
+   "section": "12.4",
+   "page": 664,
+   "kind": "figure",
+   "title": "Transient (Benign) Neonatal Pustular Melanosis (TNPM)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-664-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 688,
+    "box": [
+     115.0,
+     138.5,
+     457.5,
+     370.0
+    ]
+   }
+  },
+  {
+   "id": "fig-665-1",
+   "section": "12.4",
+   "page": 665,
+   "kind": "figure",
+   "title": "Naevus Sebaceous of Jadassohn",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-665-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 689,
+    "box": [
+     155.5,
+     113.0,
+     403.1,
+     191.4
+    ]
+   }
+  },
+  {
+   "id": "fig-666-1",
+   "section": "12.4",
+   "page": 666,
+   "kind": "figure",
+   "title": "Seborrhoeic Dermatitis and Cradle Cap",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-666-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 690,
+    "box": [
+     127.0,
+     143.1,
+     439.4,
+     226.6
+    ]
+   }
+  },
+  {
+   "id": "fig-666-2",
+   "section": "12.4",
+   "page": 666,
+   "kind": "figure",
+   "title": "Seborrhoeic Dermatitis and Cradle Cap",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-666-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 690,
+    "box": [
+     142.2,
+     227.1,
+     424.2,
+     313.5
+    ]
+   }
+  },
+  {
+   "id": "fig-667-1",
+   "section": "12.4",
+   "page": 667,
+   "kind": "figure",
+   "title": "Sucking Blisters",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-667-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 691,
+    "box": [
+     177.0,
+     104.0,
+     463.4,
+     197.5
+    ]
+   }
+  },
+  {
+   "id": "fig-668-1",
+   "section": "12.4",
+   "page": 668,
+   "kind": "figure",
+   "title": "Strawberry Haemangiomas",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-668-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 692,
+    "box": [
+     137.0,
+     119.0,
+     488.0,
+     183.2
+    ]
+   }
+  },
+  {
+   "id": "fig-669-1",
+   "section": "12.4",
+   "page": 669,
+   "kind": "figure",
+   "title": "Café Au Lait Spots",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-669-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 693,
+    "box": [
+     167.4,
+     113.2,
+     471.0,
+     193.0
+    ]
+   }
+  },
+  {
+   "id": "fig-670-1",
+   "section": "12.4",
+   "page": 670,
+   "kind": "figure",
+   "title": "Collodion Baby",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-670-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 694,
+    "box": [
+     171.2,
+     123.7,
+     450.8,
+     195.7
+    ]
+   }
+  },
+  {
+   "id": "fig-671-1",
+   "section": "12.4",
+   "page": 671,
+   "kind": "figure",
+   "title": "Congenital Melanocytic Naevus (CMN)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-671-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 695,
+    "box": [
+     223.0,
+     122.8,
+     401.5,
+     240.1
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

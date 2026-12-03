@@ -1,0 +1,711 @@
+{
+ "id": "11.12",
+ "title": "11.12 Developmental Dysplasia of the Hip",
+ "pages": [
+  619,
+  628
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 619,
+   "text": "11.12 Developmental Dysplasia of the Hip",
+   "id": "11.12-1"
+  },
+  {
+   "type": "h4",
+   "page": 619,
+   "text": "Synopsis & Key Points:",
+   "id": "11.12-2"
+  },
+  {
+   "type": "ul",
+   "page": 619,
+   "items": [
+    {
+     "text": "Developmental Hip Dysplasia (DHD), also known as Congenital Hip Dislocation, but proved to be not solely dislocation, but to have dysplastic features as well.",
+     "style": "disc"
+    },
+    {
+     "text": "Though not common in Africans, elsewhere it is one of the common musculoskeletal disorders in infants and young children.",
+     "style": "disc"
+    },
+    {
+     "text": "The abnormally developed dysplastic hip may show subluxation, dislocation or instability (dislocatable).",
+     "style": "disc"
+    },
+    {
+     "text": "Early detection during neonatal routine screening will help early diagnosis and management minimizing long term sequalae of late neglected presentation.",
+     "style": "disc"
+    },
+    {
+     "text": "In this topic, etiology, predisposing factors, clinical presentation, and physical examination and imaging modalities used in diagnosis will be discussed. Current concept in management protocols (both conservative and surgical) will also be outlined.",
+     "style": "disc"
+    },
+    {
+     "text": "Emphasis is placed on the importance of newborn screening, parental education, and follow-up care to optimize outcomes.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.12-3"
+  },
+  {
+   "type": "h4",
+   "page": 619,
+   "text": "Keywords:",
+   "id": "11.12-4"
+  },
+  {
+   "type": "ul",
+   "page": 619,
+   "items": [
+    {
+     "text": "DDH, Neonatal Screening, Pavlik Harness.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.12-5"
+  },
+  {
+   "type": "h3",
+   "page": 619,
+   "text": "11.12.1 Definition & Epidemiology",
+   "id": "11.12-6"
+  },
+  {
+   "type": "ul",
+   "page": 619,
+   "items": [
+    {
+     "text": "Developmental dysplasia of the hip (DDH) is a developmental anomaly that affects the acetabulum and proximal femur.",
+     "style": "disc"
+    },
+    {
+     "text": "It is characterized by inadequate development of the hip with impaired ossification of the lateral acetabular epiphysis.",
+     "style": "disc"
+    },
+    {
+     "text": "It comprises a range of clinical entities, ranging from simple mild instability, dislocation and sever dysplastic hips. The simplest description is that it is displacement of the femoral head from its central position in the acetabulum..",
+     "style": "disc"
+    },
+    {
+     "text": "It affects mainly girls (80%). Common in Europeans (1–5 in 1000 live births, compared to Africans.",
+     "style": "disc"
+    },
+    {
+     "text": "The left hip is involved in over 60% of cases. Hip instability is a noted in 1.7% in screening at birth, more than 80% of which will regain the stability by the age of eight weeks.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.12-7"
+  },
+  {
+   "type": "h3",
+   "page": 620,
+   "text": "11.12.2 Risk factors / Aetiology",
+   "id": "11.12-8"
+  },
+  {
+   "type": "ul",
+   "page": 620,
+   "items": [
+    {
+     "text": "The aetiology of DDH is multifactorial. Many prenatal and postnatal factors affect the development of the hip joint.",
+     "style": "disc"
+    },
+    {
+     "text": "Females are at more risk than males because of the circulating maternal hormones which lead to ligament laxity",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic components have been documented by the fact that the identical twin of an affected child’s has one third more chance of being affected compared to non-identical twins. Also affected parents’ child is one third more chance to be affected compared to normal parents.",
+     "style": "disc"
+    },
+    {
+     "text": "Inherited abnormal ligamentous laxity and shallow acetabulum have both been suggested as factors increasing susceptibility to DDH.",
+     "style": "disc"
+    },
+    {
+     "text": "Oligohydramnios",
+     "style": "disc"
+    },
+    {
+     "text": "high birth weight",
+     "style": "disc"
+    },
+    {
+     "text": "First-born child showed to increase the susceptibility to DH.",
+     "style": "disc"
+    },
+    {
+     "text": "There is no association between Idiopathic Congenital Talipes Equinovarus and DDH, however Talipes Calcaneovalgus, hyperextension of the knee and some other spinal deformities showed to be associated with DDH.",
+     "style": "disc"
+    },
+    {
+     "text": "Breech presentation has been also observed to be associated with DDH.",
+     "style": "disc"
+    },
+    {
+     "text": "Secondary DDH that is part of a generalized abnormality like arthrogryposis and myelomeningocele are often irreducible and difficult to treat.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.12-9"
+  },
+  {
+   "type": "h3",
+   "page": 620,
+   "text": "11.12.3 Clinical Presentation",
+   "id": "11.12-10"
+  },
+  {
+   "type": "h4",
+   "page": 620,
+   "text": "The key question is: is the hip dislocated?",
+   "id": "11.12-11"
+  },
+  {
+   "type": "ul",
+   "page": 620,
+   "items": [
+    {
+     "text": "positive Ortolani’s test (the hip is dislocated, try to reduce) or unstable and dislocatable,",
+     "style": "disc"
+    },
+    {
+     "text": "Positive Barlo’s test (the hip is in place try to get it out and reduce it again).",
+     "style": "disc"
+    },
+    {
+     "text": "In unilateral dislocation, the dislocated hip joint will not abduct to its full range, and there will be more skin folds in the upper thigh compared to the normal side (Fig.1) will be short, thus a positive Galeazzi test (Fig. 2, A), and radiological examination will confirm the diagnosis (Fig. 2 B).",
+     "style": "disc"
+    },
+    {
+     "text": "In performing Galeazzi test, do not mix with congenital short femur and proximal femoral deficiency. In neglected cases where presentation is late at walking age, Trendelenburg gait can be demonstrated.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.12-12"
+  },
+  {
+   "type": "chart",
+   "page": 621,
+   "chart": "fig-621-1",
+   "id": "11.12-13"
+  },
+  {
+   "type": "p",
+   "page": 621,
+   "text": "Fig. 1: left DDH case, note multiple creases and failure to fully abduct the left hip. (Photograph by the author)",
+   "id": "11.12-14"
+  },
+  {
+   "type": "chart",
+   "page": 621,
+   "chart": "fig-621-2",
+   "id": "11.12-15"
+  },
+  {
+   "type": "chart",
+   "page": 621,
+   "chart": "fig-621-3",
+   "id": "11.12-16"
+  },
+  {
+   "type": "p",
+   "page": 621,
+   "text": "A B",
+   "id": "11.12-17"
+  },
+  {
+   "type": "p",
+   "page": 621,
+   "text": "Fig. 2, a: Positive Galeazzi Test, right sided DDH, b: X-ray of the same patient showing right hip dislocation. (Photograph by the author)",
+   "id": "11.12-18"
+  },
+  {
+   "type": "h3",
+   "page": 621,
+   "text": "11.12.4 Diagnosis & Workup",
+   "id": "11.12-19"
+  },
+  {
+   "type": "ul",
+   "page": 621,
+   "items": [
+    {
+     "text": "After obtaining a thorough patient history and conducting a comprehensive clinical examination, the relevant findings are typically apparent, facilitating an accurate clinical diagnosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Imaging is the most important diagnostic tool involved in confirming the diagnosis of DDH. Ultrasound is the investigation of choice in the age group between four weeks and four months. Beware that US will give misleading false results if performed before the age of four weeks.",
+     "style": "disc"
+    },
+    {
+     "text": "After the age of four months, ossification centres appear thus, radiological examination can be of diagnostic value.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.12-20"
+  },
+  {
+   "type": "h3",
+   "page": 622,
+   "text": "11.12.5 Treatment Details",
+   "id": "11.12-21"
+  },
+  {
+   "type": "p",
+   "page": 622,
+   "text": "For the treatment algorithm, refer to Fig.5.",
+   "id": "11.12-22"
+  },
+  {
+   "type": "chart",
+   "page": 622,
+   "chart": "fig-622-1",
+   "id": "11.12-23"
+  },
+  {
+   "type": "chart",
+   "page": 622,
+   "chart": "fig-622-2",
+   "id": "11.12-24"
+  },
+  {
+   "type": "p",
+   "page": 622,
+   "text": "A B",
+   "id": "11.12-25"
+  },
+  {
+   "type": "p",
+   "page": 622,
+   "text": "Fig.3.A: Tübingen hip abduction brace, B: Hip spica after closed reduction under general anaesthesia (Photographs by the author).",
+   "id": "11.12-26"
+  },
+  {
+   "type": "chart",
+   "page": 623,
+   "chart": "fig-623-1",
+   "id": "11.12-27"
+  },
+  {
+   "type": "chart",
+   "page": 624,
+   "chart": "fig-624-1",
+   "id": "11.12-28"
+  },
+  {
+   "type": "chart",
+   "page": 625,
+   "chart": "fig-625-1",
+   "id": "11.12-29"
+  },
+  {
+   "type": "chart",
+   "page": 626,
+   "chart": "fig-626-1",
+   "id": "11.12-30"
+  },
+  {
+   "type": "h4",
+   "page": 627,
+   "text": "Summary:",
+   "id": "11.12-31"
+  },
+  {
+   "type": "p",
+   "page": 627,
+   "text": "**Overview:** DDH is a spectrum of hip joint abnormalities, from instability to complete dislocation. Early detection is very important for successful treatment and preventing long-term problems.",
+   "id": "11.12-32"
+  },
+  {
+   "type": "p",
+   "page": 627,
+   "text": "Key Points:",
+   "id": "11.12-33"
+  },
+  {
+   "type": "ul",
+   "page": 627,
+   "items": [
+    {
+     "text": "**Who is affected?** It is more common in females, babies born in the breech position, and first-born children. The left hip is most frequently involved.",
+     "style": "disc"
+    },
+    {
+     "text": "**Diagnosis:** Diagnosis relies heavily on **newborn clinical examination** using specific tests (Ortolani and Barlow).",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Ultrasound** is used for confirmation in infants **aged 4 weeks to 4 months**.",
+       "style": "circle"
+      },
+      {
+       "text": "X-ray is used after 4 months of age.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Important Note:** Many newborns with hip instability at birth (over 80%) stabilize on their own within two months. Management:",
+     "style": "disc"
+    },
+    {
+     "text": "**Cases discovered early:** are usually successfully treated with non-surgical methods like wide pampers and **Pavlik harness**.",
+     "style": "disc"
+    },
+    {
+     "text": "**Late or Complex Cases:** May require complex surgical procedures.",
+     "style": "disc"
+    },
+    {
+     "text": "**Outcome of management:** Success depends on **newborn screening, early diagnosis**, parental education, and consistent follow-up care.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.12-34"
+  },
+  {
+   "type": "h4",
+   "page": 628,
+   "text": "References & Further Reading",
+   "id": "11.12-35"
+  },
+  {
+   "type": "ul",
+   "page": 628,
+   "items": [
+    {
+     "text": "Hefti, F., Pediatric Orthopedics in Practice 2007th Edition,",
+     "style": "circle"
+    },
+    {
+     "text": "Paediatric Orthopaedics in Clinical Practice",
+     "style": "circle"
+    },
+    {
+     "text": "Samir Shaheen, Atlas of Paediatric Orthopaedics, in Press.",
+     "style": "circle"
+    }
+   ],
+   "id": "11.12-36"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-621-1",
+   "section": "11.12",
+   "page": 621,
+   "kind": "figure",
+   "title": "Fig. 1: left DDH case",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-621-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 645,
+    "box": [
+     155.2,
+     75.8,
+     401.3,
+     246.7
+    ]
+   }
+  },
+  {
+   "id": "fig-621-2",
+   "section": "11.12",
+   "page": 621,
+   "kind": "figure",
+   "title": "DDH",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-621-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 645,
+    "box": [
+     302.8,
+     317.8,
+     523.1,
+     467.4
+    ]
+   }
+  },
+  {
+   "id": "fig-621-3",
+   "section": "11.12",
+   "page": 621,
+   "kind": "figure",
+   "title": "DDH",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-621-3.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 645,
+    "box": [
+     67.6,
+     321.8,
+     299.2,
+     471.4
+    ]
+   }
+  },
+  {
+   "id": "fig-622-1",
+   "section": "11.12",
+   "page": 622,
+   "kind": "figure",
+   "title": "Fig.3.A: Tübingen hip abduction brace",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-622-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 646,
+    "box": [
+     72.0,
+     141.4,
+     300.5,
+     332.4
+    ]
+   }
+  },
+  {
+   "id": "fig-622-2",
+   "section": "11.12",
+   "page": 622,
+   "kind": "figure",
+   "title": "Fig.3.B: Hip spica after closed reduction",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-622-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 646,
+    "box": [
+     311.1,
+     142.1,
+     547.1,
+     327.3
+    ]
+   }
+  },
+  {
+   "id": "fig-623-1",
+   "section": "11.12",
+   "page": 623,
+   "kind": "figure",
+   "title": "Management Algorithm: Developmental Dysplasia of the Hip (DDH), Birth to 6 Weeks",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-623-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management Algorithm",
+    "**Developmental Dysplasia of the Hip (DDH)**",
+    "**Age Group: Birth to 6 Weeks**",
+    "> ❶ **Screening**",
+    "- Identify and assess known risk factors for DDH",
+    "> ❷ **Physical Examination**",
+    "Perform structured clinical assessment — four parallel evaluation paths below",
+    "> COLUMN A: **Observation**",
+    "- Restricted hip abduction",
+    "- Asymmetrical skin folds",
+    "> COLUMN B: **Ortolani Test**",
+    "- Test for dislocated hip that can be reduced",
+    "**Positive Ortolani’s Test**",
+    "Dislocated hip (reducible)",
+    "→ Immediate referral to orthopaedist",
+    "→ Pavlik harness application",
+    "> COLUMN C: **Barlow Test**",
+    "- Test for dislocatable (unstable) hip",
+    "**Positive Barlow’s Test**",
+    "Dislocatable (unstable) hip",
+    "→ Re-evaluate in 2 weeks",
+    "→ If persistent: prescribe Pavlik harness",
+    "> COLUMN D: **Ultrasound**",
+    "- After 4 weeks",
+    "- Mandatory screening",
+    "**Mild Instability on Ultrasound**",
+    "→ Observe closely",
+    "→ Advise wide-nappy (double-diapering) positioning",
+    "→ Over 90% resolve within 2 months",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 647,
+    "box": [
+     72.0,
+     72.0,
+     505.5,
+     717.8
+    ]
+   }
+  },
+  {
+   "id": "fig-624-1",
+   "section": "11.12",
+   "page": 624,
+   "kind": "figure",
+   "title": "Management Algorithm: Developmental Dysplasia of the Hip (DDH), 6 Weeks to 6 Months",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-624-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management Algorithm",
+    "**Developmental Dysplasia of the Hip (DDH)**",
+    "**Age Group:** 6 Weeks to 6 Months",
+    "**STEP 1: PHYSICAL EXAMINATION**",
+    "> ① **Physical Examination**",
+    "Three key clinical findings — **any one** indicates further investigation",
+    "- LEFT: **Restriction in Hip Abduction**",
+    "- CENTER: **Asymmetric Skin Folds**",
+    "- RIGHT: **Positive Galeazzi Sign**",
+    "**STEP 2: INVESTIGATIONS**",
+    "> ② **Investigations**",
+    "Select imaging modality based on ossification centre maturity",
+    "> LEFT INVESTIGATION BOX: **Ultrasound + X-Ray**",
+    "- Choice depends on appearance of ossification centre",
+    "- Ultrasound preferred in younger infants",
+    "- X-ray when ossification centre is visible",
+    "> RIGHT INVESTIGATION BOX: **Radiological Findings**",
+    "- Acetabular index > 25° = abnormal",
+    "- Disrupted Shenton’s line",
+    "**STEP 3: MANAGEMENT**",
+    "> ③ **Management — Unstable Hips**",
+    "Two pathways based on severity and response to initial treatment",
+    "> LEFT TREATMENT BOX: **Harness / Brace Treatment**",
+    "- Pavlik Harness OR Tübingen hip abduction brace",
+    "- Duration: 6–12 weeks",
+    "- Worn 23 hours per day, gradually tapered",
+    "⚠️ Avoid over-abduction — risk of Avascular Necrosis of femoral head",
+    "> RIGHT TREATMENT BOX: **Follow-Up & Escalation**",
+    "- Repeat Ultrasound + X-ray every 3 weeks",
+    "- If no improvement detected:",
+    "→ Reduction under General Anaesthesia",
+    "→ Hip plaster Spica cast application",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 648,
+    "box": [
+     72.0,
+     72.0,
+     523.2,
+     744.2
+    ]
+   }
+  },
+  {
+   "id": "fig-625-1",
+   "section": "11.12",
+   "page": 625,
+   "kind": "figure",
+   "title": "Management Algorithm: Developmental Dysplasia of the Hip (DDH), 6 – 18 Months",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-625-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management Algorithm",
+    "**Developmental Dysplasia of the Hip (DDH)**",
+    "Age Group: 6 – 18 Months",
+    "**STEP 1: PHYSICAL EXAMINATION**",
+    "> ① **Physical Examination**",
+    "Any of the following findings indicates further investigation:",
+    "- **Delayed Walking**: Delayed motor milestone",
+    "- **Trendelenburg Gait**: Abnormal pelvis tilt on weight-bearing",
+    "- **Limb-Length Discrepancy**: Apparent or true shortening of limb",
+    "Any finding present ⇨",
+    "**STEP 2: INVESTIGATIONS**",
+    "> BOX 2: ② **Investigations**",
+    "Select imaging modality based on ossification centre maturity:",
+    "- **Ultrasound** — preferred when ossification centre is not yet visible",
+    "- **X-Ray** — preferred when ossification centre has appeared",
+    "**STEP 3: MANAGEMENT**",
+    "> BOX 3: ③ **Management — Unstable / Dislocated Hip**",
+    "Four parallel management considerations:",
+    "**Closed Reduction + Spica Cast**",
+    "- Hip positioned at 90° flexion and 60° abduction",
+    "- Spica cast applied and maintained",
+    "**Precautions**",
+    "- Avoid excessive abduction",
+    "⚠️ Guard against Avascular Necrosis of the Femoral Head (AVN)",
+    "**Follow-Up Imaging**",
+    "- Arthrography may be required at 12 weeks",
+    "- Assess reduction adequacy",
+    "**If Joint Remains Dislocated**",
+    "- Re-evaluate reduction",
+    "- Consider escalation of treatment",
+    "> ESCALATION BOX: ⚠️ **Persistent Dislocation**",
+    "- Open Reduction under General Anaesthesia",
+    "- Reassess and repeat Spica casting",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 649,
+    "box": [
+     72.0,
+     72.0,
+     523.2,
+     744.2
+    ]
+   }
+  },
+  {
+   "id": "fig-626-1",
+   "section": "11.12",
+   "page": 626,
+   "kind": "figure",
+   "title": "Management Algorithm: Developmental Dysplasia of the Hip (DDH), 18 Months and Above",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-626-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management Algorithm",
+    "**Developmental Dysplasia of the Hip (DDH)**",
+    "Age Group: 18 Months and Above",
+    "**STEP 1: PHYSICAL EXAMINATION**",
+    "> ① **Physical Examination**",
+    "Key clinical findings on examination:",
+    "- **Trendelenburg Gait**: Abnormal pelvic tilt during single-leg stance — indicates hip abductor weakness",
+    "- **Limb-Length Discrepancy**: Apparent or true shortening of the affected limb",
+    "Proceed to investigations ⇨",
+    "**STEP 2: INVESTIGATIONS**",
+    "> ② **Investigations**",
+    "- X-Ray — Anteroposterior (AP) Pelvis view",
+    "- Assess acetabular index, femoral head position, and Shenton’s line continuity",
+    "**STEP 3: MANAGEMENT**",
+    "> ③ **Management**",
+    "Surgical intervention required at this age group — select osteotomy type:",
+    "**Salter Osteotomy**",
+    "- Indicated for young children",
+    "- Redirects the acetabulum to improve femoral head coverage",
+    "- Combined with open reduction if needed",
+    "**Pemberton / Dega Osteotomy**",
+    "- Indicated for neglected or late-presenting cases",
+    "- Reshapes the acetabulum for improved coverage",
+    "- Dega osteotomy: alternative technique",
+    "**Derotation Femoral Osteotomy**",
+    "- Corrects femoral anteversion",
+    "- Performed with femoral shortening",
+    "- Reduces tension on soft tissues after reduction",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 650,
+    "box": [
+     72.0,
+     72.0,
+     523.2,
+     744.2
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

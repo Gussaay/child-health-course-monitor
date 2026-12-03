@@ -330,6 +330,7 @@ def build_section(pdf, sid):
                 'pdfText': [clean_text(x, fixes) for x in b['lines']], 'text': meta.get('text', []), 'region': reg,
                 **({'table': meta['table']} if meta.get('table') else {}),
                 **({'after': meta['after']} if meta.get('after') else {}),
+                **({'labels': meta['labels']} if meta.get('labels') else {}),
             }
             out.append({'type': 'chart', 'page': b['page'], 'chart': rid})
             continue

@@ -157,7 +157,9 @@ def table_block(page, box, words, pics=()):
             lines = [f'{{{{pic:{n}}}}}' for n in cell_pics] + lines if cell_pics else lines
             # the first column holds labels: one phrase, however it wrapped
             if xa == x0 and len(cols) > 2 and lines and not any(l.startswith('• ') for l in lines):
-                lines = [' '.join(lines).replace('** **', ' ')]
+                pics_ = [l for l in lines if l.startswith('{{pic:')]
+                text_ = [l for l in lines if not l.startswith('{{pic:')]
+                lines = pics_ + ([' '.join(text_).replace('** **', ' ')] if text_ else [])
             row.append(lines)
         if any(row): rows.append(row)
     return {'header': rows[0], 'rows': rows[1:]} if rows else None
@@ -225,6 +227,9 @@ def line_texts(words):
         if not marker and re.fullmatch(r'(\d{1,2}[.)]|\(\d{1,2}\)|[A-Za-z][.)])', ws[0]['text']) and len(ws) > 1 and not re.match(r'\d+\.\d', ws[0]['text']):
             num = ws[0]['text']; marker = ws[0]; ws = ws[1:]
         textw = [w for w in ws if w['text'].strip()]
+        # a bullet left at the end of a line (the next bullet's mark, set on the line above) is not text of this line
+        trailing_mark = len(textw) > 1 and textw[-1]['text'] in ('•',)
+        if trailing_mark: textw = textw[:-1]
         if not textw: continue
         bold_all = all(is_bold(w['fontname']) for w in textw if w['fontname'] != 'Emoji') and any(w['fontname'] != 'Emoji' for w in textw)
         parts = []
@@ -279,7 +284,14 @@ def build(pdf_path, first, last, offset, label=None, regions=None, auto_pictures
         in_table = lambda b: any(within(b, t) for t in tables)
         loose = [(n, b) for n, b in pics if auto_pictures and not in_table(b) and not any(within(b, h['box'], 6) for h in hand)]
         # a short, wide picture with sentences printed on it is a coloured box behind text: its text stays text
-        loose = [(n, b) for n, b in loose if not (b[3] - b[1] < 90 and len([w for w in words if inside(w, b)]) > 3)]
+        # (also any picture with lines of real text over most of it: a background panel, e.g. the green boxes of p.559)
+        def is_panel(b):
+            inw = [w for w in words if inside(w, b)]
+            if b[3] - b[1] < 90 and len(inw) > 3: return True
+            if b[3] - b[1] < 60 and b[2] - b[0] > 300 and inw: return True   # a title bar with its title on it
+            lines_on = len({round(w['top'] / 4) for w in inw})
+            return lines_on >= 3 and lines_on * 14 > 0.5 * (b[3] - b[1])
+        loose = [(n, b) for n, b in loose if not is_panel(b)]
         areas = [dict(h, auto=False) for h in hand] + [{'box': b, 'kind': 'picture', 'pic': n, 'auto': True} for n, b in loose]
         taken = lambda w: any(inside(w, a['box']) for a in areas) or any(inside(w, t) for t in tables)
         flow = [w for w in words if not taken(w)]

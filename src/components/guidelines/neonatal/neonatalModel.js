@@ -115,7 +115,7 @@ export function flowOrder(chart) {
 export function formLines(form) {
     if (!form) return [];
     if (form.kind === 'checklist') return [form.tag, form.title, form.brand, ...(form.items || []).flatMap((it) => [it.en, it.ar]), form.logos].filter(Boolean);
-    if (form.kind === 'fields') return [form.tag, form.title, ...form.sections.flatMap((x) => [x.title, ...x.fields.flatMap((f) => [f.label, ...(f.options || [])])])].map((x) => plain(x || '')).filter(Boolean);
+    if (form.kind === 'fields') return [form.tag, form.title, ...form.sections.flatMap((x) => [x.title, ...(x.eyes || []), ...x.fields.flatMap((f) => [f.label, ...(f.options || []), ...(f.rows || []), ...(f.perEye || [])])]), form.footnote].map((x) => plain(x || '')).filter(Boolean);
     if (form.kind === 'score') return [form.title, form.tag, ...form.groups.flatMap((g) => [g.title, ...g.items.flatMap((it) => [it.label, ...it.options.map(([l, n]) => `${l} = ${n}`)])]), form.total, ...(form.instructions || []).map(textLine)].map((x) => plain(x || '')).filter(Boolean);
     if (form.kind === 'record') return [form.tag, form.title, form.rules?.title, ...(form.rules?.lines || []), ...(form.columns || []).map((c) => c.label), form.footnote].map((x) => plain(x || '')).filter(Boolean);
     return [form.title].filter(Boolean);
@@ -361,11 +361,16 @@ export function formHtml(form, values = {}, base = '') {
         const val = (id) => values[id] ?? '';
         const show = (f) => {
             if (f.type === 'check') { const on = new Set(String(val(f.id)).split('|')); return f.options.map((o) => `${on.has(o) ? '☑' : '☐'} ${esc(o)}`).join('&nbsp;&nbsp; '); }
+            if (f.type === 'eyes') {
+                const rows = [...(f.rows || []), ...(f.perEye || [])];
+                if (!rows.length) return `${esc(val(`${f.id}.0`))} | ${esc(val(`${f.id}.1`))}`;
+                return rows.map((r, ri) => `${esc(r)} ${esc(val(`${f.id}.${ri}.0`)) || '___'} | ${esc(val(`${f.id}.${ri}.1`)) || '___'}`).join('<br>');
+            }
             if (f.type === 'choice') return `${f.specify ? `${esc(val(`${f.id}_name`))} ` : ''}${f.options.map((o) => `${val(f.id) === o ? '☑' : '☐'} ${rich(o)}`).join('&nbsp;&nbsp; ')}${f.days ? ` ${esc(val(`${f.id}_days`)) || '_____'} days` : ''}`;
             return esc(val(f.id)) || '……………………………';
         };
-        const secs = form.sections.map((x) => `${x.title ? `<div class="grp" style="background:#d1d5db;text-align:center;font-weight:bold;padding:.2em">${esc(x.title)}</div>` : ''}<table class="tb">${x.fields.map((f) => `<tr>${f.label ? `<td style="width:40%">${rich(f.label)}</td>` : ''}<td${f.label ? '' : ' colspan="2"'}>${show(f)}</td></tr>`).join('')}</table>`).join('');
-        return `<section class="form"><div style="text-align:center;font-weight:bold">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3>${secs}</section>`;
+        const secs = form.sections.map((x) => `${x.eyes ? `<div style="text-align:right;font-size:9pt">${x.eyes.map(esc).join(' | ')}</div>` : ''}${x.title ? `<div class="grp" style="background:#d1d5db;text-align:center;font-weight:bold;padding:.2em">${esc(x.title)}</div>` : ''}<table class="tb">${x.fields.map((f) => `<tr>${f.label ? `<td style="width:40%">${rich(f.label)}</td>` : ''}<td${f.label ? '' : ' colspan="2"'}>${show(f)}</td></tr>`).join('')}</table>`).join('');
+        return `<section class="form"><div style="text-align:center;font-weight:bold">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3>${secs}${form.footnote ? `<p>${rich(form.footnote)}</p>` : ''}</section>`;
     }
     if (form.kind === 'score') {
         const cols = Math.max(1, Number(values.__cols) || 1);

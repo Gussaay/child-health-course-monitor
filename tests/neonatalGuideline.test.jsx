@@ -18,7 +18,10 @@ import sectionAuthors from '../src/components/guidelines/neonatal/content/sectio
 import abbreviations from '../src/components/guidelines/neonatal/content/abbreviations.json';
 import { CHAPTERS, FRONT_MATTER } from '../src/components/guidelines/neonatal/contents';
 
-// Chapters 2 to 4, every section (vite's glob, as the app loads them)
+// Chapters 2 to 13, every section (vite's glob, as the app loads them)
+const ch1013 = Object.entries(import.meta.glob('../src/components/guidelines/neonatal/content/1[0-3].*.json', { eager: true }))
+    .map(([, m]) => m.default || m)
+    .sort((a, b) => { const x = a.id.split('.').map(Number); const y = b.id.split('.').map(Number); return x[0] - y[0] || x[1] - y[1]; });
 const ch59all = Object.entries(import.meta.glob('../src/components/guidelines/neonatal/content/[5-9].*.json', { eager: true }))
     .map(([, m]) => m.default || m)
     .sort((a, b) => { const x = a.id.split('.').map(Number); const y = b.id.split('.').map(Number); return x[0] - y[0] || x[1] - y[1]; });
@@ -34,7 +37,7 @@ import { readPlace, hasInteractive, isGuidelineBook } from '../src/components/gu
 
 const front = [cover, preface, forward, acknowledgement, committee, contributors, chapterAuthors, sectionAuthors, abbreviations];
 const sections = [s11, s12, s13, s14, s15, s16];
-const book = [...front, ...sections, ...ch234, ...ch59all];
+const book = [...front, ...sections, ...ch234, ...ch59all, ...ch1013];
 const all = (sec) => sec.blocks.flatMap((b) => blockLines(b, sec.charts, sec.forms, sec.signatures)).join('\n');
 
 describe('National neonatal guidelines: contents', () => {
@@ -49,8 +52,8 @@ describe('National neonatal guidelines: contents', () => {
         pages.slice(1).forEach((p, i) => expect(p).toBeGreaterThanOrEqual(pages[i]));
     });
 
-    it('has the front matter and chapters 1 to 9 in the app, in book order, and only those so far', () => {
-        const ids = [...FRONT_MATTER.sections, ...CHAPTERS.slice(0, 9).flatMap((c) => c.sections)].map((x) => x.id);
+    it('has the front matter and all 13 chapters in the app, in book order', () => {
+        const ids = [...FRONT_MATTER.sections, ...CHAPTERS.flatMap((c) => c.sections)].map((x) => x.id);
         expect(builtIds()).toEqual(ids);
         expect(book.map((x) => x.id)).toEqual(ids.slice(0, book.length));
         expect(pickSection('1.4')).toBe('1.4');
@@ -59,7 +62,8 @@ describe('National neonatal guidelines: contents', () => {
         expect(neighbours('1.2').next.id).toBe('1.3');
         expect(neighbours('1.6').next.id).toBe('2.1');
         expect(neighbours('4.9').next.id).toBe('5.1');
-        expect(neighbours('9.15').next).toBeNull();
+        expect(neighbours('9.15').next.id).toBe('10.1');
+        expect(neighbours('13.6').next).toBeNull();
     });
 
     it('has the front matter pages ii-vi and xii-xxv (the printed contents, vii-xi, is the contents page)', () => {
@@ -95,7 +99,8 @@ describe('National neonatal guidelines: contents', () => {
         expect(findPage('33', book)).toEqual({ section: '1.3', page: 33 });
         expect(findPage('XII', book)).toEqual({ section: 'contributors', page: 'xii' });
         expect(findPage('120', book)).toEqual({ section: '2.8', page: 120 });
-        expect(findPage('560', book).missing.id).toBe('10.2');
+        expect(findPage('560', book)).toEqual({ section: '10.2', page: 560 });
+        expect(findPage('713', book)).toEqual({ section: '13.6', page: 713 });
         expect(findPage('900', book)).toBeNull();
     });
 
@@ -340,6 +345,29 @@ describe('Chapters 5 to 9 as printed', async () => {
     });
 });
 
+describe('Chapters 10 to 13 as printed', () => {
+    const byId = Object.fromEntries(ch1013.map((x) => [x.id, x]));
+    it('has all 27 sections, every printed page from 550 to 713 once, in order', () => {
+        expect(ch1013.map((x) => x.id)).toEqual(CHAPTERS.slice(9).flatMap((c) => c.sections.map((x) => x.id)));
+        const pages = ch1013.flatMap((x) => [...new Set(x.blocks.map((b) => b.page))]);
+        const want = Array.from({ length: 713 - 550 + 1 }, (_, i) => 550 + i).filter((p) => ![571, 629, 684].includes(p));   // chapter title pages
+        expect(pages).toEqual(want);
+    });
+    it('types every chart printed as a picture', () => {
+        const pics = ch1013.flatMap((x) => x.charts).filter((c) => c.kind === 'figure' && c.group === 'chart');
+        expect(pics.map((c) => c.id)).toEqual(['fig-554-1', 'fig-557-1', 'rop-prevention-levels', 'fig-563-1', 'fig-592-1', 'fig-594-1', 'fig-605-1', 'fig-606-1', 'fig-610-1', 'fig-623-1', 'fig-624-1', 'fig-625-1', 'fig-626-1', 'fig-685-1', 'hand-hygiene']);
+        pics.forEach((c) => expect((c.text || []).length + (c.table ? 1 : 0)).toBeGreaterThan(0));
+        const ddh = chartLines(pics.find((c) => c.id === 'fig-624-1')).join('\n');
+        expect(ddh).toContain('Acetabular index > 25° = abnormal');
+        expect(ddh).toContain('Pavlik Harness OR Tübingen hip abduction brace');
+    });
+    it('has the two-page ROP screening request form (pp.564-565) as one fillable form', () => {
+        const f = formsOf([byId['10.2']]).find((x) => x.id === 'rop-request');
+        expect(f.pages).toEqual([564, 565]);
+        expect(byId['10.2'].blocks.find((b) => b.page === 565).type).toBe('formcont');
+    });
+});
+
 describe('Search', () => {
     const index = buildIndex(sections);
     it('finds a line and says where it is', () => {
@@ -425,7 +453,7 @@ describe('The page', async () => {
         // chapter 1 opens by itself, listing its six sections
         ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6'].forEach((id) => expect(html).toContain(`data-toc-section="${id}"`));
         expect(html).toContain('6 of 6 in the app');
-        expect(html).toContain('Not in the app yet');
+        expect(html).not.toContain('Not in the app yet');
         expect(html).not.toContain('ng-section"');
     });
     it('reads a section with contents, the drop-down, page marks, print and previous / next', () => {
@@ -433,8 +461,9 @@ describe('The page', async () => {
         ['ng-back-contents', 'ng-search', 'ng-section-select', 'ng-print', 'ng-pager', 'ng-page', 'ng-callout'].forEach((id) => expect(html).toContain(id));
         expect(html).toContain('data-section="1.2"');
         expect(html).toContain('id="ng-p-19"');
-        // sections not in the app yet are listed but cannot be chosen
-        expect(html).toMatch(/<option value="10.1" disabled="">10.1 {2}Neonatal Hearing Screening \(coming\)<\/option>/);
+        // every section can be chosen
+        expect(html).not.toContain('disabled=""');
+        expect(html).toMatch(/<option value="10.1">10.1 {2}Neonatal Hearing Screening<\/option>/);
         expect(html).toMatch(/<option value="2.1">2.1 {2}Oxygen Delivery in Neonates<\/option>/);
         expect(html).toMatch(/<option value="1.3">1.3 {2}Neonatal Resuscitation<\/option>/);
         expect(html).toMatch(/<option value="preface">Preface<\/option>/);
@@ -448,7 +477,7 @@ describe('The page', async () => {
         expect(charts).toContain('5 charts and flowcharts');
         // chapter 1 opens by itself; the others fold
         expect(charts.match(/data-list-item=/g)).toHaveLength(5);
-        expect(chartsOf(book).length).toBe(5 + chartsOf(ch234).length + chartsOf(ch59all).length);
+        expect(chartsOf(book).length).toBe(5 + chartsOf(ch234).length + chartsOf(ch59all).length + chartsOf(ch1013).length);
         expect(charts).not.toContain('data-testid="ng-chart"');
         ['Standard Interventions According to Level of Care', 'SUDAN NEONATAL RESUSCITATION FLOWCHART'].forEach((x) => expect(charts).toContain(x));
         // a chart opens in a pop-up (a link to one chart opens it there)
@@ -463,7 +492,7 @@ describe('The page', async () => {
         const forms = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'forms' })} go={go} preloaded={book} />);
         expect(forms).toContain('ng-forms');
         expect(forms).toContain('>1 form<');
-        expect(formsOf(book).map((f) => f.id)).toEqual(['kmc-positioning-checklist', 'apnoea-record', 'wat-1', 'case-report', 'culture-request', 'culture-result']);
+        expect(formsOf(book).map((f) => f.id)).toEqual(['kmc-positioning-checklist', 'apnoea-record', 'wat-1', 'case-report', 'culture-request', 'culture-result', 'rop-request']);
         expect(forms).toContain('KMC positioning checklist');
         expect(forms).not.toContain('ng-popup');
         expect(forms).not.toContain('type="checkbox"');

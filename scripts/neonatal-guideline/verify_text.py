@@ -79,6 +79,8 @@ def words_of_page(pdf, plumber, page, areas=()):
         # a bullet starting the line is layout; list numbers are kept (the app keeps them too)
         if toks and (toks[0] in MARK or toks[0] == '-'):
             toks = toks[1:]
+        if len(toks) > 1 and toks[-1] == '•':   # a bullet left at the end of the line above its item
+            toks = toks[:-1]
         if toks and flow and flow[-1].endswith('-') and toks[0][:1].islower():
             flow[-1] += toks.pop(0)
         flow += toks
@@ -99,6 +101,13 @@ def areas_of(sec):
             out.append((c['region']['pdf_page'], c['region']['box'], c['id'], collections.Counter(w for l in c.get('pdfText', []) for w in split(l) if w not in MARK)))
     for f in sec.get('forms', []):
         if isinstance(f.get('region'), dict):   # what the form shows: its rules, column headings and footnote
+            if f.get('textLayer'):
+                # a form printed as text: every word the PDF prints there must be in the form (labels, options,
+                # titles), and the form must add no word the PDF does not print (compared as sets of words)
+                f_lines = [f.get('tag', ''), f.get('title', ''), f.get('footnote', '')] + [x for sec in f['sections'] for x in
+                           [sec.get('title', ''), *(sec.get('eyes') or []), *(t for fl in sec['fields'] for t in [fl.get('label', ''), *(fl.get('options') or []), *(fl.get('rows') or []), *(fl.get('perEye') or [])])]]
+                out.append(('textform', f['id'], [p2 for p2 in range(f['pages'][0], f['pages'][-1] + 1)], set(re.sub(r'[^\w%+]', '', w).lower() for l in f_lines for w in split(l)) - {''}))
+                continue
             if f.get('kind') in ('score', 'fields'):
                 # a form printed as a picture: its typed words are checked by OCR (verify_pictures.py); here,
                 # any text the PDF hides behind the picture must be what the builder kept with it (pdfText)
@@ -153,7 +162,10 @@ if __name__ == '__main__':
         lo, hi = pdf_range(sid)
         areas = areas_of(sec)
         typed_bad = 0
+        tf_pages = {p2 + OFFSET for x in areas if x[0] == 'textform' for p2 in x[2]}
         for pp in range(lo, hi + 1):
+            if pp in tf_pages:   # a page holding a form printed as text: checked as the form (below)
+                continue
             if pp in TYPED:
                 raw = subprocess.run(['pdftotext', '-f', str(pp), '-l', str(pp), pdf, '-'], capture_output=True, text=True).stdout
                 raw = '\n'.join(l for l in raw.splitlines() if 'Sudan National Neonatal Guidelines' not in l and not re.fullmatch(r'\s*\d+\s*', l) and 'Chapter (' not in l)
@@ -165,7 +177,7 @@ if __name__ == '__main__':
                 print(f'   typed page p.{page_label(pp)}: {sum(a_l.values())} PDF letters, ' + ('same letters' if not miss and not extra else f'missing {dict(miss)} extra {dict(extra)}'))
                 typed_bad += bool(miss or extra)
                 continue
-            f, t, ar = words_of_page(pdf, plumber, pp, [(box, key) for p2, box, key, _ in areas if p2 == pp])
+            f, t, ar = words_of_page(pdf, plumber, pp, [(x[1], x[2]) for x in areas if x[0] == pp])
             a += f; ptables += [(page_label(pp), c) for c in t]; pareas.update(ar)
         # the section's own documented corrections (build_sections.py) apply to the PDF side too
         joined = ' '.join(a)
@@ -192,6 +204,16 @@ if __name__ == '__main__':
         bad += len(diffs) + (len(ptables) != len(btables)) + typed_bad
         def same_letters(pc, bc):
             return sorted(''.join(w * n for w, n in pc.items())) == sorted(''.join(w * n for w, n in bc.items()))
+        for item in [x for x in areas if x[0] == 'textform']:
+            _, key, pages_, mine = item
+            raw = ' '.join(subprocess.run(['pdftotext', '-f', str(p2 + OFFSET), '-l', str(p2 + OFFSET), pdf, '-'], capture_output=True, text=True).stdout for p2 in pages_)
+            raw = '\n'.join(l for l in raw.splitlines() if 'Sudan National Neonatal Guidelines' not in l and 'Chapter (' not in l and not re.fullmatch(r'\s*\d+\s*', l))
+            raw = re.sub(r'-\s*\n\s*', '-', raw)   # a word broken at a line end
+            printed = set(re.sub(r'[^\w%+]', '', w).lower() for w in raw.split()) - {''}
+            lost, added = printed - mine, mine - printed
+            print(f'   form {key}: {len(printed)} printed words, ' + ('same words' if not lost and not added else f'not in the form {sorted(lost)} not printed {sorted(added)}'))
+            bad += bool(lost or added)
+        areas = [x for x in areas if x[0] != 'textform']
         for _, _, key, bc in areas:
             pc = pareas.get(key, collections.Counter())
             if same_letters(pc, bc): continue

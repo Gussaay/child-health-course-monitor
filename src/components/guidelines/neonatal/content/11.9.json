@@ -1,0 +1,356 @@
+{
+ "id": "11.9",
+ "title": "11.9 Congenital Diaphragmatic Hernia (CDH)",
+ "pages": [
+  603,
+  607
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 603,
+   "text": "11.9 Congenital Diaphragmatic Hernia (CDH)",
+   "id": "11.9-1"
+  },
+  {
+   "type": "h4",
+   "page": 603,
+   "text": "Synopsis & Key Points",
+   "id": "11.9-2"
+  },
+  {
+   "type": "ul",
+   "page": 603,
+   "items": [
+    {
+     "text": "Most CDH cases are diagnosed antenatally during the anomaly scan at 18–22 weeks.",
+     "style": "disc"
+    },
+    {
+     "text": "Postnatal presentation includes severe respiratory distress, scaphoid abdomen, and bowel sounds in the chest. Diagnosis is confirmed by imaging (CXR, ultrasound)",
+     "style": "disc"
+    },
+    {
+     "text": "Immediate stabilization and avoidance of bag-mask ventilation are critical before surgery.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.9-3"
+  },
+  {
+   "type": "h3",
+   "page": 603,
+   "text": "11.9.1 Definition & Epidemiology",
+   "id": "11.9-4"
+  },
+  {
+   "type": "ul",
+   "page": 603,
+   "items": [
+    {
+     "text": "**Definition:** Developmental defect of the diaphragm that allows abdominal viscera to herniate into the thoracic cavity, impairing lung development and function.",
+     "style": "disc"
+    },
+    {
+     "text": "**Epidemiology:** Occurs in approximately 1 in 3,000–5,000 live births. Left-sided hernia accounts for 80–85% of cases; right-sided and bilateral defects are less common but carry higher morbidity.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.9-5"
+  },
+  {
+   "type": "h3",
+   "page": 603,
+   "text": "11.9.2 Risk Factors / Aetiology",
+   "id": "11.9-6"
+  },
+  {
+   "type": "ul",
+   "page": 603,
+   "items": [
+    {
+     "text": "Genetic factors (chromosomal abnormalities, syndromic associations)",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "environmental factors (smoking and alcohol consumption).",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Sporadic occurrence in majority of cases.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "Associated anomalies are present in 40–50% (most commonly cardiac and CNS).",
+     "style": "num",
+     "num": "4."
+    }
+   ],
+   "id": "11.9-7"
+  },
+  {
+   "type": "h3",
+   "page": 603,
+   "text": "11.9.3 Clinical Presentation",
+   "id": "11.9-8"
+  },
+  {
+   "type": "h4",
+   "page": 603,
+   "text": "Prenatal",
+   "id": "11.9-9"
+  },
+  {
+   "type": "ul",
+   "page": 603,
+   "items": [
+    {
+     "text": "Abdominal organs visualized in thorax, mediastinal shift, polyhydramnios (due to impaired swallowing), and reduced abdominal circumference.",
+     "style": "disc"
+    },
+    {
+     "text": "Targeted fetal anomaly scan:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Identify side of hernia (left more common than right)",
+       "style": "circle"
+      },
+      {
+       "text": "Assess liver position (liver up indicates worse prognosis).",
+       "style": "circle"
+      },
+      {
+       "text": "Look for other anomalies (especially cardiac, CNS, chromosomal).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Fetal echocardiography: Cardiac defects are present in ~15% of cases.",
+     "style": "disc"
+    },
+    {
+     "text": "MRI (if available): Measures lung volumes, calculates lung-to-head ratio (LHR) and observed/expected LHR (o/e LHR).",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic testing: Amniocentesis if other anomalies are found.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.9-10"
+  },
+  {
+   "type": "h4",
+   "page": 604,
+   "text": "Postnatal:",
+   "id": "11.9-11"
+  },
+  {
+   "type": "ul",
+   "page": 604,
+   "items": [
+    {
+     "text": "Respiratory distress and cyanosis immediately after birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Scaphoid abdomen resulting from abdominal contents herniating into the thorax.",
+     "style": "disc"
+    },
+    {
+     "text": "Asymmetrical chest movement and decreased breath sounds on the affected side.",
+     "style": "disc"
+    },
+    {
+     "text": "Bowel sounds audible in the chest, indicating herniation of abdominal viscera.",
+     "style": "disc"
+    },
+    {
+     "text": "Immediate Stabilization (before diagnosis is finalized)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Avoid bag-mask ventilation to prevent further lung compression.",
+       "style": "circle"
+      },
+      {
+       "text": "Initiate gentle ventilation or intubation if needed",
+       "style": "circle"
+      },
+      {
+       "text": "Insert NG tube for gastric decompression to prevent bowel distension and additional lung compression.",
+       "style": "circle"
+      },
+      {
+       "text": "Supportive management until surgical repair.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Imaging:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "CXR → bowel loops in thorax, mediastinal shift, NG tube in chest.",
+       "style": "circle"
+      },
+      {
+       "text": "Ultrasound (esp. right-sided CDH).",
+       "style": "circle"
+      },
+      {
+       "text": "Echocardiography for pulmonary hypertension and CHD.",
+       "style": "circle"
+      },
+      {
+       "text": "CT and MRI",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "11.9-12"
+  },
+  {
+   "type": "chart",
+   "page": 605,
+   "chart": "fig-605-1",
+   "id": "11.9-13"
+  },
+  {
+   "type": "chart",
+   "page": 606,
+   "chart": "fig-606-1",
+   "id": "11.9-14"
+  },
+  {
+   "type": "p",
+   "page": 607,
+   "text": "References",
+   "id": "11.9-15"
+  },
+  {
+   "type": "ul",
+   "page": 607,
+   "items": [
+    {
+     "text": "Canadian Congenital Diaphragmatic Hernia Collaborative, Puligandla PS, Skarsgard ED, et al. Diagnosis and management of congenital diaphragmatic hernia: a clinical practice guideline. CMAJ. 2018;190(4):E103-E112. doi:10.1503/cmaj.170206.",
+     "style": "disc"
+    },
+    {
+     "text": "Jani J, Keller RL, Benachi A, et al. Prenatal prediction of survival in isolated left-sided diaphragmatic hernia. Ultrasound Obstet Gynecol. 2006;27(1):18-22. doi:10.1002/uog.2688.",
+     "style": "disc"
+    },
+    {
+     "text": "Snoek KG, Reiss IK, Greenough A, et al. Standardized Postnatal Management of Infants with Congenital Diaphragmatic Hernia in Europe: The CDH EURO Consortium Consensus - 2015 Update. Neonatology. 2016;110(1):66-74. doi:10.1159/000444210.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.9-16"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-605-1",
+   "section": "11.9",
+   "page": 605,
+   "kind": "figure",
+   "title": "Prenatal Management Algorithm: Congenital Diaphragmatic Hernia (CDH)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-605-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Prenatal Management Algorithm",
+    "**Congenital Diaphragmatic Hernia (CDH)**",
+    "> ① **Routine Anomaly Scan**",
+    "Gestational age: 18–22 weeks",
+    "> ② **Suspected CDH**",
+    "- Abdominal organs herniated into thorax",
+    "- Mediastinal shift",
+    "- Polyhydramnios",
+    "> ③ **Detailed Fetal Ultrasound Scan**",
+    "- Laterality (left vs. right CDH)",
+    "- Organs involved",
+    "- Liver position",
+    "- Associated structural anomalies",
+    "> ④ **Fetal Echocardiography**",
+    "Assess cardiac anatomy and function",
+    "> ⑤ **Fetal MRI**",
+    "- If available",
+    "- Assess total fetal lung volume (TFLV)",
+    "- Guide prognosis and intervention planning",
+    "> ⑥ **Genetic Testing**",
+    "- Indicated if additional structural anomalies detected",
+    "- Chromosomal microarray / karyotype",
+    "> ⑦ **Multidisciplinary Counseling & Delivery Planning**",
+    "- Neonatology, pediatric surgery, obstetrics",
+    "- Parental counseling on prognosis",
+    "- Plan delivery at specialist center",
+    "- Antenatal corticosteroids if indicated",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 629,
+    "box": [
+     72.0,
+     72.0,
+     499.3,
+     708.5
+    ]
+   }
+  },
+  {
+   "id": "fig-606-1",
+   "section": "11.9",
+   "page": 606,
+   "kind": "figure",
+   "title": "Management Algorithm: Congenital Diaphragmatic Hernia — Postnatal Pathway",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-606-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management Algorithm",
+    "**Congenital Diaphragmatic Hernia — Postnatal Pathway**",
+    "> ① **Clinical Presentation**",
+    "- Newborn in respiratory distress",
+    "- Scaphoid (sunken) abdomen",
+    "> ② **Immediate Stabilization**",
+    "- NO bag-mask ventilation (underline NO)",
+    "- Nasogastric (NG) tube insertion",
+    "- Gentle endotracheal intubation if needed",
+    "> ③ **Chest X-Ray (CXR)**",
+    "- Bowel loops visible in thoracic cavity",
+    "- Mediastinal shift",
+    "- NG tube in thoracic stomach position",
+    "If diagnosis unclear ⇨ **Bedside Ultrasound**: Clarify diagnosis if CXR findings are equivocal (adjunct step)",
+    "> ④ **Echocardiography**",
+    "- Assess for pulmonary hypertension",
+    "- Identify associated cardiac anomalies",
+    "> ⑤ **Confirm Diagnosis**",
+    "Integrate clinical, radiological, and echocardiographic findings to confirm CDH",
+    "> ⑥ **Refer to Pediatric Surgery**",
+    "- After stabilization is achieved",
+    "- Urgent referral for surgical repair planning",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 630,
+    "box": [
+     72.0,
+     72.0,
+     508.2,
+     705.4
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

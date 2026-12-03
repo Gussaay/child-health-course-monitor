@@ -1,0 +1,382 @@
+{
+ "id": "11.8",
+ "title": "11.8 Gastroschisis",
+ "pages": [
+  599,
+  602
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 599,
+   "text": "11.8 Gastroschisis",
+   "id": "11.8-1"
+  },
+  {
+   "type": "h3",
+   "page": 599,
+   "text": "11.8.1 Definition and epidemiology",
+   "id": "11.8-2"
+  },
+  {
+   "type": "ul",
+   "page": 599,
+   "items": [
+    {
+     "text": "Is an abdominal wall defect that almost always occurs in 1-2 cm to the right of the umbilicus. The eviscerated structures don't have a protective sac and are therefore in direct contact with the amniotic fluid in utero. This consequently led to the characteristic edematous, shortened and fibrin coated small bowel.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastroschisis is classified as simple or complex depending on the presence of bowel perforation, atresia or stenosis, SO Gastroschisis is a surgical emergency.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastroschisis occurs typically as an isolated malformation and the morbidity in the neonatal period is related to the extent of the disease.",
+     "style": "disc"
+    },
+    {
+     "text": "About 10% of infants with Gastroschisis will have a concomitant intestinal atresia or stenosis. Intestinal non-rotation is frequently observed in affected patients.",
+     "style": "disc"
+    },
+    {
+     "text": "Prolonged paralytic blues that develop in these patients is thought to be secondary to the effects of in-utero exposure of the bowel to the amniotic fluid, so infant feeding should be delayed.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastroschisis is frequently associated with intrauterine growth retardation with 20-60% of affected babies born below the 10th century. This is thought to be related to both placental anomaly and direct nutritional wasting secondary to the exposed viscera.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-3"
+  },
+  {
+   "type": "h3",
+   "page": 599,
+   "text": "11.8.2 PRENATAL CARE:",
+   "id": "11.8-4"
+  },
+  {
+   "type": "ul",
+   "page": 599,
+   "items": [
+    {
+     "text": "Prenatal US has a sensitivity of 60-70 and specificity of 95% for diagnosing Gastroschisis.",
+     "style": "disc"
+    },
+    {
+     "text": "If diagnosis is made prenatal then foetal assessment by doing Echo and MRI should be done.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastroschisis is associated with very high maternal alpha fetoproteins which should be done.",
+     "style": "disc"
+    },
+    {
+     "text": "If these tests are positive high-risk pregnancy is identified.",
+     "style": "disc"
+    },
+    {
+     "text": "Referral for delivery at a center with access to both neonatologist and Paediatric surgeons is an important step in management.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-5"
+  },
+  {
+   "type": "h3",
+   "page": 600,
+   "text": "11.8.3 DELIVERY:",
+   "id": "11.8-6"
+  },
+  {
+   "type": "ul",
+   "page": 600,
+   "items": [
+    {
+     "text": "There is currently no definitive evidence, however, to recommend induced preterm delivery or elective caesarean section delivery for neonates who have abdominal wall defects.",
+     "style": "disc"
+    },
+    {
+     "text": "A study done showed that approximately 30-40% of pregnancy with Gastroschisis go into spontaneous preterm labour and delivery compared to 6% in the cohort.",
+     "style": "disc"
+    },
+    {
+     "text": "It has been observed that spontaneous preterm labour is associated with more damage of bowel loops and bowel occlusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Due to the risk to the baby, the mode of delivery is best discussed by a multi-disciplinary team (obstetrics, parents, midwives, Paediatric surgeons and neonatologists).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-7"
+  },
+  {
+   "type": "h3",
+   "page": 600,
+   "text": "11.8.4 POSTNATAL CARE:",
+   "id": "11.8-8"
+  },
+  {
+   "type": "ul",
+   "page": 600,
+   "items": [
+    {
+     "text": "Prepare as for high-risk birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Notify and involve Paediatric surgeons and neonatologist is mandatory for the best possible outcome.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-9"
+  },
+  {
+   "type": "h3",
+   "page": 600,
+   "text": "11.8.5 INTERNATIONAL MANAGEMENT:",
+   "id": "11.8-10"
+  },
+  {
+   "type": "ul",
+   "page": 600,
+   "items": [
+    {
+     "text": "**ABC:** Airway, breathing and cardiovascular stabilization (consider intubation and ventilation).",
+     "style": "dash"
+    },
+    {
+     "text": "**Thermoregulation:** significant heat loss from the exposed bowel, so the exposed bowel should be covered with a plastic cling film, nurse the baby under radiant warmer, monitor body temperature.",
+     "style": "dash"
+    },
+    {
+     "text": "**Bowel protection:** correct any twist on bowel pedicle, look for any changes of colour due to ischemia, cover the exposed bowel with cling film.",
+     "style": "dash"
+    },
+    {
+     "text": "Intravenous access for fluid resuscitation and electrolytes management, take samples for baseline gases, electrolytes and glucose.",
+     "style": "dash"
+    },
+    {
+     "text": "antibiotics",
+     "style": "dash"
+    },
+    {
+     "text": "Vit K",
+     "style": "dash"
+    },
+    {
+     "text": "Orogastric tube with free drainage and suction every two hours.",
+     "style": "dash"
+    },
+    {
+     "text": "Notification of the Paediatric surgery team and transfer to a specialized Paediatric surgery unit as soon as possible.",
+     "style": "dash"
+    }
+   ],
+   "id": "11.8-11"
+  },
+  {
+   "type": "h3",
+   "page": 601,
+   "text": "11.8.6 TRANSFER TO NICU OR PAEDIATRIC SURGERY:",
+   "id": "11.8-12"
+  },
+  {
+   "type": "ul",
+   "page": 601,
+   "items": [
+    {
+     "text": "Should be accompanied by a doctor for proper handover.",
+     "style": "dash"
+    },
+    {
+     "text": "Make sure the vascular access is secured, and fluids are given.",
+     "style": "dash"
+    },
+    {
+     "text": "Ensure the eviscerated bowel is covered and supported, reassess the bowel status.",
+     "style": "dash"
+    }
+   ],
+   "id": "11.8-13"
+  },
+  {
+   "type": "h3",
+   "page": 601,
+   "text": "11.8.7 SURGICAL MANAGEMENT OF GASTROSCHESIS:",
+   "id": "11.8-14"
+  },
+  {
+   "type": "ul",
+   "page": 601,
+   "items": [
+    {
+     "text": "If the bowel is necrotic or perforated, immediate surgical resection is required.",
+     "style": "disc"
+    },
+    {
+     "text": "No primary anastomosis should be attempted because of inflammation.",
+     "style": "disc"
+    },
+    {
+     "text": "If the bowel is intact and the peritoneal cavity can accommodate the eviscerated bowel, the bowel is reduced and the abdomen is closed.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-15"
+  },
+  {
+   "type": "h3",
+   "page": 601,
+   "text": "11.8.8 Diagnosis:",
+   "id": "11.8-16"
+  },
+  {
+   "type": "ul",
+   "page": 601,
+   "items": [
+    {
+     "text": "Majority of cases diagnosed on antenatal ultrasound scan",
+     "style": "disc"
+    },
+    {
+     "text": "The defect is usually right to the umbilical cord which is intact and in place",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-17"
+  },
+  {
+   "type": "chart",
+   "page": 601,
+   "chart": "fig-601-1",
+   "id": "11.8-18"
+  },
+  {
+   "type": "h3",
+   "page": 601,
+   "text": "11.8.9 Management:",
+   "id": "11.8-19"
+  },
+  {
+   "type": "ul",
+   "page": 601,
+   "items": [
+    {
+     "text": "Immediate actions: If stomach cannot be decompressed, call team because stomach can cause pressure on the bowel mesentery resulting in bowel ischaemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastroepiploic vessel is a longitudinal vessel running along the greater curvature of the stomach and helps identify the stomach from the bowel",
+     "style": "disc"
+    },
+    {
+     "text": "Aspirate NGT gently. If stomach fails to decompress, gently manipulate to facilitate this, whilst aspirating the NGT",
+     "style": "disc"
+    },
+    {
+     "text": "Take great care not to cause reflux of stomach contents up the oesophagus around the tube but simply aid drainage",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-20"
+  },
+  {
+   "type": "ul",
+   "page": 602,
+   "items": [
+    {
+     "text": "Assess colour and alignment of bowel. Using sterile gloves handle the bowel carefully to ensure it is not twisted or kinked and there is no traction on the mesentery",
+     "style": "disc"
+    },
+    {
+     "text": "Place baby onto the same side as the defect (usually right) and support bowel on a folded nappy placed slightly under baby",
+     "style": "disc"
+    },
+    {
+     "text": "Check perfusion of bowel. If vascular compromise suspected, contact surgical team immediately",
+     "style": "disc"
+    },
+    {
+     "text": "Cover and support intestines with cling film from upper chest to lower abdomen, holding intestines in central position and ensure intestines are visible",
+     "style": "disc"
+    },
+    {
+     "text": "do not wrap cling film tightly as this will reduce perfusion",
+     "style": "disc"
+    },
+    {
+     "text": "Show baby to parents and transfer to Neonatal Unit",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-21"
+  },
+  {
+   "type": "h4",
+   "page": 602,
+   "text": "IN Neonatal Unit",
+   "id": "11.8-22"
+  },
+  {
+   "type": "ul",
+   "page": 602,
+   "items": [
+    {
+     "text": "Monitor perfusion and alignment of bowel at least every 15 min",
+     "style": "disc"
+    },
+    {
+     "text": "Insert IV cannula, avoid potential long line veins and avoid umbilical lines",
+     "style": "disc"
+    },
+    {
+     "text": "Infuse either sodium chloride 0.9% or human albumin solution (HAS) 4.5% 20 mL/kg over 1 hr and start routine IV maintenance fluids",
+     "style": "disc"
+    },
+    {
+     "text": "Aspirate NGT again and record volume. Replace NG losses mL-for-mL with sodium chloride 0.9% + 10 mmol potassium chloride/500 mL IV",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare baby for surgery and transfer within 4-6 hours of birth",
+     "style": "disc"
+    }
+   ],
+   "id": "11.8-23"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-601-1",
+   "section": "11.8",
+   "page": 601,
+   "kind": "figure",
+   "title": "Gastroschisis",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-601-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 625,
+    "box": [
+     144.8,
+     365.1,
+     472.4,
+     541.0
+    ]
+   },
+   "labels": [
+    "branches of Gastroepiploic vessel",
+    "Umbilical cord",
+    "Umbilical defect",
+    "Gastroschisis bowel"
+   ]
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

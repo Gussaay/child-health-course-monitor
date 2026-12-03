@@ -162,6 +162,7 @@ function ScoreSheet({ form, values, onSet }) {
 
 // A form of labelled fields in sections, as printed (the culture forms).
 function FieldsSheet({ form, values, onSet }) {
+    const eyes = form.sections.find((x) => x.eyes)?.eyes || ['', ''];
     const cls = 'w-full rounded border border-slate-300 bg-white px-2 py-1.5 text-sm focus:border-sky-500 focus:outline-none';
     const field = (f) => {
         const v = values[f.id] ?? '';
@@ -207,6 +208,26 @@ function FieldsSheet({ form, values, onSet }) {
                 </div>
             );
         }
+        if (f.type === 'eyes') {
+            const rows = [...(f.rows || []), ...(f.perEye || [])];
+            if (!rows.length) {
+                return (
+                    <div className="grid grid-cols-2 gap-2">
+                        {[0, 1].map((e) => <input key={e} type="date" value={values[`${f.id}.${e}`] ?? ''} onChange={(ev) => onSet(`${f.id}.${e}`, ev.target.value)} aria-label={`${plainLabel(f.label)} ${eyes[e]}`} className={cls} />)}
+                    </div>
+                );
+            }
+            return (
+                <div className="space-y-1">
+                    {rows.map((r, ri) => (
+                        <div key={r} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2">
+                            <span className="text-xs text-slate-700">{r}</span>
+                            {[0, 1].map((e) => <input key={e} value={values[`${f.id}.${ri}.${e}`] ?? ''} onChange={(ev) => onSet(`${f.id}.${ri}.${e}`, ev.target.value)} aria-label={`${r} ${eyes[e]}`} className={cls} />)}
+                        </div>
+                    ))}
+                </div>
+            );
+        }
         return <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'time' ? 'time' : 'text'} value={v} onChange={(e) => onSet(f.id, e.target.value)} aria-label={plainLabel(f.label)} className={cls} />;
     };
     return (
@@ -214,6 +235,11 @@ function FieldsSheet({ form, values, onSet }) {
             {form.tag && <p className="text-center text-sm font-bold text-slate-800">{form.tag}</p>}
             {form.sections.map((sec, i) => (
                 <section key={i} className="rounded-lg border border-slate-300 bg-white">
+                    {sec.eyes && (
+                        <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 border-b border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800">
+                            <span />{sec.eyes.map((e) => <span key={e}>{e}</span>)}
+                        </div>
+                    )}
                     {sec.page && <p className="border-b border-dashed border-slate-300 px-3 py-0.5 text-end font-sans text-[11px] text-slate-400">p. {sec.page}</p>}
                     {sec.title && <h5 className="border-b border-slate-300 bg-slate-200 px-3 py-1.5 text-center text-sm font-bold text-slate-900">{sec.title}</h5>}
                     <div className="divide-y divide-slate-100">
@@ -226,6 +252,7 @@ function FieldsSheet({ form, values, onSet }) {
                     </div>
                 </section>
             ))}
+            {form.footnote && <p className="text-sm text-slate-700"><Rich text={form.footnote} /></p>}
         </div>
     );
 }

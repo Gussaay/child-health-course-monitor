@@ -1,0 +1,193 @@
+{
+ "id": "13.1",
+ "title": "13.1 Standard Infection Control Procedures",
+ "pages": [
+  685,
+  686
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 685,
+   "text": "13.1 Standard Infection Control Procedures",
+   "id": "13.1-1"
+  },
+  {
+   "type": "h3",
+   "page": 685,
+   "text": "13.1.1 Handwashing",
+   "id": "13.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 685,
+   "items": [
+    {
+     "text": "Hand washing remains the most effective method of infection control.",
+     "style": "circle"
+    },
+    {
+     "text": "Do not wear watches or jewelled rings while caring for babies. Plain rings only are acceptable.",
+     "style": "circle"
+    },
+    {
+     "text": "After washing and gelling, the hands should not touch anything else before touching the the incubator doors using the elbows.",
+     "style": "circle"
+    },
+    {
+     "text": "Always wash hands and forearms (up to elbow), followed by alcohol gel, on entering ward and before touching any patient. Wet hands and forearms first, then apply the antibacterial solution and wash using the standard technique:",
+     "style": "circle"
+    }
+   ],
+   "id": "13.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 685,
+   "text": "13.1.2 Skin cleaning",
+   "id": "13.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 685,
+   "items": [
+    {
+     "text": "ChloraPrep (2% chlorhexidine and 70% Isopropyl Alcohol) – 0.67ml and 1.5ml applicators",
+     "style": "circle"
+    },
+    {
+     "text": "Chlorhexidine Gluconate 2% w/v sterile aqueous solution – 20ml bottle",
+     "style": "circle"
+    }
+   ],
+   "id": "13.1-5"
+  },
+  {
+   "type": "chart",
+   "page": 685,
+   "chart": "fig-685-1",
+   "id": "13.1-6"
+  },
+  {
+   "type": "chart",
+   "page": 686,
+   "chart": "hand-hygiene",
+   "id": "13.1-7"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-685-1",
+   "section": "13.1",
+   "page": 685,
+   "kind": "figure",
+   "title": "Skin antisepsis: Approach 1 and Approach 2",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-685-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 709,
+    "box": [
+     57.8,
+     446.8,
+     560.3,
+     712.3
+    ]
+   },
+   "table": {
+    "header": [
+     [
+      "APPROACH"
+     ],
+     [
+      "AGE"
+     ],
+     [
+      "APPLICATION"
+     ]
+    ],
+    "rows": [
+     [
+      [
+       "**① Approach 1**",
+       "(Chlorhexidine Gluconate 2% in **aqueous** solution)"
+      ],
+      [
+       "Babies born **less than 26 weeks** gestation and are **less than a week** old"
+      ],
+      [
+       "✓ decant solution into a sterile gallipot",
+       "✓ apply solution with cotton wool ball / gauze square by **dabbing**",
+       "✓ allow to dry for 30 seconds",
+       "✓ clean skin again with sterile water",
+       "**Do not allow solution to pool under infant – if pooling occurs wash area immediately with sterile saline and gauze**"
+      ]
+     ],
+     [
+      [
+       "**② Approach 2**",
+       "(ChloraPrep)"
+      ],
+      [
+       "Babies born:",
+       "ⓐ Less than 26 weeks gestation and who are **more than a week** old",
+       "ⓑ More than 26 weeks gestation",
+       "(BUT if concerned about skin integrity in any baby use approach 1)"
+      ],
+      [
+       "✓ apply ChloraPrep by **dabbing** or **back and forth method**",
+       "✓ allow to dry for 30 seconds"
+      ]
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "hand-hygiene",
+   "section": "13.1",
+   "page": 686,
+   "kind": "figure",
+   "title": "How to handrub? How to handwash?",
+   "group": "chart",
+   "image": "neonatal-guideline/book/hand-hygiene.webp",
+   "pdfText": [],
+   "text": [
+    "# How to handrub? WITH ALCOHOL-BASED FORMULATION",
+    "**1a 1b** Apply a palmful of the product in a cupped hand and cover all surfaces.",
+    "# How to handwash? WITH SOAP AND WATER",
+    "**0** Wet hands with water",
+    "**1** apply enough soap to cover all hand surfaces.",
+    "# Both",
+    "**2** Rub hands palm to palm",
+    "**3** right palm over left dorsum with interlaced fingers and vice versa",
+    "**4** palm to palm with fingers interlaced",
+    "**5** backs of fingers to opposing palms with fingers interlocked",
+    "**6** rotational rubbing of left thumb clasped in right palm and vice versa",
+    "**7** rotational rubbing, backwards and forwards with clasped fingers of right hand in left palm and vice versa",
+    "# Handwash only",
+    "**8** rinse hands with water",
+    "**9** dry thoroughly with a single use towel",
+    "**10** use towel to turn off faucet",
+    "# Handrub: 20-30 sec",
+    "**8** …once dry, your hands are safe.",
+    "# Handwash: 40-60 sec",
+    "**11** …and your hands are safe.",
+    "~ Design: mondofragilis network"
+   ],
+   "region": {
+    "pdf_page": 710,
+    "box": [
+     26,
+     88,
+     572,
+     746
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

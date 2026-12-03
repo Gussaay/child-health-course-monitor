@@ -1,0 +1,355 @@
+{
+ "id": "11.3",
+ "title": "11.3 Tracheo-Oesophageal Fistula (TOF)",
+ "pages": [
+  580,
+  582
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 580,
+   "text": "11.3 Tracheo-Oesophageal Fistula (TOF)",
+   "id": "11.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 580,
+   "text": "Synopsis:",
+   "id": "11.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 580,
+   "items": [
+    {
+     "text": "TOF is a congenital anomaly with blind ending oesophagus which may be associated with a fistula between the abnormal oesophagus and the trachea.",
+     "style": "disc"
+    },
+    {
+     "text": "85% of infants with OA also have TOF.",
+     "style": "disc"
+    },
+    {
+     "text": "Approximately 7% of affected infants have a chromosomal abnormality such as trisomy 13, 18, or 21.",
+     "style": "disc"
+    },
+    {
+     "text": "70% of cases are related to the VACTERL association (vertebral, anorectal, cardiac, tracheal, oesophageal, renal, and limb structures), and CHARGE syndrome (coloboma, heart defects, atresia choanae, retarded development, genital hypoplasia, ear defects/deafness.)",
+     "style": "disc"
+    }
+   ],
+   "id": "11.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 580,
+   "text": "11.3.1 OA/TOF includes five well-recognized variants:",
+   "id": "11.3-4"
+  },
+  {
+   "type": "ul",
+   "page": 580,
+   "items": [
+    {
+     "text": "The most common variant is the combination of a proximal esophageal atresia and a distal tracheo-oesophageal fistula in about 85% of affected patients. (Figure 1. A)",
+     "style": "dash"
+    },
+    {
+     "text": "The next two most common variants are isolated OA and isolated TOF, both of which occur in approximately 10% and 5% of patients respectively. (Figures 1 B,C)",
+     "style": "dash"
+    },
+    {
+     "text": "H-type fistula, the rarest variants, include the proximal fistula/distal atresia, and the double fistula, both occurring in no more than 2% and 1% of patients respectively. (Figures D,E)",
+     "style": "dash"
+    }
+   ],
+   "id": "11.3-5"
+  },
+  {
+   "type": "chart",
+   "page": 580,
+   "chart": "fig-580-1",
+   "id": "11.3-6"
+  },
+  {
+   "type": "p",
+   "page": 580,
+   "text": "Figure: The five variants of OA/TOF (After permission of E Constanza, Belize) Surgical therapy usually involves immediate placement of a gastrostomy tube (GT) for feeding, and/or gastric decompression in patients that need ventilation and have an excessive amount of air passing into the stomach via the fistula.",
+   "id": "11.3-7"
+  },
+  {
+   "type": "h3",
+   "page": 581,
+   "text": "11.3.2 CLINICAL MANIFESTATION",
+   "id": "11.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 581,
+   "items": [
+    {
+     "text": "Presentation depends on the presence or absence as well as location of a TOF.",
+     "style": "disc"
+    },
+    {
+     "text": "The presence of gas within the gastrointestinal tract distinguishes TOF from isolated OA.",
+     "style": "disc"
+    },
+    {
+     "text": "Excessive salivation and vomiting soon after feedings.",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory distress due to the following:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Airway obstruction and aspiration of excess secretions of saliva and milk.",
+       "style": "circle"
+      },
+      {
+       "text": "Compromised pulmonary capacity due to diaphragmatic elevation secondary to abdominal distension.",
+       "style": "circle"
+      },
+      {
+       "text": "Reflux of gastric contents up the distal oesophagus into the lungs through the fistula.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "If there is no fistula, or if it connects the trachea to the oesophagus proximal to the atresia, no GI gas will be seen",
+     "style": "disc"
+    },
+    {
+     "text": "TOF without OA (H-type fistula) is extremely rare and usually presents after the neonatal period by a history of frequent pneumonias or respiratory distress related to feedings.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.3-9"
+  },
+  {
+   "type": "chart",
+   "page": 581,
+   "chart": "fig-581-1",
+   "id": "11.3-10"
+  },
+  {
+   "type": "h3",
+   "page": 581,
+   "text": "11.3.3 DIAGNOSIS",
+   "id": "11.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 581,
+   "items": [
+    {
+     "text": "History of maternal polyhydramnios and a small or absent stomach.",
+     "style": "disc"
+    },
+    {
+     "text": "Postnatal: OA itself is diagnosed by the inability to pass a catheter from the mouth or nose into the stomach.",
+     "style": "disc"
+    },
+    {
+     "text": "On x-ray examination of pure OA the abdomen will be scaphoid and devoid of gas. (Figure 2) while in patients with a distal fistula, the stomach may dilate with air.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.3-12"
+  },
+  {
+   "type": "p",
+   "page": 581,
+   "text": "Figure: X-ray of a pure OA.",
+   "id": "11.3-13"
+  },
+  {
+   "type": "h3",
+   "page": 582,
+   "text": "11.3.4 MANAGEMENT",
+   "id": "11.3-14"
+  },
+  {
+   "type": "h4",
+   "page": 582,
+   "text": "Pre-operative Care",
+   "id": "11.3-15"
+  },
+  {
+   "type": "p",
+   "page": 582,
+   "text": "**Objective:** to minimise the risk of aspiration, to avoid gaseous distension of the GI tract with positive pressure crossing from the trachea into the oesophagus, and to define associated anomalies.",
+   "id": "11.3-16"
+  },
+  {
+   "type": "ul",
+   "page": 582,
+   "items": [
+    {
+     "text": "Keep (NPO).",
+     "style": "disc"
+    },
+    {
+     "text": "Insert a multiple end-hole suction 10 Fr. Catheter in the proximal oesophageal Pouch and put to continuous suction using low pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Aspirating every 15 min.",
+     "style": "disc"
+    },
+    {
+     "text": "Place infant in semi-fowler position (head at 30º angle).",
+     "style": "disc"
+    },
+    {
+     "text": "Obtain IV access, and start maintenance of IV fluids.",
+     "style": "disc"
+    },
+    {
+     "text": "Proton pump inhibitor for acid blockade is indicated.",
+     "style": "disc"
+    },
+    {
+     "text": "Broad-spectrum antibiotics may be considered. (Ampicillin and gentamicin)",
+     "style": "disc"
+    },
+    {
+     "text": "Mechanical ventilation (MV) of these babies should be avoided until the fistula is controlled.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "If the infant needs to be intubated, position the endotracheal tube just above the level of the carina to bypass the fistula.",
+       "style": "circle"
+      },
+      {
+       "text": "If required, use relatively high rate and low pressure to minimise GI stention.",
+       "style": "circle"
+      },
+      {
+       "text": "Heavy sedation should be avoided.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Take blood sample for CBC, coagulation profile, blood glucose, BUN, creatinine, electrolytes, cross match blood culture and arterial blood gas.",
+     "style": "disc"
+    },
+    {
+     "text": "A thorough evaluation for other VACTERL - associated defects is necessary.",
+     "style": "disc"
+    },
+    {
+     "text": "Request cardiology evaluation for echocardiogram in all patients.",
+     "style": "disc"
+    },
+    {
+     "text": "Request renal ultrasound in patients with inadequate urine output.",
+     "style": "disc"
+    },
+    {
+     "text": "Consult and discuss with paediatric surgery.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.3-17"
+  },
+  {
+   "type": "h4",
+   "page": 582,
+   "text": "Strategies include:",
+   "id": "11.3-18"
+  },
+  {
+   "type": "ul",
+   "page": 582,
+   "items": [
+    {
+     "text": "Immediate primary repair",
+     "style": "disc"
+    },
+    {
+     "text": "Delayed primary repair",
+     "style": "disc"
+    },
+    {
+     "text": "Staged repair",
+     "style": "disc"
+    },
+    {
+     "text": "Oesophageal replacement via thoracotomy.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.3-19"
+  },
+  {
+   "type": "p",
+   "page": 582,
+   "text": "Immediate primary repair is appropriate for the majority of infants with OA/TOF and is done shortly after birth.",
+   "id": "11.3-20"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-580-1",
+   "section": "11.3",
+   "page": 580,
+   "kind": "figure",
+   "title": "The five variants of OA/TOF",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-580-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 604,
+    "box": [
+     72.0,
+     507.3,
+     383.0,
+     733.3
+    ]
+   },
+   "labels": [
+    "Trachea",
+    "Bifurcation",
+    "Bronchi",
+    "Proximal blind-end part of esophagus",
+    "Esophagotracheal fistula",
+    "Distal part of esophagus",
+    "Communication of esophagus with trachea",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "fig-581-1",
+   "section": "11.3",
+   "page": 581,
+   "kind": "figure",
+   "title": "X-ray: OA/TOF",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-581-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 605,
+    "box": [
+     304.5,
+     425.0,
+     531.4,
+     694.5
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

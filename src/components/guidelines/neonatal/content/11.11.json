@@ -1,0 +1,781 @@
+{
+ "id": "11.11",
+ "title": "11.11 Urological Problems with Perinatal Presentation",
+ "pages": [
+  612,
+  618
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 612,
+   "text": "11.11 Urological Problems with Perinatal Presentation",
+   "id": "11.11-1"
+  },
+  {
+   "type": "h4",
+   "page": 612,
+   "text": "Key points:",
+   "id": "11.11-2"
+  },
+  {
+   "type": "ul",
+   "page": 612,
+   "items": [
+    {
+     "text": "Foetal diagnostic scans are undertaken at 18–20 weeks and may be repeated at 32–34 weeks. The followings could be picked up then:",
+     "style": "circle",
+     "items": [
+      {
+       "text": "anteroposterior renal pelvic diameter (APD)",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "any calyceal dilatation",
+       "style": "num",
+       "num": "2."
+      },
+      {
+       "text": "ureteric dilation",
+       "style": "num",
+       "num": "3."
+      },
+      {
+       "text": "appearance of bladder",
+       "style": "num",
+       "num": "4."
+      }
+     ]
+    }
+   ],
+   "id": "11.11-3"
+  },
+  {
+   "type": "h3",
+   "page": 612,
+   "text": "11.11.1 Scan on (18–20) weeks:",
+   "id": "11.11-4"
+  },
+  {
+   "type": "h4",
+   "page": 612,
+   "text": "Kidneys:",
+   "id": "11.11-5"
+  },
+  {
+   "type": "ul",
+   "page": 612,
+   "items": [
+    {
+     "text": "Renal agenesis +/- oligohydramnios – Potter sequence",
+     "style": "disc"
+    },
+    {
+     "text": "Multi-cystic dysplastic kidney. Check other kidney for normal appearance",
+     "style": "disc"
+    },
+    {
+     "text": "Solitary kidney",
+     "style": "disc"
+    },
+    {
+     "text": "Abnormal position (e.g. pelvic) or shape (e.g. horseshoe)",
+     "style": "disc"
+    },
+    {
+     "text": "Kidneys with echo-bright parenchyma (suspect cystic diseases)",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-6"
+  },
+  {
+   "type": "h4",
+   "page": 612,
+   "text": "Collecting system",
+   "id": "11.11-7"
+  },
+  {
+   "type": "ul",
+   "page": 612,
+   "items": [
+    {
+     "text": "Unilateral or bilateral renal pelvic dilatation (RPD) (Measured in antero-posterior diameter)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "mild: RPD 5–9 mm",
+       "style": "circle"
+      },
+      {
+       "text": "moderate: RPD 10–14 mm",
+       "style": "circle"
+      },
+      {
+       "text": "severe: RPD ≥15 mm",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Unilateral or bilateral dilated calyces or ureter",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-8"
+  },
+  {
+   "type": "h4",
+   "page": 612,
+   "text": "Bladder",
+   "id": "11.11-9"
+  },
+  {
+   "type": "ul",
+   "page": 612,
+   "items": [
+    {
+     "text": "Bladder (dilated, contracted or thick-walled; ureterocoele in bladder, keyhole appearance indicative of posterior urethral valve PUV)",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-10"
+  },
+  {
+   "type": "h3",
+   "page": 613,
+   "text": "11.11.2 Scan on (32–34)-weeks",
+   "id": "11.11-11"
+  },
+  {
+   "type": "ul",
+   "page": 613,
+   "items": [
+    {
+     "text": "To clarify urinary tract abnormalities found in early foetal scans",
+     "style": "disc"
+    },
+    {
+     "text": "Assess severity of RPD/pelviectasis:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "normal: RPD <7 mm",
+       "style": "circle"
+      },
+      {
+       "text": "mild: RPD 7–9 mm",
+       "style": "circle"
+      },
+      {
+       "text": "Moderate: RPD 10−14 mm. If bilateral, suspect critical obstruction",
+       "style": "circle"
+      },
+      {
+       "text": "severe: RPD ≥15 mm. Suspect critical obstruction",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "calyceal dilatation: often indicates severity; may suggest obstruction",
+     "style": "disc"
+    },
+    {
+     "text": "Parenchymal thinning: indicates severity and possible damage to kidney",
+     "style": "disc"
+    },
+    {
+     "text": "Unilateral/bilateral dilated ureter(s) − suspect obstruction or vesico-ureteric reflux (VUR)",
+     "style": "disc"
+    },
+    {
+     "text": "Thick-walled bladder, suspect outlet obstruction",
+     "style": "disc"
+    },
+    {
+     "text": "Dilated bladder, suspect poor emptying",
+     "style": "disc"
+    },
+    {
+     "text": "Ureterocoele, suspect duplex system on that side",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-12"
+  },
+  {
+   "type": "h3",
+   "page": 613,
+   "text": "11.11.3 Communication",
+   "id": "11.11-13"
+  },
+  {
+   "type": "p",
+   "page": 613,
+   "text": "Provide parents with an information leaflet, if available in your hospital, about this antenatal anomaly and proposed plan of management after birth",
+   "id": "11.11-14"
+  },
+  {
+   "type": "h3",
+   "page": 613,
+   "text": "11.11.4 POSTNATAL MANAGEMENT",
+   "id": "11.11-15"
+  },
+  {
+   "type": "ul",
+   "page": 613,
+   "items": [
+    {
+     "text": "Ultrasound scan **must** comment on:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "APD at the hilum, transverse view in the prone position",
+       "style": "disc"
+      },
+      {
+       "text": "parenchymal thickness",
+       "style": "disc"
+      },
+      {
+       "text": "calyceal dilatation",
+       "style": "disc"
+      },
+      {
+       "text": "ureters",
+       "style": "disc"
+      },
+      {
+       "text": "bladder",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "11.11-16"
+  },
+  {
+   "type": "chart",
+   "page": 614,
+   "chart": "fig-614-1",
+   "id": "11.11-17"
+  },
+  {
+   "type": "p",
+   "page": 614,
+   "text": "After permission: nn Transl Med . 2019 Sep;7(Suppl 6):S226. doi: 10.21037/atm.2019.08.73",
+   "id": "11.11-18"
+  },
+  {
+   "type": "h3",
+   "page": 614,
+   "text": "11.11.5 Indications for intervention",
+   "id": "11.11-19"
+  },
+  {
+   "type": "h4",
+   "page": 614,
+   "text": "Urgent",
+   "id": "11.11-20"
+  },
+  {
+   "type": "ul",
+   "page": 614,
+   "items": [
+    {
+     "text": "Bilateral Hydronephrosis RPD ≥10 mm +/- thick-walled bladder: suspect posterior urethral valves (boys) or other bladder outlet obstruction",
+     "style": "disc"
+    },
+    {
+     "text": "Unilateral Hydronephrosis RPD ≥15 mm, without ureteric dilatation suspect pelvi-ureteric junction (PUJ) obstruction",
+     "style": "disc"
+    },
+    {
+     "text": "Significant abnormalities of kidney(s)/urinary tract – if risk of renal insufficiency",
+     "style": "disc"
+    },
+    {
+     "text": "Check serum potassium, blood gas for metabolic acidosis and serum creatinine",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-21"
+  },
+  {
+   "type": "h4",
+   "page": 614,
+   "text": "Non-urgent",
+   "id": "11.11-22"
+  },
+  {
+   "type": "ul",
+   "page": 614,
+   "items": [
+    {
+     "text": "All other abnormalities of urinary tract in the antenatal scan",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-23"
+  },
+  {
+   "type": "h3",
+   "page": 614,
+   "text": "11.11.6 IMMEDIATE MANAGEMENT",
+   "id": "11.11-24"
+  },
+  {
+   "type": "h4",
+   "page": 614,
+   "text": "For urgent indications",
+   "id": "11.11-25"
+  },
+  {
+   "type": "ul",
+   "page": 614,
+   "items": [
+    {
+     "text": "If posterior urethral valves (PUV) or bilateral Hydronephrosis (PUJ obstruction suspected), check urine output/stream and monitor weight trend",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange **urgent KUB ultrasound scan**, after 48 hr (see above parameters requiring reporting) as minimal milk intake may underestimate the size of renal pelvis, **but do not delay** if there is gross dilatation",
+     "style": "disc"
+    },
+    {
+     "text": "If postnatal scan raises suspicion of posterior urethral valves (dilated ureters + thick walled bladder)",
+     "style": "disc"
+    },
+    {
+     "text": "check serum creatinine",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-26"
+  },
+  {
+   "type": "ul",
+   "page": 615,
+   "items": [
+    {
+     "text": "arrange urgent micturating cysto-urethrogram (MCUG)",
+     "style": "disc"
+    },
+    {
+     "text": "after confirmation by MCUG, refer baby **urgently** to paediatric urologist",
+     "style": "disc"
+    },
+    {
+     "text": "PUJ: If unilateral RPD ≥20 mm with significant calyceal dilatation and thinned parenchyma (suggestive of PUJ obstruction) discuss with urologist and arrange MAG3 renogram as soon as possible/as advised by urologist (usually after 6−8 weeks)",
+     "style": "disc"
+    },
+    {
+     "text": "if a risk of renal insufficiency exists: (Significant abnormalities of kidney(s)/urinary tract)",
+     "style": "disc"
+    },
+    {
+     "text": "check serum potassium, blood gas for metabolic acidosis and serum creatinine",
+     "style": "disc"
+    },
+    {
+     "text": "start trimethoprim 2 mg/kg as single night-time dose",
+     "style": "disc"
+    },
+    {
+     "text": "Discuss with consultant before discharge",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-27"
+  },
+  {
+   "type": "h4",
+   "page": 615,
+   "text": "For non-urgent indications",
+   "id": "11.11-28"
+  },
+  {
+   "type": "ul",
+   "page": 615,
+   "items": [
+    {
+     "text": "Renal ultrasound scan at aged 1 week and again at aged 6 weeks",
+     "style": "disc"
+    },
+    {
+     "text": "Consultant review with results",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-29"
+  },
+  {
+   "type": "h4",
+   "page": 615,
+   "text": "Antibiotic prophylaxis",
+   "id": "11.11-30"
+  },
+  {
+   "type": "ul",
+   "page": 615,
+   "items": [
+    {
+     "text": "For RPD ≥12 mm, give trimethoprim 2 mg/kg as single night-time dose until criteria for stopping are met",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-31"
+  },
+  {
+   "type": "h3",
+   "page": 615,
+   "text": "11.11.7 SUBSEQUENT MANAGEMENT",
+   "id": "11.11-32"
+  },
+  {
+   "type": "p",
+   "page": 615,
+   "text": "Subsequent management depends on findings of ultrasound scan at 6 weeks",
+   "id": "11.11-33"
+  },
+  {
+   "type": "h4",
+   "page": 615,
+   "text": "Severe pelviectasis (RPD ≥15 mm with calyceal dilatation and thinned parenchyma)",
+   "id": "11.11-34"
+  },
+  {
+   "type": "ul",
+   "page": 615,
+   "items": [
+    {
+     "text": "Arrange MAG3 renogram scan – timing depends on severity of obstruction – as soon as possible if RPD ≥20 mm",
+     "style": "disc"
+    },
+    {
+     "text": "if MAG3 scan shows obstructed pattern, discuss with paediatric urologist",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Repeat ultrasound scan at aged 3 months",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "If severe calyceal dilatation and/or parenchymal thinning, earlier ultrasound may be required",
+     "style": "disc"
+    },
+    {
+     "text": "Continue antibiotic prophylaxis until advised otherwise by urologist",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-35"
+  },
+  {
+   "type": "h4",
+   "page": 615,
+   "text": "Moderate unilateral pelviectasis (RPD 10–14 mm) and/or ureteric dilatation",
+   "id": "11.11-36"
+  },
+  {
+   "type": "ul",
+   "page": 615,
+   "items": [
+    {
+     "text": "Presumed mild obstruction or VUR",
+     "style": "disc",
+     "items": [
+      {
+       "text": "If RPD increases beyond 15 mm with calyceal dilatation and parenchymal thinning, arrange MAG3 scan at aged 6−8 weeks",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "If VUR suspected, MCUG",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-37"
+  },
+  {
+   "type": "ul",
+   "page": 616,
+   "items": [
+    {
+     "text": "Continue prophylaxis for VUR >grade III (marked dilatation of ureter and calyces) until child is continent (out of nappies)",
+     "style": "circle"
+    },
+    {
+     "text": "Repeat scan 3-monthly in the 1st year, 6-monthly in the 2nd year and yearly until aged 5 yr, or until RPD <10 mm, then follow advice below",
+     "style": "circle"
+    },
+    {
+     "text": "Prophylactic antibiotics required only if there is ureteric dilatation",
+     "style": "circle"
+    }
+   ],
+   "id": "11.11-38"
+  },
+  {
+   "type": "h4",
+   "page": 616,
+   "text": "Normal or mild isolated pelviectasis (RPD <10 mm without calyceal dilatation or",
+   "id": "11.11-39"
+  },
+  {
+   "type": "h4",
+   "page": 616,
+   "text": "parenchymal thinning)",
+   "id": "11.11-40"
+  },
+  {
+   "type": "ul",
+   "page": 616,
+   "items": [
+    {
+     "text": "Stop antibiotic prophylaxis",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat scan after 6 months",
+     "style": "disc"
+    },
+    {
+     "text": "if 3 x 6 month scans show no change and there have been no urinary tract infections (UTIs), discharge",
+     "style": "disc"
+    },
+    {
+     "text": "If unwell, especially pyrexial without obvious cause, advise urine MC&S",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-41"
+  },
+  {
+   "type": "h4",
+   "page": 616,
+   "text": "MCDK",
+   "id": "11.11-42"
+  },
+  {
+   "type": "ul",
+   "page": 616,
+   "items": [
+    {
+     "text": "DMSA to clarify nil function of MCDK and normal uptake pattern of other kidney",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat ultrasound scan at 12 and 24 months to observe involution of kidney), then repeat at aged 10 yr (may take several years)",
+     "style": "disc"
+    },
+    {
+     "text": "Beware of 20% risk of VUR/PUJ obstruction in contralateral ‘normal’ kidney, advise parents to recognise UTI/pyelonephritis (especially if fever is without obvious focus)",
+     "style": "disc"
+    },
+    {
+     "text": "MCUG or prophylaxis until continent ONLY if dilated pelvis or ureter in good kidney",
+     "style": "disc"
+    },
+    {
+     "text": "Annual blood pressure check until kidney involuted",
+     "style": "disc"
+    },
+    {
+     "text": "If cysts persist >5 yr, enlarge or hypertension, refer to urology",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-43"
+  },
+  {
+   "type": "h4",
+   "page": 616,
+   "text": "Ureterocoele (75% occur with duplex kidney)",
+   "id": "11.11-44"
+  },
+  {
+   "type": "ul",
+   "page": 616,
+   "items": [
+    {
+     "text": "MAG3 to check function and drainage from both moieties of the duplex system",
+     "style": "disc"
+    },
+    {
+     "text": "Prophylaxis until problem resolved",
+     "style": "disc"
+    },
+    {
+     "text": "Urology referral – sooner if obstruction suspected",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-45"
+  },
+  {
+   "type": "h4",
+   "page": 616,
+   "text": "Solitary kidney/unilateral renal agenesis",
+   "id": "11.11-46"
+  },
+  {
+   "type": "ul",
+   "page": 616,
+   "items": [
+    {
+     "text": "Kidney ultrasound at 6 weeks to confirm antenatal findings and rule out other urogenital structural abnormalities",
+     "style": "disc"
+    },
+    {
+     "text": "DMSA to confirm absence of kidney and normal uptake pattern by the solitary kidney",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-47"
+  },
+  {
+   "type": "h4",
+   "page": 616,
+   "text": "Renal parenchymal problem requiring nephrology review",
+   "id": "11.11-48"
+  },
+  {
+   "type": "ul",
+   "page": 616,
+   "items": [
+    {
+     "text": "Bright kidneys",
+     "style": "disc"
+    },
+    {
+     "text": "Multiple cysts",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-49"
+  },
+  {
+   "type": "h4",
+   "page": 617,
+   "text": "Other conditions",
+   "id": "11.11-50"
+  },
+  {
+   "type": "ul",
+   "page": 617,
+   "items": [
+    {
+     "text": "Single umbilical artery in cord",
+     "style": "disc"
+    },
+    {
+     "text": "Increased risk of renal abnormality but postnatal ultrasound scan only if antenatal scan missed or abnormal",
+     "style": "disc"
+    },
+    {
+     "text": "Ear abnormalities: ultrasound examination only if associated with:",
+     "style": "disc"
+    },
+    {
+     "text": "syndrome",
+     "style": "disc"
+    },
+    {
+     "text": "other malformations",
+     "style": "disc"
+    },
+    {
+     "text": "maternal/gestational diabetes",
+     "style": "disc"
+    },
+    {
+     "text": "family history of deafness",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-51"
+  },
+  {
+   "type": "h4",
+   "page": 618,
+   "text": "Further reading",
+   "id": "11.11-52"
+  },
+  {
+   "type": "ul",
+   "page": 618,
+   "items": [
+    {
+     "text": "1.Managing pediatric urological conditions, including neonatal urological problems. The European Association of Urology (EAU) and European Society for Paediatric Urology (ESPU (2024)",
+     "style": "disc"
+    },
+    {
+     "text": "2.Hassam R & Dunn E. Management of Antenatally Diagnosed Renal Anomalies , NHS Ashford and St. Peter Hospitals guidelines (2024).",
+     "style": "disc"
+    },
+    {
+     "text": "3.Carl Bates. Congenital Anomalies of the Kidney and Urinary Tract. Congenital Anomalies of the Kidney and Urinary Tract .European Rare Kidney Disease Reference Network",
+     "style": "disc"
+    },
+    {
+     "text": "4.https://www.erknet.org › PDF, 16 Apr 2020",
+     "style": "disc"
+    },
+    {
+     "text": "5.Gino J. Vricella, Douglas E. Coplen. Neonatal Urogenital Issues: Evaluation and Management. Neo Reviews, Vol 18, Article| June 01 2017.",
+     "style": "disc"
+    },
+    {
+     "text": "6.Prem AR. Common paediatric problems. National Institutes of Health (.gov).https://pmc.ncbi.nlm.nih.gov › articles › PMC1557924,2006",
+     "style": "disc"
+    }
+   ],
+   "id": "11.11-53"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-614-1",
+   "section": "11.11",
+   "page": 614,
+   "kind": "figure",
+   "title": "Urological anomalies with perinatal presentation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-614-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 638,
+    "box": [
+     72.0,
+     72.0,
+     523.3,
+     305.2
+    ]
+   },
+   "labels": [
+    "Normal",
+    "Agenesis",
+    "Hypoplasia",
+    "Dysplasia",
+    "Supernumerary",
+    "Ectopic or fused kidneys",
+    "Duplication",
+    "Ureteropelvic junction obstruction",
+    "Primary megaureter",
+    "Vesicoureteral reflux",
+    "Ureterocele",
+    "Posterior urethral valves"
+   ]
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

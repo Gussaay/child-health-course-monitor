@@ -1,0 +1,2275 @@
+{
+ "id": "12.2",
+ "title": "12.2 Approach to Dysmorphic Child with Congenital Anomalies",
+ "pages": [
+  633,
+  652
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 633,
+   "text": "12.2 Approach to Dysmorphic Child with Congenital Anomalies",
+   "id": "12.2-1"
+  },
+  {
+   "type": "h3",
+   "page": 633,
+   "text": "12.2.1 Definition:",
+   "id": "12.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 633,
+   "items": [
+    {
+     "text": "Dysmorphic features are abnormal differences in body structure. They can be isolated findings or part of a larger genetic syndrome or birth defect. These features can involve various parts of the body, including the face, limbs, and other areas.",
+     "style": "disc"
+    },
+    {
+     "text": "When you suspect body dysmorphic disorder, you intensely focus on the appearance and body image",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 633,
+   "text": "12.2.2 Key points:",
+   "id": "12.2-4"
+  },
+  {
+   "type": "ul",
+   "page": 633,
+   "items": [
+    {
+     "text": "congenital anomaly, also known as a birth defect, is a structural or functional abnormality that occurs during fetal development and is present at birth. These anomalies can affect various parts of the body, such as:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Heart: Heart defects, like septal defects or tetralogy of Fallot.",
+       "style": "circle"
+      },
+      {
+       "text": "Brain and nervous system: Neural tube defects, like spina bifida or anencephaly.",
+       "style": "circle"
+      },
+      {
+       "text": "Limbs: Clubfoot, polydactyly, or limb reduction defects.",
+       "style": "circle"
+      },
+      {
+       "text": "Face and mouth: Cleft lip and palate.",
+       "style": "circle"
+      },
+      {
+       "text": "Other organs: Abnormalities in the kidneys, liver, or other organs.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "12.2-5"
+  },
+  {
+   "type": "table",
+   "page": 633,
+   "header": [
+    [
+     "• Congenital anomalies can be detected during pregnancy through prenatal testing, such"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "as ultrasound or amniocentesis, or after birth through physical examination or"
+     ]
+    ],
+    [
+     [
+      "diagnostic testing. Treatment and management of congenital anomalies depend on the"
+     ]
+    ],
+    [
+     [
+      "type and severity of the condition."
+     ]
+    ]
+   ],
+   "id": "12.2-6"
+  },
+  {
+   "type": "h3",
+   "page": 633,
+   "text": "12.2.3 Causes",
+   "id": "12.2-7"
+  },
+  {
+   "type": "p",
+   "page": 633,
+   "text": "Congenital anomalies can be caused by:",
+   "id": "12.2-8"
+  },
+  {
+   "type": "ul",
+   "page": 633,
+   "items": [
+    {
+     "text": "- Genetic factors: Chromosomal abnormalities or genetic mutations.",
+     "style": "disc"
+    },
+    {
+     "text": "- Environmental factors: Exposure to teratogens, such as certain medications, infections, or toxins.",
+     "style": "disc"
+    },
+    {
+     "text": "- Multifactorial: A combination of genetic and environmental",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-9"
+  },
+  {
+   "type": "h3",
+   "page": 634,
+   "text": "12.2.4 Evaluation of the Dysmorphic child with Congenital Anomalies:",
+   "id": "12.2-10"
+  },
+  {
+   "type": "h4",
+   "page": 634,
+   "text": "History:",
+   "id": "12.2-11"
+  },
+  {
+   "type": "ul",
+   "page": 634,
+   "items": [
+    {
+     "text": "Prenatal history, Maternal health",
+     "style": "disc"
+    },
+    {
+     "text": "Age of mother, Risk of nondisjunction chromosomal anomalies rises with maternal age",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal immunization: rubella, varicella",
+     "style": "disc"
+    },
+    {
+     "text": "Diabetes: three-fold increase in congenital anomalies",
+     "style": "disc"
+    },
+    {
+     "text": "Obesity ,Seizure disorder",
+     "style": "disc"
+    },
+    {
+     "text": "Type of conception either Natural or Assisted reproductive technologies (ART) ■ Risk of major malformations approximately 1.3 times greater in ART-conceived children, including: congenital heart defects, neural tube defects, facial cleft, gastrointestinal malformations, genitourinary malformation",
+     "style": "disc"
+    },
+    {
+     "text": "History of Medications , Smoking ,Substance abuse, Environmental agents (teratogens) Alcohol , Thalidomide ,Warfarin ,Trimethadione ,Valproate ,Hydantoin",
+     "style": "disc"
+    },
+    {
+     "text": "Prenatal testing , Chorionic villus sampling (CVS) Ultrasonography , Amniocentesis",
+     "style": "disc"
+    },
+    {
+     "text": "Family history",
+     "style": "disc"
+    },
+    {
+     "text": "Critical to genetic evaluation",
+     "style": "disc"
+    },
+    {
+     "text": "Foetal health: ,Amniotic fluid volume-■ Polyhydramnios ,Oligohydramnios ,anhydramnios",
+     "style": "disc"
+    },
+    {
+     "text": "Fetal movement-neuromuscular disorders",
+     "style": "disc"
+    },
+    {
+     "text": "Birth history , Gestational age at delivery, Fetal position at delivery (breech) ,Length of labor ,Type of delivery",
+     "style": "disc"
+    },
+    {
+     "text": "Intra uterine Growth pattern ,Development, Premature labor",
+     "style": "disc"
+    },
+    {
+     "text": "Evidence of fetal distress such as meconium-stained amniotic fluid , Apgar scores ,Need for delivery room resuscitation",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-12"
+  },
+  {
+   "type": "h4",
+   "page": 634,
+   "text": "Physical examinations:",
+   "id": "12.2-13"
+  },
+  {
+   "type": "ul",
+   "page": 634,
+   "items": [
+    {
+     "text": "Birth parameters , Weight ,Length ,Head circumference",
+     "style": "disc"
+    },
+    {
+     "text": "Review of systems (ROS) , noting malformations in all body systems",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-14"
+  },
+  {
+   "type": "h3",
+   "page": 635,
+   "text": "12.2.5 Down syndrome:",
+   "id": "12.2-15"
+  },
+  {
+   "type": "ul",
+   "page": 635,
+   "items": [
+    {
+     "text": "Most common chromosomal abnormality with incidence of one per 700 live births",
+     "style": "disc"
+    },
+    {
+     "text": "Meiotic nondisjunction (>90%): associated with advanced maternal age (>35 years)",
+     "style": "disc"
+    },
+    {
+     "text": "Translocation (3%–5%): two types",
+     "style": "disc",
+     "items": [
+      {
+       "text": "De novo: arises from balanced translocation carrier parent and results in unbalanced trisomy offspring",
+       "style": "circle"
+      },
+      {
+       "text": "Translocated chromosome 21 rearranges with another acrocentric chromosome (usually chromosome 14), leading to robertsonian translocation",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Mitotic nondisjunction or mosaic (3%): phenotype varies from normal to a typical T21",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-16"
+  },
+  {
+   "type": "h4",
+   "page": 635,
+   "text": "Clinical presentation",
+   "id": "12.2-17"
+  },
+  {
+   "type": "ul",
+   "page": 635,
+   "items": [
+    {
+     "text": "**General:** hypotoniaa (80%), joint hyperflexibility (80%),",
+     "style": "disc"
+    },
+    {
+     "text": "Poor Moro reflex (85%)",
+     "style": "disc"
+    },
+    {
+     "text": "Flat facial profile (90%)",
+     "style": "disc"
+    },
+    {
+     "text": "brachycephalic,",
+     "style": "disc"
+    },
+    {
+     "text": "Up slanting palpebral fissures (80%)",
+     "style": "disc"
+    },
+    {
+     "text": "late closure of fontanelles",
+     "style": "disc"
+    },
+    {
+     "text": "inner epicanthal folds",
+     "style": "disc"
+    },
+    {
+     "text": "open mouth with protruding tongue",
+     "style": "disc"
+    },
+    {
+     "text": "Neck: excess skin on back of neck (80%)",
+     "style": "disc"
+    },
+    {
+     "text": "Eyes: Brush field spots with peripheral hypoplasia of iris, fine lens opacities (59%)",
+     "style": "disc"
+    },
+    {
+     "text": "Hands and feet: hypoplasia of midphalanx of fifth finger (60%) with clinodactyly (50%), single palmer crease, wide gap with deep plantar groove between first and second toes",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac (40%): atrioventricular canal (AV canal) defects,",
+     "style": "disc"
+    },
+    {
+     "text": "Duodenal atresia (2%–5%)",
+     "style": "disc"
+    },
+    {
+     "text": "hypothyroidism (5%; association with thyroid autoantibodies or thyroid agenesis)",
+     "style": "disc"
+    },
+    {
+     "text": "Transient myeloproliferative disorder (TMD) (10%)",
+     "style": "disc"
+    },
+    {
+     "text": "Risk of later onset of leukemia (10%–30)",
+     "style": "disc"
+    },
+    {
+     "text": "Polycythemia (18%–64%)",
+     "style": "disc"
+    },
+    {
+     "text": "neonatal thrombocytopenia",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-18"
+  },
+  {
+   "type": "h4",
+   "page": 635,
+   "text": "DIAGNOSIS AND EVALUATION",
+   "id": "12.2-19"
+  },
+  {
+   "type": "h4",
+   "page": 635,
+   "text": "Genetic test:",
+   "id": "12.2-20"
+  },
+  {
+   "type": "ul",
+   "page": 636,
+   "items": [
+    {
+     "text": "Fluorescent in situ hybridization (FISH): identifies extra chromosome 21, but doesn’t detect translocation",
+     "style": "disc"
+    },
+    {
+     "text": "Karyotype: high resolution chromosomal analysis to confirm translocation",
+     "style": "disc",
+     "items": [
+      {
+       "text": "One child with T21: maternal recurrence risk of another affected child 1% higher than her age-specific risk (more significant in younger mothers)",
+       "style": "circle"
+      },
+      {
+       "text": "De novo translocation: recurrent risk is less than 1%",
+       "style": "circle"
+      },
+      {
+       "text": "Mother with robertsonian translocation Risk for another translocation T21 fetus is 15% at amniocentesis and 10% at birth",
+       "style": "circle"
+      },
+      {
+       "text": "Father is translocation carrier: recurrence risk lower (1%–2%)",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "12.2-21"
+  },
+  {
+   "type": "h4",
+   "page": 636,
+   "text": "Prenatal workup:",
+   "id": "12.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 636,
+   "items": [
+    {
+     "text": "Karyotyping: amniocentesis and chorionic villus sampling (CVS) in first trimester",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal serum quad screen test: decreased α-fetoprotein, decreased unconjugated estriol, increased total human chorionic gonadotropin (HCG), increased inhibin A",
+     "style": "disc"
+    },
+    {
+     "text": "Ultrasound (US) findings include: nuchal translucency/thickening, shortened long bones, underdeveloped/absent fetal nasal bone (70%), echogenic small bowel, “double-bubble” sign (duodenal atresia)",
+     "style": "disc"
+    },
+    {
+     "text": "Physical Examination and Associated Abnormalities",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-23"
+  },
+  {
+   "type": "h3",
+   "page": 636,
+   "text": "12.2.6 Trisomy 18 (T18) “Edward Syndrome”",
+   "id": "12.2-24"
+  },
+  {
+   "type": "ul",
+   "page": 636,
+   "items": [
+    {
+     "text": "Second most common multiple malformation syndrome with incidence of one per 6000 live births",
+     "style": "disc"
+    },
+    {
+     "text": "Associated with a high rate of in utero demise: 5% of conceptuses survive to birth",
+     "style": "disc"
+    },
+    {
+     "text": "3:1 female preponderance.",
+     "style": "disc"
+    },
+    {
+     "text": "Associated with advanced maternal age (>35 years)",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-25"
+  },
+  {
+   "type": "h4",
+   "page": 636,
+   "text": "Clinical presentation",
+   "id": "12.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 636,
+   "items": [
+    {
+     "text": "General: small for gestation age (SGA), single umbilical artery, weak cry",
+     "style": "disc"
+    },
+    {
+     "text": "microcephaly, prominent occiput, wide fontanelles, cleft palate/lip, small mouth, micrognathia, coloboma of iris, cataract, low-set malformed auricles",
+     "style": "disc"
+    },
+    {
+     "text": "clenched hands, overlapping digits Rocker bottom” feet, short hallux, syndactyly of second and third toes, small pelvis, dislocated hip : short sternum",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac lesions",
+     "style": "disc"
+    },
+    {
+     "text": "diastasis recti, Meckel diverticulum, Omphalocoele,",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-27"
+  },
+  {
+   "type": "ul",
+   "page": 637,
+   "items": [
+    {
+     "text": "cutis marmorata, hirsutism of forehead and back",
+     "style": "disc"
+    },
+    {
+     "text": "horseshoe kidney",
+     "style": "disc"
+    },
+    {
+     "text": "cryptorchidism and hypospadias (male)",
+     "style": "disc"
+    },
+    {
+     "text": "hypoplasia of labia majora with prominent clitoris (female)",
+     "style": "disc"
+    },
+    {
+     "text": "marked to profound psychomotor and intellectual disability",
+     "style": "disc"
+    },
+    {
+     "text": "Dandy-Walker malformation, agenesis of corpus callosum",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-28"
+  },
+  {
+   "type": "h4",
+   "page": 637,
+   "text": "Diagnosis and evaluation:",
+   "id": "12.2-29"
+  },
+  {
+   "type": "ul",
+   "page": 637,
+   "items": [
+    {
+     "text": "Genetic test",
+     "style": "disc"
+    },
+    {
+     "text": "Other investigations: Echo, brain MRI, ophthalmologic exam",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-30"
+  },
+  {
+   "type": "h4",
+   "page": 637,
+   "text": "Treatment",
+   "id": "12.2-31"
+  },
+  {
+   "type": "ul",
+   "page": 637,
+   "items": [
+    {
+     "text": "Genetic: confirm diagnosis and provide genetic counseling",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal recurrence risk of T18 in future pregnancy is 1% > her age-specific risk",
+     "style": "disc"
+    },
+    {
+     "text": "Infant care options: medical and surgical interventions or palliative care attained after discussion amongst medical providers and parents",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-32"
+  },
+  {
+   "type": "h4",
+   "page": 637,
+   "text": "Prognosis",
+   "id": "12.2-33"
+  },
+  {
+   "type": "ul",
+   "page": 637,
+   "items": [
+    {
+     "text": "Very poor:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "50% mortality in first week of life",
+       "style": "circle"
+      },
+      {
+       "text": ">90% infants die in first 6 months of life",
+       "style": "circle"
+      },
+      {
+       "text": "Only 5% alive at 1 year of life; few have survived to childhood",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Increased risk of kidney and liver cancer in survivors",
+     "style": "disc"
+    },
+    {
+     "text": "Causes of mortality: central apnea (early deaths), infection, congestive heart failure",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-34"
+  },
+  {
+   "type": "h3",
+   "page": 637,
+   "text": "12.2.7 Trisomy 13 (T13) “Patau Syndrome”",
+   "id": "12.2-35"
+  },
+  {
+   "type": "ul",
+   "page": 637,
+   "items": [
+    {
+     "text": "Incidence: one per 5,000–10,000 live births",
+     "style": "disc"
+    },
+    {
+     "text": "High rate of in utero demise: Due to presence of extra chromosome 13 (complete, mosaic, or partial trisomy 13q).",
+     "style": "disc"
+    },
+    {
+     "text": "Most commonly nondisjunction: complete trisomy",
+     "style": "disc"
+    },
+    {
+     "text": "Associated with advanced maternal age (>35 years)",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-36"
+  },
+  {
+   "type": "h4",
+   "page": 637,
+   "text": "Clinical presentation",
+   "id": "12.2-37"
+  },
+  {
+   "type": "ul",
+   "page": 637,
+   "items": [
+    {
+     "text": "Karyotyping: amniocentesis and CVS",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-38"
+  },
+  {
+   "type": "ul",
+   "page": 638,
+   "items": [
+    {
+     "text": "US findings include: increased nuchal translucency (21%), growth restriction, central nervous system and facial anomalies (64%), absence of nasal bone (35%), heart defects (54%)",
+     "style": "disc"
+    },
+    {
+     "text": "Physical Examination and Associated Abnormalities",
+     "style": "disc"
+    },
+    {
+     "text": "SGA, microcephaly, single umbilical artery",
+     "style": "disc"
+    },
+    {
+     "text": "Craniofacial and neurologic: holoprosencephaly (50%), cutis aplasiac (50%), sloping forehead, wide fontanelles, cleft lip (60%–80%) ± cleft palate, micrognathia, hypertonia/hypotonia, hypsarrhythmia, agenesis of corpus callosum, cerebellar hypoplasia",
+     "style": "disc"
+    },
+    {
+     "text": "Coloboma of iris, microphthalmos, retinal dysplasia, shallow orbital ridges, up slanting palpebral fissures.",
+     "style": "disc"
+    },
+    {
+     "text": "low-set ears, hearing loss",
+     "style": "disc"
+    },
+    {
+     "text": "Neck: excess skin on back of neck ,",
+     "style": "disc"
+    },
+    {
+     "text": "camptodactyly, postaxial polydactyly, cleft between first and second toes, hypoplastic toenails, equinovarus",
+     "style": "disc"
+    },
+    {
+     "text": "Hips and pelvis: hypoplasia",
+     "style": "disc"
+    },
+    {
+     "text": "Thin posterior ribs with or without missing rib, situs inversus of lungs. Diaphragmatic defect",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac lesions, Gastrointestinal and genitourinary abnormalities like in trisomy 18",
+     "style": "disc"
+    },
+    {
+     "text": "Others: flexion deformity of large joints, S-shaped fibula",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-39"
+  },
+  {
+   "type": "h4",
+   "page": 638,
+   "text": "Diagnosis and evaluation",
+   "id": "12.2-40"
+  },
+  {
+   "type": "ul",
+   "page": 638,
+   "items": [
+    {
+     "text": "Genetic test and according to system involved",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-41"
+  },
+  {
+   "type": "h4",
+   "page": 638,
+   "text": "Treatment",
+   "id": "12.2-42"
+  },
+  {
+   "type": "ul",
+   "page": 638,
+   "items": [
+    {
+     "text": "Genetic: confirm diagnosis and provide genetic counseling",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal recurrence risk of T13 in future pregnancy is 1% greater than her age-specific risk",
+     "style": "disc"
+    },
+    {
+     "text": "Options of care of infant, which includes medical and surgical interventions or palliative care, attained after discussion amongst medical providers and parents",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-43"
+  },
+  {
+   "type": "h4",
+   "page": 638,
+   "text": "Prognosis",
+   "id": "12.2-44"
+  },
+  {
+   "type": "ul",
+   "page": 638,
+   "items": [
+    {
+     "text": "Overall prognosis extremely poor with 80% mortality during neonatal period",
+     "style": "disc"
+    },
+    {
+     "text": "Median survival is 7 days of life",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-45"
+  },
+  {
+   "type": "ul",
+   "page": 639,
+   "items": [
+    {
+     "text": "Rare childhood survivors with profound cognitive impairment, feeding difficulties",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-46"
+  },
+  {
+   "type": "h3",
+   "page": 639,
+   "text": "12.2.8 Turner Syndrome (45,X)",
+   "id": "12.2-47"
+  },
+  {
+   "type": "ul",
+   "page": 639,
+   "items": [
+    {
+     "text": "Phenotype associated with loss of all or part of one copy of the X chromosome in a female conceptus",
+     "style": "disc"
+    },
+    {
+     "text": "Incidence: one per 2500 female newborns",
+     "style": "disc",
+     "items": [
+      {
+       "text": "0.1% of fetuses with a 45,X complement survive to term:",
+       "style": "circle"
+      },
+      {
+       "text": "more than 99% spontaneously aborted",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Faulty chromosomal distribution leading to 45,X individual",
+     "style": "disc"
+    },
+    {
+     "text": "In 80% of cases, paternally derived X chromosome that is lost",
+     "style": "disc"
+    },
+    {
+     "text": "0% due to the 45, X karyotype or loss of one entire X chromosome cases (monosomy)",
+     "style": "disc"
+    },
+    {
+     "text": "50% due to variety of X chromosome anomalies including: deletions, isochromosomes, translocations, mosaicism",
+     "style": "disc"
+    },
+    {
+     "text": "SHOX gene: important for bone development and growth, Loss of one copy of this gene responsible for short stature and skeletal abnormalities in Turner syndrome",
+     "style": "disc"
+    },
+    {
+     "text": "Advanced maternal age NOT a risk factor",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-48"
+  },
+  {
+   "type": "h4",
+   "page": 639,
+   "text": "CLINICAL PRESENTATION",
+   "id": "12.2-49"
+  },
+  {
+   "type": "ul",
+   "page": 639,
+   "items": [
+    {
+     "text": "Karyotyping: amniocentesis and CVS",
+     "style": "disc"
+    },
+    {
+     "text": "US findings include: cystic hygroma (26%), fetal hydrops, (11%), increased nuchal translucency (13%), and heart defects (13%)",
+     "style": "disc"
+    },
+    {
+     "text": "Physical Examination and Associated Abnormalities",
+     "style": "disc",
+     "items": [
+      {
+       "text": "General: wide phenotype variability, short stature, webbed neck (50%)",
+       "style": "circle"
+      },
+      {
+       "text": "Craniofacial and neurologic: high arched palate (>80%),",
+       "style": "circle"
+      },
+      {
+       "text": "Epicanthal folds (40%), hearing loss, anomalous auricles (>80%)",
+       "style": "circle"
+      },
+      {
+       "text": "Neck: low posterior hairline",
+       "style": "circle"
+      },
+      {
+       "text": "Hands and feet: lymphedema (>80%), nail hypoplasia, cubitus valgus (>70%), distal palmar axial triradii (40%), medial tibial exostosis (60%)",
+       "style": "circle"
+      },
+      {
+       "text": "Hips and pelvis: hip dislocation",
+       "style": "circle"
+      },
+      {
+       "text": "Thorax and pulmonary: shield chest, widely spaced nipples (>80%), pectus excavatum",
+       "style": "circle"
+      },
+      {
+       "text": "Cardiac (30%–50%): bicuspid AV (30%), CoA (10%), aortic stenosis, mitral valve prolapse",
+       "style": "circle"
+      },
+      {
+       "text": "Skin: excessive pigmented nevi (>50%), loose skin",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "12.2-50"
+  },
+  {
+   "type": "ul",
+   "page": 640,
+   "items": [
+    {
+     "text": "Genitourinary: horseshoe kidney, double/cleft renal pelvis,",
+     "style": "circle"
+    },
+    {
+     "text": "gonadal dysgenesis",
+     "style": "circle"
+    }
+   ],
+   "id": "12.2-51"
+  },
+  {
+   "type": "h4",
+   "page": 640,
+   "text": "Diagnosis and evaluation",
+   "id": "12.2-52"
+  },
+  {
+   "type": "ul",
+   "page": 640,
+   "items": [
+    {
+     "text": "Karyotype: chromosomal analysis",
+     "style": "disc"
+    },
+    {
+     "text": "Other investigations: Echo",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-53"
+  },
+  {
+   "type": "h4",
+   "page": 640,
+   "text": "Treatment",
+   "id": "12.2-54"
+  },
+  {
+   "type": "ul",
+   "page": 640,
+   "items": [
+    {
+     "text": "Genetic: confirm diagnosis and provide genetic counseling",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Majority are due to sporadic event: monosomy (nondisjunction) or mosaic, No adequate data on recurrence risk",
+       "style": "circle"
+      },
+      {
+       "text": "Partial deletion of X chromosome: rare and can be inherited",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Growth issues (short stature) concern:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "growth hormone therapy offered at 4–5 years of age",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Primary ovarian failure : Due to gonadal dysplasia (streak gonads) greater than 90%, Delay of secondary sexual characteristics and primary amenorrhea",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Cyclic hormonal therapy is initiated at the age of puberty",
+       "style": "circle"
+      },
+      {
+       "text": "Infertility is common, but may be treated with assisted reproductive therapy",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Exploratory laparotomy",
+     "style": "disc",
+     "items": [
+      {
+       "text": "6% of females with Turner syndrome have 45X/46XY mosaicism",
+       "style": "circle"
+      },
+      {
+       "text": "To remove any residual gonadal tissue (eliminate risk of gonadoblastoma)",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "12.2-55"
+  },
+  {
+   "type": "h4",
+   "page": 640,
+   "text": "Prognosis",
+   "id": "12.2-56"
+  },
+  {
+   "type": "ul",
+   "page": 640,
+   "items": [
+    {
+     "text": "Intellectual development: most normal intelligence, difficulties with spatial and perceptual reasoning",
+     "style": "disc"
+    },
+    {
+     "text": "Increased risk for dissection of the aorta: aortic root dilation (8%–42% prevalence)",
+     "style": "disc"
+    },
+    {
+     "text": "Morbidity: related to diabetes mellitus, hypertension, and ischemic heart disease",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-57"
+  },
+  {
+   "type": "h3",
+   "page": 640,
+   "text": "12.2.9 Cri du chat Syndrome (5p-)",
+   "id": "12.2-58"
+  },
+  {
+   "type": "ul",
+   "page": 640,
+   "items": [
+    {
+     "text": "Incidence: one per 50,000 live births",
+     "style": "disc"
+    },
+    {
+     "text": "Partial monosomy of chromosome 5p",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-59"
+  },
+  {
+   "type": "h4",
+   "page": 640,
+   "text": "Etiology",
+   "id": "12.2-60"
+  },
+  {
+   "type": "ul",
+   "page": 640,
+   "items": [
+    {
+     "text": "De novo mutation (>90% of 5p deletions)",
+     "style": "disc"
+    },
+    {
+     "text": "Deleted chromosome is paternally derived (80%)",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-61"
+  },
+  {
+   "type": "ul",
+   "page": 641,
+   "items": [
+    {
+     "text": "Recurrence risk very low (<1%)",
+     "style": "disc"
+    },
+    {
+     "text": "Translocation: 10%",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-62"
+  },
+  {
+   "type": "h4",
+   "page": 641,
+   "text": "Clinical presentation",
+   "id": "12.2-63"
+  },
+  {
+   "type": "ul",
+   "page": 641,
+   "items": [
+    {
+     "text": "Low birth weight, microcephaly, round face, hypertelorism, downward-slanting palpebral fissures, broad nasal bridge, short philtrum",
+     "style": "disc"
+    },
+    {
+     "text": "Hypotonia, agenesis of corpus callosum, cerebral atrophy, cerebellar hypoplasia",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac: ASD, VSD, TOF",
+     "style": "disc"
+    },
+    {
+     "text": "Unusual cry (cat-like cry): ascribed to abnormal laryngeal development",
+     "style": "disc"
+    },
+    {
+     "text": "Renal anomalies: renal agenesis, horseshoe kidney",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-64"
+  },
+  {
+   "type": "h4",
+   "page": 641,
+   "text": "Diagnosis and evaluation",
+   "id": "12.2-65"
+  },
+  {
+   "type": "ul",
+   "page": 641,
+   "items": [
+    {
+     "text": "Genetic test: high-resolution karyotype",
+     "style": "disc"
+    },
+    {
+     "text": "Other investigations: Echo, renal ultrasound (US), brain MRI",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-66"
+  },
+  {
+   "type": "h4",
+   "page": 641,
+   "text": "Prognosis",
+   "id": "12.2-67"
+  },
+  {
+   "type": "ul",
+   "page": 641,
+   "items": [
+    {
+     "text": "Feeding issues during infancy, intellectual disability and developmental delay",
+     "style": "disc"
+    },
+    {
+     "text": "Most individuals have normal life expectancy",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-68"
+  },
+  {
+   "type": "h3",
+   "page": 641,
+   "text": "12.2.10 22q.11.2 Deletion Syndrome (DiGeorge Syndrome)",
+   "id": "12.2-69"
+  },
+  {
+   "type": "ul",
+   "page": 641,
+   "items": [
+    {
+     "text": "Incidence: one per 3000 live births",
+     "style": "disc"
+    },
+    {
+     "text": "Most common microdeletion syndrome in humans , 90% of deletions occur de novo",
+     "style": "disc"
+    },
+    {
+     "text": "Less than 10% inherited from an affected parent (considered autosomal dominant)",
+     "style": "disc"
+    },
+    {
+     "text": "Interstitial deletion of chromosome 22q11.2",
+     "style": "disc"
+    },
+    {
+     "text": "70% inherited the duplication (usually from a normal parent)",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-70"
+  },
+  {
+   "type": "h4",
+   "page": 641,
+   "text": "Clinical presentation",
+   "id": "12.2-71"
+  },
+  {
+   "type": "ul",
+   "page": 641,
+   "items": [
+    {
+     "text": "Microcephaly (40%–50%), hypertelorism, hooded eyelids, bulbous nasal tip □ Cleft lip/palate, conductive hearing loss, small mouth, micrognathia",
+     "style": "disc"
+    },
+    {
+     "text": "Hypotonia (70%–80%), hyperextensible fingers/toes (63%)",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac (85%): interrupted aortic arch type B, truncus arteriosus, TOF",
+     "style": "disc"
+    },
+    {
+     "text": "hypocalcemia, Renal agenesis, hypospadias, abnormal T cell function",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-72"
+  },
+  {
+   "type": "h4",
+   "page": 641,
+   "text": "Diagnosis and evaluation",
+   "id": "12.2-73"
+  },
+  {
+   "type": "ul",
+   "page": 641,
+   "items": [
+    {
+     "text": "Genetic test: FISH or DNA microarray (80%–90% detected)",
+     "style": "disc"
+    },
+    {
+     "text": "Both parents of affected child tested to determine if they carry the deletion",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-74"
+  },
+  {
+   "type": "ul",
+   "page": 642,
+   "items": [
+    {
+     "text": "Other investigations: Echo, renal US, brain MRI",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-75"
+  },
+  {
+   "type": "h4",
+   "page": 642,
+   "text": "Prognosis",
+   "id": "12.2-76"
+  },
+  {
+   "type": "ul",
+   "page": 642,
+   "items": [
+    {
+     "text": "Developmental and learning disabilities: speech and language delay",
+     "style": "disc"
+    },
+    {
+     "text": "Death, usually due to cardiac defects",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-77"
+  },
+  {
+   "type": "h3",
+   "page": 642,
+   "text": "12.2.11 Fragile X Syndrome:",
+   "id": "12.2-78"
+  },
+  {
+   "type": "ul",
+   "page": 642,
+   "items": [
+    {
+     "text": "X-linked dominant inheritance",
+     "style": "disc"
+    },
+    {
+     "text": "Most common inherited cause of intellectual disabilities",
+     "style": "disc"
+    },
+    {
+     "text": "Most common known cause of autism",
+     "style": "disc"
+    },
+    {
+     "text": "The phenotype is identified most readily in males",
+     "style": "disc"
+    },
+    {
+     "text": "Carrier mother has 50% chance of passing mutated gene to each of her children",
+     "style": "disc"
+    },
+    {
+     "text": "Carrier father will pass permutation gene to all his, daughters (become carriers), but not to his sons",
+     "style": "disc"
+    },
+    {
+     "text": "Fragile X permutation can be passed silently through generations",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-79"
+  },
+  {
+   "type": "p",
+   "page": 642,
+   "text": "Clinical presentation",
+   "id": "12.2-80"
+  },
+  {
+   "type": "ul",
+   "page": 642,
+   "items": [
+    {
+     "text": "Macrocephaly, prominent forehead, elongated face, prognathism (puberty)",
+     "style": "disc"
+    },
+    {
+     "text": "Large ears, pale blue irides, epicanthal folds, high arched palate, cleft palate",
+     "style": "disc"
+    },
+    {
+     "text": "Hypotonia, pectus excavatum, mitral valve prolapse, aortic dilation",
+     "style": "disc"
+    },
+    {
+     "text": "Hand flapping or biting (60%), poor eye contact (90%), anxiety",
+     "style": "disc"
+    },
+    {
+     "text": "Hyperactivity/hyperarousal, aggression outburst, autism spectrum disorder (60%)",
+     "style": "disc"
+    },
+    {
+     "text": "Males: mild to profound intellectual disability (IQ 30–55)",
+     "style": "disc"
+    },
+    {
+     "text": "Females with full mutation: IQ less than 70 (30%–50%), 20% risk for premature ovarian failure",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-81"
+  },
+  {
+   "type": "h4",
+   "page": 642,
+   "text": "Diagnosis",
+   "id": "12.2-82"
+  },
+  {
+   "type": "ul",
+   "page": 642,
+   "items": [
+    {
+     "text": "DNA analysis of the FMR1 gene",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-83"
+  },
+  {
+   "type": "h4",
+   "page": 642,
+   "text": "Prognosis",
+   "id": "12.2-84"
+  },
+  {
+   "type": "ul",
+   "page": 642,
+   "items": [
+    {
+     "text": "Normal life span, sensory processing disorders are common",
+     "style": "disc"
+    },
+    {
+     "text": "Infancy: feeding problems (GER) and otitis media, □ Growth rate increased in the early years, delayed motor Milestones",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-85"
+  },
+  {
+   "type": "h3",
+   "page": 643,
+   "text": "12.2.12 Mitochondrial Disorders",
+   "id": "12.2-86"
+  },
+  {
+   "type": "ul",
+   "page": 643,
+   "items": [
+    {
+     "text": "Maternally inherited,",
+     "style": "disc"
+    },
+    {
+     "text": "Results in dysfunction of the mitochondria with inadequate production of energy in critical tissue",
+     "style": "disc"
+    },
+    {
+     "text": "Clinically multisystem involvement: Visual loss, progressive myopathy, seizures, encephalopathy, diabetes",
+     "style": "disc"
+    },
+    {
+     "text": "Phenotypically unaffected daughters of affected women also have risk of vertical transmission",
+     "style": "disc"
+    },
+    {
+     "text": "Lack of clinical disease does not preclude that some of the daughter’s mitochondria may harbor the mutation",
+     "style": "disc"
+    },
+    {
+     "text": "Affected males have normal offspring",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-87"
+  },
+  {
+   "type": "h3",
+   "page": 643,
+   "text": "12.2.13 Non-Mendelian Inheritance",
+   "id": "12.2-88"
+  },
+  {
+   "type": "ul",
+   "page": 643,
+   "items": [
+    {
+     "text": "PARENT OF ORIGIN EFFECTS",
+     "style": "disc"
+    },
+    {
+     "text": "Associated with advanced maternal age",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-89"
+  },
+  {
+   "type": "h3",
+   "page": 643,
+   "text": "12.2.14 Angelman syndrome",
+   "id": "12.2-90"
+  },
+  {
+   "type": "ul",
+   "page": 643,
+   "items": [
+    {
+     "text": "Maternally derived deletion chromosome 15q11-13 (60%)",
+     "style": "disc"
+    },
+    {
+     "text": "Paternal UPD (40%) chromosome 15",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-91"
+  },
+  {
+   "type": "h3",
+   "page": 643,
+   "text": "12.2.15 Beckwith Wiedemann syndrome",
+   "id": "12.2-92"
+  },
+  {
+   "type": "ul",
+   "page": 643,
+   "items": [
+    {
+     "text": "85% sporadic",
+     "style": "disc"
+    },
+    {
+     "text": "Less than 5% genetic including paternal UPD—two copies of paternally derived chromosome 11p15.5",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-93"
+  },
+  {
+   "type": "h3",
+   "page": 643,
+   "text": "12.2.16 Prader-Willi syndrome",
+   "id": "12.2-94"
+  },
+  {
+   "type": "ul",
+   "page": 643,
+   "items": [
+    {
+     "text": "Loss of activity on the long arm of chromosome 15, (15q11-13) due to Imprinting (70%): paternally derived deletion of 15q11-13",
+     "style": "disc"
+    },
+    {
+     "text": "Central hypotonia, almond-shaped eyes, small downturned mouth",
+     "style": "disc"
+    },
+    {
+     "text": "Small hands and feet, micropenis, hypoplastic scrotum, cryptorchidism",
+     "style": "disc"
+    },
+    {
+     "text": "FISH for detection of a deletion",
+     "style": "disc"
+    },
+    {
+     "text": "Molecular assay to confirm maternal UPD",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-95"
+  },
+  {
+   "type": "ul",
+   "page": 644,
+   "items": [
+    {
+     "text": "Counseling:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Recurrence risk without deletions is one in 1000",
+       "style": "circle"
+      },
+      {
+       "text": "Hypotonia improves in first year of life",
+       "style": "circle"
+      },
+      {
+       "text": "Hypothalamic and primary gonadal dysfunction",
+       "style": "circle"
+      },
+      {
+       "text": "Developmental delay: speech and gross motor",
+       "style": "circle"
+      },
+      {
+       "text": "Intellectual disability is mild to moderate",
+       "style": "circle"
+      },
+      {
+       "text": "Infancy: poor feeding and failure to thrive",
+       "style": "circle"
+      },
+      {
+       "text": "Childhood: hyperphagia and obesity with subsequent diabetes risk",
+       "style": "circle"
+      },
+      {
+       "text": "Behavioral issues: temper tantrums, obsessive compulsive Disorder",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "12.2-96"
+  },
+  {
+   "type": "h3",
+   "page": 644,
+   "text": "12.2.17 Multifactorial Disorders",
+   "id": "12.2-97"
+  },
+  {
+   "type": "ul",
+   "page": 644,
+   "items": [
+    {
+     "text": "Familial clustering is observed",
+     "style": "disc"
+    },
+    {
+     "text": "Many common malformations have different birth frequencies in different population",
+     "style": "disc"
+    },
+    {
+     "text": "Majority of defects’ risk in offspring of normal parents with an affected child is 2%– 5% , 20–40 times the frequency in the general population",
+     "style": "disc"
+    },
+    {
+     "text": "Second-degree relatives (uncles, aunts) marked decrease risk compared to first-degree relatives",
+     "style": "disc"
+    },
+    {
+     "text": "As the number of affected family members increases, so does the risk for recurrence",
+     "style": "disc"
+    },
+    {
+     "text": "Consanguinity: inbreeding increases the number of “susceptibility genes” and risk",
+     "style": "disc"
+    },
+    {
+     "text": "The more severe the malformation, the greater the risk for recurrence",
+     "style": "disc"
+    },
+    {
+     "text": "Recurrence risk increased for relatives of the least affected gender (if gender differences noted)",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-98"
+  },
+  {
+   "type": "h3",
+   "page": 644,
+   "text": "12.2.18 Non genetic Etiology for Congenital Defects:",
+   "id": "12.2-99"
+  },
+  {
+   "type": "ul",
+   "page": 644,
+   "items": [
+    {
+     "text": "Not all birth defects are genetic in origin",
+     "style": "disc"
+    },
+    {
+     "text": "Nongenetic factors can cause malformations, deformations, and disruptions",
+     "style": "disc"
+    },
+    {
+     "text": "Malformations : Permanent, abnormal development of a structure, The defect occurs during early embryonic development",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-100"
+  },
+  {
+   "type": "h4",
+   "page": 644,
+   "text": "Examples of malformations:",
+   "id": "12.2-101"
+  },
+  {
+   "type": "ul",
+   "page": 644,
+   "items": [
+    {
+     "text": "congenital heart defects",
+     "style": "disc"
+    },
+    {
+     "text": "neuronal migration defects",
+     "style": "disc"
+    },
+    {
+     "text": "unilateral or bilateral cleft lip & palate",
+     "style": "disc"
+    },
+    {
+     "text": "limb agenesis",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-102"
+  },
+  {
+   "type": "h4",
+   "page": 645,
+   "text": "Deformations:",
+   "id": "12.2-103"
+  },
+  {
+   "type": "ul",
+   "page": 645,
+   "items": [
+    {
+     "text": "Abnormalities in a structure caused by an extrinsic force",
+     "style": "disc"
+    },
+    {
+     "text": "Timing is typically during later fetal development",
+     "style": "disc"
+    },
+    {
+     "text": "Fairly common",
+     "style": "disc"
+    },
+    {
+     "text": "Often responsive to physical therapy",
+     "style": "disc"
+    },
+    {
+     "text": "Often the result of abnormal uterine shape, unusual fetal positioning, or secondary to a malformation in a sequence —renal malformations resulting in oligohydramnios, leading to fetal compression with deformation of feet (club feet) and face (facial flattening)—i.e. Potter Syndrome",
+     "style": "disc"
+    },
+    {
+     "text": "Abnormalities in a structure caused by interference with or breakdown of a normal developmental process",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-104"
+  },
+  {
+   "type": "h4",
+   "page": 645,
+   "text": "Examples of disruptions:",
+   "id": "12.2-105"
+  },
+  {
+   "type": "ul",
+   "page": 645,
+   "items": [
+    {
+     "text": "Amniotic band sequence: Caused by amnion rupture",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical presentation: Amnion strings wrap around limbs, causing constriction rings/amputations",
+     "style": "disc"
+    },
+    {
+     "text": "Can cause facial clefts, Clubfoot is common",
+     "style": "disc"
+    },
+    {
+     "text": "Treatment is Supportive",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-106"
+  },
+  {
+   "type": "h4",
+   "page": 645,
+   "text": "Teratogenic:",
+   "id": "12.2-107"
+  },
+  {
+   "type": "ul",
+   "page": 645,
+   "items": [
+    {
+     "text": "Cause non genetic birth defects through maternal exposure",
+     "style": "disc"
+    },
+    {
+     "text": "Vulnerable periods",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Embryogenesis (through 8 weeks): period of organogenesis when exposure is most likely to result in structural birth defects",
+       "style": "circle"
+      },
+      {
+       "text": "Fetal period (9–40 weeks): fetal and brain growth most likely to be affected",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Examples of windows of greatest vulnerability",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Heart: first 8 weeks",
+       "style": "circle"
+      },
+      {
+       "text": "Limbs: first 12 weeks",
+       "style": "circle"
+      },
+      {
+       "text": "Palate: first 12 weeks",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Genetic effects may affect susceptibility to teratogens",
+     "style": "disc"
+    },
+    {
+     "text": "Environmental Factors and Environmental Exposures: Fetal alcohol spectrum disorders",
+     "style": "disc"
+    },
+    {
+     "text": "Valproate: Significant risks of various anatomic and neurodevelopmental defects, 1%– 2% risk for neural tube defects",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-108"
+  },
+  {
+   "type": "ul",
+   "page": 646,
+   "items": [
+    {
+     "text": "Phenytoin: fetal hydantoin syndrome, Distal digital hypoplasia, intrauterine growth retardation, facial dysmorphism, intellectual disability",
+     "style": "disc"
+    },
+    {
+     "text": "ACE inhibitors: First trimester: increased risk for cardiac, neural tube and other defects",
+     "style": "disc"
+    },
+    {
+     "text": "Second and third trimesters: risk for renal dysplasia and failure, oligohydramnios",
+     "style": "disc"
+    },
+    {
+     "text": "Cancer/immune drugs, Methotrexate, Most severe effects at 6–8 weeks post conception, Limb defects, CNS anomalies, GI/cardiac defects, intellectual disability",
+     "style": "disc"
+    },
+    {
+     "text": "Thalidomide: Limb defects prominent, All organs and neurodevelopment can be affected, Most severe risks days 20–36",
+     "style": "disc"
+    },
+    {
+     "text": "Antiepileptic medications: CNS, neural tube defects, microcephaly, facial, clefts, limb defects, others",
+     "style": "disc"
+    },
+    {
+     "text": "Lithium: Ebstein anomaly and other cardiac defects, Dose dependent",
+     "style": "disc"
+    },
+    {
+     "text": "Warfarin: Characteristic facial defects (nasal hypoplasia), Cardiac, CNS defects, stippled epiphyses, Fetal hemorrhage",
+     "style": "disc"
+    },
+    {
+     "text": "Diabetes : Up to nearly four times higher risk of birth defect, Highest risk caudal regression, renal, cardiac",
+     "style": "disc"
+    },
+    {
+     "text": "Phenylketonuria: Cardiac, GI defects, microcephaly, neurocognitive defects",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-109"
+  },
+  {
+   "type": "h3",
+   "page": 647,
+   "text": "12.2.19 Identification, Management and Referral of Common Congenital Anomalies",
+   "id": "12.2-110"
+  },
+  {
+   "type": "table",
+   "page": 647,
+   "header": [
+    [
+     "CONDITION"
+    ],
+    [
+     "PRESENTATION"
+    ],
+    [
+     "IMMEDIATE ACTION"
+    ],
+    [
+     "REFERAL"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Cleft lip and/or palate"
+     ],
+     [
+      "Openings in the lip and/or roof of moth (palate). Not all are visible, so a physical exam is essential."
+     ],
+     [
+      "Ensure adequate feeding, refer to feeding chapter"
+     ],
+     [
+      "Refer for surgical repair (Cleft lip at 3 months, if healthy; Cleft palate before 12 months)."
+     ]
+    ],
+    [
+     [
+      "Choanal atresia"
+     ],
+     [
+      "Blockage of the posterior nares caused by the persistence of a bony septum in 90% of the cases and a soft tissue membrane in the other 10% of the cases"
+     ],
+     [
+      "Immediate insertion of an oral airway/Guedel (Bilateral choanal atresia) Feeding through gavage until breathing and eating without any assisted airway is possible."
+     ],
+     [
+      "Refer for potential surgical repair by ENT surgeon as urgently as possible,"
+     ]
+    ],
+    [
+     [
+      "Congenital diaphragmatic hernia"
+     ],
+     [
+      "Commonly presents with polyhydramnios. Large defects (Bochdalek) usually present at birth with cyanosis, respiratory distress, scaphoid abdomen, decreased or absent breath sounds on the side of the hernia, and heart sounds displaced to the side opposite the hernia. Intestinal sounds may be heard on chest"
+     ],
+     [
+      "Intubate, if able to do so safely and then refer. Insert large NG tube and leave open below level of newborn for drainage, or suction frequently Monitor saturation",
+      "closely and avoid hypoxia. Sedate and"
+     ],
+     [
+      "Refer for surgical repair."
+     ]
+    ]
+   ],
+   "id": "12.2-111"
+  },
+  {
+   "type": "table",
+   "page": 648,
+   "header": [],
+   "rows": [
+    [
+     [],
+     [
+      "auscultation. Small hernias, right sided hernias and substernal hernias of Morgagni may have a subtler presentation, manifested as feeding problems and mild respiratory distress."
+     ],
+     [
+      "provide analgesia as necessary. Bag and mask ventilation, and CPAP are contraindicated."
+     ],
+     []
+    ],
+    [
+     [
+      "Esophageal atresia (EA) with or without tracheoesophageal fistula (TEF"
+     ],
+     [
+      "Maternal polyhydramnios may alert the physician to EA. The newborn often presents with: excessive salivation, choking/coughing on feeds, episodes of coughing, cyanosis, and respiratory distress"
+     ],
+     [
+      "Maintain NPO, suction intermittently the proximal pouch to avoid aspiration, elevate bed to 45 degrees to diminish reflux of gastric contents"
+     ],
+     [
+      "Refer for urgent surgical repair"
+     ]
+    ],
+    [
+     [
+      "Small and large bowel atresia"
+     ],
+     [
+      "Bilious vomiting main indication. Others include: scaphoid or distended abdomen, initially pass small meconium."
+     ],
+     [
+      "NG tube for abdominal decompression, IV fluids, and antibiotics if indicated for possible infection."
+     ],
+     [
+      "Refer for likely surgical repair."
+     ]
+    ],
+    [
+     [
+      "Malrotation and midgut volvulus"
+     ],
+     [
+      "Sudden onset of vomiting that quickly becomes bilious. Progressive abdominal distention. Abdominal tenderness and bloody stools"
+     ],
+     [
+      "NG tube for abdominal decompression, fluids, and pain management."
+     ],
+     [
+      "Refer for urgent surgical repair."
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "CONDITION"
+    ],
+    [
+     "PRESENTATION"
+    ],
+    [
+     "IMMEDIATE ACTION"
+    ],
+    [
+     "REFERAL"
+    ]
+   ],
+   "id": "12.2-112"
+  },
+  {
+   "type": "table",
+   "page": 649,
+   "header": [],
+   "rows": [
+    [
+     [],
+     [
+      "indicative of advanced bowel ischemia and gangrene."
+     ],
+     [],
+     []
+    ],
+    [
+     [
+      "Distal bowel obstructions (anorectal malformation, Hirschsprung’s disease, meconium plug most common)"
+     ],
+     [
+      "Absence or abnormal location of the anus (anorectal malformation), delayed meconium passage after 24 hours, progressive distension of abdomen, poor tolerance of breastfeeding, vomiting that becomes progressively bilious. An abdominal x-ray should show features of intestinal obstruction."
+     ],
+     [
+      "Hydrate and keep warm, NG tube for decompression."
+     ],
+     [
+      "Refer for surgical repair."
+     ]
+    ],
+    [
+     [
+      "Omphalocele"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-649-1.webp}}"
+     ],
+     [
+      "Saline-soaked sterile dressings applied immediately. Maintain normal temperature, NG suction, antibiotics, IV fluids. increased by 20- 25%, antibiotics, NG decompression. Saline-soaked sterile dressings over intestines and dry sterile dressing."
+     ],
+     [
+      "Refer for urgent management and potential surgical repair."
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "CONDITION"
+    ],
+    [
+     "PRESENTATION"
+    ],
+    [
+     "IMMEDIATE ACTION"
+    ],
+    [
+     "REFERAL"
+    ]
+   ],
+   "id": "12.2-113"
+  },
+  {
+   "type": "table",
+   "page": 650,
+   "header": [],
+   "rows": [
+    [
+     [
+      "Gastroschisis"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-650-1.webp}}"
+     ],
+     [
+      "At delivery, leave umbilical stump of 6- 8 cm. Maintain"
+     ],
+     [
+      "Refer for urgent surgical repair (within 6-12 hours",
+      "of delivery"
+     ]
+    ],
+    [
+     [
+      "Myelomeningocele"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-650-2.webp}}"
+     ],
+     [
+      "Keep in prone position with sterile saline gauze sponge and IV antibiotics."
+     ],
+     [
+      "Refer immediately for neurosurgery"
+     ]
+    ],
+    [
+     [
+      "Encephalocele"
+     ],
+     [
+      "{{img:neonatal-guideline/book/fig-650-3.webp}}"
+     ],
+     [],
+     [
+      "Refer for surgical repair."
+     ]
+    ],
+    [
+     [
+      "Spina bifida occulta"
+     ],
+     [
+      "Local signs such as a patch of hair, lipoma, discoloration of the skin, or a dermal sinus in the midline of the lower back which may be overlying a spinal cord defect (dimples in the coccygeal region are not significant)."
+     ],
+     [],
+     [
+      "If it causes tethered cord, refer as it may require surgical repair."
+     ]
+    ],
+    [
+     [
+      "Hypospadias"
+     ],
+     [
+      "Curved penis (chorda), deficient ventral prepuce, and abnormal meatal opening. May be associated with"
+     ],
+     [
+      "Avoid circumcision"
+     ],
+     [
+      "Refer for further assessment by urologist, may require surgical"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "CONDITION"
+    ],
+    [
+     "PRESENTATION"
+    ],
+    [
+     "IMMEDIATE ACTION"
+    ],
+    [
+     "REFERAL"
+    ]
+   ],
+   "id": "12.2-114"
+  },
+  {
+   "type": "table",
+   "page": 651,
+   "header": [],
+   "rows": [
+    [
+     [],
+     [
+      "undescended testes and hernias."
+     ],
+     [],
+     [
+      "repair around 6- 12 months."
+     ]
+    ],
+    [
+     [
+      "Bladder exstrophy"
+     ],
+     [
+      "Plastic material to protect the mucosa should be used to avoid repeated trauma by cloth, gauze or diapers that induce bleeding/granulation and polyps’ formation that degrade mucosal function"
+     ],
+     [
+      "Plastic material to protect the mucosa should be used to avoid repeated trauma by cloth, gauze or diapers that induce bleeding/granulation and polyps’ formation that degrade mucosal function"
+     ],
+     [
+      "Refer for further management by urologist."
+     ]
+    ],
+    [
+     [
+      "Trisomy 21"
+     ],
+     [
+      "Down slanting eyes, large protuberant tongue, single palmar crease, flat nasal bridge, hypotonia. Can be associated with duodenal atresia at birth (“double bubble sign on x-ray), cardiac abnormalities, hypothyroidism"
+     ],
+     [
+      "Inform parents and assure bonding"
+     ],
+     [
+      "If they have double sign, refer for surgery. All will need an ECHO given high risk of congenital cardiomyopathy"
+     ]
+    ]
+   ],
+   "cont": true,
+   "headerOf": [
+    [
+     "CONDITION"
+    ],
+    [
+     "PRESENTATION"
+    ],
+    [
+     "IMMEDIATE ACTION"
+    ],
+    [
+     "REFERAL"
+    ]
+   ],
+   "id": "12.2-115"
+  },
+  {
+   "type": "p",
+   "page": 652,
+   "text": "Suggested Readings",
+   "id": "12.2-116"
+  },
+  {
+   "type": "ul",
+   "page": 652,
+   "items": [
+    {
+     "text": "Jones KL, Adam MP. Diagnosis of the dysmorphic infant. Clin Perinatol.",
+     "style": "disc"
+    },
+    {
+     "text": "2015;42(2):243–261.",
+     "style": "disc"
+    },
+    {
+     "text": "Leppig KA, et al. Predictive value of minor anomalies: in association with",
+     "style": "disc"
+    },
+    {
+     "text": "major malformations: study based on data from four malformation registers.",
+     "style": "disc"
+    },
+    {
+     "text": "Am J Med Genet. 2001;101:26.",
+     "style": "disc"
+    },
+    {
+     "text": "Moh W, et al. Extrinsic factors influencing fetal deformations and",
+     "style": "disc"
+    },
+    {
+     "text": "intrauterine growth restriction. J Pregnancy. 2012. https://doi.",
+     "style": "disc"
+    },
+    {
+     "text": "org/10.1155/2012/750485.",
+     "style": "disc"
+    },
+    {
+     "text": "Haldeman-Englert CR, Saitta SC, Zackai EH. Evaluation of the dysmorphic",
+     "style": "disc"
+    },
+    {
+     "text": "infant. In: Gleason CA, Devashar SU, eds. Avery’s Diseases of the Newborn.",
+     "style": "disc"
+    },
+    {
+     "text": "9th ed. Philadelphia: Elsevier Saunders; 2012:186–195.",
+     "style": "disc"
+    },
+    {
+     "text": "Martin RJ, Fanaroff AA, Walsh MC. Congenital anomalies. In: Parikh AS,",
+     "style": "disc"
+    },
+    {
+     "text": "Wiesner GL, eds. Neonatal-Perinatal Medicine, Diseases of the Fetus and",
+     "style": "disc"
+    },
+    {
+     "text": "Infant. 9th ed. Philadelphia: Elsevier; 2011:531–552.",
+     "style": "disc"
+    }
+   ],
+   "id": "12.2-117"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,606 @@
+{
+ "id": "13.2",
+ "title": "13.2 Endotracheal Intubation",
+ "pages": [
+  687,
+  692
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 687,
+   "text": "13.2 Endotracheal Intubation",
+   "id": "13.2-1"
+  },
+  {
+   "type": "h3",
+   "page": 687,
+   "text": "13.2.1 Nasal intubation",
+   "id": "13.2-2"
+  },
+  {
+   "type": "h4",
+   "page": 687,
+   "text": "Procedure",
+   "id": "13.2-3"
+  },
+  {
+   "type": "ul",
+   "page": 687,
+   "items": [
+    {
+     "text": "Pre-oxygenate with bag and mask",
+     "style": "disc"
+    },
+    {
+     "text": "Lubricate ET tube tip with KY jelly",
+     "style": "disc"
+    },
+    {
+     "text": "If nasal Intubation insert feeding tube through nares, then pass ET tube over the feeding tube",
+     "style": "disc"
+    },
+    {
+     "text": "Insert ET tube tip into nose and gently slide straight back until in oropharynx. DO NOT FORCE IF RESISTANCE IS FELT!",
+     "style": "disc"
+    },
+    {
+     "text": "Insert laryngoscope blade gently and lift tongue and epiglottis forward",
+     "style": "disc"
+    },
+    {
+     "text": "Visualise ET tip in back of oropharynx and identify laryngeal inlet, using gentle suction if necessary to remove secretions",
+     "style": "disc"
+    },
+    {
+     "text": "Grip ET tube tip with Magill's forceps and lift to line up with laryngeal inlet",
+     "style": "disc"
+    },
+    {
+     "text": "Gently push tube beyond cords for 1.5-2.0\\text{ cm} using the black mark on the end of the tube as a guide. Do not force through the cords if resistance is felt.",
+     "style": "disc"
+    },
+    {
+     "text": "Make a note of the length markings at the nares and firmly grip the tube in this position whilst laryngoscope is removed and bagging set is attached",
+     "style": "disc"
+    },
+    {
+     "text": "Attach capnograph to ET tube, gently bag and look for colour change to yellow (note in very bradycardic infants colour change may be delayed and none if capnograph wet)",
+     "style": "disc"
+    },
+    {
+     "text": "Auscultate chest to ensure bilateral air entry",
+     "style": "disc"
+    },
+    {
+     "text": "Apply duoderm to face in area where Elastoplast will lie",
+     "style": "disc"
+    },
+    {
+     "text": "Paint duoderm, bridge of nose and ET tube with TBC. Allow to dry.",
+     "style": "disc"
+    },
+    {
+     "text": "Apply elastoplasts to secure ET tube in position (see following pages for technique)",
+     "style": "disc"
+    },
+    {
+     "text": "Chest X-ray to check position of tip - should be T1-T3",
+     "style": "disc"
+    },
+    {
+     "text": "If the infant remains bradycardic for more than 20 seconds during the procedure and intubation is not near complete remove tube and ventilate the infant by bag and mask until HR, colour and oxygen saturation are within normal limits.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.2-4"
+  },
+  {
+   "type": "h3",
+   "page": 688,
+   "text": "13.2.2 ORAL INTUBATION",
+   "id": "13.2-5"
+  },
+  {
+   "type": "p",
+   "page": 688,
+   "text": "Used for resuscitation or if nasal passages not patent enough for nasal tube",
+   "id": "13.2-6"
+  },
+  {
+   "type": "ul",
+   "page": 688,
+   "items": [
+    {
+     "text": "Procedure same as above except introducer threaded through ET tube, not beyond the tip and the tip bent slightly upwards. The other end should be bent over blue flange to secure in place",
+     "style": "disc"
+    },
+    {
+     "text": "ET tube inserted rapidly under direct vision without Magill's forceps",
+     "style": "disc"
+    },
+    {
+     "text": "Secured to skin on face using TBC and Elastoplasts strips (see following pages for technique).",
+     "style": "disc"
+    },
+    {
+     "text": "Tube is more stable if held against hard palate with finger whilst attaching tape.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.2-7"
+  },
+  {
+   "type": "h3",
+   "page": 688,
+   "text": "13.2.3 Securing endotracheal tubes with tape: Melbourne strapping",
+   "id": "13.2-8"
+  },
+  {
+   "type": "h4",
+   "page": 688,
+   "text": "Oral intubation",
+   "id": "13.2-9"
+  },
+  {
+   "type": "ul",
+   "page": 688,
+   "items": [
+    {
+     "text": "**Cut two 'trouser legs' of Elastoplast**. The uncut length should be about a centimeter less",
+     "style": "num",
+     "num": "A."
+    }
+   ],
+   "id": "13.2-10"
+  },
+  {
+   "type": "p",
+   "page": 688,
+   "text": "than the distance from the angle of the child's mouth to the tragus of the ear. One tape should have legs that are about 2cm longer than the other tape.",
+   "id": "13.2-11"
+  },
+  {
+   "type": "chart",
+   "page": 688,
+   "chart": "fig-688-1",
+   "id": "13.2-12"
+  },
+  {
+   "type": "ul",
+   "page": 688,
+   "items": [
+    {
+     "text": "**Position the ET tube at the angle of the child's mouth** - in this example the right side.",
+     "style": "num",
+     "num": "B."
+    }
+   ],
+   "id": "13.2-13"
+  },
+  {
+   "type": "p",
+   "page": 688,
+   "text": "Stick the tape with shorter legs to the child's cheek. Pass the lower leg of the tape across the lower lip and stick across the opposite cheek. Stick the upper leg to the upper lip and then repeatedly around the ET tube in a clock-wise direction.",
+   "id": "13.2-14"
+  },
+  {
+   "type": "h4",
+   "page": 689,
+   "text": "Nasal Intubation",
+   "id": "13.2-15"
+  },
+  {
+   "type": "ul",
+   "page": 689,
+   "items": [
+    {
+     "text": "Prepare 2 (Trousers) and 1 (Eyehole) piece of Elastoplast-type tape as shown.",
+     "style": "num",
+     "num": "A.",
+     "items": [
+      {
+       "text": "Trouser legs need to be long enough to pass across the nose and wrap around ETT",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "13.2-16"
+  },
+  {
+   "type": "chart",
+   "page": 689,
+   "chart": "fig-689-1",
+   "id": "13.2-17"
+  },
+  {
+   "type": "ul",
+   "page": 689,
+   "items": [
+    {
+     "text": "Place wide part of 1\" trouser leg on side of face furthest from ETT.",
+     "style": "num",
+     "num": "B.",
+     "items": [
+      {
+       "text": "Apply the lower leg under nose and onto prepared cheek (duoderm or tinc. Benz.) on other side.",
+       "style": "circle"
+      },
+      {
+       "text": "Stretch and apply upper trouser leg over the nose and around ETT.",
+       "style": "circle"
+      },
+      {
+       "text": "Tape should pass from nose to tube at the lateral edge of nares as shown.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "13.2-18"
+  },
+  {
+   "type": "chart",
+   "page": 689,
+   "chart": "fig-689-2",
+   "id": "13.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 689,
+   "items": [
+    {
+     "text": "**Repeat the same procedure with the second trouser leg passing from the same side as the ETT.** On",
+     "style": "num",
+     "num": "C."
+    }
+   ],
+   "id": "13.2-20"
+  },
+  {
+   "type": "p",
+   "page": 689,
+   "text": "**this occasion** the **upper** leg passes **over** the nose and **onto the** opposite cheek**. The** lower leg is stretched **up** and around the ETT from below.",
+   "id": "13.2-21"
+  },
+  {
+   "type": "chart",
+   "page": 689,
+   "chart": "fig-689-3",
+   "id": "13.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 689,
+   "items": [
+    {
+     "text": "**Finally place the eyehole tape over previous tapes**,",
+     "style": "num",
+     "num": "D."
+    }
+   ],
+   "id": "13.2-23"
+  },
+  {
+   "type": "p",
+   "page": 689,
+   "text": "ensuring maximum visibility of skin surface around nares. Application is most easily achieved by removing the connector of the ETT to prevent snagging.",
+   "id": "13.2-24"
+  },
+  {
+   "type": "h3",
+   "page": 690,
+   "text": "13.2.4 Premedication in non-emergency Intubation",
+   "id": "13.2-25"
+  },
+  {
+   "type": "h4",
+   "page": 690,
+   "text": "Purpose",
+   "id": "13.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 690,
+   "items": [
+    {
+     "text": "To utilise pharmacological agents to facilitate non-emergency intubations in the NICU.",
+     "style": "circle"
+    },
+    {
+     "text": "Non-emergency intubation refers to patients in whom ventilation & oxygenation can be maintained either spontaneously or with assistance while the premedication drugs are administered intravenously.",
+     "style": "circle"
+    },
+    {
+     "text": "This excludes babies who require emergency intubation due to cardiorespiratory arrest.",
+     "style": "circle"
+    }
+   ],
+   "id": "13.2-27"
+  },
+  {
+   "type": "h4",
+   "page": 690,
+   "text": "Contraindications & precautions",
+   "id": "13.2-28"
+  },
+  {
+   "type": "ul",
+   "page": 690,
+   "items": [
+    {
+     "text": "Premedication drugs should not be used if there is known allergy to the agents.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Suxamethonium should not be used if any of the following are present:",
+     "style": "num",
+     "num": "2.",
+     "items": [
+      {
+       "text": "Family history of malignant hyperthermia or low plasma cholinesterase activity.",
+       "style": "circle"
+      },
+      {
+       "text": "Prolonged apnoea may occur in severe hepatic disease.",
+       "style": "circle"
+      },
+      {
+       "text": "Suspicion of muscular dystrophy or other muscular disorder",
+       "style": "circle"
+      },
+      {
+       "text": "Significant hyperkalaemia (>7 mmol/l) or severe renal impairment.",
+       "style": "circle"
+      },
+      {
+       "text": "In an infant with a potentially difficult airway – in this instance a consultant neonatologist should be present to supervise the intubation",
+       "style": "circle"
+      },
+      {
+       "text": "Severe sepsis lasting more than one week.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "13.2-29"
+  },
+  {
+   "type": "h4",
+   "page": 690,
+   "text": "Premedication",
+   "id": "13.2-30"
+  },
+  {
+   "type": "p",
+   "page": 690,
+   "text": "We use a combination of the following drugs: FENTANYL, SUXAMETHONIUM and ATROPINE. The drugs are used in the following sequence:",
+   "id": "13.2-31"
+  },
+  {
+   "type": "ul",
+   "page": 690,
+   "items": [
+    {
+     "text": "Atropine sulphate at a dose of 20 micrograms/kg. **Its use in babies less than 1500g,** those with chronic lung disease and those likely to have significant bradycardia during intubation should be discussed with the consultant neonatologist prior to **commencement of sedation.** It is administered as a slow intravenous bolus over 1 minute. It should be drawn up ready to give if required to counter bradycardia and increased salivation due to suxamethonium. Atropine blocks the muscarinic effects of acetylcholine on the parasympathetic nervous system. It prevents bradycardia due to vagal stimulation. It reduces bronchial & gastric secretions and reduces GI motility. Cardiac arrhythmias can occur about 2 minutes after administration.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Ensure adequate sedation using a slow intravenous bolus (over 2 minutes) of Fentanyl at a dose of 3 micrograms/kg. Muscle rigidity (chest wall and jaw muscles) may occur, especially if the Fentanyl is administered too rapidly. This may require the use of muscle relaxants (or Naloxone) to overcome the rigidity. Fentanyl acts within 1-2 minutes of administration.",
+     "style": "num",
+     "num": "2."
+    }
+   ],
+   "id": "13.2-32"
+  },
+  {
+   "type": "ul",
+   "page": 691,
+   "items": [
+    {
+     "text": "Subsequently an Intravenous bolus of Suxamethonium at a dose of 2 milligrams/kg is administered. Suxamethonium is an analogue of acetylcholine that depolarises the cholinergic receptors of the skeletal muscle end-plate leading to rapid, complete, flaccid muscle paralysis. This neuromuscular blockade is not reversible – recovery is spontaneous. The block usually lasts only 3-6 minutes. Suxamethonium has no analgesic effect and does not affect level of consciousness. It should not be given until the infant has received Fentanyl",
+     "style": "num",
+     "num": "1."
+    }
+   ],
+   "id": "13.2-33"
+  },
+  {
+   "type": "h4",
+   "page": 691,
+   "text": "Precautions",
+   "id": "13.2-34"
+  },
+  {
+   "type": "ul",
+   "page": 691,
+   "items": [
+    {
+     "text": "The baby’s respiratory effort should be assisted with ventilation by bag, valve mask or Neopuff following administration of Fentanyl. One may need to increase the required assistance.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "Fentanyl dose may be associated with chest-wall rigidity. Suxamethonium may counter this effect.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "Suxamethonium should only be administered if the patient can be adequately ventilated using bag, valve mask or Neopuff ventilation.",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "Laryngoscopy should commence once spontaneous respiratory movements have ceased and the infant is motionless. Saturations and heart rate must be good.",
+     "style": "num",
+     "num": "6."
+    },
+    {
+     "text": "Muscle fasciculation from Suxamethonium may not be apparent in neonates, and should not be relied upon as a sign of satisfactory neuromuscular blockade.",
+     "style": "num",
+     "num": "7."
+    },
+    {
+     "text": "If the infant starts moving prior to successful intubation, Suxamethonium may be re-administered but Atropine and Fentanyl should not be re-administered.",
+     "style": "num",
+     "num": "8."
+    }
+   ],
+   "id": "13.2-35"
+  },
+  {
+   "type": "p",
+   "page": 691,
+   "text": "Babes who require non-emergency intubation in the NICU should normally receive premedication. First draw-up the following drugs, in the correct doses, in labelled syringes. It is useful to have two doses of Suxamethonium drawn up in separate syringes in case of need for repeat dosing,",
+   "id": "13.2-36"
+  },
+  {
+   "type": "table",
+   "page": 692,
+   "header": [
+    [
+     "Drug"
+    ],
+    [
+     "Dose"
+    ],
+    [
+     "Route & Administration"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "FENTANYL **Prefilled syringe containing 25 micrograms/2.5ml Alternative preparation: 500 micrograms/10ml vial i.e. 50 micrograms/ml**"
+     ],
+     [
+      "3 micrograms/k g"
+     ],
+     [
+      "• **Use prefilled syringe containing fentanyl 25 micrograms/2.5ml.** The syringe contains excess volume.",
+      "• Withdraw the required dose (0.3ml/kg of the 25 micrograms/2.5ml prefilled syringe) and administer intravenously, slowly, over 2 minutes. **Alternatively if fentanyl 25 micrograms/2.5ml prefilled syringes are not available:**",
+      "• Dilute 0.2ml of 500 micrograms/10ml Fentanyl to 1ml using 5% glucose to give a concentration of",
+      "10 micrograms/ml.",
+      "• Administer 0.3 ml/kg of the diluted (10 micrograms/ml) solution intravenously, slowly, over 2 minutes."
+     ]
+    ],
+    [
+     [
+      "SUXAMETHONIUM **Prefilled syringe containing 20mg/2ml Alternative preparation: 50 mg/ml vial**"
+     ],
+     [
+      "2 mg/kg"
+     ],
+     [
+      "• **Use prefilled syringe containing suxamethonium 20mg/2ml.** The syringe contains excess volume. Withdraw the required dose (0.2ml/kg of the 20mg/2ml prefilled syringe) and administer as an iv bolus.",
+      "**Alternatively if suxamethonium 20mg/2ml prefilled syringes are not available:**",
+      "• Dilute 0.2ml of suxamethonium 50mg/ml with 0.8 ml of sodium chloride 0.9% and mix well to give a concentration of 10mg/ml. Administer 0.2 ml/kg",
+      "of the diluted (10mg/ml) solution intravenously."
+     ]
+    ],
+    [
+     [
+      "ATROPINE **(600 micrograms/ml)**"
+     ],
+     [
+      "20 micrograms/kg"
+     ],
+     [
+      "• Dilute 0.25ml of the 600 micrograms/ml Atropine to 2.75ml 0.9% NaCl to give a concentration of 50 micrograms/ml.",
+      "• Administer 0.4 ml/kg of the diluted (50 micrograms/ml) solution intravenously over one minute."
+     ]
+    ]
+   ],
+   "id": "13.2-37"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-688-1",
+   "section": "13.2",
+   "page": 688,
+   "kind": "figure",
+   "title": "Tapes for securing the endotracheal tube",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-688-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 712,
+    "box": [
+     72.0,
+     411.0,
+     304.8,
+     650.2
+    ]
+   }
+  },
+  {
+   "id": "fig-689-1",
+   "section": "13.2",
+   "page": 689,
+   "kind": "figure",
+   "title": "Nasal intubation: securing the tube",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-689-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 713,
+    "box": [
+     92.0,
+     135.6,
+     519.0,
+     293.1
+    ]
+   }
+  },
+  {
+   "id": "fig-689-2",
+   "section": "13.2",
+   "page": 689,
+   "kind": "figure",
+   "title": "Nasal intubation: securing the tube",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-689-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 713,
+    "box": [
+     95.8,
+     422.3,
+     522.9,
+     540.5
+    ]
+   }
+  },
+  {
+   "id": "fig-689-3",
+   "section": "13.2",
+   "page": 689,
+   "kind": "figure",
+   "title": "Nasal intubation: securing the tube",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-689-3.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 713,
+    "box": [
+     370.6,
+     598.5,
+     533.5,
+     743.5
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

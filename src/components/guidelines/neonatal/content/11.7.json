@@ -1,0 +1,500 @@
+{
+ "id": "11.7",
+ "title": "11.7 Exomphalos",
+ "pages": [
+  595,
+  598
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 595,
+   "text": "11.7 Exomphalos",
+   "id": "11.7-1"
+  },
+  {
+   "type": "h3",
+   "page": 595,
+   "text": "11.7.1 Definition:",
+   "id": "11.7-2"
+  },
+  {
+   "type": "ul",
+   "page": 595,
+   "items": [
+    {
+     "text": "Congenital midline anterior abdominal wall defect, resulting in herniation of the abdominal contents through the umbilicus less common variants occurring in the epi gastric and infra-umbilical regions.",
+     "style": "disc"
+    },
+    {
+     "text": "The eviscerated contents include small bowel and sometimes colon and liver. Herniated viscera are covered by a protective sac.",
+     "style": "disc"
+    },
+    {
+     "text": "It is associated with other anomalies in 60-70%. About 50% have significant congenital cardiac disease.",
+     "style": "disc"
+    },
+    {
+     "text": "10% of the affected infants will have Beckwith-Wiley syndrome which is associated with hypoglycemia secondary to pancreatic hyperplasia.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-3"
+  },
+  {
+   "type": "h3",
+   "page": 595,
+   "text": "11.7.2 Types of Exomphalos (which determine type of management):",
+   "id": "11.7-4"
+  },
+  {
+   "type": "ul",
+   "page": 595,
+   "items": [
+    {
+     "text": "Exomphalos minor: no liver in sac, defect diameter < 4cm",
+     "style": "disc"
+    },
+    {
+     "text": "Exomphalos major: sac contains live (r, defect diameter ≥ 4cm",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-5"
+  },
+  {
+   "type": "chart",
+   "page": 595,
+   "chart": "fig-595-1",
+   "id": "11.7-6"
+  },
+  {
+   "type": "p",
+   "page": 595,
+   "text": "Exomphalos in a female containing bowel and liver",
+   "id": "11.7-7"
+  },
+  {
+   "type": "h3",
+   "page": 595,
+   "text": "11.7.3 Prenatal care:",
+   "id": "11.7-8"
+  },
+  {
+   "type": "ul",
+   "page": 595,
+   "items": [
+    {
+     "text": "Prenatal US has a sensitivity of 60-70% and specificity of 95% for Exomphalos.",
+     "style": "disc"
+    },
+    {
+     "text": "after in utero diagnosis comprehensive foetal assessment by Echo and MRI",
+     "style": "disc"
+    },
+    {
+     "text": "maternal alpha fetoproteins are moderately elevated",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-9"
+  },
+  {
+   "type": "ul",
+   "page": 596,
+   "items": [
+    {
+     "text": "Elevated alpha fetoproteins and positive US lead to consideration of amniocentesis and chorionic villous sampling to identify high risk pregnancies.",
+     "style": "disc"
+    },
+    {
+     "text": "High risk pregnancy needs parental counselling, mobilization of health resources and referrals for delivery at a center with access to both neonatologist and Paediatric surgeon.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-10"
+  },
+  {
+   "type": "h3",
+   "page": 596,
+   "text": "11.7.4 Delivery:",
+   "id": "11.7-11"
+  },
+  {
+   "type": "ul",
+   "page": 596,
+   "items": [
+    {
+     "text": "the mode and timing of delivery for Exomphalos is controversial:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Sonographic evidence of bowel dilatation and bowel wall thickening has been suggested as an indication for induced preterm delivery.",
+       "style": "circle"
+      },
+      {
+       "text": "Exomphalos is an indication of cesarean section to avoid sac rupture",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "There is currently no definitive evidence, however to recommend induced preterm delivery or elective caesarean section delivery for neonates who have Exomphalos.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-12"
+  },
+  {
+   "type": "h3",
+   "page": 596,
+   "text": "11.7.5 Postnatal Care:",
+   "id": "11.7-13"
+  },
+  {
+   "type": "ul",
+   "page": 596,
+   "items": [
+    {
+     "text": "Prepare as for anticipatory high-risk birth.",
+     "style": "disc"
+    },
+    {
+     "text": "Infants with Exomphalos presents varying degrees of severity and the involvement of dermatologists and neonatal surgeons is mandatory to achieve the best possible outcome.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-14"
+  },
+  {
+   "type": "h3",
+   "page": 596,
+   "text": "11.7.6 Initial management:",
+   "id": "11.7-15"
+  },
+  {
+   "type": "h4",
+   "page": 596,
+   "text": "STABILIZATION:",
+   "id": "11.7-16"
+  },
+  {
+   "type": "ul",
+   "page": 596,
+   "items": [
+    {
+     "text": "Airway management, should airway management is required, endotracheal intubation and ventilation is preferred to prolonged mask ventilation/ nasal CPAP to minimize gut dilatation.",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiovascular stabilization.",
+     "style": "disc"
+    },
+    {
+     "text": "Thermoregulation: maintaining body temperature is critical, as significant heat loss can occur through the exposed bowel. If the protective sac is intact then heat loss is not a big issue.",
+     "style": "disc"
+    },
+    {
+     "text": "To maintain body temperature, the herniated viscera should be covered with a clean plastic cling film to minimize insensible heat loss, the infant should be nursed under a radiant warmer and the body temperature should be monitored regularly).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-17"
+  },
+  {
+   "type": "h4",
+   "page": 597,
+   "text": "PROTECT ORGANS:",
+   "id": "11.7-18"
+  },
+  {
+   "type": "ul",
+   "page": 597,
+   "items": [
+    {
+     "text": "First inspect the bowel carefully and correct any obvious twist on its pedicle and look for any discoloration due to acute ischemia (ask senior help if you suspect any compromise to the bowel blood supply).",
+     "style": "disc"
+    },
+    {
+     "text": "Second position the bowel over the abdomen.",
+     "style": "disc"
+    },
+    {
+     "text": "Thirdly wrap the bowel and Lowe part of the baby with a cling film to protect the bowel and minimize heat and fluid loss (be careful not to compress the bowel).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-19"
+  },
+  {
+   "type": "h4",
+   "page": 597,
+   "text": "GASTRIC DECOMPRESSION:",
+   "id": "11.7-20"
+  },
+  {
+   "type": "ul",
+   "page": 597,
+   "items": [
+    {
+     "text": "Insert NG tube size 8, free drainage and aspiration every two hours to decompress the stomach and reduce the pressure on the abdominal cavity.",
+     "style": "disc"
+    },
+    {
+     "text": "keep the baby NPO",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-21"
+  },
+  {
+   "type": "h4",
+   "page": 597,
+   "text": "MONITORING:",
+   "id": "11.7-22"
+  },
+  {
+   "type": "ul",
+   "page": 597,
+   "items": [
+    {
+     "text": "Assess fluid balance by vital signs, urine output, gastric aspirated and insensible loss",
+     "style": "disc"
+    },
+    {
+     "text": "Make sure an IV access is maintained for fluids, electrolytes management and antibiotics.",
+     "style": "disc"
+    },
+    {
+     "text": "Take samples for baseline gases, electrolytes and glucose",
+     "style": "disc"
+    },
+    {
+     "text": "Give Vit K",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare blood",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-23"
+  },
+  {
+   "type": "h4",
+   "page": 597,
+   "text": "NOTIFY THE PAEDIATRIC SURGERY TEAM",
+   "id": "11.7-24"
+  },
+  {
+   "type": "p",
+   "page": 597,
+   "text": "The baby should be seen and evaluated by specialized Paediatric surgeon as soon as possible",
+   "id": "11.7-25"
+  },
+  {
+   "type": "h4",
+   "page": 597,
+   "text": "On transfer to NICU OR PAEDIATRIC SURGERY:",
+   "id": "11.7-26"
+  },
+  {
+   "type": "ul",
+   "page": 597,
+   "items": [
+    {
+     "text": "Should be accompanied by a doctor to ensure proper handover to the surgical team.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure ABC is maintained as per standard procedure",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure the protruding abdominal contents remain rapped and supported.",
+     "style": "disc"
+    },
+    {
+     "text": "Reassess bowel status",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-27"
+  },
+  {
+   "type": "h3",
+   "page": 597,
+   "text": "11.7.7 Surgical Management:",
+   "id": "11.7-28"
+  },
+  {
+   "type": "p",
+   "page": 597,
+   "text": "This depends on the size of the defect and the integrity of the sac (intact or ruptured).",
+   "id": "11.7-29"
+  },
+  {
+   "type": "ul",
+   "page": 597,
+   "items": [
+    {
+     "text": "**Exomphalos major** (Giant Omphalocoele) with an intact sac is treated conservatively with daily applications of Silver Sulfadiazine to promote progressive epithelization. Elective repair of the facial defect is performed after six months and up to two years. If the sac is ruptured, a loose Silo bag is secured to the edges of the defect to cover the intestine, sequential reduction allows gradual reduction of the bowel into the abdominal cavity, and then the Silo is removed and repair done.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-30"
+  },
+  {
+   "type": "ul",
+   "page": 598,
+   "items": [
+    {
+     "text": "**Exomphalos Minor:** primary closure or epithelization with delayed closure",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-31"
+  },
+  {
+   "type": "h3",
+   "page": 598,
+   "text": "11.7.8 Diagnosis:",
+   "id": "11.7-32"
+  },
+  {
+   "type": "ul",
+   "page": 598,
+   "items": [
+    {
+     "text": "Majority diagnosed antenatally",
+     "style": "disc"
+    },
+    {
+     "text": "Often associated with chromosomal and other abnormalities",
+     "style": "disc"
+    },
+    {
+     "text": "Multi-professional discussions needed to carefully plan antenatal and postnatal care",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-33"
+  },
+  {
+   "type": "h3",
+   "page": 598,
+   "text": "11.7.9 Management:",
+   "id": "11.7-34"
+  },
+  {
+   "type": "ul",
+   "page": 598,
+   "items": [
+    {
+     "text": "Aim to deliver in hospital with appropriate NNU with either postnatal transfer to Paediatric surgical unit or management at the NNU",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-35"
+  },
+  {
+   "type": "h4",
+   "page": 598,
+   "text": "At delivery:",
+   "id": "11.7-36"
+  },
+  {
+   "type": "ul",
+   "page": 598,
+   "items": [
+    {
+     "text": "Experienced pediatrician to attend delivery",
+     "style": "disc"
+    },
+    {
+     "text": "Clamp umbilical cord only after careful assessment of the umbilical defect (to avoid any bowel present at base of cord) and ≥10 cm away from where normal umbilical cord starts.",
+     "style": "disc"
+    },
+    {
+     "text": "Dry baby and nurse in supine position",
+     "style": "disc"
+    },
+    {
+     "text": "Provide resuscitation as required. Avoid prolonged mask ventilation",
+     "style": "disc"
+    },
+    {
+     "text": "Fix an NGT securely and empty stomach by aspirating in a free drainage bag.",
+     "style": "disc"
+    },
+    {
+     "text": "Put nappy on baby, taking care to fold it down under the defect",
+     "style": "disc"
+    },
+    {
+     "text": "Place baby’s legs and trunk, feet first, into a sterile plastic bag, to protect the defect and reduce fluid loss, keeping both arms outside the top of the bag",
+     "style": "disc"
+    },
+    {
+     "text": "Show baby to parents and transfer to NNU",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-37"
+  },
+  {
+   "type": "h4",
+   "page": 598,
+   "text": "In NNU:",
+   "id": "11.7-38"
+  },
+  {
+   "type": "ul",
+   "page": 598,
+   "items": [
+    {
+     "text": "Careful physical examination by experienced neonatal practitioner. If baby has a major lethal congenital abnormality, decide whether referral for management is appropriate.",
+     "style": "disc"
+    },
+    {
+     "text": "Nurse in supine position",
+     "style": "disc"
+    },
+    {
+     "text": "Insert IV cannula. Avoid vein which could be used for long line e.g. antecubital fossa, long saphenous or scalp and avoid umbilical lines.",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare for transfer to surgical team.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.7-39"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-595-1",
+   "section": "11.7",
+   "page": 595,
+   "kind": "figure",
+   "title": "Exomphalos in a female containing bowel and liver",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-595-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 619,
+    "box": [
+     72.0,
+     439.5,
+     349.0,
+     624.8
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

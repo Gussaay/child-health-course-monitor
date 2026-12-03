@@ -295,4 +295,56 @@ FORMS = {
             ]},
         ],
     },
+    # pp.564-565, 10.2: the ROP NICU Screening request sheet. Printed as text (checked word for word against
+    # the PDF: every printed word is a label or an option here). 'eyes': the examiner's table, right and left eye.
+    'rop-request': {
+        'id': 'rop-request', 'section': '10.2', 'page': 564, 'pages': [564, 565], 'kind': 'fields', 'textLayer': True,
+        'title': 'ROP NICU Screening request sheet:', 'tag': 'Annexure:',
+        'sections': [
+            {'fields': [
+                {'id': 'file', 'label': 'File No:', 'type': 'text'},
+                {'id': 'infant', 'label': 'Neonate/Infant of', 'type': 'text'},
+                {'id': 'sex', 'label': 'Sex:', 'type': 'text'},
+                {'id': 'nationality', 'label': 'Nationality', 'type': 'text'},
+                {'id': 'lmp', 'label': 'LMP:', 'type': 'date'}, {'id': 'edd', 'label': 'EDD:', 'type': 'date'}, {'id': 'dob', 'label': 'DOB:', 'type': 'date'},
+                {'id': 'ga_w', 'label': 'Gestational Age: weeks +', 'type': 'number'}, {'id': 'ga_d', 'label': 'days.', 'type': 'number'},
+                {'id': 'severity', 'label': 'Preterm severity:', 'type': 'choice', 'options': ['Mild', 'Moderate', 'Severe']},
+                {'id': 'bw', 'label': 'Birth weight (grams):', 'type': 'number'},
+                {'id': 'cw', 'label': 'Current weight at admission:', 'type': 'number'},
+                {'id': 'mode', 'label': 'Mode of delivery:', 'type': 'choice', 'options': ['NVD', 'CS']},
+                {'id': 'cs_why', 'label': 'If CS, Why?', 'type': 'text'},
+                {'id': 'adm_date', 'label': 'NICU admission date:', 'type': 'date'}, {'id': 'adm_age', 'label': 'Age at admission:', 'type': 'text'},
+                {'id': 'o2', 'label': 'Oxygen administration:', 'type': 'choice', 'options': ['Yes', 'No']},
+                {'id': 'o2_mode', 'label': 'If Yes: Mode of intake:', 'type': 'text'},
+                {'id': 'mask_c', 'label': 'Mask/nasal: Concentration:', 'type': 'text'}, {'id': 'mask_p', 'label': 'Period:', 'type': 'text'},
+                {'id': 'cpap_c', 'label': 'CPAP: Concentration:', 'type': 'text'}, {'id': 'cpap_p', 'label': 'Period', 'type': 'text'},
+                {'id': 'vent_c', 'label': 'Ventilation: Concentration:', 'type': 'text'}, {'id': 'vent_p', 'label': 'Period:', 'type': 'text'},
+            ]},
+            {'title': 'Causes of admission:', 'fields': [
+                {'id': 'infant_risks', 'label': 'Neonatal/infant risks: tick', 'type': 'check', 'options': ['RDS', 'Neonatal sepsis', 'anaemia', 'Blood transfusion', 'IVH', 'Hypoxia/Hypothermia/Hypotension']},
+                {'id': 'maternal_risks', 'label': 'Maternal risks: Tick', 'type': 'check', 'options': ['PIH', 'PROM', 'Induced pregnancy', 'Multiple gestation']},
+            ]},
+            {'title': 'Comments', 'fields': [
+                {'id': 'comments', 'label': '', 'type': 'long'},
+                {'id': 'name', 'label': 'Name:', 'type': 'text'}, {'id': 'signature', 'label': 'Signature:', 'type': 'text'}, {'id': 'date', 'label': 'Date:', 'type': 'date'},
+            ]},
+            {'title': 'To be filled by the Examiner:', 'page': 565, 'fields': [
+                {'id': 'prev', 'label': 'Previous Screening', 'type': 'text'}, {'id': 'prev_date', 'label': 'Date:', 'type': 'date'}, {'id': 'prev_hosp', 'label': 'Hospital:', 'type': 'text'},
+                {'id': 'prev_tx', 'label': 'Previous treatment:', 'type': 'text'}, {'id': 'prev_tx_date', 'label': 'Date:', 'type': 'date'}, {'id': 'prev_tx_type', 'label': 'Type', 'type': 'text'},
+            ]},
+            {'eyes': ['Right eye (OD) :', 'Left eye (OS) :'], 'fields': [
+                {'id': 'under', 'label': '**Examination under:**', 'type': 'eyes', 'rows': ['Sedation:', 'GA:', 'Pupil dilatation:']},
+                {'id': 'by', 'label': '**Examination by:**', 'type': 'eyes', 'rows': ['BIO:', 'Fundus Camera:', 'Mobile Camera:']},
+                {'id': 'till', 'label': '**Examination performed till** periphery:', 'type': 'eyes', 'rows': ['Scleral indentation used:']},
+                {'id': 'finding', 'label': '**Finding**', 'type': 'eyes', 'rows': ['No Change', 'Regression', 'Progression']},
+                {'id': 'next', 'label': '**Next Follow Up Date**', 'type': 'eyes', 'rows': []},
+                {'id': 'stage', 'label': '', 'type': 'eyes', 'perEye': ['Zone:', 'Stage:', 'A-ROP:', 'Threshold:', 'Pre plus:', 'Plus:', 'Zone I: Post. II due to temporal notch']},
+            ]},
+            {'title': 'Comments:', 'fields': [
+                {'id': 'ex_comments', 'label': '', 'type': 'long'},
+                {'id': 'observation', 'label': 'For observation:', 'type': 'choice', 'options': ['ST-ROP:', 'RW-ROP:', 'TR-ROP:']},
+            ]},
+        ],
+        'footnote': 'This sheet repeated as required for a frequent screening examination record',
+    },
 }
