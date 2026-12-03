@@ -4,7 +4,9 @@
 // The pages before Chapter 1, as the contents lists them (the cover and
 // Declaimer page, ii, is not in the printed contents). The printed contents
 // itself (vii-xi) is the app's contents page.
-export const FRONT_MATTER = { label: '', title: 'Front matter', page: 'ii', front: true, sections: [
+// `name` is how the app's contents page shows a chapter: in ordinary capitals,
+// numbered by its place in the book (the printed label stays in `label`).
+export const FRONT_MATTER = { label: '', title: 'Front matter', name: 'Front matter', page: 'ii', front: true, sections: [
     { id: 'cover', title: 'Cover and Declaimer', page: 'ii' },
     { id: 'preface', title: 'Preface:', page: 'iii' },
     { id: 'forward', title: 'Forward', page: 'iv' },
@@ -17,7 +19,7 @@ export const FRONT_MATTER = { label: '', title: 'Front matter', page: 'ii', fron
 ] };
 
 export const CHAPTERS = [
-    { label: 'CHAPTER (1)', title: 'PERINATOLOGY ISSUES', page: 1, sections: [
+    { label: 'CHAPTER (1)', title: 'PERINATOLOGY ISSUES', name: 'Perinatology Issues', page: 1, sections: [
         { id: '1.1', title: 'Infrastructure for a Comprehensive Neonatal Care:', page: 2 },
         { id: '1.2', title: 'Essential Newborn Care', page: 19 },
         { id: '1.3', title: 'Neonatal Resuscitation', page: 26 },
@@ -25,7 +27,7 @@ export const CHAPTERS = [
         { id: '1.5', title: 'Neonatal Referral System', page: 49 },
         { id: '1.6', title: 'Antenatal Conditions Requiring Pediatric Counseling', page: 54 },
     ] },
-    { label: 'CHAPTER (2)', title: 'RESPIRATORY PROBLEMS', page: 56, sections: [
+    { label: 'CHAPTER (2)', title: 'RESPIRATORY PROBLEMS', name: 'Respiratory Problems', page: 56, sections: [
         { id: '2.1', title: 'Oxygen Delivery in Neonates', page: 57 },
         { id: '2.2', title: 'High-flow nasal cannula (HFNC)', page: 62 },
         { id: '2.3', title: 'Use of Continuous Positive Airway Pressure (CPAP) in the NICU', page: 66 },
@@ -42,13 +44,13 @@ export const CHAPTERS = [
         { id: '2.14', title: 'Transillumination of the Neonatal Chest', page: 161 },
         { id: '2.15', title: 'Systematic Approach to Reading Chest X-Ray (CXR) of Neonates', page: 164 },
     ] },
-    { label: 'CHAPTER (3)', title: 'CARDIOVASCULAR PROBLEM', page: 175, sections: [
+    { label: 'CHAPTER (3)', title: 'CARDIOVASCULAR PROBLEM', name: 'Cardiovascular Problem', page: 175, sections: [
         { id: '3.1', title: 'Initial Management of Suspected Congenital Heart Disease in Neonates', page: 176 },
         { id: '3.2', title: 'Patent Ductus Arteriosus (PDA) in Preterm Infants ≤28 weeks', page: 183 },
         { id: '3.3', title: 'Neonatal Shock', page: 189 },
         { id: '3.4', title: 'Neonatal Arrhythmia', page: 196 },
     ] },
-    { label: 'CHAPTER (4)', title: 'FLUIDS, ELECTROLYTES AND NUTRITION', page: 202, sections: [
+    { label: 'CHAPTER (4)', title: 'FLUIDS, ELECTROLYTES AND NUTRITION', name: 'Fluids, Electrolytes and Nutrition', page: 202, sections: [
         { id: '4.1', title: 'Fluids and Electrolytes Management in Newborn Infant.', page: 203 },
         { id: '4.2', title: 'Breastfeeding for the Normal Newborn', page: 209 },
         { id: '4.3', title: 'Management of Breast Milk in the Neonatal Units', page: 217 },
@@ -59,7 +61,7 @@ export const CHAPTERS = [
         { id: '4.8', title: 'Neonatal Acute Kidney Injury', page: 260 },
         { id: '4.9', title: 'Parenteral Nutrition', page: 260 },
     ] },
-    { label: 'CHAPTER (5)', title: 'GIT AND LIVER PROBLEMS', page: 274, sections: [
+    { label: 'CHAPTER (5)', title: 'GIT AND LIVER PROBLEMS', name: 'GIT and Liver Problems', page: 274, sections: [
         { id: '5.1', title: 'Necrotizing Enterocolitis (NEC)', page: 275 },
         { id: '5.2', title: 'Gastroesophageal Reflux Disease (GERD) in Newborns', page: 280 },
         { id: '5.3', title: 'Neonatal hypoglycaemia', page: 286 },
@@ -70,7 +72,7 @@ export const CHAPTERS = [
         { id: '5.8', title: 'Hydrops Fetalis', page: 316 },
         { id: '5.9', title: 'Cholestatic Neonatal Jaundice', page: 321 },
     ] },
-    { label: 'CHAPTER (6)', title: 'HEMATOLOGICAL PROBLEMS', page: 328, sections: [
+    { label: 'CHAPTER (6)', title: 'HEMATOLOGICAL PROBLEMS', name: 'Hematological Problems', page: 328, sections: [
         { id: '6.1', title: 'Anaemia of prematurity', page: 329 },
         { id: '6.2', title: 'Blood Transfusion for Anaemia', page: 335 },
         { id: '6.3', title: 'Fresh Frozen Plasma Transfusion', page: 343 },
@@ -83,19 +85,19 @@ export const CHAPTERS = [
         { id: '6.10', title: 'Partial Exchange Transfusion (PET) Standardized Procedure', page: 389 },
         { id: '6.11', title: 'Hemorrhage in the Newborn.', page: 393 },
     ] },
-    { label: 'CHAPTER (7)', title: 'NEUROLOGICAL PROBLEM', page: 398, sections: [
+    { label: 'CHAPTER (7)', title: 'NEUROLOGICAL PROBLEM', name: 'Neurological Problem', page: 398, sections: [
         { id: '7.1', title: 'Neonatal seizure', page: 399 },
         { id: '7.2', title: 'Approach to Floppy Infant', page: 407 },
         { id: '7.3', title: 'Hypoxic-Ischemic Encephalopathy', page: 413 },
         { id: '7.4', title: 'Management of Pain and Stress in the NICU', page: 420 },
     ] },
-    { label: 'CHAPTER (8)', title: 'ENDOCRINE AND METABOLIC PROBLEMS', page: 448, sections: [
+    { label: 'CHAPTER (8)', title: 'ENDOCRINE AND METABOLIC PROBLEMS', name: 'Endocrine and Metabolic Problems', page: 448, sections: [
         { id: '8.1', title: 'Congenital Hypothyroidism', page: 449 },
         { id: '8.2', title: 'Disorders of Sex Development (DSD)', page: 455 },
         { id: '8.3', title: 'Acute Metabolic Disorders in Neonates: Recognition and Diagnostic Approach', page: 463 },
         { id: '8.4', title: 'Acute Metabolic Disorders in Neonates: Treatment Strategies', page: 468 },
     ] },
-    { label: 'CHAPTER (9)', title: 'INFECTIOUS DISEASES', page: 475, sections: [
+    { label: 'CHAPTER (9)', title: 'INFECTIOUS DISEASES', name: 'Infectious Diseases', page: 475, sections: [
         { id: '9.1', title: 'Congenital and Neonatal Malaria', page: 476 },
         { id: '9.2', title: 'Conjunctivitis', page: 478 },
         { id: '9.3', title: 'Neonatal Sepsis', page: 481 },
@@ -112,12 +114,12 @@ export const CHAPTERS = [
         { id: '9.14', title: 'Neonatal Tuberculosis', page: 537 },
         { id: '9.15', title: 'Dengue Fever in Neonates', page: 546 },
     ] },
-    { label: 'CHAPTER (10)', title: 'NEONATAL SCREENING', page: 549, sections: [
+    { label: 'CHAPTER (10)', title: 'NEONATAL SCREENING', name: 'Neonatal Screening', page: 549, sections: [
         { id: '10.1', title: 'Neonatal Hearing Screening', page: 550 },
         { id: '10.2', title: 'Retinopathy of prematurity (ROP) screening', page: 556 },
         { id: '10.3', title: 'Point-of-Care Ultrasound', page: 567 },
     ] },
-    { label: 'CHAPTER (12)', title: 'SURGICAL PROBLEMS', page: 571, sections: [
+    { label: 'CHAPTER (12)', title: 'SURGICAL PROBLEMS', name: 'Surgical Problems', page: 571, sections: [
         { id: '11.1', title: 'Cleft Lip and Palate in Neonates', page: 572 },
         { id: '11.2', title: 'Esophageal Atresia', page: 575 },
         { id: '11.3', title: 'Tracheo-Oesophageal Fistula (TOF)', page: 580 },
@@ -131,7 +133,7 @@ export const CHAPTERS = [
         { id: '11.11', title: 'Urological Problems with Perinatal Presentation', page: 612 },
         { id: '11.12', title: 'Developmental Dysplasia of the Hip', page: 619 },
     ] },
-    { label: 'CHAPTER 12', title: 'MISCELLANEOUS ISSUES', page: 629, sections: [
+    { label: 'CHAPTER 12', title: 'MISCELLANEOUS ISSUES', name: 'Miscellaneous Issues', page: 629, sections: [
         { id: '12.1', title: 'Professional Ethics in NICU', page: 630 },
         { id: '12.2', title: 'Approach to Dysmorphic Child with Congenital Anomalies', page: 633 },
         { id: '12.3', title: 'Initial Management of Down syndrome', page: 653 },
@@ -139,7 +141,7 @@ export const CHAPTERS = [
         { id: '12.5', title: 'Criteria for discharge from NICU and Post discharge issues', page: 673 },
         { id: '12.6', title: 'Role of Stakeholders and Multidisciplinary Approach in Neonatal Care', page: 676 },
     ] },
-    { label: 'CHAPTER (13)', title: 'PROCEDURES', page: 684, sections: [
+    { label: 'CHAPTER (13)', title: 'PROCEDURES', name: 'Procedures', page: 684, sections: [
         { id: '13.1', title: 'Standard Infection Control Procedures', page: 685 },
         { id: '13.2', title: 'Endotracheal Intubation', page: 687 },
         { id: '13.3', title: 'Circulation Access', page: 693 },

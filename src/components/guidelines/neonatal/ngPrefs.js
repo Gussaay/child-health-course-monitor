@@ -1,11 +1,12 @@
 // What a reader of the neonatal guideline sets on this device: text size,
-// bookmarks, sections lately read and recent searches. Kept in the
+// bookmarks, sections lately read, every section read, the place reached
+// (section and printed page) and recent searches. Kept in the
 // browser's storage (nothing about patients), shared by every screen of the
 // guideline and updated everywhere at once.
 import { useCallback, useEffect, useState } from 'react';
 
 const KEY = 'neonatal-guideline-prefs';
-const DEFAULTS = { size: 1, bookmarks: [], recent: [], searches: [] };
+const DEFAULTS = { size: 1, bookmarks: [], recent: [], searches: [], read: [], last: null };
 /** Text sizes of the reading page, in px; `size` is the index (1 is the book's own). */
 export const TEXT_SIZES = [14, 15, 17, 19, 22];
 

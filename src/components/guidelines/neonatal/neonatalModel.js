@@ -320,6 +320,57 @@ export function findPage(input, sections = []) {
     return owner ? { missing: owner } : null;
 }
 
+/** A search that is a printed page ("245", "p. 245", "xii"): the page, when the book has it. */
+export function pageQuery(query, sections = []) {
+    const m = String(query || '').trim().match(/^(?:p(?:age)?\.?\s*)?(\d{1,3}|[ivxl]{1,6})$/i);
+    if (!m) return null;
+    const hit = findPage(m[1], sections);
+    return hit && hit.section ? hit : null;
+}
+
+// ---- The contents page ---------------------------------------------------------
+/** The chapter number shown on the contents page (its place in the book), or '' for the front matter. */
+export const chapterNumber = (ch) => (ch?.front ? '' : String(CHAPTERS.indexOf(ch) + 1));
+
+/** The contents page's order: the chapters, then the front matter at the end. */
+export const CONTENTS_ORDER = [...CHAPTERS, FRONT_MATTER];
+
+/** What a chapter holds: sections, charts, forms and its printed pages (first and last). */
+export function chapterStats(ch, byId = {}) {
+    const loaded = ch.sections.map((x) => byId[x.id]).filter(Boolean);
+    const last = loaded[loaded.length - 1];
+    return {
+        sections: ch.sections.length,
+        charts: loaded.reduce((n, s) => n + (s.charts || []).filter(isChart).length, 0),
+        forms: loaded.reduce((n, s) => n + (s.forms || []).length, 0),
+        from: ch.page,
+        to: last?.pages?.[1] ?? '',
+    };
+}
+
+/** How many charts and forms a section holds. */
+export const sectionCounts = (section) => ({
+    charts: (section?.charts || []).filter(isChart).length,
+    forms: (section?.forms || []).length,
+});
+
+/**
+ * The sections whose number, title, sub-headings, charts or forms hold every
+ * word of the search, in book order: [{ chapter, section, own, inner }]. `own`
+ * when the section's own title matched; `inner` the outline entries that did.
+ */
+export function contentsMatches(query, sections = []) {
+    const words = norm(query).split(' ').filter(Boolean);
+    if (!words.length) return [];
+    const has = (text) => { const h = norm(text); return words.every((w) => h.includes(w)); };
+    const byId = Object.fromEntries(sections.map((x) => [x.id, x]));
+    return PARTS.flatMap((ch) => ch.sections.map((x) => {
+        const own = has(`${x.id} ${x.title}`);
+        const inner = sectionOutline(byId[x.id]).filter((o) => has(o.text));
+        return own || inner.length ? { chapter: ch, section: x, own, inner } : null;
+    })).filter(Boolean);
+}
+
 /** Every chart of the loaded sections, in book order. */
 export const isChart = (c) => !!c && c.group !== 'figure';
 export const chartsOf = (sections = []) => sections.filter(Boolean).flatMap((s) => (s.charts || []).filter(isChart).map((c) => ({ ...c, section: s.id, sectionTitle: plain(s.title), block: (s.blocks || []).find((b) => b.chart === c.id)?.id || '' })));
