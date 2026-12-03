@@ -1,0 +1,687 @@
+{
+ "id": "7.2",
+ "title": "7.2 Approach to Floppy Infant",
+ "pages": [
+  407,
+  412
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 407,
+   "text": "7.2 Approach to Floppy Infant",
+   "id": "7.2-1"
+  },
+  {
+   "type": "h3",
+   "page": 407,
+   "text": "7.2.1 Definitions",
+   "id": "7.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 407,
+   "items": [
+    {
+     "text": "**Hypotonia:** is the muscle resistance to passive movement.",
+     "style": "disc"
+    },
+    {
+     "text": "**Strength:** is the muscle maximum voluntary resistance to movement.",
+     "style": "disc"
+    },
+    {
+     "text": "Hypotonia can be global, truncal, extremities predominant. Or can be Central hypotonia, peripheral or mixed.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 407,
+   "text": "7.2.2 Floppy baby",
+   "id": "7.2-4"
+  },
+  {
+   "type": "ul",
+   "page": 407,
+   "items": [
+    {
+     "text": "Decrease muscle tone",
+     "style": "disc"
+    },
+    {
+     "text": "Decrease muscle power",
+     "style": "disc"
+    },
+    {
+     "text": "Ligamentous laxity",
+     "style": "disc"
+    },
+    {
+     "text": "Floppy weak suggests peripheral pathology",
+     "style": "disc"
+    },
+    {
+     "text": "Floppy strong suggests central pathology",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-5"
+  },
+  {
+   "type": "h3",
+   "page": 407,
+   "text": "7.2.3 Category:",
+   "id": "7.2-6"
+  },
+  {
+   "type": "table",
+   "page": 407,
+   "header": [
+    [
+     "**Central**"
+    ],
+    [
+     "**Peripheral**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Developmental delay**"
+     ],
+     [
+      "Weakness with paucity of spontaneous movement"
+     ]
+    ],
+    [
+     [
+      "**Normal CK**"
+     ],
+     [
+      "Raised (or normal) CK"
+     ]
+    ],
+    [
+     [
+      "**Decreased LOC**"
+     ],
+     [
+      "Alert"
+     ]
+    ],
+    [
+     [
+      "**Increased DTRs, clonus**"
+     ],
+     [
+      "Decreased DTRs"
+     ]
+    ],
+    [
+     [
+      "**Seizures**"
+     ],
+     [
+      "Muscle fasciculations"
+     ]
+    ],
+    [
+     [
+      "**Dysmorphic facial features**"
+     ],
+     [
+      "Myopathic facies"
+     ]
+    ],
+    [
+     [
+      "**Microcephaly**"
+     ],
+     [
+      "Ophthalmoplegia"
+     ]
+    ],
+    [
+     [],
+     [
+      "Ptosis"
+     ]
+    ],
+    [
+     [],
+     [
+      "Bulbar dysfunction"
+     ]
+    ],
+    [
+     [
+      "**Apneas, irregular respiration**"
+     ],
+     [
+      "Prolonged breathing difficulties, ventilator dependence, episodic apneas"
+     ]
+    ],
+    [
+     [
+      "**High-pitched / unusual cry**"
+     ],
+     [
+      "Fatigable or weak cry"
+     ]
+    ],
+    [
+     [
+      "**Multiple congenital abnormalities**"
+     ],
+     [
+      "History of polyhydramnios"
+     ]
+    ],
+    [
+     [
+      "**Common diagnoses: hypoxic- ischemic encephalopathy (most common), Prader-Willi syndrome, Trisomy 21, other chromosomal syndromes, malformations of cortical development (often genetic), numerous monogenetic disorders**"
+     ],
+     [
+      "Common diagnoses: congenital myotonic dystrophy (most common), spinal muscular atrophy (onset typically after birth), congenital muscle diseases (congenital myopathies, congenital muscular dystrophies, congenital myasthenic syndromes), Pompe disease"
+     ]
+    ]
+   ],
+   "id": "7.2-7"
+  },
+  {
+   "type": "h3",
+   "page": 408,
+   "text": "7.2.4 Etiology:",
+   "id": "7.2-8"
+  },
+  {
+   "type": "p",
+   "page": 408,
+   "text": "Causes include (but are not limited to):",
+   "id": "7.2-9"
+  },
+  {
+   "type": "table",
+   "page": 408,
+   "header": [
+    [
+     "**Level**"
+    ],
+    [
+     "**Causes**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Central (most common)**"
+     ],
+     [
+      "• Sepsis",
+      "• Hypoxic ischemic encephalopathy",
+      "• Intracranial hemorrhage",
+      "• Cerebral malformations",
+      "• Chromosomal abnormalities (e.g. Trisomy 21, Prader-Willi",
+      "• Congenital infection (TORCH)",
+      "• Drug effects (e.g. benzodiazepines, Magnesium toxicity)",
+      "• Inborn errors of metabolism",
+      "• Endocrine: hypothyroidism",
+      "• Benign congenital hypotonia"
+     ]
+    ],
+    [
+     [
+      "**Spinal cord**"
+     ],
+     [
+      "• Birth trauma (especially Breech delivery)",
+      "• Syringomyelia"
+     ]
+    ],
+    [
+     [
+      "**Anterior Horn Cell**"
+     ],
+     [
+      "• Spinal Muscular Atrophy",
+      "• Neurogenic arthrogryposis"
+     ]
+    ],
+    [
+     [
+      "**Neuromuscular junction**"
+     ],
+     [
+      "• Myasthenia gravis (transient/congenital)",
+      "• Infantile botulism"
+     ]
+    ],
+    [
+     [
+      "**Peripheral nerves**"
+     ],
+     [
+      "• Congenital hypomyelinating neuropathy",
+      "• Hereditary motor and sensory neuropathies (Dejerine-Sottas disease)",
+      "• Hereditary sensory and autonomic neuropathy",
+      "• Guillain-Barré syndrome (very rare)"
+     ]
+    ],
+    [
+     [
+      "**Muscle**"
+     ],
+     [
+      "• Congenital myopathies (e.g. central core disease, Nemaline rod myopathy, myotubular myopathy, congenital fiber type disproportion, multicore myopathy)",
+      "• Congenital muscular dystrophies (merosin deficient, Walker- Warburg disease, muscle-eye-brain disease, Fukuyama disease)",
+      "• Muscular dystrophies (including congenital myotonic dystrophy)"
+     ]
+    ],
+    [
+     [
+      "**Metabolic myopathies and multisystem disease**"
+     ],
+     [
+      "• Disease of glycogen metabolism",
+      "• Acid maltase deficiency",
+      "• Severe neonatal phosphofructokinase deficiency",
+      "• Severe neonatal phosphorylase deficiency",
+      "• Debrancher deficiency",
+      "• Peroxisomal disorder",
+      "• Neonatal adrenoleukodystrophy",
+      "• Cerebrohepatorenal syndrome (Zellweger’s)",
+      "• Disease of creatine metabolism",
+      "• Mitochondrial myopathies",
+      "• Cytochrome-c-oxidase deficiency",
+      "• Primary carnitine deficiency"
+     ]
+    ]
+   ],
+   "id": "7.2-10"
+  },
+  {
+   "type": "table",
+   "page": 409,
+   "header": [
+    [
+     "**Central**"
+    ],
+    [
+     "**Anterior Horn Cell**"
+    ],
+    [
+     "**Nerve**"
+    ],
+    [
+     "**Neuromuscular Junction**"
+    ],
+    [
+     "**Muscle**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**normal strength normal / increased DTRs ± seizures ± dysmorphic features**"
+     ],
+     [
+      "proximal > distal weakness decreased / absent DTRs",
+      "+ fasciculation often described as alert"
+     ],
+     [
+      "distal > proximal weakness decreased / absent DTRs",
+      "± fasciculation"
+     ],
+     [
+      "bulbar weakness normal DTRs",
+      "no fasciculation"
+     ],
+     [
+      "proximal > distal weakness decreased DTRs"
+     ]
+    ]
+   ],
+   "id": "7.2-11"
+  },
+  {
+   "type": "h3",
+   "page": 409,
+   "text": "7.2.5 Diagnostic approach",
+   "id": "7.2-12"
+  },
+  {
+   "type": "h4",
+   "page": 409,
+   "text": "Antenatal History",
+   "id": "7.2-13"
+  },
+  {
+   "type": "ul",
+   "page": 409,
+   "items": [
+    {
+     "text": "Fetal behaviour and evolution of movements are central for skeletal, muscular, and neural development.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal perception of intrauterine movements.",
+     "style": "disc"
+    },
+    {
+     "text": "Factors that interfere with intrauterine movement result in multiple congenital contractures (MCC) or AGMC – defined as contractures >2 different body parts (excluding club foot deformity and congenital hip dislocation).",
+     "style": "disc"
+    },
+    {
+     "text": "Gestational age, delivery details, Apgar score determine the onset of hypotonia and other presenting features.",
+     "style": "disc"
+    },
+    {
+     "text": "Double-trouble – confirmation of a hypoxic insult does not rule out an underlying primary disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider “HIE-mimics” – mismatch between history, examination, laboratory and imaging features.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal history (exposure to teratogens and infections, chronic illness, substance abuse, MgSO₄ – preeclampsia).",
+     "style": "disc"
+    },
+    {
+     "text": "Recurrences? Genetic? Maternal antibodies ± myasthenia gravis to fetal isoform of acetylcholine receptor.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-14"
+  },
+  {
+   "type": "h4",
+   "page": 410,
+   "text": "Approach – 1",
+   "id": "7.2-15"
+  },
+  {
+   "type": "ul",
+   "page": 410,
+   "items": [
+    {
+     "text": "Examine the baby in a quiet and awake state.",
+     "style": "disc"
+    },
+    {
+     "text": "Relationship of the assessment to feeds/drugs. Observe the feeding pattern.",
+     "style": "disc"
+    },
+    {
+     "text": "Re-evaluate at different time points – doctor / physio visits before clinic.",
+     "style": "disc"
+    },
+    {
+     "text": "Response to stimulation, sleep–wake cycle, body habitus and posture, motor activity (spontaneous and induced).",
+     "style": "disc"
+    },
+    {
+     "text": "Pattern of breathing, shape of the chest (paradoxical, pectus excavatum, etc.).",
+     "style": "disc"
+    },
+    {
+     "text": "Movement pattern, any asymmetry, nature (variability).",
+     "style": "disc"
+    },
+    {
+     "text": "Mental state and alertness (encephalopathic), head circumference.",
+     "style": "disc"
+    },
+    {
+     "text": "Systemic assessment both clinically and functionally – cardiac, respiratory and GIT.",
+     "style": "disc"
+    },
+    {
+     "text": "Check electrolytes.",
+     "style": "disc"
+    },
+    {
+     "text": "Central hypotonia – predominantly axial weakness, normal strength with hypotonia, normal or brisk reflexes, fisting of hands, scissoring on vertical suspension.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-16"
+  },
+  {
+   "type": "h4",
+   "page": 410,
+   "text": "Approach – 2",
+   "id": "7.2-17"
+  },
+  {
+   "type": "ul",
+   "page": 410,
+   "items": [
+    {
+     "text": "Distinctive dysmorphic features – think chromosomal disorders: Down syndrome or Prader–Willi syndrome.",
+     "style": "disc"
+    },
+    {
+     "text": "Ability to suck and swallow, strength of cry, tongue fasciculations.",
+     "style": "disc"
+    },
+    {
+     "text": "Fluctuation of symptoms and observation of fatigue during the course of the assessment.",
+     "style": "disc"
+    },
+    {
+     "text": "Tongue fasciculations and paradoxical abdominal breathing – SMN1 gene analysis",
+     "style": "disc"
+    },
+    {
+     "text": "Facies myopathica: long face, dolichocephaly, high-arched palate, tented upper lip, open mouth; lower facial involvement can serve to differentiate early-onset neuromuscular disease (NMD).",
+     "style": "disc"
+    },
+    {
+     "text": "Lower facial weakness with hypotonia and contractures such as club foot deformity require examination of the mother, as MD1 (myotonic dystrophy type 1) congenital forms tend to be inherited from the mother.",
+     "style": "disc"
+    },
+    {
+     "text": "A fatigable cry, ptosis, and external ophthalmoplegia in a newborn baby with apnoeas suggest congenital myasthenic syndrome (CMS).",
+     "style": "disc"
+    },
+    {
+     "text": "Muscle bulk and quality (atrophy, hypertrophy), joint mobility and tone (hypotonia, joint contractures distribution, joint hyperlaxity), and assessment of muscle weakness provide additional clues and should be evaluated in the context of developmental features.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-18"
+  },
+  {
+   "type": "ul",
+   "page": 411,
+   "items": [
+    {
+     "text": "Primary neonatal reflexes and postural responses, which can be further evaluated through manoeuvres and positioning.",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-19"
+  },
+  {
+   "type": "h4",
+   "page": 411,
+   "text": "Commonly Used Expressions",
+   "id": "7.2-20"
+  },
+  {
+   "type": "ul",
+   "page": 411,
+   "items": [
+    {
+     "text": "Frog leg posture",
+     "style": "disc"
+    },
+    {
+     "text": "Rag doll posture on ventral suspension",
+     "style": "disc"
+    },
+    {
+     "text": "Inability to reach",
+     "style": "disc"
+    },
+    {
+     "text": "Slipping through the hands when held under the arms",
+     "style": "disc"
+    },
+    {
+     "text": "Head lag on traction or pull-to-sit manoeuvre",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-21"
+  },
+  {
+   "type": "h3",
+   "page": 411,
+   "text": "7.2.6 Investigations",
+   "id": "7.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 411,
+   "items": [
+    {
+     "text": "Sepsis work up",
+     "style": "disc"
+    },
+    {
+     "text": "ABGs",
+     "style": "disc"
+    },
+    {
+     "text": "LFT and RFT",
+     "style": "disc"
+    },
+    {
+     "text": "Serum CK, ALT, ALP",
+     "style": "disc"
+    },
+    {
+     "text": "Serum lactate, pyruvate and ammonia",
+     "style": "disc"
+    },
+    {
+     "text": "Serum amino acid, urine for organic acid",
+     "style": "disc"
+    },
+    {
+     "text": "Brain imaging and EEG",
+     "style": "disc"
+    },
+    {
+     "text": "ECHO and ECG",
+     "style": "disc"
+    },
+    {
+     "text": "SMA genetic test",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-23"
+  },
+  {
+   "type": "h4",
+   "page": 411,
+   "text": "First tier Investigations",
+   "id": "7.2-24"
+  },
+  {
+   "type": "ul",
+   "page": 411,
+   "items": [
+    {
+     "text": "Serum CK",
+     "style": "disc"
+    },
+    {
+     "text": "Other blood tests",
+     "style": "disc"
+    },
+    {
+     "text": "Muscle images",
+     "style": "disc"
+    },
+    {
+     "text": "Brain and other organs images",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-25"
+  },
+  {
+   "type": "h4",
+   "page": 411,
+   "text": "Second tier Investigations",
+   "id": "7.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 411,
+   "items": [
+    {
+     "text": "NCS–EMG",
+     "style": "disc"
+    },
+    {
+     "text": "CSF analysis",
+     "style": "disc"
+    },
+    {
+     "text": "Nerve / muscle biopsy",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic test",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-27"
+  },
+  {
+   "type": "h4",
+   "page": 412,
+   "text": "References :",
+   "id": "7.2-28"
+  },
+  {
+   "type": "ul",
+   "page": 412,
+   "items": [
+    {
+     "text": "EUR J Pediatric neurology. vol 38, May 2022, pages A6-A11",
+     "style": "disc"
+    },
+    {
+     "text": "enichel GM. Neonatal Neurology 3rd edition. Churchill Livingston Inc. 1990",
+     "style": "disc"
+    },
+    {
+     "text": "Swaiman's Pediatric Neurology",
+     "style": "disc"
+    },
+    {
+     "text": "Principles and Practice",
+     "style": "disc"
+    },
+    {
+     "text": "7th Edition - April 23, 20",
+     "style": "disc"
+    }
+   ],
+   "id": "7.2-29"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

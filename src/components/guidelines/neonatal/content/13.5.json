@@ -1,0 +1,378 @@
+{
+ "id": "13.5",
+ "title": "13.5 Surfactant administration",
+ "pages": [
+  702,
+  704
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 702,
+   "text": "13.5 Surfactant administration",
+   "id": "13.5-1"
+  },
+  {
+   "type": "h3",
+   "page": 702,
+   "text": "13.5.1 Surfactant therapy",
+   "id": "13.5-2"
+  },
+  {
+   "type": "p",
+   "page": 702,
+   "text": "Natural surfactant is used for the treatment of RDS. In general if surfactant is needed, then the earlier it is administered the better, however routine prophylaxis has been shown to increase the risk of BPD. Therefore early rescue surfactant is the preferred option, but bear in mind some babies may need this “early rescue” in the delivery room if they are exhibiting very early signs of severe RDS.",
+   "id": "13.5-3"
+  },
+  {
+   "type": "h4",
+   "page": 702,
+   "text": "GUIDELINE FOR SURFACTANT USE",
+   "id": "13.5-4"
+  },
+  {
+   "type": "table",
+   "page": 702,
+   "header": [
+    [
+     "Gestation"
+    ],
+    [
+     "Action"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Less 26 weeks"
+     ],
+     [
+      "• Early CPAP aiming pressure 6-8 cmH2O",
+      "• surfactant if FiO2 >0.3",
+      "• Delivery room surfactant if intubation required for stabilization"
+     ]
+    ],
+    [
+     [
+      "27-28 weeks"
+     ],
+     [
+      "• Early CPAP aiming pressure 6-8 cm H2O",
+      "• surfactant if FiO 2 > 0.3",
+      "• Consider delivery room surfactant if intubation required, though aim where possible to stabilize on CPAP"
+     ]
+    ],
+    [
+     [
+      "age 28 weeks"
+     ],
+     [
+      "• Early CPAP.",
+      "• Rescue surfactant if RDS develops and FiO2 > 0.4"
+     ]
+    ]
+   ],
+   "id": "13.5-5"
+  },
+  {
+   "type": "h4",
+   "page": 702,
+   "text": "Administration of Surfactant",
+   "id": "13.5-6"
+  },
+  {
+   "type": "ul",
+   "page": 702,
+   "items": [
+    {
+     "text": "Discuss with consultant how surfactant is to be administered – either using LISA, INSURE or intubation and ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "If baby is to be intubated clinically ensure ET tube is correctly positioned (to avoid asymmetric administration).",
+     "style": "disc"
+    },
+    {
+     "text": "Draw up Poractant alfa into a sterile syringe and connect to 5FG feeding catheter that has been cut to 0.5cm longer than length of ET tube.",
+     "style": "disc"
+    },
+    {
+     "text": "Initial dose is **200mg/kg** Poractant alfa and subsequent doses **100mg/kg**.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer the dose as a bolus and ventilate baby for 60 seconds.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain on CPAP or IPPV following surfactant administration.",
+     "style": "disc"
+    },
+    {
+     "text": "For **LISA** administration see separate guidance.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.5-7"
+  },
+  {
+   "type": "p",
+   "page": 703,
+   "text": "Surfactant may be beneficial in lung disorders other than RDS. It may be used in the following situations after discussion with a consultant:",
+   "id": "13.5-8"
+  },
+  {
+   "type": "ul",
+   "page": 703,
+   "items": [
+    {
+     "text": "Meconium aspiration syndrome",
+     "style": "disc"
+    },
+    {
+     "text": "Group B Streptococcal pneumonia",
+     "style": "disc"
+    },
+    {
+     "text": "Massive pulmonary haemorrhage",
+     "style": "disc"
+    },
+    {
+     "text": "ARDS or ‘shock lung’",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent pulmonary hypertension of the newborn",
+     "style": "disc"
+    }
+   ],
+   "id": "13.5-9"
+  },
+  {
+   "type": "h3",
+   "page": 703,
+   "text": "13.5.2 Less Invasive Surfactant Administration (LISA)",
+   "id": "13.5-10"
+  },
+  {
+   "type": "h4",
+   "page": 703,
+   "text": "Consider LISA in the following:",
+   "id": "13.5-11"
+  },
+  {
+   "type": "ul",
+   "page": 703,
+   "items": [
+    {
+     "text": "Evidence of RDS",
+     "style": "disc"
+    },
+    {
+     "text": "FiO2 > 0.3 & rising in infants < 28 weeks’ gestation.",
+     "style": "disc"
+    },
+    {
+     "text": "FiO2 > 0.4 & rising in infants > 28 weeks’ gestation.",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent respiratory acidosis despite optimal non-invasive ventilation.",
+     "style": "disc"
+    },
+    {
+     "text": "Stable on CPAP",
+     "style": "disc"
+    },
+    {
+     "text": "Consultant discretion.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.5-12"
+  },
+  {
+   "type": "p",
+   "page": 703,
+   "text": "**Exclude** a pneumothorax by CXR or Transillumination of the chest in these infants & consider escalating immediately to mechanical ventilation where clinically relevant.",
+   "id": "13.5-13"
+  },
+  {
+   "type": "h4",
+   "page": 703,
+   "text": "Preparation:",
+   "id": "13.5-14"
+  },
+  {
+   "type": "ul",
+   "page": 703,
+   "items": [
+    {
+     "text": "IV access",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Remove surfactant from the fridge & warm to room temperature.** An initial dose of 200 mg/kg should be given with subsequent doses of 100 mg/kg.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**Laryngoscope** with appropriately sized blade.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "Tilley’s or Magill’s forceps.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "Surfactant administration set.",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "LISA administration tube",
+     "style": "num",
+     "num": "6."
+    },
+    {
+     "text": "Appropriately sized facemask, neopuff & suction catheter.",
+     "style": "num",
+     "num": "7."
+    },
+    {
+     "text": "**Be prepared for intubation & ventilation** for those babies who fail with LISA therefore have suitably sized ETTs & a ventilator ready.",
+     "style": "num",
+     "num": "8."
+    }
+   ],
+   "id": "13.5-15"
+  },
+  {
+   "type": "h4",
+   "page": 703,
+   "text": "Premedication if required:",
+   "id": "13.5-16"
+  },
+  {
+   "type": "ul",
+   "page": 703,
+   "items": [
+    {
+     "text": "Administer 1 microgram/kg of fentanyl over 1-2 minutes. Repeat after 5 minutes if baby remains unsettled.",
+     "style": "disc"
+    },
+    {
+     "text": "Give 20 micrograms/kg of atropine before starting.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.5-17"
+  },
+  {
+   "type": "h4",
+   "page": 704,
+   "text": "Procedure:",
+   "id": "13.5-18"
+  },
+  {
+   "type": "ul",
+   "page": 704,
+   "items": [
+    {
+     "text": "**Ensure the baby is stable** with SpO_2 > 92\\% & heart rate > 100 before starting.",
+     "style": "disc"
+    },
+    {
+     "text": "**Continue the baby on nCPAP** throughout the procedure. Consider N-P CPAP through a tube temporarily if the CPAP system precludes easy visualisation of the larynx.",
+     "style": "disc"
+    },
+    {
+     "text": "**OG / NG tube may be left in situ.** Aspirate the stomach of air.",
+     "style": "disc"
+    },
+    {
+     "text": "**Draw up the required dose of surfactant** & connect the syringe to the administration catheter.",
+     "style": "disc"
+    },
+    {
+     "text": "**Insert the laryngoscope gently** & visualise the cords.",
+     "style": "disc"
+    },
+    {
+     "text": "**Insert the tip of the LISA catheter into the trachea.** An assistant should hold the syringe for stabilisation & administering.",
+     "style": "disc"
+    },
+    {
+     "text": "**The catheter should be fed through the cords** until the tip is approximately **2 cm** below them.",
+     "style": "disc"
+    },
+    {
+     "text": "**Remove the laryngoscope & forceps gently** & hold the catheter at the side of the lips.",
+     "style": "disc"
+    },
+    {
+     "text": "**Check the monitor** & ensure the baby is stable.",
+     "style": "disc"
+    },
+    {
+     "text": "**Inject the surfactant in small aliquots** over 2 – 3 minutes. When complete flush the catheter with surplus air. (LISA depends on the spontaneous breathing effort of newborns to distribute surfactant equally).",
+     "style": "disc"
+    },
+    {
+     "text": "**Some reflux of surfactant** into the oropharynx may occur.",
+     "style": "disc"
+    },
+    {
+     "text": "**Remove the catheter** when complete.",
+     "style": "disc"
+    },
+    {
+     "text": "**Record the procedure** in the notes with the surfactant sticker & on Badger, including any observed changes in respiratory status or oxygen requirement.",
+     "style": "disc"
+    },
+    {
+     "text": "**If there is no observed favourable response** consider repeating LISA or using the InSurE technique.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.5-19"
+  },
+  {
+   "type": "chart",
+   "page": 704,
+   "chart": "fig-704-1",
+   "id": "13.5-20"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-704-1",
+   "section": "13.5",
+   "page": 704,
+   "kind": "figure",
+   "title": "Surfactant administration by a fine tube",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-704-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 728,
+    "box": [
+     108.0,
+     599.2,
+     471.3,
+     752.9
+    ]
+   },
+   "labels": [
+    "Position of fine tube about 2cm into larynx."
+   ]
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

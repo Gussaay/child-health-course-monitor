@@ -1,0 +1,457 @@
+{
+ "id": "6.8",
+ "title": "6.8 Polycythemia",
+ "pages": [
+  369,
+  374
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 369,
+   "text": "6.8 Polycythemia",
+   "id": "6.8-1"
+  },
+  {
+   "type": "h4",
+   "page": 369,
+   "text": "Key Points:",
+   "id": "6.8-2"
+  },
+  {
+   "type": "ul",
+   "page": 369,
+   "items": [
+    {
+     "text": "Universal or selective screening for Polycythaemia is not indicated.",
+     "style": "disc"
+    },
+    {
+     "text": "Asymptomatic babies who look plethoric should not be tested for Polycythaemia.",
+     "style": "disc"
+    },
+    {
+     "text": "There is no current evidence that the Partial Exchange Transfusion (PET) for Polycythemia improves the long-term neurological outcome.",
+     "style": "disc"
+    },
+    {
+     "text": "The current consensus is to perform PET if the HCT is at or above 75% in all affected babies, and to consider it in certain groups of symptomatic babies with HCT ≥ 70% but below 75%.",
+     "style": "disc"
+    },
+    {
+     "text": "The target HCT following PET is 50-55%.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-3"
+  },
+  {
+   "type": "h3",
+   "page": 369,
+   "text": "6.8.1 Definition:",
+   "id": "6.8-4"
+  },
+  {
+   "type": "ul",
+   "page": 369,
+   "items": [
+    {
+     "text": "Polycythaemia is defined as a free-flowing venous Haematocrit > 65% in term babies. This is equivalent to haemoglobin >22 gram per litre. For preterm babies the definition is free flowing venous hematocrit >2 SD for gestational and post-natal age.",
+     "style": "disc"
+    },
+    {
+     "text": "The overall incidence of polycythemia is ~1–5% of term newborns but may be as high as 15% in the high-risk groups.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-5"
+  },
+  {
+   "type": "h3",
+   "page": 369,
+   "text": "6.8.2 Risk Factors:",
+   "id": "6.8-6"
+  },
+  {
+   "type": "p",
+   "page": 369,
+   "text": "The following groups of babies are at increased risk of developing Polycythaemia:",
+   "id": "6.8-7"
+  },
+  {
+   "type": "table",
+   "page": 369,
+   "header": [
+    [
+     "• **S.G.A** and **L.G.A** babies.",
+     "• Infant of Diabetic Mothers, Maternal Preeclampsia.",
+     "• Recipient of Twin-Twin Transfusion Syndrome.",
+     "• Delayed cord clamping ≥ 3 minutes and cord milking(stripping)"
+    ],
+    [
+     "• Trisomies, e.g. Down syndrome, **T13, T18** and Turner Syndrome.",
+     "• Hypothyroidism and Hyperthyroidism.",
+     "• Congenital Adrenal Hyperplasia."
+    ]
+   ],
+   "rows": [],
+   "id": "6.8-8"
+  },
+  {
+   "type": "h3",
+   "page": 369,
+   "text": "6.8.3 Clinical Presentations:",
+   "id": "6.8-9"
+  },
+  {
+   "type": "p",
+   "page": 369,
+   "text": "Symptoms are due to hyperviscosity and poor tissue perfusion or associated metabolic abnormalities. The majority presents with non-specific symptoms and signs including:",
+   "id": "6.8-10"
+  },
+  {
+   "type": "ul",
+   "page": 370,
+   "items": [
+    {
+     "text": "Cardiorespiratory System: grunting, tachypnea, tachycardia, poor perfusion, cyanosis, plethora, PPHN. Chest x ray is likely to show cardiomegaly and wet lungs.",
+     "style": "disc"
+    },
+    {
+     "text": "G.I.T: refusal to feed, vomiting, feed intolerance, and abdominal distension.",
+     "style": "disc"
+    },
+    {
+     "text": "C.N.S: Hypotonia, excessive sleep, irritability, jitteriness, seizures and stroke(rare).",
+     "style": "disc"
+    },
+    {
+     "text": "Renal: oliguria, anuria, Renal Vein Thrombosis and transient Hypertension.",
+     "style": "disc"
+    },
+    {
+     "text": "Blood: Thrombocytopenia or Thrombosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Miscellaneous: Hypoglycaemia, Hypocalcemia, Jaundice, Peripheral gangrene, Priapism, and Testicular infarction.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-11"
+  },
+  {
+   "type": "h3",
+   "page": 370,
+   "text": "6.8.4 Diagnostic Workup:",
+   "id": "6.8-12"
+  },
+  {
+   "type": "ul",
+   "page": 370,
+   "items": [
+    {
+     "text": "A plethoric looking baby with any of the following symptoms should have an urgent free venous sample for CBC to assess the degree of Polycythaemia:",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent or recurrent Hypoglycemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Progressive or intermittent respiratory distress.",
+     "style": "disc"
+    },
+    {
+     "text": "Jaundice requiring Phototherapy.",
+     "style": "disc"
+    },
+    {
+     "text": "Jitteriness, irritability or seizures.",
+     "style": "disc"
+    },
+    {
+     "text": "Serum Bilirubin and prefeed glucose are indicated in all polycythaemic babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Further tests are dictated by the clinical condition of the baby and may include urea and electrolytes, blood gas, CXR, AXR, LFT, Septic screen, and clotting profile.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-13"
+  },
+  {
+   "type": "h3",
+   "page": 370,
+   "text": "6.8.5 Management Lines:",
+   "id": "6.8-14"
+  },
+  {
+   "type": "h4",
+   "page": 370,
+   "text": "General lines:",
+   "id": "6.8-15"
+  },
+  {
+   "type": "ul",
+   "page": 370,
+   "items": [
+    {
+     "text": "All Babies who fulfil the diagnosis of Polycythaemia should be assessed by a member of the neonatal team, who should formulate a clear plan.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with a venous Haematocrit of ≥ 75% or Haemoglobin of ≥ 23 gram per dl should be admitted immediately to **NICU**.",
+     "style": "disc"
+    },
+    {
+     "text": "Symptomatic babies with free-flowing venous Haematocrit of ≥ 70 – 74.9% should be admitted immediately to **NICU.**",
+     "style": "disc"
+    },
+    {
+     "text": "Asymptomatic babies with free-flowing venous Haematocrit of ≥ 70 – 74.9% may be managed in the post-natal ward or Transitional care ward.",
+     "style": "disc"
+    },
+    {
+     "text": "Symptomatic babies with free flowing venous or arterial Haematocrit of ≥ 65 – 69.9% are unlikely to benefit from Partial Exchange Transfusion. Their management should follow other lines as dictated by their symptoms. Partial Exchange Transfusion in this group requires a decision by the most senior on call Neonatologist. Specific Lines of Management:",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-16"
+  },
+  {
+   "type": "p",
+   "page": 371,
+   "text": "**A**. **Free Flowing Venous HCT ≥ 75%:**",
+   "id": "6.8-17"
+  },
+  {
+   "type": "ul",
+   "page": 371,
+   "items": [
+    {
+     "text": "Admit the baby to **NICU** immediately. This apply to symptomatic and asymptomatic babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Inform and discuss with a senior colleague or the Consultant on call.",
+     "style": "disc"
+    },
+    {
+     "text": "Check point of care Blood Glucose. Treat Hypoglycaemia with bolus of Dextrose 10%, 3 ml per kg, if blood glucose is < 2.6 mmol per l.",
+     "style": "disc"
+    },
+    {
+     "text": "**Blood Tests**: CBC, Urea, Creatinine, Serum Bilirubin in all babies. Consider infection screen and other relevant tests in the appropriate clinical setting.",
+     "style": "disc"
+    },
+    {
+     "text": "Keep nil by mouth until the next Haematocrit is obtained.",
+     "style": "disc"
+    },
+    {
+     "text": "Administer a bolus of Normal Saline (10 ml per kg over 30 minutes).",
+     "style": "disc"
+    },
+    {
+     "text": "Start **IV** fluids. The total fluid intake should be the standard fluid regime as per post-natal age **Plus** 30 ml per kg per day.",
+     "style": "disc"
+    },
+    {
+     "text": "Get the informed consent for Partial Exchange Transfusion. Verbal consent could be used while waiting for the written consent of the parents.",
+     "style": "disc"
+    },
+    {
+     "text": "Insert an Umbilical Venous Catheter under complete aseptic technique.",
+     "style": "disc"
+    },
+    {
+     "text": "Start Partial Exchange Transfusion. Note there is minimal data for benefit of **PET** in asymptomatic babies. Therefore, it is advisable in asymptomatic babies, to consider repeating the **CBC** 1-2 hours after the Saline bolus. Do not proceed with **PET** if the **HCT** starts to decline.",
+     "style": "disc"
+    },
+    {
+     "text": "Send venous sample 4 hours after the conclusion of the Partial Exchange Transfusion for **CBC, HCT**, Urea, Creatinine and Electrolytes, **LFT** including Total and Conjugated Bilirubin.",
+     "style": "disc"
+    },
+    {
+     "text": "The Target **HCT** following PET is 50-55%. Exchanged blood volume of 15-20 ml per kg is likely to achieve this target.",
+     "style": "disc"
+    },
+    {
+     "text": "See the separate guidance for the procedure of partial Exchange Transfusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-18"
+  },
+  {
+   "type": "h4",
+   "page": 372,
+   "text": "B . Venous HCT ≥ 70% - < 75% (Symptomatic Baby):",
+   "id": "6.8-19"
+  },
+  {
+   "type": "ul",
+   "page": 372,
+   "items": [
+    {
+     "text": "The management of these babies depend on the symptoms.",
+     "style": "disc"
+    },
+    {
+     "text": "The group with the following symptoms should be considered for immediate **PET.**",
+     "style": "disc"
+    },
+    {
+     "text": "Difficulty to arouse, irritability or seizures.",
+     "style": "disc"
+    },
+    {
+     "text": "Pulmonary Hypertension with Echocardiographic evidence.",
+     "style": "disc"
+    },
+    {
+     "text": "Hypoglycaemia not responding to a Glucose Infusion Rate of ≥ 8 mg per kg per minute.",
+     "style": "disc"
+    },
+    {
+     "text": "Renal Vein Thrombosis, Severe Thrombocytopenia (< 25,000 per µl), Peripheral gangrene or priapism.",
+     "style": "disc"
+    },
+    {
+     "text": "Jaundice above or approaching the level of the exchange transfusion zone.",
+     "style": "disc"
+    },
+    {
+     "text": "The second group comprises babies with any other polycythemia symptom not included in the list above. They should have a trial of conservative approach as follows:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Administer a bolus of 10 ml per kg per dose of 0.9% Sodium Chloride, over 20 minutes, concomitant with maintenance **IV** fluids for 3 hours. The maintenance fluid in the first 24 hours of life is Dextrose 10%. Older babies should receive the appropriate fluids which differs as per the baby fluid regime. Babies on **TPN** should continue to receive it. Continue on IV fluids until the **HCT** decreases to below 70%.",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "A repeat **CBC** or Blood Gas **HCT** should be checked at the conclusion of the **IV** rehydration regime (i.e. after 3 hours from the commencement of **IV** fluids).",
+       "style": "num",
+       "num": "2."
+      },
+      {
+       "text": "Consider proceeding to (**PET**) if the **HCT** is not improving and baby is still symptomatic.",
+       "style": "num",
+       "num": "3."
+      },
+      {
+       "text": "Use Platelet as a substitute to Normal Saline in babies with a platelets <50,000 per µl.",
+       "style": "num",
+       "num": "4."
+      },
+      {
+       "text": "Monitor **HCT** 6-12 hours thereafter in babies where **PET** is not performed.",
+       "style": "num",
+       "num": "5."
+      },
+      {
+       "text": "Monitor **HCT** after 4 hours of Conclusion of **PET.** The target is 50-55%.",
+       "style": "num",
+       "num": "6."
+      }
+     ]
+    }
+   ],
+   "id": "6.8-20"
+  },
+  {
+   "type": "h4",
+   "page": 373,
+   "text": "C Venous HCT ≥ 70% - < 75%, “Asymptomatic Baby”:",
+   "id": "6.8-21"
+  },
+  {
+   "type": "ul",
+   "page": 373,
+   "items": [
+    {
+     "text": "Manage in post-natal ward. A transitional care setting is ideal.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure adequate hydration. Consider top up with formula feeds in breastfed babies",
+     "style": "disc"
+    },
+    {
+     "text": "Admit babies who are not feeding adequately for **IV** hydration.",
+     "style": "disc"
+    },
+    {
+     "text": "Check weight, urea and electrolyte panel, prefeed blood glucose monitoring until two consecutive normal values, and monitor Bilirubin.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat **HCT** every 6-8 hours until below 70%.",
+     "style": "disc"
+    },
+    {
+     "text": "Proceed to **PET** if HCT rises to ≥ 75%.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not discharge babies until the **HCT** decreases to below 70%.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-22"
+  },
+  {
+   "type": "h4",
+   "page": 373,
+   "text": "D Venous HCT > 65% but - < 70%, (Symptomatic and Asymptomatic Babies):",
+   "id": "6.8-23"
+  },
+  {
+   "type": "ul",
+   "page": 373,
+   "items": [
+    {
+     "text": "The main management strategy for Polycythaemia in this group is adequate hydration. This apply to symptomatic and asymptomatic babies. Neurological symptoms including seizures are unlikely to be caused by polycythemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Asymptomatic babies may be managed in a post-natal ward. Check the base line urea and electrolytes. Review the baby daily and repeat **HCT** prior to baby’s discharge or after 12 hours, whichever comes first. Ensure adequate oral hydration. Breast feeding mother should be asked to feed every 2 hours. Top up with formula feeds if appropriate. Monitor pre-feed Blood Glucose as per hypoglycaemia guidelines. Keep an eye on serum Bilirubin and weight. Observe adequate urine output.",
+     "style": "disc"
+    },
+    {
+     "text": "Admit symptomatic babies to **NICU** and start **IV** fluids. Check the urea, electrolytes, Bilirubin and blood glucose. Further tests may be required as per the presenting symptoms. Follow **HCT** every 6-8 hours in symptomatic babies until resolution of their symptoms.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-24"
+  },
+  {
+   "type": "h4",
+   "page": 374,
+   "text": "References",
+   "id": "6.8-25"
+  },
+  {
+   "type": "ul",
+   "page": 374,
+   "items": [
+    {
+     "text": "**[**Best Evidence] Dempsey Em, Barrington K. Short- And Long-Term Outcomes Following Partial Exchange Transfusion In The Polycythaemic Newborn: A Systematic Review. Arch Dis Child Fetal Neonatal Ed. Jan 2006;91(1):F2-6.6.",
+     "style": "disc"
+    },
+    {
+     "text": "Schimmel Ms, Bromiker R, Soll Rf. Neonatal Polycythemia: Is Partial Exchange Transfusion Justified? Clin Perinatol. Sep 2004;31(3):545-53, Ix-X.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.8-26"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,1123 @@
+{
+ "id": "10.2",
+ "title": "10.2 Retinopathy of prematurity (ROP) screening",
+ "pages": [
+  556,
+  566
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 556,
+   "text": "10.2 Retinopathy of prematurity (ROP) screening",
+   "id": "10.2-1"
+  },
+  {
+   "type": "h3",
+   "page": 556,
+   "text": "10.2.1 What is ROP?",
+   "id": "10.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 556,
+   "items": [
+    {
+     "text": "Retinopathy of prematurity (ROP) is an irreversible but preventable leading cause of childhood and lifelong visual disability.",
+     "style": "disc"
+    },
+    {
+     "text": "Retinopathy of prematurity (ROP), first known as \"retrolental fibroplasia,\" is a major blinding disease among children in the United States (US).",
+     "style": "disc"
+    },
+    {
+     "text": "Thus far, 3 \"epidemics\" of ROP-induced blindness have been reported. **The first epidemic** was seen in the 1940s and 1950s in developed countries, most commonly associated with unregulated supplementary oxygen.",
+     "style": "disc"
+    },
+    {
+     "text": "After regulating and monitoring at birth of high oxygen (ROP virtually disappeared) the survival rates of preterm infants at ever-earlier gestational age, to eventually also lower birth weights with re-emergence of ROP as a major problem is chronicled in **the second epidemic** that started in industrialised countries from 1970s.",
+     "style": "disc"
+    },
+    {
+     "text": "Finally in the mid-1990s, **the third epidemic** began in low- and middle-income nations (first in Eastern Europe and Latin America, expanding to East and South Asia and finally to sub-Saharan Africa) due to both high rates of preterm delivery and varied levels of newborn care in these countries. Some countries or regions within countries lack the equipment and resources to optimise their care, and typically ROP is detected in larger and older newborns exposed to unregulated oxygen (similar to what had occurred in the US decades earlier).",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 556,
+   "text": "10.2.2 Etiology:",
+   "id": "10.2-4"
+  },
+  {
+   "type": "ul",
+   "page": 556,
+   "items": [
+    {
+     "text": "In utero, the fetus is in a hypoxic state. When infants are born prematurely, the relative oxygen level is sometimes increased even when oxygenation is at ambient levels (1). High supplemental oxygen can be damaging to capillaries.",
+     "style": "disc"
+    },
+    {
+     "text": "The cause of ROP is premature birth and additional factors that cause a mismatch between normal retinal vascularization and the oxygen need of the developing retina. There is also consideration of maternal factors affecting nutrition and inflammation/infection.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-5"
+  },
+  {
+   "type": "h3",
+   "page": 557,
+   "text": "10.2.3 ROP pathophysiology.",
+   "id": "10.2-6"
+  },
+  {
+   "type": "ul",
+   "page": 557,
+   "items": [
+    {
+     "text": "ROP is a dynamic pathology, does not presented at birth, but after 2-3 weeks, for this the parents should be worn about the risk of developing ROP in their preterm baby. So, the early retinal examination should be in",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-7"
+  },
+  {
+   "type": "chart",
+   "page": 557,
+   "chart": "fig-557-1",
+   "id": "10.2-8"
+  },
+  {
+   "type": "ul",
+   "page": 557,
+   "items": [
+    {
+     "text": "NICU or immediately after discharge, then repeat the fundus examination after 3-4 weeks searching for signs of progression or regression of the condition, furthermore, repeat the fundus examination regularly until declaration of regression and retina is fully vascularized or any further medical or surgical intervention is required.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-9"
+  },
+  {
+   "type": "h3",
+   "page": 558,
+   "text": "10.2.4 ROP visual loss control strategies:",
+   "id": "10.2-10"
+  },
+  {
+   "type": "p",
+   "page": 558,
+   "text": "It requires efficient collaboration within different specialities (Obstetrician, midwife, Neonatologist, ophthalmologist).",
+   "id": "10.2-11"
+  },
+  {
+   "type": "p",
+   "page": 558,
+   "text": "Immediate postnatal management plays a crucial role in mitigating modifiable risk factors associated with neonatal health. During the critical ‘golden hour’ after birth, several interventions are recommended. These include:",
+   "id": "10.2-12"
+  },
+  {
+   "type": "ul",
+   "page": 558,
+   "items": [
+    {
+     "text": "delayed umbilical cord clamping (ideally after 60 to 90 seconds),",
+     "style": "disc"
+    },
+    {
+     "text": "measures to prevent heat and water loss (such as occlusive wrapping or placing the newborn in a plastic bag),",
+     "style": "disc"
+    },
+    {
+     "text": "gentle resuscitation techniques,",
+     "style": "disc"
+    },
+    {
+     "text": "Early provision of breast milk, and promoting kangaroo care.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-13"
+  },
+  {
+   "type": "p",
+   "page": 558,
+   "text": "Implementing these strategies promptly and consistently while the infant is in the neonatal care unit can significantly impact outcomes.",
+   "id": "10.2-14"
+  },
+  {
+   "type": "chart",
+   "page": 558,
+   "chart": "rop-prevention-levels",
+   "id": "10.2-15"
+  },
+  {
+   "type": "p",
+   "page": 558,
+   "text": "Figure 2; a flow Chart of ROP blindness prevention collaboration.",
+   "id": "10.2-16"
+  },
+  {
+   "type": "p",
+   "page": 559,
+   "text": "Primary Measure",
+   "id": "10.2-17"
+  },
+  {
+   "type": "ul",
+   "page": 559,
+   "items": [
+    {
+     "text": "Follow up of preterm deliveries.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Antenatal steroid for threatened preterm deliveries.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "In-situe transfer for an equipped facility with NICU for threatened preterm deliveries.",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "10.2-18"
+  },
+  {
+   "type": "p",
+   "page": 559,
+   "text": "In delivery room:",
+   "id": "10.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 559,
+   "items": [
+    {
+     "text": "Gentle resusetation using CPAP.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "Avoid 100% unmonitored O2 supplement-use oximeters.",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "**In NICU:** (record GA, BW, clinical status)",
+     "style": "num",
+     "num": "6."
+    },
+    {
+     "text": "Avoid aggressive NICU management of preterm infants with unmonitored O2 supplement",
+     "style": "num",
+     "num": "7."
+    },
+    {
+     "text": "Use oximeters and set saturation target and alarm.",
+     "style": "num",
+     "num": "8."
+    },
+    {
+     "text": "Prevent sepsis-good hygiene, aseptic techniques.",
+     "style": "num",
+     "num": "9."
+    },
+    {
+     "text": "Promote breast feeding.",
+     "style": "num",
+     "num": "10."
+    },
+    {
+     "text": "Avoid blood transfusion (consult neonatologist).",
+     "style": "num",
+     "num": "11."
+    },
+    {
+     "text": "Refer infant for ophthalmic screening by 4 weeks postnatal age",
+     "style": "num",
+     "num": "12."
+    },
+    {
+     "text": "Ask Consultant at the hospital to initiate screening in NICU.",
+     "style": "num",
+     "num": "13."
+    }
+   ],
+   "id": "10.2-20"
+  },
+  {
+   "type": "p",
+   "page": 559,
+   "text": "Secondary Measures:",
+   "id": "10.2-21"
+  },
+  {
+   "type": "ul",
+   "page": 559,
+   "items": [
+    {
+     "text": "1st or 2nd indirect ophthalmoscopy at 4 weeks postnatal age.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Repeat 1 or 2 weeks depending on retinal vascularization.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "early detection, classification, and timely management of sight",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "10.2-22"
+  },
+  {
+   "type": "h4",
+   "page": 559,
+   "text": "Threatening-ROP.",
+   "id": "10.2-23"
+  },
+  {
+   "type": "ul",
+   "page": 559,
+   "items": [
+    {
+     "text": "If Type 1 ROP or plus disease suspected, refer to tertiary centers.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "Coordinate prompt referral to tertiary hospitals.",
+     "style": "num",
+     "num": "5."
+    }
+   ],
+   "id": "10.2-24"
+  },
+  {
+   "type": "p",
+   "page": 559,
+   "text": "Tertiary measures:",
+   "id": "10.2-25"
+  },
+  {
+   "type": "ul",
+   "page": 559,
+   "items": [
+    {
+     "text": "Confirm the diagnosis.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Treatment protocol (laser photocoagulation, Intravitreal anti-VEGF, complex retinal surgery)",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Follow-up regularly until regreeion or advancement of the condition.",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "10.2-26"
+  },
+  {
+   "type": "h3",
+   "page": 560,
+   "text": "10.2.5 Eligibility for ROP Screening:",
+   "id": "10.2-27"
+  },
+  {
+   "type": "p",
+   "page": 560,
+   "text": "Doctors should take a look into a fundus of infants at risk. All infants admitted to NICU with 3 major risk factors plus any contributing risk factors are eligible for ROP screening in NICU (3) (4):",
+   "id": "10.2-28"
+  },
+  {
+   "type": "table",
+   "page": 560,
+   "header": [
+    [
+     "Major risk factors:"
+    ],
+    [
+     "Contributing risk factors:"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1. Pre-term pregnancy (GA) >34 weeks. 2. Low birth weight >2000 gram. 3. NICU admission and administration of unmonitored O2."
+     ],
+     [
+      "1. Pregnancy-induced hypertensive disease (PIH).",
+      "2. Induced pregnancy.",
+      "3. Multiple gestations.",
+      "4. Respiratory distress syndrome (RDS) and lack of antenatal corticosteroid.",
+      "5. Premature rupture of membranes (PROM).",
+      "6. Neonatal sepsis.",
+      "7. Anaemia and blood transfusion.",
+      "8. Poor weight gaining.",
+      "9. Neonatal hypoxia, hypothermia, and hypotension."
+     ]
+    ]
+   ],
+   "id": "10.2-29"
+  },
+  {
+   "type": "ul",
+   "page": 560,
+   "items": [
+    {
+     "text": "Hand in hand with neonatologists and paediatrician, to prevent blindness from ROP,",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Screenings of infants at risk with appropriate timing of fundus examination and follow up plan is essential to identify infants in need of treatment in order to prevent ROP visual disability problems, include: Blindness, retinal detachment, amblyopia, strabismus, refractive error (myopia), and cataract.",
+     "style": "num",
+     "num": "2."
+    }
+   ],
+   "id": "10.2-30"
+  },
+  {
+   "type": "p",
+   "page": 561,
+   "text": "Which infant to screen? (Early presentation) :",
+   "id": "10.2-31"
+  },
+  {
+   "type": "table",
+   "page": 561,
+   "header": [
+    [
+     "Gestational age data are available:"
+    ],
+    [
+     "Gestational age data are"
+    ]
+   ],
+   "rows": [
+    [
+     [],
+     [
+      "not available:"
+     ]
+    ],
+    [
+     [
+      "1. All infants born at 34 weeks or less gestational age. 2. All infants born more than 34 weeks gestational age with any contributing risk factors."
+     ],
+     [
+      "• All infants weigh 2000 grams or less at birth.",
+      "• Other infants depend on the prudence of the paediatricians or neonatologist."
+     ]
+    ]
+   ],
+   "id": "10.2-32"
+  },
+  {
+   "type": "p",
+   "page": 561,
+   "text": "A unified form should be found in all NICU, to facilitate the ophthalmologist call, and unify the criteria of ROP screening all over Sudan.",
+   "id": "10.2-33"
+  },
+  {
+   "type": "h3",
+   "page": 561,
+   "text": "10.2.6 Recording the results of a screening examination:",
+   "id": "10.2-34"
+  },
+  {
+   "type": "p",
+   "page": 561,
+   "text": "This step is important as it is protective for the ophthalmologist and judicates the decision",
+   "id": "10.2-35"
+  },
+  {
+   "type": "ul",
+   "page": 561,
+   "items": [
+    {
+     "text": "The first and second examination should be recorded with a detailed history from the parents (specially the mother), and the zone, stage, extent, and vascular abnormalities drawn in a standardized recording sheet:",
+     "style": "disc"
+    },
+    {
+     "text": "Name of the examiner.",
+     "style": "disc"
+    },
+    {
+     "text": "Date of the next examination or discharge from screening.",
+     "style": "disc"
+    },
+    {
+     "text": "If examination is postponed for any reason, record the decision made at consultant/senior level and ensure the screening is rescheduled within a week.",
+     "style": "disc"
+    },
+    {
+     "text": "Document any decision required and counsel the family (Parent) by the importance of the intervention whether Intravitreal injection or vitreoretinal surgery.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-36"
+  },
+  {
+   "type": "h4",
+   "page": 561,
+   "text": "Transfer / discharge check list:",
+   "id": "10.2-37"
+  },
+  {
+   "type": "ul",
+   "page": 561,
+   "items": [
+    {
+     "text": "If the infant is transferred or discharged before the first ROP examination, ensure the date of screening is included in the discharge/transfer letter.",
+     "style": "disc"
+    },
+    {
+     "text": "If the infant is transferred or discharged before the ROP screening is complete, the ROP status and arrangements for further examinations date must also be recorded in the discharge/ transfer letter.",
+     "style": "disc"
+    },
+    {
+     "text": "For infants discharged home, make an appointment for the next screening examination before the infant leaves’ hospital.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-38"
+  },
+  {
+   "type": "ul",
+   "page": 562,
+   "items": [
+    {
+     "text": "Ensure parents are aware of the importance of attending outpatient screening examinations.",
+     "style": "disc"
+    },
+    {
+     "text": "It is advisable to have an informed consent signed by parents/care-givers indicating the importance of fundus examination and the time window to perform it.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-39"
+  },
+  {
+   "type": "p",
+   "page": 562,
+   "text": "Informing parents about screening:",
+   "id": "10.2-40"
+  },
+  {
+   "type": "ul",
+   "page": 562,
+   "items": [
+    {
+     "text": "Develop parent leaflets in both Arabic and English",
+     "style": "disc"
+    },
+    {
+     "text": "Explain what is ROP?",
+     "style": "disc"
+    },
+    {
+     "text": "Emphasize the importance of regular eye examinations.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide contact information for appointments.",
+     "style": "disc"
+    },
+    {
+     "text": "Address common parental concerns.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-41"
+  },
+  {
+   "type": "h4",
+   "page": 562,
+   "text": "Data Collection and Reporting:",
+   "id": "10.2-42"
+  },
+  {
+   "type": "ul",
+   "page": 562,
+   "items": [
+    {
+     "text": "Establish a system for recording screening outcomes.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor ROP prevalence, treatment rates, and outcomes.",
+     "style": "disc"
+    },
+    {
+     "text": "Collaborate with national health authorities for data aggregation.",
+     "style": "disc"
+    },
+    {
+     "text": "Please see Annexure: ROP NICU Screening request sheet:",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-43"
+  },
+  {
+   "type": "chart",
+   "page": 563,
+   "chart": "fig-563-1",
+   "id": "10.2-44"
+  },
+  {
+   "type": "form",
+   "page": 564,
+   "form": "rop-request",
+   "id": "10.2-45"
+  },
+  {
+   "type": "formcont",
+   "page": 565,
+   "form": "rop-request",
+   "id": "10.2-46"
+  },
+  {
+   "type": "h3",
+   "page": 566,
+   "text": "References",
+   "id": "10.2-47"
+  },
+  {
+   "type": "ul",
+   "page": 566,
+   "items": [
+    {
+     "text": "rayan. rayan ophthalmology.",
+     "style": "disc"
+    },
+    {
+     "text": "UK screening of rop guidelines. 2025.",
+     "style": "disc"
+    },
+    {
+     "text": "Screening Examination of Premature Infants for Retinopathy of Prematurity. pediatrics, american acsdemy of. 2013.",
+     "style": "disc"
+    },
+    {
+     "text": "Tailoring Screening Guidelines for Retinopathy of Prematurity in Egypt: An Exploratory Multicentric study. Ihab Abdel Aziz1, Mohamed Fawzy Alsoda2, Tarek Mohamed Elmenofy1,Mohamed Medhat Sakhsoukh1, Noha Mohamed Abd el Azim1, Amr Mahmoud Ahmed 1,Sohaila Ali Abd El-Halim3, Sherine Salaheldin Hassan Baris3, Yousef Ahmed Fouad,Ayman Mohyieldin Elghonemy1, Heba Me. s.l. : clinical ophthalmology, dovepress, 2022.",
+     "style": "disc"
+    },
+    {
+     "text": "PROJECT OPERATIONAL GUIDELINES Prevention of Blindness from Retinopathy of Prematurity in Neonatal Care Units. IIPH, Hyderabad, india : s.n., 2013.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.2-48"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-557-1",
+   "section": "10.2",
+   "page": 557,
+   "kind": "figure",
+   "title": "Pathogenesis of ROP: Phase I and Phase II",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-557-1.webp",
+   "pdfText": [],
+   "text": [
+    "# a — Phase I",
+    "> **High Oxygen**",
+    "- damages existing retinal vessels → Compromised Physiologic Vascularity",
+    "- ↓ hypoxia-inducible factors → ↓ angiogenic factors (VEGF, erythropoietin) → Delay in Physiologic Retinal Vascular Development",
+    "# b — Phase II",
+    "- Fluctuating Oxygen → reactive oxygen species → ↑ HIF → ↑↑ VEGF/VEGFR2 signaling",
+    "- Hypoxic Avascular Retina (weaning from supplemental oxygen) → ↑↑ VEGF/VEGFR2 signaling",
+    "> **↑↑ VEGF/VEGFR2 signaling**",
+    "- → disorders developing endothelial cell divisions that allow vascular proliferation above retina → Vasoproliferation",
+    "- → ↑ STAT 3 → Vasoproliferation",
+    "> **Vasoproliferation** — Phase II"
+   ],
+   "region": {
+    "pdf_page": 581,
+    "box": [
+     87.0,
+     171.0,
+     537.5,
+     590.0
+    ]
+   }
+  },
+  {
+   "id": "rop-prevention-levels",
+   "section": "10.2",
+   "page": 558,
+   "kind": "figure",
+   "title": "Figure 2; a flow Chart of ROP blindness prevention collaboration.",
+   "group": "chart",
+   "image": "neonatal-guideline/book/rop-prevention-levels.webp",
+   "pdfText": [
+    "Primary level.",
+    "Prevent preterm",
+    "deliveries.",
+    "Stabilization and",
+    "referral.",
+    "**Secondary level**.",
+    "Initial ROP",
+    "screening",
+    "identify infants",
+    "need specialist",
+    "treatment",
+    "Tertiary level.",
+    "Provide",
+    "specialized ROP",
+    "diagnosis,",
+    "treatment, and",
+    "follow-up."
+   ],
+   "text": [
+    "# Primary level.",
+    "- Prevent preterm deliveries.",
+    "- Stabilization and referral.",
+    "> ⟶",
+    "# Secondary level .",
+    "- Initial ROP screening",
+    "- identify infants need specialist treatment",
+    "> ⟶",
+    "# Tertiary level.",
+    "- Provide specialized ROP diagnosis, treatment, and follow-up."
+   ],
+   "region": {
+    "pdf_page": 582,
+    "box": [
+     70,
+     370,
+     505,
+     653
+    ]
+   }
+  },
+  {
+   "id": "fig-563-1",
+   "section": "10.2",
+   "page": 563,
+   "kind": "figure",
+   "title": "Protocol for Retinopathy of Prematurity (ROP) Screening",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-563-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Protocol for Retinopathy of Prematurity (ROP) Screening",
+    "~ Screen early, to see the future clearly — preventing blindness from ROP in Sudan",
+    "# Who to Screen?",
+    "Any infant admitted to the Neonatal Intensive Care Unit (NICU), plus:",
+    "- Gestational Age (GA) ≤ 34 weeks",
+    "- GA > 34 weeks with contributing risk factors",
+    "- GA unknown and birth weight ≤ 2000 grams",
+    "- Other infants at paediatrician or neonatologist's discretion",
+    "# When to Screen First?",
+    "- Before discharge from NICU, OR",
+    "- Within 30 days of life",
+    "- Whichever comes sooner",
+    "# How to Screen?",
+    "- Binocular Indirect Ophthalmoscopy (BIO) using 20–30 diopter lens with scleral indenter — performed by trained ophthalmologist",
+    "- Wide-field fundus camera (RetCam) — performed by trained and competent personnel",
+    "- Screener should visit the NICU on the same day each week to guarantee continuity and efficacy of repeated examination",
+    "# Where to Screen?",
+    "- Infants not yet discharged from NICU — examined within the unit",
+    "- Discharged preterm infants — examined in the outpatient clinic",
+    "# Screening Decisions",
+    "- Retina fully vascularised with mature vessels → No further screening required",
+    "- Partial vascular maturity → Repeat screening within 1 or 2 weeks depending on findings",
+    "- Sight-threatening ROP identified → Urgent transfer and treatment required",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 587,
+    "box": [
+     72.0,
+     72.0,
+     523.0,
+     744.0
+    ]
+   }
+  }
+ ],
+ "forms": [
+  {
+   "id": "rop-request",
+   "section": "10.2",
+   "page": 564,
+   "pages": [
+    564,
+    565
+   ],
+   "kind": "fields",
+   "textLayer": true,
+   "title": "ROP NICU Screening request sheet:",
+   "tag": "Annexure:",
+   "sections": [
+    {
+     "fields": [
+      {
+       "id": "file",
+       "label": "File No:",
+       "type": "text"
+      },
+      {
+       "id": "infant",
+       "label": "Neonate/Infant of",
+       "type": "text"
+      },
+      {
+       "id": "sex",
+       "label": "Sex:",
+       "type": "text"
+      },
+      {
+       "id": "nationality",
+       "label": "Nationality",
+       "type": "text"
+      },
+      {
+       "id": "lmp",
+       "label": "LMP:",
+       "type": "date"
+      },
+      {
+       "id": "edd",
+       "label": "EDD:",
+       "type": "date"
+      },
+      {
+       "id": "dob",
+       "label": "DOB:",
+       "type": "date"
+      },
+      {
+       "id": "ga_w",
+       "label": "Gestational Age: weeks +",
+       "type": "number"
+      },
+      {
+       "id": "ga_d",
+       "label": "days.",
+       "type": "number"
+      },
+      {
+       "id": "severity",
+       "label": "Preterm severity:",
+       "type": "choice",
+       "options": [
+        "Mild",
+        "Moderate",
+        "Severe"
+       ]
+      },
+      {
+       "id": "bw",
+       "label": "Birth weight (grams):",
+       "type": "number"
+      },
+      {
+       "id": "cw",
+       "label": "Current weight at admission:",
+       "type": "number"
+      },
+      {
+       "id": "mode",
+       "label": "Mode of delivery:",
+       "type": "choice",
+       "options": [
+        "NVD",
+        "CS"
+       ]
+      },
+      {
+       "id": "cs_why",
+       "label": "If CS, Why?",
+       "type": "text"
+      },
+      {
+       "id": "adm_date",
+       "label": "NICU admission date:",
+       "type": "date"
+      },
+      {
+       "id": "adm_age",
+       "label": "Age at admission:",
+       "type": "text"
+      },
+      {
+       "id": "o2",
+       "label": "Oxygen administration:",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "o2_mode",
+       "label": "If Yes: Mode of intake:",
+       "type": "text"
+      },
+      {
+       "id": "mask_c",
+       "label": "Mask/nasal: Concentration:",
+       "type": "text"
+      },
+      {
+       "id": "mask_p",
+       "label": "Period:",
+       "type": "text"
+      },
+      {
+       "id": "cpap_c",
+       "label": "CPAP: Concentration:",
+       "type": "text"
+      },
+      {
+       "id": "cpap_p",
+       "label": "Period",
+       "type": "text"
+      },
+      {
+       "id": "vent_c",
+       "label": "Ventilation: Concentration:",
+       "type": "text"
+      },
+      {
+       "id": "vent_p",
+       "label": "Period:",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "title": "Causes of admission:",
+     "fields": [
+      {
+       "id": "infant_risks",
+       "label": "Neonatal/infant risks: tick",
+       "type": "check",
+       "options": [
+        "RDS",
+        "Neonatal sepsis",
+        "anaemia",
+        "Blood transfusion",
+        "IVH",
+        "Hypoxia/Hypothermia/Hypotension"
+       ]
+      },
+      {
+       "id": "maternal_risks",
+       "label": "Maternal risks: Tick",
+       "type": "check",
+       "options": [
+        "PIH",
+        "PROM",
+        "Induced pregnancy",
+        "Multiple gestation"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Comments",
+     "fields": [
+      {
+       "id": "comments",
+       "label": "",
+       "type": "long"
+      },
+      {
+       "id": "name",
+       "label": "Name:",
+       "type": "text"
+      },
+      {
+       "id": "signature",
+       "label": "Signature:",
+       "type": "text"
+      },
+      {
+       "id": "date",
+       "label": "Date:",
+       "type": "date"
+      }
+     ]
+    },
+    {
+     "title": "To be filled by the Examiner:",
+     "page": 565,
+     "fields": [
+      {
+       "id": "prev",
+       "label": "Previous Screening",
+       "type": "text"
+      },
+      {
+       "id": "prev_date",
+       "label": "Date:",
+       "type": "date"
+      },
+      {
+       "id": "prev_hosp",
+       "label": "Hospital:",
+       "type": "text"
+      },
+      {
+       "id": "prev_tx",
+       "label": "Previous treatment:",
+       "type": "text"
+      },
+      {
+       "id": "prev_tx_date",
+       "label": "Date:",
+       "type": "date"
+      },
+      {
+       "id": "prev_tx_type",
+       "label": "Type",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "eyes": [
+      "Right eye (OD) :",
+      "Left eye (OS) :"
+     ],
+     "fields": [
+      {
+       "id": "under",
+       "label": "**Examination under:**",
+       "type": "eyes",
+       "rows": [
+        "Sedation:",
+        "GA:",
+        "Pupil dilatation:"
+       ]
+      },
+      {
+       "id": "by",
+       "label": "**Examination by:**",
+       "type": "eyes",
+       "rows": [
+        "BIO:",
+        "Fundus Camera:",
+        "Mobile Camera:"
+       ]
+      },
+      {
+       "id": "till",
+       "label": "**Examination performed till** periphery:",
+       "type": "eyes",
+       "rows": [
+        "Scleral indentation used:"
+       ]
+      },
+      {
+       "id": "finding",
+       "label": "**Finding**",
+       "type": "eyes",
+       "rows": [
+        "No Change",
+        "Regression",
+        "Progression"
+       ]
+      },
+      {
+       "id": "next",
+       "label": "**Next Follow Up Date**",
+       "type": "eyes",
+       "rows": []
+      },
+      {
+       "id": "stage",
+       "label": "",
+       "type": "eyes",
+       "perEye": [
+        "Zone:",
+        "Stage:",
+        "A-ROP:",
+        "Threshold:",
+        "Pre plus:",
+        "Plus:",
+        "Zone I: Post. II due to temporal notch"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Comments:",
+     "fields": [
+      {
+       "id": "ex_comments",
+       "label": "",
+       "type": "long"
+      },
+      {
+       "id": "observation",
+       "label": "For observation:",
+       "type": "choice",
+       "options": [
+        "ST-ROP:",
+        "RW-ROP:",
+        "TR-ROP:"
+       ]
+      }
+     ]
+    }
+   ],
+   "footnote": "This sheet repeated as required for a frequent screening examination record",
+   "region": {
+    "pdf_page": 588,
+    "box": [
+     40,
+     60,
+     560,
+     760
+    ]
+   },
+   "pdfText": [
+    "Annexure:",
+    "ROP NICU Screening request sheet:",
+    "File No:",
+    "Neonate/Infant of . Sex: Nationality",
+    "LMP: EDD: DOB:",
+    "Gestational Age: weeks + days.",
+    "Preterm severity: (Mild – Moderate – Severe).",
+    "Birth weight (grams): Current weight at admission:",
+    "Mode of delivery: NVD / CS. If CS, Why? .",
+    "NICU admission date: Age at admission:",
+    "Oxygen administration: Yes / No. If Yes: Mode of intake:",
+    "Mask/nasal: Concentration: Period:",
+    "CPAP: Concentration: Period",
+    "Ventilation: Concentration: Period:",
+    "Causes of admission:",
+    "Neonatal/infant risks: tick Maternal risks: Tick",
+    "RDS PIH",
+    "Neonatal sepsis PROM",
+    "anaemia Induced pregnancy",
+    "Blood transfusion Multiple gestation",
+    "IVH",
+    "Hypoxia/Hypothermia/Hypotension",
+    "Comments",
+    "Name: Signature: Date:"
+   ]
+  }
+ ],
+ "signatures": []
+}

@@ -1,0 +1,518 @@
+{
+ "id": "10.1",
+ "title": "10.1 Neonatal Hearing Screening",
+ "pages": [
+  550,
+  555
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 550,
+   "text": "10.1 Neonatal Hearing Screening",
+   "id": "10.1-1"
+  },
+  {
+   "type": "h4",
+   "page": 550,
+   "text": "Key points:",
+   "id": "10.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 550,
+   "items": [
+    {
+     "text": "Introduction",
+     "style": "disc"
+    },
+    {
+     "text": "Early Hearing Detection and Intervention (EHDI) Design",
+     "style": "disc"
+    },
+    {
+     "text": "Terminology & Epidemiology",
+     "style": "disc"
+    },
+    {
+     "text": "Risk Factors for Neonatal Hearing Loss",
+     "style": "disc"
+    },
+    {
+     "text": "Surveillance for High-Risk Neonates",
+     "style": "disc"
+    },
+    {
+     "text": "Referral Criteria",
+     "style": "disc"
+    },
+    {
+     "text": "Audiologist Role",
+     "style": "disc"
+    },
+    {
+     "text": "Algorithm (Flowchart)",
+     "style": "disc"
+    },
+    {
+     "text": "Evidence Summary",
+     "style": "disc"
+    },
+    {
+     "text": "Further Reading",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 550,
+   "text": "10.1.1 Introduction",
+   "id": "10.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 550,
+   "items": [
+    {
+     "text": "Early detection of hearing loss (ideally by 1 month) and intervention (by 6 months) is critical for speech and cognitive development. Undetected, hearing loss negatively affects communication development, academic achievement, literacy, and social and emotional development. Targeted hearing loss is defined as congenital permanent bilateral, unilateral sensory, or permanent mixed hearing loss, and neural hearing loss (i.e. auditory neuropathy/desynchrony) in neonates admitted to the NICU.A two stage screening approach with Otoacoustic Emissions (OAE) and Automated Auditory Brainstem Response (AABR) is recommended.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonates with risk factors or failed screening must undergo diagnostic audiologic assessment and long-term follow-up.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-5"
+  },
+  {
+   "type": "h3",
+   "page": 550,
+   "text": "10.1.2 Early Hearing Detection and Intervention (EHDI) Design",
+   "id": "10.1-6"
+  },
+  {
+   "type": "p",
+   "page": 550,
+   "text": "The aim is to maximise linguistic competence and literacy development for children who are deaf or hard of hearing. Goal: “1-3-6” EHDI model",
+   "id": "10.1-7"
+  },
+  {
+   "type": "ul",
+   "page": 550,
+   "items": [
+    {
+     "text": "Screening: Completed by 1 month of age (in-hospital or community).",
+     "style": "disc"
+    },
+    {
+     "text": "Diagnosis: Confirmed by 3 months of age using diagnostic ABR.",
+     "style": "disc"
+    },
+    {
+     "text": "Intervention: Initiated by 6 months of age for confirmed cases.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-8"
+  },
+  {
+   "type": "h3",
+   "page": 551,
+   "text": "10.1.3 Components:",
+   "id": "10.1-9"
+  },
+  {
+   "type": "ul",
+   "page": 551,
+   "items": [
+    {
+     "text": "Universal newborn screening (OAE ± AABR)",
+     "style": "disc"
+    },
+    {
+     "text": "Ongoing surveillance for high-risk infants",
+     "style": "disc"
+    },
+    {
+     "text": "Centralized data tracking and reporting",
+     "style": "disc"
+    },
+    {
+     "text": "Multidisciplinary care (neonatology, audiology, ENT, speech therapy)",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-10"
+  },
+  {
+   "type": "h3",
+   "page": 551,
+   "text": "10.1.4 Terminology & Epidemiology",
+   "id": "10.1-11"
+  },
+  {
+   "type": "ul",
+   "page": 551,
+   "items": [
+    {
+     "text": "Permanent congenital hearing loss (PCHL): Bilateral or unilateral hearing threshold ≥ 35 dB HL in newborn period.",
+     "style": "disc"
+    },
+    {
+     "text": "Prevalence: 1–3 per 1,000 live births; increases up to 2–4% in NICU graduates.",
+     "style": "disc"
+    },
+    {
+     "text": "Transient conductive loss (e.g., vernix, effusion) is common and must be differentiated from sensorineural causes.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-12"
+  },
+  {
+   "type": "h3",
+   "page": 551,
+   "text": "10.1.5 Risk Factors for Neonatal Hearing Loss",
+   "id": "10.1-13"
+  },
+  {
+   "type": "p",
+   "page": 551,
+   "text": "(Adapted from JCIH 2019 guidelines)",
+   "id": "10.1-14"
+  },
+  {
+   "type": "ul",
+   "page": 551,
+   "items": [
+    {
+     "text": "NICU stay ≥ 5 days or ECMO use",
+     "style": "disc"
+    },
+    {
+     "text": "Ototoxic medications (aminoglycosides, loop diuretics)",
+     "style": "disc"
+    },
+    {
+     "text": "Hyperbilirubinemia requiring exchange transfusion",
+     "style": "disc"
+    },
+    {
+     "text": "In utero infections: CMV, rubella, toxoplasmosis, syphilis, herpes",
+     "style": "disc"
+    },
+    {
+     "text": "Craniofacial anomalies involving ear/pinna/temporal bone",
+     "style": "disc"
+    },
+    {
+     "text": "Syndromes associated with hearing loss (e.g., Waardenburg, Pendred)",
+     "style": "disc"
+    },
+    {
+     "text": "Family history of early childhood hearing loss",
+     "style": "disc"
+    },
+    {
+     "text": "Meningitis, severe birth asphyxia, low birth weight (<1500 g)",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-15"
+  },
+  {
+   "type": "h3",
+   "page": 551,
+   "text": "10.1.6 Surveillance for High-Risk Neonates",
+   "id": "10.1-16"
+  },
+  {
+   "type": "p",
+   "page": 551,
+   "text": "Even if initial screening is passed, high-risk infants require periodic audiologic monitoring. CONFIRMED HEARING LOSS Every infant with confirmed hearing loss should:",
+   "id": "10.1-17"
+  },
+  {
+   "type": "ul",
+   "page": 551,
+   "items": [
+    {
+     "text": "Be evaluated by an otolaryngologist who has knowledge of paediatric hearing loss.",
+     "style": "disc"
+    },
+    {
+     "text": "Have at least 1 examination to assess visual acuity by an ophthalmologist who is experienced in evaluating infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Be referred for radiologic imaging with computed tomography (CT) or magnetic resonance imaging (MRI) when needed.",
+     "style": "disc"
+    },
+    {
+     "text": "Be referred for genetics consultation.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-18"
+  },
+  {
+   "type": "ul",
+   "page": 552,
+   "items": [
+    {
+     "text": "Be provided early intervention services by professionals who have expertise in hearing loss, including educators of the deaf, speech-language pathologists, and audiologists.",
+     "style": "disc"
+    },
+    {
+     "text": "Be provided supportive family education, and counselling.",
+     "style": "disc"
+    },
+    {
+     "text": "Should be followed-up by their paediatricians or primary health care professionals.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-19"
+  },
+  {
+   "type": "h3",
+   "page": 552,
+   "text": "10.1.7 Follow-up schedule:",
+   "id": "10.1-20"
+  },
+  {
+   "type": "ul",
+   "page": 552,
+   "items": [
+    {
+     "text": "At 9 months, 18–24 months, and anytime there is parental or clinician concern.",
+     "style": "disc"
+    },
+    {
+     "text": "CMV-positive infants: diagnostic ABR by 3 months; repeat at 6–12 months.",
+     "style": "disc"
+    },
+    {
+     "text": "Documentation: Track in EHDI registry with reminders for re-screening.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-21"
+  },
+  {
+   "type": "h3",
+   "page": 552,
+   "text": "10.1.8 Referral Criteria",
+   "id": "10.1-22"
+  },
+  {
+   "type": "p",
+   "page": 552,
+   "text": "Screening Outcome (next steps)",
+   "id": "10.1-23"
+  },
+  {
+   "type": "ul",
+   "page": 552,
+   "items": [
+    {
+     "text": "Pass in both ears ¬> Routine care; re-screen only if risk factors develop",
+     "style": "disc"
+    },
+    {
+     "text": "Fail in one/both ears on OAE ¬> Repeat OAE before discharge or within 2 weeks",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat OAE fail ¬> Perform AABR",
+     "style": "disc"
+    },
+    {
+     "text": "Fail AABR ¬> Refer to audiologist for diagnostic ABR",
+     "style": "disc"
+    },
+    {
+     "text": "Confirmed loss ¬> ENT + Early intervention (speech/hearing aid/cochlear implant)",
+     "style": "disc"
+    },
+    {
+     "text": "High-risk infant (even if passed) ¬> Scheduled audiology follow-up within 6–12 months",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-24"
+  },
+  {
+   "type": "h3",
+   "page": 552,
+   "text": "10.1.9 Audiologist Role",
+   "id": "10.1-25"
+  },
+  {
+   "type": "ul",
+   "page": 552,
+   "items": [
+    {
+     "text": "Assess for child and family history.",
+     "style": "disc"
+    },
+    {
+     "text": "Supervise screening program quality assurance.",
+     "style": "disc"
+    },
+    {
+     "text": "Conduct diagnostic ABR, tympanometry, and behavioral audiometry as age-appropriate.",
+     "style": "disc"
+    },
+    {
+     "text": "Counsel parents on results and implications.",
+     "style": "disc"
+    },
+    {
+     "text": "Coordinate with ENT and EHDI program for rehabilitation and monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure calibration and validation of screening devices.",
+     "style": "disc"
+    },
+    {
+     "text": "Hearing loss.",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-26"
+  },
+  {
+   "type": "h3",
+   "page": 553,
+   "text": "10.1.10 Algorithm (Flowchart)",
+   "id": "10.1-27"
+  },
+  {
+   "type": "p",
+   "page": 553,
+   "text": "Screening Algorithm START │ ├─► Universal Newborn Hearing Screening (OAE) │ │ │ ├─► PASS (both ears) → Routine care │ │ │ └─► REFER (fail in one/both ears) │ ↓ │ Repeat OAE within 2 weeks │ │ │ ├─► PASS → Routine care │ └─► FAIL → Automated ABR │ │ │ ├─► PASS → Routine care │ └─► FAIL → Diagnostic ABR by Audiologist │ │ │ ├─► Confirmed HL → ENT + Early Intervention (<6 months) │ └─► No HL → Reassure + monitor if risk factors present │ └─► High-Risk Infants (NICU, CMV, etc.) → Diagnostic ABR by 3 months + periodic surveillance",
+   "id": "10.1-28"
+  },
+  {
+   "type": "chart",
+   "page": 554,
+   "chart": "fig-554-1",
+   "id": "10.1-29"
+  },
+  {
+   "type": "h4",
+   "page": 555,
+   "text": "Evidence Summary",
+   "id": "10.1-30"
+  },
+  {
+   "type": "ul",
+   "page": 555,
+   "items": [
+    {
+     "text": "Universal screening reduces age of detection/intervention A (High)",
+     "style": "disc"
+    },
+    {
+     "text": "Kennedy CR et al., Lancet 2006; JCIH Position Statement 2019",
+     "style": "disc"
+    },
+    {
+     "text": "OAE + AABR two-stage approach improves specificity A (High) Norton SJ et al., Ear Hear 2000",
+     "style": "disc"
+    },
+    {
+     "text": "Early amplification (<6 months) improves language outcomes A (High)Yoshinaga-Itano C, Pediatrics 1998",
+     "style": "disc"
+    },
+    {
+     "text": "CMV screening and early antiviral therapy impact outcomes B (Moderate)",
+     "style": "disc"
+    },
+    {
+     "text": "Fowler KB et al., J Pediatr 2017",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-31"
+  },
+  {
+   "type": "p",
+   "page": 555,
+   "text": "Further Reading",
+   "id": "10.1-32"
+  },
+  {
+   "type": "ul",
+   "page": 555,
+   "items": [
+    {
+     "text": "Joint Committee on Infant Hearing (JCIH). Year 2019 Position Statement: Principles and Guideline",
+     "style": "disc"
+    },
+    {
+     "text": "s for Early Hearing Detection and Intervention Programs. J Early Hear Detect Interv. 2019.",
+     "style": "disc"
+    },
+    {
+     "text": "Kennedy CR et al. Lancet 2006; 368:278–288.",
+     "style": "disc"
+    },
+    {
+     "text": "American Academy of Pediatrics (AAP) EHDI Guidelines. 2023 update.",
+     "style": "disc"
+    },
+    {
+     "text": "WHO. Newborn and Infant Hearing Screening: Current Issues and Guiding Principles. Geneva, 2010",
+     "style": "disc"
+    },
+    {
+     "text": "Yoshinaga-Itano C. Pediatrics 1998; 102:1161–1171",
+     "style": "disc"
+    }
+   ],
+   "id": "10.1-33"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-554-1",
+   "section": "10.1",
+   "page": 554,
+   "kind": "figure",
+   "title": "Universal Newborn Hearing Screening Algorithm",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-554-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Universal Newborn Hearing Screening Algorithm",
+    "> **Universal Newborn Hearing Screening — Otoacoustic Emissions (OAE)** — Pass — both ears → **Routine Care**",
+    "> Refer — fail in one or both ears → **Repeat OAE Within 2 Weeks** — Pass → **Routine Care**",
+    "> Fail → **Automated Auditory Brainstem Response (ABR)** — Pass → **Routine Care**",
+    "> Fail → **Diagnostic ABR — Performed by Audiologist**",
+    "- Confirmed hearing loss → **ENT Referral and Early Intervention —** before 6 months of age",
+    "- No hearing loss → **Reassure and monitor** — ongoing surveillance if risk factors present",
+    "# High-Risk Infant Pathway — NICU Graduates, Cytomegalovirus (CMV), and Other Risk Factors",
+    "- Proceed directly to Diagnostic ABR by 3 months of age",
+    "- Continue periodic audiological surveillance regardless of initial result",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 578,
+    "box": [
+     72.0,
+     92.7,
+     522.8,
+     765.1
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

@@ -177,6 +177,10 @@ export function BlockView({ block: b, charts = [], forms = [], signatures = [] }
             const form = forms.find((f) => f.id === b.form);
             return <div id={id} className="py-3">{form ? <FormView form={form} compact /> : null}</div>;
         }
+        case 'formcont': {
+            const form = forms.find((f) => f.id === b.form);
+            return <p id={id} className="py-1 font-sans text-xs italic text-slate-500">{form ? `${form.title} (continued on this page; shown in full above)` : null}</p>;
+        }
         case 'signatures': {
             const sig = signatures.find((x) => x.id === b.signatures);
             return <div id={id} className="py-3">{sig ? <Signatures sig={sig} /> : null}</div>;

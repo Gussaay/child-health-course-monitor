@@ -1,0 +1,164 @@
+{
+ "id": "6.5",
+ "title": "6.5 Cryoprecipitate transfusion",
+ "pages": [
+  352,
+  354
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 352,
+   "text": "6.5 Cryoprecipitate transfusion",
+   "id": "6.5-1"
+  },
+  {
+   "type": "h4",
+   "page": 352,
+   "text": "Key Points",
+   "id": "6.5-2"
+  },
+  {
+   "type": "ul",
+   "page": 352,
+   "items": [
+    {
+     "text": "Cryoprecipitate is highly enriched in coagulation factors I (Fibrinogen), **VIII**, and **XIII**; von Willebrand factor (**vWF**); and Fibronectin.",
+     "style": "disc"
+    },
+    {
+     "text": "Cryoprecipitate transfusions are not indicated for inherited coagulopathies such as Haemophilia A, deficiency of factor **XIII**, hypofibrinogenemia, and **vWD**, unless specific factor replacement products are not available.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider Cryoprecipitate in the presence of bleeding and fibrinogen levels less than 1 gm/L, (<100 mg/dL). This typically occurs in cases with acquired Fibrinogen deficiency due to **DIC**, severe liver failure, and consumptive coagulopathy.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.5-3"
+  },
+  {
+   "type": "h3",
+   "page": 352,
+   "text": "6.5.1 Indications for Cryoprecipitate Transfusion:",
+   "id": "6.5-4"
+  },
+  {
+   "type": "ul",
+   "page": 352,
+   "items": [
+    {
+     "text": "Acquired severe Hypofibrinogenemia (≤ 0·5 gram per l), in **DIC** secondary to Sepsis, **NEC,** Perinatal Asphyxia or Purpura Fulminans. Give Cryoprecipitate as well as **FFP**.",
+     "style": "disc"
+    },
+    {
+     "text": "Acquired Hypofibrinogenemia in **DIC** secondary to major Haemorrhage if the Fibrinogen level is ≤ 1 gram per litre. Give The Cryoprecipitate as well as **FFP.**",
+     "style": "disc"
+    },
+    {
+     "text": "Acquired Hypofibrinogenemia not responding to **FFP** in **DIC** if the Fibrinogen level post **FFP** transfusion remains less than 1.5 gram per litre.",
+     "style": "disc"
+    },
+    {
+     "text": "Congenital Hypofibrinogenemia when Fibrinogen Concentrate is unavailable. Note that **FFP** is not required.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.5-5"
+  },
+  {
+   "type": "h3",
+   "page": 352,
+   "text": "6.5.2 Practical Points:",
+   "id": "6.5-6"
+  },
+  {
+   "type": "ul",
+   "page": 352,
+   "items": [
+    {
+     "text": "Give Cryoprecipitate as the initial treatment prior to **FFP** when the Fibrinogen is very low (≤ 0·5 gram per litre) or dropping rapidly, or if there is major haemorrhage.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not use Cryoprecipitate for Congenital Hypofibrinogenemia unless Fibrinogen Concentrates are unavailable.",
+     "style": "disc"
+    },
+    {
+     "text": "Use **FFP** as the first line therapy to manage mild Hypofibrinogenemia (Fibrinogen level > 0.5 gram per Litre) in **DIC** with bleeding as it contains all the Coagulation Factors and Fibrinogen. Give Cryoprecipitate if the Fibrinogen < 1 gram per litre following **FFP.**",
+     "style": "disc"
+    },
+    {
+     "text": "Prophylactic Cryoprecipitate should not be routinely administered to non-bleeding babies with decreased Fibrinogen including prior to surgery. It may be considered for Fibrinogen <1 gram per Litre for surgery with risk of significant bleeding or to critical sites.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.5-7"
+  },
+  {
+   "type": "ul",
+   "page": 353,
+   "items": [
+    {
+     "text": "**Dose:** 5–10 ml per kg. Use the higher volumes in bleeding babies.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.5-8"
+  },
+  {
+   "type": "h3",
+   "page": 353,
+   "text": "6.5.3 Administration:",
+   "id": "6.5-9"
+  },
+  {
+   "type": "ul",
+   "page": 353,
+   "items": [
+    {
+     "text": "The cryoprecipitate should be used immediately, ideally within 4 hours of its being thawed and received from the blood bank and should never be refrozen.",
+     "style": "dash"
+    },
+    {
+     "text": "Transfuse over 20-30 minutes. Use the higher volumes in bleeding babies.",
+     "style": "dash"
+    },
+    {
+     "text": "Cryoprecipitate transfusion carries the same risks of blood transfusion. These include hut not limited to infections, transfusion-associated circulatory overload, transfusion-related acute lung injury, and other transfusion reactions, anaphylactic shock, and intravascular haemolysis.",
+     "style": "dash"
+    },
+    {
+     "text": "Repeat Fibrinogen, and clotting profile within 2-4 hours of completion of transfusion",
+     "style": "dash"
+    }
+   ],
+   "id": "6.5-10"
+  },
+  {
+   "type": "h4",
+   "page": 354,
+   "text": "References:",
+   "id": "6.5-11"
+  },
+  {
+   "type": "ul",
+   "page": 354,
+   "items": [
+    {
+     "text": "Tyagi M, Guaragni B, Dendi A, Tekleab AM, Motta M, Maheshwari A. Use of Cryoprecipitate in Newborn Infants. Newborn (Clarksville). 2023 Jan-Mar;2(1):11-18. doi: 10.5005/jp-journals-11002-0045. Epub 2023 Apr 6. PMID: 37206579; PMCID: PMC10193588.",
+     "style": "disc"
+    },
+    {
+     "text": "Gilmore LE, Chou ST, Ghavam S, Thom CS. Consensus transfusion guidelines for a large neonatal intensive care network. Transfusion. 2024; 64(8): 1562–1569. https://doi.org/10.1111/trf.17914",
+     "style": "disc"
+    }
+   ],
+   "id": "6.5-12"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,343 @@
+{
+ "id": "11.10",
+ "title": "11.10 Bronchopulmonary (Lung) Sequestration",
+ "pages": [
+  608,
+  611
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 608,
+   "text": "11.10 Bronchopulmonary (Lung) Sequestration",
+   "id": "11.10-1"
+  },
+  {
+   "type": "h4",
+   "page": 608,
+   "text": "Synopsis & Key Points",
+   "id": "11.10-2"
+  },
+  {
+   "type": "ul",
+   "page": 608,
+   "items": [
+    {
+     "text": "Bronchopulmonary sequestration (BPS) is non-functioning lung tissue supplied by an anomalous systemic artery and lacking a bronchial connection.",
+     "style": "disc"
+    },
+    {
+     "text": "Prenatal detection is common with modern ultrasound; postnatal cases present with recurrent chest infection or respiratory distress.",
+     "style": "disc"
+    },
+    {
+     "text": "Computed tomography (CT) is effective for demonstrating parenchymal abnormalities; angiography can confirm the aberrant vascular supply.",
+     "style": "disc"
+    },
+    {
+     "text": "Early surgical resection is recommended to prevent infection and complications.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-3"
+  },
+  {
+   "type": "h3",
+   "page": 608,
+   "text": "11.10.1 Definition & Epidemiology",
+   "id": "11.10-4"
+  },
+  {
+   "type": "ul",
+   "page": 608,
+   "items": [
+    {
+     "text": "**Definition:** BPS is a congenital malformation of lung tissue without bronchial communication with the normal bronchial tree and supplied by a systemic artery. Left lung more commonly affected.",
+     "style": "disc"
+    },
+    {
+     "text": "**Incidence:** 0.15–1.8% live births.",
+     "style": "disc"
+    },
+    {
+     "text": "**types**:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Extra-lobar sequestration (~25%): separate pleural covering, usually detected prenatally, often asymptomatic.",
+       "style": "circle"
+      },
+      {
+       "text": "Intra-lobar sequestration (~75%): within normal lung lobe, presents later with infection.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Associated anomalies** include congenital diaphragmatic hernia (around 16%) and cardiac anomalies such as truncus arteriosus or total anomalous pulmonary venous drainage.",
+     "style": "disc"
+    },
+    {
+     "text": "Risk Factors / Aetiology",
+     "style": "disc"
+    },
+    {
+     "text": "Developmental anomaly of accessory lung bud caudal to normal lung buds, arising between weeks 4 and 8 of gestation, disrupting normal connections of airway, parenchyma, arterial supply, and venous drainage.",
+     "style": "disc"
+    },
+    {
+     "text": "Possible genetic predisposition. Association with congenital diaphragmatic hernia and other anomalies like congenital cystic adenomatoid malformation or bronchogenic cyst.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-5"
+  },
+  {
+   "type": "h3",
+   "page": 608,
+   "text": "11.10.2 Clinical Presentation",
+   "id": "11.10-6"
+  },
+  {
+   "type": "ul",
+   "page": 608,
+   "items": [
+    {
+     "text": "Prenatal:",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-7"
+  },
+  {
+   "type": "ul",
+   "page": 609,
+   "items": [
+    {
+     "text": "Thoracic echogenic mass on routine anomaly scan.",
+     "style": "circle"
+    },
+    {
+     "text": "Systemic feeding vessel on Doppler ultrasound.",
+     "style": "circle"
+    },
+    {
+     "text": "Postnatal:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Respiratory distress in neonates.",
+       "style": "circle"
+      },
+      {
+       "text": "Recurrent pneumonia/infections.",
+       "style": "circle"
+      },
+      {
+       "text": "Rare: cyanosis, hemoptysis, or mass effect symptoms (large lesions).",
+       "style": "circle"
+      },
+      {
+       "text": "Some asymptomatic (detected incidentally).",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "11.10-8"
+  },
+  {
+   "type": "h3",
+   "page": 609,
+   "text": "11.10.3 Diagnosis & Workup",
+   "id": "11.10-9"
+  },
+  {
+   "type": "h4",
+   "page": 609,
+   "text": "Initial Imaging",
+   "id": "11.10-10"
+  },
+  {
+   "type": "ul",
+   "page": 609,
+   "items": [
+    {
+     "text": "**Chest X-ray:** For initial assessment, but not specific. may show homogeneous mass, hyperlucent area (for intralobar type), or air-fluid level (if infected).",
+     "style": "disc"
+    },
+    {
+     "text": "**Ultrasound (prenatal/postnatal):** Preferred for prenatal detection. Confirmatory Imaging. Can identify echogenic thoracic mass with systemic arterial supply (via Doppler).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-11"
+  },
+  {
+   "type": "h4",
+   "page": 609,
+   "text": "Confirmatory Imaging",
+   "id": "11.10-12"
+  },
+  {
+   "type": "ul",
+   "page": 609,
+   "items": [
+    {
+     "text": "**CT Angiography (CTA):** Gold standard; defines location, extent, arterial supply (from aorta), and venous drainage. Differentiates intra lobar vs extra lobar.",
+     "style": "disc"
+    },
+    {
+     "text": "**MRI/MR Angiography:** Alternative without radiation; good for vascular mapping.",
+     "style": "disc"
+    },
+    {
+     "text": "**Echocardiography:** Indicated if associated cardiac anomalies are suspected.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-13"
+  },
+  {
+   "type": "h4",
+   "page": 609,
+   "text": "Definitive Diagnosis",
+   "id": "11.10-14"
+  },
+  {
+   "type": "ul",
+   "page": 609,
+   "items": [
+    {
+     "text": "Confirmed by: Surgical exploration and histopathology, identifying: non-functioning lung tissue, Systemic arterial supply, No normal bronchial connection",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-15"
+  },
+  {
+   "type": "h3",
+   "page": 609,
+   "text": "11.10.4 Treatment Details",
+   "id": "11.10-16"
+  },
+  {
+   "type": "ul",
+   "page": 609,
+   "items": [
+    {
+     "text": "**Definitive management:** Surgical resection of sequestered lung tissue.",
+     "style": "disc"
+    },
+    {
+     "text": "**Timing:** Early resection recommended (prevents infection/hemorrhage).",
+     "style": "disc"
+    },
+    {
+     "text": "**Surgical approach:** Lobectomy or segmentectomy depending on intralobar vs extralobar. Minimally invasive (thoracoscopic) techniques increasingly used.",
+     "style": "disc"
+    },
+    {
+     "text": "**Supportive care:** Treat infections with antibiotics if symptomatic before surgery.",
+     "style": "disc"
+    },
+    {
+     "text": "**Prognosis:** Excellent after resection.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-17"
+  },
+  {
+   "type": "chart",
+   "page": 610,
+   "chart": "fig-610-1",
+   "id": "11.10-18"
+  },
+  {
+   "type": "h4",
+   "page": 611,
+   "text": "References & Further Reading",
+   "id": "11.10-19"
+  },
+  {
+   "type": "ul",
+   "page": 611,
+   "items": [
+    {
+     "text": "Corbett HJ, Humphrey GM. \"Pulmonary sequestration.\" Pediatr Respir Rev. 2004;5:59–68.",
+     "style": "disc"
+    },
+    {
+     "text": "Chakraborty RK, Modi P, Sharma S. Pulmonary Sequestration. In: StatPearls [Internet]: StatPearls Publishing; 2025 Jan-. Available from: https://www.ncbi.nlm.nih.gov/books/NBK532314/.",
+     "style": "disc"
+    },
+    {
+     "text": "Long Q, Zha Y, Yang Z. Evaluation of pulmonary sequestration with multidetector computed tomography angiography in a select cohort of patients: A retrospective study. Clinics (Sao Paulo). 2016;71(7):392-398. doi:10.6061/clinics/2016(07)07",
+     "style": "disc"
+    },
+    {
+     "text": "Dhanju G, Goubran A, Kirkpatrick I, Wiebe S, Fogel J. Antenatal diagnosis of bronchopulmonary sequestration: A case report and review of the literature. Radiol Case Rep. 2023 Nov 24;19(2):604-613.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.10-20"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-610-1",
+   "section": "11.10",
+   "page": 610,
+   "kind": "figure",
+   "title": "Management Algorithm: Bronchopulmonary (Lung) Sequestration",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-610-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management Algorithm",
+    "**Bronchopulmonary (Lung) Sequestration**",
+    "> ① **Clinical Suspicion**",
+    "- Respiratory distress",
+    "- Recurrent pulmonary infections",
+    "- Prenatal echogenic lung mass",
+    "> ② **Initial Imaging**",
+    "- Chest X-Ray (CXR)",
+    "- Ultrasound — identify echogenic mass and systemic feeding vessel",
+    "> ③ **Confirmatory Imaging**",
+    "- CT Angiography (CTA) — gold standard",
+    "- MRI (if indicated)",
+    "if indicated ⇨ **Optional Tests**",
+    "- Echocardiography (if cardiac anomalies suspected)",
+    "- Pulmonary scintigraphy",
+    "> ④ **Differential Diagnosis**",
+    "- Congenital Cystic Adenomatoid Malformation (CCAM)",
+    "- Bronchogenic cyst",
+    "- Pulmonary hypoplasia",
+    "> ⑤ **Definitive Diagnosis**",
+    "Surgical exploration and histopathological examination",
+    "> Type 1 ⇨ **Intralobar Sequestration**",
+    "- Surrounded by normal lung tissue",
+    "- No separate pleural covering",
+    "- Surgical lobectomy indicated",
+    "> Type 2 ⇨ **Extralobar Sequestration**",
+    "- Separate pleural covering",
+    "- May be associated with other anomalies",
+    "- Surgical excision indicated",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 634,
+    "box": [
+     72.0,
+     72.0,
+     523.2,
+     744.2
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

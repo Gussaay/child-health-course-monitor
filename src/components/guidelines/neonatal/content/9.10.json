@@ -1,0 +1,144 @@
+{
+ "id": "9.10",
+ "title": "9.10 Neonatal HIV infection",
+ "pages": [
+  522,
+  523
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 522,
+   "text": "9.10 Neonatal HIV infection",
+   "id": "9.10-1"
+  },
+  {
+   "type": "h4",
+   "page": 522,
+   "text": "Key points",
+   "id": "9.10-2"
+  },
+  {
+   "type": "ul",
+   "page": 522,
+   "items": [
+    {
+     "text": "Neonatal HIV infection, or mother-to-child transmission, occurs when an infant contracts HIV from an HIV-positive mother during pregnancy, childbirth or breastfeeding. Symptoms in infants can include failure to thrive, recurrent infections, swollen lymph nodes and developmental delays, though some children remain asymptomatic for years.",
+     "style": "disc"
+    },
+    {
+     "text": "Definitive diagnosis in infants is made through virologic testing (HIV RNA or DNA tests).",
+     "style": "disc"
+    },
+    {
+     "text": "In untreated children, the most commonly exhibited manifestations of HIV infection include but are not limited to recurrent bacteremia, increased opportunistic infections, frequent diarrhea, cardiomyopathy, hepatitis, generalized lymphadenopathy, splenomegaly, hepatomegaly, oral candidiasis and cancers.",
+     "style": "disc"
+    },
+    {
+     "text": "If access to viral tests is limited, it is recommended that the first viral testing should be conducted at 4-6 weeks following birth.",
+     "style": "disc"
+    },
+    {
+     "text": "ART (Antiretroviral Therapy) for mothers both before and during delivery and to mothers and infants after delivery are recommended to substantially reduce the risk of transmission. The mode of delivery is also important, with a planned Caesarian Section having a lower risk than vaginal delivery or emergency Caesarian Section.",
+     "style": "disc"
+    },
+    {
+     "text": "Management of neonatal HIV infection involves starting antiretroviral (ARV) prophylaxis as soon as possible after birth, ideally within six hours, with the regimen depending on the perinatal transmission risk. All HIV-exposed infants require ARV prophylaxis, which can be a single-drug or three-drug presumptive therapy. Additionally, infants should receive PCP (Pneumocystis pneumonia) prophylaxis beginning at six weeks of age and appropriate immunizations.",
+     "style": "disc"
+    },
+    {
+     "text": "The specific ARV regimen is based on risk factors for perinatal transmission. Infants at higher risk (e.g., those born to mothers with uncontrolled viral loads) receive a three-drug presumptive HIV therapy regimen for 4-6 weeks. Lower-Risk Infants: Infants with a lower chance of exposure may receive a shorter course of a single ARV, often zidovudine (ZDV), for six weeks.",
+     "style": "disc"
+    },
+    {
+     "text": "Antiretrovirals currently recommended by WHO for use in neonates are: Zidovudine, Lamivudine, lopinavir/ritonavir, Nevirapine and Raltegravir.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.10-3"
+  },
+  {
+   "type": "h3",
+   "page": 523,
+   "text": "9.10.1 Breastfeeding of for the newborn of HIV positive mother",
+   "id": "9.10-4"
+  },
+  {
+   "type": "ul",
+   "page": 523,
+   "items": [
+    {
+     "text": "HIV can be transmitted through breast feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "WHO balances the low risk of transmission through breast feeding from women who are on ART with the benefits of breast feeding against diarrhea, pneumonia and malnutrition.",
+     "style": "disc"
+    },
+    {
+     "text": "It also strongly recommends that breastfeeding infants receive prophylactic ART.",
+     "style": "disc"
+    },
+    {
+     "text": "Mothers with HIV should receive continued ART adherence and support throughout the breast feeding period.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.10-5"
+  },
+  {
+   "type": "h3",
+   "page": 523,
+   "text": "9.10.2 Post-natal testing for the newborn of HIV positive mother",
+   "id": "9.10-6"
+  },
+  {
+   "type": "ul",
+   "page": 523,
+   "items": [
+    {
+     "text": "Tests are performed around **14-21 days** of life, then at **1-2 months** and **4-6 months** of age.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.10-7"
+  },
+  {
+   "type": "h3",
+   "page": 523,
+   "text": "9.10.3 Prophylaxis treatment for the newborn of HIV positive mother",
+   "id": "9.10-8"
+  },
+  {
+   "type": "ul",
+   "page": 523,
+   "items": [
+    {
+     "text": "All newborns exposed to HIV should receive a postpartum ARV regimen as soon as possible, preferably within 6 to 12 hours of delivery.",
+     "style": "disc"
+    },
+    {
+     "text": "Zidovudine therapy should be started after a baseline CBC count is obtained.",
+     "style": "disc"
+    },
+    {
+     "text": "**Zidovudine should be continued until the infant is 6 weeks of age**, when it may be discontinued if all DNA HIV PCR results are negative.",
+     "style": "disc"
+    },
+    {
+     "text": "As early in life as possible, HIV-exposed infants and children should receive all vaccines under the EPI. WHO does not recommend BCG vaccination for children with symptomatic HIV infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Prophylaxis with trimethoprim /sulphamethoxazole is recommended for all infants until their HIV status is determined. Few antiretrovirals are available in formulations suitable for neonates.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.10-9"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

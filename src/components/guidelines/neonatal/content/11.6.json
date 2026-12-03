@@ -1,0 +1,580 @@
+{
+ "id": "11.6",
+ "title": "11.6 Neonatal Gastrointestinal Obstruction",
+ "pages": [
+  589,
+  594
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 589,
+   "text": "11.6 Neonatal Gastrointestinal Obstruction",
+   "id": "11.6-1"
+  },
+  {
+   "type": "h4",
+   "page": 589,
+   "text": "Synopsis & Key Points",
+   "id": "11.6-2"
+  },
+  {
+   "type": "ul",
+   "page": 589,
+   "items": [
+    {
+     "text": "Neonatal intestinal obstruction is a surgical emergency; early recognition prevents",
+     "style": "disc"
+    },
+    {
+     "text": "morbidity and mortality Common causes: duodenal atresia, malrotation with volvulus, Hirschsprung’s disease, meconium ileus.",
+     "style": "disc"
+    },
+    {
+     "text": "Key signs: bilious vomiting, abdominal distension, failure to pass meconium.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-3"
+  },
+  {
+   "type": "h3",
+   "page": 589,
+   "text": "11.6.1 Definition & Epidemiology",
+   "id": "11.6-4"
+  },
+  {
+   "type": "p",
+   "page": 589,
+   "text": "**Definition:** Any congenital or acquired blockage of the neonatal GI tract that impairs passage of intestinal contents.",
+   "id": "11.6-5"
+  },
+  {
+   "type": "h4",
+   "page": 589,
+   "text": "Epidemiology:",
+   "id": "11.6-6"
+  },
+  {
+   "type": "table",
+   "page": 589,
+   "header": [
+    [
+     "**Incidence**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Duodenal atresia 1 in 5,000–10,000; often with trisomy 21"
+     ]
+    ],
+    [
+     [
+      "Hirschsprung’s disease 1 in 5,000; M:F = 4:1"
+     ]
+    ],
+    [
+     [
+      "Meconium ileus 10–20% of CF patients"
+     ]
+    ]
+   ],
+   "id": "11.6-7"
+  },
+  {
+   "type": "h4",
+   "page": 589,
+   "text": "Risk Factors / Aetiology",
+   "id": "11.6-8"
+  },
+  {
+   "type": "ul",
+   "page": 589,
+   "items": [
+    {
+     "text": "Congenital anomalies – atresia, stenosis, malrotation, Hirschsprung’s disease.",
+     "style": "disc"
+    },
+    {
+     "text": "Meconium-related – meconium ileus, meconium plug syndrome.",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic associations – Down syndrome, cystic fibrosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Perinatal factors – prematurity, intrauterine infections.",
+     "style": "disc"
+    },
+    {
+     "text": "Acquired – necrotizing enterocolitis (NEC), adhesions (rare in neonates).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-9"
+  },
+  {
+   "type": "h3",
+   "page": 589,
+   "text": "11.6.2 Clinical Presentation",
+   "id": "11.6-10"
+  },
+  {
+   "type": "h4",
+   "page": 589,
+   "text": "Symptoms:",
+   "id": "11.6-11"
+  },
+  {
+   "type": "ul",
+   "page": 589,
+   "items": [
+    {
+     "text": "Bilious vomiting (classic red flag).",
+     "style": "disc"
+    },
+    {
+     "text": "Non-bilious vomiting (proximal obstruction, e.g., pyloric stenosis).",
+     "style": "disc"
+    },
+    {
+     "text": "Abdominal distension.",
+     "style": "disc"
+    },
+    {
+     "text": "Failure to pass meconium > 24–48h.",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding intolerance.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-12"
+  },
+  {
+   "type": "h4",
+   "page": 590,
+   "text": "Signs:",
+   "id": "11.6-13"
+  },
+  {
+   "type": "ul",
+   "page": 590,
+   "items": [
+    {
+     "text": "Visible peristalsis (proximal obstruction).",
+     "style": "disc"
+    },
+    {
+     "text": "Scaphoid abdomen (high obstruction).",
+     "style": "disc"
+    },
+    {
+     "text": "Distended abdomen with tenderness (distal obstruction/volvulus/NEC).",
+     "style": "disc"
+    },
+    {
+     "text": "Shock/sepsis signs if late presentation.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-14"
+  },
+  {
+   "type": "h3",
+   "page": 590,
+   "text": "11.6.3 Diagnosis & Workup",
+   "id": "11.6-15"
+  },
+  {
+   "type": "h4",
+   "page": 590,
+   "text": "Stepwise approach:",
+   "id": "11.6-16"
+  },
+  {
+   "type": "ul",
+   "page": 590,
+   "items": [
+    {
+     "text": "Initial labs: CBC, electrolytes, blood gas, lactate.",
+     "style": "disc"
+    },
+    {
+     "text": "Abdominal X-ray: Double bubble (duodenal atresia), Soap-bubble (meconium ileus), Air-fluid levels (distal obstruction).",
+     "style": "disc"
+    },
+    {
+     "text": "Contrast enema: diagnostic & sometimes therapeutic (meconium plug, Hirschsprung’s transition zone).",
+     "style": "disc"
+    },
+    {
+     "text": "Ultrasound: malrotation with volvulus (whirlpool sign).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-17"
+  },
+  {
+   "type": "h4",
+   "page": 590,
+   "text": "Workup Summary:",
+   "id": "11.6-18"
+  },
+  {
+   "type": "table",
+   "page": 590,
+   "header": [
+    [
+     "Test"
+    ],
+    [
+     "Rationale"
+    ],
+    [
+     "Notes"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "CBC"
+     ],
+     [
+      "Rule out infection"
+     ],
+     [
+      "Look for sepsis/NEC"
+     ]
+    ],
+    [
+     [
+      "Electrolytes, BG"
+     ],
+     [
+      "Vomiting → metabolic alkalosis"
+     ],
+     [
+      "Correct before surgery"
+     ]
+    ],
+    [
+     [
+      "AXR"
+     ],
+     [
+      "First-line imaging"
+     ],
+     [
+      "Classic patterns"
+     ]
+    ],
+    [
+     [
+      "Contrast enema"
+     ],
+     [
+      "Diagnostic/therapeutic"
+     ],
+     [
+      "Esp. meconium ileus"
+     ]
+    ],
+    [
+     [
+      "US Doppler"
+     ],
+     [
+      "Malrotation, volvulus"
+     ],
+     [
+      "Urgent if bilious vomiting"
+     ]
+    ],
+    [
+     [
+      "Rectal biopsy"
+     ],
+     [
+      "Hirschsprung’s confirmation"
+     ],
+     [
+      "Gold standard"
+     ]
+    ]
+   ],
+   "id": "11.6-19"
+  },
+  {
+   "type": "h3",
+   "page": 590,
+   "text": "11.6.4 Treatment Details",
+   "id": "11.6-20"
+  },
+  {
+   "type": "p",
+   "page": 590,
+   "text": "Initial stabilization (all cases):",
+   "id": "11.6-21"
+  },
+  {
+   "type": "ul",
+   "page": 590,
+   "items": [
+    {
+     "text": "NPO (nil per os).",
+     "style": "disc"
+    },
+    {
+     "text": "NG tube decompression.",
+     "style": "disc"
+    },
+    {
+     "text": "IV fluids (10% dextrose ± electrolytes).",
+     "style": "disc"
+    },
+    {
+     "text": "Correct acid–base, electrolyte abnormalities.",
+     "style": "disc"
+    },
+    {
+     "text": "Broad-spectrum IV antibiotics if peritonitis/NEC suspected.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-22"
+  },
+  {
+   "type": "h4",
+   "page": 591,
+   "text": "Medications:",
+   "id": "11.6-23"
+  },
+  {
+   "type": "table",
+   "page": 591,
+   "header": [
+    [
+     "Medication Neonatal Dose Route Frequency Notes"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Ampicillin 50 mg/kg/dose IV q8h Adjust in renal impairment"
+     ]
+    ],
+    [
+     [
+      "Gentamicin 4–5 mg/kg/dose IV q24–48h Monitor trough"
+     ]
+    ],
+    [
+     [
+      "Metronidazole 7.5 mg/kg/dose IV q12h For anaerobic cover"
+     ]
+    ]
+   ],
+   "id": "11.6-24"
+  },
+  {
+   "type": "h4",
+   "page": 591,
+   "text": "Definitive management:",
+   "id": "11.6-25"
+  },
+  {
+   "type": "ul",
+   "page": 591,
+   "items": [
+    {
+     "text": "Surgical correction (atresia, malrotation/volvulus, Hirschsprung’s).",
+     "style": "disc"
+    },
+    {
+     "text": "Contrast enema therapeutic in meconium plug/meconium ileus.",
+     "style": "disc"
+    },
+    {
+     "text": "Pyloric stenosis → Ramstedt pyloromyotomy.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-26"
+  },
+  {
+   "type": "h3",
+   "page": 592,
+   "text": "11.6.5 Management Algorithm",
+   "id": "11.6-27"
+  },
+  {
+   "type": "chart",
+   "page": 592,
+   "chart": "fig-592-1",
+   "id": "11.6-28"
+  },
+  {
+   "type": "h4",
+   "page": 593,
+   "text": "Evidence Summary",
+   "id": "11.6-29"
+  },
+  {
+   "type": "ul",
+   "page": 593,
+   "items": [
+    {
+     "text": "Duodenal atresia: High survival with early surgical correction (Level 2B).",
+     "style": "disc"
+    },
+    {
+     "text": "Contrast enema in meconium plug: diagnostic & therapeutic (Level 1B).",
+     "style": "disc"
+    },
+    {
+     "text": "Early recognition of bilious vomiting is critical (Level 1A).",
+     "style": "disc"
+    }
+   ],
+   "id": "11.6-30"
+  },
+  {
+   "type": "h4",
+   "page": 593,
+   "text": "References & Further Reading",
+   "id": "11.6-31"
+  },
+  {
+   "type": "ul",
+   "page": 593,
+   "items": [
+    {
+     "text": "Grosfeld JL. Pediatric Surgery. 7th ed. 2012.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Holcomb GW, Murphy JP, Ostlie DJ. Ashcraft’s Pediatric Surgery. 6th ed. 2014.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "AAP Neonatal Surgical Emergencies Guidelines. Pediatrics. 2020.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "Puri P, Höllwarth M. Pediatric Surgery. Springer, 2021.",
+     "style": "num",
+     "num": "4."
+    }
+   ],
+   "id": "11.6-32"
+  },
+  {
+   "type": "chart",
+   "page": 594,
+   "chart": "fig-594-1",
+   "id": "11.6-33"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-592-1",
+   "section": "11.6",
+   "page": 592,
+   "kind": "figure",
+   "title": "Neonatal Intestinal Obstruction",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-592-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Neonatal Intestinal Obstruction",
+    "> ① **Clinical Presentation**",
+    "- Bilious vomiting",
+    "- Failure to pass meconium",
+    "> ② **Stabilization**",
+    "- Nil Per Os (NPO)",
+    "- Nasogastric (NG) tube insertion",
+    "- IV fluids administration",
+    "- Correct electrolyte imbalances",
+    "> ③ **Abdominal X-Ray**",
+    "Interpret findings to determine pathway",
+    "> **X-Ray Findings?**",
+    "- Double bubble → **Duodenal Atresia** → **Surgery**",
+    "- Soap bubble → **Meconium Ileus** → **Contrast Enema ± Surgery**",
+    "- Air-fluid levels (distal) → **Consider Hirschsprung’s Disease** → **Rectal Biopsy**",
+    "- Volvulus suspected → **Suspected Volvulus** → Urgent Ultrasound → **Urgent Surgery**",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 616,
+    "box": [
+     72.0,
+     96.7,
+     523.2,
+     768.9
+    ]
+   }
+  },
+  {
+   "id": "fig-594-1",
+   "section": "11.6",
+   "page": 594,
+   "kind": "figure",
+   "title": "Suspected Neonatal Gastrointestinal Obstruction",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-594-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Suspected Neonatal Gastrointestinal Obstruction",
+    "> ① **Initial Assessment**",
+    "- Antenatal & postnatal history",
+    "- Abdominal examination",
+    "- Perineal examination",
+    "> ② **Immediate Stabilization**",
+    "- Airway, IV access, O₂",
+    "- NPO + NG decompression",
+    "- IV fluids, correct electrolytes",
+    "- Broad-spectrum antibiotics",
+    "> ③ **Investigations**",
+    "- CBC, electrolytes, blood gases",
+    "- X-ray abdomen (supine/erect)",
+    "- Contrast studies",
+    "- Ultrasound",
+    "> ④ **Suspected GIT Obstruction**",
+    "~ Bilious vomiting · Abdominal distension · Failure to pass meconium",
+    "- **Esophageal Atresia** → Surgical repair",
+    "- **Pyloric Stenosis** → Ramstedt pyloromyotomy",
+    "- **Duodenal Atresia** → Duodenoduodenostomy",
+    "- **Jejunoileal / Colonic Atresia** → Resection + Anastomosis",
+    "- **Meconium Ileus** → Contrast enema / Surgery",
+    "- **Hirschsprung’s s Disease** → Decompression → Pull-through",
+    "- **Anorectal Malformation** → Colostomy → Primary repair",
+    "> ⑤ **Postoperative & Supportive Care**",
+    "- Monitor vitals, NG output, urine output",
+    "- Pain management",
+    "- IV fluids + TPN",
+    "- IV fluids + TPN",
+    "- Gradual enteral feeding",
+    "- Watch for complications"
+   ],
+   "region": {
+    "pdf_page": 618,
+    "box": [
+     72.0,
+     72.0,
+     522.8,
+     744.4
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

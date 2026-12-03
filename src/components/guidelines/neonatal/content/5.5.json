@@ -1,0 +1,1152 @@
+{
+ "id": "5.5",
+ "title": "5.5 Neonatal Jaundice",
+ "pages": [
+  300,
+  309
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 300,
+   "text": "5.5 Neonatal Jaundice",
+   "id": "5.5-1"
+  },
+  {
+   "type": "h4",
+   "page": 300,
+   "text": "Key Points:",
+   "id": "5.5-2"
+  },
+  {
+   "type": "ul",
+   "page": 300,
+   "items": [
+    {
+     "text": "Physiology",
+     "style": "dash"
+    },
+    {
+     "text": "Epidemiology",
+     "style": "dash"
+    },
+    {
+     "text": "Causes",
+     "style": "dash"
+    },
+    {
+     "text": "Management",
+     "style": "dash"
+    }
+   ],
+   "id": "5.5-3"
+  },
+  {
+   "type": "h3",
+   "page": 300,
+   "text": "5.5.1 Introduction to Neonatal Jaundice",
+   "id": "5.5-4"
+  },
+  {
+   "type": "p",
+   "page": 300,
+   "text": "**Neonatal jaundice** refers to the yellow discoloration of the skin and sclera in newborn infants, resulting from the accumulation of **bilirubin** in the blood (hyperbilirubinemia). It is one of the most common conditions requiring medical attention in the neonatal period. Physiology Bilirubin is a breakdown product of haemoglobin from red blood cells. In neonates, several physiological factors contribute to increased bilirubin levels:",
+   "id": "5.5-5"
+  },
+  {
+   "type": "ul",
+   "page": 300,
+   "items": [
+    {
+     "text": "Higher red blood cell mass with a shorter lifespan",
+     "style": "disc"
+    },
+    {
+     "text": "Immature hepatic conjugation (via UDP-glucuronyl transferase)",
+     "style": "disc"
+    },
+    {
+     "text": "Enhanced enterohepatic circulation",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-6"
+  },
+  {
+   "type": "p",
+   "page": 300,
+   "text": "Epidemiology",
+   "id": "5.5-7"
+  },
+  {
+   "type": "ul",
+   "page": 300,
+   "items": [
+    {
+     "text": "Occurs in 60–80% of term neonates",
+     "style": "disc"
+    },
+    {
+     "text": "Higher incidence in preterm babies",
+     "style": "disc"
+    },
+    {
+     "text": "Usually **benign and self-limiting**, but in some cases can lead to serious complications",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-8"
+  },
+  {
+   "type": "h3",
+   "page": 300,
+   "text": "5.5.2 Causes of Neonatal Jaundice",
+   "id": "5.5-9"
+  },
+  {
+   "type": "h4",
+   "page": 300,
+   "text": "Physiological Jaundice",
+   "id": "5.5-10"
+  },
+  {
+   "type": "ul",
+   "page": 300,
+   "items": [
+    {
+     "text": "Appears **after 24 hours**, peaks at **day 3–5**, resolves by **1–2 weeks**.",
+     "style": "circle"
+    },
+    {
+     "text": "Causes:",
+     "style": "circle",
+     "items": [
+      {
+       "text": "High red cell mass & breakdown (increased bilirubin production).",
+       "style": "circle"
+      },
+      {
+       "text": "Immature liver conjugation (low UDP-glucuronyl transferase).",
+       "style": "circle"
+      },
+      {
+       "text": "Increased enterohepatic circulation.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-11"
+  },
+  {
+   "type": "h4",
+   "page": 301,
+   "text": "Pathological Jaundice",
+   "id": "5.5-12"
+  },
+  {
+   "type": "p",
+   "page": 301,
+   "text": "Jaundice that appears **within 24 hours**, is excessively high, rises rapidly, or lasts >2 weeks. Increased Bilirubin Production (Hemolysis)",
+   "id": "5.5-13"
+  },
+  {
+   "type": "ul",
+   "page": 301,
+   "items": [
+    {
+     "text": "Hemolytic disease of the newborn",
+     "style": "disc"
+    },
+    {
+     "text": "Red cell enzyme defects",
+     "style": "disc"
+    },
+    {
+     "text": "Red cell membrane defects",
+     "style": "disc"
+    },
+    {
+     "text": "Sepsis with hemolysis",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-14"
+  },
+  {
+   "type": "h4",
+   "page": 301,
+   "text": "Decreased Bilirubin Conjugation",
+   "id": "5.5-15"
+  },
+  {
+   "type": "ul",
+   "page": 301,
+   "items": [
+    {
+     "text": "Mixed / Multifactorial",
+     "style": "disc"
+    },
+    {
+     "text": "Obstructive (Conjugated / Direct Hyperbilirubinemia)",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-16"
+  },
+  {
+   "type": "h3",
+   "page": 301,
+   "text": "5.5.3 Red Flags for Pathological Jaundice",
+   "id": "5.5-17"
+  },
+  {
+   "type": "ul",
+   "page": 301,
+   "items": [
+    {
+     "text": "Onset **<24 hrs**.",
+     "style": "disc"
+    },
+    {
+     "text": "Bilirubin rises **>5 mg/dL (85 µmol/L) per day**.",
+     "style": "disc"
+    },
+    {
+     "text": "Total serum bilirubin > 17 mg/dL (290 µmol/L) in a term infant OR > 15 mg/dL (255 µmol/L) in the first 48 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Jaundice lasting **>2 weeks** (unconjugated) or **>3 weeks** (conjugated).",
+     "style": "disc"
+    },
+    {
+     "text": "Conjugated bilirubin **>20% of total**.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-18"
+  },
+  {
+   "type": "p",
+   "page": 301,
+   "text": "Clinical Importance",
+   "id": "5.5-19"
+  },
+  {
+   "type": "ul",
+   "page": 301,
+   "items": [
+    {
+     "text": "**Severe unconjugated hyperbilirubinemia** may cross the blood-brain barrier and cause **bilirubin encephalopathy** or **kernicterus**, a preventable but potentially devastating condition leading to permanent neurological damage.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-20"
+  },
+  {
+   "type": "h3",
+   "page": 301,
+   "text": "5.5.4 Goals of Management",
+   "id": "5.5-21"
+  },
+  {
+   "type": "ul",
+   "page": 301,
+   "items": [
+    {
+     "text": "Early recognition and risk stratification",
+     "style": "disc"
+    },
+    {
+     "text": "Use of **bilirubin nomograms** for decision-making",
+     "style": "disc"
+    },
+    {
+     "text": "Timely initiation of phototherapy or exchange transfusion",
+     "style": "disc"
+    },
+    {
+     "text": "Prevention of complications through **education**, **screening**, and **follow-up.**",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-22"
+  },
+  {
+   "type": "h3",
+   "page": 302,
+   "text": "5.5.5 Primary Level Care (Community Health Center / Rural Health Units)",
+   "id": "5.5-23"
+  },
+  {
+   "type": "p",
+   "page": 302,
+   "text": "Key Roles",
+   "id": "5.5-24"
+  },
+  {
+   "type": "ul",
+   "page": 302,
+   "items": [
+    {
+     "text": "Early identification",
+     "style": "disc"
+    },
+    {
+     "text": "Monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "Timely referral",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-25"
+  },
+  {
+   "type": "p",
+   "page": 302,
+   "text": "**Screening:** Visual inspection for jaundice every 8–12 hrs for first 5 days.",
+   "id": "5.5-26"
+  },
+  {
+   "type": "ul",
+   "page": 302,
+   "items": [
+    {
+     "text": "Assess age in hours, feeding, activity, and hydration.",
+     "style": "disc"
+    },
+    {
+     "text": "Look for danger signs: lethargy, poor feeding, fever, convulsions, and high-pitched cry.",
+     "style": "disc"
+    },
+    {
+     "text": "Identify risk factors:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Preterm (<37 weeks)",
+       "style": "circle"
+      },
+      {
+       "text": "Low birth weight (<2500g)",
+       "style": "circle"
+      },
+      {
+       "text": "Sibling with neonatal jaundice",
+       "style": "circle"
+      },
+      {
+       "text": "ABO/Rh incompatibility",
+       "style": "circle"
+      },
+      {
+       "text": "Bruising or cephalohematoma",
+       "style": "circle"
+      },
+      {
+       "text": "Poor feeding/dehydration",
+       "style": "circle"
+      },
+      {
+       "text": "G6PD deficiency",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-27"
+  },
+  {
+   "type": "h4",
+   "page": 302,
+   "text": "Monitoring",
+   "id": "5.5-28"
+  },
+  {
+   "type": "ul",
+   "page": 302,
+   "items": [
+    {
+     "text": "Plot on **bilirubin nomogram** if transcutaneous or total serum bilirubin is available.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-29"
+  },
+  {
+   "type": "h4",
+   "page": 302,
+   "text": "Actions",
+   "id": "5.5-30"
+  },
+  {
+   "type": "ul",
+   "page": 302,
+   "items": [
+    {
+     "text": "If jaundice appears **after 24 hrs**, baby well, term, feeding well → **Monitor**.",
+     "style": "disc"
+    },
+    {
+     "text": "Referral Criteria:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Jaundice within **first 24 hours**",
+       "style": "circle"
+      },
+      {
+       "text": "Deep jaundice (especially palms/soles)",
+       "style": "circle"
+      },
+      {
+       "text": "Signs of kernicterus",
+       "style": "circle"
+      },
+      {
+       "text": "Poor feeding/lethargy",
+       "style": "circle"
+      },
+      {
+       "text": "Preterm or sick neonate",
+       "style": "circle"
+      },
+      {
+       "text": "Any visible jaundice persisting **>14 days** (term) or **>21 days** (preterm)",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-31"
+  },
+  {
+   "type": "h3",
+   "page": 303,
+   "text": "5.5.6 Secondary Level Care (District Hospital / Paediatric Ward)",
+   "id": "5.5-32"
+  },
+  {
+   "type": "h4",
+   "page": 303,
+   "text": "Key Roles",
+   "id": "5.5-33"
+  },
+  {
+   "type": "ul",
+   "page": 303,
+   "items": [
+    {
+     "text": "Diagnosis confirmation",
+     "style": "disc"
+    },
+    {
+     "text": "Initiation of treatment (phototherapy)",
+     "style": "disc"
+    },
+    {
+     "text": "Close monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "Preparation for referral if needed",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-34"
+  },
+  {
+   "type": "h4",
+   "page": 303,
+   "text": "Investigations",
+   "id": "5.5-35"
+  },
+  {
+   "type": "ul",
+   "page": 303,
+   "items": [
+    {
+     "text": "Total serum bilirubin (TSB)",
+     "style": "disc"
+    },
+    {
+     "text": "Blood group (mother and baby)",
+     "style": "disc"
+    },
+    {
+     "text": "Coombs test",
+     "style": "disc"
+    },
+    {
+     "text": "Full blood count and reticulocyte count",
+     "style": "disc"
+    },
+    {
+     "text": "G6PD if risk factors",
+     "style": "disc"
+    },
+    {
+     "text": "Sepsis screen if febrile or unwell",
+     "style": "disc"
+    },
+    {
+     "text": "Liver function tests if cholestasis suspected",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-36"
+  },
+  {
+   "type": "h4",
+   "page": 303,
+   "text": "Use Bilirubin Nomogram",
+   "id": "5.5-37"
+  },
+  {
+   "type": "ul",
+   "page": 303,
+   "items": [
+    {
+     "text": "Age in hours vs TSB (e.g. Bhutani nomogram or NICE traffic light system)",
+     "style": "disc"
+    },
+    {
+     "text": "Determine need for phototherapy or exchange transfusion",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-38"
+  },
+  {
+   "type": "h4",
+   "page": 303,
+   "text": "Treatment",
+   "id": "5.5-39"
+  },
+  {
+   "type": "ul",
+   "page": 303,
+   "items": [
+    {
+     "text": "Phototherapy:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Standard or intensive (based on TSB level, gestation, and weight)",
+       "style": "circle"
+      },
+      {
+       "text": "Ensure adequate hydration and feeding",
+       "style": "circle"
+      },
+      {
+       "text": "Monitor TSB every 6–12 hours initially",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Supportive care:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Monitor temperature, hydration",
+       "style": "circle"
+      },
+      {
+       "text": "Breastfeeding support",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Referral to Tertiary Care",
+     "style": "disc",
+     "items": [
+      {
+       "text": "TSB above exchange transfusion threshold",
+       "style": "circle"
+      },
+      {
+       "text": "Failure to respond to phototherapy",
+       "style": "circle"
+      },
+      {
+       "text": "Suspected cholestasis (jaundice with pale stools/dark urine)",
+       "style": "circle"
+      },
+      {
+       "text": "Severe haemolysis or G6PD deficiency with rapid TSB rise",
+       "style": "circle"
+      },
+      {
+       "text": "Suspected kernicterus",
+       "style": "circle"
+      },
+      {
+       "text": "Neonatal sepsis",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-40"
+  },
+  {
+   "type": "h3",
+   "page": 304,
+   "text": "5.5.7 Tertiary Level Care (NICU / Specialized Neonatal Center)",
+   "id": "5.5-41"
+  },
+  {
+   "type": "h4",
+   "page": 304,
+   "text": "Key Roles",
+   "id": "5.5-42"
+  },
+  {
+   "type": "ul",
+   "page": 304,
+   "items": [
+    {
+     "text": "Advanced diagnostics",
+     "style": "disc"
+    },
+    {
+     "text": "Exchange transfusion",
+     "style": "disc"
+    },
+    {
+     "text": "Management of complications (kernicterus, cholestasis)",
+     "style": "disc"
+    },
+    {
+     "text": "Genetic/metabolic workup if needed",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-43"
+  },
+  {
+   "type": "h4",
+   "page": 304,
+   "text": "Protocol",
+   "id": "5.5-44"
+  },
+  {
+   "type": "ul",
+   "page": 304,
+   "items": [
+    {
+     "text": "Comprehensive Investigations",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Full haemolytic workup (Coombs, G6PD, spherocytosis screen)",
+       "style": "circle"
+      },
+      {
+       "text": "Blood culture, CRP",
+       "style": "circle"
+      },
+      {
+       "text": "Liver function panel",
+       "style": "circle"
+      },
+      {
+       "text": "TORCH screen if prolonged/conjugated jaundice",
+       "style": "circle"
+      },
+      {
+       "text": "Metabolic screen if indicated",
+       "style": "circle"
+      },
+      {
+       "text": "Imaging if cholestasis suspected (USG abdomen)",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-45"
+  },
+  {
+   "type": "h4",
+   "page": 304,
+   "text": "Treatment:",
+   "id": "5.5-46"
+  },
+  {
+   "type": "ul",
+   "page": 304,
+   "items": [
+    {
+     "text": "Advanced Care",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Intensive phototherapy (multiple lights + fibreoptic if available).",
+       "style": "circle"
+      },
+      {
+       "text": "IV fluids, correction of hypoglycaemia/electrolytes.",
+       "style": "circle"
+      },
+      {
+       "text": "Treat underlying cause (sepsis, haemolysis, G6PD deficiency)",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Exchange transfusion:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Indicated for TSB ≥ exchange threshold",
+       "style": "circle"
+      },
+      {
+       "text": "Double volume (160–180 mL/kg) with Blood cross-matched and warmed",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "IVIG:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "For isoimmune haemolysis with rising TSB despite phototherapy",
+       "style": "circle"
+      },
+      {
+       "text": "Dose: 500–1000 mg/kg over 2 hours",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Complication Management",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Suspected kernicterus: EEG, MRI brain",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Follow-up",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Neurodevelopmental assessment",
+       "style": "circle"
+      },
+      {
+       "text": "Long-term: hearing test.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Management of Prolonged Jaundice (14 days in term / >21 days in preterm)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Distinguish unconjugated vs conjugated",
+       "style": "circle"
+      },
+      {
+       "text": "Conjugated = cholestasis → urgent workup (e.g., biliary atresia)",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-47"
+  },
+  {
+   "type": "p",
+   "page": 305,
+   "text": "Neonatal Jaundice Management – Tabular Chart",
+   "id": "5.5-48"
+  },
+  {
+   "type": "table",
+   "page": 305,
+   "header": [
+    [
+     "**Level of Care**"
+    ],
+    [
+     "**Assessment / Investigations**"
+    ],
+    [
+     "**Management**"
+    ],
+    [
+     "**Colour Code**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**🟢 Primary (Health Center / Peripheral Unit)**"
+     ],
+     [
+      "• Check for jaundice under natural light",
+      "• Age at onset",
+      "• Feeding, activity, hydration",
+      "• Danger signs (lethargy, poor feeding, fever, seizures)"
+     ],
+     [
+      "• If after 24 hrs, term, feeding well → Monitor",
+      "• If before 24 hrs, preterm, severe jaundice, or danger signs → Refer to secondary"
+     ],
+     [
+      "🟢 Safe → Monitor",
+      "🟡 Risk → Refer"
+     ]
+    ],
+    [
+     [
+      "**🟡 Secondary (District Hospital / SCBU)**"
+     ],
+     [
+      "- Serum bilirubin (mg/dL / µmol/L)",
+      "- CBC, blood group (mother & baby)",
+      "- Coombs test if available"
+     ],
+     [
+      "- If bilirubin in phototherapy range → Start phototherapy",
+      "- If bilirubin near exchange threshold / rising fast (>0.5 mg/dL/hr) → Refer to tertiary",
+      "- Ensure adequate feeding / IV fluids if poor intake"
+     ],
+     [
+      "🟡 Needs Phototherapy",
+      "🔴 Refer if worsening"
+     ]
+    ],
+    [
+     [
+      "**🔴 Tertiary (NICU / Teaching Hospital)**"
+     ],
+     [
+      "- Full workup for cause (haemolysis, sepsis, G6PD, etc.)",
+      "- Monitor bilirubin frequently"
+     ],
+     [
+      "- **Intensive phototherapy** (multiple lights)",
+      "- **IV fluids** & supportive care",
+      "- **Exchange transfusion** if ≥ exchange threshold or encephalopathy",
+      "- Long-term follow-up: hearing + neurodevelopment"
+     ],
+     [
+      "🔴 Urgent / High risk"
+     ]
+    ]
+   ],
+   "id": "5.5-49"
+  },
+  {
+   "type": "chart",
+   "page": 306,
+   "chart": "fig-306-1",
+   "id": "5.5-50"
+  },
+  {
+   "type": "h3",
+   "page": 307,
+   "text": "5.5.8 Bilirubin Nomograms in Neonatal Jaundice",
+   "id": "5.5-51"
+  },
+  {
+   "type": "p",
+   "page": 307,
+   "text": "Bilirubin nomograms are essential tools used to assess the severity of neonatal jaundice and guide treatment decisions like phototherapy and exchange transfusion. They help clinicians determine whether a baby’s total serum bilirubin (TSB) level is within the safe range for their age in hours, and consider risk factors. NICE Guideline Threshold Charts (UK) Used for infants ≥38 weeks gestation and those ≥35 weeks with risk factors Purpose: Guide treatment decisions (phototherapy and exchange transfusion) There are two key nomograms: Phototherapy Threshold Chart",
+   "id": "5.5-52"
+  },
+  {
+   "type": "ul",
+   "page": 307,
+   "items": [
+    {
+     "text": "Shows when to start **phototherapy** based on:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Gestational age",
+       "style": "circle"
+      },
+      {
+       "text": "Age in **hours**",
+       "style": "circle"
+      },
+      {
+       "text": "TSB level in **µmol/L**",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-53"
+  },
+  {
+   "type": "p",
+   "page": 307,
+   "text": "Exchange Transfusion Threshold Chart",
+   "id": "5.5-54"
+  },
+  {
+   "type": "ul",
+   "page": 307,
+   "items": [
+    {
+     "text": "Indicates when **urgent exchange transfusion** is required",
+     "style": "disc"
+    },
+    {
+     "text": "Immediate treatment if TSB is:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Rising rapidly (>8.5 µmol/L/hr or >0.5 mg/dL/hr)",
+       "style": "circle"
+      },
+      {
+       "text": "Approaching or exceeding exchange threshold",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-55"
+  },
+  {
+   "type": "p",
+   "page": 307,
+   "text": "NOTE: NICE uses µmol/L (1 mg/dL = 17.1 µmol/L) WHO Pocket Book and Low-Resource Adaptations For **low- and middle-income countries**, WHO and other agencies adapt simpler nomograms based on:",
+   "id": "5.5-56"
+  },
+  {
+   "type": "ul",
+   "page": 307,
+   "items": [
+    {
+     "text": "Age in hours or days",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical appearance + TSB if available",
+     "style": "disc"
+    },
+    {
+     "text": "Visual color-coded risk stratification if bilirubin measurement is unavailable",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-57"
+  },
+  {
+   "type": "p",
+   "page": 307,
+   "text": "When to Use Nomograms",
+   "id": "5.5-58"
+  },
+  {
+   "type": "ul",
+   "page": 307,
+   "items": [
+    {
+     "text": "Infant is ≥35 weeks gestation",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Jaundice is clinically apparent",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "TSB is measured and plotted against age in hours",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "Consider risk factors:",
+     "style": "num",
+     "num": "4.",
+     "items": [
+      {
+       "text": "Haemolysis (Coombs+)",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.5-59"
+  },
+  {
+   "type": "ul",
+   "page": 308,
+   "items": [
+    {
+     "text": "G6PD deficiency",
+     "style": "circle"
+    },
+    {
+     "text": "Asphyxia",
+     "style": "circle"
+    },
+    {
+     "text": "Sepsis",
+     "style": "circle"
+    },
+    {
+     "text": "Significant bruising",
+     "style": "circle"
+    },
+    {
+     "text": "Sibling treated for jaundice",
+     "style": "circle"
+    }
+   ],
+   "id": "5.5-60"
+  },
+  {
+   "type": "chart",
+   "page": 308,
+   "chart": "fig-308-1",
+   "id": "5.5-61"
+  },
+  {
+   "type": "h4",
+   "page": 309,
+   "text": "References",
+   "id": "5.5-62"
+  },
+  {
+   "type": "ul",
+   "page": 309,
+   "items": [
+    {
+     "text": "Kemper AR, Maisels MJ, Watchko JF, Gourley GR, Kaplan M, Lynch AM, et al. Clinical practice guideline revision: management of hyperbilirubinemia in the newborn infant 35 or more weeks of gestation. Pediatrics. 2022;150(3):e2022058859. doi:10.1542/peds.2022-058859.",
+     "style": "disc"
+    },
+    {
+     "text": "National Institute for Health and Care Excellence (NICE). Jaundice in newborn babies under 28 days. Clinical Guideline [CG98]. London: NICE; 2010 [updated 2016].",
+     "style": "disc"
+    },
+    {
+     "text": "World Health Organization. Pocket book of hospital care for children: guidelines for the management of common childhood illnesses. 2nd ed. Geneva: WHO; 2013.",
+     "style": "disc"
+    },
+    {
+     "text": "Sampurna MTA, Sjahrir R, Effendi SH, Nafi A, Arif M, Roeslani RD, et al. A review of existing neonatal hyperbilirubinemia guidelines and their applicability in low-resource settings. F1000Research. 2023;11:1534.",
+     "style": "disc"
+    },
+    {
+     "text": "Bhutani VK, Johnson L, Sivieri EM. Predictive ability of a predischarge hour-specific serum bilirubin for subsequent significant hyperbilirubinemia in healthy term and near-term newborns. Pediatrics. 1999;103(1):6–14.",
+     "style": "disc"
+    },
+    {
+     "text": "Schutzman DL, Kase JS, Foman J, Farina C, Wong RJ, Stevenson DK, et al. Hour-specific bilirubin nomogram in infants with ABO incompatibility. Arch Pediatr Adolesc Med. 2010;164(11):1158–64.",
+     "style": "disc"
+    },
+    {
+     "text": "Bahr TM, Christensen RD, Agarwal AM, Smith K, Eggert LD, Pysher TJ, et al. A new hour-specific serum bilirubin nomogram for healthy term and near-term newborns. J Pediatr. 2021;232:58–63.e3.",
+     "style": "disc"
+    },
+    {
+     "text": "American Academy of Family Physicians. Neonatal hyperbilirubinemia: evaluation and treatment. Am Fam Physician. 2023;107(6):607–16.",
+     "style": "disc"
+    },
+    {
+     "text": "NHS England. Jaundice in the newborn: screening and assessment. London: NHS England; 2019.",
+     "style": "disc"
+    },
+    {
+     "text": "Kliegman RM, St. Geme JW, Blum NJ, Shah SS, Tasker RC, Wilson KM, editors. Nelson textbook of pediatrics. 21st ed. Philadelphia: Elsevier; 2020.",
+     "style": "disc"
+    },
+    {
+     "text": "American Academy of Family Physicians. Hyperbilirubinemia in the term newborn. Am Fam Physician. 2002;65(3):599–606.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.5-63"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-306-1",
+   "section": "5.5",
+   "page": 306,
+   "kind": "figure",
+   "title": "Flowchart: Neonatal Jaundice Management (Step-by-Step)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-306-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Flowchart: Neonatal Jaundice Management (Step-by-Step)",
+    "> **Any Neonate with Jaundice?**",
+    "> Assess Onset Time, Severity, Risk Factors",
+    "# <24 hrs onset OR Sick Baby",
+    "> → URGENT REFERRAL (Secondary/Tertiary Care)",
+    "# ≥24 hrs onset, Feeding Well",
+    "> → MONITOR + SUPPORT (Primary Care)",
+    "> At Hospital: Check TSB, Risk Stratify",
+    "- Bilirubin < Phototherapy Threshold → Observe + Support",
+    "- Bilirubin ≥ Phototherapy Threshold → Start Phototherapy",
+    "- Bilirubin ≥ Exchange Threshold → NICU Referral for Exchange",
+    "> Recheck TSB every 6–12 hrs",
+    "- Responds to Phototherapy → Continue until safe",
+    "- No Response to Phototherapy → Refer to NICU (Exchange ± IVIG)"
+   ],
+   "region": {
+    "pdf_page": 330,
+    "box": [
+     25.0,
+     57.0,
+     579.4,
+     703.2
+    ]
+   }
+  },
+  {
+   "id": "fig-308-1",
+   "section": "5.5",
+   "page": 308,
+   "kind": "figure",
+   "title": "Example: Hour-specific Bilirubin Nomogram (Bhutani-style)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-308-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Example: Hour-specific Bilirubin Nomogram (Bhutani-style)",
+    "Total Serum Bilirubin (mg/dL): 0.0 to 20.0 · Postnatal Age (hours): 0 to 80",
+    "- 95th percentile (High risk)",
+    "- 75th percentile (High-intermediate)",
+    "- 40th percentile (Low-intermediate)",
+    "- 5th percentile (Low risk)"
+   ],
+   "region": {
+    "pdf_page": 332,
+    "box": [
+     72.0,
+     225.1,
+     531.1,
+     626.3
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

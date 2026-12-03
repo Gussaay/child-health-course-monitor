@@ -1,0 +1,142 @@
+{
+ "id": "9.12",
+ "title": "9.12 Hepatitis C Infection in Newborns",
+ "pages": [
+  527,
+  528
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 527,
+   "text": "9.12 Hepatitis C Infection in Newborns",
+   "id": "9.12-1"
+  },
+  {
+   "type": "h4",
+   "page": 527,
+   "text": "Key points",
+   "id": "9.12-2"
+  },
+  {
+   "type": "ul",
+   "page": 527,
+   "items": [
+    {
+     "text": "If a mother is known to have HCV, her newborn baby should be tested for presence of the virus f**our to six months after birth**.",
+     "style": "disc"
+    },
+    {
+     "text": "If the child has symptoms it may include: Jaundice , fever, nausea and vomiting.",
+     "style": "disc"
+    },
+    {
+     "text": "Hepatitis C is caused by the hepatitis C virus (HCV). It’s spread by contact with contaminated blood. Intrauterine and partum transmission of HCV are both possible",
+     "style": "disc"
+    }
+   ],
+   "id": "9.12-3"
+  },
+  {
+   "type": "h3",
+   "page": 527,
+   "text": "9.12.1 Management for perinatally exposed newborns",
+   "id": "9.12-4"
+  },
+  {
+   "type": "ul",
+   "page": 527,
+   "items": [
+    {
+     "text": "The management protocol for perinatally exposed newborns focuses on testing to determine infection.",
+     "style": "disc"
+    },
+    {
+     "text": "No treatment is recommended for children under age 3 years, as the infection may resolve on its own.",
+     "style": "disc"
+    },
+    {
+     "text": "Testing should include a nucleic acid test (NAT) for HCV RNA between **2 and 6 months** of age, and an antibody test (anti-HCV) with a reflex to RNA testing for **children 18 months** or older who haven't been previously tested.",
+     "style": "disc"
+    },
+    {
+     "text": "Most babies born with hepatitis C never develop symptoms, but the virus can still be causing internal damage to the liver.",
+     "style": "disc"
+    },
+    {
+     "text": "HCV has no effective immune prophylaxis and hence appropriate follow-up of all infants born to HCV-infected mothers is necessary.",
+     "style": "disc"
+    },
+    {
+     "text": "If the infant was not tested at 2-6 months, a NAT for HCV RNA is recommended at 7- 17 months of age.",
+     "style": "disc"
+    },
+    {
+     "text": "An anti-HCV antibody test is recommended at 18 months or older for infants and children who have not been previously tested, followed by a reflex NAT for HCV RNA if the antibody test is positive.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.12-5"
+  },
+  {
+   "type": "h3",
+   "page": 527,
+   "text": "9.12.2 Management of Confirmed Infection:",
+   "id": "9.12-6"
+  },
+  {
+   "type": "ul",
+   "page": 527,
+   "items": [
+    {
+     "text": "Currently, there are no approved treatments for children under 3 years old. The infection may resolve on its own in 25-50% of infants without any medical intervention.",
+     "style": "disc"
+    },
+    {
+     "text": "For infants with an undetectable HCV RNA at 2 months or older, no further follow-up is required unless there are clinical signs of the infection.",
+     "style": "disc"
+    },
+    {
+     "text": "Breast feeding is not contraindicated.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.12-7"
+  },
+  {
+   "type": "ul",
+   "page": 528,
+   "items": [
+    {
+     "text": "To reduce the risk of transmission, invasive procedures should be avoided. Infants should receive vaccinations for hepatitis B, as they share risk factors for other infections.",
+     "style": "disc"
+    },
+    {
+     "text": "Siblings of children with confirmed perinatal HCV exposure should also be tested for HCV, if they are from the same birth parent.",
+     "style": "disc"
+    },
+    {
+     "text": "If the baby develops chronic hepatitis C, may eventually require a course of antiviral medications.",
+     "style": "disc"
+    },
+    {
+     "text": "Children born with hepatitis C are also at greater risk for liver cancer and cirrhosis later in life.",
+     "style": "disc"
+    },
+    {
+     "text": "There is no cure for hepatitis C.",
+     "style": "disc"
+    },
+    {
+     "text": "Recently approved new-generation, oral, direct-acting antiviral drugs may open a new era in HCV therapy for pregnant women and infected infants if proved to be safe during conception and infancy.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.12-8"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

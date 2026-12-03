@@ -1,0 +1,795 @@
+{
+ "id": "5.3",
+ "title": "5.3 Neonatal hypoglycaemia",
+ "pages": [
+  286,
+  294
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 286,
+   "text": "5.3 Neonatal hypoglycaemia",
+   "id": "5.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 286,
+   "text": "Synopsis & Key Points",
+   "id": "5.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 286,
+   "items": [
+    {
+     "text": "Applies to well babies outside NNU during the first 72 hours of life.",
+     "style": "disc"
+    },
+    {
+     "text": "Includes term (≥37 weeks) and late preterm (34+0 to 36+6 weeks) infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Late preterm babies are 24 times more likely to develop hypoglycaemia.",
+     "style": "disc"
+    },
+    {
+     "text": "All babies with ≥1 risk factor require blood glucose measurement.",
+     "style": "disc"
+    },
+    {
+     "text": "In addition to those risk factors, measurement is indicated in babies with ≥1clinical sign of hypoglycaemia",
+     "style": "disc"
+    },
+    {
+     "text": "Buccal glucose gel and breastfeeding support are first-line treatments.",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent hypoglycaemia may indicate hyperinsulinism or metabolic disorders.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 286,
+   "text": "5.3.1 Definition",
+   "id": "5.3-4"
+  },
+  {
+   "type": "ul",
+   "page": 286,
+   "items": [
+    {
+     "text": "Hypoglycaemia thresholds:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "≥37 weeks: <2.0 mmol/L",
+       "style": "circle"
+      },
+      {
+       "text": "<37 weeks: <2.6 mmol/L",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Severe hypoglycaemia: <1.0 mmol/L",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-5"
+  },
+  {
+   "type": "h3",
+   "page": 286,
+   "text": "5.3.2 Risk Factors",
+   "id": "5.3-6"
+  },
+  {
+   "type": "ul",
+   "page": 286,
+   "items": [
+    {
+     "text": "preterm birth (<37 weeks),",
+     "style": "disc"
+    },
+    {
+     "text": "SGA (<10th percentile),",
+     "style": "disc"
+    },
+    {
+     "text": "LGA (>90th percentile),",
+     "style": "disc"
+    },
+    {
+     "text": "birth weight <2500 g or >4500 g",
+     "style": "disc"
+    },
+    {
+     "text": "IDM",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal beta-blocker use in third trimester or at delivery.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-7"
+  },
+  {
+   "type": "h3",
+   "page": 286,
+   "text": "5.3.3 Clinical Presentation",
+   "id": "5.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 286,
+   "items": [
+    {
+     "text": "Lethargy",
+     "style": "disc"
+    },
+    {
+     "text": "Poor feeding after initial success.",
+     "style": "disc"
+    },
+    {
+     "text": "high-pitched cry",
+     "style": "disc"
+    },
+    {
+     "text": "Altered consciousness",
+     "style": "disc"
+    },
+    {
+     "text": "hypotonia,",
+     "style": "disc"
+    },
+    {
+     "text": "seizures",
+     "style": "disc"
+    },
+    {
+     "text": "Hypothermia (<36.5°C).",
+     "style": "disc"
+    },
+    {
+     "text": "cyanosis",
+     "style": "disc"
+    },
+    {
+     "text": "Apnoea.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-9"
+  },
+  {
+   "type": "h3",
+   "page": 287,
+   "text": "5.3.4 Diagnosis & Workup",
+   "id": "5.3-10"
+  },
+  {
+   "type": "ul",
+   "page": 287,
+   "items": [
+    {
+     "text": "Screen at-risk infants with plasma glucose measurements at 2–4 hours after birth (before 2nd breast feed) and then per protocol.",
+     "style": "disc"
+    },
+    {
+     "text": "Confirm hypoglycaemia with lab plasma glucose (not point-of-care glucometer alone).",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent or severe cases warrant evaluation for underlying metabolic or endocrine disorders.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-11"
+  },
+  {
+   "type": "h3",
+   "page": 287,
+   "text": "5.3.5 Indications for Blood Glucose Testing",
+   "id": "5.3-12"
+  },
+  {
+   "type": "ul",
+   "page": 287,
+   "items": [
+    {
+     "text": "Any baby with ≥1 risk factor",
+     "style": "disc"
+    },
+    {
+     "text": "Presence of ≥1 of the following clinical signs/diagnoses:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Perinatal acidosis (cord arterial or baby pH <7.1 and base deficit ≥-12 mmol/L)",
+       "style": "circle"
+      },
+      {
+       "text": "Hypothermia (<36.5°C) not attributable to environmental factors",
+       "style": "circle"
+      },
+      {
+       "text": "Suspected/confirmed early neonatal sepsis, central cyanosis, apnoea",
+       "style": "circle"
+      },
+      {
+       "text": "altered level of consciousness, seizures, hypotonia, lethargy, high pitched cry",
+       "style": "circle"
+      },
+      {
+       "text": "abnormal feeding behaviour, not waking for feeds, not sucking effectively",
+       "style": "circle"
+      },
+      {
+       "text": "appearing unsettled, demanding very frequent feeds",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.3-13"
+  },
+  {
+   "type": "h3",
+   "page": 287,
+   "text": "5.3.6 Indications for Hypoglycaemia Screening",
+   "id": "5.3-14"
+  },
+  {
+   "type": "ul",
+   "page": 287,
+   "items": [
+    {
+     "text": "Severe hypoglycaemia (<1.0 mmol/L)",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent low glucose (>2 readings <2.0 mmol/L ≥37 weeks or <2.6 mmol/L <37 weeks)",
+     "style": "disc"
+    },
+    {
+     "text": "Neurological signs with glucose <2.5 mmol/L",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-15"
+  },
+  {
+   "type": "p",
+   "page": 287,
+   "text": "Recommended tests:",
+   "id": "5.3-16"
+  },
+  {
+   "type": "ul",
+   "page": 287,
+   "items": [
+    {
+     "text": "**Blood**: Glucose, lactate, insulin, C-peptide, cortisol, free fatty acids, ketone bodies, acylcarnitine profile, plasma amino acids, ammonia, growth hormone",
+     "style": "disc"
+    },
+    {
+     "text": "**Urine**: Ketones, organic acids",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-17"
+  },
+  {
+   "type": "h3",
+   "page": 288,
+   "text": "5.3.7 Treatment Algorithm",
+   "id": "5.3-18"
+  },
+  {
+   "type": "ul",
+   "page": 288,
+   "items": [
+    {
+     "text": "Asymptomatic Hypoglycaemia",
+     "style": "num",
+     "num": "A)",
+     "items": [
+      {
+       "text": "Dry baby and keep warm immediately after birth and Skin-to-skin contact for at least 1 hour.",
+       "style": "disc"
+      },
+      {
+       "text": "**Ensure baby offered feed within first hour after birth**, then offer breast in response to feeding cues as often as possible",
+       "style": "disc"
+      },
+      {
+       "text": "If mother has breast feeding difficulties because of her condition, her breasts or the baby, nurses should teach her on proper attachment and positioning and the other problems. If breast feeding has failed mother should be encouraged to express milk and give by cup, spoon or syringe and ensure 2-3 hrly feeds.",
+       "style": "disc"
+      },
+      {
+       "text": "If there is contraindication to breast milk, or it is insufficient, give 40–60 mL/kg/day 3-hrly over first 24 hr after birth, increasing to 70–90 mL/kg/day in 24–48 hr after birth, and 100–120 mL/kg/day in first 48–72 hr after birth. Baby may require NGT feeding to maintain adequate blood glucose levels Blood glucose monitoring",
+       "style": "disc"
+      },
+      {
+       "text": "Check **first** blood glucose 30 minutes after completion of first feed, which should be initiated within first hour after birth.",
+       "style": "disc"
+      },
+      {
+       "text": "If feeding is delayed beyond the first hour, check the blood glucose at one hour, then 30 minutes after first feed.",
+       "style": "disc"
+      },
+      {
+       "text": "Check blood glucose level before 3rd feed. If ≥2.0 mmol/L (in ≥37 weeks), or ≥2.6 mmol/L (in <37 weeks) Continue to support responsive breastfeeding",
+       "style": "disc"
+      },
+      {
+       "text": "Observe for clinical signs of hypoglycaemia and continue monitoring blood glucose as required.",
+       "style": "disc"
+      },
+      {
+       "text": "Do not allow >3 hr between feeds until 2 consecutive blood glucose measurements ≥2.0 mmol/L **(in ≥37 weeks) or** ≥2.6 mmol/L(**in <37 weeks),** and at least 24-48 hr of successful feeding to be demonstrated before discharge",
+       "style": "disc"
+      },
+      {
+       "text": "If baby shows clinical signs suggestive of hypoglycaemia, measure blood glucose immediately and **Administer 40% oral glucose gel (200 mg/kg)**",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "5.3-19"
+  },
+  {
+   "type": "h4",
+   "page": 289,
+   "text": "Buccal Glucose Gel 40% Indications:",
+   "id": "5.3-20"
+  },
+  {
+   "type": "ul",
+   "page": 289,
+   "items": [
+    {
+     "text": "Blood glucose 1.0–1.9 mmol/L in **≥37 wk GA**",
+     "style": "disc"
+    },
+    {
+     "text": "Blood glucose <2.6 mmol/L but >1.5 mmol/L in **≤36+6 wk GA**",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-21"
+  },
+  {
+   "type": "h4",
+   "page": 289,
+   "text": "Dose & Administration",
+   "id": "5.3-22"
+  },
+  {
+   "type": "ul",
+   "page": 289,
+   "items": [
+    {
+     "text": "0.5 ml/kg of 40% glucose gel (200 mg/kg)",
+     "style": "disc"
+    },
+    {
+     "text": "Max 2 doses per episode, 6 doses in 48 hours",
+     "style": "disc"
+    },
+    {
+     "text": "Not recommended for babies <34 weeks",
+     "style": "disc"
+    },
+    {
+     "text": "Administer via oral syringe, massage into cheek, follow with feed",
+     "style": "disc"
+    },
+    {
+     "text": "Recheck glucose 30 minutes post-feed",
+     "style": "disc"
+    },
+    {
+     "text": "Symptomatic or Severe Hypoglycaemia",
+     "style": "num",
+     "num": "B)"
+    }
+   ],
+   "id": "5.3-23"
+  },
+  {
+   "type": "h4",
+   "page": 289,
+   "text": "If blood glucose <1.0 mmol/L at any gestation and/or clinical signs consistent with",
+   "id": "5.3-24"
+  },
+  {
+   "type": "h4",
+   "page": 289,
+   "text": "hypoglycaemia, treat as a CLINICAL EMERGENCY.",
+   "id": "5.3-25"
+  },
+  {
+   "type": "ul",
+   "page": 289,
+   "items": [
+    {
+     "text": "Admit to NICU, obtain IV access and collect blood sample for Lab confirmation of blood glucose + or -Hypoglycaemia screening tests. Review needs to screen for/treat sepsis",
+     "style": "disc"
+    },
+    {
+     "text": "Start (bolus 2.5 ml/kg of 10%dextrose, followed by 10% dextrose 60ml/kg/day continuous infusion). Continue to feed orally if no contraindication and recheck blood glucose after 30 min.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-26"
+  },
+  {
+   "type": "h4",
+   "page": 289,
+   "text": "If BG <1.0mmol/l or there are abnormal clinical signs:",
+   "id": "5.3-27"
+  },
+  {
+   "type": "ul",
+   "page": 289,
+   "items": [
+    {
+     "text": "Give bolus 2.5 ml/kg of 10%dextrose, increase GIR by 2mg/kg/min (by increasing volume and/or concentration of glucose infusion) and recheck blood glucose after 30 min",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat cycle if blood glucose still <1 mmol/L or there abnormal clinical signs",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-28"
+  },
+  {
+   "type": "h4",
+   "page": 289,
+   "text": "If BG 1.0-2.5 mmol/l and no abnormal clinical signs:",
+   "id": "5.3-29"
+  },
+  {
+   "type": "ul",
+   "page": 289,
+   "items": [
+    {
+     "text": "Increase glucose delivery (GIR) by 2mg/kg/min continue oral feeds and recheck blood glucose after 30 min. IV 10% dextrose bolus is not indicated here.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-30"
+  },
+  {
+   "type": "h4",
+   "page": 289,
+   "text": "If BG >2.5 mmol/l:",
+   "id": "5.3-31"
+  },
+  {
+   "type": "ul",
+   "page": 289,
+   "items": [
+    {
+     "text": "Continue enteral feeds and slow wean IV infusion. Continue to monitor blood glucose until infant is on full enteral feeds and blood glucose values are >2.5mmol/l , or 3.0mmol/l in cases of hyperinsulinism over several fast feed cycles for at least 24 hours.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-32"
+  },
+  {
+   "type": "h4",
+   "page": 290,
+   "text": "Hypoglycaemia screening",
+   "id": "5.3-33"
+  },
+  {
+   "type": "p",
+   "page": 290,
+   "text": "Indications",
+   "id": "5.3-34"
+  },
+  {
+   "type": "ul",
+   "page": 290,
+   "items": [
+    {
+     "text": "Severe hypoglycaemia (<1.0 mmol/L) at any time",
+     "style": "disc"
+    },
+    {
+     "text": "Persistent hypoglycaemia (>2 measurements <2.0 mmol/L ≥37 weeks’ gestation or <2.6 mmol/L <37 weeks’ gestation within the first 48 hr of life).",
+     "style": "disc"
+    },
+    {
+     "text": "Signs of acute neurological dysfunction and blood glucose <2.5 mmol/L at any time",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-35"
+  },
+  {
+   "type": "p",
+   "page": 290,
+   "text": "\\* N.B. Take samples before correcting blood sugar.",
+   "id": "5.3-36"
+  },
+  {
+   "type": "h4",
+   "page": 290,
+   "text": "Persistently Low Blood Glucose Measurement",
+   "id": "5.3-37"
+  },
+  {
+   "type": "ul",
+   "page": 290,
+   "items": [
+    {
+     "text": "Defined as >2 measurements <2.0 mmol/L ≥37 weeks’ gestation or <2.6 mmol/L <37 weeks’ gestation within the first 48 hr of life",
+     "style": "disc"
+    },
+    {
+     "text": "May be the first sign of hyperinsulinism or another metabolic disorder characterised by hypoglycaemia",
+     "style": "disc"
+    },
+    {
+     "text": "If blood glucose concentration remains low (<2.0 mmol/L ≥37 weeks’ gestation or <2.6 mmol/L <37 weeks’ gestation) on ≥3 occasions in the first 48 hr, despite adequate energy provision and a feeding plan, or a glucose dose >8 mg/kg/min (glucose 10% 115 mL/kg/day infusion) is required, suspect hyperinsulinism.",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with suspected or confirmed hyperinsulinism may require non-standard glucose infusions to achieve target blood glucose concentration.",
+     "style": "disc"
+    },
+    {
+     "text": "If hyperinsulism suspected or confirmed, aim to maintain blood glucose >3.0 mmol/L until insulin levels are known",
+     "style": "disc"
+    },
+    {
+     "text": "Hyperinsulinism confirmed if paired insulin and glucose measurements taken whilst hypoglycaemic give glucose insulin ratio <0.3, or if insulin >10 picomole/L when glucose <2.0 mmol/L",
+     "style": "disc"
+    },
+    {
+     "text": "If baby suspected of having hyperinsulinism , Consult Paediatric Endocrinology",
+     "style": "disc"
+    },
+    {
+     "text": "Give glucose ≥12.5% infusion via a central line or Long line.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-38"
+  },
+  {
+   "type": "chart",
+   "page": 291,
+   "chart": "hypoglycaemia-management",
+   "id": "5.3-39"
+  },
+  {
+   "type": "chart",
+   "page": 292,
+   "chart": "hypoglycaemia-flowchart-2",
+   "id": "5.3-40"
+  },
+  {
+   "type": "p",
+   "page": 292,
+   "text": "if glucose infusion rate >8mg/kg/min, test for hyperinsulinism, contact Endocrinology team and increase the glucose threshold to 3.0 mmol/L or 3.5mmol/L if > 48 hours of age.",
+   "id": "5.3-41"
+  },
+  {
+   "type": "p",
+   "page": 293,
+   "text": "References",
+   "id": "5.3-42"
+  },
+  {
+   "type": "ul",
+   "page": 293,
+   "items": [
+    {
+     "text": "British Association of Perinatal Medicine. Identification and Management of Neonatal Hypoglycaemia in the Full Term Infant (Birth–72 Hours). London: BAPM; 2024.",
+     "style": "disc"
+    },
+    {
+     "text": "Hancock M. Hypoglycaemia of the Newborn: Identification and Management. Milton Keynes University Hospital NHS Foundation Trust; 2021. Available from: https://www.mkuh.nhs.uk",
+     "style": "disc"
+    },
+    {
+     "text": "Dunn D, Reynolds P. Hypoglycaemia Guideline. Ashford and St Peter’s Hospitals NHS Foundation Trust; 2024. Available from: https://ashfordstpeters.net",
+     "style": "disc"
+    },
+    {
+     "text": "Subhedar N. Identification and Management of Neonatal Hypoglycaemia in Term and Late-Preterm (>34 Weeks) Infants. North West Neonatal Operational Delivery Network; 2024. Available from: https://www.neonatalnetwork.co.uk",
+     "style": "disc"
+    },
+    {
+     "text": "Oral Dextrose Gel for the Treatment of Hypoglycaemia in Newborn Infants. Edwards T, Liu G, Battin M, et al. The Cochrane Database of Systematic Reviews. 2022;3:CD011027. doi:10.1002/14651858.CD011027.pub3.",
+     "style": "disc"
+    },
+    {
+     "text": "Thornton PS, Stanley CA, De Leon DD, Harris D, Haymond MW, Hussain K, et al. Recommendations from the Pediatric Endocrine Society for Evaluation and Management of Persistent Hypoglycemia in Neonates, Infants, and Children. J Pediatr. 2015;167(2):238–45.",
+     "style": "disc"
+    },
+    {
+     "text": "Subhedar N. Identification and Management of Neonatal Hypoglycaemia in Term and Late-Preterm (>34 Weeks) Infants. North West Neonatal Operational Delivery Network; 2025. Available from: https://www.neonatalnetwork.co.uk/nwnodn/wp-content/uploads/2025/01/GL-CM-04-Hypoglycaemia-Guideline.pdf",
+     "style": "disc"
+    },
+    {
+     "text": "Hopkins R, Warburton V. UK Metabolic Biochemistry Network Recommendations for the Investigation of Hypoglycaemia in Infants and Children. MetBioNet; 2025. Available from: https://metbio.net/wp-content/uploads/MetBioNet-Guideline- Hypoglycaemia-2025-Final.pdf",
+     "style": "disc"
+    },
+    {
+     "text": "National Institute for Health and Care Excellence (NICE). Diabetes in Pregnancy: Management from Preconception to the Postnatal Period. NICE guideline [NG3]. London: NICE; 2025. Available from: https://www.nice.org.uk/guidance/ng3/ifp/chapter/care-of-your-baby",
+     "style": "disc"
+    },
+    {
+     "text": "Gupta Basuray R, Painter A, Thakrar SB, Westphal K. Neonatal hypoglycemia. Pediatr Clin North Am. 2025;72(4):597–604. doi:10.1016/j.pcl.2025.04.002.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-43"
+  },
+  {
+   "type": "ul",
+   "page": 294,
+   "items": [
+    {
+     "text": "Dinu D, Hagan JL, Rozance PJ. Variability in diagnosis and management of hypoglycemia in neonatal intensive care unit. Am J Perinatol. 2024;41(14):1990–8. doi:10.1055/s-0044-1785491.",
+     "style": "disc"
+    },
+    {
+     "text": "Harding JE, Alsweiler JM, Edwards TE, McKinlay CJ. Neonatal hypoglycaemia. BMJ Med. 2024;3(1):e000544. Available from: https://bmjmedicine.bmj.com/content/3/1/e000544",
+     "style": "disc"
+    },
+    {
+     "text": "NHS Greater Glasgow and Clyde. Hypoglycaemia: Term Infants (948). GGC Paediatric Guidelines. 2023. Available from: https://clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/neonatology/hypoglycaemia-term-infants-948/",
+     "style": "disc"
+    },
+    {
+     "text": "Thompson-Branch A, Havranek T. Neonatal hypoglycemia. Pediatr Rev. 2017;38(4):147–57. Available from: https://publications.aap.org/pediatricsinreview/article/38/4/147/35039/Neonatal- Hypoglycemia",
+     "style": "disc"
+    }
+   ],
+   "id": "5.3-44"
+  }
+ ],
+ "charts": [
+  {
+   "id": "hypoglycaemia-management",
+   "section": "5.3",
+   "page": 291,
+   "kind": "figure",
+   "title": "Management of Neonatal Hypoglycaemia (August 2025)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/hypoglycaemia-management.webp",
+   "pdfText": [],
+   "text": [
+    "# MANAGEMENT OF NEONATAL HYPOGLYCAEMIA",
+    "**AUGUST 2025**",
+    "> ≥1 Hypoglycaemia Risk Factor Present",
+    "≥1 hypoglycaemia clinical sign / diagnosis present",
+    "> Check glucose 2-4 hours after birth",
+    "> If Hypoglycaemia confirmed",
+    "# Asymptomatic baby≥37 weeks Blood glucose < 2 mmol L",
+    "# Asymptomatic baby <37 weeks Blood glucose < 2.6 mmol L",
+    "> - Initiate feeding and / or oral 40% glucose gel then",
+    "- Check blood glucose after 30 minutes",
+    "- Repeat glucose gel maximum 2 doses per episode, 6 doses in 48 hours",
+    "- If hypoglycaemia persists →",
+    "# Symptomatic or severe (Blood Glucose <1 mmol L or clinical signs)",
+    "> - I/V Dextrox 10 % 2.5ml / kg bolus followed by 60 ml / kg /day 1",
+    "- Check glucose pre each feed (2-3 hourly approximately",
+    "- If hypoglycaemia persists",
+    "> - Refer to endocrinology",
+    "- Consider hypoglycaemia screening",
+    "- Consider hyperinsulinism"
+   ],
+   "region": {
+    "pdf_page": 315,
+    "box": [
+     88,
+     58,
+     548,
+     500
+    ]
+   }
+  },
+  {
+   "id": "hypoglycaemia-flowchart-2",
+   "section": "5.3",
+   "page": 292,
+   "kind": "figure",
+   "title": "Flowchart2: Blood glucose <1.0mmol/l and/ or clinical signs consistent with hypoglycaemia",
+   "group": "chart",
+   "image": "neonatal-guideline/book/hypoglycaemia-flowchart-2.webp",
+   "pdfText": [
+    "GUIDELINES ON MANAGEMENT OF NEONATAL HYPOGLYCAEMIA",
+    "August (2025)",
+    "Flowchart2: Blood glucose <1.0mmol/l and/ or clinical signs consistent with hypoglycaemia.",
+    "Obtain intravenous (IV access).",
+    "Collect blood sample for laboratory confirmation of blood glucose and hypoglycaemia screening tests",
+    "Consider screening and treatment for sepsis.",
+    "Admit to Neonatal Unit.",
+    "Unable to obtain immediate IV access.",
+    "40% dextrose gel 200mg/kg massaged into the",
+    "Give IV 10% glucose 2.5ml/kg.",
+    "buccal mucosa can be given while IV access is",
+    "Start IV infusion of 10% glucose at 60ml/kg/d. obtained OR intramuscular glucagon (200",
+    "micrograms/kg).",
+    "Continue to feed orally if no contraindication (breast or formula).",
+    "Recheck blood glucose after 30 minutes.",
+    "Blood glucose <1.0mmol/l or Is the blood glucose 1.0- Blood glucose >2.5mmol/l.",
+    "abnormal clinical signs. 2.5mmol/l and no abnormal",
+    "**clinical signs?** • Slow wean of IV infusion.",
+    "Give IV 10% glucose",
+    "2.5ml/kg. • Increase glucose delivery • Continue enteral feeds.",
+    "rate by 2mg/kg/minute by",
+    "Increase glucose delivery increasing volume and/ or • Continue to monitor blood",
+    "rate by 2mg/kg/minute by concentration of glucose glucose until infant is on full",
+    "increasing volume and/ or infusion\\*. enteral feeds and blood",
+    "concentration of glucose glucose values are",
+    "infusion\\*. • Continue to feed if no >2.5mmol/l or 3.0mmol/l in",
+    "contraindication. cases of hyperinsulinism",
+    "Recheck BG after 30 over several fast feed",
+    "minutes. • Recheck blood glucose cycles for at least 24 hours.",
+    "after 30 minutes.",
+    "Repeat cycle if BG",
+    "**<1.0mmol/l or there are** • IV 10% dextrose bolus not",
+    "**abnormal clinical signs.** indicated."
+   ],
+   "text": [
+    "# GUIDELINES ON MANAGEMENT OF NEONATAL HYPOGLYCAEMIA",
+    "**August (2025)**",
+    "**Flowchart2: Blood glucose <1.0mmol/l and/ or clinical signs consistent with hypoglycaemia.**",
+    "> **Obtain intravenous (IV access).**",
+    "- Collect blood sample for laboratory confirmation of blood glucose and hypoglycaemia screening tests",
+    "- Consider screening and treatment for sepsis.",
+    "- **Admit to Neonatal Unit.**",
+    "> **Unable to obtain immediate IV access.** → 40% dextrose gel 200mg/kg massaged into the buccal mucosa can be given while IV access is obtained OR intramuscular glucagon (200 micrograms/kg).",
+    "> - Give IV 10% glucose 2.5ml/kg.",
+    "- Start IV infusion of 10% glucose at 60ml/kg/d.",
+    "> - Continue to feed orally if no contraindication (breast or formula).",
+    "- **Recheck blood glucose after 30 minutes.**",
+    "# Blood glucose <1.0mmol/l or abnormal clinical signs.",
+    "- Give IV 10% glucose 2.5ml/kg.",
+    "- Increase glucose delivery rate by 2mg/kg/minute by increasing volume and/ or concentration of glucose infusion*.",
+    "- Recheck BG after 30 minutes.",
+    "- **Repeat cycle if BG <1.0mmol/l or there are abnormal clinical signs.**",
+    "# Is the blood glucose 1.0-2.5mmol/l and no abnormal clinical signs?",
+    "- Increase glucose delivery rate by 2mg/kg/minute by increasing volume and/ or concentration of glucose infusion*.",
+    "- Continue to feed if no contraindication.",
+    "- Recheck blood glucose after 30 minutes.",
+    "- IV 10% dextrose bolus not indicated.",
+    "# Blood glucose >2.5mmol/l.",
+    "- Slow wean of IV infusion.",
+    "- Continue enteral feeds.",
+    "- Continue to monitor blood glucose until infant is on full enteral feeds and blood glucose values are >2.5mmol/l or 3.0mmol/l in cases of hyperinsulinism over several fast feed cycles for at least 24 hours."
+   ],
+   "region": {
+    "pdf_page": 316,
+    "box": [
+     60,
+     68,
+     548,
+     712
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

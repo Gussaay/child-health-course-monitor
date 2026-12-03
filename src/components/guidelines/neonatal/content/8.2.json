@@ -1,0 +1,1032 @@
+{
+ "id": "8.2",
+ "title": "8.2 Disorders of Sex Development (DSD)",
+ "pages": [
+  455,
+  462
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 455,
+   "text": "8.2 Disorders of Sex Development (DSD)",
+   "id": "8.2-1"
+  },
+  {
+   "type": "p",
+   "page": 455,
+   "text": "Key points:",
+   "id": "8.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 455,
+   "items": [
+    {
+     "text": "**Ambiguous genitalia** is a congenital anomaly in which the external genital appearance does not clearly correspond to the typical male or female phenotype. It represents the clinical manifestation of an underlying Disorder of Sex Development (DSD)—a condition where chromosomal, gonadal or hormonal sex are discordant with phenotypic sex.",
+     "style": "disc"
+    },
+    {
+     "text": "DSD is a neonatal emergency, especially when due to salt-wasting congenital adrenal hyperplasia (CAH), which may lead to shock, hyponatremia, hyperkalaemia, and life-threatening adrenal crisis. It is a social emergency as well.",
+     "style": "disc"
+    },
+    {
+     "text": "Early recognition, correct diagnosis, and careful psychosocial communication are essential because incorrect sex assignment, misdiagnosis, or rushed management can result in long-term psychological, social, and medical consequences.",
+     "style": "disc"
+    },
+    {
+     "text": "**Importance of Labour-Room Examination** A focused genital examination immediately after birth is crucial for early detection. In the labour room, the neonatologist should evaluate:",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 455,
+   "text": "8.2.1 Key Findings Suggestive of DSD",
+   "id": "8.2-4"
+  },
+  {
+   "type": "ul",
+   "page": 455,
+   "items": [
+    {
+     "text": "Phallic structure of intermediate size (clitoromegaly or micropenis).",
+     "style": "disc"
+    },
+    {
+     "text": "Severe hypospadias (especially proximal) with undescended testes.",
+     "style": "disc"
+    },
+    {
+     "text": "Bifid or fused labioscrotal folds.",
+     "style": "disc"
+    },
+    {
+     "text": "Non-palpable gonads in any newborn with scrotal-like structures.",
+     "style": "disc"
+    },
+    {
+     "text": "Bilateral impalpable testes in a newborn who appears male.",
+     "style": "disc"
+    },
+    {
+     "text": "A large clitoris or enlarged genital tubercle in a newborn who appears female.",
+     "style": "disc"
+    },
+    {
+     "text": "Conflicting features: e.g., labioscrotal fusion and vaginal opening.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-5"
+  },
+  {
+   "type": "h3",
+   "page": 455,
+   "text": "8.2.2 Immediate Labour-Room Actions",
+   "id": "8.2-6"
+  },
+  {
+   "type": "ul",
+   "page": 455,
+   "items": [
+    {
+     "text": "**Do not** declare the infant as “boy” or “girl” until assessment is completed.",
+     "style": "disc"
+    },
+    {
+     "text": "Keep the baby **warm, stable**, and continue routine newborn care.",
+     "style": "disc"
+    },
+    {
+     "text": "Notify the **neonatal team** and prepare for early endocrine evaluation.",
+     "style": "disc"
+    },
+    {
+     "text": "If shock, vomiting, or abnormal vitals → treat as **possible adrenal crisis**.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-7"
+  },
+  {
+   "type": "h3",
+   "page": 456,
+   "text": "8.2.3 46, XX DSD (Virilized Female)",
+   "id": "8.2-8"
+  },
+  {
+   "type": "p",
+   "page": 456,
+   "text": "**Definition** Female karyotype with Virilized/ambiguous external genitalia from excess androgen exposure. **Most common cause**: 21-hydroxylase deficiency CAH (≈90% of cases). Pathophysiology",
+   "id": "8.2-9"
+  },
+  {
+   "type": "ul",
+   "page": 456,
+   "items": [
+    {
+     "text": "Normal ovaries.",
+     "style": "disc"
+    },
+    {
+     "text": "Internal female genitalia (uterus present).",
+     "style": "disc"
+    },
+    {
+     "text": "External genital virilization (clitoromegaly, fusion)",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-10"
+  },
+  {
+   "type": "p",
+   "page": 456,
+   "text": "Other causes",
+   "id": "8.2-11"
+  },
+  {
+   "type": "ul",
+   "page": 456,
+   "items": [
+    {
+     "text": "Maternal androgen excess (tumours, medications).",
+     "style": "disc"
+    },
+    {
+     "text": "Rare defects: 11β-hydroxylase deficiency, P450 oxidoreductase deficiency.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-12"
+  },
+  {
+   "type": "h3",
+   "page": 456,
+   "text": "8.2.4 46, XY DSD (Under Virilized Male)",
+   "id": "8.2-13"
+  },
+  {
+   "type": "p",
+   "page": 456,
+   "text": "Causes",
+   "id": "8.2-14"
+  },
+  {
+   "type": "ul",
+   "page": 456,
+   "items": [
+    {
+     "text": "Androgen insensitivity syndrome (AIS)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Complete AIS: external female genitalia, absent uterus, undescended testes.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "5-α reductase deficiency",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Undervirilized genitalia at birth, virilization at puberty.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Testicular dysgenesis",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Low testosterone and AMH.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Enzymatic defects** (17β-HSD deficiency, steroidogenic defects).",
+     "style": "disc"
+    },
+    {
+     "text": "Disorders of androgen synthesis/action.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-15"
+  },
+  {
+   "type": "p",
+   "page": 456,
+   "text": "Sex Chromosome DSD",
+   "id": "8.2-16"
+  },
+  {
+   "type": "ul",
+   "page": 456,
+   "items": [
+    {
+     "text": "**Turner syndrome (45, X)** – streak gonads, female phenotype.",
+     "style": "disc"
+    },
+    {
+     "text": "**Mixed gonadal dysgenesis (45, X/46, XY)** – ambiguous genitalia, asymmetric gonads.",
+     "style": "disc"
+    },
+    {
+     "text": "**Ovotesticular DSD** – both ovarian and testicular tissue.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-17"
+  },
+  {
+   "type": "h3",
+   "page": 456,
+   "text": "8.2.5 Criteria for Suspecting a DSD in the Newborn",
+   "id": "8.2-18"
+  },
+  {
+   "type": "p",
+   "page": 456,
+   "text": "A neonate is considered to have a suspected DSD if any of the following are present: Genital criteria",
+   "id": "8.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 456,
+   "items": [
+    {
+     "text": "Ambiguous appearance (neither typical male nor female).",
+     "style": "disc"
+    },
+    {
+     "text": "Severe hypospadias (proximal) ± undescended testes.",
+     "style": "disc"
+    },
+    {
+     "text": "Bilateral non-palpable testes.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-20"
+  },
+  {
+   "type": "ul",
+   "page": 457,
+   "items": [
+    {
+     "text": "Micropenis (<2 cm in term infant).",
+     "style": "disc"
+    },
+    {
+     "text": "Clitoromegaly (>1 cm).",
+     "style": "disc"
+    },
+    {
+     "text": "Labioscrotal fusion or bifid scrotum.",
+     "style": "disc"
+    },
+    {
+     "text": "Apparent female genitalia with a palpable gonad (suggests testicular tissue).",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-21"
+  },
+  {
+   "type": "h4",
+   "page": 457,
+   "text": "Systemic criteria",
+   "id": "8.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 457,
+   "items": [
+    {
+     "text": "Poor feeding, vomiting, dehydration at 5–14 days → suspect **salt-wasting CAH**.",
+     "style": "disc"
+    },
+    {
+     "text": "Hyponatremia, hyperkalaemia, shock → emergency endocrine evaluation.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-23"
+  },
+  {
+   "type": "h3",
+   "page": 457,
+   "text": "8.2.6 Clinical Features",
+   "id": "8.2-24"
+  },
+  {
+   "type": "h4",
+   "page": 457,
+   "text": "In Newborns",
+   "id": "8.2-25"
+  },
+  {
+   "type": "ul",
+   "page": 457,
+   "items": [
+    {
+     "text": "Ambiguous genitalia.",
+     "style": "disc"
+    },
+    {
+     "text": "Labial/scrotal fusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Non palpable gonads.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe hypospadias.",
+     "style": "disc"
+    },
+    {
+     "text": "Clitoromegaly ± pigmented labia.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-26"
+  },
+  {
+   "type": "h4",
+   "page": 457,
+   "text": "Later Presentation",
+   "id": "8.2-27"
+  },
+  {
+   "type": "ul",
+   "page": 457,
+   "items": [
+    {
+     "text": "Delayed puberty.",
+     "style": "disc"
+    },
+    {
+     "text": "Primary amenorrhea.",
+     "style": "disc"
+    },
+    {
+     "text": "Gynecomastia.",
+     "style": "disc"
+    },
+    {
+     "text": "Virilization in genetic females.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-28"
+  },
+  {
+   "type": "h4",
+   "page": 457,
+   "text": "Investigations",
+   "id": "8.2-29"
+  },
+  {
+   "type": "p",
+   "page": 457,
+   "text": "First-Line Tests (within first 24 hours)",
+   "id": "8.2-30"
+  },
+  {
+   "type": "ul",
+   "page": 457,
+   "items": [
+    {
+     "text": "Karyotype + rapid FISH for SRY.",
+     "style": "disc"
+    },
+    {
+     "text": "Serum Electrolytes (Na⁺, K⁺, HCO₃⁻).",
+     "style": "disc"
+    },
+    {
+     "text": "Glucose.",
+     "style": "disc"
+    },
+    {
+     "text": "17-OHP (for CAH screening).",
+     "style": "disc"
+    },
+    {
+     "text": "Pelvic/abdominal ultrasound → uterus, gonads, adrenal enlargement.",
+     "style": "disc"
+    },
+    {
+     "text": "Cortisol, ACTH, renin/aldosterone.",
+     "style": "disc"
+    },
+    {
+     "text": "Testosterone, DHT, androstenedione.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-31"
+  },
+  {
+   "type": "h4",
+   "page": 457,
+   "text": "Focused Tests",
+   "id": "8.2-32"
+  },
+  {
+   "type": "ul",
+   "page": 457,
+   "items": [
+    {
+     "text": "hCG stimulation test for testosterone synthesis defects.",
+     "style": "disc"
+    },
+    {
+     "text": "ACTH stimulation test if CAH variant suspected.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-33"
+  },
+  {
+   "type": "ul",
+   "page": 458,
+   "items": [
+    {
+     "text": "AMH (Anti-Müllerian Hormone) for testicular presence and Sertoli cell function.",
+     "style": "disc"
+    },
+    {
+     "text": "Microarray/NGS (Next-Generation Sequencing) panel if unclear aetiology.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-34"
+  },
+  {
+   "type": "h3",
+   "page": 458,
+   "text": "8.2.7 Management:",
+   "id": "8.2-35"
+  },
+  {
+   "type": "p",
+   "page": 458,
+   "text": "Immediate Priorities (First 24–48 hours)",
+   "id": "8.2-36"
+  },
+  {
+   "type": "h4",
+   "page": 458,
+   "text": "Stabilization",
+   "id": "8.2-37"
+  },
+  {
+   "type": "ul",
+   "page": 458,
+   "items": [
+    {
+     "text": "Monitor vitals, hydration, and electrolytes.",
+     "style": "disc"
+    },
+    {
+     "text": "Treat possible adrenal crisis immediately:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "IV hydrocortisone,",
+       "style": "circle"
+      },
+      {
+       "text": "0.9% saline boluses,",
+       "style": "circle"
+      },
+      {
+       "text": "Correct hyperkalaemia if present,",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Start fludrocortisone and oral NaCl if salt-wasting.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid Early Sex Assignment",
+     "style": "disc"
+    },
+    {
+     "text": "Use neutral language: “your baby”, “your child”.",
+     "style": "disc"
+    },
+    {
+     "text": "Explain that a **temporary period of evaluation** is necessary.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Decision based on:",
+     "style": "num",
+     "num": "2.",
+     "items": [
+      {
+       "text": "Karyotype and gonadal type",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "Internal reproductive structures (uterus/ovaries/testes)",
+       "style": "num",
+       "num": "2."
+      },
+      {
+       "text": "Potential for fertility",
+       "style": "num",
+       "num": "3."
+      },
+      {
+       "text": "Endocrine function and pubertal potential",
+       "style": "num",
+       "num": "4."
+      },
+      {
+       "text": "Surgical reconstructive options and functional outcomes",
+       "style": "num",
+       "num": "5."
+      },
+      {
+       "text": "Religious opinion.",
+       "style": "num",
+       "num": "6."
+      },
+      {
+       "text": "Family factors.",
+       "style": "num",
+       "num": "7."
+      },
+      {
+       "text": "Cultural factors",
+       "style": "num",
+       "num": "8."
+      }
+     ]
+    }
+   ],
+   "id": "8.2-38"
+  },
+  {
+   "type": "h3",
+   "page": 458,
+   "text": "8.2.8 NICU vs Ward Placement",
+   "id": "8.2-39"
+  },
+  {
+   "type": "h4",
+   "page": 458,
+   "text": "NICU Admission If:",
+   "id": "8.2-40"
+  },
+  {
+   "type": "ul",
+   "page": 458,
+   "items": [
+    {
+     "text": "Suspected or confirmed **CAH**, especially salt-wasting.",
+     "style": "disc"
+    },
+    {
+     "text": "Electrolyte abnormalities.",
+     "style": "disc"
+    },
+    {
+     "text": "Dehydration, vomiting, hypoglycaemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Hemodynamic instability.",
+     "style": "disc"
+    },
+    {
+     "text": "Need for frequent monitoring/blood sampling.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-41"
+  },
+  {
+   "type": "h4",
+   "page": 459,
+   "text": "Mother–Baby Ward Is Acceptable If:",
+   "id": "8.2-42"
+  },
+  {
+   "type": "ul",
+   "page": 459,
+   "items": [
+    {
+     "text": "The baby is clinically stable,",
+     "style": "disc"
+    },
+    {
+     "text": "No electrolyte disturbance,",
+     "style": "disc"
+    },
+    {
+     "text": "No features of adrenal crisis,",
+     "style": "disc"
+    },
+    {
+     "text": "Genital anomaly only, pending investigations.",
+     "style": "disc"
+    },
+    {
+     "text": "Rooming-in is encouraged if appropriate, to support bonding and reduce parental anxiety.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-43"
+  },
+  {
+   "type": "h3",
+   "page": 459,
+   "text": "8.2.9 Multidisciplinary Management",
+   "id": "8.2-44"
+  },
+  {
+   "type": "h4",
+   "page": 459,
+   "text": "The DSD Team",
+   "id": "8.2-45"
+  },
+  {
+   "type": "ul",
+   "page": 459,
+   "items": [
+    {
+     "text": "Neonatologist",
+     "style": "disc"
+    },
+    {
+     "text": "Paediatric endocrinologist",
+     "style": "disc"
+    },
+    {
+     "text": "Paediatric urologist/surgeon",
+     "style": "disc"
+    },
+    {
+     "text": "Clinical geneticist",
+     "style": "disc"
+    },
+    {
+     "text": "Psychologist/psychiatrist",
+     "style": "disc"
+    },
+    {
+     "text": "Social worker",
+     "style": "disc"
+    },
+    {
+     "text": "Ethics committee (when needed)",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-46"
+  },
+  {
+   "type": "p",
+   "page": 459,
+   "text": "Early referral (<48 hrs) is recommended in all suspected DSD.",
+   "id": "8.2-47"
+  },
+  {
+   "type": "h4",
+   "page": 459,
+   "text": "Counselling Parents",
+   "id": "8.2-48"
+  },
+  {
+   "type": "p",
+   "page": 459,
+   "text": "General Principles",
+   "id": "8.2-49"
+  },
+  {
+   "type": "ul",
+   "page": 459,
+   "items": [
+    {
+     "text": "Meet both parents together in a quiet, private space.",
+     "style": "disc"
+    },
+    {
+     "text": "Use simple, non-directive, non-judgmental language.",
+     "style": "disc"
+    },
+    {
+     "text": "Emphasize **health first**, gender assignment later.",
+     "style": "disc"
+    },
+    {
+     "text": "Clarify that:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Their child is not in immediate danger unless CAH is suspected.",
+       "style": "circle"
+      },
+      {
+       "text": "Many infants with DSD grow normally and thrive.",
+       "style": "circle"
+      },
+      {
+       "text": "Clear answers require several tests.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "8.2-50"
+  },
+  {
+   "type": "h4",
+   "page": 459,
+   "text": "What to Say",
+   "id": "8.2-51"
+  },
+  {
+   "type": "ul",
+   "page": 459,
+   "items": [
+    {
+     "text": "“Your baby’s genitalia look different than usual, so we want to understand how their body is developing internally.”",
+     "style": "disc"
+    },
+    {
+     "text": "“We will avoid assigning boy or girl until we have complete information.”",
+     "style": "disc"
+    },
+    {
+     "text": "“You did nothing to cause this.”",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-52"
+  },
+  {
+   "type": "h4",
+   "page": 460,
+   "text": "What to Avoid",
+   "id": "8.2-53"
+  },
+  {
+   "type": "ul",
+   "page": 460,
+   "items": [
+    {
+     "text": "Avoid terms like “hermaphrodite”.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid speculation about final sex assignment.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid reassurance until results are confirmed.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-54"
+  },
+  {
+   "type": "h3",
+   "page": 460,
+   "text": "8.2.10 Ongoing Management",
+   "id": "8.2-55"
+  },
+  {
+   "type": "h4",
+   "page": 460,
+   "text": "Hormonal Treatment",
+   "id": "8.2-56"
+  },
+  {
+   "type": "ul",
+   "page": 460,
+   "items": [
+    {
+     "text": "CAH → lifelong glucocorticoids; mineralocorticoid ± salt.",
+     "style": "disc"
+    },
+    {
+     "text": "Hypogonadism → sex hormone replacement during puberty.",
+     "style": "disc"
+    },
+    {
+     "text": "5-α reductase deficiency → possible DHT therapy.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-57"
+  },
+  {
+   "type": "h4",
+   "page": 460,
+   "text": "Surgical Management",
+   "id": "8.2-58"
+  },
+  {
+   "type": "ul",
+   "page": 460,
+   "items": [
+    {
+     "text": "Irreversible genital surgery should be **delayed** until the child can participate in decisions.",
+     "style": "disc"
+    },
+    {
+     "text": "Exceptions:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Urinary obstruction,",
+       "style": "circle"
+      },
+      {
+       "text": "Recurrent infections,",
+       "style": "circle"
+      },
+      {
+       "text": "High malignancy risk gonads → consider gonadectomy.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "8.2-59"
+  },
+  {
+   "type": "h4",
+   "page": 460,
+   "text": "Psychosocial Support",
+   "id": "8.2-60"
+  },
+  {
+   "type": "ul",
+   "page": 460,
+   "items": [
+    {
+     "text": "Long-term counselling for the family.",
+     "style": "disc"
+    },
+    {
+     "text": "Peer support groups.",
+     "style": "disc"
+    },
+    {
+     "text": "Monitoring psychological well-being through childhood and adolescence.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-61"
+  },
+  {
+   "type": "h4",
+   "page": 460,
+   "text": "Long-Term Follow-Up",
+   "id": "8.2-62"
+  },
+  {
+   "type": "ul",
+   "page": 460,
+   "items": [
+    {
+     "text": "Growth monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Puberty onset and progression.",
+     "style": "disc"
+    },
+    {
+     "text": "Fertility potential.",
+     "style": "disc"
+    },
+    {
+     "text": "Tumour surveillance for dysgenetic gonads.",
+     "style": "disc"
+    },
+    {
+     "text": "Sexual health and psychological outcomes.",
+     "style": "disc"
+    },
+    {
+     "text": "Transition to adult DSD services.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-63"
+  },
+  {
+   "type": "chart",
+   "page": 461,
+   "chart": "fig-461-1",
+   "id": "8.2-64"
+  },
+  {
+   "type": "h4",
+   "page": 462,
+   "text": "References",
+   "id": "8.2-65"
+  },
+  {
+   "type": "ul",
+   "page": 462,
+   "items": [
+    {
+     "text": "Lee PA, Houk CP, Ahmed SF, Hughes IA. **Consensus statement on management of intersex disorders**. Pediatrics. 2006.",
+     "style": "disc"
+    },
+    {
+     "text": "Speiser PW, Arlt W, Auchus RJ, et al. **CAH: Endocrine Society Clinical Practice Guideline**. J Clin Endocrinol Metab. 2018.",
+     "style": "disc"
+    },
+    {
+     "text": "Kliegman RM, St. Geme JW, et al. **Nelson Textbook of Pediatrics**, 21st Ed. 2020.",
+     "style": "disc"
+    },
+    {
+     "text": "Brook CGD, Clayton PE, Brown RS. **Clinical Pediatric Endocrinology**, 7th Ed. 2019.",
+     "style": "disc"
+    },
+    {
+     "text": "Dawson KJ, et al. **Global Disorders of Sex Development Update**. Lancet Diabetes Endocrinol. 2021.",
+     "style": "disc"
+    },
+    {
+     "text": "Achermann JC, Domenice S, et al. **Disorders of Sex Development: Current Concepts**. Nat Rev Endocrinol. 2020.",
+     "style": "disc"
+    },
+    {
+     "text": "Wherrett DK. Approach to the Newborn with Ambiguous Genitalia. UpToDate, 2024.",
+     "style": "disc"
+    },
+    {
+     "text": "Ahmed SF, Krone N, et al. Society for Endocrinology UK Guidance on Initial Evaluation of DSD. Clin Endocrinol. 2021.",
+     "style": "disc"
+    },
+    {
+     "text": "Cools M, Looijenga L, et al. **DSD & Germ Cell Tumour Risk Update**. Nat Rev Urol. 2018.",
+     "style": "disc"
+    },
+    {
+     "text": "Houk CP, Lee PA. **Update on DSD Terminology and Management**. J Pediatr Endocrinol Metab. 2022.",
+     "style": "disc"
+    }
+   ],
+   "id": "8.2-66"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-461-1",
+   "section": "8.2",
+   "page": 461,
+   "kind": "figure",
+   "title": "Ambiguous Genitalia and Its Management",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-461-1.webp",
+   "pdfText": [],
+   "text": [
+    "# AMBIGUOUS GENITALIA",
+    "> INITIAL ASSESSMENT",
+    "> LAB TESTS",
+    "> IMAGING",
+    "# ITS MANAGEMENT",
+    "> MULTIDISCIPLINARY TEAM",
+    "> DISCUSS TREATMENT OPTIONS",
+    "> FAMILY COUNSELLING",
+    "> SURGICAL INTERVENTTION"
+   ],
+   "region": {
+    "pdf_page": 485,
+    "box": [
+     72.0,
+     72.0,
+     522.9,
+     372.6
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

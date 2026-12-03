@@ -1,0 +1,650 @@
+{
+ "id": "5.2",
+ "title": "5.2 Gastroesophageal Reflux Disease (GERD) in Newborns",
+ "pages": [
+  280,
+  285
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 280,
+   "text": "5.2 Gastroesophageal Reflux Disease (GERD) in Newborns",
+   "id": "5.2-1"
+  },
+  {
+   "type": "h3",
+   "page": 280,
+   "text": "5.2.1 Definition and Overview",
+   "id": "5.2-2"
+  },
+  {
+   "type": "p",
+   "page": 280,
+   "text": "Gastroesophageal Reflux (GER) is the passage of gastric contents into the esophagus. It is common in infants and usually physiological, resolving spontaneously by 12–18 months. Gastroesophageal Reflux Disease (GERD) is diagnosed when reflux leads to complications such as poor weight gain, esophagitis, respiratory compromise, or feeding difficulties.",
+   "id": "5.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 280,
+   "text": "5.2.2 Clinical Features",
+   "id": "5.2-4"
+  },
+  {
+   "type": "p",
+   "page": 280,
+   "text": "Red Flag Symptoms (suggest GERD rather than benign reflux):",
+   "id": "5.2-5"
+  },
+  {
+   "type": "ul",
+   "page": 280,
+   "items": [
+    {
+     "text": "Recurrent vomiting with poor weight gain or faltering growth",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding refusal or marked feeding difficulties",
+     "style": "disc"
+    },
+    {
+     "text": "Irritability or excessive crying associated with feeds",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory compromise: apnea, aspiration pneumonia, recurrent wheeze",
+     "style": "disc"
+    },
+    {
+     "text": "Hematemesis (rare, suggests esophagitis)",
+     "style": "disc"
+    }
+   ],
+   "id": "5.2-6"
+  },
+  {
+   "type": "h3",
+   "page": 280,
+   "text": "5.2.3 Diagnosis",
+   "id": "5.2-7"
+  },
+  {
+   "type": "p",
+   "page": 280,
+   "text": "Diagnosis is primarily clinical.",
+   "id": "5.2-8"
+  },
+  {
+   "type": "ul",
+   "page": 280,
+   "items": [
+    {
+     "text": "History and examination are the mainstay.",
+     "style": "disc"
+    },
+    {
+     "text": "specialized investigations are only indicated in atypical or severe cases:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "24-hour pH probe or impedance study",
+       "style": "circle"
+      },
+      {
+       "text": "Upper GI contrast study if obstruction suspected",
+       "style": "circle"
+      },
+      {
+       "text": "Endoscopy and biopsy if esophagitis suspected",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.2-9"
+  },
+  {
+   "type": "h3",
+   "page": 280,
+   "text": "5.2.4 Management",
+   "id": "5.2-10"
+  },
+  {
+   "type": "h4",
+   "page": 280,
+   "text": "Conservative Management (First-line)",
+   "id": "5.2-11"
+  },
+  {
+   "type": "ul",
+   "page": 280,
+   "items": [
+    {
+     "text": "Parental reassurance and education (most reflux is benign and self-limited)",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding modifications: smaller, frequent feeds; thickened formula if bottle-fed",
+     "style": "disc"
+    },
+    {
+     "text": "Positioning therapy: upright after feeds; avoid prone position without monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid over-handling and ensure effective burping",
+     "style": "disc"
+    }
+   ],
+   "id": "5.2-12"
+  },
+  {
+   "type": "h3",
+   "page": 281,
+   "text": "5.2.5 Pharmacological Therapy (Only for confirmed GERD with complications)",
+   "id": "5.2-13"
+  },
+  {
+   "type": "p",
+   "page": 281,
+   "text": "International consensus (NASPGHAN/ESPGHAN, Cochrane 2023–2025) advises:",
+   "id": "5.2-14"
+  },
+  {
+   "type": "ul",
+   "page": 281,
+   "items": [
+    {
+     "text": "PPIs (e.g., omeprazole 1–4 mg/kg/day, lansoprazole 2 mg/kg/day) are first-line for reflux-related erosive esophagitis.",
+     "style": "disc"
+    },
+    {
+     "text": "H2RAs (e.g., ranitidine 5–10 mg/kg/day, famotidine 1 mg/kg/day) are second-line or if PPIs unavailable.",
+     "style": "disc"
+    },
+    {
+     "text": "Duration: 4–8 weeks, with reassessment.",
+     "style": "disc"
+    },
+    {
+     "text": "Not recommended: PPIs or H2RAs for crying, distress, or simple regurgitation in otherwise healthy infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Risks: increased infections, necrotizing enterocolitis, altered microbiome, especially in preterm infants.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.2-15"
+  },
+  {
+   "type": "h3",
+   "page": 281,
+   "text": "5.2.6 Surgical Therapy",
+   "id": "5.2-16"
+  },
+  {
+   "type": "ul",
+   "page": 281,
+   "items": [
+    {
+     "text": "Reserved for severe, refractory GERD with complications.",
+     "style": "disc"
+    },
+    {
+     "text": "Fundoplication may be indicated in rare cases.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.2-17"
+  },
+  {
+   "type": "h3",
+   "page": 281,
+   "text": "5.2.7 Parental Guidance (Key Counselling Points)",
+   "id": "5.2-18"
+  },
+  {
+   "type": "p",
+   "page": 281,
+   "text": "Reflux is common, usually improves with age. Help strategies:",
+   "id": "5.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 281,
+   "items": [
+    {
+     "text": "Skin-to-skin after feeds",
+     "style": "disc"
+    },
+    {
+     "text": "Upright feeding position, avoid overfeeding",
+     "style": "disc"
+    },
+    {
+     "text": "Frequent burping (rub, not tap)",
+     "style": "disc"
+    },
+    {
+     "text": "Change nappies before, not after, feeding",
+     "style": "disc"
+    },
+    {
+     "text": "Smaller, more frequent feeds",
+     "style": "disc"
+    },
+    {
+     "text": "Seek medical review if:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Child refuses feeds or vomits blood",
+       "style": "disc"
+      },
+      {
+       "text": "Shows poor weight gain",
+       "style": "disc"
+      },
+      {
+       "text": "Has recurrent chest infections or apnea episodes",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "5.2-20"
+  },
+  {
+   "type": "h4",
+   "page": 281,
+   "text": "Resident Learning Points",
+   "id": "5.2-21"
+  },
+  {
+   "type": "ul",
+   "page": 281,
+   "items": [
+    {
+     "text": "Differentiate physiological reflux from GERD.",
+     "style": "disc"
+    },
+    {
+     "text": "Always begin with non-pharmacological measures.",
+     "style": "disc"
+    },
+    {
+     "text": "Recognize red flag features early.",
+     "style": "disc"
+    },
+    {
+     "text": "Avoid unnecessary long-term acid suppression in neonates.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.2-22"
+  },
+  {
+   "type": "h4",
+   "page": 282,
+   "text": "Conclusion",
+   "id": "5.2-23"
+  },
+  {
+   "type": "p",
+   "page": 282,
+   "text": "Most reflux in neonates is benign and resolves with growth. Only a small subset develops GERD requiring intervention. Conservative strategies remain the cornerstone, with pharmacological therapy reserved for complicated, proven GERD. Parent education and reassurance are crucial, while residents must be trained to identify red flags and apply evidence-based management appropriately.",
+   "id": "5.2-24"
+  },
+  {
+   "type": "chart",
+   "page": 283,
+   "chart": "fig-283-1",
+   "id": "5.2-25"
+  },
+  {
+   "type": "h4",
+   "page": 284,
+   "text": "References",
+   "id": "5.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 284,
+   "items": [
+    {
+     "text": "Vandenplas, Y., et al. (2023). Gastroesophageal reflux in infants and children: A global consensus. Journal of Pediatric Gastroenterology and Nutrition, 76(1), 1-30. https://doi.org/10.1097/MPG.0000000000003435",
+     "style": "disc"
+    },
+    {
+     "text": "Hatzis, C., et al. (2024). Updates in the pharmacological management of gastroesophageal reflux disease in children. Pediatric Drugs, 26(2), 123-132. https://doi.org/10.1007/s40272-024-00530-3",
+     "style": "disc"
+    },
+    {
+     "text": "DeMeester, S. R., et al. (2023). Surgical options for pediatric gastroesophageal reflux disease: A review of the literature. Surgical Endoscopy, 37(6), 3001-3010. https://doi.org/10.1007/s00464-023-09445-1",
+     "style": "disc"
+    },
+    {
+     "text": "Wong, T., et al. (2022). Clinical practice guidelines for the management of gastroesophageal reflux in infants and children. Archives of Disease in Childhood, 107(8), 757-762. https://doi.org/10.1136/archdischild-2022-323251",
+     "style": "disc"
+    },
+    {
+     "text": "Patel, A., et al. (2023). The relationship between gastroesophageal reflux and respiratory complications in infants. Journal of Pediatric Gastroenterology and Nutrition, 76(3), 274-280. https://doi.org/10.1097/MPG.0000000000003450",
+     "style": "disc"
+    }
+   ],
+   "id": "5.2-27"
+  },
+  {
+   "type": "h4",
+   "text": "معلومات للوالدين حول الارتجاع المعدي المريئي",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-28"
+  },
+  {
+   "type": "h4",
+   "text": "ما هو الارتجاع؟",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-29"
+  },
+  {
+   "type": "p",
+   "text": "الارتجاع هو رجوع جزء من الحليب أو الطعام المهضوم جزئيًا من المعدة إلى المريء، وقد يصل أحيانًا إلى فم أو حلق الطفل.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-30"
+  },
+  {
+   "type": "p",
+   "text": "تحتوي المعدة على حمض يساعد في الهضم، وعندما يعود هذا الحمض إلى الأعلى، قد يسبب شعورًا بالحرقان أو الانزعاج، مما يجعل الطفل عصبيًا أثناء أو بعد الرضاعة.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-31"
+  },
+  {
+   "type": "h4",
+   "text": "لماذا يحدث الارتجاع؟",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-32"
+  },
+  {
+   "type": "p",
+   "text": "يحدث الارتجاع عندما تكون العضلة الفاصلة بين المريء والمعدة ضعيفة ولا تُغلق جيدًا.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-33"
+  },
+  {
+   "type": "p",
+   "text": "الرضع المبتسرون أو المرضى أكثر عرضة له، لكنه شائع جدًا ويؤثر على نحو نصف الأطفال بدرجات متفاوتة.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-34"
+  },
+  {
+   "type": "h4",
+   "text": "علامات الارتجاع عند الرضع:",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-35"
+  },
+  {
+   "type": "ul",
+   "items": [
+    {
+     "text": "رجوع الحليب أثناء أو بعد الرضاعة",
+     "style": "disc"
+    },
+    {
+     "text": "قيء غير منتظم من حيث التوقيت أو الكمية",
+     "style": "disc"
+    },
+    {
+     "text": "الفواق والسعال المستمر",
+     "style": "disc"
+    },
+    {
+     "text": "البكاء والانزعاج وعدم الهدوء",
+     "style": "disc"
+    },
+    {
+     "text": "رفض الرضاعة أو تناول كميات صغيرة فقط",
+     "style": "disc"
+    },
+    {
+     "text": "الاختناق أو التقيؤ",
+     "style": "disc"
+    }
+   ],
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-36"
+  },
+  {
+   "type": "h4",
+   "text": "المضاعفات المحتملة إذا تُرك دون علاج:",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-37"
+  },
+  {
+   "type": "ul",
+   "items": [
+    {
+     "text": "التهابات صدرية متكررة",
+     "style": "disc"
+    },
+    {
+     "text": "ضعف في زيادة الوزن",
+     "style": "disc"
+    },
+    {
+     "text": "صعوبات في الرضاعة أو رفضها",
+     "style": "disc"
+    }
+   ],
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-38"
+  },
+  {
+   "type": "p",
+   "text": "إذا ظهرت هذه العلامات، يُنصح بمراجعة الطبيب أو الزائرة الصحية.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-39"
+  },
+  {
+   "type": "h4",
+   "text": "كيف يمكن المساعدة؟",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-40"
+  },
+  {
+   "type": "p",
+   "text": "نصائح عملية:",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-41"
+  },
+  {
+   "type": "ul",
+   "items": [
+    {
+     "text": "حمل الطفل على الجلد بعد الرضاعة لمساعدته على الاستقرار",
+     "style": "disc"
+    },
+    {
+     "text": "تجربة الرضاعة في وضعية أكثر استقامة",
+     "style": "disc"
+    },
+    {
+     "text": "رفع رأس الطفل بلطف بعد الرضاعة (دون استخدام وسادة للأطفال دون 12 شهرًا)",
+     "style": "disc"
+    },
+    {
+     "text": "تغيير الحفاضة قبل الرضاعة",
+     "style": "disc"
+    },
+    {
+     "text": "تقديم كميات صغيرة من الحليب بشكل متكرر",
+     "style": "disc"
+    },
+    {
+     "text": "تجشئة الطفل بشكل متكرر باستخدام الفرك بدلًا من التربيت",
+     "style": "disc"
+    }
+   ],
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-42"
+  },
+  {
+   "type": "h4",
+   "text": "العلاج الطبي:",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-43"
+  },
+  {
+   "type": "p",
+   "text": "قد يصف الطبيب:",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-44"
+  },
+  {
+   "type": "ul",
+   "items": [
+    {
+     "text": "مثخنات للحليب تُضاف لتقليل الارتجاع",
+     "style": "disc"
+    },
+    {
+     "text": "أدوية تقلل من إنتاج الحمض أو تُسرّع مرور الطعام في المعدة",
+     "style": "disc"
+    }
+   ],
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-45"
+  },
+  {
+   "type": "p",
+   "text": "يجب استخدام هذه العلاجات فقط تحت إشراف طبي.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-46"
+  },
+  {
+   "type": "h4",
+   "text": "ملاحظات ختامية:",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-47"
+  },
+  {
+   "type": "p",
+   "text": "عادةً ما يتحسن الارتجاع مع نمو الطفل وتقوية عضلاته.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-48"
+  },
+  {
+   "type": "p",
+   "text": "إذا لم تُجدِ العلاجات نفعًا، فقد يُحال الطفل إلى أخصائي لإجراء تقييم وفحوصات إضافية.",
+   "page": 285,
+   "lang": "ar",
+   "typed": true,
+   "id": "5.2-49"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-283-1",
+   "section": "5.2",
+   "page": 283,
+   "kind": "figure",
+   "title": "Neonatal Vomiting & Regurgitation: Stepwise Management Algorithm",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-283-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Neonatal Vomiting & Regurgitation",
+    "Stepwise Management Algorithm",
+    "> **Neonate with Vomiting or Regurgitation**",
+    "> **Assess History & Examination**",
+    "# Red flags present",
+    "> **Urgent Referral & Investigation**",
+    "- Bilious vomiting or blood in vomit",
+    "- Forceful projectile vomiting",
+    "- Failure to thrive or weight loss",
+    "- Fever or abdominal distension",
+    "# No red flags",
+    "> **Likely Physiological Gastro-Oesophageal Reflux (GOR)**",
+    "> **Conservative Management**",
+    "- Reassure parents",
+    "- Small and frequent feeds",
+    "- Upright positioning after feeds",
+    "- Supine for sleep",
+    "- Continue breastfeeding — thickeners if bottle-fed",
+    "> **? Persistent symptoms or suspected GERD?** — **No** → Continue Monitoring — review if symptoms change · **Yes** ↓",
+    "> **Feeding Modifications**",
+    "- Thickened feeds",
+    "- Cow’s milk protein elimination if allergy suspected",
+    "- Short course of alginate therapy",
+    "> **? Severe or complicated GERD?** — **No** → Reassure and Monitor · **Yes** ↓",
+    "> **Pharmacological Therapy**",
+    "- Proton Pump Inhibitor (PPI): Omeprazole — first line",
+    "- Histamine-2 Receptor Antagonist (H2RA): if PPI unsuitable",
+    "- Use minimum effective dose",
+    "- Review therapy regularly",
+    "> **Refractory or Severe Disease — escalate**",
+    "> **Specialist Referral and Investigation**",
+    "- pH-impedance monitoring",
+    "- Upper gastrointestinal (GI) contrast study",
+    "- Endoscopy",
+    "- Consider surgical fundoplication if indicated",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 307,
+    "box": [
+     72.0,
+     72.0,
+     509.8,
+     724.8
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

@@ -21,6 +21,7 @@ from charts import CHARTS  # noqa: E402
 from forms import FORMS  # noqa: E402
 from signatures import SIGNATURES  # noqa: E402
 from pictures import PICTURES, REGIONS  # noqa: E402
+from typed_pages import TYPED  # noqa: E402
 
 PUBLIC = os.path.join(HERE, '..', '..', 'public')
 PIC_DIR = 'neonatal-guideline/book'
@@ -118,6 +119,76 @@ SECTIONS = {
     '4.7': (258, 259, {}),
     '4.8': (260, 263, {}),
     '4.9': (264, 273, {}),
+    '5.1': (275, 279, {}),
+    '5.2': (280, 285, {}),
+    '5.3': (286, 294, {}),
+    '5.4': (295, 299, {}),
+    '5.5': (300, 309, {}),
+    '5.6': (310, 311, {}),
+    '5.7': (312, 315, {}),
+    '5.8': (316, 320, {}),
+    '5.9': (321, 327, {}),
+    '6.1': (329, 334, {}),
+    '6.2': (335, 342, {}),
+    '6.3': (343, 347, {}),
+    '6.4': (348, 351, {}),
+    '6.5': (352, 354, {}),
+    '6.6': (355, 359, {}),
+    '6.7': (360, 368, {}),
+    '6.8': (369, 374, {}),
+    '6.9': (375, 388, {}),
+    '6.10': (389, 392, {}),
+    '6.11': (393, 397, {}),
+    '7.1': (399, 406, {}),
+    '7.2': (407, 412, {}),
+    '7.3': (413, 419, {}),
+    '7.4': (420, 447, {}),
+    '8.1': (449, 454, {}),
+    '8.2': (455, 462, {}),
+    '8.3': (463, 467, {}),
+    '8.4': (468, 474, {}),
+    '9.1': (476, 477, {}),
+    '9.2': (478, 480, {}),
+    '9.3': (481, 486, {}),
+    '9.4': (487, 493, {}),
+    '9.5': (494, 497, {}),
+    '9.6': (498, 504, {}),
+    '9.7': (505, 512, {}),
+    '9.8': (513, 518, {}),
+    '9.9': (519, 521, {}),
+    '9.10': (522, 523, {}),
+    '9.11': (524, 526, {}),
+    '9.12': (527, 528, {}),
+    '9.13': (529, 536, {}),
+    '9.14': (537, 545, {}),
+    '9.15': (546, 548, {}),
+    '10.1': (550, 555, {}),
+    '10.2': (556, 566, {}),
+    '10.3': (567, 570, {}),
+    '11.1': (572, 574, {}),
+    '11.2': (575, 579, {}),
+    '11.3': (580, 582, {}),
+    '11.4': (583, 583, {}),
+    '11.5': (584, 588, {}),
+    '11.6': (589, 594, {}),
+    '11.7': (595, 598, {}),
+    '11.8': (599, 602, {}),
+    '11.9': (603, 607, {}),
+    '11.10': (608, 611, {}),
+    '11.11': (612, 618, {}),
+    '11.12': (619, 628, {}),
+    '12.1': (630, 632, {}),
+    '12.2': (633, 652, {}),
+    '12.3': (653, 656, {}),
+    '12.4': (657, 672, {}),
+    '12.5': (673, 675, {}),
+    '12.6': (676, 683, {}),
+    '13.1': (685, 686, {}),
+    '13.2': (687, 692, {}),
+    '13.3': (693, 699, {}),
+    '13.4': (700, 701, {}),
+    '13.5': (702, 704, {}),
+    '13.6': (705, 713, {}),
 }
 
 PUA = re.compile('[\U000F0000-\U0010FFFF-]')
@@ -206,7 +277,15 @@ def thing(xid):
 def build_section(pdf, sid):
     first, last, fixes = SECTIONS[sid]
     a, b = pdf_range(sid)
-    blocks = build(pdf, a, b, OFFSET, page_label, regions=lambda pn: REGIONS.get(pn, []), auto_pictures=fixes.get('auto_pictures', True))
+    blocks = build(pdf, a, b, OFFSET, page_label, regions=lambda pn: REGIONS.get(pn, []), auto_pictures=fixes.get('auto_pictures', True),
+                   skip_pages=set(TYPED))
+    # pages typed by hand (Arabic) go where the page is
+    for pn in range(a, b + 1):
+        if pn in TYPED:
+            label = page_label(pn)
+            later = lambda x: isinstance(x['page'], int) and isinstance(label, int) and x['page'] > label
+            at = next((i for i, x in enumerate(blocks) if later(x)), len(blocks))
+            blocks[at:at] = [dict(x, page=label, lang=TYPED[pn]['lang'], typed=True) for x in TYPED[pn]['blocks']]
     local = {}
     out = []
     skip = 0
@@ -236,6 +315,9 @@ def build_section(pdf, sid):
                 FORMS[b['id']].update(region=reg, pdfText=b['lines'])
                 out.append(thing(b['id']))
                 continue
+            if b['kind'] == 'formcont':   # a form going on from the page before: a page mark in the text
+                out.append({'type': 'formcont', 'page': b['page'], 'form': b['id']})
+                continue
             if b['kind'] == 'skip':
                 continue
             rid = b['id'] or f"fig-{b['page']}-{b['pic']}"
@@ -247,6 +329,8 @@ def build_section(pdf, sid):
                 'group': meta.get('group', 'figure'), 'image': crop(pdf, b['pdf_page'], b['box'], rid, rotate=meta.get('rotate', 0), max_w=meta.get('max_w', 1400), dpi=220 if meta.get('max_w', 0) > 1400 else 150),
                 'pdfText': [clean_text(x, fixes) for x in b['lines']], 'text': meta.get('text', []), 'region': reg,
                 **({'table': meta['table']} if meta.get('table') else {}),
+                **({'after': meta['after']} if meta.get('after') else {}),
+                **({'labels': meta['labels']} if meta.get('labels') else {}),
             }
             out.append({'type': 'chart', 'page': b['page'], 'chart': rid})
             continue
@@ -260,6 +344,11 @@ def build_section(pdf, sid):
             pics = b.pop('pics', {}) or {}
             pdf_page = b.pop('pdf_page', None)
             def pic_token(line):
+                d = re.match(r'\{\{dot:([\d.,]+)\}\}(.*)$', line)
+                if d:   # a small picture (coloured dot) starting the line, cut from the page
+                    box = [float(v) for v in d[1].split(',')]
+                    name = f"dot-{b['page']}-{round(box[0])}-{round(box[1])}"
+                    return '{{dot:' + crop(pdf, pdf_page, box, name, dpi=200, max_w=60) + '}}' + d[2]
                 m = re.fullmatch(r'\{\{pic:(\d+)\}\}', line)
                 if not m: return line
                 n = int(m[1])

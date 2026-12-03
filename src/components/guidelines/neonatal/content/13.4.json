@@ -1,0 +1,203 @@
+{
+ "id": "13.4",
+ "title": "13.4 Drainage of pneumothorax.",
+ "pages": [
+  700,
+  701
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 700,
+   "text": "13.4 Drainage of pneumothorax.",
+   "id": "13.4-1"
+  },
+  {
+   "type": "ul",
+   "page": 700,
+   "items": [
+    {
+     "text": "A pneumothorax is the accumulation of gas in the pleural cavity resulting in partial or total lung collapse on the affected side.",
+     "style": "disc"
+    },
+    {
+     "text": "Not all pneumothoraces require drainage. If the baby has significant respiratory distress or is on respiratory support then drainage is indicated.",
+     "style": "disc"
+    },
+    {
+     "text": "Needle aspiration should be performed as an aseptic procedure if sterile gloves are immediately available (non-sterile gloves may be used in an emergency).",
+     "style": "disc"
+    },
+    {
+     "text": "Intercostal catheter insertion is a full sterile procedure.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.4-2"
+  },
+  {
+   "type": "p",
+   "page": 700,
+   "text": "Equipment",
+   "id": "13.4-3"
+  },
+  {
+   "type": "ul",
+   "page": 700,
+   "items": [
+    {
+     "text": "Emergency Drainage (Needle Aspiration)",
+     "style": "circle"
+    },
+    {
+     "text": "Emergency Pneumothorax Kit",
+     "style": "circle"
+    },
+    {
+     "text": "21 FG butterfly (short needle) or 24G cannula",
+     "style": "circle"
+    },
+    {
+     "text": "3-way stopcock",
+     "style": "circle"
+    },
+    {
+     "text": "10 ml syringe",
+     "style": "circle"
+    },
+    {
+     "text": "Chlorhexidine solution",
+     "style": "circle"
+    },
+    {
+     "text": "Insertion of intercostal catheter",
+     "style": "circle"
+    },
+    {
+     "text": "Sterile gown and gloves",
+     "style": "circle"
+    },
+    {
+     "text": "Chest drain pack Seldinger chest drain:",
+     "style": "circle"
+    }
+   ],
+   "id": "13.4-4"
+  },
+  {
+   "type": "table",
+   "page": 700,
+   "header": [
+    [
+     "**Infant weight**"
+    ],
+    [
+     "**Catheter size**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**infant weighing 1200g or less**"
+     ],
+     [
+      "FG 6"
+     ]
+    ],
+    [
+     [
+      "**infant weighing 1201 - 2499g**"
+     ],
+     [
+      "FG 8.5"
+     ]
+    ],
+    [
+     [
+      "**infant weighing 2500g or more**"
+     ],
+     [
+      "FG 10.2"
+     ]
+    ]
+   ],
+   "id": "13.4-5"
+  },
+  {
+   "type": "ul",
+   "page": 700,
+   "items": [
+    {
+     "text": "Chlorhexidine solution Sterile drape",
+     "style": "circle"
+    },
+    {
+     "text": "3/0 black silk suture on curved cutting edge needle 1% Lidocaine (50mg in 5ml) ampoule",
+     "style": "circle"
+    },
+    {
+     "text": "Transparent dressing (OpSite/Tegaderm)",
+     "style": "circle"
+    }
+   ],
+   "id": "13.4-6"
+  },
+  {
+   "type": "h4",
+   "page": 701,
+   "text": "Needle aspiration procedure",
+   "id": "13.4-7"
+  },
+  {
+   "type": "ul",
+   "page": 701,
+   "items": [
+    {
+     "text": "Indication: Acute cardiorespiratory collapse due to pneumothorax",
+     "style": "circle"
+    },
+    {
+     "text": "Perform hand hygiene and don gloves (sterile only if immediately available).",
+     "style": "circle"
+    },
+    {
+     "text": "Connect the 10ml syringe to the 21FG butterfly needle (or 24G cannula) via the 3-way stopcock.",
+     "style": "circle"
+    },
+    {
+     "text": "Clean the appropriate side of the chest with the Chlorhexidine solution and allow area to dry.",
+     "style": "circle"
+    },
+    {
+     "text": "Insert butterfly needle or cannula perpendicularly into the 2nd intercostal space in the midclavicular line, thereby avoiding the nipple.",
+     "style": "circle"
+    },
+    {
+     "text": "Advance needle until air is aspirated. Stabilise needle with one hand and use other hand to manipulate the syringe and 3-way stopcock.",
+     "style": "circle"
+    },
+    {
+     "text": "Aspirate air into the syringe. When the syringe is full, expel air into the atmosphere via the stopcock. Ensure stopcock is in correct configuration to avoid injecting air back into pleural",
+     "style": "circle"
+    },
+    {
+     "text": "space.",
+     "style": "circle"
+    },
+    {
+     "text": "Repeat aspirations if air reaccumulates or until an intercostal catheter has been inserted. Assistant to continue aspirating air via butterfly needle if required, to enable medical office to prepare for insertion of intercostal catheter.",
+     "style": "circle"
+    },
+    {
+     "text": "Record volume of air aspirated.",
+     "style": "circle"
+    }
+   ],
+   "id": "13.4-8"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

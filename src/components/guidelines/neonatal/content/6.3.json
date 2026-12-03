@@ -1,0 +1,419 @@
+{
+ "id": "6.3",
+ "title": "6.3 Fresh Frozen Plasma Transfusion",
+ "pages": [
+  343,
+  347
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 343,
+   "text": "6.3 Fresh Frozen Plasma Transfusion",
+   "id": "6.3-1"
+  },
+  {
+   "type": "p",
+   "page": 343,
+   "text": "Key Points:",
+   "id": "6.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 343,
+   "items": [
+    {
+     "text": "Coagulation screening should not be a routine practice in babies admitted to **NICU**. This may lead to unnecessary increased **FFP** transfusions. It should be undertaken for selected babies with evidence of bleeding or at high risk of **DIC**, such as those with **NEC** or severe sepsis. (**1C,5**).",
+     "style": "disc"
+    },
+    {
+     "text": "Do not use **FFP** for simple volume replacement or for routine prevention of **IVH**. **(1B)**",
+     "style": "disc"
+    },
+    {
+     "text": "**FFP** may be of benefit when the **APTT** is greater than 1.5 times normal in association with clinically significant bleeding (including massive blood loss), Septicemic newborn or prior to invasive procedures or surgery with a risk of significant bleeding. **(2C)**",
+     "style": "disc"
+    },
+    {
+     "text": "The standard dose of **FFP** is 10–20 mL/kg, infused over 30-60 minutes. (**1C,5**).",
+     "style": "disc"
+    }
+   ],
+   "id": "6.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 343,
+   "text": "6.3.1 Indications For Fresh Frozen Plasma Transfusion:",
+   "id": "6.3-4"
+  },
+  {
+   "type": "ul",
+   "page": 343,
+   "items": [
+    {
+     "text": "Disseminated Intravascular Coagulopathy (**DIC**).",
+     "style": "disc"
+    },
+    {
+     "text": "Hypofibrinogenemia and Dysfibrinogenemia.",
+     "style": "disc"
+    },
+    {
+     "text": "Inherited Single Coagulation Factor Deficiency.",
+     "style": "disc"
+    },
+    {
+     "text": "Severe Hereditary Protein **S** Deficiency and Purpura Fulminans.",
+     "style": "disc"
+    },
+    {
+     "text": "Prior to invasive procedures or surgery when the **aPTT** is prolonged.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.3-5"
+  },
+  {
+   "type": "table",
+   "page": 343,
+   "header": [
+    [
+     "Do not use **FFP** for volume replacement in a non-bleeding baby. (**1C,5**)."
+    ]
+   ],
+   "rows": [],
+   "id": "6.3-6"
+  },
+  {
+   "type": "caption",
+   "page": 343,
+   "text": "•",
+   "id": "6.3-7"
+  },
+  {
+   "type": "ul",
+   "page": 343,
+   "items": [
+    {
+     "text": "Use **FFP** for factor replacement in congenital coagulation factor deficiency, if specific clotting factors are not available. (**1C**).",
+     "style": "disc"
+    },
+    {
+     "text": "Use of **FFP** in In cases of Haemorrhagic Disease of the Newborn is limited to severe life-threatening bleeding, where immediate blood transfusions can be given along with fresh frozen plasma to reduce the bleeding. (**1C,5**).",
+     "style": "disc"
+    }
+   ],
+   "id": "6.3-8"
+  },
+  {
+   "type": "h4",
+   "page": 344,
+   "text": "(Normal Coagulation Profile in the Newborn)",
+   "id": "6.3-9"
+  },
+  {
+   "type": "table",
+   "page": 344,
+   "header": [
+    [
+     "Gestational Age"
+    ],
+    [
+     "≥ 35 weeks"
+    ],
+    [
+     "27- 34 weeks"
+    ],
+    [
+     "< 27 weeks"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Prothrombin Time in Seconds (PT)"
+     ],
+     [
+      "10 -14",
+      "(Mean **12**)"
+     ],
+     [
+      "10-20",
+      "Mean (**15**)"
+     ],
+     [
+      "14-36",
+      "(Mean **25**)"
+     ]
+    ],
+    [
+     [
+      "Activated Partial Thromboplastin time in Seconds. (aPTT)."
+     ],
+     [
+      "37-55",
+      "(Mean **46**)"
+     ],
+     [
+      "27-79",
+      "(Mean **53**)"
+     ],
+     [
+      "40-150 (Mean **95**)"
+     ]
+    ],
+    [
+     [
+      "Thrombin Time (TT) in Seconds."
+     ],
+     [
+      "21-27"
+     ],
+     [
+      "18-29"
+     ],
+     [
+      "18-29"
+     ]
+    ],
+    [
+     [
+      "Fibrinogen (Gram per Litre)"
+     ],
+     [
+      "1.7-4"
+     ],
+     [
+      "1.5-4"
+     ],
+     [
+      "0.7-4"
+     ]
+    ]
+   ],
+   "id": "6.3-10"
+  },
+  {
+   "type": "h3",
+   "page": 344,
+   "text": "6.3.2 Practical Points:",
+   "id": "6.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 344,
+   "items": [
+    {
+     "text": "There is no evidence to support the routine use of **FFP** to correct abnormalities of the coagulation screen alone in non-bleeding neonates. (**1C**).",
+     "style": "disc"
+    },
+    {
+     "text": "**FFP** may be of benefit, in unwell baby, when the **PT** is greater than 1.5 times normal. (**1C,5**).",
+     "style": "disc"
+    },
+    {
+     "text": "**FFP** is appropriate for the management of severe Hereditary Protein **C** Deficiency. Use Protein **C** concentrate, if available, in preference. **(2B)**",
+     "style": "disc"
+    },
+    {
+     "text": "The clotting profile in liver disease may be misleading and do not reflect bleeding risk. The clotting profile should generally not be used alone to trigger transfusion with **FFP**. Abnormalities of **PT** and **APTT** need to be interpreted with caution in these babies (**1C**).",
+     "style": "disc"
+    },
+    {
+     "text": "Vitamin K should be administered in patients with prolonged **PT** that is likely to be due to acquired vitamin K deficiency (**1B**).",
+     "style": "disc"
+    },
+    {
+     "text": "If Platelets and **FFP** are both required, give the Platelets first at a dose of 20 ml per kg over 30 minutes, then reassess coagulation before ordering **FFP**. This is due to the fact that Platelet packs have a large coagulation factor component. (**1C,5**).",
+     "style": "disc"
+    },
+    {
+     "text": "Plasma of donors with identical ABO blood group to the recipient should be used as the first choice. If this is not possible, ABO non-identical plasma is acceptable if it has ‘low titer’ anti-A or anti-B activity (**1B**).",
+     "style": "disc"
+    },
+    {
+     "text": "Group O plasma should only be given to group O patients (**1B**).",
+     "style": "disc"
+    },
+    {
+     "text": "Fresh frozen plasma of any RhD group may be transfused.",
+     "style": "disc"
+    },
+    {
+     "text": "The standard dose of **FFP** is 10-20 ml per kg per transfusion, **IV**, over 30-60 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat **CBC**, and clotting profile within 2-4 hours of completion of **FFP** transfusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.3-12"
+  },
+  {
+   "type": "h3",
+   "page": 345,
+   "text": "6.3.3 Administration of FFP:",
+   "id": "6.3-13"
+  },
+  {
+   "type": "ul",
+   "page": 345,
+   "items": [
+    {
+     "text": "Use **ABO** compatible plasma. Note the Rh(D) status is not relevant for plasma. If **RhD** positive plasma is given to an **RhD** negative baby, no anti-D prophylaxis is required (**1B**).",
+     "style": "disc"
+    },
+    {
+     "text": "Inspect the bag to ensure that no precipitate is visible.",
+     "style": "disc"
+    },
+    {
+     "text": "**FFP** Dose is 10–20 mL/kg. (**1C,5**). Administer over 30–60 minutes, depending on clinical urgency and stability of the baby. (**1C,5**).",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal **FFP** has a maximum 24-hour shelf-life post thawing when stored at 4 ±2°C.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfusion of **FFP** should be completed within 4 hours of issue out of a controlled temperature environment. (**2A**)",
+     "style": "disc"
+    },
+    {
+     "text": "Return Pre-thawed **FFP**, within 30 minutes, to the blood bank if it is clear, it is not needed. Pre-thawed **FFP** out of a controlled temperature environment (+4 ± 2°C) can be accepted back into temperature-controlled storage if this occurs on one occasion only of less than 30 min (**2A**). EVIDENCE",
+     "style": "disc"
+    }
+   ],
+   "id": "6.3-14"
+  },
+  {
+   "type": "table",
+   "page": 346,
+   "header": [
+    [
+     "Level"
+    ],
+    [
+     "Type of evidence"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1A"
+     ],
+     [
+      "Systematic review (with homogeneity) of RCTs"
+     ]
+    ],
+    [
+     [
+      "1B"
+     ],
+     [
+      "Individual RCT (with narrow confidence intervals)"
+     ]
+    ],
+    [
+     [
+      "1C"
+     ],
+     [
+      "All or none study."
+     ]
+    ],
+    [
+     [
+      "2A"
+     ],
+     [
+      "Systematic review (with homogeneity) of cohort studies"
+     ]
+    ],
+    [
+     [
+      "2B"
+     ],
+     [
+      "Individual Cohort study (including low quality RCT, e.g. <80% follow-up)"
+     ]
+    ],
+    [
+     [
+      "2C"
+     ],
+     [
+      "“Outcomes” research; Ecological studies."
+     ]
+    ],
+    [
+     [
+      "3A"
+     ],
+     [
+      "Systematic review (with homogeneity) of case-control studies."
+     ]
+    ],
+    [
+     [
+      "3B"
+     ],
+     [
+      "Individual Case-control study."
+     ]
+    ],
+    [
+     [
+      "4"
+     ],
+     [
+      "Case series (and poor-quality cohort and case-control study)"
+     ]
+    ],
+    [
+     [
+      "5"
+     ],
+     [
+      "Expert opinion without explicit critical appraisal or based on physiology bench research or “first principles”"
+     ]
+    ]
+   ],
+   "id": "6.3-15"
+  },
+  {
+   "type": "h4",
+   "page": 347,
+   "text": "References",
+   "id": "6.3-16"
+  },
+  {
+   "type": "ul",
+   "page": 347,
+   "items": [
+    {
+     "text": "Green, L., Bolton-Maggs, P., Beattie, C., Cardigan, R., Kallis, Y., Stanworth, S.J., Thachil, J. and Zahra, S. (2018), British Society of Haematology Guidelines on the spectrum of fresh frozen plasma and cryoprecipitate products: their handling and use in various patient groups in the absence of major bleeding. Br J Haematol, 181: 54-",
+     "style": "disc",
+     "items": [
+      {
+       "text": "https://doi.org/10.1111/bjh.15167",
+       "style": "num",
+       "num": "67."
+      }
+     ]
+    },
+    {
+     "text": "New, H.V., Berryman, J., Bolton-Maggs, P.H.B., Cantwell, C., Chalmers, E.A., Davies, T., Gottstein, R., Kelleher, A., Kumar, S., Morley, S.L., Stanworth, S.J. and the British Committee for Standards in Haematology (2016), Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol, 175: 784-828. https://doi.org/10.1111/bjh.14233.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.3-17"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

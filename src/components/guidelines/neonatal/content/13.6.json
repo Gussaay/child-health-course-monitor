@@ -1,0 +1,897 @@
+{
+ "id": "13.6",
+ "title": "13.6 Mechanical ventilation",
+ "pages": [
+  705,
+  713
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 705,
+   "text": "13.6 Mechanical ventilation",
+   "id": "13.6-1"
+  },
+  {
+   "type": "h3",
+   "page": 705,
+   "text": "13.6.1 Mechanical ventilation",
+   "id": "13.6-2"
+  },
+  {
+   "type": "p",
+   "page": 705,
+   "text": "Mechanical ventilation is used to provide respiratory support for babies with respiratory failure or severe recurrent apnoea. There are two goals:",
+   "id": "13.6-3"
+  },
+  {
+   "type": "ul",
+   "page": 705,
+   "items": [
+    {
+     "text": "Appropriate oxygenation",
+     "style": "disc"
+    },
+    {
+     "text": "Appropriate ventilation",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-4"
+  },
+  {
+   "type": "p",
+   "page": 705,
+   "text": "**Oxygenation** is affected by several factors such as the inspired oxygen concentration (FiO_2), mean airway pressure (MAP), the area of the gas exchange surface and diffusion across it.",
+   "id": "13.6-5"
+  },
+  {
+   "type": "ul",
+   "page": 705,
+   "items": [
+    {
+     "text": "To change oxygenation (PaO_2):",
+     "style": "num",
+     "num": "1.",
+     "items": [
+      {
+       "text": "Alter the FiO_2",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "Alter the mean airway pressure",
+       "style": "num",
+       "num": "2."
+      }
+     ]
+    }
+   ],
+   "id": "13.6-6"
+  },
+  {
+   "type": "p",
+   "page": 705,
+   "text": "**Ventilation** refers primarily to the amount of carbon dioxide exchanging at the alveolar level. Factors which influence this include the gas exchange surface area and diffusion and the amount of gas able to be moved in and out of the lungs. When altering the settings, you need to think about what you are trying to achieve.",
+   "id": "13.6-7"
+  },
+  {
+   "type": "h4",
+   "page": 705,
+   "text": "To change ventilation (PaCO_2):",
+   "id": "13.6-8"
+  },
+  {
+   "type": "ul",
+   "page": 705,
+   "items": [
+    {
+     "text": "Change the tidal volume (primarily by changing the pressure)",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Change the frequency of breaths",
+     "style": "num",
+     "num": "2."
+    }
+   ],
+   "id": "13.6-9"
+  },
+  {
+   "type": "h4",
+   "page": 705,
+   "text": "Target Blood Gas Values",
+   "id": "13.6-10"
+  },
+  {
+   "type": "p",
+   "page": 705,
+   "text": "This will be individualised for each baby on the daily ward round dependent on gestation, age and illness.",
+   "id": "13.6-11"
+  },
+  {
+   "type": "h4",
+   "page": 705,
+   "text": "Common problems",
+   "id": "13.6-12"
+  },
+  {
+   "type": "h4",
+   "page": 705,
+   "text": "Low oxygenation:",
+   "id": "13.6-13"
+  },
+  {
+   "type": "ul",
+   "page": 705,
+   "items": [
+    {
+     "text": "Check the ventilator is functioning correctly.",
+     "style": "disc"
+    },
+    {
+     "text": "Check achieving chest lift and air entry (i.e., ET tube patent and not displaced).",
+     "style": "disc"
+    },
+    {
+     "text": "Increase FiO_2 in increments of **5%** until an improvement.",
+     "style": "disc"
+    },
+    {
+     "text": "If significant increase in FiO_2 need to exclude pneumothorax.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase the mean airway pressure (usually by increasing PIP).",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-14"
+  },
+  {
+   "type": "h4",
+   "page": 705,
+   "text": "Respiratory acidosis:",
+   "id": "13.6-15"
+  },
+  {
+   "type": "ul",
+   "page": 705,
+   "items": [
+    {
+     "text": "Check patency of ET tube.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-16"
+  },
+  {
+   "type": "ul",
+   "page": 706,
+   "items": [
+    {
+     "text": "**Increase the tidal volume** (increase PIP until you get chest movement remembering that if you have to increase the PIP a lot to get the same tidal volume, then compliance is going down and you need to consider ‘why?’).",
+     "style": "disc"
+    },
+    {
+     "text": "Increase the frequency in **5-10 breath/minute increments** (remember that expiratory time should be longer than inspiratory time).",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-17"
+  },
+  {
+   "type": "h4",
+   "page": 706,
+   "text": "Respiratory Alkalosis:",
+   "id": "13.6-18"
+  },
+  {
+   "type": "ul",
+   "page": 706,
+   "items": [
+    {
+     "text": "**Decrease the tidal volume** (decrease the difference between the PIP and PEEP by dropping the PIP).",
+     "style": "disc"
+    },
+    {
+     "text": "Decrease the frequency (drop the rate).",
+     "style": "disc"
+    },
+    {
+     "text": "Recheck ABG in 30 mins to check PaCO2 normalising.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-19"
+  },
+  {
+   "type": "h3",
+   "page": 707,
+   "text": "13.6.2 High Frequency Oscillatory Ventilation (HFOV)",
+   "id": "13.6-20"
+  },
+  {
+   "type": "ul",
+   "page": 707,
+   "items": [
+    {
+     "text": "This is an approach to ventilation that uses respiratory rates generally 600\\ min or above.",
+     "style": "disc"
+    },
+    {
+     "text": "Gaseous exchange occurs with tidal volumes which are less than dead space volumes. The pressure oscillates around a set mean airway pressure. The magnitude of the oscillation is the amplitude (**Delta P**).",
+     "style": "disc"
+    },
+    {
+     "text": "Potential advantages include lower airway pressure; adequate & independent management of CO2 & O2 with low tidal volumes and preservation of normal lung architecture even with high airway pressure.",
+     "style": "disc"
+    },
+    {
+     "text": "Generally, in RMH, infants get HFOV as a **“rescue” therapy** for conditions such as severe RDS, persistent pulmonary hypertension, congenital diaphragmatic hernia or when the response to conventional ventilation is inadequate.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-21"
+  },
+  {
+   "type": "h4",
+   "page": 707,
+   "text": "Before commencing HFOV ensure the following:",
+   "id": "13.6-22"
+  },
+  {
+   "type": "ul",
+   "page": 707,
+   "items": [
+    {
+     "text": "Continuous SpO_2 monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "**Chest X-Ray** to confirm ETT position, to assess degree of inflation with current mean airway pressure and confirm homogeneity of the lung disease (theoretically HFOV works best in homogenous lung disease).",
+     "style": "disc"
+    },
+    {
+     "text": "**Arterial access**, if possible, to allow regular monitoring of blood gases and continuous blood pressure recording",
+     "style": "disc"
+    },
+    {
+     "text": "**Transcutaneous CO2 and O2 monitoring** – HFOV is very effective at removing CO2 therefore hypocapnia can happen very quickly.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-23"
+  },
+  {
+   "type": "h4",
+   "page": 707,
+   "text": "There are four controls:",
+   "id": "13.6-24"
+  },
+  {
+   "type": "ul",
+   "page": 707,
+   "items": [
+    {
+     "text": "**HFOV Rate (Hz).** Tidal volume increases as frequency falls, therefore, **increasing the frequency increases the PaCO2** and **decreasing the frequency decreases the PaCO2**: this is the converse to conventional mechanical ventilation. In practice HFOV rate is rarely adjusted; CO2 is normally controlled using the delta P.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Mean [airway pressure]** the lungs are inflated and kept open by this constant distending pressure. As lung compliance changes the amount of distending pressure will need to be adjusted. Oxygenation varies with mean airway pressure. Frequent chest X-rays are necessary to ensure optimal lung expansion – **aiming for 8-9 posterior ribs.**",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**Delta P.** Often called amplitude. An increase in delta P will blow off more CO2 thus lowering the PaCO2. With delta P below 18 the ability to oscillate is affected.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "FiO 2",
+     "style": "num",
+     "num": "4."
+    }
+   ],
+   "id": "13.6-25"
+  },
+  {
+   "type": "h4",
+   "page": 708,
+   "text": "Starting HFOV",
+   "id": "13.6-26"
+  },
+  {
+   "type": "ul",
+   "page": 708,
+   "items": [
+    {
+     "text": "**HFOV Rate** – start at **12 Hz** for preterm infants and **10 Hz** for term infants.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "**Mean** – start at **2 cm\\ H2O** above the current mean airway pressure (on conventional mechanical ventilation).",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**Delta P** – increase until the infant’s chest visibly oscillates (**wiggles**).",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "**FiO2** – as per continuous SpO2 monitoring.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "**Transcutaneous PCO2 monitoring** will allow trending of the change in the arterial CO2; however, a **blood gas analysis must be done within 15 minutes** of commencing HFOV to avoid hypocapnia (or more rarely hypercapnia).",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "**A chest X-ray should be done within 30 minutes** of starting HFOV to assess lung expansion; the mean should be adjusted so that **8-9 ribs** may be seen posteriorly.",
+     "style": "num",
+     "num": "6."
+    },
+    {
+     "text": "**Any break in the circuit**, for example with suction, will lead to reduced alveolar expansion. In addition, over time derecruitment of alveoli gradually occurs.We recommend **recruitment manoeuvres** with every circuit break or suction and every 4 hours if not done for other reasons. Use a **sustained inflation** for recruitment; this may be achieved by an increase of mean airway pressure **5cm\\ H2O** above the set pressure for **30 seconds**, then returning to the set pressure.",
+     "style": "num",
+     "num": "7."
+    }
+   ],
+   "id": "13.6-27"
+  },
+  {
+   "type": "h4",
+   "page": 708,
+   "text": "Common pitfalls",
+   "id": "13.6-28"
+  },
+  {
+   "type": "ul",
+   "page": 708,
+   "items": [
+    {
+     "text": "**Desaturation** (when lung compliance is expected to be improving):",
+     "style": "num",
+     "num": "1.",
+     "items": [
+      {
+       "text": "This may be due to **lung over distension**.",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "Always consider **decreasing** mean airway pressure rather than increasing it.",
+       "style": "num",
+       "num": "2."
+      }
+     ]
+    },
+    {
+     "text": "Disconnection from HFOV for suctioning:",
+     "style": "num",
+     "num": "2.",
+     "items": [
+      {
+       "text": "Leads to atelectasis; use **closed circuit suction**.",
+       "style": "num",
+       "num": "1."
+      }
+     ]
+    },
+    {
+     "text": "Falling blood pressure:",
+     "style": "num",
+     "num": "3.",
+     "items": [
+      {
+       "text": "This may be a sign of **over distension**. Check a chest X-ray. Consider reducing mean airway pressure before volume expansion or starting inotropes.",
+       "style": "num",
+       "num": "1."
+      }
+     ]
+    }
+   ],
+   "id": "13.6-29"
+  },
+  {
+   "type": "h4",
+   "page": 708,
+   "text": "Weaning from HFOV",
+   "id": "13.6-30"
+  },
+  {
+   "type": "p",
+   "page": 708,
+   "text": "Gradually wean mean airway pressure and delta P according to blood gases",
+   "id": "13.6-31"
+  },
+  {
+   "type": "ul",
+   "page": 708,
+   "items": [
+    {
+     "text": "**A.** Change to **SIMV** when below a value of mean airway pressure determined by the consultant. Then wean on conventional ventilation.",
+     "style": "circle"
+    },
+    {
+     "text": "**B.** Or, wean to **MAP \\approx 8 cm\\ H2O** and extubate directly to **CPAP**.",
+     "style": "circle"
+    }
+   ],
+   "id": "13.6-32"
+  },
+  {
+   "type": "h3",
+   "page": 709,
+   "text": "13.6.3 Targeted Tidal Volume Ventilation",
+   "id": "13.6-33"
+  },
+  {
+   "type": "ul",
+   "page": 709,
+   "items": [
+    {
+     "text": "Targeted tidal volume (TTV) is a means of providing mechanical ventilation which will limit the volume of gas being delivered to the lungs to a value which has been set by the clinician.",
+     "style": "disc"
+    },
+    {
+     "text": "Compared with pressure limited ventilation volume targeted ventilation reduces hypocarbia; rates of pneumothorax; days of ventilation; severe intraventricular haemorrhage.",
+     "style": "disc"
+    },
+    {
+     "text": "The use of volume targeted ventilation reduces the rate of the combined outcome of death or bronchopulmonary dysplasia. TTV is used in conjunction with another mode in conventional mechanical ventilation i.e. with synchronized intermittent mandatory ventilation (SIMV) or pressure support ventilation (PSV).",
+     "style": "disc"
+    },
+    {
+     "text": "When used in combination with PSV mode of ventilation it allows the infant the best opportunity to control the interaction with the ventilator, with every infant breath being supported, the baby able to regulate their own inspiratory time and breathing rate, and with the ventilator automatically weaning the pressure as lung compliance improves.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-34"
+  },
+  {
+   "type": "h4",
+   "page": 709,
+   "text": "Principles",
+   "id": "13.6-35"
+  },
+  {
+   "type": "ul",
+   "page": 709,
+   "items": [
+    {
+     "text": "The ventilator uses as little peak inspiratory pressure (PIP) as possible to deliver the targeted tidal volume **[VTe (TTV)]**.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "As compliance improves, positive inspiratory pressure (PIP) required to deliver set tidal volume will decrease.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "If baby fails to breathe to trigger support, the ventilator will trigger the apnoea back up rate and deliver the targeted tidal volume.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "CO2 exchange is determined by the alveolar minute volume: the anatomical dead space is approximately **2-2.5 mL/kg**. A tidal volume around twice this is needed for adequate ventilation.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "A targeted tidal volume [VTe (TTV)] of **4-6 mL/kg** is often considered appropriate for a preterm infant with respiratory distress syndrome. Initially choose **5 mL/kg**.",
+     "style": "num",
+     "num": "5."
+    },
+    {
+     "text": "Set **Trigger** on the ventilator.",
+     "style": "num",
+     "num": "6."
+    },
+    {
+     "text": "TTV will not work well in the presence of a large endotracheal tube (ETT) leak (generally 50%). If leak large consider pressure limited ventilation.",
+     "style": "num",
+     "num": "7."
+    },
+    {
+     "text": "Positive end expiratory pressure (PEEP) is normally set at **5-6 cm\\ H2O**.",
+     "style": "num",
+     "num": "8."
+    },
+    {
+     "text": "**Max PIP is not the same as delivered PIP** because TTV mode continuously alters the delivered PIP to achieve the set tidal volume [VTe (TTV)]. The Max PIP limit needs to be high enough to allow fluctuations around the average working PIP. If Max PIP is too close to the working PIP, low tidal volume alarms will occur frequently. If the Max PIP is set too high there may not be an early warning in change of lung mechanics.",
+     "style": "num",
+     "num": "9."
+    }
+   ],
+   "id": "13.6-36"
+  },
+  {
+   "type": "ul",
+   "page": 710,
+   "items": [
+    {
+     "text": "If PaCO2 too low, the TTV can be reduced in increments of **0.5 mL/kg**, but no lower than **4 mL/kg**.",
+     "style": "num",
+     "num": "10."
+    },
+    {
+     "text": "If PaCO2 too high, the TTV can be increased in increments of **0.5 mL/kg** but no higher than **6.5 mL/kg**.",
+     "style": "num",
+     "num": "11."
+    },
+    {
+     "text": "If working PIP progressively increases; the Max PIP is regularly necessary; or if the ventilator alarms frequently with low volume alarms – **check the ventilator and infant**.",
+     "style": "num",
+     "num": "12."
+    },
+    {
+     "text": "Changing the back-up rate will not affect blood gases if the baby is breathing and triggering the ventilator.",
+     "style": "num",
+     "num": "13."
+    },
+    {
+     "text": "**Beware of rain out in tubing.** Bubbling water is sometimes enough to trigger ventilation if sensitivity set very low, and should be suspected if measured breathing rate is very fast.",
+     "style": "num",
+     "num": "14."
+    },
+    {
+     "text": "**Extubation** can be considered when mean airway pressure (MAP) has fallen to **8 or 10 cm\\ H2O** with set VTe (TTV) at **4cm\\H2O** and the baby demonstrating regular triggering.",
+     "style": "num",
+     "num": "15."
+    }
+   ],
+   "id": "13.6-37"
+  },
+  {
+   "type": "h4",
+   "page": 710,
+   "text": "To Set Up Pressure Support Ventilation (PSV) With Targeted Tidal Volume Ventilation",
+   "id": "13.6-38"
+  },
+  {
+   "type": "h4",
+   "page": 710,
+   "text": "(TTV)",
+   "id": "13.6-39"
+  },
+  {
+   "type": "ul",
+   "page": 710,
+   "items": [
+    {
+     "text": "The baby needs to be breathing spontaneously most of the time – **consider Caffeine**",
+     "style": "disc"
+    },
+    {
+     "text": "First set ventilation mode to **PSV**",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-40"
+  },
+  {
+   "type": "p",
+   "page": 710,
+   "text": "The bottom display allows you to set rate (Backup), Max Ti, PEEP, PIP and FiO_2",
+   "id": "13.6-41"
+  },
+  {
+   "type": "ul",
+   "page": 710,
+   "items": [
+    {
+     "text": "Allows the infant to initiate inspiration and expiration. Each spontaneous breath is supported with a set **PIP and PEEP**.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "In PSV mode rate is only an **apnoea back up rate** if the baby fails to breath – initially set at **30 breaths per minute**.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "The **Max Ti** is set to the maximum allowed inspiratory time. Usually **0.35** for preterm infants.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "**PEEP** usually started at **5-6\\ cm\\ H_2O**.",
+     "style": "num",
+     "num": "4."
+    },
+    {
+     "text": "**PIP** is set for how much pressure you would like the infant's breaths to be supported.",
+     "style": "num",
+     "num": "5."
+    }
+   ],
+   "id": "13.6-42"
+  },
+  {
+   "type": "h3",
+   "page": 711,
+   "text": "13.6.4 Nasal continuous positive airway pressure (NCPAP)",
+   "id": "13.6-43"
+  },
+  {
+   "type": "p",
+   "page": 711,
+   "text": "nCPAP involves delivering a gas under low pressure into the nose. Its benefits include:",
+   "id": "13.6-44"
+  },
+  {
+   "type": "ul",
+   "page": 711,
+   "items": [
+    {
+     "text": "Increasing lung volume",
+     "style": "disc"
+    },
+    {
+     "text": "Reducing atelectasis",
+     "style": "disc"
+    },
+    {
+     "text": "Improving lung compliance and oxygenation",
+     "style": "disc"
+    },
+    {
+     "text": "Reducing the incidence of apnoea",
+     "style": "disc"
+    },
+    {
+     "text": "Helping to make breathing more regular",
+     "style": "disc"
+    },
+    {
+     "text": "Reducing the chance of reintubation after extubation",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-45"
+  },
+  {
+   "type": "h4",
+   "page": 711,
+   "text": "nCPAP in the Delivery Suite",
+   "id": "13.6-46"
+  },
+  {
+   "type": "ul",
+   "page": 711,
+   "items": [
+    {
+     "text": "As part of the comprehensive care in every viable baby at risk of respiratory distress syndrome **<30 weeks** who are not mechanically ventilated from birth during their initial assessment in the delivery suite, nCPAP should be commenced. CPAP improves functional residual capacity and reduces work of breathing and need for intubation in these infants.",
+     "style": "disc"
+    },
+    {
+     "text": "A **short single nasal prong** may be used to deliver nCPAP during initial stabilisation in the delivery suite and during transfer to the NICU. An endotracheal tube should be cut **5cm** from the bevel and inserted approximately **1.5cms** into either nostril with the bevel pointing up. This should be held securely in place and taped in the same way as an endotracheal tube for intubation. Gas can be delivered via the Neopuff ® device at a pressure of **5-8 cmH_2O**.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-47"
+  },
+  {
+   "type": "h4",
+   "page": 711,
+   "text": "NCPAP IN THE NEONATAL INTENSIVE CARE UNIT",
+   "id": "13.6-48"
+  },
+  {
+   "type": "ul",
+   "page": 711,
+   "items": [
+    {
+     "text": "**Short binasal prongs** have less resistance and should be used to continue to deliver CPAP following transfer from delivery suite. A mask can also be used as an alternative to prongs.",
+     "style": "disc"
+    },
+    {
+     "text": "The CPAP circuit must be **set up and ready to attach before removing the single prong** to avoid loss of lung volume / atelectasis.",
+     "style": "disc"
+    },
+    {
+     "text": "An initial nCPAP pressure should be set between **7-8 cm\\ H2O**. CPAP can be weaned by reducing the pressure in steps of **1\\ cm\\ H_2O** to a minimum of **4-5\\ cm\\ H_2O** or by weaning off nCPAP to low flow oxygen/room air at the consultants discretion.",
+     "style": "disc"
+    },
+    {
+     "text": "The need for suctioning of the nose and use of nasal saline drops should be considered for each baby.",
+     "style": "disc"
+    },
+    {
+     "text": "A soother or chin strap to maintain nCPAP pressures may be helpful.",
+     "style": "disc"
+    },
+    {
+     "text": "All infants on nCPAP should have an indwelling Orogastric tube.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-49"
+  },
+  {
+   "type": "h3",
+   "page": 712,
+   "text": "13.6.5 Use of High-Flow Nasal Cannula (HFNC)",
+   "id": "13.6-50"
+  },
+  {
+   "type": "p",
+   "page": 712,
+   "text": "High-flow nasal cannula refers to the delivery of heated, humidified and blended oxygen / air at flow rates greater than 1L/min via nasal cannula. HFNC provides variable PEEP between 2 - 4\\cm\\ H2O with 8 L/min flow, but this is not controlled or weaned as it is when babies are supported with CPAP.",
+   "id": "13.6-51"
+  },
+  {
+   "type": "h4",
+   "page": 712,
+   "text": "Clinical indications (all at consultant discretion):",
+   "id": "13.6-52"
+  },
+  {
+   "type": "ul",
+   "page": 712,
+   "items": [
+    {
+     "text": "Post-extubation support in term and preterm babies \\ge 28\\text{ weeks}",
+     "style": "disc"
+    },
+    {
+     "text": "Babies with nasal trauma requiring respiratory support",
+     "style": "disc"
+    },
+    {
+     "text": "To aid in the transition off NPCPAP",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-53"
+  },
+  {
+   "type": "h4",
+   "page": 712,
+   "text": "Commencing HFNC",
+   "id": "13.6-54"
+  },
+  {
+   "type": "ul",
+   "page": 712,
+   "items": [
+    {
+     "text": "Ensure appropriate sized prongs (prong/nares ratio 0.5)",
+     "style": "disc"
+    },
+    {
+     "text": "Always humidify gases",
+     "style": "disc"
+    },
+    {
+     "text": "Commence flow at 5-6 L/min",
+     "style": "disc"
+    },
+    {
+     "text": "Flow may be increased if increasing FiO2 or increasing work of breathing to a maximum of 8 L/min",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-55"
+  },
+  {
+   "type": "h4",
+   "page": 712,
+   "text": "Weaning HFNC",
+   "id": "13.6-56"
+  },
+  {
+   "type": "ul",
+   "page": 712,
+   "items": [
+    {
+     "text": "Wean oxygen first",
+     "style": "disc"
+    },
+    {
+     "text": "FiO2 should be below 0.3 before weaning flow.",
+     "style": "disc"
+    },
+    {
+     "text": "If stable FiO2, respiratory rate and work of breathing for at least 12 hours then decrease flow",
+     "style": "disc"
+    },
+    {
+     "text": "Decrease flow by 0.5 L/min in each 24 hour period",
+     "style": "disc"
+    },
+    {
+     "text": "If FiO2 or work of breathing increases, increase flow back to previous level",
+     "style": "disc"
+    },
+    {
+     "text": "When flow < 4L/min consider change to low flow oxygen or room air",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-57"
+  },
+  {
+   "type": "h4",
+   "page": 712,
+   "text": "When to Change Mode of Support back to NPCAP",
+   "id": "13.6-58"
+  },
+  {
+   "type": "ul",
+   "page": 712,
+   "items": [
+    {
+     "text": "If FiO2 consistently > 0.4",
+     "style": "disc"
+    },
+    {
+     "text": "Consistently increased work of breathing",
+     "style": "disc"
+    },
+    {
+     "text": "Excessive or severe apnoea",
+     "style": "disc"
+    }
+   ],
+   "id": "13.6-59"
+  },
+  {
+   "type": "h2",
+   "page": 713,
+   "text": "For any feedback on Sudan National Guidelines For Sick and Small Newborns",
+   "id": "13.6-60"
+  },
+  {
+   "type": "h2",
+   "page": 713,
+   "text": "Submit your feedback to: child.health.sudan@gmail.com",
+   "id": "13.6-61"
+  },
+  {
+   "type": "h2",
+   "page": 713,
+   "text": "Submit through the form: https://docs.google.com/forms/d/e/1FAIpQLSeiWJN4N9bTCzgg3I ChSq3JrFAitxZKnk2GJKLG8WpYpP96fg/viewform?usp=dialog",
+   "id": "13.6-62"
+  },
+  {
+   "type": "chart",
+   "page": 713,
+   "chart": "fig-713-1",
+   "id": "13.6-63"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-713-1",
+   "section": "13.6",
+   "page": 713,
+   "kind": "figure",
+   "title": "QR code: feedback form for the Sudan National Guidelines",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-713-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 737,
+    "box": [
+     177.8,
+     473.0,
+     385.9,
+     681.2
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

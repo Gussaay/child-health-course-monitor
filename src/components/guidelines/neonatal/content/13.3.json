@@ -1,0 +1,991 @@
+{
+ "id": "13.3",
+ "title": "13.3 Circulation Access",
+ "pages": [
+  693,
+  699
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 693,
+   "text": "13.3 Circulation Access",
+   "id": "13.3-1"
+  },
+  {
+   "type": "h3",
+   "page": 693,
+   "text": "13.3.1 Umbilical catheter insertion",
+   "id": "13.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 693,
+   "items": [
+    {
+     "text": "Insertion of umbilical catheters is performed by a doctor experienced with the procedure or under supervision by a senior trainee or Consultant.",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical catheters SHOULD NOT be inserted in the setting of anterior abdominal wall defects, omphalitis, peritonitis or NEC",
+     "style": "disc"
+    },
+    {
+     "text": "Catheters are inserted using full sterile technique.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-3"
+  },
+  {
+   "type": "h4",
+   "page": 693,
+   "text": "Equipment",
+   "id": "13.3-4"
+  },
+  {
+   "type": "ul",
+   "page": 693,
+   "items": [
+    {
+     "text": "Sterile gown and gloves",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical catheter placement pack",
+     "style": "disc"
+    },
+    {
+     "text": "Drape",
+     "style": "disc"
+    },
+    {
+     "text": "Suture",
+     "style": "disc"
+    },
+    {
+     "text": "Chlorhexidine solution (as per skin cleansing guideline)",
+     "style": "disc"
+    },
+    {
+     "text": "Heparinized saline flush",
+     "style": "disc"
+    },
+    {
+     "text": "Umbilical arterial catheter - FG 3.5 (infant weight <2kg) or FG5 (infant weight > 2kg) Umbilical venous catheter",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-5"
+  },
+  {
+   "type": "h4",
+   "page": 693,
+   "text": "Preparation",
+   "id": "13.3-6"
+  },
+  {
+   "type": "ul",
+   "page": 693,
+   "items": [
+    {
+     "text": "Provide draught free area as much as possible",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure adequate lighting",
+     "style": "disc"
+    },
+    {
+     "text": "Note colour and circulation of lower limbs",
+     "style": "disc"
+    },
+    {
+     "text": "For UAC measure distance from umbilicus to shoulder tip. Use the following table to calculate the insertion distance (aiming for a high position) and add the length of the cord.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-7"
+  },
+  {
+   "type": "table",
+   "page": 693,
+   "header": [
+    [
+     "Shoulder-umbilicus length (cm)"
+    ],
+    [
+     "Insertion length catheter (cm)"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**8**"
+     ],
+     [
+      "10"
+     ]
+    ],
+    [
+     [
+      "**10**"
+     ],
+     [
+      "12"
+     ]
+    ],
+    [
+     [
+      "**12**"
+     ],
+     [
+      "15"
+     ]
+    ],
+    [
+     [
+      "**14**"
+     ],
+     [
+      "18"
+     ]
+    ],
+    [
+     [
+      "**16**"
+     ],
+     [
+      "20"
+     ]
+    ],
+    [
+     [
+      "**18**"
+     ],
+     [
+      "22"
+     ]
+    ]
+   ],
+   "id": "13.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 694,
+   "items": [
+    {
+     "text": "Measure umbilicus-xiphisternum distance and add the length of the cord. This is the length of the umbilical venous catheter to be inserted",
+     "style": "disc"
+    },
+    {
+     "text": "Clean skin around umbilicus, umbilical cord and cord clamp with appropriate chlorhexidine solution",
+     "style": "disc"
+    },
+    {
+     "text": "Allow to dry for at least 30 seconds",
+     "style": "disc"
+    },
+    {
+     "text": "Tie ribbon gauze firmly (not tightly) around the base of the cord (in case of bleeding)",
+     "style": "disc"
+    },
+    {
+     "text": "Cut the cord no higher than 1 cm",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-9"
+  },
+  {
+   "type": "chart",
+   "page": 694,
+   "chart": "fig-694-1",
+   "id": "13.3-10"
+  },
+  {
+   "type": "p",
+   "page": 694,
+   "text": "above the mucocutaneous junction. Discard piece of cord away from the sterile field",
+   "id": "13.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 694,
+   "items": [
+    {
+     "text": "Place drapes around area to ensure large sterile field, leaving infant's head visible to enable observations during the procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "Flush catheter to clear blood",
+     "style": "disc"
+    },
+    {
+     "text": "Secure catheter as below",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-12"
+  },
+  {
+   "type": "p",
+   "page": 694,
+   "text": "Securing umbilical catheters",
+   "id": "13.3-13"
+  },
+  {
+   "type": "ul",
+   "page": 694,
+   "items": [
+    {
+     "text": "Cut small flag of elastoplasts (NOT sterile tape",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-14"
+  },
+  {
+   "type": "chart",
+   "page": 694,
+   "chart": "fig-694-2",
+   "id": "13.3-15"
+  },
+  {
+   "type": "p",
+   "page": 694,
+   "text": "in pack)",
+   "id": "13.3-16"
+  },
+  {
+   "type": "ul",
+   "page": 694,
+   "items": [
+    {
+     "text": "Place suture in cord",
+     "style": "disc"
+    },
+    {
+     "text": "Wrap the flag around the looped umbilical catheter close to the stump but not against it, then suture through the flag 2-3 times",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat with a second suture and if less than 26 weeks or anticipated need for UVC/UAC : greater than 7 days this should include skin surrounding the cord stump.",
+     "style": "disc"
+    },
+    {
+     "text": "Test the firmness of securing the catheter- if loose a further suture should be inserted Venous and arterial catheters should be individually secured to a separate flag to enable separate removal of lines.",
+     "style": "disc"
+    },
+    {
+     "text": "Secure the UVC first followed by UAC",
+     "style": "disc"
+    },
+    {
+     "text": "Once catheter secured, umbilical tie should be removed",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-17"
+  },
+  {
+   "type": "p",
+   "page": 695,
+   "text": "Ideal 'satisfactory' position for tip of UVC (at T8-T9 level)",
+   "id": "13.3-18"
+  },
+  {
+   "type": "ul",
+   "page": 695,
+   "items": [
+    {
+     "text": "In the IVC at the level of diaphragm outside the cardiac silhouette at the level of T8- T9 on X-Ray(AP view)",
+     "style": "disc"
+    },
+    {
+     "text": "Document in notes using X-ray sticker illustrated below:",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-19"
+  },
+  {
+   "type": "chart",
+   "page": 695,
+   "chart": "fig-695-1",
+   "id": "13.3-20"
+  },
+  {
+   "type": "ul",
+   "page": 695,
+   "items": [
+    {
+     "text": "USS or lateral X-Ray may be considered if the exact position of tip of UVC is not clearly seen on AP view of X-Ray.",
+     "style": "disc"
+    },
+    {
+     "text": "Complete the Central line recording form and file in the notes.",
+     "style": "disc"
+    },
+    {
+     "text": "Make Badgernet entry under 'Procedures' to record this electronically.",
+     "style": "disc"
+    },
+    {
+     "text": "Chase formal radiology report and confirm if the position is reported as satisfactory.",
+     "style": "disc"
+    },
+    {
+     "text": "Continue to note and record the UVC tip position on any further X-Rays that infant requires while UVC is in situ.",
+     "style": "disc"
+    },
+    {
+     "text": "If infant has not required any X-Ray after initial one on the day of UVC insertion and if the UVC has been in situ for over 5-7 days, consider a repeat X-Ray to specifically look at the UVC tip and record if it remains in satisfactory position.",
+     "style": "disc"
+    },
+    {
+     "text": "Review the ongoing need for UVC use for each infant during ward rounds and decide when to remove the UVC.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-21"
+  },
+  {
+   "type": "h4",
+   "page": 696,
+   "text": "Suboptimal (Unsatisfactory) Position",
+   "id": "13.3-22"
+  },
+  {
+   "type": "ul",
+   "page": 696,
+   "items": [
+    {
+     "text": "Too high if tip of UVC is in the heart",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Based on the X-Ray measurement, withdraw the UVC aiming for the tip of UVC to be at the level of diaphragm.",
+       "style": "circle"
+      },
+      {
+       "text": "Repeat X-Ray to confirm the new position of the UVC tip and document in notes whether the new position is satisfactory.",
+       "style": "circle"
+      },
+      {
+       "text": "Use X-Ray stickers to document X-Ray findings and put these in the notes.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Too low if tip is not reaching the diaphragm and is in the liver (at or below T10)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Based on the X-Ray measurement, withdraw the UVC aiming for the tip of UVC to be just outside the liver shadow and confirm the new position on repeat X-Ray. This will be a **‘low-lying UVC’**. See the ‘low-lying UVC’ section below for guidance on monitoring and ongoing care.",
+       "style": "circle"
+      },
+      {
+       "text": "Document in the notes using X-Ray sticker and also record on **BadgerNet**.",
+       "style": "circle"
+      },
+      {
+       "text": "At consultant discretion \\rightarrow Depending on the situation consider removing the UVC and inserting a new UVC. Please note - **“railroading”** should be avoided as it may cause vessel trauma or extravasation.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "13.3-23"
+  },
+  {
+   "type": "h4",
+   "page": 696,
+   "text": "Monitoring and Ongoing Care of Low-Lying UVC",
+   "id": "13.3-24"
+  },
+  {
+   "type": "ul",
+   "page": 696,
+   "items": [
+    {
+     "text": "Consider a PICC insertion early and remove the low-lying UVC.",
+     "style": "disc"
+    },
+    {
+     "text": "In case of difficult venous access in an unwell neonate, it may be necessary to use the ‘low-lying UVC’ until other venous access is obtained. So watch for signs of **UVC extravasation in liver**: - abdominal distension, erythema over abdomen, need for high pressure infusion, leakage, or blood sugar and electrolyte issues.",
+     "style": "disc"
+    },
+    {
+     "text": "Review UVC position on subsequent X-Rays also checking for lucency over the liver shadow which may indicate air from extravasated UVC.",
+     "style": "disc"
+    },
+    {
+     "text": "If in doubt about position, consider lateral X-Ray or USS.",
+     "style": "disc"
+    },
+    {
+     "text": "Every morning during the case presentation on ward rounds, highlight whether it is a satisfactorily positioned line or a low-lying UVC and plan accordingly.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-25"
+  },
+  {
+   "type": "h4",
+   "page": 696,
+   "text": "Removal",
+   "id": "13.3-26"
+  },
+  {
+   "type": "ul",
+   "page": 696,
+   "items": [
+    {
+     "text": "**Umbilical catheters** should be removed as soon as no longer needed.",
+     "style": "disc"
+    },
+    {
+     "text": "**UACs** should be removed by **day 5** but may remain in longer at consultant discretion.",
+     "style": "disc"
+    },
+    {
+     "text": "**UVC placed during an emergency resuscitation** should be removed as soon as possible.",
+     "style": "disc"
+    },
+    {
+     "text": "**UVC inserted under optimal sterile conditions** may be used for up to **14 days**.",
+     "style": "disc"
+    },
+    {
+     "text": "Removal should be documented in the **central line sheet** and on **Badgernet**.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-27"
+  },
+  {
+   "type": "h3",
+   "page": 697,
+   "text": "13.3.2 Peripheral Venous Catheter Insertion",
+   "id": "13.3-28"
+  },
+  {
+   "type": "ul",
+   "page": 697,
+   "items": [
+    {
+     "text": "Two-person procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "A new (sterile) cannula must be used for each insertion attempt.",
+     "style": "disc"
+    },
+    {
+     "text": "Refer insertion to another staff member after three unsuccessful attempts.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure optimal lighting.",
+     "style": "disc"
+    },
+    {
+     "text": "In sick or smaller babies, try to avoid veins reserved for percutaneous central venous catheters.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider pain relief based on the infant's condition and urgency.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-29"
+  },
+  {
+   "type": "h4",
+   "page": 697,
+   "text": "Technique",
+   "id": "13.3-30"
+  },
+  {
+   "type": "ul",
+   "page": 697,
+   "items": [
+    {
+     "text": "Set up IV trolley: Wipe the surface with a Sani-Cloth 70 wipe.",
+     "style": "disc"
+    },
+    {
+     "text": "Prepare sterile field: Place a basic dressing pack on the trolley; open it so contents remain sterile. Use the plastic covering as a sterile surface for additional items.",
+     "style": "disc"
+    },
+    {
+     "text": "Choose suitable vein.",
+     "style": "disc"
+    },
+    {
+     "text": "Hand hygiene: Wash and dry hands thoroughly. Put on gloves.",
+     "style": "disc"
+    },
+    {
+     "text": "Positioning: Place a sterile paper towel under the limb.",
+     "style": "disc"
+    },
+    {
+     "text": "Assemble equipment on the sterile dressing pack.",
+     "style": "disc"
+    },
+    {
+     "text": "Skin prep: Clean skin with chlorhexidine solution. Allow skin to dry.",
+     "style": "disc"
+    },
+    {
+     "text": "Insertion: Insert the cannula (24FG is standard for most neonatal needs). Avoid touching the insertion site.",
+     "style": "disc"
+    },
+    {
+     "text": "Clean-up: Remove any blood spills near the site before strapping.",
+     "style": "disc"
+    },
+    {
+     "text": "Securement: Apply Tegaderm over the catheter hub and site without touching the insertion point. Use steri-strips around the end of the hub over the Tegaderm.",
+     "style": "disc"
+    },
+    {
+     "text": "Connection: Attach extension tubing and 3-way tap; secure luerlocks.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeats: For every additional attempt, begin again from Step 1.",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-31"
+  },
+  {
+   "type": "h4",
+   "page": 697,
+   "text": "Additional Notes",
+   "id": "13.3-32"
+  },
+  {
+   "type": "ul",
+   "page": 697,
+   "items": [
+    {
+     "text": "The person performing the insertion should not open new cannulae or retrieve them from drawers themselves (to maintain sterility).",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "If contamination occurs, discard the equipment and don a new pair of gloves.",
+     "style": "num",
+     "num": "2."
+    }
+   ],
+   "id": "13.3-33"
+  },
+  {
+   "type": "h3",
+   "page": 698,
+   "text": "13.3.3 Percutaneously inserted central catheter (PICC) long line insertion and static",
+   "id": "13.3-34"
+  },
+  {
+   "type": "h3",
+   "page": 698,
+   "text": "linogram.",
+   "id": "13.3-35"
+  },
+  {
+   "type": "h4",
+   "page": 698,
+   "text": "Indications",
+   "id": "13.3-36"
+  },
+  {
+   "type": "ul",
+   "page": 698,
+   "items": [
+    {
+     "text": "A central venous catheter should be considered for babies who are likely to be slow to reach full enteral feeds, have long term IV nutrition needs or IV access problems.",
+     "style": "disc"
+    },
+    {
+     "text": "The need for a PICC line insertion should be discussed with a ST4/5 or consultant",
+     "style": "disc"
+    },
+    {
+     "text": "Long lines should be inserted during normal working hours where possible",
+     "style": "disc"
+    },
+    {
+     "text": "CONTRAINDICATIONS.",
+     "style": "disc"
+    },
+    {
+     "text": "Skin sepsis at insertion site.",
+     "style": "disc"
+    },
+    {
+     "text": "Antibiotic treatment for bacteraemia/septicaemia for < 48 hours",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-37"
+  },
+  {
+   "type": "h4",
+   "page": 698,
+   "text": "Equipment",
+   "id": "13.3-38"
+  },
+  {
+   "type": "ul",
+   "page": 698,
+   "items": [
+    {
+     "text": "Sterile glove and gowns",
+     "style": "disc"
+    },
+    {
+     "text": "Peripheral venous line pack",
+     "style": "disc"
+    },
+    {
+     "text": "Chlorhexidine solution",
+     "style": "disc"
+    },
+    {
+     "text": "24 gauge catheter (28 gauge, Premicath, is only used when it is not possible to insert a 24G) 10 ml syringe",
+     "style": "disc"
+    },
+    {
+     "text": "Heparinised saline",
+     "style": "disc"
+    },
+    {
+     "text": "Sterile drapes",
+     "style": "disc"
+    },
+    {
+     "text": "Steristrips and transparent dressing",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-39"
+  },
+  {
+   "type": "p",
+   "page": 698,
+   "text": "INSERTION",
+   "id": "13.3-40"
+  },
+  {
+   "type": "ul",
+   "page": 698,
+   "items": [
+    {
+     "text": "Do not perform this procedure through the portholes. Use overhead warmer if concerns re temperature control",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure lighting is adequate",
+     "style": "disc"
+    },
+    {
+     "text": "Preferred sites are veins in the antecubital fossa and long saphenous vein",
+     "style": "disc"
+    },
+    {
+     "text": "Measure length of insertion: for PICC lines inserted via the leg, measure from the insertion site to the umbilicus; for PICC lines inserted via the arm, measure from the insertion site to the sternal notch",
+     "style": "disc"
+    },
+    {
+     "text": "Check the length of the PICC line and note the number of interval marks.",
+     "style": "disc"
+    },
+    {
+     "text": "Wash hands and don sterile gown and gloves (any assistants must also wear gown and gloves)",
+     "style": "disc"
+    },
+    {
+     "text": "Prime catheter and connections with heparinised saline solution",
+     "style": "disc"
+    },
+    {
+     "text": "Use large sterile field",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-41"
+  },
+  {
+   "type": "ul",
+   "page": 699,
+   "items": [
+    {
+     "text": "Clean the skin with chlorhexidine solution. Aim to clean the whole limb to ensure maximum sterility of field",
+     "style": "disc"
+    },
+    {
+     "text": "Allow limb to dry completely",
+     "style": "disc"
+    },
+    {
+     "text": "Insert needle/introducer into vein. When blood flows back insert catheter through introducer needle and advance to predetermined length. When inserting long lines into antecubital fossa vein turn the baby's head towards the insertion arm to avoid the possibility of the line entering the jugular vein.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure the catheter flushes easily",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure catheter remains closed to atmosphere during procedure",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure that the skin entry site is visible and the area is free of oozing blood before coiling the PICC line and securing it to the skin",
+     "style": "disc"
+    },
+    {
+     "text": "Secure the line to the skin with Steristrips without encircling the limb",
+     "style": "disc"
+    },
+    {
+     "text": "Place a small piece of sterile gauze under the connection hub and secure with a further Steristrips",
+     "style": "disc"
+    }
+   ],
+   "id": "13.3-42"
+  },
+  {
+   "type": "table",
+   "page": 699,
+   "header": [
+    [
+     "#"
+    ],
+    [
+     "Question / Check"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "1"
+     ],
+     [
+      "Has an appropriate measurement taken place to ensure catheter will not need to be adjusted after placement?"
+     ]
+    ],
+    [
+     [
+      "2"
+     ],
+     [
+      "Has appropriate hand hygiene taken place (7-step technique with soap, dry hands with sterile hand towel and use alcohol hand gel)?"
+     ]
+    ],
+    [
+     [
+      "3"
+     ],
+     [
+      "Has a sterile gown been put on with two sets of sterile gloves?"
+     ]
+    ],
+    [
+     [
+      "4"
+     ],
+     [
+      "Has the equipment been prepared on the procedure trolley in a sterile fashion?"
+     ]
+    ],
+    [
+     [
+      "5"
+     ],
+     [
+      "Is the incubator/cot side down before starting to ensure optimal access to baby?"
+     ]
+    ],
+    [
+     [
+      "7"
+     ],
+     [
+      "Is the site prepared with appropriate solution in an adequate coverage (up to axilla or groin and between digits) and allowed to dry?"
+     ]
+    ],
+    [
+     [
+      "8"
+     ],
+     [
+      "Are the top gloves removed prior to placing the sterile drape?"
+     ]
+    ],
+    [
+     [
+      "9"
+     ],
+     [
+      "Is both a separate introducer needle used for each skin puncture and separate catheter used for each attempt at introduction?"
+     ]
+    ],
+    [
+     [
+      "10"
+     ],
+     [
+      "Does the catheter remain free from contact with any non-sterile surfaces eg incubator doors/sides and from contact with other non-clean body parts?"
+     ]
+    ],
+    [
+     [
+      "11"
+     ],
+     [
+      "Do the gloves remain free from contact with any non-sterile surfaces eg incubator doors/sides other non-clean body parts?"
+     ]
+    ],
+    [
+     [],
+     [
+      "**After the PICC line is inserted and before the X-ray:**"
+     ]
+    ],
+    [
+     [
+      "12"
+     ],
+     [
+      "Has oozing from the site ceased before application of the dressing?"
+     ]
+    ],
+    [
+     [
+      "13"
+     ],
+     [
+      "Does the dressing cover the entire visible catheter including fixation wings as well as steristrips?"
+     ]
+    ],
+    [
+     [
+      "14"
+     ],
+     [
+      "Following insertion and dressing application were sterile drapes removed before the X-ray?"
+     ]
+    ],
+    [
+     [
+      "15"
+     ],
+     [
+      "Were all aseptic precautions reinstituted (Questions 2-8 and 10-12) if adjustment was requested"
+     ]
+    ],
+    [
+     [
+      "16"
+     ],
+     [
+      "The line should never be advanced further into the baby during adjustment. Was the line advanced?"
+     ]
+    ]
+   ],
+   "id": "13.3-43"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-694-1",
+   "section": "13.3",
+   "page": 694,
+   "kind": "figure",
+   "title": "Umbilical catheter: preparation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-694-1.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 718,
+    "box": [
+     286.9,
+     211.5,
+     540.8,
+     361.9
+    ]
+   }
+  },
+  {
+   "id": "fig-694-2",
+   "section": "13.3",
+   "page": 694,
+   "kind": "figure",
+   "title": "Securing umbilical catheters",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-694-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 718,
+    "box": [
+     345.3,
+     443.0,
+     561.3,
+     584.7
+    ]
+   }
+  },
+  {
+   "id": "fig-695-1",
+   "section": "13.3",
+   "page": 695,
+   "kind": "figure",
+   "title": "Abdominal X-ray record (example)",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-695-1.webp",
+   "pdfText": [],
+   "text": [
+    "**Abdominal X-ray Patient H&C**",
+    "OGT position",
+    "UVC position",
+    "UAC position",
+    "PICC line position",
+    "Gas present in rectum Yes/No",
+    "Bowel dilatation Yes/No",
+    "Bowel wall thickening Yes/No",
+    "Pneumatosis Yes/No",
+    "Free gas Yes/No",
+    "Biliary gas Yes/No",
+    "Any gas over liver shadow Yes/No",
+    "Any other abnormality",
+    "Any bony abnormality",
+    "Name & GMC No",
+    "Date & Time",
+    "Document position using vertebral level i.e. T12/L1 etc",
+    "Continue description below if required",
+    "Updated on Badger Yes/No",
+    "12th Rib · Pedicle · Spinous Process · Transverse Process · Intervertebral Disk · Psoas Muscle · Lumbar Body (L4) · Ala of Sacrum · Sacrum · Sacroiliac Joint"
+   ],
+   "region": {
+    "pdf_page": 719,
+    "box": [
+     92.0,
+     156.7,
+     524.5,
+     464.1
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

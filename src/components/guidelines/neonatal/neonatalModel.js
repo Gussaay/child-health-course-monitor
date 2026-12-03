@@ -52,11 +52,13 @@ export function neighbours(id, built = BUILT) {
     return { prev: i > 0 ? meta(ids[i - 1]) : null, next: i >= 0 && i < ids.length - 1 ? meta(ids[i + 1]) : null };
 }
 
-// `**bold**` marks words printed in bold inside a line.
-export const plain = (s) => String(s ?? '').replace(/\*\*/g, '');
+// `**bold**` marks words printed in bold inside a line; `\*` is an asterisk
+// the page prints.
+const unescape = (s) => s.replace(/\\\*/g, '*');
+export const plain = (s) => unescape(String(s ?? '').replace(/\*\*/g, ''));
 /** A line split into plain and bold parts: [{ text, bold }]. */
 export function boldParts(s) {
-    return String(s ?? '').split('**').map((text, i) => ({ text, bold: i % 2 === 1 })).filter((p) => p.text);
+    return String(s ?? '').split('**').map((text, i) => ({ text: unescape(text), bold: i % 2 === 1 })).filter((p) => p.text);
 }
 
 const itemLines = (items = []) => items.flatMap((it) => [plain(it.text), ...itemLines(it.items)]);
@@ -77,6 +79,7 @@ export function chartLines(chart) {
             return [
                 chart.group === 'chart' ? chart.title : '', ...(chart.labels || []), ...(chart.pdfText || []),
                 ...(chart.text || []).map(textLine), ...(chart.table ? tableLines(chart.table) : []), chart.table?.note,
+                ...(chart.after || []).map(textLine),
             ].map((x) => plain(x || '')).filter(Boolean);
         case 'sum':
             return [chart.title, chart.subtitle, ...(chart.parts || []), chart.total].filter(Boolean);
@@ -112,6 +115,8 @@ export function flowOrder(chart) {
 export function formLines(form) {
     if (!form) return [];
     if (form.kind === 'checklist') return [form.tag, form.title, form.brand, ...(form.items || []).flatMap((it) => [it.en, it.ar]), form.logos].filter(Boolean);
+    if (form.kind === 'fields') return [form.tag, form.title, ...form.sections.flatMap((x) => [x.title, ...(x.eyes || []), ...x.fields.flatMap((f) => [f.label, ...(f.options || []), ...(f.rows || []), ...(f.perEye || [])])]), form.footnote].map((x) => plain(x || '')).filter(Boolean);
+    if (form.kind === 'score') return [form.title, form.tag, ...form.groups.flatMap((g) => [g.title, ...g.items.flatMap((it) => [it.label, ...it.options.map(([l, n]) => `${l} = ${n}`)])]), form.total, ...(form.instructions || []).map(textLine)].map((x) => plain(x || '')).filter(Boolean);
     if (form.kind === 'record') return [form.tag, form.title, form.rules?.title, ...(form.rules?.lines || []), ...(form.columns || []).map((c) => c.label), form.footnote].map((x) => plain(x || '')).filter(Boolean);
     return [form.title].filter(Boolean);
 }
@@ -352,6 +357,30 @@ export function formHtml(form, values = {}, base = '') {
         const logos = form.logosImage ? `<img src="${abs(form.logosImage, base)}" alt="${esc(form.logos || '')}" style="height:50px;float:right">` : '';
         return `<section class="form">${brand}<div class="ftag">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3><div class="grid" style="clear:both">${items}</div>${logos}<div style="clear:both"></div></section>`;
     }
+    if (form.kind === 'fields') {
+        const val = (id) => values[id] ?? '';
+        const show = (f) => {
+            if (f.type === 'check') { const on = new Set(String(val(f.id)).split('|')); return f.options.map((o) => `${on.has(o) ? '☑' : '☐'} ${esc(o)}`).join('&nbsp;&nbsp; '); }
+            if (f.type === 'eyes') {
+                const rows = [...(f.rows || []), ...(f.perEye || [])];
+                if (!rows.length) return `${esc(val(`${f.id}.0`))} | ${esc(val(`${f.id}.1`))}`;
+                return rows.map((r, ri) => `${esc(r)} ${esc(val(`${f.id}.${ri}.0`)) || '___'} | ${esc(val(`${f.id}.${ri}.1`)) || '___'}`).join('<br>');
+            }
+            if (f.type === 'choice') return `${f.specify ? `${esc(val(`${f.id}_name`))} ` : ''}${f.options.map((o) => `${val(f.id) === o ? '☑' : '☐'} ${rich(o)}`).join('&nbsp;&nbsp; ')}${f.days ? ` ${esc(val(`${f.id}_days`)) || '_____'} days` : ''}`;
+            return esc(val(f.id)) || '……………………………';
+        };
+        const secs = form.sections.map((x) => `${x.eyes ? `<div style="text-align:right;font-size:9pt">${x.eyes.map(esc).join(' | ')}</div>` : ''}${x.title ? `<div class="grp" style="background:#d1d5db;text-align:center;font-weight:bold;padding:.2em">${esc(x.title)}</div>` : ''}<table class="tb">${x.fields.map((f) => `<tr>${f.label ? `<td style="width:40%">${rich(f.label)}</td>` : ''}<td${f.label ? '' : ' colspan="2"'}>${show(f)}</td></tr>`).join('')}</table>`).join('');
+        return `<section class="form"><div style="text-align:center;font-weight:bold">${esc(form.tag || '')}</div><h3 class="ftitle">${esc(form.title)}</h3>${secs}${form.footnote ? `<p>${rich(form.footnote)}</p>` : ''}</section>`;
+    }
+    if (form.kind === 'score') {
+        const cols = Math.max(1, Number(values.__cols) || 1);
+        const val = (c, id) => values[`${c}.${id}`] ?? '';
+        const head = `<tr><th></th>${Array.from({ length: cols }, (_, c) => `<th>${esc(val(c, 'date'))}<br>${esc(val(c, 'time'))}</th>`).join('')}</tr>`;
+        const body = form.groups.map((g) => `<tr><td colspan="${cols + 1}" class="grp"><i><b>${esc(g.title)}</b></i></td></tr>${g.items.map((it) => `<tr><td><b>${esc(it.label)}</b><div class="small">${it.options.map(([l, n]) => `${esc(l)} = ${n}`).join('<br>')}</div></td>${Array.from({ length: cols }, (_, c) => `<td>${esc(val(c, it.id))}</td>`).join('')}</tr>`).join('')}`).join('');
+        const total = (c) => form.groups.flatMap((g) => g.items).reduce((n, it) => n + (val(c, it.id) === '' ? 0 : Number(val(c, it.id))), 0);
+        const foot = `<tr><td><b>${esc(form.total)}</b></td>${Array.from({ length: cols }, (_, c) => `<td><b>${total(c)}</b></td>`).join('')}</tr>`;
+        return `<section class="form"><h3 class="ftitle">${esc(form.title)}</h3><p class="small">${esc(form.tag || '')}</p><table class="tb rec">${head}${body}${foot}</table></section>`;
+    }
     if (form.kind === 'record') {
         const rows = Math.max(form.rows || 1, values.__rows || 0);
         const rules = form.rules ? `<div class="box"><b>• ${esc(form.rules.title)}</b>${form.rules.lines.map((l) => `<div>${rich(l)}</div>`).join('')}</div>` : '';
@@ -374,7 +403,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:10.5pt;margin:.3em 0 .8em
 .chart .edges{font-size:9pt;color:#1e3a8a;margin-top:.2em}.chart .aside{background:#fde68a;border-radius:8px;padding:.4em .6em;margin:.4em 0}.chart .check{font-size:9pt;color:#92400e;background:#fef3c7;padding:.3em .5em}
 .sum .box{text-align:center;font-weight:bold;color:#b91c1c;background:#fff;border:2px solid #b91c1c}.sum .plus{text-align:center;color:#b91c1c;font-size:18pt;font-weight:bold}.sum .total{background:#fde047;border:2px solid #b91c1c;text-align:center;font-weight:bold;padding:.3em;border-radius:6px}
 .chart td.lvl i{font-size:10pt}figcaption{font:italic 9pt Arial,sans-serif;color:#64748b}
-.form{font-family:Arial,sans-serif;break-inside:avoid}.form .box{border:1px solid #16a34a;background:#f0fdf4;padding:.4em .6em;margin:.4em 0}.rec td{height:2.2em}.ftitle{text-align:center;font-size:16pt;color:#111}.ftag{text-align:right;font-size:9pt}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.form{font-family:Arial,sans-serif;break-inside:avoid}.form .box{border:1px solid #16a34a;background:#f0fdf4;padding:.4em .6em;margin:.4em 0}.rec td{height:2.2em}.rec td.grp{background:#d1d5db}.ftitle{text-align:center;font-size:16pt;color:#111}.ftag{text-align:right;font-size:9pt}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
 .ci{display:flex;gap:.5em;align-items:center;font-size:10pt}.ci img{width:90px;border:2px solid #111}.tick{font-size:14pt}.small{font-size:8pt;color:#64748b}
 .sigs{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;margin:1em 0}.sigp{text-align:center;font-size:10pt}.sigp img{max-height:90px;display:block;margin:0 auto}
 .foot{margin-top:2em;font:9pt Arial,sans-serif;color:#64748b;border-top:1px solid #cbd5e1;padding-top:.4em}`;

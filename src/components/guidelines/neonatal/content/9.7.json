@@ -1,0 +1,1720 @@
+{
+ "id": "9.7",
+ "title": "9.7 Neonatal Sepsis Surveillance System",
+ "pages": [
+  505,
+  512
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 505,
+   "text": "9.7 Neonatal Sepsis Surveillance System",
+   "id": "9.7-1"
+  },
+  {
+   "type": "h4",
+   "page": 505,
+   "text": "Synopsis:",
+   "id": "9.7-2"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "Hospitalized newborns are more vulnerable to healthcare-associated infections (HAIs), which are linked to higher mortality, duration of stay, and healthcare expenses, as well as the risk of neurodevelopmental impairment among survivors.",
+     "style": "disc"
+    },
+    {
+     "text": "The optimization of infection prevention and control (IPC) techniques in the neonatal intensive care unit (NICU) necessitates careful evaluation of the NICU's distinct population and environment.",
+     "style": "disc"
+    },
+    {
+     "text": "Surveillance System for the Neonatal sepsis is essential to monitor and prevent healthcare-associated infections (HAIs) and ensure implementation of antibiotic stewardship program.",
+     "style": "disc"
+    },
+    {
+     "text": "According to Sudan Federal Ministry of Health Policy, its mandatory to notify and investigate all suspected case of Neonatal Sepsis that occurs in Neonatal unit.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-3"
+  },
+  {
+   "type": "h3",
+   "page": 505,
+   "text": "9.7.1 Definition",
+   "id": "9.7-4"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "Systematically detect, report, and analyze cases of neonatal sepsis in order to guide prevention, control, and quality improved interventions to contribute in reduction of neonatal morbidity and mortality.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-5"
+  },
+  {
+   "type": "h3",
+   "page": 505,
+   "text": "9.7.2 Scope of system:",
+   "id": "9.7-6"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "This system is designed to survey sepsis (blood stream infection), among Small and sick neonates admitted to Special and Intensive Newborn Care units.",
+     "style": "disc"
+    },
+    {
+     "text": "It targeting all neonates born in hospitals and communities.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-7"
+  },
+  {
+   "type": "h3",
+   "page": 505,
+   "text": "9.7.3 Specific objectives:",
+   "id": "9.7-8"
+  },
+  {
+   "type": "ul",
+   "page": 505,
+   "items": [
+    {
+     "text": "Monitor the incidence and prevalence of Neonatal Sepsis.",
+     "style": "disc"
+    },
+    {
+     "text": "Identify risk factors associated with Neonatal sepsis",
+     "style": "disc"
+    },
+    {
+     "text": "Detect antimicrobial sensitivity and resistance patterns.",
+     "style": "disc"
+    },
+    {
+     "text": "Evaluate the effectiveness of IPC interventions.",
+     "style": "disc"
+    },
+    {
+     "text": "Provide data for benchmarking and quality improvement in neonatal care.",
+     "style": "disc"
+    },
+    {
+     "text": "Facilitate timely response to outbreaks or clusters of neonatal infections.",
+     "style": "disc"
+    },
+    {
+     "text": "Facilitate informed National policy and guideline decisions.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-9"
+  },
+  {
+   "type": "h3",
+   "page": 506,
+   "text": "9.7.4 Neonatal Sepsis Standard Case definitions",
+   "id": "9.7-10"
+  },
+  {
+   "type": "h3",
+   "page": 506,
+   "text": "Suspected neonatal sepsis case",
+   "id": "9.7-11"
+  },
+  {
+   "type": "p",
+   "page": 506,
+   "text": "Any neonate has **one of the following criteria**, the neonatal sepsis **should be suspected**, and **venous blood sample should be drawn for bacterial culture** and **fill the standard**",
+   "id": "9.7-12"
+  },
+  {
+   "type": "h4",
+   "page": 506,
+   "text": "surveillance forms",
+   "id": "9.7-13"
+  },
+  {
+   "type": "ul",
+   "page": 506,
+   "items": [
+    {
+     "text": "Not feeding well or not able to feed at all",
+     "style": "disc"
+    },
+    {
+     "text": "movement only when stimulated or no movement at all",
+     "style": "disc"
+    },
+    {
+     "text": "high body temperature (≥ 38 °C)",
+     "style": "disc"
+    },
+    {
+     "text": "low body temperature (< 35.5 °C)",
+     "style": "disc"
+    },
+    {
+     "text": "severe chest indrawing",
+     "style": "disc"
+    },
+    {
+     "text": "convulsions",
+     "style": "disc"
+    },
+    {
+     "text": "fast breathing (≥ 60 breaths per minute) in infants aged 0–6 days",
+     "style": "disc"
+    },
+    {
+     "text": "drowsiness or unconsciousness",
+     "style": "disc"
+    },
+    {
+     "text": "grunting",
+     "style": "disc"
+    },
+    {
+     "text": "central cyanosis",
+     "style": "disc"
+    },
+    {
+     "text": "severe jaundice",
+     "style": "disc"
+    },
+    {
+     "text": "severe abdominal distention",
+     "style": "disc"
+    },
+    {
+     "text": "presence of maternal risk for neonatal sepsis",
+     "style": "disc",
+     "items": [
+      {
+       "text": "PROM > 18 hour and mother not received and not received intrapartum prophylactic antibiotic",
+       "style": "circle"
+      },
+      {
+       "text": "Positive GBS screening",
+       "style": "circle"
+      },
+      {
+       "text": "History of maternal fever more than 38 degree or offensive vaginal discharge",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.7-14"
+  },
+  {
+   "type": "h3",
+   "page": 506,
+   "text": "Clinical sepsis",
+   "id": "9.7-15"
+  },
+  {
+   "type": "ul",
+   "page": 506,
+   "items": [
+    {
+     "text": "Absence of positive microbiological blood and/or cerebrospinal fluid culture **plus**",
+     "style": "disc"
+    },
+    {
+     "text": "Patient has at least **TWO** of the following clinical or laboratory features of generalized infection:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "CNS manifestations: Convulsion, bulging fontanel, Irritability, lethargy, apathy.",
+       "style": "circle"
+      },
+      {
+       "text": "GIT manifestations: Refusal of feeding, feeding intolerance, abdominal distension or ileus.",
+       "style": "circle"
+      },
+      {
+       "text": "Unexplained temperature instability or fever (>38°C) or hypothermia (<36.5°C)",
+       "style": "circle"
+      },
+      {
+       "text": "Unexplained tachycardia (>160/min) or bradycardia episodes (<100/min).",
+       "style": "circle"
+      },
+      {
+       "text": "Capillary refill time of > 3 seconds or skin mottling.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.7-16"
+  },
+  {
+   "type": "ul",
+   "page": 507,
+   "items": [
+    {
+     "text": "New/more frequent episodes of apnea (>20s).",
+     "style": "circle"
+    },
+    {
+     "text": "Local infection (umbilical discharge – eye discharge).",
+     "style": "circle"
+    },
+    {
+     "text": "Platelet count of less than (100 × 10³/µL).",
+     "style": "circle"
+    },
+    {
+     "text": "WBC less than (4 × 103/µL) or more than (20 × 103/µL).",
+     "style": "circle"
+    },
+    {
+     "text": "CRP (> 10 mg/dL)",
+     "style": "circle"
+    },
+    {
+     "text": "Hyperglycemia (> 140 mg/dl) or Hypoglycaemia (< 46 mg/dl).",
+     "style": "circle"
+    }
+   ],
+   "id": "9.7-17"
+  },
+  {
+   "type": "h3",
+   "page": 507,
+   "text": "Laboratory Confirmed Neonatal Sepsis caused by a recognized pathogen",
+   "id": "9.7-18"
+  },
+  {
+   "type": "ul",
+   "page": 507,
+   "items": [
+    {
+     "text": "Recognized pathogen is recovered from a blood and/or cerebrospinal fluid culture,",
+     "style": "disc"
+    },
+    {
+     "text": "Gram-Positive Bacteria",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Staphylococcus aureus (including MRSA)",
+       "style": "circle"
+      },
+      {
+       "text": "Group B Streptococcus (GBS)",
+       "style": "circle"
+      },
+      {
+       "text": "/Streptococcus pneumonia",
+       "style": "circle"
+      },
+      {
+       "text": "Enterococcus faecalis / Enterococcus faecium (including VRE)",
+       "style": "circle"
+      },
+      {
+       "text": "Beta-hemolytic streptococci (Groups A, C, F, G)",
+       "style": "circle"
+      },
+      {
+       "text": "Listeria monocytogenes – especially in early-onset sepsis",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Gram-Negative Bacteria",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Escherichia coli – most common in early- and late-onset neonatal sepsis",
+       "style": "circle"
+      },
+      {
+       "text": "Klebsiella pneumoniae",
+       "style": "circle"
+      },
+      {
+       "text": "Enterobacter cloacae",
+       "style": "circle"
+      },
+      {
+       "text": "Pseudomonas aeruginosa",
+       "style": "circle"
+      },
+      {
+       "text": "Serratia marcescens",
+       "style": "circle"
+      },
+      {
+       "text": "Acinetobacter baumannii",
+       "style": "circle"
+      },
+      {
+       "text": "Citrobacter spp.",
+       "style": "circle"
+      },
+      {
+       "text": "Proteus spp.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.7-19"
+  },
+  {
+   "type": "h3",
+   "page": 507,
+   "text": "Laboratory Confirmed Neonatal Sepsis caused by common commensals",
+   "id": "9.7-20"
+  },
+  {
+   "type": "ul",
+   "page": 507,
+   "items": [
+    {
+     "text": "A common commensal is recovered from **TWO** blood culture and/or CSF culture specimen.",
+     "style": "disc"
+    },
+    {
+     "text": "Patient has at least **TWO of the clinical or laboratory features** of generalized infection:",
+     "style": "disc"
+    }
+   ],
+   "id": "9.7-21"
+  },
+  {
+   "type": "h3",
+   "page": 508,
+   "text": "9.7.5 Neonatal Sepsis surveillance Case reporting form",
+   "id": "9.7-22"
+  },
+  {
+   "type": "form",
+   "page": 508,
+   "form": "case-report",
+   "id": "9.7-23"
+  },
+  {
+   "type": "formcont",
+   "page": 509,
+   "form": "case-report",
+   "id": "9.7-24"
+  },
+  {
+   "type": "h3",
+   "page": 510,
+   "text": "9.7.6 Microbiological Culture request form",
+   "id": "9.7-25"
+  },
+  {
+   "type": "form",
+   "page": 510,
+   "form": "culture-request",
+   "id": "9.7-26"
+  },
+  {
+   "type": "h3",
+   "page": 511,
+   "text": "9.7.7 Microbiological Culture result form",
+   "id": "9.7-27"
+  },
+  {
+   "type": "form",
+   "page": 511,
+   "form": "culture-result",
+   "id": "9.7-28"
+  },
+  {
+   "type": "chart",
+   "page": 512,
+   "chart": "fig-512-1",
+   "id": "9.7-29"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-512-1",
+   "section": "9.7",
+   "page": 512,
+   "kind": "figure",
+   "title": "Neonatal Sepsis Surveillance System: Case Definitions",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-512-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Neonatal Sepsis Surveillance System",
+    "**Case Definitions**",
+    "# ① SUSPECTED NEONATAL SEPSIS",
+    "**Treating clinician must assess daily and at each patient encounter**",
+    "**Maternal History — Ask:**",
+    "- PROM > 18 hours without antibiotics ≥ 4 hours before delivery",
+    "- Positive GBS screening",
+    "- Maternal fever > 38 °C or offensive vaginal discharge",
+    "**Neonatal Signs — Look & Assess:**",
+    "- Not feeding well or unable to feed",
+    "- Movement only on stimulation or no movement at all",
+    "- High body temperature ≥ 38 °C",
+    "- Low body temperature < 35.5 °C",
+    "- Severe chest indrawing",
+    "- Convulsions",
+    "- Fast breathing ≥ 60 breaths/min (age 0–6 days)",
+    "- Drowsiness or unconsciousness",
+    "- Grunting",
+    "- Central cyanosis",
+    "- Severe jaundice",
+    "- Severe abdominal distension",
+    "**Action if ≥ 1 Criterion Present:**",
+    "- Obtain informed parental consent",
+    "- Draw venous blood sample for bacterial culture",
+    "# ② CLINICAL SEPSIS",
+    "~ (No positive culture — meets clinical/laboratory criteria)",
+    "1. **Absence of positive microbiological blood and/or cerebrospinal fluid culture** ❌",
+    "**AND**",
+    "2. **Patient has AT LEAST TWO of the following clinical or laboratory features of generalised infection:**",
+    "**Clinical Features:**",
+    "- CNS: Convulsion, bulging fontanel, irritability, lethargy, apathy",
+    "- GIT: Refusal of feeding, feeding intolerance, abdominal distension or ileus",
+    "- Unexplained temperature instability; fever > 38 °C or hypothermia < 36.5 °C",
+    "- Unexplained tachycardia > 160/min or bradycardia < 100/min",
+    "- Capillary refill time > 3 seconds or skin mottling",
+    "- New or more frequent apnoea episodes > 20 seconds",
+    "- Local infection: umbilical discharge or eye discharge",
+    "**Laboratory Findings (at least one counts as one feature):**",
+    "- Platelet count < 100 × 10³/μL",
+    "- WBC < 4 × 10³/μL or > 20 × 10³/μL",
+    "- CRP > 1 mg/dL",
+    "- Hyperglycaemia > 140 mg/dL or Hypoglycaemia < 46 mg/dL",
+    "# ③ LABORATORY-CONFIRMED NEONATAL SEPSIS",
+    "**3A — Confirmed by Recognised Pathogen**",
+    "Pathogen recovered from blood and/or CSF culture:",
+    "**Gram-Positive Bacteria**",
+    "- *Staphylococcus aureus* (incl. MRSA)",
+    "- Group B *Streptococcus* (GBS)",
+    "- *Streptococcus pneumoniae*",
+    "- *Enterococcus faecalis / faecium* (incl. VRE)",
+    "- Beta-haemolytic *Streptococci* (Groups A, C, F, G)",
+    "- *Listeria monocytogenes* (early-onset sepsis)",
+    "**Gram-Negative Bacteria**",
+    "- *Escherichia coli*",
+    "- *Klebsiella pneumoniae*",
+    "- *Enterobacter cloacae*",
+    "- *Pseudomonas aeruginosa*",
+    "- *Serratia marcescens*",
+    "- *Acinetobacter baumannii*",
+    "- *Citrobacter* spp. / *Proteus* spp.",
+    "**3B — Confirmed by Common Commensals**",
+    "ALL criteria must be met:",
+    "- Common commensal recovered from ≥ 2 blood and/or CSF culture specimens",
+    "- Patient has ≥ 2 of the clinical/laboratory features listed in Tier 2 above",
+    "~ (See Clinical & Laboratory Features — Tier 2)",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 536,
+    "box": [
+     72.0,
+     72.0,
+     523.0,
+     749.0
+    ]
+   }
+  }
+ ],
+ "forms": [
+  {
+   "id": "case-report",
+   "section": "9.7",
+   "page": 508,
+   "pages": [
+    508,
+    509
+   ],
+   "kind": "fields",
+   "title": "Neonatal Sepsis Surveillance Form",
+   "tag": "National Child Health Program",
+   "sections": [
+    {
+     "fields": [
+      {
+       "id": "pid",
+       "label": "Patient ID (File number):",
+       "type": "id",
+       "boxes": 8
+      }
+     ]
+    },
+    {
+     "title": "Please select appropriate suspecting symptom before filling the form",
+     "fields": [
+      {
+       "id": "symptoms",
+       "label": "",
+       "type": "check",
+       "columns": 6,
+       "options": [
+        "Not feeding well or not able to feed at all",
+        "Movement only when stimulated or no movement at all",
+        "High body temperature (≥ 38 °C)",
+        "Low body temperature (< 35.5 °C)",
+        "Severe chest indrawing",
+        "Convulsions",
+        "Fast breathing (≥ 60 breaths minute) in infants aged 0–6 days",
+        "Drowsiness or unconsciousness",
+        "Grunting",
+        "Central cyanosis",
+        "Severe abdominal distention",
+        "Maternal risk (PROM > 18 hour or maternal fever more than 38 °C)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Baby Information",
+     "fields": [
+      {
+       "id": "state",
+       "label": "State :",
+       "type": "text"
+      },
+      {
+       "id": "hospital",
+       "label": "Hospital Name:",
+       "type": "text"
+      },
+      {
+       "id": "name",
+       "label": "Neonate Name:",
+       "type": "text"
+      },
+      {
+       "id": "sex",
+       "label": "Sex:",
+       "type": "choice",
+       "options": [
+        "Male",
+        "Female"
+       ]
+      },
+      {
+       "id": "ga",
+       "label": "Gestational age at birth",
+       "type": "choice",
+       "options": [
+        "Less than 28 weeks",
+        "28–36¹⁶ weeks",
+        "37 weeks or more"
+       ]
+      },
+      {
+       "id": "bw",
+       "label": "Birthweight in grams",
+       "type": "choice",
+       "options": [
+        "less than 1500 g",
+        "1500–2500 g",
+        "2500 g or more"
+       ]
+      },
+      {
+       "id": "mode",
+       "label": "Delivery mode:",
+       "type": "choice",
+       "options": [
+        "Spontaneous vaginal delivery",
+        "Instrumental delivery",
+        "Emergency caesarean section",
+        "Elective caesarean section"
+       ]
+      },
+      {
+       "id": "births",
+       "label": "Number of births",
+       "type": "choice",
+       "options": [
+        "Single birth",
+        "Twin birth",
+        "more than two"
+       ]
+      },
+      {
+       "id": "place",
+       "label": "Place of delivery",
+       "type": "choice",
+       "options": [
+        "Facility",
+        "Community"
+       ]
+      },
+      {
+       "id": "cry",
+       "label": "Did the baby cry immediately?",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "ppv",
+       "label": "Did the baby require PPV resuscitation ?",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "malform",
+       "label": "Did the baby have congenital malformations ?",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "malform_spec",
+       "label": "If yes specify",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "title": "Admission Information",
+     "fields": [
+      {
+       "id": "dod",
+       "label": "Date of Delivery (D/M/Yr.)",
+       "type": "date"
+      },
+      {
+       "id": "doa",
+       "label": "Date of admission (D/M/Yr.)",
+       "type": "date"
+      },
+      {
+       "id": "onset",
+       "label": "Age of onset of symptoms",
+       "type": "choice",
+       "options": [
+        "Less than 72 hours",
+        "More than 72 hours"
+       ]
+      },
+      {
+       "id": "source",
+       "label": "Source of admission",
+       "type": "choice",
+       "options": [
+        "Same Hospital",
+        "Another hospital",
+        "Clinic",
+        "Home"
+       ]
+      },
+      {
+       "id": "diagnosis",
+       "label": "Admission clinical diagnosis",
+       "type": "long"
+      }
+     ]
+    },
+    {
+     "title": "Maternal History",
+     "fields": [
+      {
+       "id": "prom",
+       "label": "History of PROM > 18 hours",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Unknown"
+       ]
+      },
+      {
+       "id": "chorio",
+       "label": "History of chorioamnionitis",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Unknown"
+       ]
+      },
+      {
+       "id": "fever",
+       "label": "History of peripartum fever >38 °C",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Unknown"
+       ]
+      },
+      {
+       "id": "gbs",
+       "label": "History of GBS colonization,",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Unknown"
+       ]
+      },
+      {
+       "id": "mab",
+       "label": "Did the mother receive peripartum Antibiotic ?",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Unknown"
+       ]
+      },
+      {
+       "id": "mab_spec",
+       "label": "If yes specify type/route/duration",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "title": "Antibiotic History",
+     "fields": [
+      {
+       "id": "bab",
+       "label": "Did Baby receive any Antibiotic in this illness. If yes state the name(s), route and duration of antibiotic given",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "bab1",
+       "label": "Antibiotic name /route/duration",
+       "type": "text"
+      },
+      {
+       "id": "bab2",
+       "label": "Antibiotic name /route/duration",
+       "type": "text"
+      },
+      {
+       "id": "bab3",
+       "label": "Antibiotic name /route/duration",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "title": "Intervention",
+     "fields": [
+      {
+       "id": "iv0",
+       "label": "Central venous catheter (include UVC)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No - duration :"
+       ],
+       "days": true
+      },
+      {
+       "id": "iv1",
+       "label": "Peripheral Venous Catheter",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No - duration :"
+       ],
+       "days": true
+      },
+      {
+       "id": "iv2",
+       "label": "Urinary catheter",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No - duration :"
+       ],
+       "days": true
+      },
+      {
+       "id": "iv3",
+       "label": "Invasive ventilation",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No - duration :"
+       ],
+       "days": true
+      },
+      {
+       "id": "iv4",
+       "label": "Non-invasive Ventilation,",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No - duration :"
+       ],
+       "days": true
+      },
+      {
+       "id": "iv5",
+       "label": "Peritoneal dialysis",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No - duration :"
+       ],
+       "days": true
+      },
+      {
+       "id": "iv_other",
+       "label": "Other intervention",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "title": "Signs and Symptoms of Generalized Infection",
+     "page": 509,
+     "fields": [
+      {
+       "id": "sg0",
+       "label": "CNS manifestations : Convulsion, bulging fontanel, Irritability, lethargy, apathy",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "sg1",
+       "label": "GIT manifestations : Refusal of feeding, feeding intolerance, abdominal distension or ileus",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "sg2",
+       "label": "Unexplained temperature instability or fever (>38 °C) or hypothermia (<36.5 °C)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "sg3",
+       "label": "Unexplained tachycardia (>160/min) or bradycardia episodes (<100/min)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "sg4",
+       "label": "Capillary refill time of > 3 seconds or skin mottling",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "sg5",
+       "label": "New/more frequent episodes of apnea (>20s)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "sg6",
+       "label": "Local infection (umbilical discharge – eye discharge )",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "sg_other",
+       "label": "Other sign, Specify",
+       "type": "text"
+      }
+     ]
+    },
+    {
+     "title": "Laboratory Findings of Generalized Infection",
+     "fields": [
+      {
+       "id": "lab0",
+       "label": "Platelet count of less than (100 × 10³/µL)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Not Done"
+       ]
+      },
+      {
+       "id": "lab1",
+       "label": "WBC less than (4 × 10³/µL) or more than (20 × 10³/µL)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Not Done"
+       ]
+      },
+      {
+       "id": "lab2",
+       "label": "CRP (>10 mg/liter)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Not Done"
+       ]
+      },
+      {
+       "id": "lab3",
+       "label": "Hyperglycemia (> 140 mg/dl) or Hypoglycaemia (< 46 mg/dl)",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Not Done"
+       ]
+      },
+      {
+       "id": "lab_other",
+       "label": "Other investigations, Specify",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No",
+        "Not Done"
+       ],
+       "specify": true
+      }
+     ]
+    },
+    {
+     "title": "Blood culture/CSF culture",
+     "fields": [
+      {
+       "id": "taken",
+       "label": "Was a culture taken?",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "site",
+       "label": "Site of culture",
+       "type": "check",
+       "options": [
+        "Blood",
+        "CSF",
+        "Swab"
+       ]
+      },
+      {
+       "id": "date",
+       "label": "Date of specimen collection",
+       "type": "date"
+      },
+      {
+       "id": "pre_ab",
+       "label": "Did the baby receive any antibiotics before the blood culture was taken?",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "pre_ab_spec",
+       "label": "If yes what type and duration",
+       "type": "text"
+      },
+      {
+       "id": "culture",
+       "label": "**Culture result**",
+       "type": "choice",
+       "options": [
+        "**Growth**",
+        "**No growth**"
+       ]
+      },
+      {
+       "id": "gram",
+       "label": "Gram stain result",
+       "type": "choice",
+       "options": [
+        "Gram Positive",
+        "Gram Negative"
+       ]
+      },
+      {
+       "id": "organisms",
+       "label": "What organisms were recovered, including fungal organism",
+       "type": "long"
+      }
+     ]
+    },
+    {
+     "title": "Antibiotic-Sensitivity/Resistant pattern",
+     "fields": [
+      {
+       "id": "ab0",
+       "label": "Benzyl Penicillin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab1",
+       "label": "Gentamicin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab2",
+       "label": "Ampicillin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab3",
+       "label": "Methicillin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab4",
+       "label": "Cefotaxim",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab5",
+       "label": "Vancomycin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab6",
+       "label": "Meropenum",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab7",
+       "label": "Ciprofloxacin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab8",
+       "label": "Amikacin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab9",
+       "label": "Colistin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab_other",
+       "label": "Other antibiotic specify",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "Intermediate",
+        "Resistant",
+        "Not tested"
+       ],
+       "specify": true
+      }
+     ]
+    },
+    {
+     "title": "Final Neonatal Sepsis case classification",
+     "fields": [
+      {
+       "id": "classification",
+       "label": "",
+       "type": "choice",
+       "options": [
+        "Clinical Sepsis (no positive culture but meets clinical/lab criteria)",
+        "Laboratory Confirmed Neonatal Sepsis by a **recognized pathogen**",
+        "Laboratory Confirmed Neonatal Sepsis by **common commensals**",
+        "No Sepsis (Not fulfill clinical or laboratory criteria)"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Final clinical diagnosis",
+     "fields": [
+      {
+       "id": "final_dx",
+       "label": "",
+       "type": "long"
+      }
+     ]
+    },
+    {
+     "title": "Final outcome",
+     "fields": [
+      {
+       "id": "outcome",
+       "label": "",
+       "type": "choice",
+       "options": [
+        "Discharge (cure)",
+        "Transfer",
+        "Death",
+        "Discharge Against Medical Advice (DAMA)"
+       ]
+      },
+      {
+       "id": "complications",
+       "label": "If there is complications, specify",
+       "type": "text"
+      },
+      {
+       "id": "out_date",
+       "label": "Date of discharges, transfer, death or DAMA",
+       "type": "date"
+      },
+      {
+       "id": "los",
+       "label": "Length of hospital stay (in days)",
+       "type": "number"
+      },
+      {
+       "id": "cause",
+       "label": "If death occurred, please record the main cause of death (by the most senior).",
+       "type": "long"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "id": "by",
+       "label": "**Form completed by**",
+       "type": "text"
+      },
+      {
+       "id": "by_date",
+       "label": "**Date of compeletion**",
+       "type": "date"
+      }
+     ]
+    }
+   ],
+   "region": {
+    "pdf_page": 532,
+    "box": [
+     42,
+     108,
+     531,
+     780
+    ]
+   },
+   "pdfText": []
+  },
+  {
+   "id": "culture-request",
+   "section": "9.7",
+   "page": 510,
+   "kind": "fields",
+   "title": "Neonatal Sepsis Surveillance culture REQUEST form",
+   "tag": "National Child Health Program",
+   "sections": [
+    {
+     "fields": [
+      {
+       "id": "pid",
+       "label": "Patient ID (File Number):",
+       "type": "id",
+       "boxes": 8
+      }
+     ]
+    },
+    {
+     "title": "Please select appropriate suspecting symptom",
+     "fields": [
+      {
+       "id": "symptoms",
+       "label": "",
+       "type": "check",
+       "columns": 4,
+       "options": [
+        "Not feeding well or not able to feed at all",
+        "High body temperature (≥ 38 °C)",
+        "Low body temperature (< 35.5 °C)",
+        "Movement only when stimulated or no movement at all",
+        "Severe chest indrawing",
+        "Convulsions",
+        "Drowsiness or unconsciousness",
+        "Fast breathing (≥ 60 breaths minute) in infants aged 0–6 days",
+        "Grunting",
+        "Central cyanosis",
+        "Severe abdominal distention",
+        "Maternal risk (PROM > 18 hour or maternal fever more than 38 °C)"
+       ]
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "id": "hospital",
+       "label": "Hospital Name",
+       "type": "text"
+      },
+      {
+       "id": "name",
+       "label": "Patient Name",
+       "type": "text"
+      },
+      {
+       "id": "age",
+       "label": "Age days",
+       "type": "number"
+      },
+      {
+       "id": "diagnosis",
+       "label": "Admission Clinical Diagnosis",
+       "type": "long"
+      },
+      {
+       "id": "antibiotics",
+       "label": "Did Baby receive any antibiotics in this illness? If yes state the name(s), route and duration of antibiotic given",
+       "type": "choice",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "ab1",
+       "label": "Antibiotic Name /Duration",
+       "type": "text"
+      },
+      {
+       "id": "ab2",
+       "label": "Antibiotic Name /Duration",
+       "type": "text"
+      },
+      {
+       "id": "ab3",
+       "label": "Antibiotic Name /Duration",
+       "type": "text"
+      },
+      {
+       "id": "site",
+       "label": "Site of culture",
+       "type": "check",
+       "options": [
+        "Blood",
+        "CSF",
+        "Swab"
+       ]
+      },
+      {
+       "id": "date",
+       "label": "Date of specimen collection",
+       "type": "date"
+      },
+      {
+       "id": "time",
+       "label": "Time of specimen collection HH:MM",
+       "type": "time"
+      }
+     ]
+    },
+    {
+     "title": "Comments",
+     "fields": [
+      {
+       "id": "comments",
+       "label": "",
+       "type": "long"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "id": "taken",
+       "label": "Sample Taken by",
+       "type": "text"
+      },
+      {
+       "id": "taken_phone",
+       "label": "Phone Number",
+       "type": "text"
+      },
+      {
+       "id": "doctor",
+       "label": "Treating Doctor",
+       "type": "text"
+      },
+      {
+       "id": "doctor_phone",
+       "label": "Phone Number",
+       "type": "text"
+      }
+     ]
+    }
+   ],
+   "region": {
+    "pdf_page": 534,
+    "box": [
+     68,
+     120,
+     492,
+     682
+    ]
+   },
+   "pdfText": []
+  },
+  {
+   "id": "culture-result",
+   "section": "9.7",
+   "page": 511,
+   "kind": "fields",
+   "title": "Neonatal Sepsis Surveillance Culture RESULT Form",
+   "tag": "National Child Health Program",
+   "sections": [
+    {
+     "fields": [
+      {
+       "id": "pid",
+       "label": "Patient ID (File Number):",
+       "type": "id",
+       "boxes": 9
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "id": "hospital",
+       "label": "Hospital Name",
+       "type": "text"
+      },
+      {
+       "id": "name",
+       "label": "Patient Name",
+       "type": "text"
+      },
+      {
+       "id": "age",
+       "label": "Age (days)",
+       "type": "number"
+      },
+      {
+       "id": "site",
+       "label": "Site of culture",
+       "type": "check",
+       "options": [
+        "Blood",
+        "CSF",
+        "Swab"
+       ]
+      },
+      {
+       "id": "collected",
+       "label": "Date and time of specimen collection",
+       "type": "text"
+      },
+      {
+       "id": "received",
+       "label": "Date and time of specimen received",
+       "type": "text"
+      },
+      {
+       "id": "culture",
+       "label": "**Culture result**",
+       "type": "choice",
+       "options": [
+        "**Growth**",
+        "**No growth**"
+       ]
+      },
+      {
+       "id": "gram",
+       "label": "Gram stain result",
+       "type": "choice",
+       "options": [
+        "Gram Positive",
+        "Gram Negative"
+       ]
+      },
+      {
+       "id": "organisms",
+       "label": "What organism/s was / were recovered, including fungi",
+       "type": "long"
+      }
+     ]
+    },
+    {
+     "title": "Antibiotic Sensitivity/Resistant Pattern",
+     "fields": [
+      {
+       "id": "ab0",
+       "label": "Benzyl Penicillin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab1",
+       "label": "Gentamicin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab2",
+       "label": "Ampicillin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab3",
+       "label": "Methicillin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab4",
+       "label": "Cefotaxim",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab5",
+       "label": "Vancomycin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab6",
+       "label": "Meropenum",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab7",
+       "label": "Ciprofloxacin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab8",
+       "label": "Amikacin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab9",
+       "label": "Colistin",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ]
+      },
+      {
+       "id": "ab_other",
+       "label": "Other antibiotic specify",
+       "type": "choice",
+       "options": [
+        "Sensitive",
+        "intermediate",
+        "Resistant",
+        "Not tested"
+       ],
+       "specify": true
+      }
+     ]
+    },
+    {
+     "title": "Interpretation",
+     "fields": [
+      {
+       "id": "interpretation",
+       "label": "",
+       "type": "long"
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "id": "tested",
+       "label": "**Tested by**",
+       "type": "text"
+      },
+      {
+       "id": "tested_phone",
+       "label": "**Phone number**",
+       "type": "text"
+      },
+      {
+       "id": "confirmed",
+       "label": "**Confirmed by**",
+       "type": "text"
+      },
+      {
+       "id": "confirmed_phone",
+       "label": "**phone number**",
+       "type": "text"
+      }
+     ]
+    }
+   ],
+   "region": {
+    "pdf_page": 535,
+    "box": [
+     70,
+     110,
+     494,
+     669
+    ]
+   },
+   "pdfText": []
+  }
+ ],
+ "signatures": []
+}

@@ -1,0 +1,233 @@
+{
+ "id": "9.9",
+ "title": "9.9 Infection Prevention and Control in the Neonatal Intensive Care Unit (NICU)",
+ "pages": [
+  519,
+  521
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 519,
+   "text": "9.9 Infection Prevention and Control in the Neonatal Intensive Care Unit (NICU)",
+   "id": "9.9-1"
+  },
+  {
+   "type": "h3",
+   "page": 519,
+   "text": "9.9.1 Hand Hygiene",
+   "id": "9.9-2"
+  },
+  {
+   "type": "p",
+   "page": 519,
+   "text": "Hand hygiene is the single most effective preventive measure for reducing healthcare-associated infections among neonates. It should be performed either by washing with soap and water or by using an alcohol-based hand rub. Hand hygiene must be practiced at the five critical moments as defined by the World Health Organization (WHO), when the risk of microbial transmission is highest:",
+   "id": "9.9-3"
+  },
+  {
+   "type": "ul",
+   "page": 519,
+   "items": [
+    {
+     "text": "Before any contact with a neonate.",
+     "style": "disc"
+    },
+    {
+     "text": "After any contact with a neonate.",
+     "style": "disc"
+    },
+    {
+     "text": "Immediately before any aseptic procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "After exposure to body fluids.",
+     "style": "disc"
+    },
+    {
+     "text": "After contact with the neonate’s surroundings.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.9-4"
+  },
+  {
+   "type": "p",
+   "page": 519,
+   "text": "The recommended method for effective hand hygiene is the WHO six-step technique, ensuring the correct product, adequate duration, and proper procedure are followed. The effectiveness of hand hygiene improves when rings are removed, nails are kept short, and nail polish is avoided.",
+   "id": "9.9-5"
+  },
+  {
+   "type": "h3",
+   "page": 519,
+   "text": "9.9.2 Rational Use of Personal Protective Equipment (PPE)",
+   "id": "9.9-6"
+  },
+  {
+   "type": "p",
+   "page": 519,
+   "text": "The use of PPE serves as a physical barrier to prevent the transmission of microorganisms to and from neonates. Selection and use of PPE should be based on risk assessment related to the procedure being performed and the likelihood of contamination of healthcare workers or neonates.",
+   "id": "9.9-7"
+  },
+  {
+   "type": "ul",
+   "page": 519,
+   "items": [
+    {
+     "text": "**Gloves:** Examination gloves should be used when contact with non-intact skin or mucous membranes is anticipated, according to the Spaulding classification. Routine overuse of gloves is not cost-effective. Sterile gloves are required for aseptic or invasive procedures, while intact skin contact only requires proper hand hygiene.",
+     "style": "disc"
+    },
+    {
+     "text": "**Medical Masks:** A three-layer medical mask provides protection against droplet transmission and helps prevent transmission of Staphylococcus aureus from staff to neonates. Masks should be worn during any procedure involving entry into the neonate’s body cavity or during application of invasive devices (e.g., central lines).",
+     "style": "disc"
+    }
+   ],
+   "id": "9.9-8"
+  },
+  {
+   "type": "ul",
+   "page": 520,
+   "items": [
+    {
+     "text": "**Footwear:** Dedicated, closed-toe, washable shoes should be worn exclusively inside the NICU and disinfected regularly. The use of shoe covers over street shoes is not an effective infection control practice.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.9-9"
+  },
+  {
+   "type": "h3",
+   "page": 520,
+   "text": "9.9.3 NICU Design and Environmental Considerations",
+   "id": "9.9-10"
+  },
+  {
+   "type": "p",
+   "page": 520,
+   "text": "The physical layout of the NICU is a key factor in preventing environmental transmission of microorganisms, as bacteria can survive on surfaces and in cracks, leading to contamination of the surrounding environment.",
+   "id": "9.9-11"
+  },
+  {
+   "type": "h4",
+   "page": 520,
+   "text": "Location and Structure:",
+   "id": "9.9-12"
+  },
+  {
+   "type": "ul",
+   "page": 520,
+   "items": [
+    {
+     "text": "The NICU should be located in a low-traffic area, preferably adjacent to the labor and delivery unit.",
+     "style": "disc"
+    },
+    {
+     "text": "The unit must have self-closing doors to minimize airborne contamination.",
+     "style": "disc"
+    },
+    {
+     "text": "Areas within the NICU should be divided based on the level of environmental contamination risk:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Green Area:** Entrance zone that includes the neonatal reception area, parents’ waiting area, staff restrooms, and supply storage.",
+       "style": "circle"
+      },
+      {
+       "text": "**Yellow Area:** Restricted to staff only. It should include a handwashing station at the entrance, self-closing doors, and designated rooms for neonatal resuscitation, registration, breastfeeding, sterilization, Kangaroo Mother Care (KMC), and isolation.",
+       "style": "circle"
+      },
+      {
+       "text": "**Red Area:** The high-risk zone that includes rooms for neonatal care, organized according to the level of care (term, preterm, advanced oxygen therapy). Rooms should have:",
+       "style": "circle"
+      },
+      {
+       "text": "No direct external windows or openings.",
+       "style": "square"
+      },
+      {
+       "text": "Smooth, crack-free walls, ceilings, and epoxy-coated floors.",
+       "style": "square"
+      },
+      {
+       "text": "Self-closing doors and a handwashing sink outside each entry.",
+       "style": "square"
+      },
+      {
+       "text": "Incubators spaced at least one meter apart.",
+       "style": "square"
+      }
+     ]
+    },
+    {
+     "text": "**Utilities:** Continuous supply of clean, microbe-free (filtered) water is essential for handwashing and equipment decontamination. Airflow should maintain positive pressure, with HEPA filtration units recommended. Split air-conditioning units are preferable for environmental control.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.9-13"
+  },
+  {
+   "type": "h3",
+   "page": 521,
+   "text": "9.9.4 Cleaning, Disinfection, and Sterilization of Equipment and Devices",
+   "id": "9.9-14"
+  },
+  {
+   "type": "p",
+   "page": 521,
+   "text": "Preventing infection transmission through medical devices and equipment is essential. Shared devices must be disinfected between patients, and routine cleaning of all surfaces is critical to prevent environmental bacterial colonization. The following measures are recommended:",
+   "id": "9.9-15"
+  },
+  {
+   "type": "ul",
+   "page": 521,
+   "items": [
+    {
+     "text": "All medical devices must be disinfected between each patient use.",
+     "style": "disc"
+    },
+    {
+     "text": "Equipment used continuously for a single patient (e.g., incubators, cots, oxygen concentrators, CPAP, and ventilators) should be disinfected at least weekly.",
+     "style": "disc"
+    },
+    {
+     "text": "All parts of the incubator must be disassembled, cleaned, disinfected, reassembled, and functionally checked before reuse.",
+     "style": "disc"
+    },
+    {
+     "text": "Sterile instruments should be used for every procedure, even for the same patient.",
+     "style": "disc"
+    },
+    {
+     "text": "The preferred reprocessing method for reusable items is autoclaving; other disinfectants may be used according to manufacturer instructions.",
+     "style": "disc"
+    },
+    {
+     "text": "Suction bottles should be emptied, cleaned, and disinfected at the end of each day or when full.",
+     "style": "disc"
+    },
+    {
+     "text": "Resuscitation bags, suction bulbs, and oxygen humidification cups should be disassembled, cleaned, disinfected or sterilized, then reassembled and stored dry.",
+     "style": "disc"
+    },
+    {
+     "text": "Incubators should be wiped using an appropriate disinfectant recommended by the manufacturer. Use a clean towel soaked in disinfectant, wiping in one direction (from inside to outside), using a fresh side of the towel each time.",
+     "style": "disc"
+    },
+    {
+     "text": "Oxygen humidification systems should be filled with sterile water and changed daily for oxygen cylinders, concentrators, CPAP systems, and incubators.",
+     "style": "disc"
+    },
+    {
+     "text": "High-touch surfaces of all equipment and devices must be cleaned and disinfected daily using an appropriate disinfectant solution.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.9-16"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

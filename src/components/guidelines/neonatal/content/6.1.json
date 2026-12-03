@@ -1,0 +1,419 @@
+{
+ "id": "6.1",
+ "title": "6.1 Anaemia of prematurity",
+ "pages": [
+  329,
+  334
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 329,
+   "text": "6.1 Anaemia of prematurity",
+   "id": "6.1-1"
+  },
+  {
+   "type": "p",
+   "page": 329,
+   "text": "Key Points:",
+   "id": "6.1-2"
+  },
+  {
+   "type": "ul",
+   "page": 329,
+   "items": [
+    {
+     "text": "Anaemia of prematurity (**AOP**) is associated with poor growth and development, **GIT** disturbances, Thyroid Dysfunction, decreased immunity and temperature instability. (Level of Evidence Moderate- Strong).",
+     "style": "disc"
+    },
+    {
+     "text": "Up to 90% of **ELBW** babies (<1000 grams) require ≥ one Red Blood Cells transfusions.",
+     "style": "disc"
+    },
+    {
+     "text": "The aim of preventing or correcting anaemia of prematurity is to improve oxygen delivery to the vital organs.",
+     "style": "disc"
+    },
+    {
+     "text": "Symptoms are often non-specific in preterm infants, with the majority of cases detected by routine blood counts before development of the symptoms.",
+     "style": "disc"
+    },
+    {
+     "text": "Optimal time of clamping of the umbilical cord (60-120 seconds) is of proven value in decreasing the frequency of blood transfusions in preterm babies. Likewise, Decreasing phlebotomy losses during blood sampling decrease the need for blood transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Requirements for blood transfusion during the first 2 weeks of life are unlikely to be due to Anaemia of Prematurity. Other causes should be identified and corrected.",
+     "style": "disc"
+    },
+    {
+     "text": "Acute drop in Haemoglobin is likely to be due to haemorrhage or haemolysis. Both need to be excluded before the diagnosis of Anaemia of Prematurity is made.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.1-3"
+  },
+  {
+   "type": "h3",
+   "page": 329,
+   "text": "6.1.1 Definitions & Epidemiology:",
+   "id": "6.1-4"
+  },
+  {
+   "type": "ul",
+   "page": 329,
+   "items": [
+    {
+     "text": "Anaemia of prematurity is defined by a Haemoglobin ≤ 9 grams per dl in a preterm baby who is older than 14 days when other causes of anaemia seems unlikely.",
+     "style": "disc"
+    },
+    {
+     "text": "80–100% of infants <28 weeks will develop clinically significant **AOP**.",
+     "style": "disc"
+    },
+    {
+     "text": "50–70% of infants born at 28–32 weeks develop clinically significant **AOP**.",
+     "style": "disc"
+    },
+    {
+     "text": "10–15% of infants born at ≥ 32 develop clinically significant **AOP**. These are babies with severe illness during the first few days of life necessitating frequent blood sampling.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.1-5"
+  },
+  {
+   "type": "h3",
+   "page": 330,
+   "text": "6.1.2 Risk Factors",
+   "id": "6.1-6"
+  },
+  {
+   "type": "table",
+   "page": 330,
+   "header": [
+    [
+     "Low birth weight"
+    ],
+    [
+     "Donor of Twins transfusion syndrome."
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Gestational age less than 32 week"
+     ],
+     [
+      "Early clamping of the umbilical cord."
+     ]
+    ],
+    [
+     [
+      "Frequent blood sampling"
+     ],
+     [
+      "Significant bleeding (**IVH**, subgaleal, **GIT**, Lung etc.)"
+     ]
+    ],
+    [
+     [
+      "Placental abruption"
+     ],
+     [
+      "Severe illness (**NEC**, **CLD**, Sepsis, Prolonged ventilation)"
+     ]
+    ],
+    [
+     [
+      "Feto-Maternal hemorrhage"
+     ],
+     [
+      "Nutritional deficiency"
+     ]
+    ]
+   ],
+   "id": "6.1-7"
+  },
+  {
+   "type": "h3",
+   "page": 330,
+   "text": "6.1.3 Clinical Presentation:",
+   "id": "6.1-8"
+  },
+  {
+   "type": "ul",
+   "page": 330,
+   "items": [
+    {
+     "text": "The majority of cases are detected by routine blood tests.",
+     "style": "disc"
+    },
+    {
+     "text": "Some symptoms ascribed to **Anaemia of Prematurity** are unlikely to be relevant to anaemia per say unless the Haemoglobin is ≤ 7.5 gram per dl. These include Tachypnea, Tachycardia, Oxygen desaturations, Feeding Difficulties, Poor Weight Gain, Lethargy and pallor.",
+     "style": "disc"
+    },
+    {
+     "text": "Symptoms of **AOP** are non-specific and may include a combination of the following:",
+     "style": "disc"
+    },
+    {
+     "text": "General: Pallor with pale skin and mucous membranes.",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory: Tachypnea, increased oxygen requirement, worsening of apnoea of prematurity.",
+     "style": "disc"
+    },
+    {
+     "text": "Cardiac: Tachycardia, flow murmur, high-output heart failure (rare, in severe cases)",
+     "style": "disc"
+    },
+    {
+     "text": "Neurological: Lethargy, decreased activity or irritability",
+     "style": "disc"
+    },
+    {
+     "text": "Growth: Poor feeding and poor weight gain.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.1-9"
+  },
+  {
+   "type": "h3",
+   "page": 330,
+   "text": "6.1.4 Diagnosis & Workup Diagnostic Criteria:",
+   "id": "6.1-10"
+  },
+  {
+   "type": "ul",
+   "page": 330,
+   "items": [
+    {
+     "text": "Haemoglobin estimation in complete blood count “**CBC**” is the gold standard test.",
+     "style": "disc"
+    },
+    {
+     "text": "The blood film initially shows normochromic, normocytic hypo proliferative picture which turns into Hypochromic, microcytic anaemia if iron supplements are not started.",
+     "style": "disc"
+    },
+    {
+     "text": "The preterm baby should fulfill the following criteria:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "The baby is older than 2 weeks.",
+       "style": "num",
+       "num": "1."
+      },
+      {
+       "text": "The Haemoglobin ≤ 9 grams per dl.",
+       "style": "num",
+       "num": "2."
+      },
+      {
+       "text": "Other causes of anaemia are excluded: Acute bleeding (e.g., **IVH**, **GIT** bleed) or active haemolysis.",
+       "style": "num",
+       "num": "3."
+      }
+     ]
+    }
+   ],
+   "id": "6.1-11"
+  },
+  {
+   "type": "h3",
+   "page": 331,
+   "text": "6.1.5 Management:",
+   "id": "6.1-12"
+  },
+  {
+   "type": "ul",
+   "page": 331,
+   "items": [
+    {
+     "text": "Prevention of Anaemia of Prematurity",
+     "style": "num",
+     "num": "A.",
+     "items": [
+      {
+       "text": "Follow the practice of optimal timing of umbilical cord clamping. Wait at least 60 seconds before clamping the cord, unless there are urgent maternal or fetal concerns. Position the baby at or below the level of the placenta during this time.",
+       "style": "disc"
+      },
+      {
+       "text": "Minimise iatrogenic blood loss. **NICU** should explore the possibility of In-line’ **UAC** devices that perform blood gas, **HCT** and electrolyte analysis without removing blood from the baby.",
+       "style": "disc"
+      },
+      {
+       "text": "Placental blood (From the umbilical cord) may be used for routine admission tests including **CBC**, Blood groups, Bilirubin. and biochemical baseline test and blood culture.",
+       "style": "disc"
+      },
+      {
+       "text": "use Mini- tubes designated for the newborn.",
+       "style": "disc"
+      },
+      {
+       "text": "Return to the baby the blood of dead space in samples blood drawn via arterial catheters.",
+       "style": "disc"
+      },
+      {
+       "text": "There is no current evidence for or against the use of Recombinant Human Erythropoietin. Early use (< 8 days of age) is recommended if the clinician opts to use Recombinant human Erythropoietin. The dose of Erythropoietin (Epoetin Alfa and Epoetin Beta) is 200-400 Units per kg per dose, subcutaneously, 3 times weekly. Commence on day 1 of life and continue for 2-6 weeks. Short courses may be given as 300 units per kg per dose, once daily, for 10 days. Ensure adequate Iron and protein intake. Supplement with oral iron 3–8 mg per kg per day as soon as the baby is on enteral feeds of 75 ml/ kg/ day. Iron in this context starts earlier than the recommended 28 days of age.",
+       "style": "disc"
+      },
+      {
+       "text": "Start prophylactic **Iron**, 1-2 mg /kg / dose (Elemental Iron), oral, once daily at the age of 28 days on preterm babies< 35 weeks who are breast fed. Provide Iron at 28 days of age, irrespective of gestational age of the preterm baby and continues for 6 months. Suitable example is Sodium Feredetate (Iron 5.5mg per 1mL) oral solution, given as one ml once daily. The trade names for it include Feredet®, Sodifer® and Sytron® oral solution.",
+       "style": "disc"
+      },
+      {
+       "text": "Start **multivitamin** Supplements once daily when the baby tolerates full enteral feeding. This applies to all preterm babies. Examples include Pediavit Multi 1 ml once daily or **ABIDEC** 0.6 ml once daily, **Dalivit** Drops 0.3 ml once daily, Healthy Start Children’s Vitamin Drops: 5 drops once daily. Continue multivitamins until the age of 5 years. The dose does not need adjustment in the first year of life.",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "6.1-13"
+  },
+  {
+   "type": "ul",
+   "page": 332,
+   "items": [
+    {
+     "text": "Start **Folic Acid** 1 mg once weekly, for 6 month, in VLBW, when the baby tolerates full enteral feeding. Suggest to the parents, upon discharge, a fixed day of the week to encourage compliance. Note the majority of multivitamin preparations do not contain folic acid",
+     "style": "disc"
+    },
+    {
+     "text": "Management of Established Anaemia of Prematurity",
+     "style": "num",
+     "num": "B."
+    }
+   ],
+   "id": "6.1-14"
+  },
+  {
+   "type": "table",
+   "page": 332,
+   "header": [
+    [
+     "Haemoglobin ≤ 10 gram per dl: (Ventilated)",
+     "• Transfuse 15 ml of Packed **RBC** per kg per transfusion.",
+     "•Check **CBC** after 48 hours of transfusion then weekly.",
+     "•Check Serum Ferritin after one week of Blood Transfusion. Start Therapeutic Iron dose if the serum Ferritin is < 200 ng/ml and Prophylactic Dose if Serum Ferritin is 200- 800 ng/ml.",
+     "•Withhold Iron Therapy if the Ferritin is > 800 ng/ml. Continue to check the levels weekly."
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "Haemoglobin 7.51- 9 gram per dl: (Non-Ventilated)",
+      "• Increase or start oral Iron to therapeutic dose of 3 mg per kg per dose, (Elemental Iron), 12 hourly.",
+      "• Check **CBC** and reticulocyte count after 3 days to ensure the trend is upwards.",
+      "• Continue to check **CBC** on weekly basis on babies who respond to the therapeutic dose.",
+      "• Continue the therapeutic dose for 2 months, then switch to the prophylactic dose of 1-2 mg /kg /dose (Elemental Iron), oral, once daily."
+     ]
+    ],
+    [
+     [
+      "Haemoglobin ≤ 7.5 gram per dl: (Non- Ventilated)",
+      "• Transfuse 15 ml of Packed **RBC** per kg per transfusion.",
+      "• Check **CBC** after 48 hours of Transfusion then weekly.",
+      "• Check Serum Ferritin after one week of Blood Transfusion. Start Therapeutic Iron dose if the serum Ferritin is < 200 ng/ml and Prophylactic Dose if Serum Ferritin is 200- 800 ng/ml.",
+      "• Withhold Iron Therapy if the Ferritin is > 800 ng/ml. Continue to check the levels weekly.",
+      "**\\*Note:** Blood Transfusion may be withheld in babies with a Haemoglobin of 7-7.49 gram per dl who are completely asymptomatic, with good weight gain and reticulocyte count of > 5%. Prescribe Therapeutic Iron 3 mg per kg per dose, (Elemental Iron), oral, 12 hourly. Check **CBC** after 3-4 days to follow the trend.",
+      "\\* **Note** that Ferritin may be falsely elevated in unwell babies as it is an acute phase reactant."
+     ]
+    ]
+   ],
+   "id": "6.1-15"
+  },
+  {
+   "type": "p",
+   "page": 332,
+   "text": "(Level of evidence for recommendations C, D)",
+   "id": "6.1-16"
+  },
+  {
+   "type": "chart",
+   "page": 333,
+   "chart": "fig-333-1",
+   "id": "6.1-17"
+  },
+  {
+   "type": "h4",
+   "page": 334,
+   "text": "References:",
+   "id": "6.1-18"
+  },
+  {
+   "type": "ul",
+   "page": 334,
+   "items": [
+    {
+     "text": "New HV, Berryman J, Bolton-Maggs PH, Cantwell C, Chalmers EA, Davies T, Gottstein R, Kelleher A, Kumar S, Morley SL, Stanworth SJ; British Committee for Standards in Haematology. Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol. 2016 Dec;175(5):784-828. doi: 10.1111/bjh.14233. Epub 2016 Nov 11. PMID: 27861734.ces:",
+     "style": "disc"
+    },
+    {
+     "text": "Bailly N, Brat R, Favrais G. The role of erythropoietin to prevent red blood cell transfusion in a 2018-2020 two-center cohort of preterm infants. Blood Transfus. 2024 Jul 1;22(4):303-311. doi: 10.2450/BloodTransfus.641. PMID: 38315537; PMCID: PMC11251825.",
+     "style": "disc"
+    },
+    {
+     "text": "Christensen RD, Carroll PD, Josephson CD. Evidence-based advances in transfusion practice in neonatal intensive care units. Neonatology 2014; 106: 245-253",
+     "style": "disc"
+    }
+   ],
+   "id": "6.1-19"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-333-1",
+   "section": "6.1",
+   "page": 333,
+   "kind": "figure",
+   "title": "Management of Established Anaemia of Prematurity",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-333-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Management of Established Anaemia of Prematurity",
+    "# Haemoglobin ≤ 10 g/dl — Ventilated Infant",
+    "- Transfuse 15 ml/kg Packed Red Blood Cells (RBCs) per transfusion",
+    "- Check Complete Blood Count (CBC) 48 hours post-transfusion then weekly",
+    "- Check Serum Ferritin one week after transfusion",
+    "**Ferritin < 200 ng/ml** → Start therapeutic iron dose",
+    "**Ferritin 200–800 ng/ml** → Start prophylactic iron dose",
+    "**Ferritin > 800 ng/ml** → Withhold iron therapy — check levels weekly",
+    "# Haemoglobin 7.51–9 g/dl — Non-Ventilated Infant",
+    "- Start or increase oral elemental iron: 3 mg/kg/dose, 12-hourly",
+    "- Check CBC and reticulocyte count after 3 days to confirm upward trend",
+    "- Continue weekly CBC monitoring for infants responding to therapy",
+    "- Maintain therapeutic dose for 2 months, then switch to prophylactic dose: 1–2 mg/kg/dose once daily",
+    "# Haemoglobin ≤ 7.5 g/dl — Non-Ventilated Infant",
+    "- Transfuse 15 ml/kg Packed Red Blood Cells (RBCs) per transfusion",
+    "- Check Complete Blood Count (CBC) 48 hours post-transfusion then weekly",
+    "- Check Serum Ferritin one week after transfusion",
+    "**Ferritin < 200 ng/ml** → Start therapeutic iron dose",
+    "**Ferritin 200–800 ng/ml** → Start prophylactic iron dose",
+    "**Ferritin > 800 ng/ml** → Withhold iron therapy — check levels weekly",
+    "# Special Consideration — Haemoglobin 7.0–7.49 g/dl (Asymptomatic)",
+    "- Transfusion may be withheld if: asymptomatic, good weight gain, reticulocyte count > 5%",
+    "- Prescribe therapeutic elemental iron: 3 mg/kg/dose oral 12-hourly",
+    "- Check CBC after 3–4 days to confirm upward trend",
+    "- **Note:** Serum Ferritin may be falsely elevated in acutely unwell infants — it is an acute phase reactant",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 357,
+    "box": [
+     72.0,
+     72.0,
+     523.0,
+     744.0
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

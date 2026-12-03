@@ -1,0 +1,560 @@
+{
+ "id": "11.5",
+ "title": "11.5 Anorectal malformation",
+ "pages": [
+  584,
+  588
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 584,
+   "text": "11.5 Anorectal malformation",
+   "id": "11.5-1"
+  },
+  {
+   "type": "h4",
+   "page": 584,
+   "text": "Synopsis:",
+   "id": "11.5-2"
+  },
+  {
+   "type": "p",
+   "page": 584,
+   "text": "Anorectal malformation (ARM) occurs in 1 in 5,000 neonates; rarely missed in boys, but can be missed in girls. ARMs are associated with other abnormalities including the VACTERL association, chromosomal abnormalities, duodenal atresia and oesophageal atresia.",
+   "id": "11.5-3"
+  },
+  {
+   "type": "chart",
+   "page": 584,
+   "chart": "fig-584-2",
+   "id": "11.5-4"
+  },
+  {
+   "type": "chart",
+   "page": 584,
+   "chart": "fig-584-1",
+   "id": "11.5-5"
+  },
+  {
+   "type": "chart",
+   "page": 584,
+   "chart": "fig-584-3",
+   "id": "11.5-6"
+  },
+  {
+   "type": "chart",
+   "page": 584,
+   "chart": "fig-584-4",
+   "id": "11.5-7"
+  },
+  {
+   "type": "chart",
+   "page": 585,
+   "chart": "fig-585-1",
+   "id": "11.5-8"
+  },
+  {
+   "type": "chart",
+   "page": 585,
+   "chart": "fig-585-2",
+   "id": "11.5-9"
+  },
+  {
+   "type": "chart",
+   "page": 585,
+   "chart": "fig-585-3",
+   "id": "11.5-10"
+  },
+  {
+   "type": "chart",
+   "page": 585,
+   "chart": "fig-585-4",
+   "id": "11.5-11"
+  },
+  {
+   "type": "chart",
+   "page": 586,
+   "chart": "fig-586-1",
+   "id": "11.5-12"
+  },
+  {
+   "type": "chart",
+   "page": 586,
+   "chart": "fig-586-2",
+   "id": "11.5-13"
+  },
+  {
+   "type": "chart",
+   "page": 586,
+   "chart": "fig-586-3",
+   "id": "11.5-14"
+  },
+  {
+   "type": "chart",
+   "page": 586,
+   "chart": "fig-586-4",
+   "id": "11.5-15"
+  },
+  {
+   "type": "chart",
+   "page": 587,
+   "chart": "fig-587-1",
+   "id": "11.5-16"
+  },
+  {
+   "type": "chart",
+   "page": 587,
+   "chart": "fig-587-2",
+   "id": "11.5-17"
+  },
+  {
+   "type": "h3",
+   "page": 587,
+   "text": "11.5.1 Examination:",
+   "id": "11.5-18"
+  },
+  {
+   "type": "h4",
+   "page": 587,
+   "text": "Always check for ARM when:",
+   "id": "11.5-19"
+  },
+  {
+   "type": "ul",
+   "page": 587,
+   "items": [
+    {
+     "text": "abnormal looking perineum",
+     "style": "disc"
+    },
+    {
+     "text": "delayed/no passage of meconium",
+     "style": "disc"
+    },
+    {
+     "text": "abdominal distension",
+     "style": "disc"
+    },
+    {
+     "text": "bilious vomiting",
+     "style": "disc"
+    }
+   ],
+   "id": "11.5-20"
+  },
+  {
+   "type": "h4",
+   "page": 587,
+   "text": "Then look for:",
+   "id": "11.5-21"
+  },
+  {
+   "type": "ul",
+   "page": 587,
+   "items": [
+    {
+     "text": "dysmorphic features",
+     "style": "dash"
+    },
+    {
+     "text": "cardiac anomalies",
+     "style": "dash"
+    },
+    {
+     "text": "limb anomalies",
+     "style": "dash"
+    }
+   ],
+   "id": "11.5-22"
+  },
+  {
+   "type": "h4",
+   "page": 587,
+   "text": "Caution:",
+   "id": "11.5-23"
+  },
+  {
+   "type": "ul",
+   "page": 587,
+   "items": [
+    {
+     "text": "Presence of meconium in nappy does not exclude an ARM, as neonate may still pass meconium through a fistula",
+     "style": "disc"
+    }
+   ],
+   "id": "11.5-24"
+  },
+  {
+   "type": "ul",
+   "page": 588,
+   "items": [
+    {
+     "text": "Always clean the perineum and establish presence of a normally sited anus.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.5-25"
+  },
+  {
+   "type": "h3",
+   "page": 588,
+   "text": "11.5.2 Management:",
+   "id": "11.5-26"
+  },
+  {
+   "type": "ul",
+   "page": 588,
+   "items": [
+    {
+     "text": "Most newborn girls with abnormal perineum require urgent referral; discuss with surgeon and see within a few days if:",
+     "style": "disc"
+    },
+    {
+     "text": "opening of adequate size to decompress the rectum, plenty of meconium being passed and no distension or vomiting",
+     "style": "disc"
+    },
+    {
+     "text": "If obstructed:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Nil-by-mouth and place NGT on free drainage by connecting to a bile bag. Replace nasogastric losses mL-for-mL using sodium chloride 0.9% with 10 mmol potassium chloride in 500 mL bags.",
+       "style": "circle"
+      },
+      {
+       "text": "Insert IV cannula and obtain blood for FBC, U&E, glucose and blood cultures",
+       "style": "circle"
+      },
+      {
+       "text": "Start maintenance IV fluids and Give vitamin K IM",
+       "style": "circle"
+      },
+      {
+       "text": "Give broad spectrum antibiotics IV",
+       "style": "circle"
+      },
+      {
+       "text": "Combined chest and abdominal X-ray",
+       "style": "circle"
+      },
+      {
+       "text": "Refer to paediatric surgical team",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "11.5-27"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-584-2",
+   "section": "11.5",
+   "page": 584,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-584-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 608,
+    "box": [
+     148.4,
+     207.9,
+     453.0,
+     447.0
+    ]
+   }
+  },
+  {
+   "id": "fig-584-1",
+   "section": "11.5",
+   "page": 584,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-584-1.webp",
+   "pdfText": [
+    "Anus not present, rectum may have a fistula to the bulbar urethra,",
+    "prostatic urethra or bladder"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 608,
+    "box": [
+     126.5,
+     208.1,
+     484.6,
+     492.4
+    ]
+   }
+  },
+  {
+   "id": "fig-584-3",
+   "section": "11.5",
+   "page": 584,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-584-3.webp",
+   "pdfText": [
+    "Anus not present, rectum opens via a fistula outside the muscle",
+    "complex on the perineum"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 608,
+    "box": [
+     112.6,
+     504.6,
+     470.5,
+     767.9
+    ]
+   }
+  },
+  {
+   "id": "fig-584-4",
+   "section": "11.5",
+   "page": 584,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-584-4.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 608,
+    "box": [
+     134.1,
+     510.0,
+     459.2,
+     725.4
+    ]
+   }
+  },
+  {
+   "id": "fig-585-1",
+   "section": "11.5",
+   "page": 585,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-585-1.webp",
+   "pdfText": [
+    "Opening of adequate size with muscle all around, but a very small",
+    "perineal body..No surgery required (requires routine referral)"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 609,
+    "box": [
+     117.0,
+     52.6,
+     470.5,
+     369.5
+    ]
+   }
+  },
+  {
+   "id": "fig-585-2",
+   "section": "11.5",
+   "page": 585,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-585-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 609,
+    "box": [
+     126.8,
+     59.9,
+     461.0,
+     299.6
+    ]
+   }
+  },
+  {
+   "id": "fig-585-3",
+   "section": "11.5",
+   "page": 585,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-585-3.webp",
+   "pdfText": [
+    "Anus not present, meconium passed per urethra"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 609,
+    "box": [
+     73.0,
+     408.2,
+     491.9,
+     729.6
+    ]
+   }
+  },
+  {
+   "id": "fig-585-4",
+   "section": "11.5",
+   "page": 585,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-585-4.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 609,
+    "box": [
+     95.8,
+     417.4,
+     473.6,
+     692.2
+    ]
+   }
+  },
+  {
+   "id": "fig-586-1",
+   "section": "11.5",
+   "page": 586,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-586-1.webp",
+   "pdfText": [
+    "Normal urethra, vagina, perineal body and anus, Anal opening in the",
+    "muscle complex"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 610,
+    "box": [
+     120.6,
+     54.5,
+     501.8,
+     387.0
+    ]
+   }
+  },
+  {
+   "id": "fig-586-2",
+   "section": "11.5",
+   "page": 586,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-586-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 610,
+    "box": [
+     138.8,
+     67.4,
+     484.0,
+     330.9
+    ]
+   }
+  },
+  {
+   "id": "fig-586-3",
+   "section": "11.5",
+   "page": 586,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-586-3.webp",
+   "pdfText": [
+    "**Recto-perineal fistula** (muscle complex circled), Opening is a fistulous",
+    "connection to the rectum. May not be adequate and is easily missed, Surgery",
+    "almost always indicated. Refer urgently. If obstructed, emergency surgery may",
+    "be required"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 610,
+    "box": [
+     113.4,
+     397.2,
+     515.8,
+     761.9
+    ]
+   }
+  },
+  {
+   "id": "fig-586-4",
+   "section": "11.5",
+   "page": 586,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-586-4.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 610,
+    "box": [
+     126.4,
+     400.8,
+     498.3,
+     681.8
+    ]
+   }
+  },
+  {
+   "id": "fig-587-1",
+   "section": "11.5",
+   "page": 587,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-587-1.webp",
+   "pdfText": [
+    "Recto-vestibular fistula",
+    "Opening immediately behind the vagina. No perineal body",
+    "Emergency referral almost always required",
+    "opening will be insufficient to decompress the bowel"
+   ],
+   "text": [],
+   "region": {
+    "pdf_page": 611,
+    "box": [
+     100.0,
+     73.9,
+     494.4,
+     427.8
+    ]
+   }
+  },
+  {
+   "id": "fig-587-2",
+   "section": "11.5",
+   "page": 587,
+   "kind": "figure",
+   "title": "Anorectal malformation",
+   "group": "figure",
+   "image": "neonatal-guideline/book/fig-587-2.webp",
+   "pdfText": [],
+   "text": [],
+   "region": {
+    "pdf_page": 611,
+    "box": [
+     102.5,
+     85.6,
+     491.9,
+     329.1
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,257 @@
+{
+ "id": "6.4",
+ "title": "6.4 Platelets Transfusion",
+ "pages": [
+  348,
+  351
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 348,
+   "text": "6.4 Platelets Transfusion",
+   "id": "6.4-1"
+  },
+  {
+   "type": "h3",
+   "page": 348,
+   "text": "6.4.1 Introduction",
+   "id": "6.4-2"
+  },
+  {
+   "type": "ul",
+   "page": 348,
+   "items": [
+    {
+     "text": "In the majority of cases, mild-moderate thrombocytopenia resolves within a week with no intervention, and without subsequent major sequelae.",
+     "style": "disc"
+    },
+    {
+     "text": "Platelet transfusion is indicated in all babies with platelet count <20 x109/L irrespective of the status of well being.",
+     "style": "disc"
+    },
+    {
+     "text": "All babies undergoing major surgery or Lumbar puncture should have a documented level of platelets ≥ 100 x 109/L, within 8 hours pre- procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "There is no indication for platelet transfusion in babies with platelets count ≥ 100 x 109/L.",
+     "style": "disc"
+    },
+    {
+     "text": "Liberal platelet transfusion in preterm neonates may increase the risk of death or major bleeding",
+     "style": "disc"
+    }
+   ],
+   "id": "6.4-3"
+  },
+  {
+   "type": "h3",
+   "page": 348,
+   "text": "6.4.2 Indications For Platelet Transfusion:",
+   "id": "6.4-4"
+  },
+  {
+   "type": "ul",
+   "page": 348,
+   "items": [
+    {
+     "text": "Asymptomatic babies (Term and Preterm) with extreme thrombocytopenia: Transfuse if Platelet count < 20,000/µL.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonates with **NEC**, infants with **FMAIT** if previously affected sibling with **ICH,** severe sepsis, ventilated, ELBW, planned exchange blood transfusion, preterm less than 32 weeks in the first seven day of life and babies receiving Therapeutic Hypothermia: Transfuse if Platelet count < 50,000/µL.",
+     "style": "disc"
+    },
+    {
+     "text": "An unwell baby with recent or ongoing major bleeding, Current **DIC** or abnormal clotting, imminent major surgery or drains and planned exchange transfusion or ECMO, baby to receive or receiving Indomethacin: Transfuse if Platelet count < 100,000/µL.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.4-5"
+  },
+  {
+   "type": "h3",
+   "page": 348,
+   "text": "6.4.3 Practical Points:",
+   "id": "6.4-6"
+  },
+  {
+   "type": "ul",
+   "page": 348,
+   "items": [
+    {
+     "text": "All babies undergoing surgery or Lumbar puncture should have a documented level of platelets ≥ 100 x 109/L, within 8 hours pre- procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "Single donor apheresis platelets manufactured to neonatal specifications should be used. They should be CMV-Negative and ABO RhD identical or compatible with the recipient.",
+     "style": "disc"
+    },
+    {
+     "text": "Platelets should match the recipient ABO blood group wherever possible, but it may be necessary to use alternative groups. D-negative newborn recipients should not receive D- positive platelets because of the risk of allo-immunization to the D antigen. If D-positive platelets must be given in emergency prophylactic anti-D should be considered if the recipient is female.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.4-7"
+  },
+  {
+   "type": "ul",
+   "page": 349,
+   "items": [
+    {
+     "text": "When **FMAIT** is suspected and results of diagnostic tests are not available, order platelets which are negative for **HPA-1a/5b** antigens until the tests either confirm or exclude the presence of **FMAIT.**",
+     "style": "disc"
+    },
+    {
+     "text": "The typical dose of platelet transfusion is 15–20 mL/kg. Transfuse 20 ml/kg for babies with the platelet count < 50 x 109/L, and 15 ml/kg for babies with higher counts.",
+     "style": "disc"
+    },
+    {
+     "text": "Parental consent should be sought before platelet transfusion. Verbal consent should be followed by written consent.",
+     "style": "disc"
+    },
+    {
+     "text": "Commence platelet transfusion as soon as it arrives at **NICU**. Platelets pack does not require warming. Aim to transfuse within 2 hours of the decision and preferably within one hour especially in sick and preterm babies.",
+     "style": "disc"
+    },
+    {
+     "text": "Two Health care personnel must check the platelet bag against the baby identification band. The baby require continuous cardiorespiratory monitoring during platelet transfusion and for 2 hours following the transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Transfuse the platelets for over 30 minutes. You may transfuse over 60 minutes if circulatory overload is anticipated.",
+     "style": "disc"
+    },
+    {
+     "text": "There is no need to give Furosemide except in babies with circulatory overload or renal failure with output < 1 ml/kg/hour over the preceding 8 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "The complications associated with Platelets transfusion are similar to RBC transfusion, e.g., Allergic, febrile, infection, TRALI, TACO, and metabolic issues. Furthermore, Alloimmunization against **HLA** or platelet-specific antigens may lead to the risk of platelet refractoriness (poor response to future transfusions).",
+     "style": "disc"
+    },
+    {
+     "text": "The platelet could be infused through a wide bore central line or peripheral cannula. They can also be infused through **UVC** provided the position of the tip is in the Inferior vena cava. Obtain further advice if the umbilical venous catheter is lying low (i.e. below or within the liver)",
+     "style": "disc"
+    },
+    {
+     "text": "**Do not** administer the platelets through an umbilical arterial line, other arterial line or **PICC.**",
+     "style": "disc"
+    }
+   ],
+   "id": "6.4-8"
+  },
+  {
+   "type": "h4",
+   "page": 350,
+   "text": "Table: (Safe and Unsafe Routes for Platelets Transfusion)",
+   "id": "6.4-9"
+  },
+  {
+   "type": "table",
+   "page": 350,
+   "header": [
+    [
+     "**Route**"
+    ],
+    [
+     "**Safety for Platelet Administration**"
+    ],
+    [
+     "**Rationale**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Umbilical Venous Catheter (UVC)**"
+     ],
+     [
+      "✅ Safe"
+     ],
+     [
+      "**Direct access to central venous circulation; low risk of vascular complications**"
+     ]
+    ],
+    [
+     [
+      "**Peripheral IV Line**"
+     ],
+     [
+      "✅ Safe"
+     ],
+     [
+      "**Commonly used; platelets reach systemic circulation effectively**"
+     ]
+    ],
+    [
+     [
+      "**Central Venous Catheter (CVC)**"
+     ],
+     [
+      "✅ Safe"
+     ],
+     [
+      "**Appropriate for transfusion; designed for venous access**"
+     ]
+    ],
+    [
+     [
+      "**Peripherally Inserted Central Catheter (PICC)**"
+     ],
+     [
+      "❌ Unsafe"
+     ],
+     [
+      "**Risk of thrombosis and line occlusion; not ideal for viscous products like platelets**"
+     ]
+    ],
+    [
+     [
+      "**Umbilical Arterial Catheter (UAC)**"
+     ],
+     [
+      "❌ Unsafe"
+     ],
+     [
+      "**Arterial infusion risks: vasospasm, thrombosis, ischemia**"
+     ]
+    ],
+    [
+     [
+      "**Other Arterial Lines**"
+     ],
+     [
+      "**❌ Unsafe**"
+     ],
+     [
+      "**Platelets may obstruct small arteries; risk of embolism and tissue damage**"
+     ]
+    ]
+   ],
+   "id": "6.4-10"
+  },
+  {
+   "type": "h4",
+   "page": 351,
+   "text": "Reference",
+   "id": "6.4-11"
+  },
+  {
+   "type": "ul",
+   "page": 351,
+   "items": [
+    {
+     "text": "New, H.V., Berryman, J., Bolton-Maggs, P.H.B., Cantwell, C., Chalmers, E.A., Davies, T., Gottstein, R., Kelleher, A., Kumar, S., Morley, S.L., Stanworth, S.J. and the British Committee for Standards in Haematology (2016), Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol, 175: 784-828. https://doi.org/10.1111/bjh.14233",
+     "style": "disc"
+    }
+   ],
+   "id": "6.4-12"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

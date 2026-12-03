@@ -1,0 +1,312 @@
+{
+ "id": "12.3",
+ "title": "12.3 Initial Management of Down syndrome",
+ "pages": [
+  653,
+  656
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 653,
+   "text": "12.3 Initial Management of Down syndrome",
+   "id": "12.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 653,
+   "text": "Key Points",
+   "id": "12.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 653,
+   "items": [
+    {
+     "text": "**Diagnosis:** Karyotype; FISH if urgent; microarray optional **Screening Investigations**: ECG, echo, full blood count, TFTs, ophthalmology, hearing, GI exam, hip exam",
+     "style": "disc"
+    },
+    {
+     "text": "**Clinical Support :** Address feeding/hypotonia; manage respiratory/lung support, jaundice; encourage breastfeeding",
+     "style": "disc"
+    },
+    {
+     "text": "**Family Support**: Provide empathetic communication, resources, peer connections, bonding support",
+     "style": "disc"
+    },
+    {
+     "text": "**Unit Stay Expectations**: Be alert for prolonged stay, need for respiratory care, risk monitoring",
+     "style": "disc"
+    },
+    {
+     "text": "**Referral & Follow-Up**: Refer to specialists; initiate early intervention therapies; plan long-term surveillance",
+     "style": "disc"
+    }
+   ],
+   "id": "12.3-3"
+  },
+  {
+   "type": "h4",
+   "page": 653,
+   "text": "12.3.1 Diagnosis & Early Confirmation",
+   "id": "12.3-4"
+  },
+  {
+   "type": "h4",
+   "page": 653,
+   "text": "Genetic Testing:",
+   "id": "12.3-5"
+  },
+  {
+   "type": "ul",
+   "page": 653,
+   "items": [
+    {
+     "text": "Perform chromosomal analysis (karyotype) for definitive diagnosis.",
+     "style": "disc"
+    },
+    {
+     "text": "If results are needed urgently, use FISH (Fluorescent In-Situ Hybridisation) on 5–1 mL of blood; results in ~48 hours",
+     "style": "disc"
+    },
+    {
+     "text": "A full karyotype, from cultured lymphocytes, can identify mosaicism or translocations; typically available in 3–6 weeks (faster turnaround may be arranged)",
+     "style": "disc"
+    },
+    {
+     "text": "Non-Invasive Alternatives: Buccal swab microarray offers a less invasive option, but has longer turnaround (2–4 weeks) and is not suitable for urgent diagnosis",
+     "style": "disc"
+    },
+    {
+     "text": "Comprehensive Screening & Investigations Once diagnosis is confirmed or strongly suspected: Growth Monitoring: Use Down syndrome–specific growth charts to track size and head circumference Cardiac Evaluation:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Up to 40–50% of babies have congenital heart disease, especially AV septal defects and TOF",
+       "style": "circle"
+      },
+      {
+       "text": "Perform ECG and echocardiogram before discharge. If clinically stable and saturations are normal, echocardiography may be arranged as early outpatient",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "12.3-6"
+  },
+  {
+   "type": "ul",
+   "page": 654,
+   "items": [
+    {
+     "text": "Hematological Screening:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Conduct a full blood count to assess for transient abnormal myelopoiesis (TAM), which may require hematology referral and sometimes chemotherapy",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Thyroid Function:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Order TFTs in addition to newborn blood spot screening—as congenital hypothyroidism affects 4–8% of neonates with Down syndrome",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Ophthalmologic Assessment:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Screen for congenital cataracts (~3% incidence) via early outpatient exam; repeat at 6 weeks",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Hearing Evaluation:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Perform newborn hearing screen, as both congenital and acquired hearing loss are more common in this population",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Gastrointestinal Assessment:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Perform thorough physical exam to detect anomalies such as oesophageal or duodenal atresia, imperforate anus, Hirschsprung’s disease—note passage of meconium (should occur within 48 hours)",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Hip Examination:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Check repeatedly for developmental dysplasia of the hip, with a low threshold for ultrasound evaluation",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "12.3-7"
+  },
+  {
+   "type": "h3",
+   "page": 654,
+   "text": "12.3.2 Clinical Support: Feeding, Respiratory, and Development",
+   "id": "12.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 654,
+   "items": [
+    {
+     "text": "**Hypotonia & Feeding Support:** Neonates commonly exhibit hypotonia; feeding may require support from speech-language therapists or temporary naso-gastric feeding until tone improves",
+     "style": "disc"
+    },
+    {
+     "text": "**Respiratory Management:** About 31–32% require respiratory support; some may need supplemental oxygen upon discharge , Respiratory failure, apnea, pneumonia, or sepsis may prolong hospitalization",
+     "style": "disc"
+    },
+    {
+     "text": "**Jaundice Monitoring:** Incidence of hyperbilirubinemia is ~23%; monitor bilirubin levels as per neonatal unit protocols",
+     "style": "disc"
+    },
+    {
+     "text": "**Encourage Breastfeeding:** Breast milk provides immunological benefits; majority (≈84%) are fed human milk, with many exclusively breastfed",
+     "style": "disc"
+    }
+   ],
+   "id": "12.3-9"
+  },
+  {
+   "type": "p",
+   "page": 655,
+   "text": "12.3.3 **Family-Centered Communication & Support**",
+   "id": "12.3-10"
+  },
+  {
+   "type": "h3",
+   "page": 655,
+   "text": "Breaking the News:",
+   "id": "12.3-11"
+  },
+  {
+   "type": "ul",
+   "page": 655,
+   "items": [
+    {
+     "text": "Deliver diagnosis compassionately, with parents together if possible. Acknowledge emotional responses (shock, grief, fear)",
+     "style": "disc"
+    },
+    {
+     "text": "Use the baby’s name, highlight normal familial traits, and affirm the infant’s value and identity",
+     "style": "disc"
+    },
+    {
+     "text": "Support Resources:",
+     "style": "disc"
+    },
+    {
+     "text": "Offer written educational materials and contact information for support groups or national organizations",
+     "style": "disc"
+    },
+    {
+     "text": "Facilitate contact with other families or local peer support—to provide tangible hope",
+     "style": "disc"
+    },
+    {
+     "text": "Parent Bonding: Encourage bonding time during hospitalization and when back home.",
+     "style": "disc"
+    },
+    {
+     "text": "Parents may need guidance on early care, coping, and navigating therapies",
+     "style": "disc"
+    }
+   ],
+   "id": "12.3-12"
+  },
+  {
+   "type": "h3",
+   "page": 655,
+   "text": "12.3.4 Neonatal Unit Stay & Outcomes",
+   "id": "12.3-13"
+  },
+  {
+   "type": "ul",
+   "page": 655,
+   "items": [
+    {
+     "text": "**Unit Admission Patterns:** Approximately 46% of neonates with Down syndrome require neonatal unit care; admissions often involve high dependency support and longer stays (mean ~11 days vs. ~5 days for unaffected neonates)",
+     "style": "disc"
+    },
+    {
+     "text": "**Morbidity & Outcomes**: Increased risk of respiratory support, supplemental oxygen at discharge, and higher mortality (3% vs. 1%)—though most infants are discharged in good condition",
+     "style": "disc"
+    },
+    {
+     "text": "**Ongoing Coordination & Follow-Up:** Specialist Referrals: Based on initial findings:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Pediatric cardiology for cardiac anomalies",
+       "style": "circle"
+      },
+      {
+       "text": "Hematology for TAM",
+       "style": "circle"
+      },
+      {
+       "text": "Endocrinology for thyroid dysfunction",
+       "style": "circle"
+      },
+      {
+       "text": "Ophthalmology and ENT/audiology for visual and hearing issues",
+       "style": "circle"
+      },
+      {
+       "text": "Pediatric surgery if GI or other malformations are present",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Therapies & Early Intervention:** While this guideline focuses on immediate neonatal care, early involvement of feeding specialists, physical, occupational, and speech therapy is encouraged—even during hospitalization—to support development and feeding transitions",
+     "style": "disc"
+    },
+    {
+     "text": "**Long-Term Screening:** Plan follow-up for re-assessment of thyroid, growth, vision, hearing, developmental milestones, and cardiac function—guided by consensus guidelines like Health Supervision for Children and Adolescents with Down Syndrome",
+     "style": "disc"
+    }
+   ],
+   "id": "12.3-14"
+  },
+  {
+   "type": "h4",
+   "page": 656,
+   "text": "References",
+   "id": "12.3-15"
+  },
+  {
+   "type": "p",
+   "page": 656,
+   "text": "1- American Academy of Pediatrics(AA), Committee on genetics, health supervision for children with Down syndrome.Pediatrics,2022;149(5):e2022057010 2- Royal College of paediatrics and Child health(RCPCH). Down syndrome medical interest group(DSMIG,UK), clinical guiodelines 3- Wison GN,Cooley WC. Preventive management of children with congenital anomalies and syndromes. Cambridge University Press 4- Bull MJ. Down Syndrome, N ENGl J Med. 2020;382:2344-2352",
+   "id": "12.3-16"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

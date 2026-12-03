@@ -1,0 +1,465 @@
+{
+ "id": "5.7",
+ "title": "5.7 Neonatal Exchange Transfusion",
+ "pages": [
+  312,
+  315
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 312,
+   "text": "5.7 Neonatal Exchange Transfusion",
+   "id": "5.7-1"
+  },
+  {
+   "type": "ul",
+   "page": 312,
+   "items": [
+    {
+     "text": "Definition.",
+     "style": "dash"
+    },
+    {
+     "text": "Indications.",
+     "style": "dash"
+    },
+    {
+     "text": "Procedure outlines.",
+     "style": "dash"
+    },
+    {
+     "text": "Complications.",
+     "style": "dash"
+    }
+   ],
+   "id": "5.7-2"
+  },
+  {
+   "type": "h3",
+   "page": 312,
+   "text": "5.7.1 Definition",
+   "id": "5.7-3"
+  },
+  {
+   "type": "p",
+   "page": 312,
+   "text": "Neonatal exchange transfusion is the controlled replacement of the infant’s blood with donor blood to rapidly reduce serum bilirubin, circulating maternal antibodies, or abnormal red blood cells, while correcting anaemia and preventing bilirubin-induced neurologic dysfunction.",
+   "id": "5.7-4"
+  },
+  {
+   "type": "h3",
+   "page": 312,
+   "text": "5.7.2 Indications:",
+   "id": "5.7-5"
+  },
+  {
+   "type": "ul",
+   "page": 312,
+   "items": [
+    {
+     "text": "Severe Hyperbilirubinemia",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Total serum bilirubin (TSB) ≥ threshold despite intensive phototherapy.",
+       "style": "circle"
+      },
+      {
+       "text": "Thresholds vary by age in hours, gestational age, and risk factors.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Signs of Acute Bilirubin Encephalopathy (ABE)",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Lethargy, hypotonia, poor feeding, high-pitched cry, opisthotonus, apnoea/seizures.",
+       "style": "circle"
+      },
+      {
+       "text": "Exchange transfusion is urgent regardless of bilirubin level.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Severe Haemolysis",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Rapidly rising bilirubin (≥0.5 mg/dL/hr or ≥8.5 µmol/L/hr) despite intensive phototherapy.",
+       "style": "circle"
+      },
+      {
+       "text": "Haemolytic disease (Rh/ABO incompatibility) with anaemia + high bilirubin.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.7-6"
+  },
+  {
+   "type": "h3",
+   "page": 312,
+   "text": "5.7.3 Goals of Exchange Transfusion",
+   "id": "5.7-7"
+  },
+  {
+   "type": "ul",
+   "page": 312,
+   "items": [
+    {
+     "text": "Reduce serum bilirubin to below the neurotoxic threshold.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove sensitized RBCs and maternal antibodies (in haemolytic disease).",
+     "style": "disc"
+    },
+    {
+     "text": "Correct anaemia by providing donor RBCs.",
+     "style": "disc"
+    },
+    {
+     "text": "Improve circulation by providing fresh plasma proteins and clotting factors.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-8"
+  },
+  {
+   "type": "h3",
+   "page": 313,
+   "text": "5.7.4 Procedure Outline",
+   "id": "5.7-9"
+  },
+  {
+   "type": "h4",
+   "page": 313,
+   "text": "Preparation",
+   "id": "5.7-10"
+  },
+  {
+   "type": "ul",
+   "page": 313,
+   "items": [
+    {
+     "text": "Confirm indication.",
+     "style": "disc"
+    },
+    {
+     "text": "Obtain **informed consent** from parents.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange cross-matched, screened, fresh (<5 days old).",
+     "style": "disc"
+    },
+    {
+     "text": "**CMV-negative irradiated, leukocyte-depleted, blood** (usually O negative, Rh & ABO compatible with infant and mother).",
+     "style": "disc"
+    },
+    {
+     "text": "Warm blood to **37 °C** before transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Calculate exchange volume:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "≈ **2 × blood volume** = 160–180 mL/kg (for term neonates, blood volume ≈ 80– 90 mL/kg).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Correct hypoglycaemia, hypocalcaemia, acidosis before procedure.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure **aseptic technique**, resuscitation equipment, and monitoring are ready.",
+     "style": "disc"
+    },
+    {
+     "text": "Volume exchanged:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "**Double volume exchange**: ~160–180 mL/kg (replaces ~85% of infant’s blood).",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Route:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Umbilical venous catheter (preferred) or peripheral line + arterial access.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Rate:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Over 1.5–2 hours.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.7-11"
+  },
+  {
+   "type": "h4",
+   "page": 313,
+   "text": "Monitoring",
+   "id": "5.7-12"
+  },
+  {
+   "type": "ul",
+   "page": 313,
+   "items": [
+    {
+     "text": "Continuous cardiorespiratory monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Frequent checks: glucose, calcium, electrolytes, haematocrit, and bilirubin.",
+     "style": "disc"
+    },
+    {
+     "text": "Observe for complications.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-13"
+  },
+  {
+   "type": "h4",
+   "page": 313,
+   "text": "The Exchange Procedure",
+   "id": "5.7-14"
+  },
+  {
+   "type": "ul",
+   "page": 313,
+   "items": [
+    {
+     "text": "Use **push–pull technique** (manual syringe method) or **continuous method** (with infusion pump/automated device).",
+     "style": "disc"
+    },
+    {
+     "text": "Withdraw **5–10 mL** (term) or 2–5 mL (preterm) slowly over 1–2 min.",
+     "style": "disc"
+    },
+    {
+     "text": "Immediately replace with equal volume of donor blood over 1–2 min.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat until full calculated exchange volume is completed.",
+     "style": "disc"
+    },
+    {
+     "text": "Total duration: **60–90 minutes** (not too fast → risk of instability; not too slow → risk of rebound bilirubin).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-15"
+  },
+  {
+   "type": "h4",
+   "page": 314,
+   "text": "During Exchange",
+   "id": "5.7-16"
+  },
+  {
+   "type": "ul",
+   "page": 314,
+   "items": [
+    {
+     "text": "Observe for arrhythmias, apnoea, bradycardia, hypotension, seizures.",
+     "style": "disc"
+    },
+    {
+     "text": "Give **10% calcium gluconate (1 mL/kg slow IV)** after every ~100 mL of blood exchanged to prevent hypocalcaemia (with cardiac monitoring).",
+     "style": "disc"
+    },
+    {
+     "text": "Provide glucose support (5–10% dextrose infusion if needed).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-17"
+  },
+  {
+   "type": "h4",
+   "page": 314,
+   "text": "After Exchange",
+   "id": "5.7-18"
+  },
+  {
+   "type": "ul",
+   "page": 314,
+   "items": [
+    {
+     "text": "Flush line with saline to clear residual donor blood.",
+     "style": "disc"
+    },
+    {
+     "text": "Continue **intensive phototherapy** (to prevent rebound).",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor vital signs, urine output, acid–base status, electrolytes, calcium, glucose.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat **serum bilirubin** 2–4 hrs post-exchange.",
+     "style": "disc"
+    },
+    {
+     "text": "If bilirubin rebounds or remains dangerously high → **second exchange may be required**.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-19"
+  },
+  {
+   "type": "h3",
+   "page": 314,
+   "text": "5.7.5 Complications",
+   "id": "5.7-20"
+  },
+  {
+   "type": "ul",
+   "page": 314,
+   "items": [
+    {
+     "text": "**Metabolic:** hypocalcemia, hypoglycaemia, acidosis, hyperkalemia.",
+     "style": "disc"
+    },
+    {
+     "text": "**Hematologic:** thrombocytopenia, coagulopathy, anemia, polycythemia.",
+     "style": "disc"
+    },
+    {
+     "text": "**Infectious:** sepsis (blood product related).",
+     "style": "disc"
+    },
+    {
+     "text": "**Catheter-related:** arrhythmias, embolism, perforation.",
+     "style": "disc"
+    },
+    {
+     "text": "**Mortality:** <1–2% in experienced centers, but higher in sick/preterm infants.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-21"
+  },
+  {
+   "type": "h3",
+   "page": 314,
+   "text": "5.7.6 Documentation & Follow-up",
+   "id": "5.7-22"
+  },
+  {
+   "type": "ul",
+   "page": 314,
+   "items": [
+    {
+     "text": "Record total volume exchanged, aliquot size, duration, complications, and blood details (type, donor unit, expiry, and irradiation).",
+     "style": "disc"
+    },
+    {
+     "text": "Monitor for **late complications**: NEC, sepsis, portal vein thrombosis, infections.",
+     "style": "disc"
+    },
+    {
+     "text": "Supportive care: feeding, hydration, ongoing treatment of underlying cause (e.g., hemolysis, sepsis).",
+     "style": "disc"
+    },
+    {
+     "text": "Continue **intensive phototherapy** (rebound bilirubin common).",
+     "style": "disc"
+    },
+    {
+     "text": "Recheck bilirubin 2 hours post-procedure, then every 4–6 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Treat underlying cause (e.g., IVIG for is immune hemolysis).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-23"
+  },
+  {
+   "type": "h4",
+   "page": 315,
+   "text": "References",
+   "id": "5.7-24"
+  },
+  {
+   "type": "ul",
+   "page": 315,
+   "items": [
+    {
+     "text": "American Academy of Pediatrics Subcommittee on Hyperbilirubinemia. Management of hyperbilirubinemia in the newborn infant 35 or more weeks of gestation. Pediatrics. 2004;114(1):297–316. doi:10.1542/peds.114.1.297.",
+     "style": "disc"
+    },
+    {
+     "text": "Maisels MJ, McDonagh AF. Phototherapy for neonatal jaundice. N Engl J Med. 2008;358(9):920–8. doi:10.1056/NEJMct0708376.",
+     "style": "disc"
+    },
+    {
+     "text": "Cloherty JP, Eichenwald EC, Hansen AR, Stark AR. Manual of Neonatal Care. 8th ed. Philadelphia: Wolters Kluwer; 2017.",
+     "style": "disc"
+    },
+    {
+     "text": "Bhutani VK, Wong RJ. Bilirubin neurotoxicity in preterm infants: risk and prevention. J Clin Neonatol. 2013;2(2):61–9. doi:10.4103/2249-4847.116402.",
+     "style": "disc"
+    },
+    {
+     "text": "Hansen TW. Therapeutic approaches to neonatal jaundice: an international survey. Clin Pediatr (Phila). 1996;35(6):309–16. doi:10.1177/000992289603500603.",
+     "style": "disc"
+    },
+    {
+     "text": "Cloherty JP, Eichenwald EC, Hansen AR, Stark AR. Neonatal Hyperbilirubinemia. In: Manual of Neonatal Care. 8th ed. Philadelphia: Wolters Kluwer; 2017. p. 304–39.",
+     "style": "disc"
+    },
+    {
+     "text": "Rennie JM, Roberton NRC. Textbook of Neonatology. 5th ed. London: Churchill Livingstone Elsevier; 2012.",
+     "style": "disc"
+    },
+    {
+     "text": "Shankaran S, Laptook AR. Exchange transfusion in neonatal hyperbilirubinemia: Indications and outcomes. Semin Perinatol. 2020;44(7):151223. doi:10.1016/j.semperi.2020.151223.",
+     "style": "disc"
+    },
+    {
+     "text": "Kleinman RE, Greer FR, editors. Nelson Textbook of Pediatrics. 21st ed. Philadelphia: Elsevier; 2020. Chapter 103: Jaundice and Hyperbilirubinemia in the Newborn.",
+     "style": "disc"
+    },
+    {
+     "text": "British Committee for Standards in Haematology (BCSH). Guidelines for neonatal blood transfusion. Br J Haematol. 2016;175(5):784–828. doi:10.1111/bjh.14240.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.7-25"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

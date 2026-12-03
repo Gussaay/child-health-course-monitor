@@ -1,0 +1,672 @@
+{
+ "id": "9.3",
+ "title": "9.3 Neonatal Sepsis Epidemiology and Investigation",
+ "pages": [
+  481,
+  486
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 481,
+   "text": "9.3 Neonatal Sepsis Epidemiology and Investigation",
+   "id": "9.3-1"
+  },
+  {
+   "type": "h4",
+   "page": 481,
+   "text": "Synopsis & Key points:",
+   "id": "9.3-2"
+  },
+  {
+   "type": "ul",
+   "page": 481,
+   "items": [
+    {
+     "text": "Neonatal sepsis is a significant cause of neonatal morbidity and mortality",
+     "style": "disc"
+    },
+    {
+     "text": "Accurate and timely diagnosis present significant difficulties",
+     "style": "disc"
+    },
+    {
+     "text": "Absence of positive blood culture does not rule out sepsis",
+     "style": "disc"
+    },
+    {
+     "text": "Under-recognition of sepsis and delayed antibiotic treatment could result in fatal outcome and serious complications",
+     "style": "disc"
+    },
+    {
+     "text": "On the other hand, antibiotic over use may lead to development of resistance",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-3"
+  },
+  {
+   "type": "h3",
+   "page": 481,
+   "text": "9.3.1 Definitions:",
+   "id": "9.3-4"
+  },
+  {
+   "type": "p",
+   "page": 481,
+   "text": "CDC defines and classifies neonatal sepsis as follows:",
+   "id": "9.3-5"
+  },
+  {
+   "type": "ul",
+   "page": 481,
+   "items": [
+    {
+     "text": "**Early-Onset Sepsis (EOS):** is an infection occurring in the newborn in the first seven days of life.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "In infants hospitalized since birth EOS is defined as an infection occurring within the first 72 hours of age because nosocomial pathogens take over from perinatally acquired infection after the first 3 days.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**Late-Onset Sepsis (LOS):** Is an infection presenting beyond 3 – 7 days of life due to organisms acquired from hospital environment, community or parturition.",
+     "style": "num",
+     "num": "3."
+    }
+   ],
+   "id": "9.3-6"
+  },
+  {
+   "type": "h3",
+   "page": 481,
+   "text": "9.3.2 Pathogens and Modes of Transmission:",
+   "id": "9.3-7"
+  },
+  {
+   "type": "h4",
+   "page": 481,
+   "text": "EOS:",
+   "id": "9.3-8"
+  },
+  {
+   "type": "ul",
+   "page": 481,
+   "items": [
+    {
+     "text": "Group B streptococcus (GBS) is the most common organism in term infants in the absence of universal screening for vaginal and rectal GBS and absence of intrapartum antibiotic prophylaxis (IAP)",
+     "style": "disc"
+    },
+    {
+     "text": "E. coli is the most common in preterm babies especially very low birth weight (VLBW)",
+     "style": "disc"
+    },
+    {
+     "text": "Other less common organisms are encountered from maternal genitourinary and gastrointestinal tracts e-g staph aureus, listeria, other Gram-negative organisms and candida.",
+     "style": "disc"
+    },
+    {
+     "text": "However; in low and lower middle-income countries (LLMICS) a recent systemic review and meta-analysis has shown that Gram negative bacteria are the predominant cause of both EOS and LOS.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-9"
+  },
+  {
+   "type": "h4",
+   "page": 482,
+   "text": "LOS: This results and is transmitted from:",
+   "id": "9.3-10"
+  },
+  {
+   "type": "ul",
+   "page": 482,
+   "items": [
+    {
+     "text": "Environmental organism's i.e. nosocomial or community originated.",
+     "style": "disc"
+    },
+    {
+     "text": "Devices including venous catheters, indwelling invasive medical devices and contact with health care providers and family members.",
+     "style": "disc"
+    },
+    {
+     "text": "The most common organisms in LLMICS are Gram negative organisms.",
+     "style": "disc"
+    },
+    {
+     "text": "In high income countries (HICS) the most common organisms are Gram positive organisms mainly Coagulase-negative staphylococcus (CONS)",
+     "style": "disc"
+    },
+    {
+     "text": "Other organisms encountered include staphylococcus aureus, enterococcus species and extended-spectrum beta-lactamase producing organisms.",
+     "style": "disc"
+    },
+    {
+     "text": "Prolonged hospitalization of preterm infants is associated with fungal infections mostly due to Candida species",
+     "style": "disc"
+    },
+    {
+     "text": "Different Viruses can cause LOS",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-11"
+  },
+  {
+   "type": "h3",
+   "page": 482,
+   "text": "9.3.3 Risk Factors:",
+   "id": "9.3-12"
+  },
+  {
+   "type": "h4",
+   "page": 482,
+   "text": "Maternal Risk Factors:",
+   "id": "9.3-13"
+  },
+  {
+   "type": "ul",
+   "page": 482,
+   "items": [
+    {
+     "text": "History of urinary tract infection",
+     "style": "disc"
+    },
+    {
+     "text": "GBS rectovaginal colonization",
+     "style": "disc"
+    },
+    {
+     "text": "Chorioamnionitis",
+     "style": "disc"
+    },
+    {
+     "text": "Prolonged rupture of the membranes > 18 hours",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-14"
+  },
+  {
+   "type": "h4",
+   "page": 482,
+   "text": "Neonatal Risk Factors:",
+   "id": "9.3-15"
+  },
+  {
+   "type": "ul",
+   "page": 482,
+   "items": [
+    {
+     "text": "Prematurity is the most significant factor associated EOS and LOS because of:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Immune system immaturity",
+       "style": "circle"
+      },
+      {
+       "text": "Low transplacentally acquired IGG maternal antibodies",
+       "style": "circle"
+      },
+      {
+       "text": "Prolonged hospital stay",
+       "style": "circle"
+      },
+      {
+       "text": "Low neonatal 25 OH vitamin D concentrations",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Other neonatal risk factors:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Male sex",
+       "style": "circle"
+      },
+      {
+       "text": "Meconium-stained amniotic fluid",
+       "style": "circle"
+      },
+      {
+       "text": "Birth traumatic delivery",
+       "style": "circle"
+      },
+      {
+       "text": "Perinatal asphyxia/ need for intubation and resuscitation",
+       "style": "circle"
+      },
+      {
+       "text": "Congenital anomalies",
+       "style": "circle"
+      },
+      {
+       "text": "Any impaired barrier or presence of devices that provide a portal of entry for the organism",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "9.3-16"
+  },
+  {
+   "type": "h3",
+   "page": 483,
+   "text": "9.3.4 Clinical Presentation:",
+   "id": "9.3-17"
+  },
+  {
+   "type": "p",
+   "page": 483,
+   "text": "The emphasis to make here is that the diagnosis of neonatal sepsis is **CLINICAL** in spite of the fact that the symptomatology is vague, variable and non-specific. Neonatal sepsis can present with any of the followings:",
+   "id": "9.3-18"
+  },
+  {
+   "type": "ul",
+   "page": 483,
+   "items": [
+    {
+     "text": "Temperature instability. Term babies may present with hyperthermia while preterm babies usually show hypothermia",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory features of respiratory distress ( RD )",
+     "style": "disc"
+    },
+    {
+     "text": "Tachycardia, abnormal heart rates with decreased variability and transient decelerations",
+     "style": "disc"
+    },
+    {
+     "text": "Hypotension and poor perfusion are late findings",
+     "style": "disc"
+    },
+    {
+     "text": "Neurologic symptoms including lethargy, irritability, high-pitched crying, hypotonia, poor feeding and rarely seizures.",
+     "style": "disc"
+    },
+    {
+     "text": "Gastrointestinal symptoms including feeding intolerance, vomiting, diarrhea, jaundice, abdominal distension and hepatosplenomegaly",
+     "style": "disc"
+    },
+    {
+     "text": "Metabolic dysregulation presenting as hyper or hypoglycemia, electrolyte disturbances and metabolic acidosis due to poor perfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Skin findings of petechiae, purpura, rashes, cellulitis and abscesses",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-19"
+  },
+  {
+   "type": "h3",
+   "page": 483,
+   "text": "9.3.5 Risk Assessment for Sepsis",
+   "id": "9.3-20"
+  },
+  {
+   "type": "p",
+   "page": 483,
+   "text": "**For EOS:** AAP realizing the problem faced in diagnosis of neonatal sepsis has stated clearly that: It is important to note that NO STRATEGY can be used to immediately identify all infants who will develop EOS or avoid the treatment of substantial number of infants who are uninfected. Accordingly, the AAP guidelines have adopted two approaches for risk assessment of possible development neonatal sepsis depending on the gestational age of the neonate.",
+   "id": "9.3-21"
+  },
+  {
+   "type": "ul",
+   "page": 483,
+   "items": [
+    {
+     "text": "**For neonates of 35 weeks gestation or more** 3 approaches for risk assessment have been developed:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Categorical Risk Factor Assessment",
+       "style": "circle"
+      },
+      {
+       "text": "Multivariate Risk Assessment (Neonatal Early-Onset Sepsis Calculation)",
+       "style": "circle"
+      },
+      {
+       "text": "Sepsis Risk Assessment Primarily Based on Clinical Condition (Enhanced Observation)",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**For neonates < 34 6/7 weeks gestation** the risk assessment depends on whether the neonate is a low or high risk preterm.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-22"
+  },
+  {
+   "type": "h4",
+   "page": 484,
+   "text": "Low Risk Preterm is considered if any of the followings is present:",
+   "id": "9.3-23"
+  },
+  {
+   "type": "ul",
+   "page": 484,
+   "items": [
+    {
+     "text": "Maternal pre-eclampsia",
+     "style": "disc"
+    },
+    {
+     "text": "Placental insufficiency",
+     "style": "disc"
+    },
+    {
+     "text": "IUGR",
+     "style": "disc"
+    },
+    {
+     "text": "Cesarean delivery",
+     "style": "disc"
+    },
+    {
+     "text": "No ROM",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-24"
+  },
+  {
+   "type": "h4",
+   "page": 484,
+   "text": "High Risk Preterm: When any of followings is encountered",
+   "id": "9.3-25"
+  },
+  {
+   "type": "ul",
+   "page": 484,
+   "items": [
+    {
+     "text": "Cervical incompetence",
+     "style": "disc"
+    },
+    {
+     "text": "Preterm labor",
+     "style": "disc"
+    },
+    {
+     "text": "PPROM",
+     "style": "disc"
+    },
+    {
+     "text": "Chorioamnionitis",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-26"
+  },
+  {
+   "type": "h3",
+   "page": 484,
+   "text": "9.3.6 Neonatal Sepsis Laboratory Investigations",
+   "id": "9.3-27"
+  },
+  {
+   "type": "h4",
+   "page": 484,
+   "text": "Body Fluids Cultures:",
+   "id": "9.3-28"
+  },
+  {
+   "type": "ul",
+   "page": 484,
+   "items": [
+    {
+     "text": "Blood culture is the gold standard for the diagnosis of neonatal sepsis. Sensitivity of the blood culture may be decreased due to:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Maternal intrapartum antibiotics",
+       "style": "disc"
+      },
+      {
+       "text": "Organisms that are difficult to grow like anaerobes",
+       "style": "disc"
+      },
+      {
+       "text": "Small volume blood < 2ml and",
+       "style": "disc"
+      },
+      {
+       "text": "Low level bacteremia",
+       "style": "disc"
+      }
+     ]
+    },
+    {
+     "text": "CSF culture on all symptomatic newborns",
+     "style": "disc"
+    },
+    {
+     "text": "Urine culture mainly in LOS",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-29"
+  },
+  {
+   "type": "h4",
+   "page": 484,
+   "text": "Biomarkers:",
+   "id": "9.3-30"
+  },
+  {
+   "type": "ul",
+   "page": 484,
+   "items": [
+    {
+     "text": "White blood cells (WBC) – leukopenia has better predictive value while an absolute neutrophil count < 1000/ mm2 is significant",
+     "style": "disc"
+    },
+    {
+     "text": "A high I:T ratio. Preterm > 0.22. Term > 0.27. However; I:T ratio may be elevated in > 25-50 of uninfected infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Thrombocytopenia",
+     "style": "disc"
+    },
+    {
+     "text": "Blood coagulation test may show prolonged PT",
+     "style": "disc"
+    },
+    {
+     "text": "Acute Phase Proteins: CRP and procalcitonin. CRP has limited and inconsistent sensitivity and specificity. Procalcitonin is mor sensitive than CRP at the beginning of infection.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-31"
+  },
+  {
+   "type": "ul",
+   "page": 485,
+   "items": [
+    {
+     "text": "Serial measures of CRP and procalcitonin are important for guiding treatment and response to antibiotics.",
+     "style": "disc"
+    },
+    {
+     "text": "Other markers have been developed in research labs. But are not used in clinical practice including serum amyloid, IL6, IL8.",
+     "style": "disc"
+    },
+    {
+     "text": "New molecular techniques utilizing polymerase chain reaction (PCR) and genomics are promising new tools for sepsis diagnosis.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-32"
+  },
+  {
+   "type": "h3",
+   "page": 485,
+   "text": "9.3.7 Management approach of Neonatal Sepsis",
+   "id": "9.3-33"
+  },
+  {
+   "type": "h4",
+   "page": 485,
+   "text": "General: Maintaining Hemodynamic Stability by providing:",
+   "id": "9.3-34"
+  },
+  {
+   "type": "ul",
+   "page": 485,
+   "items": [
+    {
+     "text": "Intravenous fluids",
+     "style": "disc"
+    },
+    {
+     "text": "Volume expanders",
+     "style": "disc"
+    },
+    {
+     "text": "Necessary inotropes",
+     "style": "disc"
+    },
+    {
+     "text": "Necessary respiratory support",
+     "style": "disc"
+    },
+    {
+     "text": "Appropriate Antibiotic selection",
+     "style": "disc"
+    },
+    {
+     "text": "Treatment of complications",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-35"
+  },
+  {
+   "type": "h4",
+   "page": 485,
+   "text": "Treatment of Complications:",
+   "id": "9.3-36"
+  },
+  {
+   "type": "p",
+   "page": 485,
+   "text": "a- PPHN b- Renal failure c- Cardiac failure d- DIC",
+   "id": "9.3-37"
+  },
+  {
+   "type": "h3",
+   "page": 485,
+   "text": "9.3.8 Prevention of Neonatal Sepsis",
+   "id": "9.3-38"
+  },
+  {
+   "type": "ul",
+   "page": 485,
+   "items": [
+    {
+     "text": "Universal screening for GBS",
+     "style": "disc"
+    },
+    {
+     "text": "Intrapartum prophylaxis in indicated cases",
+     "style": "disc"
+    },
+    {
+     "text": "In presence of maternal risk factors, empirical antibiotics should be started until a negative blood culture is reported",
+     "style": "disc"
+    },
+    {
+     "text": "Early initiation of breast feeding as soon as possible",
+     "style": "disc"
+    },
+    {
+     "text": "Handwashing and strict infection control measures should be followed",
+     "style": "disc"
+    },
+    {
+     "text": "There should be a policy for antibiotic stewardship.",
+     "style": "disc"
+    }
+   ],
+   "id": "9.3-39"
+  },
+  {
+   "type": "chart",
+   "page": 486,
+   "chart": "fig-486-1",
+   "id": "9.3-40"
+  }
+ ],
+ "charts": [
+  {
+   "id": "fig-486-1",
+   "section": "9.3",
+   "page": 486,
+   "kind": "figure",
+   "title": "Neonatal Sepsis — Laboratory Investigations",
+   "group": "chart",
+   "image": "neonatal-guideline/book/fig-486-1.webp",
+   "pdfText": [],
+   "text": [
+    "# Neonatal Sepsis — Laboratory Investigations",
+    "# ① Body Fluid Cultures",
+    "~ Culture remains the cornerstone of sepsis diagnosis:",
+    "**A. Blood Culture — Gold Standard**",
+    "Blood culture is the gold standard for diagnosing neonatal sepsis. Sensitivity may be reduced by:",
+    "1. Maternal intrapartum antibiotic administration",
+    "2. Organisms that are difficult to culture (e.g., anaerobes)",
+    "3. Insufficient blood volume — less than 2 mL collected",
+    "4. Low-level bacteraemia",
+    "**B. Cerebrospinal Fluid (CSF) Culture**",
+    "Indicated in all symptomatic newborns",
+    "**C. Urine Culture**",
+    "Primarily indicated in Late-Onset Sepsis (LOS)",
+    "# ② Biomarkers",
+    "~ Use in combination — no single biomarker is sufficient alone:",
+    "**1. White Blood Cell Count (WBC)**",
+    "Leukopenia carries better predictive value than leukocytosis. Absolute Neutrophil Count (ANC) below 1,000 per mm² is clinically significant.",
+    "**2. Immature-to-Total Neutrophil Ratio (I:T Ratio)**",
+    "Elevated I:T ratio is significant.",
+    "*Thresholds:* Preterm neonates > 0.22 · Term neonates > 0.27",
+    "~ Note: I:T ratio may be elevated in 25–50% of uninfected infants — interpret with caution",
+    "**3. Thrombocytopenia**",
+    "Low platelet count is a recognised marker of neonatal sepsis",
+    "**4. Blood Coagulation Profile**",
+    "May reveal prolonged Prothrombin Time (PT) — assess in suspected sepsis",
+    "**5. C-Reactive Protein (CRP)**",
+    "Acute phase protein. Limited and inconsistent sensitivity and specificity as a standalone marker",
+    "**6. Procalcitonin (PCT)**",
+    "More sensitive than C-Reactive Protein (CRP) in the early phase of infection. Preferred early biomarker.",
+    "# ③ Serial Monitoring",
+    "**Serial measurements of C-Reactive Protein (CRP) and Procalcitonin (PCT) are essential for:**",
+    "- Guiding ongoing antibiotic treatment decisions",
+    "- Monitoring clinical response to antibiotics and de-escalation timing",
+    "~ Source: Sudan National Neonatal Guideline"
+   ],
+   "region": {
+    "pdf_page": 510,
+    "box": [
+     72.0,
+     72.0,
+     523.0,
+     744.0
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,858 @@
+{
+ "id": "6.7",
+ "title": "6.7 Neonatal Thrombocytopenia",
+ "pages": [
+  360,
+  368
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 360,
+   "text": "6.7 Neonatal Thrombocytopenia",
+   "id": "6.7-1"
+  },
+  {
+   "type": "p",
+   "page": 360,
+   "text": "This guideline covers the management of neonatal thrombocytopenia of all aetiologies except **FMAIT** (FoetoMaternal Alloimmune Thrombocytopenia). This is covered in a separate guideline.",
+   "id": "6.7-2"
+  },
+  {
+   "type": "h4",
+   "page": 360,
+   "text": "Key Points:",
+   "id": "6.7-3"
+  },
+  {
+   "type": "ul",
+   "page": 360,
+   "items": [
+    {
+     "text": "The ‘normal’ range of platelets in the newborn is of 150 – 400 x 109/L.",
+     "style": "disc"
+    },
+    {
+     "text": "Thrombocytopenia occurs in approximately 1-5% of all neonates and 18–35% of **NICU** patients.",
+     "style": "disc"
+    },
+    {
+     "text": "Thrombocytopenia is often a marker of an underlying disease.",
+     "style": "disc"
+    },
+    {
+     "text": "There is no clear correlation between thrombocytopenia severity and major bleeding, such as intraventricular haemorrhage. This indicates other clinical factors are important.",
+     "style": "disc"
+    },
+    {
+     "text": "The commonest cause of thrombocytopenia in a well-baby is **FMAIT** followed by **IUGR**, Congenital Infection and Chromosomal abnormalities.",
+     "style": "disc"
+    },
+    {
+     "text": "Early onset thrombocytopenia (onset< 72 hours) is common in preterm babies following pregnancies complicated by placental insufficiency.",
+     "style": "disc"
+    },
+    {
+     "text": "Early onset Thrombocytopenia without an obvious precipitant has a higher risk of bleeding.",
+     "style": "disc"
+    },
+    {
+     "text": "Late onset Thrombocytopenia presenting for the first time after the first 3 days of life should be presumed due to sepsis or **NEC** until proven otherwise.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonatal Autoimmune Thrombocytopenia is due to maternal platelet autoantibodies, principally from **ITP** and **SLE**. Babies with this disorder are at very low risk of significant hemorrhage (<1%) but should have platelet count monitored daily. If the count falls below 30 x 109/L, consider intravenous immunoglobulin.",
+     "style": "disc"
+    },
+    {
+     "text": "The typical dose for platelet transfusion is 15–20 mL/kg.",
+     "style": "disc"
+    },
+    {
+     "text": "Haemopoietic growth factors such as thrombopoietin and interleukin-11 have not been shown to raise neonatal platelet counts significantly in a clinically useful time period.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.7-4"
+  },
+  {
+   "type": "h3",
+   "page": 360,
+   "text": "6.7.1 Definitions:",
+   "id": "6.7-5"
+  },
+  {
+   "type": "ul",
+   "page": 360,
+   "items": [
+    {
+     "text": "Severe Thrombocytopenia: Platelet count <50,000/micro litre.",
+     "style": "dash"
+    },
+    {
+     "text": "Moderate Thrombocytopenia: Platelet count <50,000 - < 99,999/micro litre.",
+     "style": "dash"
+    },
+    {
+     "text": "Mild Thrombocytopenia: Platelet count 100,000- < 149,999/micro litre.",
+     "style": "dash"
+    }
+   ],
+   "id": "6.7-6"
+  },
+  {
+   "type": "h3",
+   "page": 361,
+   "text": "6.7.2 Risks of Thrombocytopenia",
+   "id": "6.7-7"
+  },
+  {
+   "type": "ul",
+   "page": 361,
+   "items": [
+    {
+     "text": "Severe thrombocytopenia or persistent thrombocytopenia can result in bleeding.",
+     "style": "disc"
+    },
+    {
+     "text": "Neonates with active bleeding should be transfused to maintain count above 100 x 109/L.",
+     "style": "disc"
+    },
+    {
+     "text": "Other thresholds at which to transfuse depend on the perceived risk of hemorrhage.",
+     "style": "disc"
+    },
+    {
+     "text": "**FMAIT** is considered separately as babies are at relatively higher risk of **IVH**.",
+     "style": "disc"
+    },
+    {
+     "text": "Prophylactic platelet transfusion has not been shown to reduce morbidity in thrombocytopenic babies.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.7-8"
+  },
+  {
+   "type": "p",
+   "page": 361,
+   "text": "Table : (Thrombocytopenia Aetiology)",
+   "id": "6.7-9"
+  },
+  {
+   "type": "table",
+   "page": 361,
+   "header": [
+    [
+     "Onset"
+    ],
+    [
+     "Most Common Aetiology"
+    ],
+    [
+     "Less Common Aetiology"
+    ]
+   ],
+   "rows": [
+    [
+     [],
+     [
+      "- FMAIT"
+     ],
+     [
+      "- Severe Rhesus Disease."
+     ]
+    ],
+    [
+     [],
+     [
+      "- IUGR"
+     ],
+     [
+      "- Congenital/inherited (e.g."
+     ]
+    ],
+    [
+     [
+      "**Foetal**"
+     ],
+     [
+      "- Congenital infection (e.g.CMV,"
+     ],
+     [
+      "Wiskott-Aldrich Syndrome)"
+     ]
+    ],
+    [
+     [],
+     [
+      "Toxoplasma, Rubella)",
+      "- Aneuploidy (Trisomy’s 18, 13, 21, or triploidy)",
+      "- Autoimmune (e.g. ITP, SLE)"
+     ],
+     []
+    ],
+    [
+     [],
+     [
+      "- Placental insufficiency (e.g."
+     ],
+     [
+      "- Congenital Infections (e.g. CMV,"
+     ]
+    ],
+    [
+     [],
+     [
+      "GPH, IUGR, diabetes)"
+     ],
+     [
+      "Toxoplasma, Rubella)"
+     ]
+    ],
+    [
+     [],
+     [
+      "- Perinatal asphyxia"
+     ],
+     [
+      "- Thrombosis (e.g. Aortic, Renal"
+     ]
+    ],
+    [
+     [
+      "**Early-Onset**"
+     ],
+     [
+      "- Perinatal infection with or"
+     ],
+     [
+      "Vein)"
+     ]
+    ],
+    [
+     [
+      "**Neonata**l"
+     ],
+     [
+      "without DIC (e.g. E. Coli, GBS)."
+     ],
+     [
+      "- Bone marrow replacement (e.g."
+     ]
+    ],
+    [
+     [
+      "(<72 hours)"
+     ],
+     [
+      "- FMAIT."
+     ],
+     [
+      "Congenital Leukaemia,"
+     ]
+    ],
+    [
+     [],
+     [
+      "- Autoimmune",
+      "- Chromosome abnormalities"
+     ],
+     [
+      "Osteopetrosis, HLH)",
+      "- Kasabach-Merritt syndrome",
+      "- Metabolic Disease (e.g. Propionic and Methylmalonic Acidaemia)",
+      "- Congenital/Inherited (e.g. TAR, Congenital Amegakaryocytic Thrombocytopenia [CAMT])"
+     ]
+    ],
+    [
+     [],
+     [
+      "- Late-onset sepsis"
+     ],
+     [
+      "- Congenital Infections (e.g. CMV,"
+     ]
+    ],
+    [
+     [],
+     [
+      "- NEC"
+     ],
+     [
+      "Toxoplasma, Rubella)"
+     ]
+    ],
+    [
+     [
+      "**Late-Onset**"
+     ],
+     [],
+     [
+      "- Autoimmune"
+     ]
+    ],
+    [
+     [
+      "**Neonatal**"
+     ],
+     [],
+     [
+      "- Kasabach-Merritt Phenomenon"
+     ]
+    ],
+    [
+     [
+      "(> 72 hours)"
+     ],
+     [],
+     [
+      "- Metabolic Disease (e.g. Propionic"
+     ]
+    ],
+    [
+     [],
+     [],
+     [
+      "and Methylmalonic Acidaemia)",
+      "- Neonatal Lupus",
+      "- Congenital/inherited (e.g. TAR, CAMT)"
+     ]
+    ]
+   ],
+   "id": "6.7-10"
+  },
+  {
+   "type": "h4",
+   "page": 362,
+   "text": "Table: (Risk Factors for Neonatal Thrombocytopenia (Other than FMAIT)",
+   "id": "6.7-11"
+  },
+  {
+   "type": "table",
+   "page": 362,
+   "header": [
+    [
+     "Timing"
+    ],
+    [
+     "Definition"
+    ],
+    [
+     "Major Risk Factors"
+    ]
+   ],
+   "rows": [
+    [
+     [],
+     [],
+     [
+      "1. Intrauterine growth restriction (**IUGR**).",
+      "2. Maternal Preeclampsia / Hypertension.",
+      "3. Placental insufficiency."
+     ]
+    ],
+    [
+     [
+      "**Early-**"
+     ],
+     [
+      "Within the first **72 hours**"
+     ],
+     [
+      "4. Maternal Diabetes."
+     ]
+    ],
+    [
+     [
+      "**Onset**"
+     ],
+     [
+      "of life"
+     ],
+     [
+      "5. Maternal Autoimmune disease (**ITP, SLE**)"
+     ]
+    ],
+    [
+     [],
+     [],
+     [
+      "6. Perinatal Asphyxia, birth trauma.",
+      "7. Congenital infections (**TORCH**)",
+      "8. Intrauterine infections"
+     ]
+    ],
+    [
+     [],
+     [],
+     [
+      "1. Neonatal Sepsis.",
+      "2. Necrotizing Enterocolitis (**NEC**)."
+     ]
+    ],
+    [
+     [
+      "**Late-**"
+     ],
+     [
+      "After **72 hours** of life"
+     ],
+     [
+      "3. Disseminated intravascular coagulation (**DIC**)."
+     ]
+    ],
+    [
+     [
+      "**Onset**"
+     ],
+     [],
+     [
+      "4. Genetic syndromes (e.g., Wiskott–Aldrich, TAR,"
+     ]
+    ],
+    [
+     [],
+     [],
+     [
+      "Bernard–Soulier)"
+     ]
+    ]
+   ],
+   "id": "6.7-12"
+  },
+  {
+   "type": "h3",
+   "page": 362,
+   "text": "6.7.3 Clinical Presentation:",
+   "id": "6.7-13"
+  },
+  {
+   "type": "ul",
+   "page": 362,
+   "items": [
+    {
+     "text": "The majority of babies do not present with signs or symptoms ascribable to the thrombocytopenia. The finding is uncovered within **CBC** done for other morbidity.",
+     "style": "disc"
+    },
+    {
+     "text": "Few newborns may present with petechiae, purpura, or ecchymoses commonly over trunk, extremities, and pressure sites. These are typically babies with severe thrombocytopenia.",
+     "style": "disc"
+    },
+    {
+     "text": "Thrombocytopenia may present with excessive bleeding from puncture or heel pricks sites.",
+     "style": "disc"
+    },
+    {
+     "text": "Hematuria, **GIT** bleeding or **ICH** are very rarely the sole manifestation of thrombocytopenia. Some clinicians advise Cranial **USS** in all babies with severe thrombocytopenia.",
+     "style": "disc"
+    },
+    {
+     "text": "Congenital Hepatosplenomegaly and various congenital anomalies and syndromes are associated with thrombocytopenia.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.7-14"
+  },
+  {
+   "type": "h3",
+   "page": 363,
+   "text": "6.7.4 Assessment of the Thrombocytopenic baby:",
+   "id": "6.7-15"
+  },
+  {
+   "type": "ul",
+   "page": 363,
+   "items": [
+    {
+     "text": "Thorough history may help identify the likely etiology when the cause is not immediately apparent. Enquire about maternal history of **ITP / SLE** and previous siblings with thrombocytopenia. Review maternal notes for infection during pregnancy, foetal ultrasound scans, maternal Hypertension, and evidence of placental insufficiency.",
+     "style": "disc"
+    },
+    {
+     "text": "Assess the baby thoroughly for evidence of hematuria, **GIT** bleeding, bleeding or oozing from injections or heel prick sites. Look for dysmorphism, hepatosplenomegaly, mucosal bleeding, petechiae, purpura, or ecchymoses. Focus on signs related to sepsis, **NEC**. Examine for expanding Cephalhematoma or excessive oozing from umbilical stump.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.7-16"
+  },
+  {
+   "type": "h3",
+   "page": 363,
+   "text": "6.7.5 Diagnostic Workup:",
+   "id": "6.7-17"
+  },
+  {
+   "type": "ul",
+   "page": 363,
+   "items": [
+    {
+     "text": "Complete blood count is essential to establish the diagnosis of Thrombocytopenia. This should be coupled with peripheral blood smear to rule out pseudo thrombocytopenia (Platelet clumping, sampling error). It also assesses for schistocytes, blasts and giant platelets. A repeat **CBC** to confirm the diagnosis is advisable.",
+     "style": "disc"
+    },
+    {
+     "text": "Other tests are tailored to help in finding or confirming the etiology. These include coagulation profile( if **DIC** is suspected), Blood culture and inflammatory markers( if Sepsis or NEC are suspected), Viral **PCR** and **TORCH** Screen(for Congenital infections), Liver & Renal function tests( indicated if metabolic causes, congenital infection and **NEC**), Genetic testing( if congenital thrombocytopenia or syndromic disorder are suspected), Maternal platelet count( if Autoimmune etiology is suspected), Bone marrow biopsy ( if aplasia or marrow failure are suspected). Some clinicians advise Cranial **USS** in all babies with severe thrombocytopenia.",
+     "style": "disc"
+    },
+    {
+     "text": "The major urgent challenge is to exclude early sepsis and **NEC** as the causative etiology in the appropriate clinical setting.",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Follow the algorithm (Diagnostic evaluation of neonatal thrombocytopenia) whenever the diagnosis of Neonatal Thrombocytopenia is established. The diagnosis of Thrombocytopenia cannot be established on samples taken by capillary prick. Repeat **CBC** immediately if the platelet count is < 150 x109/L, from heel prick samples.",
+       "style": "circle"
+      },
+      {
+       "text": "If the diagnosis of **FMAIT** is suspected follow the separate guideline.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "6.7-18"
+  },
+  {
+   "type": "ul",
+   "page": 364,
+   "items": [
+    {
+     "text": "The following factors based on the clinical setting and history help guide the diagnostic evaluation:",
+     "style": "circle"
+    },
+    {
+     "text": "**Age of onset**: presentation within the first 72 hours of life (early onset) is more likely to be caused by conditions due to complications of pregnancy, **FMAIT**, placental insufficiency or perinatal asphyxia. However, sepsis may cause early onset Thrombocytopenia. Presentation for the first time after 72 hours of life (late onset) should be considered due to bacterial sepsis or necrotizing enterocolitis (**NEC**), particularly in preterm babies.",
+     "style": "circle"
+    },
+    {
+     "text": "**Clinical status**: Petechiae and mucosal bleeding in a well-baby are usually the only manifestation of immune-mediated Thrombocytopenia. All ill-appearing babies should be assumed to have systemic diseases such as sepsis, **NEC**, and severe asphyxia.",
+     "style": "circle"
+    },
+    {
+     "text": "**Gestational age**: Preterm babies are more likely to have thrombocytopenia due to placental insufficiency, perinatal asphyxia, congenital infections or **DIC** associated with sepsis or **NEC**. While in term babies, the most common cause of early-onset Thrombocytopenia is **FMAIT** or maternal **ITP**.",
+     "style": "circle"
+    },
+    {
+     "text": "**Severity of thrombocytopenia**: in mild to moderate thrombocytopenia (platelet count between 50,000 and 149,000/microL) where the platelet count improves without intervention, further evaluation should be limited.",
+     "style": "circle"
+    },
+    {
+     "text": "**Syndromic association**: look for Thrombocytopenia-absent radius syndrome, trisomy’s 21, 18, and 13, and congenital Fanconi anemia.",
+     "style": "circle"
+    }
+   ],
+   "id": "6.7-19"
+  },
+  {
+   "type": "h3",
+   "page": 364,
+   "text": "6.7.6 Management:",
+   "id": "6.7-20"
+  },
+  {
+   "type": "ul",
+   "page": 364,
+   "items": [
+    {
+     "text": "Admit all unwell babies to **NICU** irrespective of the thrombocytopenia severity.",
+     "style": "disc"
+    },
+    {
+     "text": "Treat underlying cause.",
+     "style": "disc"
+    },
+    {
+     "text": "Start antibiotics if diagnosis of sepsis or NEC are suspected",
+     "style": "disc"
+    },
+    {
+     "text": "Follow following **Table** to decide on the need for platelets transfusion.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.7-21"
+  },
+  {
+   "type": "p",
+   "page": 365,
+   "text": "Table: (Suggested Thresholds for Neonatal Platelet Transfusion (Excluding FMAIT)",
+   "id": "6.7-22"
+  },
+  {
+   "type": "table",
+   "page": 365,
+   "header": [
+    [
+     "PLATLET COUNT"
+    ],
+    [
+     "BABY CONDITION"
+    ],
+    [
+     "ACTION"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "<20x 109/L (venous or arterial sample)"
+     ],
+     [
+      "Unwell baby",
+      "• **+ Ve** blood culture last 48 hours.",
+      "• Ventilated or DIC or septic looking.",
+      "• Recent major bleeding (e.g. Grade 3-4 **IVH**, Pulmonary Hemorrhage)",
+      "• Current coagulopathy or bleeding.",
+      "• Imminent or recent surgery or drains.",
+      "• Planned exchange transfusion"
+     ],
+     [
+      "• Transfuse immediately 20 ml/kg.",
+      "• Repeat CBC after 8-12 hours.",
+      "• Repeat transfusion if Platelets < 100 x 109/L."
+     ]
+    ],
+    [
+     [],
+     [
+      "Well baby"
+     ],
+     [
+      "• Repeat **CBC** immediately to confirm.",
+      "• Transfuse if count < 20x 109/L"
+     ]
+    ],
+    [
+     [
+      "20-49x 109/L (venous or arterial sample)"
+     ],
+     [
+      "Unwell baby",
+      "• + ve blood culture last 48 hours",
+      "• Ventilated baby or DIC",
+      "• Current weight < 1000 gram",
+      "• Recent major bleeding (e.g. Grade 3-4 IVH, pulmonary haemorrhage)",
+      "• Current coagulopathy or bleeding",
+      "• Imminent surgery or drains.",
+      "• Planned exchange transfusion"
+     ],
+     [
+      "• Transfuse immediately 15-20 ml/kg.",
+      "• Repeat CBC after 12 hours.",
+      "• Transfuse if the repeat count < 50 x 109/L"
+     ]
+    ],
+    [
+     [],
+     [
+      "Well baby"
+     ],
+     [
+      "• Repeat count after 8-12 hours",
+      "• Daily CBC until platelets ≥ 100 109/L.",
+      "• Transfuse 15 ml/kg, If preterm < 32 weeks or ≤ 1000 grams"
+     ]
+    ],
+    [
+     [
+      "50-99x 109/L (venous or arterial"
+     ],
+     [
+      "Unwell baby",
+      "• Recent major bleeding.",
+      "• Current coagulopathy or bleeding.",
+      "• Imminent surgery or drains.",
+      "• Planned exchange transfusion."
+     ],
+     [
+      "• Transfuse immediately 15 ml/kg.",
+      "• Repeat CBC after 12 hours.",
+      "• Transfuse if the repeat count < 100 x 109/L"
+     ]
+    ],
+    [
+     [
+      "sample)"
+     ],
+     [
+      "Well baby"
+     ],
+     [
+      "• Repeat count after 12-24 hours",
+      "• Daily CBC till platelets ≥ 100 109/L twice"
+     ]
+    ],
+    [
+     [
+      "Platelets 100-149x 109/L (venous or arterial sample)"
+     ],
+     [
+      "All babies"
+     ],
+     [
+      "• Repeat CBC in 24 hours",
+      "• If X 2 platelets >100x 109/L & rising, stop daily CBC check",
+      "• Platelets Transfusion is not indicated"
+     ]
+    ]
+   ],
+   "id": "6.7-23"
+  },
+  {
+   "type": "ul",
+   "page": 366,
+   "items": [
+    {
+     "text": "Aim to start the Platelet transfusion as soon as the decision is made and documented. The commencement of platelet transfusion should not be later than 2 hours of the decision and preferably within one hour especially in sick and preterm babies.",
+     "style": "disc"
+    },
+    {
+     "text": "The standard dose for platelet transfusion is 20 ml per kg infused over 30 minutes.",
+     "style": "disc"
+    },
+    {
+     "text": "Follow the section of Platelet Transfusion, within this book, for further details about Platelets Transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Get advice from the neonatal Consultant If in any doubt about the need of further tests or requirement for platelets transfusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange cranial ultrasound within 12-24 hours of the diagnosis in babies, who receives Platelet transfusion, if there is suspicion of **IVH**.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.7-24"
+  },
+  {
+   "type": "h4",
+   "page": 367,
+   "text": "References",
+   "id": "6.7-25"
+  },
+  {
+   "type": "ul",
+   "page": 367,
+   "items": [
+    {
+     "text": "Curley A, Stanworth SJ, Willoughby K, Fustolo-Gunnink SF, Venkatesh V, Hudson C, Deary A, Hodge R, Hopkins V, Lopez Santamaria B, Mora A, Llewelyn C, D'Amore A, Khan R, Onland W, Lopriore E, Fijnvandraat K, New H, Clarke P, Watts T; PlaNeT2 MATISSE Collaborators. Randomized Trial of Platelet-Transfusion Thresholds in Neonates. N Engl J Med. 2019a; 380:242-251.",
+     "style": "disc"
+    },
+    {
+     "text": "Curley A, Stanworth SJ, New H. A Randomized Trial of Neonatal Platelet Transfusion Thresholds. Reply. N Engl J Med. 2019b; 380:1584-1585.",
+     "style": "disc"
+    },
+    {
+     "text": "New HV, Berryman J, Bolton-Maggs PHB, Cantwell C, Chalmers EA, Davies T, Gottstein R, Kelleher A, Kumar S, Morley SL, Stanworth SJ on behalf of the British Committee for Standards in Haematology. Guidelines on transfusion for fetuses, neonates and older children. Br J Haematol. 2016; 175:784828.",
+     "style": "disc"
+    },
+    {
+     "text": "Scully M, Hunt BJ, Benjamin S, Liesner R, Rose P, Peyvandi F, Cheung B, Machin",
+     "style": "disc"
+    }
+   ],
+   "id": "6.7-26"
+  },
+  {
+   "type": "p",
+   "page": 367,
+   "text": "SJ; British Committee for Standards in Haematology. Guidelines on the diagnosis and management of thrombotic thrombocytopenic purpura and other thrombotic microangiopathies. Br J Haematol. 2012; 158:323",
+   "id": "6.7-27"
+  },
+  {
+   "type": "p",
+   "page": 368,
+   "text": "Figure 1 (Diagnostic Evaluation of Neonatal Thrombocytopenia)",
+   "id": "6.7-28"
+  },
+  {
+   "type": "chart",
+   "page": 368,
+   "chart": "thrombocytopenia-evaluation",
+   "id": "6.7-29"
+  }
+ ],
+ "charts": [
+  {
+   "id": "thrombocytopenia-evaluation",
+   "section": "6.7",
+   "page": 368,
+   "kind": "figure",
+   "title": "Figure 1 (Diagnostic Evaluation of Neonatal Thrombocytopenia)",
+   "group": "chart",
+   "image": "neonatal-guideline/book/thrombocytopenia-evaluation.webp",
+   "pdfText": [
+    "Thrombocytopenia (Platelet count < 150,000 /Microliter)",
+    "Early onset < 72 hours Late onset ≥ 72 hours",
+    "Look for NEC, SEPSIS",
+    "Severe < Mild - Moderate",
+    "AND DIC",
+    "50,000/microliter",
+    "Ill Appearing Well NO YE",
+    "appearing S",
+    "Look for Sepsis &**DIC** Daily CBC until Platelets",
+    "Culture + Clotting screen Treat as appropriate",
+    "Start antibiotics if sepsis **rising X 2 days or** > 100",
+    "Check platelets",
+    "is a possibility",
+    "000/microliter",
+    "12 hourly **CBC** until regularly",
+    "Platelets>50,000 Consider: **FMAIT,** Placental",
+    "Cranial **USS**",
+    "insufficiency, **IUGR**,",
+    "Consider Transfusion.",
+    "Polycythaemia and Perinatal",
+    "\\*See Platelet",
+    "Depression.",
+    "Transfusion Thresholds",
+    "table.",
+    "Look for other aetiology",
+    "Check Platelets regularly",
+    "Platelets normal by Day 10 Thrombocytopenic Day 10",
+    "FMAIT.",
+    "Maternal Auto Immune Disease.",
+    "No further work up",
+    "Congenital Infections.",
+    "Drug Induced.",
+    "\\*NB Well Babies with Platelet count> 100,000 but <150,000 /microL Familialrequires Thrombocytopenia follow up",
+    "CBC within 72 hours to ensure the platelets are rising towards normal Chromosomal values. Anomalies/**TAR**."
+   ],
+   "text": [
+    "> Thrombocytopenia (Platelet count < 150,000 /Microliter)",
+    "# Early onset < 72 hours",
+    "> Severe < 50,000/microliter",
+    "> Look for Sepsis &**DIC**",
+    "Culture + Clotting screen",
+    "Start antibiotics if sepsis is a possibility",
+    "12 hourly **CBC** until Platelets>50,000",
+    "Cranial **USS**",
+    "Consider Transfusion.",
+    "*See Platelet Transfusion Thresholds",
+    "> Mild - Moderate",
+    "- **Ill Appearing** → Look for Sepsis &DIC (as above)",
+    "- **Well** → Daily CBC until Platelets **rising X 2 days or** > 100 000/microliter",
+    "Consider: **FMAIT,** Placental insufficiency, **IUGR**, Polycythaemia and Perinatal Depression.",
+    "# Late onset ≥ 72 hours",
+    "> Look for NEC, SEPSIS",
+    "- **YE** → Treat as appropriate · Check platelets",
+    "- **NO** → Look for other aetiology",
+    "> Look for other aetiology",
+    "Check Platelets regularly",
+    "- **Platelets normal by Day 10** → No further work up",
+    "- **Thrombocytopenic Day 10** → FMAIT. · Maternal Auto Immune Disease. · Congenital Infections. · Drug Induced.",
+    "~ *NB Well Babies with Platelet count> 100,000 but <150,000 /microL requires follow up CBC within 72 hours to ensure the platelets are rising towards normal values."
+   ],
+   "region": {
+    "pdf_page": 392,
+    "box": [
+     45,
+     92,
+     557,
+     758
+    ]
+   }
+  }
+ ],
+ "forms": [],
+ "signatures": []
+}

@@ -1,0 +1,495 @@
+{
+ "id": "11.2",
+ "title": "11.2 Esophageal Atresia",
+ "pages": [
+  575,
+  579
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 575,
+   "text": "11.2 Esophageal Atresia",
+   "id": "11.2-1"
+  },
+  {
+   "type": "h4",
+   "page": 575,
+   "text": "Key Points",
+   "id": "11.2-2"
+  },
+  {
+   "type": "ul",
+   "page": 575,
+   "items": [
+    {
+     "text": "Is the most common congenital anomaly of the esophagus.",
+     "style": "disc"
+    },
+    {
+     "text": "It occurs in one on every 2500-5000 live births. There is slight male predominance.",
+     "style": "disc"
+    },
+    {
+     "text": "The incidence increases with first pregnancy, older mothers and twin pregnancy.",
+     "style": "disc"
+    },
+    {
+     "text": "Teratogenic influence after prolong use of estrogen, progesterone and thalidomide during pregnancy are risk factors.",
+     "style": "disc"
+    },
+    {
+     "text": "Chromosomal abnormalities are frequently observed in children with esophageal atresia including Trisomy 13, 18 and 21 along with VACTERL association.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-3"
+  },
+  {
+   "type": "h3",
+   "page": 575,
+   "text": "11.2.1 Prenatal diagnosis:",
+   "id": "11.2-4"
+  },
+  {
+   "type": "ul",
+   "page": 575,
+   "items": [
+    {
+     "text": "Prenatal diagnosis of esophageal atresia using US relies on the finding of small or absent fetal stomach bubble associated with maternal polyhydramnios, the sensitivity is 42%.",
+     "style": "disc"
+    },
+    {
+     "text": "Polyhydramnios is most commonly seen in pure esophageal atresia.",
+     "style": "disc"
+    },
+    {
+     "text": "Pouch sign is the visualization of the blind-ending esophagus during fetal swallowing is also used in prenatal US diagnosis.",
+     "style": "disc"
+    },
+    {
+     "text": "Maternal alpha-Feto proteins levels has brought inconclusive evidence in the prenatal diagnosis 3 esophageal atresia.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-5"
+  },
+  {
+   "type": "h3",
+   "page": 575,
+   "text": "11.2.2 Postnatal diagnosis:",
+   "id": "11.2-6"
+  },
+  {
+   "type": "ul",
+   "page": 575,
+   "items": [
+    {
+     "text": "Most babies born with esophageal atresia have symptoms since the first hours of birth.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-7"
+  },
+  {
+   "type": "h3",
+   "page": 575,
+   "text": "11.2.3 Symptoms:",
+   "id": "11.2-8"
+  },
+  {
+   "type": "ul",
+   "page": 575,
+   "items": [
+    {
+     "text": "Excessive salivation (mucosity)",
+     "style": "disc"
+    },
+    {
+     "text": "First feed causes reflux (asphyxiation and cough followed by cyanosis)",
+     "style": "disc"
+    },
+    {
+     "text": "Respiratory distress.",
+     "style": "disc"
+    },
+    {
+     "text": "Inability to pass a nasogastric tube down to the stomach.",
+     "style": "disc"
+    },
+    {
+     "text": "The abdomen could be either scaphoid or distended depending on the presence of a distal TEF.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-9"
+  },
+  {
+   "type": "h3",
+   "page": 576,
+   "text": "11.2.4 Diagnosis:",
+   "id": "11.2-10"
+  },
+  {
+   "type": "ul",
+   "page": 576,
+   "items": [
+    {
+     "text": "Diagnosis is confirmed by doing a chest- x-ray that shows cooled nasogastric tube in the proximal esophagus.",
+     "style": "disc"
+    },
+    {
+     "text": "Abdominal films should be obtained to rule out the occurrence of associated other gastrointestinal anomalies.",
+     "style": "disc"
+    },
+    {
+     "text": "The presence of air in the gastrointestinal tract suggests that a distal TEF is present, whereas absent air make the diagnosis of pure EA.",
+     "style": "disc"
+    },
+    {
+     "text": "Contrast studies are rarely needed and can be a potential disaster by causing aspiration pneumonia, if in doubt, a very small quantity (0.5-1 cc) of diluted barium can be installed through the nasogastric tube to delineate the proximal esophageal pouch.",
+     "style": "disc"
+    },
+    {
+     "text": "Other diagnostic modalities include: esophagogram, fluoroscopy and bronchoscopy.",
+     "style": "disc"
+    },
+    {
+     "text": "Screening for other defects: esophageal atresia is associated with high incidence of associated malformations, so an initial evaluation should include:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Echocardiography to exclude distal dependent lesions.",
+       "style": "circle"
+      },
+      {
+       "text": "Renal US.",
+       "style": "circle"
+      },
+      {
+       "text": "Chromosomal analysis.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "11.2-11"
+  },
+  {
+   "type": "h4",
+   "page": 576,
+   "text": "Congenital isolated TEF (H type, N type):",
+   "id": "11.2-12"
+  },
+  {
+   "type": "ul",
+   "page": 576,
+   "items": [
+    {
+     "text": "In this special type air enter the oesophagus and oesophageal contents enter the trachea.",
+     "style": "disc"
+    },
+    {
+     "text": "**Symptoms:** coughing and choking with feeding, recurrent chest infections, persistent GIT Di dilatation with air and hyper salivation.",
+     "style": "disc"
+    },
+    {
+     "text": "Diagnosis is confirmed with esophagogram or video esophagogram (this has high success rate and show the level of the TEF. If there is any doubt after radiography a bronchoscopy should be done. **(Delay is usually due to delay in diagnosis rather than** delay in presentation)",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-13"
+  },
+  {
+   "type": "h4",
+   "page": 576,
+   "text": "Associated Anomalies:",
+   "id": "11.2-14"
+  },
+  {
+   "type": "ul",
+   "page": 576,
+   "items": [
+    {
+     "text": "The pathogenetic mechanism that produces EA also affects other systems.",
+     "style": "disc"
+    },
+    {
+     "text": "Between 50-70% of children born with EA, have associated congenital anomalies that affect prognosis and survival. These anomalies are:",
+     "style": "disc"
+    },
+    {
+     "text": "cardiovascular anomalies in 29%",
+     "style": "disc"
+    },
+    {
+     "text": "genitourinary anomalies in 14%",
+     "style": "disc"
+    },
+    {
+     "text": "c- gastrointestinal anomalies in 13%",
+     "style": "disc"
+    },
+    {
+     "text": "skeletal anomalies in10%",
+     "style": "disc"
+    },
+    {
+     "text": "chromosomal defects in 4%",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-15"
+  },
+  {
+   "type": "ul",
+   "page": 577,
+   "items": [
+    {
+     "text": "The association of two or more system anomalies and their severity influence mortality in EA.",
+     "style": "disc"
+    },
+    {
+     "text": "Patients with severe respiratory symptoms, respiratory anomalies should be suspected (they can be fatal), they include ectopic superior right bronchi with tracheal bifurcation, genesis of trachea, larynx or lungs. Early bronchoscopy may be needed.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-16"
+  },
+  {
+   "type": "h3",
+   "page": 577,
+   "text": "11.2.5 Pre-operative management",
+   "id": "11.2-17"
+  },
+  {
+   "type": "ul",
+   "page": 577,
+   "items": [
+    {
+     "text": "Repair of EA is not an emergency; time should be taken to optimize the physiological status of the baby before urgent repair.",
+     "style": "disc"
+    },
+    {
+     "text": "Management includes:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Securing the airway and avoid further aspiration.",
+       "style": "circle"
+      },
+      {
+       "text": "management of associated pneumonitis (chest physiotherapy)",
+       "style": "circle"
+      },
+      {
+       "text": "Insertion of an NG tube which should be set to low intermittent suction to remove secretions from the upper oesophageal pouch.",
+       "style": "circle"
+      },
+      {
+       "text": "Placement of the baby in a semi sitting position to prevent the gastric contents to go to the lungs through the TEF.",
+       "style": "circle"
+      },
+      {
+       "text": "Establish an intravenous line for fluids and antibiotics.",
+       "style": "circle"
+      },
+      {
+       "text": "Blood investigations: CBC, serum electrolytes, arterial blood gases, blood grouping and cross matching.",
+       "style": "circle"
+      },
+      {
+       "text": "Family counselling and obtaining an informed consent before surgery.",
+       "style": "circle"
+      },
+      {
+       "text": "Beware: premature babies with EA and respiratory distress from hyaline membrane disease need mechanical ventilation, they are special group of patients because escape of air through the TEF to the stiff lungs may lead to gastric perforation, abdominal compartment syndrome and hypoxia. Emergency ligation of the TEF is the best management for these babies. Temporary balloon occlusion of the distal oesophagus is controversial.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "11.2-18"
+  },
+  {
+   "type": "h3",
+   "page": 577,
+   "text": "11.2.6 Surgery:",
+   "id": "11.2-19"
+  },
+  {
+   "type": "ul",
+   "page": 577,
+   "items": [
+    {
+     "text": "The objective of surgery is to establish GIT continuity, preserving the native esophagus by doing primary anastomosis and ligation the fistula. This can be done by:",
+     "style": "disc"
+    },
+    {
+     "text": "Open thoracotomy to ligation the fistula and do primary anastomosis of the esophagus.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-20"
+  },
+  {
+   "type": "ul",
+   "page": 578,
+   "items": [
+    {
+     "text": "Minimally invasive thoracoscopic repair (this is comparable to open repair in terms of short-term outcomes).",
+     "style": "disc"
+    },
+    {
+     "text": "Surgery for pure esophageal atresia without fistula is a challenge since it depends on the gap between the two esophageal stumps.",
+     "style": "disc"
+    },
+    {
+     "text": "Initial gastronomy tube to help start feeding and permit measurement of the gap distance.",
+     "style": "disc"
+    },
+    {
+     "text": "The proximal esophageal stump can be safely dilated using Bakes metal dilators.",
+     "style": "disc"
+    },
+    {
+     "text": "Bolus gastrostomy feeding help the distal esophageal stump to grow.",
+     "style": "disc"
+    },
+    {
+     "text": "Nursing care is crucial to avoid respiratory problems from chronic saliva aspiration.",
+     "style": "disc"
+    },
+    {
+     "text": "Once a gap of 1cc is obtained, anastomosis can be done.",
+     "style": "disc"
+    },
+    {
+     "text": "Surgery for isolated TEF: the fistula is closed through a right cervical approach.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-21"
+  },
+  {
+   "type": "h3",
+   "page": 578,
+   "text": "11.2.7 Post operative care:",
+   "id": "11.2-22"
+  },
+  {
+   "type": "ul",
+   "page": 578,
+   "items": [
+    {
+     "text": "Postoperative prophylaxis paralysis and mechanical ventilation to avoid neck movements and protect the repair from tension, breakdown and leak.",
+     "style": "disc"
+    },
+    {
+     "text": "Chest tube is left in place until it clogs or latency of the oesophagus is documented",
+     "style": "disc"
+    },
+    {
+     "text": "Presence of pneumothorax or saliva in the chest tube suggests anastomotic leak.",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding through the anastomotic tube can be started after the third postoperative day.",
+     "style": "disc"
+    },
+    {
+     "text": "A barium swallow is to be done 7-10 days postoperatively to detect presence of leak, stricture, dysmotility or reflux.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-23"
+  },
+  {
+   "type": "h3",
+   "page": 578,
+   "text": "11.2.8 Early postoperative complications:",
+   "id": "11.2-24"
+  },
+  {
+   "type": "ul",
+   "page": 578,
+   "items": [
+    {
+     "text": "**Anastomotic stricture or stenosis**: can occur in up to 50% of the cases. Treatment is dilatation.",
+     "style": "disc"
+    },
+    {
+     "text": "**Esophageal anastomotic leak:** can occur in 10-15% of the cases. Early leak in the first 72 hours presents as tension pneumothorax, if suspected an immediate esophagogram should be done with water soluble Contrast to exclude complete esophageal breakdown that may need an immediate repair/ esophageal exclusion or gastrostomy.",
+     "style": "disc"
+    },
+    {
+     "text": "**Late lea**k is usually small, presents with saliva in the NG drain and it may close spontaneously with proper drainage and nutrition.",
+     "style": "disc"
+    },
+    {
+     "text": "**Recurrent TEF:** occurs in approximately 3-15% of cases.it follow leak that lead to inflammation and breakage of the suture line. Passage of food and saliva into the trachea lead to respiratory symptoms associated with feeding. Diagnosis is confirmed be radiography of the oesophagus or bronchoscopy. Treatment is thoracotomy and repair of the fistula and use of pleural or pericardial flaps. Other options are endoscopic diathermy obliteration, endoscopic chemo cauterization, laser coagulation or fibrin glue deposition.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-25"
+  },
+  {
+   "type": "h3",
+   "page": 579,
+   "text": "11.2.9 Late complications:",
+   "id": "11.2-26"
+  },
+  {
+   "type": "ul",
+   "page": 579,
+   "items": [
+    {
+     "text": "**Gastroesophageal reflux:** occurs after successful repair of EA. This is linked to shortening of the oesophagus and vaginal nerve deprivation during repair. Stricture development, recurrent pneumonia, failure to thrive, Barret oesophagus and severe oesophagus are indications for fundoplication.",
+     "style": "disc"
+    },
+    {
+     "text": "**Tracheomalacia:** is the weakness of the tracheal rings support resulting in partial respiratory obstruction. Most patients present with respiratory obstruction. The harsh barking cough is the most characteristic initial symptom, later difficulty breathing and cyanosis during feeding. Life threatening attacks of apnea may occur. Diagnosis is with simple lateral thoracic films (narrow slit like appearance). Other investigations include bronchoscopy, and cine CT studies. Mild to moderate symptoms are managed conservatively, since improvement occurs with time severe symptoms need surgical intervention in the form of aortopexy if failed then tracheal reinforcement with autologous cartilage graft is done.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-27"
+  },
+  {
+   "type": "h3",
+   "page": 579,
+   "text": "11.2.10 Prognosis:",
+   "id": "11.2-28"
+  },
+  {
+   "type": "ul",
+   "page": 579,
+   "items": [
+    {
+     "text": "Survival of EA has improved in the past 50 years .Survival rate of 80-95% can be accomplished when children with severe associated malformations are excluded.",
+     "style": "disc"
+    },
+    {
+     "text": "High risk patients are those with very low birth weight (less than 1500 grams), associated cardiac anomalies, chromosomal defects, ventilator dependent and those with long gap atresia.",
+     "style": "disc"
+    },
+    {
+     "text": "One third of the patients have impaired quality of life because of recurrent infections, dyspnea and difficulty in swallowing. These symptoms decrease with age.",
+     "style": "disc"
+    },
+    {
+     "text": "long term follow up is needed (gastric metastasis and esophagitis)",
+     "style": "disc"
+    },
+    {
+     "text": "Growth and development remain within the 50th percentile.",
+     "style": "disc"
+    }
+   ],
+   "id": "11.2-29"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

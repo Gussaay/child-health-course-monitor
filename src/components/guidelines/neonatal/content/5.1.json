@@ -1,0 +1,407 @@
+{
+ "id": "5.1",
+ "title": "5.1 Necrotizing Enterocolitis (NEC)",
+ "pages": [
+  275,
+  279
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 275,
+   "text": "5.1 Necrotizing Enterocolitis (NEC)",
+   "id": "5.1-1"
+  },
+  {
+   "type": "ul",
+   "page": 275,
+   "items": [
+    {
+     "text": "Is the most common GIT problem in preterm neonates.",
+     "style": "disc"
+    },
+    {
+     "text": "Incidence is 0.3 to 2.4/1000 live birth, affecting up to 15% of VLBW infants who started feeding. It is rare in full term infants (0.5/10,000 live birth).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-2"
+  },
+  {
+   "type": "h3",
+   "page": 275,
+   "text": "5.1.1 Risks Factors",
+   "id": "5.1-3"
+  },
+  {
+   "type": "ul",
+   "page": 275,
+   "items": [
+    {
+     "text": "Prematurity is the greatest risk, as, the gut of the newborn, especially preterm, is functionally immature, immune-naive, and permeable due to opened mucosal junctions that takes many weeks to mature and close tightly to prevent passage of pathogens. This is much less in breast fed preterm.",
+     "style": "disc"
+    },
+    {
+     "text": "Enteral feeding especially with formula (unless you are cautious, and follow a feeding regimen).",
+     "style": "disc"
+    },
+    {
+     "text": "Use of h2 blockers.",
+     "style": "disc"
+    },
+    {
+     "text": "PRBCs transfusion, but it is not evidence - based",
+     "style": "disc"
+    },
+    {
+     "text": "Sepsis.",
+     "style": "disc"
+    },
+    {
+     "text": "Perinatal asphyxia",
+     "style": "disc"
+    },
+    {
+     "text": "Significant PDA",
+     "style": "disc"
+    },
+    {
+     "text": "hypotension requiring inotropes",
+     "style": "disc"
+    },
+    {
+     "text": "some maternal factors (PET, chorioamnionitis)",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-4"
+  },
+  {
+   "type": "h3",
+   "page": 275,
+   "text": "5.1.2 Mortality",
+   "id": "5.1-5"
+  },
+  {
+   "type": "p",
+   "page": 275,
+   "text": "The mortality rate is 9 to 28% and inversely related to gestational age and BWT.",
+   "id": "5.1-6"
+  },
+  {
+   "type": "h3",
+   "page": 275,
+   "text": "5.1.3 Pathogenesis",
+   "id": "5.1-7"
+  },
+  {
+   "type": "ul",
+   "page": 275,
+   "items": [
+    {
+     "text": "Is multifactorial, due to Interaction between prematurity, intestinal injury from hypoxia/ ischemia, enteral feeding with formula, bacterial translocation (with release of endotoxin and cytokines), and inflammatory mediators (platelets activating factors (PAF), lipopolysaccharide (LPS), TNF-a, interleukins and nitric oxide).",
+     "style": "disc"
+    },
+    {
+     "text": "These factors, lead to intestinal stasis and bacterial overgrowth which is, along with poor host defense, lead to inflammatory cascade of NEC, a cause to withhold oral intake, thence intestinal atrophy with mucosal thinning and villous atrophy, that help bacterial translocation and, a vicious circle. This is less in breastfed infants, probably due to presence of prokinetic agents in human milk.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-8"
+  },
+  {
+   "type": "h3",
+   "page": 276,
+   "text": "5.1.4 Diagnosis",
+   "id": "5.1-9"
+  },
+  {
+   "type": "h4",
+   "page": 276,
+   "text": "Clinical signs",
+   "id": "5.1-10"
+  },
+  {
+   "type": "ul",
+   "page": 276,
+   "items": [
+    {
+     "text": "**Systemi**c (RD, apnea, bradycardia, lethargy, temperature instability, shock, bleeding).So, you have to be watchful for the at risk infants.",
+     "style": "disc"
+    },
+    {
+     "text": "**Abdominal** (intestinal) signs (like distension, tenderness, feeding intolerance, vomiting of bile and/or blood, ileus, bloody stools, abdominal wall erythema and induration, abdominal mass, or ascites). The course may be fulminant or slow and paroxysmal.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-11"
+  },
+  {
+   "type": "h4",
+   "page": 276,
+   "text": "Laboratory",
+   "id": "5.1-12"
+  },
+  {
+   "type": "ul",
+   "page": 276,
+   "items": [
+    {
+     "text": "**Abdominal X- ray** (AP and left lateral decubitus views) will show intestinal wall edema, free gas, portal or hepatic gas, and the pneumatosis intestinalis (pathognomonic),",
+     "style": "disc"
+    },
+    {
+     "text": "Blood tests:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Thrombocytopenia + metabolic acidosis + refractory Hyponatraemia, A triad supports the diagnosis.",
+       "style": "circle"
+      },
+      {
+       "text": "Serial CRP for diagnosis and assessment of response,",
+       "style": "circle"
+      },
+      {
+       "text": "Blood c/s,",
+       "style": "circle"
+      },
+      {
+       "text": "Stool analysis for occult blood is not recommended as routine.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "5.1-13"
+  },
+  {
+   "type": "h4",
+   "page": 276,
+   "text": "Clinical staging (Bell staging) criteria",
+   "id": "5.1-14"
+  },
+  {
+   "type": "ul",
+   "page": 276,
+   "items": [
+    {
+     "text": "Stage 1 (suspect): clinical signs with –ve radiology (normal abdominal X ray).",
+     "style": "disc"
+    },
+    {
+     "text": "Stage 11 (definite): clinical signs plus +ve radiology (pneumatosis intestinalis, portal venous gas):",
+     "style": "disc",
+     "items": [
+      {
+       "text": "11 a: mildly ill",
+       "style": "circle"
+      },
+      {
+       "text": "11 b: moderately ill",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Stage 111 (advanced): stage 11 plus critically sick (impending (111 a) or proven (111",
+     "style": "disc",
+     "items": [
+      {
+       "text": "intestinal perforation).",
+       "style": "num",
+       "num": "b)"
+      }
+     ]
+    }
+   ],
+   "id": "5.1-15"
+  },
+  {
+   "type": "h3",
+   "page": 276,
+   "text": "5.1.5 Prevention of NEC",
+   "id": "5.1-16"
+  },
+  {
+   "type": "ul",
+   "page": 276,
+   "items": [
+    {
+     "text": "Prevent premature birth, or give prenatal dexamethasone, it causes intestinal maturation as well.",
+     "style": "disc"
+    },
+    {
+     "text": "Exclusive breast milk feeding.",
+     "style": "disc"
+    },
+    {
+     "text": "Strict adherence to a feeding protocol).",
+     "style": "disc"
+    },
+    {
+     "text": "Use of oral probiotics found to decrease or even prevent NEC if started with initiation of feeds (author’s own experience)",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-17"
+  },
+  {
+   "type": "h3",
+   "page": 277,
+   "text": "5.1.6 Management of NEC",
+   "id": "5.1-18"
+  },
+  {
+   "type": "ul",
+   "page": 277,
+   "items": [
+    {
+     "text": "Treatment begins with standard resuscitation based on the patient's vital signs. Airway, breathing and circulation must be supported in sick infant. Fluid resuscitation if the infant is hypotensive. Endotracheal intubation and mechanical ventilation may be needed.",
+     "style": "disc"
+    },
+    {
+     "text": "The first intervention when NEC is suspected is to stop all enteral feedings and keep the patient NPO. A nasogastric tube should be placed to decompress the dilated bowels. The suggested antibiotic regimen includes ampicillin, gentamicin, and either clindamycin or metronidazole, total parenteral nutrition must be provided. If this conservative therapy is effective, infants may resume enteral feedings once signs of infection have resolved. This may take several days to a week in some cases. The presence of normal bowel movements indicates the return of bowel function.",
+     "style": "disc"
+    },
+    {
+     "text": "In infants who have worsening condition or bowel perforation or who do not respond to medical therapy, surgical intervention is indicated. Laparotomy is the standard approach, with conservative surgery as possible, to preserve as much intestine as possible. Particular effort is made to preserve the ileocecal valve. A diverting ostomy may be placed. Following recovery, the stoma may be reversed. Primary anastomosis is generally contraindicated due to the risk of ischemia at the anastomosis site.",
+     "style": "disc"
+    },
+    {
+     "text": "Laparotomy may be contraindicated in patients who are extremely small and ill, as they may not be stable enough to tolerate the surgery. In these patients, if perforation and free air occur, insertion of a peritoneal drain may be considered. This can be performed under local anesthesia in the nursery.",
+     "style": "disc"
+    },
+    {
+     "text": "Future treatments are currently being studied, including agents which block the production of nitrous oxide, and even low-dose carbon monoxide.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-19"
+  },
+  {
+   "type": "h4",
+   "page": 278,
+   "text": "Management of NEC",
+   "id": "5.1-20"
+  },
+  {
+   "type": "table",
+   "page": 278,
+   "header": [
+    [
+     "**Bell stage**"
+    ],
+    [
+     "**Diagnosis**"
+    ],
+    [
+     "**Management**"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "**Stage 1(suspect)**"
+     ],
+     [
+      "Clinical S/S plus -ve radiology"
+     ],
+     [
+      "NPO + IV fluid",
+      "NGT drainage",
+      "Amp + Genta",
+      "Inv: CBC, Blood C/S, stool occult blood, abd",
+      "X-ray 6 -8 hrly"
+     ]
+    ],
+    [
+     [
+      "**Stage 11(definite)**"
+     ],
+     [
+      "Clinical S/S,",
+      "plus pneumatosis Intestinalis."
+     ],
+     [
+      "NPO, NGT drainage Parenteral nut. Amp + Genta + clindamycin or metronidazol",
+      "Inv: CBC, Blood C/S, electrolytes, stool",
+      "occult blood, Surgical cons."
+     ]
+    ],
+    [
+     [
+      "**Stage111 (advance)**"
+     ],
+     [
+      "Clinical S/S, critically ill with pneumatosis intestinalis or pneumo-peritoneum."
+     ],
+     [
+      "NPO, NGT drainage Parenteral nut. Amp + Genta + clindamycin",
+      "Inv: CBC, Blood C/S, electrolytes, stool",
+      "Occult blood, Surgical intervention (resection and enterostomy or anastomosis."
+     ]
+    ]
+   ],
+   "id": "5.1-21"
+  },
+  {
+   "type": "h3",
+   "page": 278,
+   "text": "5.1.7 Prognosis",
+   "id": "5.1-22"
+  },
+  {
+   "type": "ul",
+   "page": 278,
+   "items": [
+    {
+     "text": "If uncomplicated, prognosis is same like that of LBW, preterm infants.",
+     "style": "disc"
+    },
+    {
+     "text": "Stage 11 b and 111 have high mortality (50%), and neurodevelopmental abnormalities.",
+     "style": "disc"
+    },
+    {
+     "text": "Those needed surgery, have even higher death rate, due to 2ry infection, TPN related complication, and significant developmental delay.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-23"
+  },
+  {
+   "type": "h4",
+   "page": 279,
+   "text": "Reference:",
+   "id": "5.1-24"
+  },
+  {
+   "type": "ul",
+   "page": 279,
+   "items": [
+    {
+     "text": "Suhair A. Othman. A Practical Guide to Neonatal Care, 3rd edition, page 38.",
+     "style": "disc"
+    },
+    {
+     "text": "Fagenholz PJ, de Moya MA. Acute inflammatory surgical disease. Surg Clin North Am. 2014 Feb;94(1):1-30.",
+     "style": "disc"
+    },
+    {
+     "text": "Geng Q, Wang Y, Li L, Guo C. Early postoperative outcomes of surgery for intestinal perforation in NEC based on intestinal location of disease. Medicine (Baltimore). 2018 Sep;97(39):e12234.",
+     "style": "disc"
+    },
+    {
+     "text": "Jacob G. Ginglen; Nikolai Butki. Necrotizing Enterocolitis. August 8, 2023. NCBI.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.1-25"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

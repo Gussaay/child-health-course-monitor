@@ -1,0 +1,1270 @@
+{
+ "id": "6.9",
+ "title": "6.9 Neonatal Thrombosis",
+ "pages": [
+  375,
+  388
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 375,
+   "text": "6.9 Neonatal Thrombosis",
+   "id": "6.9-1"
+  },
+  {
+   "type": "h4",
+   "page": 375,
+   "text": "Key Points",
+   "id": "6.9-2"
+  },
+  {
+   "type": "ul",
+   "page": 375,
+   "items": [
+    {
+     "text": "The overall thrombosis incidence is 15-16 per 1000 **NICU** admissions in a setting of a tertiary unit. Venous thrombosis is more common than arterial with a ratio of 3:1.",
+     "style": "disc"
+    },
+    {
+     "text": "The risk factors for the development of Venous Thrombosis include central venous catheterization (**CVC**), sepsis, and major surgery, congenital Heart Disease, congenital Nephrotic Syndrome, Polycythaemia, Thrombocytopenia, Perinatal Asphyxia and Thrombophilia.",
+     "style": "disc"
+    },
+    {
+     "text": "The risk for venous thrombosis is increased further in babies with femoral central venous catheter and prolonged duration of umbilical venous catheter ≥ 14 days.",
+     "style": "disc"
+    },
+    {
+     "text": "The main complications of clinical concern in venous thrombosis are Cerebral Sino Venous thrombosis (CSVT), Renal Vein Thrombosis (RVT) and Portal Vein Thrombosis (PVT). RVT is the most common location for non-CVC-associated thrombosis.",
+     "style": "disc"
+    },
+    {
+     "text": "The risk factors for Arterial Thrombosis include UAC, PAC, Sepsis, Perinatal Asphyxia, Thrombocytopenia and Thrombophilia.",
+     "style": "disc"
+    },
+    {
+     "text": "The risk for arterial thrombosis is increased further in babies with prolonged duration of UAC ≥ 10 days.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-3"
+  },
+  {
+   "type": "h3",
+   "page": 375,
+   "text": "6.9.1 Risk Factors:",
+   "id": "6.9-4"
+  },
+  {
+   "type": "table",
+   "page": 375,
+   "header": [
+    [
+     "Maternal Diabetes Pre‐eclampsia or Maternal Hypertension Multiple births Maternal Chorioamnionitis Complicated delivery (vacuums, forceps) Polycythaemia and Thrombocytopenia"
+    ],
+    [
+     "Meningitis, Sepsis and Dehydration",
+     "Congenital Heart Disease",
+     "ECMO",
+     "Prematurity",
+     "Perinatal Asphyxia",
+     "Abdominal or gastrointestinal surgery"
+    ]
+   ],
+   "rows": [],
+   "id": "6.9-5"
+  },
+  {
+   "type": "h3",
+   "page": 376,
+   "text": "6.9.2 Venous Thrombosis: Renal Vein Thrombosis (RVT):",
+   "id": "6.9-6"
+  },
+  {
+   "type": "ul",
+   "page": 376,
+   "items": [
+    {
+     "text": "**RVT** occurs with or without prior placement of **UVC** or other **CVC.**",
+     "style": "disc"
+    },
+    {
+     "text": "Almost 80% of cases of **RVT** present within the first postnatal month.",
+     "style": "disc"
+    },
+    {
+     "text": "Specific risk factors include Sepsis, Perinatal Asphyxia, Dehydration, and Maternal Diabetes.",
+     "style": "disc"
+    },
+    {
+     "text": "Over 70% of cases of **RVT** are unilateral, of which two-thirds are left-sided.",
+     "style": "disc"
+    },
+    {
+     "text": "Renal atrophy on the affected side occurs in about 75% of cases. Presentations:",
+     "style": "disc"
+    },
+    {
+     "text": "The vast majority of babies are asymptomatic at the time of diagnosis. They are discovered during scans done due to multiple risk factors.",
+     "style": "disc"
+    },
+    {
+     "text": "The classic triad is haematuria, flank mass (Unilateral or bilateral enlargement of kidneys), and thrombocytopenia. The triad is present in minority of babies.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-7"
+  },
+  {
+   "type": "h4",
+   "page": 376,
+   "text": "Diagnostic Work Up:",
+   "id": "6.9-8"
+  },
+  {
+   "type": "ul",
+   "page": 376,
+   "items": [
+    {
+     "text": "The definitive diagnosis require Doppler studies of the renal veins.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-9"
+  },
+  {
+   "type": "h4",
+   "page": 376,
+   "text": "Management of RVT:",
+   "id": "6.9-10"
+  },
+  {
+   "type": "h4",
+   "page": 376,
+   "text": "Unilateral RVT:",
+   "id": "6.9-11"
+  },
+  {
+   "type": "ul",
+   "page": 376,
+   "items": [
+    {
+     "text": "Ensure adequate Hydration. Check the blood pressure daily while in patient.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove any coexisting **CVC** including **UVC** unless they are lifesaving.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange follow up Doppler studies for both renal veins and check **IVC** extension.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange renal function tests every 2 weeks, and **DMSA** scan age 3 months.",
+     "style": "disc"
+    },
+    {
+     "text": "Do not start anticoagulation in isolated unilateral **RVT**. Start anticoagulants for unilateral **RVT** with **IVC** extension. See anticoagulation (**Table 1 and 2**) at the end of this section.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-12"
+  },
+  {
+   "type": "h4",
+   "page": 376,
+   "text": "Bilateral RVT:",
+   "id": "6.9-13"
+  },
+  {
+   "type": "ul",
+   "page": 376,
+   "items": [
+    {
+     "text": "Ensure adequate Hydration. Check the **BP** twice daily.",
+     "style": "disc"
+    },
+    {
+     "text": "Remove any coexisting **CVC** including **UVC** unless they are lifesaving.",
+     "style": "disc"
+    },
+    {
+     "text": "Start anticoagulation after discussion with Paediatric Nephrology. See Anticoagulation (**Table 1** and **2**) at the end of this section.",
+     "style": "disc"
+    },
+    {
+     "text": "Fibrinolytic therapy is highly recommended to reduce the risk of Chronic Renal Failure.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange twice per week Doppler studies for both renal veins and **IVC**.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange renal function weekly until discharge and **DMSA** scan age 3 months.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-14"
+  },
+  {
+   "type": "h3",
+   "page": 377,
+   "text": "6.9.3 Venous Thrombosis: Portal Vein Thrombosis (P.V.T):",
+   "id": "6.9-15"
+  },
+  {
+   "type": "ul",
+   "page": 377,
+   "items": [
+    {
+     "text": "The most common risk factor for **PVT** is umbilical venous catheterization **(UVC**).",
+     "style": "disc"
+    },
+    {
+     "text": "The majority of cases are limited to the left portal vein. However, **PVT** is reported in the right or main portal vein as well as extension to **IVC.**",
+     "style": "disc"
+    },
+    {
+     "text": "Portal Hypertension and oesophageal varices occur in 4-5% of all cases of **PVT**.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-16"
+  },
+  {
+   "type": "h4",
+   "page": 377,
+   "text": "Presentations:",
+   "id": "6.9-17"
+  },
+  {
+   "type": "ul",
+   "page": 377,
+   "items": [
+    {
+     "text": "The majority of babies are completely asymptomatic.",
+     "style": "disc"
+    },
+    {
+     "text": "Some babies are identified following the onset of steep rise in liver enzymes, hepatomegaly and conjugated hyperbilirubinemia.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-18"
+  },
+  {
+   "type": "h4",
+   "page": 377,
+   "text": "Diagnosis:",
+   "id": "6.9-19"
+  },
+  {
+   "type": "ul",
+   "page": 377,
+   "items": [
+    {
+     "text": "The definitive diagnosis requires Doppler studies of the portal veins.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-20"
+  },
+  {
+   "type": "h4",
+   "page": 377,
+   "text": "Management of Portal Vein Thrombosis:",
+   "id": "6.9-21"
+  },
+  {
+   "type": "ul",
+   "page": 377,
+   "items": [
+    {
+     "text": "Limit the duration of **UVC** to the shortest possible time. Do not exceed 2 weeks unless no other options are available.",
+     "style": "disc"
+    },
+    {
+     "text": "Screen babies who requires **UVC** for >14 days by Liver Doppler **USS.**",
+     "style": "disc"
+    },
+    {
+     "text": "Remove **UVC** if the USS shows **PVT,** unless lifesaving.",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure adequate Hydration. Check LFT and clotting profile.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat the Doppler **USS** after 2-3 days. Start anticoagulation if there is definitive progression of the **PVT** to more than one portal vein tributary or extension to **IVC.** See Anticoagulation (**Table 1** and **2**) at the end of this section.",
+     "style": "disc"
+    },
+    {
+     "text": "Continue twice per week Doppler USS until resolution of the thrombosis or no evidence of progression over 2 weeks.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange LFT weekly until all values are normal.",
+     "style": "disc"
+    },
+    {
+     "text": "Arrange Liver Doppler **USS** age 4 weeks post term corrected age. Refer babies with residual thrombus to paediatric Gastroenterology.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-22"
+  },
+  {
+   "type": "h3",
+   "page": 377,
+   "text": "6.9.4 Venous Thrombosis: Cerebral Sino Venous Thrombosis (CSVT):",
+   "id": "6.9-23"
+  },
+  {
+   "type": "ul",
+   "page": 377,
+   "items": [
+    {
+     "text": "**CSVT** is a focal or diffuse disruption of cerebral blood flow secondary to occlusion of cerebral veins and or sinuses.",
+     "style": "disc"
+    },
+    {
+     "text": "The incidence in neonates is 1–12/100,000.",
+     "style": "disc"
+    },
+    {
+     "text": "Specific risk factors include meningitis, sepsis, dehydration, chorioamnionitis, complicated delivery and **IVH** in term babies.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-24"
+  },
+  {
+   "type": "p",
+   "page": 378,
+   "text": "Presentations:",
+   "id": "6.9-25"
+  },
+  {
+   "type": "ul",
+   "page": 378,
+   "items": [
+    {
+     "text": "Over 75% of babies present with fits or recurrent apnoea.",
+     "style": "disc"
+    },
+    {
+     "text": "Some babies present with sudden increase in head circumference, wide sutures, and large fontanels.",
+     "style": "disc"
+    },
+    {
+     "text": "Other modes of presentation include encephalopathy which can mimic hypoxic ischemic encephalopathy, respiratory distress, tone abnormalities, and feeding difficulties.",
+     "style": "disc"
+    },
+    {
+     "text": "The presence of **IVH** in a full-term infant— especially in association with a unilateral thalamic haemorrhage, in cranial **USS** should raise strong suspicion for **CVST**. Other highly associations are **IVH** or haemorrhagic infarction in a term baby involving parasagittal cerebrum or basal ganglia.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-26"
+  },
+  {
+   "type": "p",
+   "page": 378,
+   "text": "Diagnostic Work up:",
+   "id": "6.9-27"
+  },
+  {
+   "type": "ul",
+   "page": 378,
+   "items": [
+    {
+     "text": "The definitive diagnosis require **Venous MRI** scan.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "CBC, CRP, Urea and electrolytes, blood glucose and **vW**F Ag.",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Consider Blood culture, and LP, if suspicion of meningitis or positive blood culture.",
+     "style": "num",
+     "num": "3."
+    },
+    {
+     "text": "Conduct thorough prothrombotic screening (see **Table 3**) in neonates with evidence of systemic hypercoagulable states (e.g., more than one site of thrombosis), neonates with Family history of hypercoagulability (First degree relative had myocardial infraction before 50-year‐old, or deep vein thrombosis or pulmonary embolism).",
+     "style": "num",
+     "num": "4."
+    }
+   ],
+   "id": "6.9-28"
+  },
+  {
+   "type": "h4",
+   "page": 378,
+   "text": "Management:",
+   "id": "6.9-29"
+  },
+  {
+   "type": "p",
+   "page": 378,
+   "text": "General lines:",
+   "id": "6.9-30"
+  },
+  {
+   "type": "ul",
+   "page": 378,
+   "items": [
+    {
+     "text": "Continuous cardiorespiratory monitoring. **EEG** or **CFAM** monitoring.",
+     "style": "disc"
+    },
+    {
+     "text": "Optimise circulation, blood pressure, ventilation and oxygenation.",
+     "style": "disc"
+    },
+    {
+     "text": "Control seizures.",
+     "style": "disc"
+    },
+    {
+     "text": "Correct dehydration. Avoid hypo and hyperthermia.",
+     "style": "disc"
+    },
+    {
+     "text": "Treat sepsis and meningitis.",
+     "style": "disc"
+    },
+    {
+     "text": "Consider anticoagulation after discussion with paediatric haematology consultant. Consider low molecular weight heparin (LMWH) or unfractionated heparin (UH) in severe thrombosis or clot propagation despite supportive treatment, but without intracerebral haemorrhage. See Anticoagulation (**Table 1** and **2**) at the end of this section.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-31"
+  },
+  {
+   "type": "h3",
+   "page": 379,
+   "text": "6.9.5 Arterial Thrombosis:",
+   "id": "6.9-32"
+  },
+  {
+   "type": "ul",
+   "page": 379,
+   "items": [
+    {
+     "text": "Arterial thrombosis is most commonly associated with indwelling arterial catheters (e.g., umbilical arterial catheters, peripheral arterial catheters).",
+     "style": "disc"
+    },
+    {
+     "text": "Catheter-related Arterial Thrombosis is the cause of ≥ 80% of cases of Aortic Thrombosis. This follows UAC insertion.",
+     "style": "disc"
+    },
+    {
+     "text": "Spontaneous Aortic and Arterial Thrombosis is reported in Protein C and S Deficiency, Factor V Leiden Mutation and Antithrombin 3 Deficiency as well as Homocystinuria.",
+     "style": "disc"
+    },
+    {
+     "text": "Arterial thrombosis is independently associated with maternal hypertension, thrombocytopenia, prolonged mechanical ventilation, and small for gestational age. Presentations:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Suspect Arterial Thrombosis in babies presenting with localized discoloration of the skin with decreased perfusion and diminished or absent pulses. The discolouration commonly starts as pale or blue, well circumscribed area, which evolve into to black area with pale surroundings. The lesions may expand rapidly. Occasionally a whole limb may appear pale.",
+       "style": "disc"
+      },
+      {
+       "text": "Aortic Thrombosis may present with diminished femoral pulses and disparity of lower and upper limbs BP. The Arch Thrombosis may present with unequal pulses, hypertension of upper limbs and diminished pulses of lower limbs. Involvement of the buttocks is common.",
+       "style": "disc"
+      },
+      {
+       "text": "Suspect Iatrogenic Aortic Thrombosis in babies with current or previous UAC who present with discolouration of the toes or any area in the lower limbs or buttocks. Ischaemic skin lesions in the upper limbs, neck or head are late manifestations and indicate propagation of the thrombus to the aortic arch or branches, or emboli from an existing thrombus.",
+       "style": "disc"
+      },
+      {
+       "text": "Haematuria may be the presenting symptom in babies with renal artery thrombosis.",
+       "style": "disc"
+      },
+      {
+       "text": "Suspect Catheter Related Arterial Thrombosis in babies with peripheral arterial catheters who display distal discoloration, pallor or decreased perfusion. Arterial spasm is usually transient, and all signs recovers completely within an hour of removal of the PAC, with no further progression. Lesions which persist or expand after PAC removal indicate the presence of a thrombus or an embolus.",
+       "style": "disc"
+      }
+     ]
+    }
+   ],
+   "id": "6.9-33"
+  },
+  {
+   "type": "ul",
+   "page": 380,
+   "items": [
+    {
+     "text": "Suspect Spontaneous Arterial Thrombosis in any baby presenting with localised area of torso, localised or generalised limb pallor or bluish discolouration, especially if there is disparity in perfusion, local temperature or quality of the pulses. Progressive lesions indicate the presence of an obstructive thrombus while regressive lesions support the presence of distal emboli and a non-obstructive thrombus.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-34"
+  },
+  {
+   "type": "p",
+   "page": 380,
+   "text": "Management of Arterial Thrombosis: Prevention of Catheter Related Arterial Thrombosis:",
+   "id": "6.9-35"
+  },
+  {
+   "type": "ul",
+   "page": 380,
+   "items": [
+    {
+     "text": "Insertion of PAC and UAC should be limited to established guidelines and protocols.",
+     "style": "circle"
+    },
+    {
+     "text": "Limit the duration of UAC and PAC to the minimum essential duration.",
+     "style": "circle"
+    },
+    {
+     "text": "Use full aseptic techniques when handling UAC and PAC.",
+     "style": "circle"
+    },
+    {
+     "text": "Remove the arterial catheter if an occlusion is evident by inability to draw blood back or where the invasive BP trace is lost or dampened after exclusion of technical errors.",
+     "style": "circle"
+    }
+   ],
+   "id": "6.9-36"
+  },
+  {
+   "type": "p",
+   "page": 380,
+   "text": "Management of Suspected or Established Arterial Thrombosis: Catheter Related Arterial Thrombosis:",
+   "id": "6.9-37"
+  },
+  {
+   "type": "ul",
+   "page": 380,
+   "items": [
+    {
+     "text": "Remove the arterial catheter immediately. Watch the area of concern very closely. Check and document the colour, local temperature, perfusion and the quality of the pulse. Always compare all the previous parameters to contralateral equivalent area.",
+     "style": "circle"
+    },
+    {
+     "text": "Arrange urgent USS Doppler in cases with further progression.",
+     "style": "circle"
+    },
+    {
+     "text": "Arrange USS Doppler within 24 hours if the lesions regress or disappear completely.",
+     "style": "circle"
+    },
+    {
+     "text": "Spontaneous Arterial Thrombosis:",
+     "style": "circle"
+    },
+    {
+     "text": "Admit to NICU. Start continuous cardiorespiratory monitoring. Monitor BP closely.",
+     "style": "circle"
+    },
+    {
+     "text": "Ask for family history of Thrombophilia.",
+     "style": "circle"
+    },
+    {
+     "text": "Obtain bloods for Thrombophilia screen (See Table 4), PT, APTT, Fibrinogen, D-Dimer, CBC, CRP, Urea, Creatinine, Electrolytes and Blood Culture.",
+     "style": "circle"
+    },
+    {
+     "text": "Arrange emergency USS Doppler and CUSS. Repeat the USS doppler daily to help decision making in cases of progression or regression of the thrombus.",
+     "style": "circle"
+    }
+   ],
+   "id": "6.9-38"
+  },
+  {
+   "type": "ul",
+   "page": 381,
+   "items": [
+    {
+     "text": "Optimise ventilation and circulation. Avoid dehydration.",
+     "style": "circle"
+    },
+    {
+     "text": "Treat Infection, Hypoglycaemia, Seizures, Thrombocytopenia and Polycythemia.",
+     "style": "circle"
+    },
+    {
+     "text": "Further Management in all cases of arterial thrombosis:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Purpura Fulminans: FFP and Anticoagulation with Heparin are the initial treatment.",
+       "style": "circle"
+      },
+      {
+       "text": "Obstructive or large Thrombus: Start anticoagulation with UFH. Anticoagulation Therapy is contraindicated in babies with active or recent Intra cerebral Haemorrhage, Pulmonary or Gastric Haemorrhage. Add Thrombolytic medications if further progression occur after 6 hours of UFH infusion or if organ threating features develop. Refer to Table 1 and Table 2 for anticoagulation and Table 3 for thrombolytic medications.",
+       "style": "circle"
+      },
+      {
+       "text": "Small Non obstructive Thrombus: Consider Anti-coagulation with LMWH for 5-7 days in cases of Catheter Related Arterial Thrombosis and Idiopathic cases. The duration is much longer (3-6 months) in Spontaneous Arterial Thrombosis secondary to Thrombophilia. Some Neonatologists prefer the conservative approach with close monitoring of the signs and frequent Dopplers. Spontaneous dissolution of small Catheter Related Aortic Thrombosis has been reported.",
+       "style": "circle"
+      },
+      {
+       "text": "Life Threatening or Organ Threatening Thrombosis: Start Anticoagulation with intravenous UFH. Add Thrombolytic medication as soon as possible. (See Table 3). Consult with a Vascular Surgeon immediately.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "6.9-39"
+  },
+  {
+   "type": "h4",
+   "page": 382,
+   "text": "Anti-Coagulation with Heparins",
+   "id": "6.9-40"
+  },
+  {
+   "type": "ul",
+   "page": 382,
+   "items": [
+    {
+     "text": "Anticoagulation therapy with Heparin can be either with the unfractionated form (**UFH**) often followed by **LMWH,** or with **LMWH** alone.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the following prior to commencement of Heparin:",
+     "style": "disc"
+    },
+    {
+     "text": "Baseline **CBC,** clotting screen, and renal function.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Cranial **USS** and Doppler **USS** of the affected vessels or venous sinuses Regime of unfractionated Heparin (UFH) followed by LMWH",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "Give **UFH** for 3-5 days (maximum 10 days) followed by **LMWH**.",
+     "style": "disc"
+    },
+    {
+     "text": "**UFH** Loading Dose:",
+     "style": "disc"
+    },
+    {
+     "text": "Babies ≥35 weeks: 75 units per kg per dose, **IV**, over 10 minutes.",
+     "style": "num",
+     "num": "1."
+    },
+    {
+     "text": "Babies < 35 weeks: 50 units per kg per dose, **IV**, over 10 minutes. This should be immediately followed by:",
+     "style": "num",
+     "num": "2."
+    },
+    {
+     "text": "**UFH** Continuous Maintenance Infusion Dose:",
+     "style": "disc"
+    },
+    {
+     "text": "The starting dose is 25 units per kg per hour for all gestations for 3-5 days.",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust the infusion dose as per the **APTT** values (see Therapeutic Monitoring). LMWH",
+     "style": "disc"
+    },
+    {
+     "text": "Start **LMWH** after 3-5 days of **UFH**.",
+     "style": "disc"
+    },
+    {
+     "text": "The starting dose of Clexane is 1.5 mg per kg per dose, subcutaneously, 12 hourly.",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust the dose as per the **anti-Xa** values (see later under Therapeutic Monitoring). The recommended **anti-Xa** level is 0.5-1.0 U per ml.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-41"
+  },
+  {
+   "type": "h4",
+   "page": 382,
+   "text": "Regime of LMWH:",
+   "id": "6.9-42"
+  },
+  {
+   "type": "ul",
+   "page": 382,
+   "items": [
+    {
+     "text": "Start Clexane 1.5 mg per kg per dose, subcutaneously, 12 hourly.",
+     "style": "disc"
+    },
+    {
+     "text": "Adjust the dose as per the **anti-Xa** values (See Therapeutic Monitoring). The recommended anti-Xa level is 0.5-1.0 U per ml.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-43"
+  },
+  {
+   "type": "h3",
+   "page": 383,
+   "text": "6.9.6 Therapeutic Monitoring of Anticoagulants",
+   "id": "6.9-44"
+  },
+  {
+   "type": "h3",
+   "page": 383,
+   "text": "Unfractionated Heparin (UFH):",
+   "id": "6.9-45"
+  },
+  {
+   "type": "ul",
+   "page": 383,
+   "items": [
+    {
+     "text": "**UFH** is monitored through **APTT.** The Target **APTT** is 60 - 100 seconds.",
+     "style": "disc"
+    },
+    {
+     "text": "Check the first **APTT** four hours after the commencement of continuous Infusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Subsequent **APTTs** and actions are detailed in the Table below:",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-46"
+  },
+  {
+   "type": "table",
+   "page": 383,
+   "header": [
+    [
+     "APTT (Seconds)"
+    ],
+    [
+     "Heparin Bolus"
+    ],
+    [
+     "Stop Heparin Infusion"
+    ],
+    [
+     "ACTION ON HEPARIN INFUSION RATE"
+    ],
+    [
+     "Next APTT"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "< 50"
+     ],
+     [
+      "**Yes**. 50 Units over 10 minutes"
+     ],
+     [
+      "No"
+     ],
+     [
+      "Increase by 20%"
+     ],
+     [
+      "After 6 hours"
+     ]
+    ],
+    [
+     [
+      "50 -59"
+     ],
+     [
+      "**Yes**. 25 Units over 10 minutes."
+     ],
+     [
+      "No"
+     ],
+     [
+      "Increase by 10%"
+     ],
+     [
+      "After 6 hours"
+     ]
+    ],
+    [
+     [
+      "60 -100"
+     ],
+     [
+      "No"
+     ],
+     [
+      "No"
+     ],
+     [
+      "No Change"
+     ],
+     [
+      "24 hourly"
+     ]
+    ],
+    [
+     [
+      "101-110"
+     ],
+     [
+      "No"
+     ],
+     [
+      "No"
+     ],
+     [
+      "Decrease by 10%"
+     ],
+     [
+      "After 6 hours"
+     ]
+    ],
+    [
+     [
+      "111-120"
+     ],
+     [
+      "No"
+     ],
+     [
+      "No"
+     ],
+     [
+      "Decrease by 20%"
+     ],
+     [
+      "After 4 hours"
+     ]
+    ],
+    [
+     [
+      ">120"
+     ],
+     [
+      "No"
+     ],
+     [
+      "**Yes** (30 Minutes)"
+     ],
+     [
+      "Decrease by 25%"
+     ],
+     [
+      "After 4 hours"
+     ]
+    ]
+   ],
+   "id": "6.9-47"
+  },
+  {
+   "type": "p",
+   "page": 383,
+   "text": "LMWH:",
+   "id": "6.9-48"
+  },
+  {
+   "type": "ul",
+   "page": 383,
+   "items": [
+    {
+     "text": "PT and aPTT are not adequate for monitoring therapeutic effects. LMWH Assay (also known as Anti-Xa) monitoring is required for adjusting the dose during treatment.",
+     "style": "disc"
+    },
+    {
+     "text": "\\*Target LMWH assay (Anti-Xa) for treatment = 0.5 – 1 units per ml.",
+     "style": "disc"
+    },
+    {
+     "text": "The first Anti-Xa assay should be drawn in the morning, 4 hours after the 3rd or 4th dose.",
+     "style": "disc"
+    },
+    {
+     "text": "If therapy is interrupted (≥ 2 doses held) and restarted, obtain a new LMWH assay 4 hours after the 2nd or 3rd dose.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-49"
+  },
+  {
+   "type": "h3",
+   "page": 384,
+   "text": "Dose Adjustments for Enoxaparin Treatment Dose",
+   "id": "6.9-50"
+  },
+  {
+   "type": "table",
+   "page": 384,
+   "header": [
+    [
+     "Anti-factor Xa (unit per ml)"
+    ],
+    [
+     "Next Dose Adjustment"
+    ],
+    [
+     "Next anti- Xa Measurement"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "<0.35"
+     ],
+     [
+      "↑25%"
+     ],
+     [
+      "4 hours following adjustment"
+     ]
+    ],
+    [
+     [
+      "0.35 - 0.49"
+     ],
+     [
+      "↑ 10%"
+     ],
+     [
+      "4 hours following adjustment"
+     ]
+    ],
+    [
+     [
+      "0.5 - 1"
+     ],
+     [
+      "No change"
+     ],
+     [
+      "Once weekly"
+     ]
+    ],
+    [
+     [
+      "1.1-1.5"
+     ],
+     [
+      "↓ 20%"
+     ],
+     [
+      "4 hours following adjustment"
+     ]
+    ],
+    [
+     [
+      "1.6 to 2"
+     ],
+     [
+      "↓ 30%"
+     ],
+     [
+      "4 hours following adjustment"
+     ]
+    ],
+    [
+     [
+      ">2"
+     ],
+     [
+      "Hold dose and restart when level < 0.5 units per ml. Restart with 60 % of the last dose."
+     ],
+     [
+      "Every 12 hours until level",
+      "< 0.5 units per ml."
+     ]
+    ]
+   ],
+   "id": "6.9-51"
+  },
+  {
+   "type": "h3",
+   "page": 385,
+   "text": "(Table 3) Thrombolysis",
+   "id": "6.9-52"
+  },
+  {
+   "type": "ul",
+   "page": 385,
+   "items": [
+    {
+     "text": "Consider Thrombolysis in babies with extensive or progressive Thrombosis. It should be commenced if there is clinical or USS evidence of progression, after 2-4 hours of UFH infusion.",
+     "style": "disc"
+    },
+    {
+     "text": "Start Continuous infusion of rt-PA (Alteplase) at a dose of 0.1–0.5 mg/kg per hour. This is in addition to the UFH infusion. Continue Alteplase until Thrombus resolution is documented by Doppler.",
+     "style": "disc"
+    },
+    {
+     "text": "Contraindications to Alteplase",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Prior Surgery or major IVH, ICH or Pulmonary haemorrhage within the last 7 days.",
+       "style": "circle"
+      },
+      {
+       "text": "Neurosurgery within the last 21 days.",
+       "style": "circle"
+      },
+      {
+       "text": "Therapeutic Hypothermia within 7 days.",
+       "style": "circle"
+      },
+      {
+       "text": "Convulsions within 48h.",
+       "style": "circle"
+      },
+      {
+       "text": "Extreme Prematurity.",
+       "style": "circle"
+      }
+     ]
+    }
+   ],
+   "id": "6.9-53"
+  },
+  {
+   "type": "h4",
+   "page": 385,
+   "text": "Alteplase Infusion:",
+   "id": "6.9-54"
+  },
+  {
+   "type": "ul",
+   "page": 385,
+   "items": [
+    {
+     "text": "Run ALTEPLASE initially for 3 hours at a rate of 0.1 mg per kg per hour.",
+     "style": "disc"
+    },
+    {
+     "text": "Perform Doppler USS at 3 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Increase the infusion rate to 0.3 mg per kg per hour for a further 3 hours if the clot does not completely resolve and to 0.2 mg per kg per hour if there is near complete resolution.",
+     "style": "disc"
+    },
+    {
+     "text": "Repeat Doppler USS after a further 3 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Stop the infusion if there is complete resolution of the clot.",
+     "style": "disc"
+    },
+    {
+     "text": "Continue to increase in steps of 0.1 mg per kg per hour if the clot does not resolve.",
+     "style": "disc"
+    },
+    {
+     "text": "Take advice from the vascular surgeons if the clot does not resolve despite 0.5 mg per kg per hour infusion for 3-6 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Alteplase is the agent of choice. If using Alteplase, continue UFH after resolution of the Thrombus.",
+     "style": "disc"
+    },
+    {
+     "text": "Maintain Fibrinogen >1 gram per dl during Alteplase infusion. Check after 2 hours then 4 hourly.",
+     "style": "disc"
+    },
+    {
+     "text": "The therapeutic action of t-PA may be improved by the administration of FFP.",
+     "style": "disc"
+    },
+    {
+     "text": "Side Effects: include bleeding from puncture sites and wounds, Intracranial bleeding, Haemoptysis, Haemothorax and GIT bleeding, Seizures and Agitation.",
+     "style": "disc"
+    },
+    {
+     "text": "Reversal: Treat haemorrhage (GIT, Brain, Pulmonary) by stopping infusion and administering FFP and Platelets",
+     "style": "disc"
+    },
+    {
+     "text": "NB: For Aortic Thrombosis: Infuse Alteplase through the **UAC** if patent.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-55"
+  },
+  {
+   "type": "p",
+   "page": 386,
+   "text": "(Table 4) Tests for Hypercoagulability State",
+   "id": "6.9-56"
+  },
+  {
+   "type": "table",
+   "page": 386,
+   "header": [
+    [
+     "Antiphospholipid antibodies Lupus anticoagulant Anti‐β2 glycoprotein 1 antibodies, **IgG** and **IgM** Anti‐cardiolipin antibodies, **IgG**, **IgA** and **IgM** Protein C functional assay Protein S Plasminogen Factor V Leiden gene mutation"
+    ],
+    [
+     "Prothrombin gene mutation MTHFR mutation",
+     "Serum Homocysteine level Serum lipoprotein (a) Fibrinogen",
+     "Plasminogen",
+     "Factor VIIIC\\*"
+    ]
+   ],
+   "rows": [],
+   "id": "6.9-57"
+  },
+  {
+   "type": "h3",
+   "page": 386,
+   "text": "6.9.7 Practical Points:",
+   "id": "6.9-58"
+  },
+  {
+   "type": "ul",
+   "page": 386,
+   "items": [
+    {
+     "text": "If any other LMWH, other than Clexane is used, discuss with a Paediatric haematologist.",
+     "style": "disc"
+    },
+    {
+     "text": "RVT may require 6 weeks - 3 months of Heparin/ Low Molecular Weight Heparin course.",
+     "style": "disc"
+    },
+    {
+     "text": "Protamine Sulfate should be within reach when UFH is used.",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-59"
+  },
+  {
+   "type": "h4",
+   "page": 386,
+   "text": "Management of UFH Overdose and or Toxicity:",
+   "id": "6.9-60"
+  },
+  {
+   "type": "ul",
+   "page": 386,
+   "items": [
+    {
+     "text": "Stop Heparin",
+     "style": "dash"
+    },
+    {
+     "text": "Administer Protamine Sulphate (1 mg per each 100 units of Heparin received in the previous 4 hours), IV over 10 minutes.",
+     "style": "dash"
+    },
+    {
+     "text": "Do not exceed Protamine Sulphate rate of 5mg per minute.",
+     "style": "dash"
+    },
+    {
+     "text": "The maximum P. Sulphate dose is 50 mg.",
+     "style": "dash"
+    }
+   ],
+   "id": "6.9-61"
+  },
+  {
+   "type": "p",
+   "page": 386,
+   "text": "Administration of LMWH:",
+   "id": "6.9-62"
+  },
+  {
+   "type": "ul",
+   "page": 386,
+   "items": [
+    {
+     "text": "Administer Enoxaparin by deep S/C injection. Do not administer IM.",
+     "style": "dash"
+    },
+    {
+     "text": "Decrease the dose by 25% for CrCl < 30 ml per minute.",
+     "style": "dash"
+    },
+    {
+     "text": "Watch for major bleeding which may occur even with therapeutic anti-factor Xa levels.",
+     "style": "dash"
+    },
+    {
+     "text": "Epidural haematoma may occur following lumbar puncture.",
+     "style": "dash"
+    },
+    {
+     "text": "Discontinue Enoxaparin if severe Thrombocytopenia develops.",
+     "style": "dash"
+    }
+   ],
+   "id": "6.9-63"
+  },
+  {
+   "type": "p",
+   "page": 386,
+   "text": "Treatment of Heparin Induced Bleeding:",
+   "id": "6.9-64"
+  },
+  {
+   "type": "ul",
+   "page": 387,
+   "items": [
+    {
+     "text": "Administer Protamine 1 mg, IV, for every 1 mg of Enoxaparin administered in the previous 8 hours.",
+     "style": "dash"
+    },
+    {
+     "text": "If more than 8 hours has elapsed since the last dose of Enoxaparin was administered, or if APTT remains prolonged, administer protamine infusion 0.5 mg per 1 mg of Enoxaparin.",
+     "style": "dash"
+    },
+    {
+     "text": "Protamine administration may not be necessary if more than 12 hours has elapsed since Enoxaparin administration.",
+     "style": "dash"
+    }
+   ],
+   "id": "6.9-65"
+  },
+  {
+   "type": "h4",
+   "page": 388,
+   "text": "References:",
+   "id": "6.9-66"
+  },
+  {
+   "type": "ul",
+   "page": 388,
+   "items": [
+    {
+     "text": "Bhat, R., Kwon, S., Zaniletti, I., Murthy, K., & Liem, R. I. (2022). Risk factors associated with venous and arterial neonatal thrombosis in the intensive care unit: a multicentre case-control study. The Lancet Haematology, 9(3), e200-e207.",
+     "style": "disc"
+    },
+    {
+     "text": "Viсtoria Bitsadze, et al. (2024) Pediatric antiphospholipid syndrome: is it the same as an adult? The Journal of Maternal-Fetal & Neonatal Medicine 37:1.",
+     "style": "disc"
+    },
+    {
+     "text": "Khizroeva, J.; Makatsariya, A.; et al. The Hemostatic System in Newborns and the Risk of Neonatal Thrombosis. Int. J. Mol. Sci. 2023, 24, 13864. https://doi.org/10.3390/ijms241813864",
+     "style": "disc"
+    }
+   ],
+   "id": "6.9-67"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

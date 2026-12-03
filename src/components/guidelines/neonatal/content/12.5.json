@@ -1,0 +1,279 @@
+{
+ "id": "12.5",
+ "title": "12.5 Criteria for discharge from NICU and Post discharge issues",
+ "pages": [
+  673,
+  675
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 673,
+   "text": "12.5 Criteria for discharge from NICU and Post discharge issues",
+   "id": "12.5-1"
+  },
+  {
+   "type": "h3",
+   "page": 673,
+   "text": "12.5.1 Criteria for discharge home",
+   "id": "12.5-2"
+  },
+  {
+   "type": "ul",
+   "page": 673,
+   "items": [
+    {
+     "text": "Weight ≥ 1.600 gm.",
+     "style": "disc"
+    },
+    {
+     "text": "Gestational age ≥ 34 weeks.",
+     "style": "disc"
+    },
+    {
+     "text": "Normoglycemic in the last 24 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Normal vital signs during the last 24 hours.",
+     "style": "disc"
+    },
+    {
+     "text": "Tolerating full oral feeds.",
+     "style": "disc"
+    },
+    {
+     "text": "Passing meconium and stool.",
+     "style": "disc"
+    },
+    {
+     "text": "Passing pulse oximetry screen",
+     "style": "disc"
+    },
+    {
+     "text": "Having medical report and follow up plan if needed",
+     "style": "disc"
+    }
+   ],
+   "id": "12.5-3"
+  },
+  {
+   "type": "h3",
+   "page": 673,
+   "text": "12.5.2 Discharge from the Neonatal unit",
+   "id": "12.5-4"
+  },
+  {
+   "type": "ul",
+   "page": 673,
+   "items": [
+    {
+     "text": "Only consultant or specialist may discharge",
+     "style": "disc"
+    },
+    {
+     "text": "Medical and nursing staff to agree to discharge date with parents or persons with parental responsibility",
+     "style": "disc"
+    },
+    {
+     "text": "Nursing team perform majority of discharge requirements",
+     "style": "disc"
+    }
+   ],
+   "id": "12.5-5"
+  },
+  {
+   "type": "h3",
+   "page": 673,
+   "text": "12.5.3 Discharge checklist:",
+   "id": "12.5-6"
+  },
+  {
+   "type": "p",
+   "page": 673,
+   "text": "Where appropriate, the following must be achieved before discharge",
+   "id": "12.5-7"
+  },
+  {
+   "type": "ul",
+   "page": 673,
+   "items": [
+    {
+     "text": "Parental competencies:",
+     "style": "disc"
+    },
+    {
+     "text": "Administration of medication when required",
+     "style": "disc"
+    },
+    {
+     "text": "Baby care (nappy change, bathing)",
+     "style": "disc"
+    },
+    {
+     "text": "Feeding, nasogastric tube feeding where necessary",
+     "style": "disc"
+    },
+    {
+     "text": "Stoma care (surgical babies)",
+     "style": "disc"
+    },
+    {
+     "text": "Parental education:",
+     "style": "disc"
+    },
+    {
+     "text": "In addition to the above , it is better to offer parents education on basic neonatal resuscitation, common infectious illnesses and immunization",
+     "style": "disc"
+    },
+    {
+     "text": "Parental communication :",
+     "style": "disc"
+    },
+    {
+     "text": "Instructions about immunization given and dates",
+     "style": "disc"
+    },
+    {
+     "text": "Give copy of discharge summary (clarify red flags for seeking medical advice)",
+     "style": "disc"
+    },
+    {
+     "text": "Ensure parents have information regarding breast feeding",
+     "style": "disc"
+    }
+   ],
+   "id": "12.5-8"
+  },
+  {
+   "type": "ul",
+   "page": 674,
+   "items": [
+    {
+     "text": "Procedure/investigations",
+     "style": "disc"
+    },
+    {
+     "text": "Complete audiology screening and hearing test( if available)",
+     "style": "disc"
+    },
+    {
+     "text": "All babies receiving CPAP or mechanical ventilation or treated with O2 should have a fundus examination by an ophthalmologist to screen for ROP",
+     "style": "disc"
+    },
+    {
+     "text": "Medical team",
+     "style": "disc"
+    },
+    {
+     "text": "Complete discharge summary by date of discharge",
+     "style": "disc"
+    },
+    {
+     "text": "Complete neonatal dataset by date of discharge follow-up",
+     "style": "disc"
+    }
+   ],
+   "id": "12.5-9"
+  },
+  {
+   "type": "h3",
+   "page": 674,
+   "text": "12.5.4 Appointments",
+   "id": "12.5-10"
+  },
+  {
+   "type": "p",
+   "page": 674,
+   "text": "Ensure these are written on discharge summary, likely appointments could include any of the following depending on the initial condition",
+   "id": "12.5-11"
+  },
+  {
+   "type": "ul",
+   "page": 674,
+   "items": [
+    {
+     "text": "Neonatal /Paediatrician consultant outpatient clinic",
+     "style": "num",
+     "num": "a)"
+    },
+    {
+     "text": "Ophthalmology screening",
+     "style": "num",
+     "num": "b)"
+    },
+    {
+     "text": "Audiology referral",
+     "style": "num",
+     "num": "c)"
+    },
+    {
+     "text": "Cranial U/S",
+     "style": "num",
+     "num": "d)"
+    },
+    {
+     "text": "Brain CT/MRI",
+     "style": "num",
+     "num": "e)"
+    },
+    {
+     "text": "Physiotherapy",
+     "style": "num",
+     "num": "f)"
+    },
+    {
+     "text": "Hip or renal U/S",
+     "style": "num",
+     "num": "g)"
+    },
+    {
+     "text": "Dietitian",
+     "style": "num",
+     "num": "h)"
+    },
+    {
+     "text": "BCG Vaccination",
+     "style": "num",
+     "num": "i)"
+    },
+    {
+     "text": "Child development centre",
+     "style": "num",
+     "num": "j)"
+    },
+    {
+     "text": "GP",
+     "style": "num",
+     "num": "k)"
+    }
+   ],
+   "id": "12.5-12"
+  },
+  {
+   "type": "p",
+   "page": 675,
+   "text": "References",
+   "id": "12.5-13"
+  },
+  {
+   "type": "ul",
+   "page": 675,
+   "items": [
+    {
+     "text": "National institute for health and care excellence (NICE)",
+     "style": "disc"
+    },
+    {
+     "text": "Bedside clinical guidelines partnership in association with partners in Paediatric",
+     "style": "disc"
+    }
+   ],
+   "id": "12.5-14"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}

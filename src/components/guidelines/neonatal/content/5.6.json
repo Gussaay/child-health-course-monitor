@@ -1,0 +1,305 @@
+{
+ "id": "5.6",
+ "title": "5.6 Phototherapy for Neonatal Jaundice",
+ "pages": [
+  310,
+  311
+ ],
+ "source": "Sudan National Neonatal Guidelines for managing Sick and Small Newborn 2026-2030, first edition June 2026",
+ "blocks": [
+  {
+   "type": "h2",
+   "page": 310,
+   "text": "5.6 Phototherapy for Neonatal Jaundice",
+   "id": "5.6-1"
+  },
+  {
+   "type": "h4",
+   "page": 310,
+   "text": "Key Points:",
+   "id": "5.6-2"
+  },
+  {
+   "type": "ul",
+   "page": 310,
+   "items": [
+    {
+     "text": "Definition.",
+     "style": "dash"
+    },
+    {
+     "text": "Pathophysiology.",
+     "style": "dash"
+    },
+    {
+     "text": "Types of phototherapy devices.",
+     "style": "dash"
+    },
+    {
+     "text": "Indications.",
+     "style": "dash"
+    }
+   ],
+   "id": "5.6-3"
+  },
+  {
+   "type": "h3",
+   "page": 310,
+   "text": "5.6.1 Definition & Purpose",
+   "id": "5.6-4"
+  },
+  {
+   "type": "p",
+   "page": 310,
+   "text": "Neonatal phototherapy is a non-invasive medical treatment used primarily to manage **neonatal hyperbilirubinemia**. It involves exposing the infant’s skin to light of specific wavelengths, which converts bilirubin in the skin into more water-soluble forms that can be excreted without requiring hepatic conjugation.",
+   "id": "5.6-5"
+  },
+  {
+   "type": "h3",
+   "page": 310,
+   "text": "5.6.2 Pathophysiological Basis",
+   "id": "5.6-6"
+  },
+  {
+   "type": "ul",
+   "page": 310,
+   "items": [
+    {
+     "text": "Excess unconjugated bilirubin can cross the blood-brain barrier and cause **bilirubin encephalopathy** or **kernicterus** if untreated.",
+     "style": "disc"
+    },
+    {
+     "text": "Phototherapy prevents bilirubin neurotoxicity by facilitating its metabolism and elimination.",
+     "style": "disc"
+    },
+    {
+     "text": "Mechanism of Action Phototherapy works through photo isomerization and structural isomerization.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-7"
+  },
+  {
+   "type": "h3",
+   "page": 310,
+   "text": "5.6.3 Types of Phototherapy Devices:",
+   "id": "5.6-8"
+  },
+  {
+   "type": "h4",
+   "page": 310,
+   "text": "Conventional Phototherapy",
+   "id": "5.6-9"
+  },
+  {
+   "type": "ul",
+   "page": 310,
+   "items": [
+    {
+     "text": "Uses fluorescent (blue/white) light tubes arranged in an overhead unit.",
+     "style": "disc"
+    },
+    {
+     "text": "**Advantages:** Widely available, inexpensive.",
+     "style": "disc"
+    },
+    {
+     "text": "**Limitations:** Less intense than newer methods, requires longer exposure, larger equipment.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-10"
+  },
+  {
+   "type": "h4",
+   "page": 310,
+   "text": "Intensive Phototherapy",
+   "id": "5.6-11"
+  },
+  {
+   "type": "ul",
+   "page": 310,
+   "items": [
+    {
+     "text": "Uses high-intensity blue LED or halogen lamps (single or multiple banks).",
+     "style": "disc"
+    },
+    {
+     "text": "**Advantages:** More effective at rapidly lowering bilirubin, compact & safer.",
+     "style": "disc"
+    },
+    {
+     "text": "**Preferred for:** Severe hyperbilirubinemia, rapidly rising bilirubin, or when exchange transfusion is being considered.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-12"
+  },
+  {
+   "type": "h4",
+   "page": 311,
+   "text": "Fiber-Optic Phototherapy (Bili blanket)",
+   "id": "5.6-13"
+  },
+  {
+   "type": "ul",
+   "page": 311,
+   "items": [
+    {
+     "text": "A flexible fiber-optic pad or blanket placed directly on the infant’s skin, delivering blue light.",
+     "style": "disc"
+    },
+    {
+     "text": "Advantages:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "Can be used while feeding and cuddling (less disruption of bonding).",
+       "style": "circle"
+      },
+      {
+       "text": "Portable and comfortable.",
+       "style": "circle"
+      },
+      {
+       "text": "Lower risk of eye injury.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "**Limitations:** Less effective than intensive overhead phototherapy if used alone.",
+     "style": "disc"
+    },
+    {
+     "text": "**Best for:** Mild–moderate jaundice, or in combination with overhead phototherapy.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-14"
+  },
+  {
+   "type": "h4",
+   "page": 311,
+   "text": "LED Phototherapy (Modern Standard)",
+   "id": "5.6-15"
+  },
+  {
+   "type": "ul",
+   "page": 311,
+   "items": [
+    {
+     "text": "Uses blue light-emitting diodes (LEDs).",
+     "style": "disc"
+    },
+    {
+     "text": "Advantages:",
+     "style": "disc",
+     "items": [
+      {
+       "text": "More energy-efficient and durable.",
+       "style": "circle"
+      },
+      {
+       "text": "Generates less heat → safer.",
+       "style": "circle"
+      },
+      {
+       "text": "Higher irradiance → more effective than conventional fluorescent lamps.",
+       "style": "circle"
+      }
+     ]
+    },
+    {
+     "text": "Now considered the gold standard in many NICUs.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-16"
+  },
+  {
+   "type": "p",
+   "page": 311,
+   "text": "Double or Triple Phototherapy",
+   "id": "5.6-17"
+  },
+  {
+   "type": "ul",
+   "page": 311,
+   "items": [
+    {
+     "text": "Combination of two or more light sources (e.g., overhead + fiber-optic blanket, or multiple overhead units).",
+     "style": "disc"
+    },
+    {
+     "text": "**Purpose:** Maximizes body surface area exposure and increases irradiance.",
+     "style": "disc"
+    },
+    {
+     "text": "**Indicated in** Severe hyperbilirubinemia where rapid reduction is needed.",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-18"
+  },
+  {
+   "type": "p",
+   "page": 311,
+   "text": "Indications",
+   "id": "5.6-19"
+  },
+  {
+   "type": "ul",
+   "page": 311,
+   "items": [
+    {
+     "text": "Hyperbilirubinemia in term and preterm infants, guided by **bilirubin nomograms**.",
+     "style": "disc"
+    },
+    {
+     "text": "Prophylaxis in certain high-risk infants (very preterm, hemolytic disease).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-20"
+  },
+  {
+   "type": "h3",
+   "page": 311,
+   "text": "5.6.4 Complications & Safety",
+   "id": "5.6-21"
+  },
+  {
+   "type": "h4",
+   "page": 311,
+   "text": "Generally safe, but potential side effects include:",
+   "id": "5.6-22"
+  },
+  {
+   "type": "ul",
+   "page": 311,
+   "items": [
+    {
+     "text": "Increased insensible water loss (risk of dehydration).",
+     "style": "disc"
+    },
+    {
+     "text": "Loose stools, skin rash, hyperthermia or hypothermia.",
+     "style": "disc"
+    },
+    {
+     "text": "“Bronze baby syndrome” (rare, in cholestatic jaundice).",
+     "style": "disc"
+    },
+    {
+     "text": "Retinal damage (if eyes not shielded).",
+     "style": "disc"
+    }
+   ],
+   "id": "5.6-23"
+  }
+ ],
+ "charts": [],
+ "forms": [],
+ "signatures": []
+}
