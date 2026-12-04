@@ -10,7 +10,7 @@ import { confirmDialog } from './dialogs';
 // The team as it stood before the list became editable. Shown until a super
 // user saves the list from the Dashboard tab (settings/aboutTeam).
 const initialTeamData = [
-    { id: 'main', name: 'Dr Qusay Mohamed Osman', title: 'Main Technical Developer', spec: 'Pediatric and Child Health Specialist', role: 'National Child Health Program Manager' },
+    { id: 'main', name: 'Dr Qusay Mohamed Osman', title: 'Main Technical Developer', spec: 'Pediatric and Child Health Specialist', role: 'National Child Health Program Manager', isMain: true },
     { id: 'rev1', name: 'Dr Hera Abdalla', title: 'Main Reviewer', spec: 'Oncology Specialist', role: 'Head of IMNCI Unit' },
     { id: 'rev2', name: 'Dr Alaeldein Hamid', title: 'Main Reviewer', spec: 'Family Medicine Specialist', role: 'Head of Essential Newborn Unit' },
     { id: 'rev3', name: 'Omran Mohamed Nour', title: 'Main Reviewer', spec: 'Public Health Specialist', role: 'Head of M & E Unit' },
@@ -18,7 +18,7 @@ const initialTeamData = [
 ];
 const DEFAULTS_BY_ID = Object.fromEntries(initialTeamData.map(m => [m.id, m]));
 
-const EMPTY_MEMBER = { id: '', name: '', title: '', spec: '', role: '', imageUrl: '' };
+const EMPTY_MEMBER = { id: '', name: '', title: '', spec: '', role: '', imageUrl: '', isMain: false };
 const newMemberId = () => `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 
 // Fisher–Yates, so every member is equally likely to come first.
@@ -73,17 +73,30 @@ export default function AboutDeveloperPage({ permissions, userRoles = [] }) {
     // with any photos uploaded for it before the list became editable.
     const members = useMemo(() => {
         const base = storedMembers || initialTeamData;
-        return base.map(m => ({ ...EMPTY_MEMBER, ...m, imageUrl: m.imageUrl || aboutTeamImages?.[m.id] || '' }));
+        // A list saved before the main-developer switch existed: the original
+        // 'main' entry keeps that place.
+        const hasMain = base.some(m => m.isMain);
+        return base.map(m => ({
+            ...EMPTY_MEMBER, ...m,
+            isMain: hasMain ? !!m.isMain : m.id === 'main',
+            imageUrl: m.imageUrl || aboutTeamImages?.[m.id] || '',
+        }));
     }, [storedMembers, aboutTeamImages]);
 
-    // Display list: translated where a field is still the original text, and
-    // shuffled whenever the page opens or the list changes, so nobody is
-    // always shown first.
-    const shuffledMembers = useMemo(() => shuffle(members.map(m => {
-        const d = DEFAULTS_BY_ID[m.id];
-        const tr = (field) => (d && m[field] === d[field]) ? t(`admin_pages.about.team.${m.id}.${field}`, m[field]) : m[field];
-        return { ...m, title: tr('title'), spec: tr('spec'), role: tr('role') };
-    })), [members, t]);
+    // Display: translated where a field is still the original text. The main
+    // developer always comes first; everyone else is shuffled whenever the
+    // page opens or the list changes, so no one else is always first.
+    const { mainDeveloper, otherMembers } = useMemo(() => {
+        const display = members.map(m => {
+            const d = DEFAULTS_BY_ID[m.id];
+            const tr = (field) => (d && m[field] === d[field]) ? t(`admin_pages.about.team.${m.id}.${field}`, m[field]) : m[field];
+            return { ...m, title: tr('title'), spec: tr('spec'), role: tr('role') };
+        });
+        return {
+            mainDeveloper: display.find(m => m.isMain) || null,
+            otherMembers: shuffle(display.filter(m => !m.isMain)),
+        };
+    }, [members, t]);
 
     const showToast = (message, type) => setToast({ show: true, message, type });
 
@@ -113,7 +126,7 @@ export default function AboutDeveloperPage({ permissions, userRoles = [] }) {
                             onError={(msg) => showToast(msg, 'error')}
                         />
                     ) : (
-                        <TeamGrid members={shuffledMembers} />
+                        <TeamGrid mainDeveloper={mainDeveloper} members={otherMembers} />
                     )}
                 </div>
             </Card>
@@ -121,15 +134,32 @@ export default function AboutDeveloperPage({ permissions, userRoles = [] }) {
     );
 }
 
-function TeamGrid({ members }) {
+function TeamGrid({ mainDeveloper, members }) {
     const { t } = useTranslation();
     return (
         <div>
+            {mainDeveloper && (
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-8 mb-6 md:mb-12 border-b border-slate-200 pb-6 md:pb-10">
+                    <ProfilePicture member={mainDeveloper} />
+                    <div className="text-center sm:text-start pt-2">
+                        <h2 className="text-2xl md:text-3xl font-bold text-slate-800">{mainDeveloper.name}</h2>
+                        {mainDeveloper.title && <h3 className="text-lg md:text-xl font-bold text-sky-600 mt-1.5">{mainDeveloper.title}</h3>}
+                        <div className="mt-4 space-y-1.5 text-slate-600 font-medium">
+                            {[mainDeveloper.spec, mainDeveloper.role].filter(Boolean).map(line => (
+                                <p key={line} className="flex items-center justify-center sm:justify-start gap-2">
+                                    <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                                    {line}
+                                </p>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            )}
             <h3 className="text-xl md:text-2xl font-bold text-slate-800 mb-4 md:mb-6 flex items-center justify-center sm:justify-start gap-3 border-b-2 border-sky-100 inline-flex pb-2">
                 <Users className="w-7 h-7 text-sky-500" />
-                {t('admin_pages.about.team_heading', 'Our Team')}
+                {t('admin_pages.about.team_heading', 'Team Members')}
             </h3>
-            {members.length === 0 ? (
+            {members.length === 0 && !mainDeveloper ? (
                 <p className="text-slate-500 text-center py-8">{t('admin_pages.about.no_members', 'No team members yet.')}</p>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-4">
@@ -188,7 +218,10 @@ function TeamDashboard({ members, onSaved, onError }) {
         if (!name) { onError(t('admin_pages.about.name_required', 'Name is required.')); return; }
         const cleaned = { ...editing, name, title: editing.title.trim(), spec: editing.spec.trim(), role: editing.role.trim() };
         const exists = draft.some(m => m.id === cleaned.id);
-        update(exists ? draft.map(m => (m.id === cleaned.id ? cleaned : m)) : [...draft, cleaned]);
+        let next = exists ? draft.map(m => (m.id === cleaned.id ? cleaned : m)) : [...draft, cleaned];
+        // Only one main developer: choosing a new one clears the old one.
+        if (cleaned.isMain) next = next.map(m => (m.id === cleaned.id ? m : { ...m, isMain: false }));
+        update(next);
         setEditing(null);
     };
 
@@ -211,7 +244,7 @@ function TeamDashboard({ members, onSaved, onError }) {
     const save = async () => {
         setSaving(true);
         try {
-            const toStore = draft.map(({ id, name, title, spec, role, imageUrl }) => ({ id, name, title: title || '', spec: spec || '', role: role || '', imageUrl: imageUrl || '' }));
+            const toStore = draft.map(({ id, name, title, spec, role, imageUrl, isMain }) => ({ id, name, title: title || '', spec: spec || '', role: role || '', imageUrl: imageUrl || '', isMain: !!isMain }));
             await saveAboutTeamMembers(toStore);
             setDirty(false);
             await onSaved();
@@ -227,7 +260,7 @@ function TeamDashboard({ members, onSaved, onError }) {
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm text-slate-600">
-                    {t('admin_pages.about.dashboard_hint', 'Add, edit or remove team members. The Team tab shows them in a random order each time it opens.')}
+                    {t('admin_pages.about.dashboard_hint', 'Add, edit or remove team members. The main developer is always shown at the top; the other members appear in a random order each time the page opens.')}
                 </p>
                 <div className="flex gap-2">
                     <Button variant="secondary" onClick={() => setEditing({ ...EMPTY_MEMBER, id: newMemberId() })}>
@@ -246,7 +279,10 @@ function TeamDashboard({ members, onSaved, onError }) {
                     <div key={m.id} className="flex items-center gap-3 p-3 bg-white">
                         <ProfilePicture member={m} size="w-12 h-12" iconSize="w-6 h-6" />
                         <div className="flex-1 min-w-0">
-                            <p className="font-bold text-slate-800 truncate">{m.name}</p>
+                            <p className="font-bold text-slate-800 truncate">
+                                {m.name}
+                                {m.isMain && <span className="ms-2 align-middle text-[11px] font-semibold bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full">{t('admin_pages.about.main_badge', 'Main developer')}</span>}
+                            </p>
                             <p className="text-xs text-slate-500 truncate">{[m.title, m.spec, m.role].filter(Boolean).join(' · ')}</p>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
@@ -284,6 +320,10 @@ function TeamDashboard({ members, onSaved, onError }) {
                         <Input label={t('admin_pages.about.field_title', 'Title (e.g. Technical Developer, Reviewer)')} name="about_title" value={editing.title} onChange={e => setEditing(p => ({ ...p, title: e.target.value }))} />
                         <Input label={t('admin_pages.about.field_spec', 'Specialty')} name="about_spec" value={editing.spec} onChange={e => setEditing(p => ({ ...p, spec: e.target.value }))} />
                         <Input label={t('admin_pages.about.field_role', 'Position')} name="about_role" value={editing.role} onChange={e => setEditing(p => ({ ...p, role: e.target.value }))} />
+                        <label className="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+                            <input type="checkbox" className="w-4 h-4" checked={!!editing.isMain} onChange={e => setEditing(p => ({ ...p, isMain: e.target.checked }))} />
+                            {t('admin_pages.about.field_is_main', 'Main developer (always shown at the top)')}
+                        </label>
                         <div className="flex justify-end gap-2 pt-2">
                             <Button variant="secondary" onClick={() => setEditing(null)}>{t('admin_pages.about.cancel', 'Cancel')}</Button>
                             <Button onClick={commitEdit} disabled={uploading}>{t('admin_pages.about.apply', 'Apply')}</Button>
