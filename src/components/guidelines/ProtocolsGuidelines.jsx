@@ -186,23 +186,14 @@ function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text
 
 function DivisionHome({ division, canManage, onOpen, go }) {
     const { t } = useTranslation();
-    const ready = hasInteractive(division.key);
     const book = isGuidelineBook(division.key);
     return (
         <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2" data-testid="pg-sections">
                 <SectionCard icon={Stethoscope} testId="pg-sec-protocol" onClick={() => onOpen('protocol')}
-                    title={book ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol')}
-                    desc={book ? null
-                        : ready
-                        ? t('guidelines.sections.protocol_desc', 'The full protocol as printed: every illness, classification, dose and treatment box. Search all of it, assess a child, find a dose by weight or age.')
-                        : t('guidelines.sections.protocol_soon', 'Not in the app yet. The printed guidelines are listed inside.')} />
+                    title={book ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol')} />
                 <SectionCard icon={FileText} tone="bg-emerald-100 text-emerald-700" testId="pg-sec-forms" onClick={() => onOpen('forms')}
-                    title={t('guidelines.sections.forms', 'Forms')}
-                    desc={book ? null
-                        : ready
-                        ? t('guidelines.sections.forms_desc', 'The recording forms and approved checklists and SOPs: open, fill in, print or share.')
-                        : t('guidelines.sections.forms_soon', 'Not in the app yet.')} />
+                    title={t('guidelines.sections.forms', 'Forms')} />
                 {/* A guidelines book: its flowcharts, calculators and charts to plot on (and Manage, for editors). */}
                 {book && (
                     <>
@@ -223,15 +214,13 @@ function DivisionHome({ division, canManage, onOpen, go }) {
             {division.key === 'IMNCI' && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={ClipboardCheck} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-records" onClick={() => onOpen('records')}
-                        title={t('guidelines.records.title', 'Patient records & reports')}
-                        desc={t('guidelines.records.desc', 'Record a sick child or young infant at your facility, and IMNCI statistics and reports.')} />
+                        title={t('guidelines.records.title', 'Patient records & reports')} />
                 </div>
             )}
             {canManage && !book && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
-                        title={t('guidelines.sections.manage', 'Manage')}
-                        desc={t('guidelines.sections.manage_desc', 'Editors only: the working copy of the protocol, the annexes (forms, checklists, SOPs), and Approve for users.')} />
+                        title={t('guidelines.sections.manage', 'Manage')} />
                 </div>
             )}
         </div>
