@@ -892,7 +892,7 @@ function ByChapter({ items, lookup = items, kind, onOpen, openItem = '' }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm text-slate-600">{kind === 'form'
                     ? t('guidelines.neonatal.forms_note', 'Every form of the guideline, to fill in and print. Each is also in its place in the guideline.')
-                    : t('guidelines.neonatal.decision_note', 'The flowcharts that guide a decision, as printed. Where a flowchart has “Decision support”, it takes you through it step by step.')}</p>
+                    : t('guidelines.neonatal.decision_note', 'The flowcharts that guide a decision, as printed. Tap “Decision support” above any of them to be taken through it step by step.')}</p>
                 <div className="flex gap-2">
                     <button type="button" onClick={() => setOpenParts(new Set(PARTS.map(keyOf)))} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50" data-testid="ng-list-expand">{t('guidelines.neonatal.expand_all', 'Expand all')}</button>
                     <button type="button" onClick={() => setOpenParts(new Set())} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">{t('guidelines.neonatal.collapse_all', 'Collapse all')}</button>

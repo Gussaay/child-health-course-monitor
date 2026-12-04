@@ -14,6 +14,7 @@
 //   forms    the forms of the section (fillable)
 import { CHAPTERS, FRONT_MATTER } from './contents';
 import { fold } from '../searchText';
+import { DECISION_FLOWS } from './decisionFlows';
 
 export const SSN_DIVISION = 'Small & Sick Newborn';
 export const BOOK_TITLE = 'Sudan National Neonatal Guidelines';
@@ -234,9 +235,10 @@ export const DECISION_CHARTS = [
     'fig-493-1', 'fig-497-1',
 ];
 const DECISION = new Set(DECISION_CHARTS);
+
 export const isDecisionChart = (c) => DECISION.has(c?.id);
 /** Charts with a step-by-step decision tool (kinds the app can walk through). */
-export const hasDecisionTool = (c) => c?.kind === 'flow' || c?.kind === 'tree';
+export const hasDecisionTool = (c) => c?.kind === 'flow' || c?.kind === 'tree' || Boolean(DECISION_FLOWS[c?.id]);
 
 // ---- Abbreviations and cross-references -------------------------------------
 /** The book's own abbreviations list (front matter), as a Map: ABBR -> meaning. */

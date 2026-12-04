@@ -426,17 +426,26 @@ describe('Place in the app and the library link', () => {
 describe('The division page', async () => {
     const { default: ProtocolsGuidelines } = await import('../src/components/guidelines/ProtocolsGuidelines');
     const at = (search) => { window.history.replaceState({}, '', `/protocols-guidelines${search}`); };
-    it('has Charts & flowcharts right under Forms, beside Manage for editors', () => {
+    it('has the guideline, forms, flowcharts, calculators, growth & bilirubin charts, then Manage for editors', () => {
         at('?div=Small+%26+Sick+Newborn');
         const html = renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageOnlineCourses: true }} />);
-        const order = ['pg-sec-protocol', 'pg-sec-forms', 'pg-sec-charts', 'pg-sec-manage'].map((id) => html.indexOf(id));
+        const order = ['pg-sec-protocol', 'pg-sec-forms', 'pg-sec-charts', 'pg-sec-calc', 'pg-sec-plots', 'pg-sec-manage'].map((id) => html.indexOf(id));
         order.forEach((i) => expect(i).toBeGreaterThan(-1));
         expect([...order].sort((a, b) => a - b)).toEqual(order);
-        expect(html).toMatch(/sm:col-start-2 sm:row-start-2"><button[^>]*data-testid="pg-sec-charts"/);
-        expect(html).toMatch(/sm:col-start-1 sm:row-start-2"><button[^>]*data-testid="pg-sec-manage"/);
+        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).not.toContain('pg-sec-manage');
+        // the book's buttons are titles only, without descriptions
+        expect(html).not.toContain('pg-guideline-chapters');
+        expect(html).not.toContain('Every form of the guideline');
+        expect(html).not.toContain('Every calculation of the guideline');
         at('?div=IMNCI');
-        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).not.toContain('pg-sec-charts');
+        const imnci = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
+        ['pg-sec-charts', 'pg-sec-calc', 'pg-sec-plots'].forEach((id) => expect(imnci).not.toContain(id));
         at('');
+    });
+    it('keeps the calculators and the charts to plot on in the address, for the book only', () => {
+        expect(readPlace('?div=Small+%26+Sick+Newborn&sec=calc&part=gir')).toMatchObject({ sec: 'calc', part: 'gir' });
+        expect(readPlace('?div=Small+%26+Sick+Newborn&sec=plots&part=bilirubin')).toMatchObject({ sec: 'plots', part: 'bilirubin' });
+        expect(readPlace('?div=IMNCI&sec=calc').sec).toBe('');
     });
 });
 
@@ -730,5 +739,115 @@ describe('Editing the guideline (Manage)', async () => {
         const sp = startingPoint(printed, null, null);
         sp.blocks[0].text = 'changed';
         expect(printed.blocks[0].text).toBe('printed text');
+    });
+});
+
+describe('Decision support for every flowchart', async () => {
+    const { DECISION_FLOWS, walkStep } = await import('../src/components/guidelines/neonatal/decisionFlows');
+    const { DECISION_CHARTS, hasDecisionTool } = await import('../src/components/guidelines/neonatal/neonatalModel');
+    const { ChartView } = await import('../src/components/guidelines/neonatal/ChartView');
+    const all = Object.values(import.meta.glob('../src/components/guidelines/neonatal/content/*.json', { eager: true, import: 'default' }));
+    const chart = (id) => all.flatMap((x) => x.charts || []).find((c) => c.id === id);
+    it('has a step-by-step walk for every decision flowchart of the book', () => {
+        DECISION_CHARTS.forEach((id) => {
+            const c = chart(id);
+            expect(c, id).toBeTruthy();
+            expect(hasDecisionTool(c), id).toBe(true);
+        });
+        expect(Object.keys(DECISION_FLOWS)).toHaveLength(DECISION_CHARTS.length - 2);
+    });
+    it('reaches every step of each walk, and every choice leads to a step', () => {
+        Object.entries(DECISION_FLOWS).forEach(([id, f]) => {
+            const seen = new Set();
+            const todo = [walkStep(f).id];
+            while (todo.length) {
+                const at = todo.pop();
+                if (seen.has(at)) continue;
+                seen.add(at);
+                const step = walkStep(f, at);
+                expect(step, `${id} ${at}`).toBeTruthy();
+                step.out.forEach((o) => todo.push(o.to));
+            }
+            expect([...seen].sort(), id).toEqual(Object.keys(f.n).sort());
+        });
+    });
+    it('uses the printed words of the chart', () => {
+        const words = (c) => (c.text || []).join(' ') + JSON.stringify(c.table || '');
+        const flat = (s) => s.replace(/[*#>~]/g, '').replace(/\s+/g, ' ').trim();
+        // e.g. pulse oximetry: the questions and the answers as printed
+        const f = DECISION_FLOWS['fig-179-1'];
+        expect(walkStep(f).out.map((o) => o.label)).toEqual(['No', 'Yes']);
+        const text = flat(words(chart('fig-179-1')));
+        Object.values(f.n).flatMap((n) => n.t).forEach((l) => expect(text).toContain(flat(l).replace(/^- /, '')));
+    });
+    it('shows a picture-only flowchart with Decision support, Picture and Typed', () => {
+        const html = renderToStaticMarkup(<ChartView chart={chart('fig-306-1')} />);
+        expect(html).toContain('data-testid="ng-decision-open"');
+        expect(html).toContain('fig-306-1.webp');
+    });
+});
+
+describe('Calculators', async () => {
+    const calc = await import('../src/components/guidelines/neonatal/calculators');
+    const { default: Calculators, CALC_TABS } = await import('../src/components/guidelines/neonatal/Calculators');
+    it('calculates as the book does', () => {
+        expect(calc.gir(10, 70)).toBeCloseTo(4.86, 2); // 4.1: D10 at 70 ml/kg/day = 4.86 mg/kg/min
+        expect(calc.naDeficit(118, 1.4)).toBeCloseTo(14.3, 1); // 4.1: (135-118) x 0.6 x 1.4 = 14.3
+        expect(calc.petVolume(85, 3, 70, 55)).toBeCloseTo(54.6, 1);
+        expect(calc.petVolume(85, 3, 50, 55)).toBeNaN();
+        expect(calc.fluidOverload(0.5, 0.2, 3)).toBeCloseTo(10, 5);
+        expect(calc.gfr(45, 0.5)).toBeCloseTo(29.7, 1);
+        expect(calc.oxygenationIndex(12, 100, 40)).toBe(30);
+        expect(calc.oxygenationIndex(12, 1, 40)).toBe(30);
+        expect(calc.correctedAge(30, 0, 28)).toMatchObject({ pmaText: '34 weeks 0 days' });
+        expect(calc.infusionRate(5, 2, 30, 50)).toBeCloseTo(1, 5); // 5 mcg/kg/min, 2 kg, 30 mg in 50 ml = 1 ml/h
+        expect(calc.infusionDose(1, 2, 30, 50)).toBeCloseTo(5, 5);
+        expect(calc.doseFor(calc.DOSES.find((r) => r[0] === 'Phenobarbital — loading'), 3)).toBe('60 mg');
+        expect(calc.doseFor(calc.DOSES[0], 2)).toBe('0.2 – 0.6 ml');
+        expect(calc.doseFor(calc.DOSES[0], '')).toBe('—');
+    });
+    it('cites a section of the book for every calculator and dose', () => {
+        const ids = new Set(CHAPTERS.flatMap((c) => c.sections.map((x) => x.id)));
+        calc.CALCS.forEach((c) => { expect(ids.has(c.sec), c.id).toBe(true); expect(c.printed.length).toBeGreaterThan(0); });
+        calc.DOSES.forEach((r) => expect(ids.has(r[2]), r[0]).toBe(true));
+        calc.INFUSIONS.forEach((r) => expect(ids.has(r[2]), r[0]).toBe(true));
+    });
+    it('opens a calculator by its name in the address, with its printed words', () => {
+        const html = renderToStaticMarkup(<Calculators place={{ part: 'gir' }} go={() => {}} />);
+        expect(html).toContain('data-calc="gir"');
+        expect(html).toContain('4.17'); // the defaults: 10% at 60 ml/kg/day
+        expect(html).toContain('% glucose x fluid rate (mL/kg/day) / 144');
+        expect(CALC_TABS.map((x) => x.id)).toEqual(expect.arrayContaining(['fluids', 'feeds', 'gir', 'sodium', 'exchange', 'pet', 'doses', 'infusions']));
+        expect(renderToStaticMarkup(<Calculators place={{ part: 'doses' }} go={() => {}} />)).toContain('data-testid="ng-doses"');
+    });
+});
+
+describe('Growth & bilirubin charts', async () => {
+    const p = await import('../src/components/guidelines/neonatal/plotCharts');
+    const { default: Plotters } = await import('../src/components/guidelines/neonatal/Plotters');
+    it('places values on the printed charts by their measured axes', () => {
+        const f = p.PLOTS['fenton-boys'];
+        expect(p.toPx(f, 'x', 40)).toBeCloseTo(866, 0);
+        expect(p.toPx(f, 'kg', 3.5)).toBeCloseTo(1017.4, 0);
+        expect(p.toPx(f, 'cm', 45)).toBeCloseTo(344, 0);
+        expect(p.fromPx(f, 'x', p.toPx(f, 'x', 33.5))).toBeCloseTo(33.5, 5);
+        const b = p.PLOTS.bilirubin;
+        expect(p.toPx(b, 'y', 10)).toBeCloseTo(409.5, 0);
+        expect(p.toPx(b, 'x', 60)).toBeCloseTo(624.5, 0);
+    });
+    it('tells where a bilirubin is among the printed percentile lines', () => {
+        expect(p.lineAt(p.BILI_LINES[0].pts, 18)).toBe(9);
+        expect(p.lineAt(p.BILI_LINES[0].pts, 90)).toBe(17);
+        expect(p.biliPlace(24, 12).text).toContain('95th percentile line (High risk)');
+        expect(p.biliPlace(24, 10).text).toContain('75th');
+        expect(p.biliPlace(24, 7).text).toContain('40th');
+        expect(p.biliPlace(48, 3).text).toContain('Below the 5th');
+        expect(p.biliPlace(-1, 3)).toBeNull();
+    });
+    it('shows the chart picked in the address', () => {
+        const html = renderToStaticMarkup(<Plotters place={{ part: 'bilirubin' }} go={() => {}} />);
+        expect(html).toContain('fig-308-1.webp');
+        expect(html).toContain('data-plot="bilirubin"');
+        expect(renderToStaticMarkup(<Plotters place={{ part: '' }} go={() => {}} />)).toContain('fig-253-1.webp');
     });
 });

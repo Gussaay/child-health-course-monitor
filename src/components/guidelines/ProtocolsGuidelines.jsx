@@ -17,7 +17,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from
 import { useTranslation } from 'react-i18next';
 import {
     Activity, Baby, BookOpen, ChevronRight, ClipboardList, FileText, HeartPulse, Home, Library, Settings2,
-    Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart,
+    Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart, Calculator, TrendingUp,
 } from 'lucide-react';
 import { IS_NATIVE, MenuGrid, MenuTile, PageHeader, Spinner, useInPageBack } from '../CommonComponents';
 import { useFormTitle } from '../../utils/pageChrome';
@@ -32,6 +32,8 @@ const NeonatalGuideline = lazy(() => import('./neonatal/NeonatalGuideline'));
 const IMNCIRecordingForm = lazy(() => import('../imnci/form'));
 const ManageDivision = lazy(() => import('./ManageDivision'));
 const QuickLinks = lazy(() => import('./neonatal/QuickLinks'));
+const Calculators = lazy(() => import('./neonatal/Calculators'));
+const Plotters = lazy(() => import('./neonatal/Plotters'));
 
 // The same icons as the Child Health Library's divisions.
 const DIVISION_ICONS = {
@@ -80,6 +82,8 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
         protocol: division && isGuidelineBook(division.key) ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
         forms: t('guidelines.sections.forms', 'Forms'),
         charts: t('guidelines.sections.decision', 'Flowchart decision support system'),
+        calc: t('guidelines.sections.calc', 'Calculators'),
+        plots: t('guidelines.sections.plots', 'Growth & bilirubin charts'),
         records: t('guidelines.records.title', 'Patient records & reports'),
         manage: t('guidelines.sections.manage', 'Manage'),
     }[s] || s);
@@ -121,6 +125,8 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
                     {['protocol', 'forms', 'charts'].includes(place.sec) && isGuidelineBook(place.div) && (
                         <NeonatalGuideline place={place} go={go} />
                     )}
+                    {place.sec === 'calc' && isGuidelineBook(place.div) && <Calculators place={place} go={go} />}
+                    {place.sec === 'plots' && isGuidelineBook(place.div) && <Plotters place={place} go={go} />}
                     {place.sec === 'protocol' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
                         ? <ImnciInteractive place={place} go={go} />
                         : <NotYet division={division} what="protocol" />)}
@@ -168,11 +174,11 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
 function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text-sky-700', testId }) {
     return (
         <button type="button" onClick={onClick} data-testid={testId}
-            className="text-start rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 hover:border-sky-400 hover:shadow-md transition flex items-start gap-4">
+            className={`text-start rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 hover:border-sky-400 hover:shadow-md transition flex gap-4 ${desc ? 'items-start' : 'items-center'}`}>
             <span className={`w-12 h-12 rounded-xl grid place-items-center shrink-0 ${tone}`}><Icon size={26} /></span>
             <span className="min-w-0">
                 <span className="block font-bold text-slate-900 text-lg leading-snug">{title}</span>
-                <span className="block text-sm text-slate-500 mt-1">{desc}</span>
+                {desc ? <span className="block text-sm text-slate-500 mt-1">{desc}</span> : null}
             </span>
         </button>
     );
@@ -187,32 +193,30 @@ function DivisionHome({ division, canManage, onOpen, go }) {
             <div className="grid gap-3 sm:grid-cols-2" data-testid="pg-sections">
                 <SectionCard icon={Stethoscope} testId="pg-sec-protocol" onClick={() => onOpen('protocol')}
                     title={book ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol')}
-                    desc={book
-                        ? t('guidelines.sections.guideline_desc', 'The Sudan National Neonatal Guidelines as printed: the contents, every section with its tables, charts, flowcharts and forms in place. Search all of it, or go to a page.')
+                    desc={book ? null
                         : ready
                         ? t('guidelines.sections.protocol_desc', 'The full protocol as printed: every illness, classification, dose and treatment box. Search all of it, assess a child, find a dose by weight or age.')
                         : t('guidelines.sections.protocol_soon', 'Not in the app yet. The printed guidelines are listed inside.')} />
                 <SectionCard icon={FileText} tone="bg-emerald-100 text-emerald-700" testId="pg-sec-forms" onClick={() => onOpen('forms')}
                     title={t('guidelines.sections.forms', 'Forms')}
-                    desc={book
-                        ? t('guidelines.sections.guideline_forms_desc', 'Every form of the guideline, to fill in and print.')
+                    desc={book ? null
                         : ready
                         ? t('guidelines.sections.forms_desc', 'The recording forms and approved checklists and SOPs: open, fill in, print or share.')
                         : t('guidelines.sections.forms_soon', 'Not in the app yet.')} />
-                {/* A guidelines book: Charts & flowcharts right under Forms (and Manage beside it, for editors). */}
+                {/* A guidelines book: its flowcharts, calculators and charts to plot on (and Manage, for editors). */}
                 {book && (
-                    <div className="grid sm:col-start-2 sm:row-start-2">
+                    <>
                         <SectionCard icon={LineChart} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-charts" onClick={() => onOpen('charts')}
-                            title={t('guidelines.sections.decision', 'Flowchart decision support system')}
-                            desc={t('guidelines.sections.decision_desc', 'The flowcharts and algorithms that guide a decision, as printed; the Sudan Neonatal Resuscitation Flowchart step by step.')} />
-                    </div>
+                            title={t('guidelines.sections.decision', 'Flowchart decision support system')} />
+                        <SectionCard icon={Calculator} tone="bg-sky-100 text-sky-700" testId="pg-sec-calc" onClick={() => onOpen('calc')}
+                            title={t('guidelines.sections.calc', 'Calculators')} />
+                        <SectionCard icon={TrendingUp} tone="bg-rose-100 text-rose-700" testId="pg-sec-plots" onClick={() => onOpen('plots')}
+                            title={t('guidelines.sections.plots', 'Growth & bilirubin charts')} />
+                    </>
                 )}
                 {book && canManage && (
-                    <div className="grid sm:col-start-1 sm:row-start-2">
-                        <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
-                            title={t('guidelines.sections.manage', 'Manage')}
-                            desc={t('guidelines.sections.manage_book_desc', 'Editors only: edit any section of the guideline in its printed structure, and approve it for users.')} />
-                    </div>
+                    <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
+                        title={t('guidelines.sections.manage', 'Manage')} />
                 )}
             </div>
             {book && <Suspense fallback={null}><QuickLinks go={go} /></Suspense>}
@@ -267,7 +271,7 @@ function NotYet({ division, what }) {
                                             <BookOpen size={20} className="text-sky-600 shrink-0 mt-0.5" />
                                             <span className="min-w-0">
                                                 <span className="block font-semibold text-slate-900">{it.name}</span>
-                                                {it.description && <span className="block text-xs text-slate-500 line-clamp-2">{it.description}</span>}
+                                                {it.description && <span className="block text-xs text-slate-500 overflow-hidden" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>{it.description}</span>}
                                             </span>
                                             <ExternalLink size={14} className="text-slate-400 ms-auto shrink-0" />
                                         </button>

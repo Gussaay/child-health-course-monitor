@@ -32,8 +32,9 @@ export const isGuidelineBook = (key) => key === 'Small & Sick Newborn';
 export const isDivision = (key) => DIVISIONS.some((d) => d.key === key);
 export const hasInteractive = (key) => INTERACTIVE_DIVISIONS.includes(key);
 
-// A guidelines book also has its charts and flowcharts as a section of their own.
-export const BOOK_EXTRA_SECTIONS = ['charts'];
+// A guidelines book also has sections of its own: the flowcharts (decision
+// support), the calculators, and the growth and bilirubin charts to plot on.
+export const BOOK_EXTRA_SECTIONS = ['charts', 'calc', 'plots'];
 
 const ALL_SECTIONS = [...SECTIONS, ...IMNCI_EXTRA_SECTIONS, ...BOOK_EXTRA_SECTIONS, MANAGE_SECTION];
 
