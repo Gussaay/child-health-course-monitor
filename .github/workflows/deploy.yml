@@ -80,7 +80,7 @@ jobs:
       # against a real Firestore emulator whether or not this pipeline is the
       # thing that ships them.
       - name: Setup Java (for the Firestore emulator)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -534,7 +534,7 @@ jobs:
           cache: 'npm'
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
           java-version: '17'
