@@ -19,7 +19,7 @@ const GROUPS = [
     { d: 'D2', short: '2 mL/kg of 10% dextrose everywhere', risk: 'Four different dextrose volumes (2, 2–5, 2.5 mL/kg) for the same emergency.' },
     { d: 'D6', short: 'Treat below 2.0 (term) / 2.6 (preterm); target, wean and discharge at ≥ 2.6', risk: 'A baby at 2.55 mmol/L is "treat" in one line and "normal" in another; weaning and discharge use a different cut-off.' },
     { d: 'D3', short: 'Term 10–20 mL/kg; preterm or cardiogenic 10 mL/kg slowly; reassess', risk: 'The manual gives 20 mL/kg to every baby; preterm and heart-failure babies risk fluid overload and IVH.' },
-    { d: 'D11', short: 'Add "preterm < 37 weeks" to the at-risk row; fix the case to 1700 g', risk: 'A 33-week baby is classified "normal" and moved towards discharge; the exercise teaches the wrong answer.' },
+    { d: 'D11', short: 'Add "preterm < 37 weeks" to the at-risk row; check the case weight (2700 g → probably 1700 g)', risk: 'A 33-week baby is classified "normal" and moved towards discharge; the exercise teaches the wrong answer.' },
     { d: 'D10', short: 'Danger sign: ≥ 38 °C or < 35.5 °C', risk: 'A hypothermic baby (< 35.5 °C) is not flagged as a danger sign.' },
   ] },
   { title: 'B. Bring the module in line with WHO and national practice', note: 'Outdated or vague content that changes what staff do.', items: [
@@ -35,10 +35,10 @@ const GROUPS = [
 
 const MISSING = [
   ['The STOP test (seizure or mimic)', 'Exercise 4 asks learners to "apply STOP", but STOP is only in the facilitator guide. Add the 4-line table and "check glucose before any anticonvulsant".'],
-  ['Oxygen calculation for the journey', 'Exercise 6 asks "how much oxygen do you need?" — the formula (flow × minutes × 1.5 ÷ cylinder size) is only in the guide.'],
+  ['Oxygen calculation for the journey', 'Exercise 6 asks "how much oxygen do you need?" — the formula (litres = 2 × flow in L/min × journey minutes; a transfer cylinder holds about 250 L) is only in the guide.'],
   ['Cold shock and warm shock', 'The guide and the cases use them; the manual only mentions "warm extremities". Add a short comparison table, and note that blood pressure falls late.'],
-  ['Stabilise before you leave', 'The guide teaches stabilisation (temperature, sugar, airway, circulation, documents) as a table; the manual has only a bullet list.'],
-  ['Care during transport', 'Skin-to-skin during the journey, monitoring every 15 minutes, and what to do if the baby deteriorates — in the video and the guide, not in the manual.'],
+  ['Stabilise before you leave', 'The guide teaches stabilisation (temperature, airway, breathing, circulation, fluids, medicines) as a table; the manual has only a bullet list.'],
+  ['Care during transport', 'Skin-to-skin during the journey, feeding on the way, airway position, minimal handling, and the danger signs parents should watch for — in the video and the guide, not in the manual.'],
   ['Case data restored', 'Several exercises were cut short in the manual (shock cases, Baby Mohammed). Restore them from the facilitator guide so the answers can be worked out.'],
 ];
 
