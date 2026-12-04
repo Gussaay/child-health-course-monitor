@@ -6990,7 +6990,31 @@
           "spec": "إحصائية",
           "role": "وحدة IMNCI"
         }
-      }
+      },
+      "tab_team": "الفريق",
+      "tab_dashboard": "لوحة التحكم",
+      "team_heading": "فريقنا",
+      "no_members": "لا يوجد أعضاء في الفريق بعد.",
+      "save_success": "تم حفظ الفريق.",
+      "save_failed": "فشل حفظ الفريق.",
+      "dashboard_hint": "أضف أعضاء الفريق أو عدّلهم أو احذفهم. تعرض صفحة الفريق الأعضاء بترتيب عشوائي في كل مرة تُفتح.",
+      "add_member": "إضافة عضو",
+      "edit_member": "تعديل عضو",
+      "unsaved": "لديك تغييرات غير محفوظة.",
+      "confirm_delete": "هل تريد حذف {{name}} من الفريق؟",
+      "name_required": "الاسم مطلوب.",
+      "remove_image": "حذف الصورة",
+      "field_name": "الاسم",
+      "field_title": "الصفة (مثلاً: مطوّر تقني، مراجع)",
+      "field_spec": "التخصص",
+      "field_role": "المنصب",
+      "apply": "تطبيق",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "move_up": "تحريك لأعلى",
+      "move_down": "تحريك لأسفل"
     },
     "admin_dashboard": {
       "tabs": {

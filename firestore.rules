@@ -649,7 +649,10 @@ service cloud.firestore {
     match /settings/{docId} {
       allow read: if true;
       // aboutTeamImages: the About Team page's Edit switch (photo uploads).
-      allow write: if isStaff()
+      // aboutTeam: the team list itself, edited only by super users from the
+      // About Team page's Dashboard tab.
+      allow write: if (docId == 'aboutTeam' && request.auth != null && isSuperUser())
+        || (docId != 'aboutTeam' && isStaff())
         || (docId == 'aboutTeamImages' && canEditModule('about', 'canUseSuperUserAdvancedFeatures'))
         || (
           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['openCount']) &&

@@ -1302,6 +1302,13 @@ describe('module View/Edit permissions match the app', () => {
         await assertFails(setDoc(doc(as('aboutEditor'), 'settings', 'other'), { a: 1 }));
     });
 
+    it('lets only super users edit the About Team member list', async () => {
+        await assertSucceeds(setDoc(doc(as('superUser'), 'settings', 'aboutTeam'), { members: [{ id: 'm1', name: 'A' }] }));
+        await assertFails(setDoc(doc(as('federalManager'), 'settings', 'aboutTeam'), { members: [] }));
+        await assertFails(setDoc(doc(as('aboutEditor'), 'settings', 'aboutTeam'), { members: [] }));
+        await assertFails(setDoc(doc(as('plainUser'), 'settings', 'aboutTeam'), { members: [] }));
+    });
+
     it('lets Add Course create a course but not change one', async () => {
         await assertSucceeds(setDoc(doc(as('courseAdder'), 'courses', 'c2'), { course_type: 'ETAT' }));
         await assertFails(updateDoc(doc(as('courseAdder'), 'courses', 'c1'), { course_type: 'ETAT' }));

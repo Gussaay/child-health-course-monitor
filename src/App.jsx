@@ -2750,7 +2750,7 @@ export default function App() {
         switch (viewToRender) {
             case 'landing': return <Landing navigate={navigate} permissions={permissions} user={user} roles={userRoles} userStates={userStates} userLocalities={userLocalities} stats={IS_SITE_APP ? null : homeStats} onAskData={IS_SITE_APP ? null : openDataAssistant} showSummary={!IS_SITE_APP} onScanQr={QR_SCAN_ENABLED ? openQrScanner : null} />;
             case 'admin': return <AdminDashboard appRoles={userRoles} />;
-            case 'about': return permissions.modules?.about && <AboutDeveloperPage permissions={permissions} />;
+            case 'about': return permissions.modules?.about && <AboutDeveloperPage permissions={permissions} userRoles={userRoles} />;
             case 'imciForm': 
                 return permissions.modules?.imciForm ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
 
