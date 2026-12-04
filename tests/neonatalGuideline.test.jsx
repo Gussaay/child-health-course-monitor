@@ -780,8 +780,9 @@ describe('Decision support for every flowchart', async () => {
         const text = flat(words(chart('fig-179-1')));
         Object.values(f.n).flatMap((n) => n.t).forEach((l) => expect(text).toContain(flat(l).replace(/^- /, '')));
     });
-    it('shows a picture-only flowchart with Decision support, Picture and Typed', () => {
+    it('shows a picture-only flowchart with Decision support and Picture (no typed text)', () => {
         const html = renderToStaticMarkup(<ChartView chart={chart('fig-306-1')} />);
+        expect(html).not.toContain('>Typed<');
         expect(html).toContain('data-testid="ng-decision-open"');
         expect(html).toContain('fig-306-1.webp');
     });
@@ -802,19 +803,38 @@ describe('Calculators', async () => {
         expect(calc.correctedAge(30, 0, 28)).toMatchObject({ pmaText: '34 weeks 0 days' });
         expect(calc.infusionRate(5, 2, 30, 50)).toBeCloseTo(1, 5); // 5 mcg/kg/min, 2 kg, 30 mg in 50 ml = 1 ml/h
         expect(calc.infusionDose(1, 2, 30, 50)).toBeCloseTo(5, 5);
-        expect(calc.doseFor(calc.DOSES.find((r) => r[0] === 'Phenobarbital — loading'), 3)).toBe('60 mg');
-        expect(calc.doseFor(calc.DOSES[0], 2)).toBe('0.2 – 0.6 ml');
-        expect(calc.doseFor(calc.DOSES[0], '')).toBe('—');
+        const drug = (n) => calc.DRUGS.find((d) => d.name === n);
+        const pheno = drug('Phenobarbital');
+        expect(calc.workDose(pheno, pheno.doses[0], 3).dose).toBe('60');
+        // a per-day maintenance dose is divided into its doses, with the day total
+        expect(calc.workDose(pheno, pheno.doses[2], 3)).toMatchObject({ dose: '4.5 – 7.5', day: '9 – 15 mg/day', freq: expect.stringContaining('every 12 hours') });
+        // the age picks the dose: gentamicin 5 mg/kg in the first week, 7.5 after
+        const genta = drug('Gentamicin');
+        expect(calc.dosesForAge(genta, 3).map((d) => d.lo)).toEqual([5]);
+        expect(calc.dosesForAge(genta, 10).map((d) => d.lo)).toEqual([7.5]);
+        expect(calc.dosesForAge(genta, '')).toHaveLength(2);
+        expect(calc.workDose(drug('Ampicillin'), calc.dosesForAge(drug('Ampicillin'), 10)[0], 2)).toMatchObject({ dose: '100', day: '300 mg/day' });
+        // a printed maximum caps the dose
+        const inh = drug('Isoniazid (H)');
+        expect(calc.workDose(inh, inh.doses[0], 25).warn).toContain('300');
+        expect(calc.workDose(inh, inh.doses[0], 25).dose).toBe('250 – 300');
+        expect(calc.workDose(pheno, pheno.doses[0], '').dose).toBe('');
     });
     it('cites a section of the book for every calculator and dose', () => {
         const ids = new Set(CHAPTERS.flatMap((c) => c.sections.map((x) => x.id)));
         calc.CALCS.forEach((c) => { expect(ids.has(c.sec), c.id).toBe(true); expect(c.printed.length).toBeGreaterThan(0); });
-        calc.DOSES.forEach((r) => expect(ids.has(r[2]), r[0]).toBe(true));
+        calc.DRUGS.forEach((d) => { expect(ids.has(d.sec), d.name).toBe(true); expect(calc.DRUG_GROUPS).toContain(d.group); });
         calc.INFUSIONS.forEach((r) => expect(ids.has(r[2]), r[0]).toBe(true));
     });
     it('opens a calculator by its name in the address, with its printed words', () => {
         const html = renderToStaticMarkup(<Calculators place={{ part: 'gir' }} go={() => {}} />);
         expect(html).toContain('data-calc="gir"');
+        expect(html.indexOf('data-testid="ng-calc-baby"')).toBeLessThan(html.indexOf('data-calc="gir"'));
+        expect(html).toContain('data-field="age"');
+        // without a calculator in the address the grouped menu shows
+        const menu = renderToStaticMarkup(<Calculators place={{ part: '' }} go={() => {}} />);
+        expect(menu).toContain('data-testid="ng-calc-tabs"');
+        expect(menu).not.toContain('data-testid="ng-calc"');
         expect(html).toContain('4.17'); // the defaults: 10% at 60 ml/kg/day
         expect(html).toContain('% glucose x fluid rate (mL/kg/day) / 144');
         expect(CALC_TABS.map((x) => x.id)).toEqual(expect.arrayContaining(['fluids', 'feeds', 'gir', 'sodium', 'exchange', 'pet', 'doses', 'infusions']));

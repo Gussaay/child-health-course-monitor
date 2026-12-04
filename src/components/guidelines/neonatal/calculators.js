@@ -24,78 +24,141 @@ const range = (lo, hi, digits = 1) => (lo === hi ? fmt(lo, digits) : `${fmt(lo, 
 
 const WT = { k: 'wt', label: 'Weight', unit: 'kg', kind: 'number' };
 
-// ---- Doses per kg, as printed ------------------------------------------------
-// [drug, the dose as printed, section, lo per kg, hi per kg, unit]
-export const DOSES = [
-    ['Epinephrine 1:10,000 (0.1mg/ml) — UVC / IV (or Intraosseous)', 'UVC / IV (or Intraosseous) dose 0.1- 0.3 ml/kg (0.2ml/kg) follow with a 3ml flush NS', '1.3', 0.1, 0.3, 'ml'],
-    ['Epinephrine 1:10,000 (0.1mg/ml) — ETT', 'ETT dose 0.5 – 1 ml/kg', '1.3', 0.5, 1, 'ml'],
-    ['Volume expansion', 'Dose = 10 mL/kg · Route = Umbilical vein · Rate = Over 5 to 10 minutes', '1.3', 10, 10, 'ml'],
-    ['Survanta®', 'Survanta®: 100mg/kg =4 ml/ Kg, can be repeated in 6 hours.', '2.8', 4, 4, 'ml'],
-    ['Curosurf®', 'Curosurf®: 1.25ml/kg, can be repeated in 12 hours', '2.8', 1.25, 1.25, 'ml'],
-    ['Infasurf® (Calfactant)', 'Infasurf® (Calfactant) 3ml/kg: can be repeated in 12 hours.', '2.8', 3, 3, 'ml'],
-    ['Caffeine citrate — loading', 'Loading dose: 20 mg/kg/dose.', '2.8', 20, 20, 'mg'],
-    ['Caffeine citrate — maintenance', 'Maintenance: 10 mg/kg/dose once daily.', '2.8', 10, 10, 'mg'],
-    ['Hydrocortisone (refractory hypotension)', 'intravenous hydrocortisone (1 mg/kg/dose every 8 hours)', '2.8', 1, 1, 'mg'],
-    ['Sildenafil (PO/NG)', '1–2 mg/kg q6h', '2.9', 1, 2, 'mg'],
-    ['Milrinone — loading', 'Loading: 50 mcg/kg over ≥60 min (omit loading if hypotensive/renal compromise)', '2.9', 50, 50, 'mcg'],
-    ['Ibuprofen IV (PDA < 7 days) — first dose', 'IV Ibuprofen: 10 mg/kg initial dose, then 5 mg/kg at 24-hour intervals × 2 doses', '3.2', 10, 10, 'mg'],
-    ['Ibuprofen IV (PDA < 7 days) — next 2 doses', 'then 5 mg/kg at 24-hour intervals × 2 doses', '3.2', 5, 5, 'mg'],
-    ['Ibuprofen oral (PDA ≥ 7 days) — Day 1', 'Oral Ibuprofen: 20 mg/kg on Day 1, then 10 mg/kg daily × 2 days', '3.2', 20, 20, 'mg'],
-    ['Ibuprofen oral (PDA ≥ 7 days) — next 2 days', 'then 10 mg/kg daily × 2 days', '3.2', 10, 10, 'mg'],
-    ['Paracetamol (PDA)', 'Start Paracetamol 15 mg/kg every 6 hours for 5–7 days', '3.2', 15, 15, 'mg'],
-    ['Fluid bolus (shock)', 'Administer 10–20 mL/kg isotonic saline bolus if perfusion poor', '3.3', 10, 20, 'ml'],
-    ['Hydrocortisone (shock)', '1 mg/kg IV bolus · 0.5–1 mg/kg IV every 8 hours', '3.3', 1, 1, 'mg'],
-    ['Adenosine — first', 'Rapid push of adenosine; 0.2 mg/kg IV', '3.4', 0.2, 0.2, 'mg'],
-    ['Adenosine — second', 'Rapid push of adenosine 0.3-0.4 mg/kg IV', '3.4', 0.3, 0.4, 'mg'],
-    ['Esmolol — bolus', 'Esmolol 500 mcg/kg IV; 500 mcg/kg rapid IV bolus followed by 50–200 mcg/kg/min', '3.4', 500, 500, 'mcg'],
-    ['Amiodarone — loading', 'Amiodarone 5 mg/kg IV; Loading 5 mg/kg over 20–60 min (infusion rate not exceeding 0.25 mg/kg/min)', '3.4', 5, 5, 'mg'],
-    ['Calcium gluconate — bolus (symptomatic hypocalcaemia)', 'an initial bolus of Ca gluconate 1 – 2 ml/kg', '4.1', 1, 2, 'ml'],
-    ['MgSO4 50% (4mEq/ml) — maintenance', 'MgSo4 50%, (4mEq/ml), in a dose of 0.8 mEq / kg i.e. 0.2 ml/ kg added to the 24 hr fluid', '4.1', 0.2, 0.2, 'ml'],
-    ['Frusemide (fluid overload)', 'Frusemide 2-4mg/kg iv, maximum 12mg/kg/day', '4.9', 2, 4, 'mg'],
-    ['Iron — treatment (elemental)', 'Start or increase oral elemental iron: 3 mg/kg/dose, 12-hourly', '6.1', 3, 3, 'mg'],
-    ['Iron — prophylactic (elemental)', 'prophylactic dose: 1–2 mg/kg/dose once daily', '6.1', 1, 2, 'mg'],
-    ['10% dextrose bolus', 'Give IV 10% glucose 2.5ml/kg.', '5.3', 2.5, 2.5, 'ml'],
-    ['40% dextrose gel', '40% dextrose gel 200mg/kg massaged into the buccal mucosa', '5.3', 200, 200, 'mg'],
-    ['Glucagon IM', 'intramuscular glucagon (200 micrograms/kg)', '5.3', 200, 200, 'mcg'],
-    ['Calcium gluconate 10% during exchange', 'Give 10% calcium gluconate (1 mL/kg slow IV) after every ~100 mL of blood exchanged', '5.7', 1, 1, 'ml'],
-    ['Packed red cells', 'Transfuse 15 ml/kg Packed Red Blood Cells (RBCs) per transfusion', '6.1', 15, 15, 'ml'],
-    ['Fresh frozen plasma (FFP)', 'The standard dose of FFP is 10–20 mL/kg, infused over 30-60 minutes.', '6.3', 10, 20, 'ml'],
-    ['Platelets', 'The typical dose of platelet transfusion is 15–20 mL/kg. Transfuse 20 ml/kg for babies with the platelet count < 50 x 109/L, and 15 ml/kg for babies with higher counts.', '6.4', 15, 20, 'ml'],
-    ['Phenobarbital — loading', 'Loading dose: 20 mg/kg intravenous (IV) in 10 minutes', '7.1', 20, 20, 'mg'],
-    ['Phenobarbital — additional loading', 'additional loading doses of 5 to 10 mg/kg IV in ten minutes may be given.', '7.1', 5, 10, 'mg'],
-    ['Phenobarbital — maintenance (per day)', 'Maintenance dose: 3 to 5 mg/kg/day orally (PO) or IV every 12 hours', '7.1', 3, 5, 'mg'],
-    ['Levetiracetam — loading', 'Loading dose: 20-40 mg/kg IV', '7.1', 20, 40, 'mg'],
-    ['Levetiracetam — maintenance (per day)', 'Maintenance dose: 5-10 mg/kg/day every 12 hours', '7.1', 5, 10, 'mg'],
-    ['Phenytoin — loading', 'Loading dose: 15 to 20 mg/kg IV', '7.1', 15, 20, 'mg'],
-    ['Phenytoin — maintenance (per day)', 'Maintenance dose: 4 to 8 mg/kg/day every 8 hours', '7.1', 4, 8, 'mg'],
-    ['Diazepam', 'Diazepam: 0.25-0.5 mg/kg/dose IV', '7.1', 0.25, 0.5, 'mg'],
-    ['Lorazepam', 'Lorazepam: 0.05 to 0.1 mg/kg/dose IV', '7.1', 0.05, 0.1, 'mg'],
-    ['Midazolam', 'Midazolam: 0.15 mg/kg/dose IV', '7.1', 0.15, 0.15, 'mg'],
-    ['Lidocaine — loading', 'Loading dose: of 2 mg/kg IV over 10 minutes', '7.1', 2, 2, 'mg'],
-    ['Ampicillin (first week: every 12 hours; after: every 8 hours)', 'Ampicillin IM/IV 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life', '9.4', 50, 50, 'mg'],
-    ['Gentamicin — first week of life (once a day)', 'Gentamicin IM/IV 5 mg/kg once a day in the first week of life', '9.4', 5, 5, 'mg'],
-    ['Gentamicin — after the first week (once a day)', '7.5 mg/kg once a day after the first week of life', '9.4', 7.5, 7.5, 'mg'],
-    ['Cloxacillin (first week: every 12 hours; after: every 8 hours)', 'cloxacillin IM/IV 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life', '9.4', 50, 50, 'mg'],
-    ['Amoxicillin oral', 'Oral amoxicillin 50 mg/kg every 12 hours for at least 7 days', '9.4', 50, 50, 'mg'],
-    ['Cefotaxime (first week: every 12 hrs; after: every 6 hrs)', 'Cefotaxime (IM/IV) — 50 mg/kg every 12 hrs (first week) · every 6 hrs (after first week)', '9.4', 50, 50, 'mg'],
-    ['Ceftriaxone', 'Ceftriaxone (IM/IV) — 100 mg/kg once daily (any age)', '9.4', 100, 100, 'mg'],
-    ['Paracetamol (fever)', 'Paracetamol, orally, 10mg/kg/dose, 6-hourly when needed until fever subsides.', '9.5', 10, 10, 'mg'],
-    ['Aciclovir', 'aciclovir IV 20 mg/kg 8-hrly', '9.2', 20, 20, 'mg'],
-    ['Cefotaxime single dose', 'Give single dose cefotaxime 100 mg/kg IV', '9.2', 100, 100, 'mg'],
-    ['Artesunate IV', 'Artesunate IV 3mg/kg for three days.', '9.1', 3, 3, 'mg'],
-    ['Isoniazid (H)', 'Isoniazid (H) | 10–15 mg/kg (Max 300 mg/day)', '9.14', 10, 15, 'mg'],
-    ['Rifampicin (R)', 'Rifampicin (R) | 15–20 mg/kg (Max 600 mg/day)', '9.14', 15, 20, 'mg'],
-    ['Pyrazinamide (Z)', 'Pyrazinamide (Z) | 30–40 mg/kg (Max 2g/day)', '9.14', 30, 40, 'mg'],
-    ['Ethambutol (E)', 'Ethambutol (E) | 20–25 mg/kg (Max 1g/day)', '9.14', 20, 25, 'mg'],
-    ['Trimethoprim (night-time)', 'trimethoprim 2 mg/kg as single night-time dose', '11.11', 2, 2, 'mg'],
-    ['Sodium chloride 0.9% or HAS 4.5%', 'Infuse either sodium chloride 0.9% or human albumin solution (HAS) 4.5% 20 mL/kg over 1 hr', '11.8', 20, 20, 'ml'],
+// ---- Medicines: the doses printed per kg ---------------------------------
+// A medicine: { name, group, sec, route, printed, doses: [dose], maxDay (mg/day), maxDayKg (per kg a day) }
+// A dose: { age: 'all' | 'week1' (first week of life, 0-7 days) | 'after' (after the first week),
+//           label, lo, hi, unit, every (hours) | times (a day) | null, per: 'dose' | 'day', note }
+export const DRUG_GROUPS = ['Antibiotics & antimicrobials', 'Anticonvulsants & sedation', 'Heart & circulation', 'Breathing', 'Glucose, fluids & electrolytes', 'Blood & blood products', 'Resuscitation', 'Pain & fever', 'Tuberculosis', 'Metabolic', 'Other'];
+const D = (name, group, sec, route, printed, doses, extra = {}) => ({ name, group, sec, route, printed, doses: doses.map((d) => ({ age: 'all', per: 'dose', unit: 'mg', ...d })), ...extra });
+
+export const DRUGS = [
+    D('Ampicillin', 'Antibiotics & antimicrobials', '9.4', 'IM / IV', 'Ampicillin intramuscular or intravenous (IM/IV) 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life for a total of at least 10 days', [
+        { age: 'week1', lo: 50, hi: 50, every: 12 }, { age: 'after', lo: 50, hi: 50, every: 8 }]),
+    D('Gentamicin', 'Antibiotics & antimicrobials', '9.4', 'IM / IV', 'Gentamicin IM/IV 5 mg/kg once a day in the first week of life and 7.5 mg/kg once a day after the first week of life for a total of at least 10 days.', [
+        { age: 'week1', lo: 5, hi: 5, every: 24 }, { age: 'after', lo: 7.5, hi: 7.5, every: 24 }]),
+    D('Cloxacillin', 'Antibiotics & antimicrobials', '9.4', 'IM / IV', 'cloxacillin IM/IV 50 mg/kg every 12 hours in the first week of life and every 8 hours after the first week of life for a total of at least 10 days', [
+        { age: 'week1', lo: 50, hi: 50, every: 12 }, { age: 'after', lo: 50, hi: 50, every: 8 }]),
+    D('Cefotaxime', 'Antibiotics & antimicrobials', '9.4', 'IM / IV', 'Cefotaxime (IM/IV) — 50 mg/kg every 12 hrs (first week) · every 6 hrs (after first week)', [
+        { age: 'week1', lo: 50, hi: 50, every: 12 }, { age: 'after', lo: 50, hi: 50, every: 6 }]),
+    D('Cefotaxime — single dose', 'Antibiotics & antimicrobials', '9.2', 'IV', 'Give single dose cefotaxime 100 mg/kg IV', [{ lo: 100, hi: 100, every: null, note: 'single dose' }]),
+    D('Ceftriaxone', 'Antibiotics & antimicrobials', '9.4', 'IM / IV', 'Ceftriaxone (IM/IV) — 100 mg/kg once daily (any age)', [{ lo: 100, hi: 100, every: 24 }]),
+    D('Amoxicillin (oral)', 'Antibiotics & antimicrobials', '9.4', 'Oral', 'Oral amoxicillin 50 mg/kg every 12 hours for at least 7 days', [{ lo: 50, hi: 50, every: 12 }]),
+    D('Metronidazole', 'Antibiotics & antimicrobials', '11.6', 'IV', 'Metronidazole 7.5 mg/kg/dose IV q12h For anaerobic cover', [{ lo: 7.5, hi: 7.5, every: 12 }]),
+    D('Vancomycin — loading', 'Antibiotics & antimicrobials', '9.6', 'IV', 'Loading Dose (e.g., 25–30 mg/kg), then maintenance dose guided by therapeutic drug monitoring (TDM).', [{ lo: 25, hi: 30, every: null, note: 'loading; then by TDM' }]),
+    D('Aciclovir', 'Antibiotics & antimicrobials', '9.2', 'IV', 'aciclovir IV 20 mg/kg 8-hrly', [{ lo: 20, hi: 20, every: 8 }]),
+    D('Artesunate', 'Antibiotics & antimicrobials', '9.1', 'IV', 'Artesunate IV 3mg/kg for three days.', [{ lo: 3, hi: 3, every: 24, note: 'for three days' }]),
+    D('Trimethoprim', 'Antibiotics & antimicrobials', '11.11', 'Oral', 'trimethoprim 2 mg/kg as single night-time dose', [{ lo: 2, hi: 2, every: 24, note: 'single night-time dose' }]),
+    D('Phenobarbital', 'Anticonvulsants & sedation', '7.1', 'IV / oral', 'Loading dose: 20 mg/kg intravenous (IV) in 10 minutes · If seizures continue, additional loading doses of 5 to 10 mg/kg IV in ten minutes may be given. · Maintenance dose: 3 to 5 mg/kg/day orally (PO) or IV every 12 hours; should be started 12 to 24 hours after the loading dose.', [
+        { label: 'Loading', lo: 20, hi: 20, every: null, note: 'IV in 10 minutes' }, { label: 'Additional loading', lo: 5, hi: 10, every: null, note: 'IV in ten minutes' }, { label: 'Maintenance', lo: 3, hi: 5, per: 'day', every: 12 }]),
+    D('Levetiracetam (Keppra®)', 'Anticonvulsants & sedation', '7.1', 'IV', 'Loading dose: 20-40 mg/kg IV · Maintenance dose: 5-10 mg/kg/day every 12 hours; should be started 24 hours after loading dose. Maximum 60mg/kg.', [
+        { label: 'Loading', lo: 20, hi: 40, every: null }, { label: 'Maintenance', lo: 5, hi: 10, per: 'day', every: 12 }], { maxDayKg: 60 }),
+    D('Phenytoin', 'Anticonvulsants & sedation', '7.1', 'IV', 'Loading dose: 15 to 20 mg/kg IV · Maintenance dose: 4 to 8 mg/kg/day every 8 hours', [
+        { label: 'Loading', lo: 15, hi: 20, every: null }, { label: 'Maintenance', lo: 4, hi: 8, per: 'day', every: 8 }]),
+    D('Diazepam', 'Anticonvulsants & sedation', '7.1', 'IV', 'Diazepam: 0.25-0.5 mg/kg/dose IV; infusion: 0.7-2.7 mg/h', [{ lo: 0.25, hi: 0.5, every: null }]),
+    D('Lorazepam', 'Anticonvulsants & sedation', '7.1', 'IV', 'Lorazepam: 0.05 to 0.1 mg/kg/dose IV', [{ lo: 0.05, hi: 0.1, every: null }]),
+    D('Midazolam', 'Anticonvulsants & sedation', '7.1', 'IV', 'Midazolam: 0.15 mg/kg/dose IV; infusion: 0.06-0.4 mg/kg/hr', [{ lo: 0.15, hi: 0.15, every: null }, { label: 'Infusion', lo: 0.06, hi: 0.4, unit: 'mg/h', every: null }]),
+    D('Lidocaine', 'Anticonvulsants & sedation', '7.1', 'IV', 'Loading dose: of 2 mg/kg IV over 10 minutes · Maintenance dose: 6mg/kg/h IV To be given after 24 hours followed by decreasing infusion rates every 12 hours of 6,4, and 2 mg/kg/hr', [
+        { label: 'Loading', lo: 2, hi: 2, every: null, note: 'over 10 minutes' }, { label: 'Maintenance', lo: 6, hi: 6, unit: 'mg/h', every: null, note: 'then 4, then 2 mg/kg/hr, every 12 hours' }]),
+    D('Hydrocortisone', 'Heart & circulation', '3.3', 'IV', '1 mg/kg IV bolus · 0.5–1 mg/kg IV every 8 hours', [{ label: 'Bolus', lo: 1, hi: 1, every: null }, { label: 'Then', lo: 0.5, hi: 1, every: 8 }]),
+    D('Adenosine', 'Heart & circulation', '3.4', 'IV rapid push', 'Rapid push of adenosine; 0.2 mg/kg IV · Brief termination with reinitiation of SVT · Rapid push of adenosine 0.3-0.4 mg/kg IV', [{ label: 'First', lo: 0.2, hi: 0.2, every: null }, { label: 'Second', lo: 0.3, hi: 0.4, every: null }]),
+    D('Esmolol', 'Heart & circulation', '3.4', 'IV', 'Esmolol 500 mcg/kg IV; 500 mcg/kg rapid IV bolus followed by 50–200 mcg/kg/min', [{ label: 'Bolus', lo: 500, hi: 500, unit: 'mcg', every: null }]),
+    D('Amiodarone', 'Heart & circulation', '3.4', 'IV', 'Amiodarone 5 mg/kg IV; Loading 5 mg/kg over 20–60 min (infusion rate not exceeding 0.25 mg/kg/min)', [{ label: 'Loading', lo: 5, hi: 5, every: null, note: 'over 20–60 min' }]),
+    D('Propranolol', 'Heart & circulation', '3.4', 'Oral', 'Propranolol 2-4 mg/kg/d', [{ lo: 2, hi: 4, per: 'day', every: null }]),
+    D('Digoxin', 'Heart & circulation', '3.4', 'Oral', 'Digoxin 10 mcg/kg/d', [{ lo: 10, hi: 10, unit: 'mcg', per: 'day', every: null }]),
+    D('Ibuprofen (PDA)', 'Heart & circulation', '3.2', 'IV / oral', 'If PDA diagnosed at < 7 days of age: IV Ibuprofen: 10 mg/kg initial dose, then 5 mg/kg at 24-hour intervals × 2 doses · If PDA diagnosed at ≥ 7 days of age: Oral Ibuprofen: 20 mg/kg on Day 1, then 10 mg/kg daily × 2 days', [
+        { age: 'week1', label: 'IV — first', lo: 10, hi: 10, every: null }, { age: 'week1', label: 'IV — then × 2 doses', lo: 5, hi: 5, every: 24 },
+        { age: 'after', label: 'Oral — Day 1', lo: 20, hi: 20, every: null }, { age: 'after', label: 'Oral — then × 2 days', lo: 10, hi: 10, every: 24 }]),
+    D('Paracetamol (PDA)', 'Heart & circulation', '3.2', 'Oral / IV', 'Start Paracetamol 15 mg/kg every 6 hours for 5–7 days', [{ lo: 15, hi: 15, every: 6, note: 'for 5–7 days' }]),
+    D('Milrinone — loading', 'Heart & circulation', '2.9', 'IV', 'Loading: 50 mcg/kg over ≥60 min (omit loading if hypotensive/renal compromise)', [{ lo: 50, hi: 50, unit: 'mcg', every: null, note: 'over ≥60 min' }]),
+    D('Frusemide', 'Heart & circulation', '4.9', 'IV', 'Frusemide 2-4mg/kg iv, maximum 12mg/kg/day', [{ lo: 2, hi: 4, every: null }], { maxDayKg: 12 }),
+    D('Sildenafil (PO/NG)', 'Breathing', '2.9', 'Oral / NG', 'Sildenafil (PO/NG) | 1–2 mg/kg q6h', [{ lo: 1, hi: 2, every: 6 }]),
+    D('Caffeine citrate', 'Breathing', '2.8', 'IV / oral', 'Dose of Caffeine citrate IV or orally: Loading dose: 20 mg/kg/dose. Maintenance: 10 mg/kg/dose once daily.', [{ label: 'Loading', lo: 20, hi: 20, every: null }, { label: 'Maintenance', lo: 10, hi: 10, every: 24 }]),
+    D('Survanta®', 'Breathing', '2.8', 'ETT', 'Survanta®: 100mg/kg =4 ml/ Kg, can be repeated in 6 hours.', [{ lo: 4, hi: 4, unit: 'ml', every: null, note: 'can be repeated in 6 hours' }]),
+    D('Curosurf®', 'Breathing', '2.8', 'ETT', 'Curosurf®: 1.25ml/kg, can be repeated in 12 hours', [{ lo: 1.25, hi: 1.25, unit: 'ml', every: null, note: 'can be repeated in 12 hours' }]),
+    D('Infasurf® (Calfactant)', 'Breathing', '2.8', 'ETT', 'Infasurf® (Calfactant) 3ml/kg: can be repeated in 12 hours.', [{ lo: 3, hi: 3, unit: 'ml', every: null, note: 'can be repeated in 12 hours' }]),
+    D('Hydrocortisone (refractory hypotension)', 'Breathing', '2.8', 'IV', 'intravenous hydrocortisone (1 mg/kg/dose every 8 hours)', [{ lo: 1, hi: 1, every: 8 }]),
+    D('10% dextrose bolus', 'Glucose, fluids & electrolytes', '5.3', 'IV', 'Give IV 10% glucose 2.5ml/kg.', [{ lo: 2.5, hi: 2.5, unit: 'ml', every: null }]),
+    D('40% dextrose gel', 'Glucose, fluids & electrolytes', '5.3', 'Buccal', '40% dextrose gel 200mg/kg massaged into the buccal mucosa · Repeat glucose gel maximum 2 doses per episode, 6 doses in 48 hours', [{ lo: 200, hi: 200, every: null, note: '= 0.5 ml/kg of 40% gel' }]),
+    D('Glucagon', 'Glucose, fluids & electrolytes', '5.3', 'IM', 'intramuscular glucagon (200 micrograms/kg)', [{ lo: 200, hi: 200, unit: 'mcg', every: null }]),
+    D('Calcium gluconate — bolus', 'Glucose, fluids & electrolytes', '4.1', 'IV', 'an initial bolus of Ca gluconate 1 – 2 ml/kg', [{ lo: 1, hi: 2, unit: 'ml', every: null }]),
+    D('MgSO4 50% (4mEq/ml)', 'Glucose, fluids & electrolytes', '4.1', 'IV', 'MgSo4 50%, (4mEq/ml), in a dose of 0.8 mEq / kg i.e. 0.2 ml/ kg added to the 24 hr fluid', [{ lo: 0.2, hi: 0.2, unit: 'ml', per: 'day', every: null, note: 'added to the 24 hr fluid' }]),
+    D('Sodium chloride 0.9% or HAS 4.5%', 'Glucose, fluids & electrolytes', '11.8', 'IV', 'Infuse either sodium chloride 0.9% or human albumin solution (HAS) 4.5% 20 mL/kg over 1 hr', [{ lo: 20, hi: 20, unit: 'ml', every: null, note: 'over 1 hr' }]),
+    D('Fluid bolus (shock)', 'Glucose, fluids & electrolytes', '3.3', 'IV', 'Administer 10–20 mL/kg isotonic saline bolus if perfusion poor', [{ lo: 10, hi: 20, unit: 'ml', every: null }]),
+    D('Packed red cells', 'Blood & blood products', '6.1', 'IV', 'Transfuse 15 ml/kg Packed Red Blood Cells (RBCs) per transfusion', [{ lo: 15, hi: 15, unit: 'ml', every: null }]),
+    D('Fresh frozen plasma (FFP)', 'Blood & blood products', '6.3', 'IV', 'The standard dose of FFP is 10–20 mL/kg, infused over 30-60 minutes.', [{ lo: 10, hi: 20, unit: 'ml', every: null, note: 'over 30-60 minutes' }]),
+    D('Platelets', 'Blood & blood products', '6.4', 'IV', 'Transfuse 20 ml/kg for babies with the platelet count < 50 x 109/L, and 15 ml/kg for babies with higher counts.', [{ label: 'Count < 50', lo: 20, hi: 20, unit: 'ml', every: null }, { label: 'Higher counts', lo: 15, hi: 15, unit: 'ml', every: null }]),
+    D('Calcium gluconate 10% during exchange', 'Blood & blood products', '5.7', 'IV slow', 'Give 10% calcium gluconate (1 mL/kg slow IV) after every ~100 mL of blood exchanged', [{ lo: 1, hi: 1, unit: 'ml', every: null, note: 'after every ~100 mL exchanged' }]),
+    D('Recombinant FVIIa', 'Blood & blood products', '2.12', 'IV push', 'The dose is 90 µ cg/kg / dose, rapid IV push, every 2 hours until the bleeding ceases.', [{ lo: 90, hi: 90, unit: 'mcg', every: 2, note: 'until the bleeding ceases' }]),
+    D('Epinephrine 1:10,000 (0.1mg/ml)', 'Resuscitation', '1.3', 'UVC / IV / IO / ETT', 'Concentration 1:10,000 (0.1mg/ml) · ETT dose 0.5 – 1 ml/kg · UVC / IV (or Intraosseous) dose 0.1- 0.3 ml/kg (0.2ml/kg) follow with a 3ml flush NS · Repeat dose every 3 – 5 minutes', [
+        { label: 'UVC / IV / IO', lo: 0.1, hi: 0.3, unit: 'ml', every: null, note: '0.2ml/kg; follow with a 3ml flush NS' }, { label: 'ETT', lo: 0.5, hi: 1, unit: 'ml', every: null }]),
+    D('Volume expansion', 'Resuscitation', '1.3', 'Umbilical vein', 'Dose = 10 mL/kg · Route = Umbilical vein · Rate = Over 5 to 10 minutes', [{ lo: 10, hi: 10, unit: 'ml', every: null, note: 'over 5 to 10 minutes' }]),
+    D('Paracetamol (fever)', 'Pain & fever', '9.5', 'Oral', 'Paracetamol, orally, 10mg/kg/dose, 6-hourly when needed until fever subsides.', [{ lo: 10, hi: 10, every: 6, note: 'when needed' }]),
+    D('Paracetamol (dengue)', 'Pain & fever', '9.15', 'Oral', 'Paracetamol: 10–15 mg/kg/dose q6h (max 60 mg/kg/da', [{ lo: 10, hi: 15, every: 6 }], { maxDayKg: 60 }),
+    D('Isoniazid (H)', 'Tuberculosis', '9.14', 'PO / IV', 'Isoniazid (H) | 10–15 mg/kg (Max 300 mg/day)', [{ lo: 10, hi: 15, every: 24 }], { maxDay: 300 }),
+    D('Rifampicin (R)', 'Tuberculosis', '9.14', 'PO / IV', 'Rifampicin (R) | 15–20 mg/kg (Max 600 mg/day)', [{ lo: 15, hi: 20, every: 24 }], { maxDay: 600 }),
+    D('Pyrazinamide (Z)', 'Tuberculosis', '9.14', 'PO / IV', 'Pyrazinamide (Z) | 30–40 mg/kg (Max 2g/day)', [{ lo: 30, hi: 40, every: 24 }], { maxDay: 2000 }),
+    D('Ethambutol (E)', 'Tuberculosis', '9.14', 'PO / IV', 'Ethambutol (E) | 20–25 mg/kg (Max 1g/day)', [{ lo: 20, hi: 25, every: 24 }], { maxDay: 1000 }),
+    D('Iron (elemental)', 'Other', '6.1', 'Oral', 'Start or increase oral elemental iron: 3 mg/kg/dose, 12-hourly · prophylactic dose: 1–2 mg/kg/dose once daily', [{ label: 'Treatment', lo: 3, hi: 3, every: 12 }, { label: 'Prophylactic', lo: 1, hi: 2, every: 24 }]),
+    D('NTBC', 'Metabolic', '8.4', 'Oral', 'NTBC | Tyrosinemia 1-2 mg/kg/once a day', [{ lo: 1, hi: 2, every: 24 }]),
+    D('Betaine', 'Metabolic', '8.4', 'Oral', 'Betaine | Homocystinuria 120 mg/kg/d in 3 doses', [{ lo: 120, hi: 120, per: 'day', times: 3 }]),
+    D('Sodium benzoate', 'Metabolic', '8.4', 'Oral', 'Sodium benzoate | Urea cycle defects 250 mg/kg/d in 3 doses', [{ lo: 250, hi: 250, per: 'day', times: 3 }]),
+    D('Sodium phenylbutyrate', 'Metabolic', '8.4', 'Oral', 'Sodium phenylbutyrate | Urea cycle defects 250 mg/kg/d in 3 doses', [{ lo: 250, hi: 250, per: 'day', times: 3 }]),
+    D('Arginine', 'Metabolic', '8.4', 'Oral', 'Arginine | Urea cycle defects 250 mg/kg/d in 3 doses', [{ lo: 250, hi: 250, per: 'day', times: 3 }]),
+    D('Biotin', 'Metabolic', '8.4', 'Oral', 'Biotin | Propionic aciduria 15 mg/kg/ once a day', [{ lo: 15, hi: 15, every: 24 }]),
 ];
 
-/** The dose of a DOSES row for a weight: '— ' without one. */
-export function doseFor(row, wt) {
-    const [, , , lo, hi, unit] = row;
-    if (!pos(wt)) return '—';
-    return `${range(lo * wt, hi * wt, unit === 'mcg' ? 0 : 2)} ${unit}`;
+/** The doses of a medicine for a baby's age in days ('' = unknown: every dose). */
+export function dosesForAge(drug, ageDays) {
+    const a = num(ageDays);
+    if (!Number.isFinite(a)) return drug.doses;
+    const want = a <= 7 ? 'week1' : 'after';
+    return drug.doses.filter((d) => d.age === 'all' || d.age === want);
+}
+
+const AGE_LABEL = { week1: 'First week of life', after: 'After the first week' };
+const freqText = (d) => {
+    if (d.times) return `in ${d.times} doses a day`;
+    if (!d.every) return d.per === 'day' ? 'a day' : '';
+    if (d.every === 24) return 'once a day';
+    return `every ${d.every} hours`;
+};
+
+/**
+ * A dose worked out for a weight: { title, perKg, dose, unit, freq, day, warn }.
+ * The dose is per dose (a per-day dose divided by the number of doses); the
+ * day total is shown when the book gives how often; a printed maximum caps it.
+ */
+export function workDose(drug, d, wt) {
+    const w = num(wt);
+    const unit = d.unit.replace('/h', '');
+    const rate = d.unit.endsWith('/h') ? '/h' : '';
+    const perKg = `${range(d.lo, d.hi, 3)} ${d.unit.replace('/h', '')}/kg${rate ? '/hr' : d.per === 'day' ? '/day' : ''}`;
+    const title = [d.label, AGE_LABEL[d.age]].filter(Boolean).join(' · ');
+    const timesADay = d.times || (d.every ? 24 / d.every : 0);
+    const freq = freqText(d) + (d.per === 'day' && d.every && d.every !== 24 ? ' (the day’s dose divided)' : '');
+    if (!pos(w)) return { title, perKg, dose: '', unit, freq, day: '', warn: '', note: d.note || '' };
+    let lo = d.lo * w;
+    let hi = d.hi * w;
+    let dayLo = d.per === 'day' ? lo : lo * timesADay;
+    let dayHi = d.per === 'day' ? hi : hi * timesADay;
+    if (d.per === 'day' && timesADay) { lo /= timesADay; hi /= timesADay; }
+    let warn = '';
+    const cap = drug.maxDay ?? (drug.maxDayKg ? drug.maxDayKg * w : null);
+    if (cap != null && timesADay && dayHi > cap) {
+        warn = `Maximum ${fmt(cap, 1)} ${unit}/day as printed`;
+        dayHi = Math.min(dayHi, cap);
+        dayLo = Math.min(dayLo, cap);
+        hi = Math.min(hi, cap / timesADay);
+        lo = Math.min(lo, hi);
+    } else if (cap != null && !timesADay) {
+        warn = `Maximum ${fmt(cap, 1)} ${unit} a day as printed`;
+    }
+    const digits = unit === 'mcg' ? 0 : hi < 1 ? 3 : 2;
+    return {
+        title, perKg, dose: range(lo, hi, digits), unit: `${unit}${rate}`, freq,
+        day: timesADay && timesADay !== 1 && !rate ? `${range(dayLo, dayHi, digits)} ${unit}/day` : '',
+        warn, note: d.note || '',
+    };
 }
 
 // ---- Continuous infusions, as printed ----------------------------------------
@@ -158,7 +221,7 @@ const perDay = (mlKgDay, wt) => mlKgDay * wt;
 
 export const CALCS = [
     {
-        id: 'fluids', title: 'Daily fluids', sec: '4.1',
+        id: 'fluids', group: 'Fluids & nutrition', title: 'Daily fluids', sec: '4.1',
         fields: [WT, { k: 'rate', label: 'Fluid', unit: 'ml/kg/day', def: 60 }],
         run: ({ wt, rate }) => (pos(wt, rate) ? [
             { label: 'Total a day', value: fmt(perDay(rate, wt)), unit: 'ml/day' },
@@ -173,7 +236,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'feeds', title: 'Enteral feeds', sec: '4.5',
+        id: 'feeds', group: 'Fluids & nutrition', title: 'Enteral feeds', sec: '4.5',
         fields: [WT, { k: 'rate', label: 'Feeds', unit: 'ml/kg/day', def: 30 }, { k: 'n', label: 'Feeds a day', kind: 'select', def: '8', options: [['8', '8 (3-hourly)'], ['12', '12 (2-hourly)']] }],
         run: ({ wt, rate, n }) => (pos(wt, rate) ? [
             { label: 'Total a day', value: fmt(perDay(rate, wt)), unit: 'ml/day' },
@@ -188,7 +251,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'gir', title: 'Glucose infusion rate (GIR)', sec: '5.4',
+        id: 'gir', group: 'Glucose', title: 'Glucose infusion rate (GIR)', sec: '5.4',
         fields: [{ k: 'pct', label: 'Glucose', unit: '%', def: 10 }, { k: 'rate', label: 'Fluid rate', unit: 'ml/kg/day', def: 60 }, { ...WT, optional: true }],
         run: ({ pct, rate, wt }) => {
             const g = gir(pct, rate);
@@ -208,7 +271,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'hypo', title: 'Hypoglycaemia: bolus and infusion', sec: '5.3',
+        id: 'hypo', group: 'Glucose', title: 'Hypoglycaemia: bolus and infusion', sec: '5.3',
         fields: [WT],
         run: ({ wt }) => (pos(wt) ? [
             { label: '10% glucose bolus (2.5 ml/kg)', value: fmt(2.5 * wt, 2), unit: 'ml' },
@@ -223,7 +286,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'resus', title: 'Resuscitation drugs', sec: '1.3',
+        id: 'resus', group: 'Medicines', title: 'Resuscitation drugs', sec: '1.3',
         fields: [WT],
         run: ({ wt }) => (pos(wt) ? [
             { label: 'Epinephrine UVC / IV / IO (0.1–0.3 ml/kg)', value: `${range(0.1 * wt, 0.3 * wt, 2)} (0.2 ml/kg = ${fmt(0.2 * wt, 2)})`, unit: 'ml of 1:10,000' },
@@ -236,7 +299,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'sodium', title: 'Sodium deficit', sec: '4.1',
+        id: 'sodium', group: 'Fluids & nutrition', title: 'Sodium deficit', sec: '4.1',
         fields: [WT, { k: 'na', label: 'Serum Na', unit: 'mEq/L' }],
         run: ({ wt, na }) => {
             const d = naDeficit(na, wt);
@@ -256,7 +319,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'lytes', title: 'Electrolytes: daily needs', sec: '4.1',
+        id: 'lytes', group: 'Fluids & nutrition', title: 'Electrolytes: daily needs', sec: '4.1',
         fields: [WT, { k: 'term', label: 'Baby', kind: 'select', def: 'term', options: [['term', 'Term'], ['preterm', 'Preterm']] }],
         run: ({ wt, term }) => {
             if (!pos(wt)) return [];
@@ -276,7 +339,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'weight', title: 'Weight loss since birth', sec: '4.1',
+        id: 'weight', group: 'Fluids & nutrition', title: 'Weight loss since birth', sec: '4.1',
         fields: [{ k: 'birth', label: 'Birth weight', unit: 'kg' }, { ...WT, label: 'Weight today' }],
         run: ({ birth, wt }) => {
             const c = weightChange(birth, wt);
@@ -286,7 +349,7 @@ export const CALCS = [
         printed: ['the expected wt loss in the 1st 5 -7 days (normally 10 -15% of birth wt in term infant and 15 -20% in preterm)'],
     },
     {
-        id: 'exchange', title: 'Exchange transfusion volume', sec: '5.7',
+        id: 'exchange', group: 'Blood & jaundice', title: 'Exchange transfusion volume', sec: '5.7',
         fields: [WT],
         run: ({ wt }) => (pos(wt) ? [
             { label: 'Double volume exchange (160–180 ml/kg)', value: range(160 * wt, 180 * wt, 0), unit: 'ml' },
@@ -298,7 +361,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'pet', title: 'Partial exchange transfusion (PET)', sec: '6.10',
+        id: 'pet', group: 'Blood & jaundice', title: 'Partial exchange transfusion (PET)', sec: '6.10',
         fields: [WT, { k: 'bv', label: 'Blood volume', kind: 'select', def: '85', options: [['85', '85 ml/kg (term)'], ['90', '90 ml/kg (preterm)']] }, { k: 'obs', label: 'Observed Hct', unit: '%' }, { k: 'des', label: 'Desired Hct', unit: '%', def: 55 }],
         run: ({ wt, bv, obs, des }) => {
             const v = petVolume(num(bv), wt, obs, des);
@@ -315,7 +378,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'blood', title: 'Blood products', sec: '6.11',
+        id: 'blood', group: 'Blood & jaundice', title: 'Blood products', sec: '6.11',
         fields: [WT],
         run: ({ wt }) => (pos(wt) ? [
             { label: 'Packed red cells 15 ml/kg (6.1)', value: fmt(15 * wt, 0), unit: 'ml' },
@@ -331,7 +394,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'insulin', title: 'Insulin infusion', sec: '5.4',
+        id: 'insulin', group: 'Glucose', title: 'Insulin infusion', sec: '5.4',
         fields: [WT, { k: 'dose', label: 'Dose', unit: 'units/kg/hr', def: 0.05 }],
         run: ({ wt, dose }) => (pos(wt, dose) ? [
             { label: 'Rate (5 units in 50 ml = 0.1 units/ml)', value: fmt((dose * wt) / 0.1, 2), unit: 'ml/h' },
@@ -343,7 +406,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'kidney', title: 'Fluid overload and GFR', sec: '4.9',
+        id: 'kidney', group: 'Breathing & kidney', title: 'Fluid overload and GFR', sec: '4.9',
         fields: [{ ...WT, label: 'Admission weight' }, { k: 'in', label: 'Total fluid in', unit: 'L' }, { k: 'out', label: 'Total fluid out', unit: 'L' }, { k: 'cm', label: 'Height', unit: 'cm' }, { k: 'scr', label: 'Serum creatinine', unit: 'mg/dL' }],
         run: ({ wt, in: fin, out, cm, scr }) => {
             const fo = fluidOverload(fin, out, wt);
@@ -361,7 +424,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'oi', title: 'Oxygenation index and tidal volume', sec: '2.10',
+        id: 'oi', group: 'Breathing & kidney', title: 'Oxygenation index and tidal volume', sec: '2.10',
         fields: [{ k: 'map', label: 'Mean airway pressure', unit: 'cm H2O' }, { k: 'fio2', label: 'FiO2', unit: '%' }, { k: 'pao2', label: 'PaO2', unit: 'mmHg' }, { ...WT, optional: true }],
         run: ({ map, fio2, pao2, wt }) => {
             const oi = oxygenationIndex(map, fio2, pao2);
@@ -378,10 +441,10 @@ export const CALCS = [
         ],
     },
     {
-        id: 'age', title: 'Corrected gestational age', sec: '10.2',
-        fields: [{ k: 'gaw', label: 'Gestational age at birth', unit: 'weeks' }, { k: 'gad', label: '+ days', unit: 'days', def: 0 }, { k: 'days', label: 'Age now', unit: 'days' }],
-        run: ({ gaw, gad, days }) => {
-            const a = correctedAge(gaw, gad, days);
+        id: 'age', group: 'Age', title: 'Corrected gestational age', sec: '10.2',
+        fields: [{ k: 'gaw', label: 'Gestational age at birth', unit: 'weeks' }, { k: 'gad', label: '+ days', unit: 'days', def: 0 }, { k: 'age', label: 'Age now', unit: 'days' }],
+        run: ({ gaw, gad, age }) => {
+            const a = correctedAge(gaw, gad, age);
             if (!a) return [];
             return [
                 { label: 'Postmenstrual (corrected gestational) age', value: a.pmaText },
@@ -395,7 +458,7 @@ export const CALCS = [
         ],
     },
     {
-        id: 'bili', title: 'Bilirubin units', sec: '5.5',
+        id: 'bili', group: 'Blood & jaundice', title: 'Bilirubin units', sec: '5.5',
         fields: [{ k: 'mg', label: 'Bilirubin', unit: 'mg/dL' }, { k: 'umol', label: 'or', unit: 'µmol/L' }],
         run: ({ mg, umol }) => [
             ...(ok(mg) ? [{ label: `${fmt(mg, 1)} mg/dL`, value: fmt(mg * BILI_FACTOR, 0), unit: 'µmol/L' }] : []),

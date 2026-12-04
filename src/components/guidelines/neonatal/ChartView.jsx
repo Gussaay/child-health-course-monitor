@@ -321,52 +321,128 @@ function FlowWalker({ chart }) {
 // the printed words of that box, and a button for each printed way on.
 const firstLine = (lines = []) => String(lines.find((l) => l.replace(/^[#>~-]+\s*/, '').trim()) || '').replace(/^[#>~-]+\s*/, '').replace(/\*\*/g, '');
 
+// The way from the start to a step (the first one found), for "go to this box".
+function pathTo(flow, target) {
+    const start = walkStep(flow).id;
+    const prev = { [start]: null };
+    const queue = [start];
+    while (queue.length) {
+        const at = queue.shift();
+        if (at === target) break;
+        walkStep(flow, at).out.forEach((o) => { if (!(o.to in prev)) { prev[o.to] = { from: at, label: o.label }; queue.push(o.to); } });
+    }
+    if (!(target in prev)) return [{ id: start }];
+    const out = [{ id: target }];
+    let cur = target;
+    while (prev[cur]) { out.unshift({ id: prev[cur].from, label: prev[cur].label }); cur = prev[cur].from; }
+    return out;
+}
+
+const Arrow = ({ label, onClick, active = false }) => (
+    <div className="flex flex-col items-center py-0.5" aria-hidden={!label}>
+        <span className="h-3 w-0.5 bg-slate-400" />
+        {label ? (
+            onClick
+                ? <button type="button" onClick={onClick} className={`max-w-full rounded-full border px-2.5 py-0.5 text-xs font-bold ${active ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}`}><Rich text={label} /></button>
+                : <span className={`max-w-full rounded-full border px-2.5 py-0.5 text-center text-xs font-bold ${active ? 'border-emerald-600 bg-emerald-50 text-emerald-800' : 'border-slate-300 bg-white text-slate-700'}`}><Rich text={label} /></span>
+        ) : null}
+        <ArrowDown size={16} className="-mt-0.5 text-slate-400" />
+    </div>
+);
+
+// One box of the flowchart: the printed words; a passed box is small and opens again on a tap.
+function StepBox({ lines, state = 'now', onClick }) {
+    const look = state === 'now' ? 'border-2 border-[#13294b] bg-sky-50 shadow-md' : state === 'end' ? 'border-2 border-emerald-600 bg-emerald-50 shadow-md' : 'border border-slate-300 bg-white opacity-80 hover:opacity-100';
+    const body = <TypedText lines={lines} />;
+    return onClick
+        ? <button type="button" onClick={onClick} className={`block w-full rounded-xl px-3 py-2 text-start ${look}`}>{body}</button>
+        : <div className={`rounded-xl px-3 py-2.5 ${look}`} data-testid="ng-decision-step">{body}</div>;
+}
+
+// Decision support: the flowchart drawn box by box, from the start to where
+// you are; at each box a button for every printed way on (all the options).
 function StepsWalker({ flow }) {
     const start = walkStep(flow).id;
     const [path, setPath] = useState([{ id: start }]);
+    const [whole, setWhole] = useState(false);
     const step = walkStep(flow, path[path.length - 1].id);
     const go = (to, label) => setPath((p) => [...p.slice(0, -1), { ...p[p.length - 1], label }, { id: to }]);
-    const many = step.out.length > 1;
+    const back = (i) => setPath((x) => [...x.slice(0, i), { id: x[i].id }]);
+    const tab = (on) => `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${on ? 'bg-[#13294b] text-white' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}`;
+    const end = step.out.length === 0;
     return (
         <div className="space-y-3" data-testid="ng-decision">
-            {path.length > 1 && (
-                <ol className="space-y-1 text-xs text-slate-500" data-testid="ng-decision-path">
+            <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setWhole(false)} aria-pressed={!whole} className={tab(!whole)} data-testid="ng-flow-steps"><Waypoints size={14} />Step by step</button>
+                <button type="button" onClick={() => setWhole(true)} aria-pressed={whole} className={tab(whole)} data-testid="ng-flow-whole"><ListTree size={14} />Whole flow (all options)</button>
+            </div>
+            {whole ? (
+                <WholeFlow flow={flow} here={step.id} onPick={(id) => { setPath(pathTo(flow, id)); setWhole(false); }} />
+            ) : (
+                <div className="mx-auto max-w-2xl">
                     {path.slice(0, -1).map((p, i) => (
-                        <li key={`${p.id}-${i}`} className="flex gap-1.5"><span className="shrink-0">{i + 1}.</span>
-                            <button type="button" onClick={() => setPath((x) => [...x.slice(0, i), { id: p.id }])} className="min-w-0 text-start hover:underline">{firstLine(walkStep(flow, p.id).lines)}{p.label ? <b className="ms-1 text-slate-700">→ {p.label}</b> : null}</button>
-                        </li>
+                        <React.Fragment key={`${p.id}-${i}`}>
+                            <StepBox lines={walkStep(flow, p.id).lines} state="past" onClick={() => back(i)} />
+                            <Arrow label={p.label} active />
+                        </React.Fragment>
                     ))}
-                </ol>
+                    <StepBox lines={step.lines} state={end ? 'end' : 'now'} />
+                    {step.out.length > 0 && (
+                        <div className="pt-1">
+                            {step.out.length > 1 && <p className="pb-1 text-center text-xs font-bold uppercase tracking-wide text-slate-500">Choose what applies</p>}
+                            <div className={step.out.length > 1 ? 'grid gap-2 sm:grid-cols-2' : 'flex justify-center'}>
+                                {step.out.map((e) => (
+                                    <button key={`${e.to}-${e.label}`} type="button" onClick={() => go(e.to, e.label)} data-testid="ng-decision-next"
+                                        className={`flex items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-start text-sm font-bold ${e.label ? 'bg-[#13294b] text-white hover:bg-[#1f497d]' : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>
+                                        <span><Rich text={e.label || 'Next'} /></span><ArrowDown size={16} className="shrink-0" />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                    {end && <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-center text-sm font-semibold text-emerald-800" data-testid="ng-decision-end">End of the steps printed on this flowchart.</p>}
+                    <div className="mt-3 flex flex-wrap justify-center gap-2 border-t border-slate-100 pt-2">
+                        <button type="button" onClick={() => setPath((p) => (p.length > 1 ? [...p.slice(0, -2), { id: p[p.length - 2].id }] : p))} disabled={path.length < 2} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40"><Undo2 size={14} />Back a step</button>
+                        <button type="button" onClick={() => setPath([{ id: start }])} disabled={path.length < 2} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40"><RotateCcw size={14} />Start again</button>
+                    </div>
+                </div>
             )}
-            <div className="rounded-xl border-2 border-[#2f6aa8] bg-sky-50 px-3 py-2.5" data-testid="ng-decision-step"><TypedText lines={step.lines} /></div>
-            {many && <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Choose what applies</p>}
-            <div className={many ? 'grid gap-2 sm:grid-cols-2' : 'flex flex-wrap gap-2'}>
-                {step.out.map((e) => (
-                    <button key={`${e.to}-${e.label}`} type="button" onClick={() => go(e.to, e.label)} data-testid="ng-decision-next"
-                        className={`inline-flex items-center justify-between gap-1.5 rounded-lg px-4 py-2 text-start text-sm font-bold ${e.label ? 'bg-[#13294b] text-white hover:bg-[#1f497d]' : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>
-                        <span><Rich text={e.label || 'Next'} /></span><ArrowRight size={15} className="shrink-0 rtl:-scale-x-100" />
-                    </button>
-                ))}
-                {step.out.length === 0 && <p className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700" data-testid="ng-decision-end">End of the steps printed on this flowchart.</p>}
-            </div>
-            <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-2">
-                <button type="button" onClick={() => setPath((p) => (p.length > 1 ? [...p.slice(0, -2), { id: p[p.length - 2].id }] : p))} disabled={path.length < 2} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40"><Undo2 size={14} />Back a step</button>
-                <button type="button" onClick={() => setPath([{ id: start }])} disabled={path.length < 2} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40"><RotateCcw size={14} />Start again</button>
-            </div>
         </div>
     );
 }
 
-// The words of a picture-only chart, without the picture.
-function TypedFigure({ chart }) {
-    return (
-        <div className="space-y-2">
-            {(chart.text || []).length > 0 && <TypedText lines={chart.text} />}
-            {chart.table && <PictureTable table={chart.table} />}
-            {chart.table?.note && <p className="text-xs text-slate-600"><Rich text={chart.table.note} /></p>}
-            {chart.after?.length > 0 && <TypedText lines={chart.after} />}
-        </div>
-    );
+// The whole flowchart at once: every box with every printed way on, branches
+// side by side (one under another on a phone). A box met again is shown as a
+// link back to it. Tapping a box takes the walk to it.
+function WholeFlow({ flow, here, onPick }) {
+    const seen = new Set();
+    const node = (id) => {
+        const step = walkStep(flow, id);
+        if (seen.has(id)) {
+            return <button type="button" onClick={() => onPick(id)} className="rounded-lg border border-dashed border-slate-400 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-white">↩ {firstLine(step.lines)}</button>;
+        }
+        seen.add(id);
+        const one = step.out.length === 1;
+        return (
+            <div className="flex min-w-0 flex-col items-stretch">
+                <button type="button" onClick={() => onPick(id)} className={`block w-full rounded-xl px-3 py-2 text-start text-[13px] ${id === here ? 'border-2 border-emerald-600 bg-emerald-50' : 'border border-slate-300 bg-white hover:border-sky-500'}`} data-flow-node={id}>
+                    <TypedText lines={step.lines} />
+                </button>
+                {one && <><Arrow label={step.out[0].label} />{node(step.out[0].to)}</>}
+                {step.out.length > 1 && (
+                    <div className={`mt-1 grid gap-3 ${step.out.length === 2 ? 'md:grid-cols-2' : step.out.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
+                        {step.out.map((o) => (
+                            <div key={`${o.to}-${o.label}`} className="min-w-0 rounded-xl border-s-4 border-sky-200 ps-2">
+                                <Arrow label={o.label} />
+                                {node(o.to)}
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        );
+    };
+    return <div className="overflow-x-auto" data-testid="ng-flow-whole-view">{node(walkStep(flow).id)}</div>;
 }
 
 function TreeWalker({ chart }) {
@@ -396,7 +472,7 @@ function TreeWalker({ chart }) {
 
 // A flowchart with a decision tool: the picture as printed, with "Decision
 // support" above it (step by step) and the typed flowchart a tap away.
-function DecisionChart({ chart, Typed, flow = null }) {
+function DecisionChart({ chart, flow = null }) {
     const [mode, setMode] = useState('picture');
     const btn = (on) => `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-bold ${on ? 'bg-emerald-700 text-white' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}`;
     return (
@@ -404,11 +480,9 @@ function DecisionChart({ chart, Typed, flow = null }) {
             <div className="flex flex-wrap items-center gap-2" data-pdf-hide="">
                 <button type="button" onClick={() => setMode('decide')} aria-pressed={mode === 'decide'} className={btn(mode === 'decide')} data-testid="ng-decision-open"><Waypoints size={16} />Decision support</button>
                 <button type="button" onClick={() => setMode('picture')} aria-pressed={mode === 'picture'} className={btn(mode === 'picture')}><ImageIcon size={16} />Picture</button>
-                <button type="button" onClick={() => setMode('typed')} aria-pressed={mode === 'typed'} className={btn(mode === 'typed')}><ListTree size={16} />Typed</button>
             </div>
             {mode === 'picture' && <ZoomImage src={asset(chart.image)} alt={chart.title || ''} className="mx-auto w-full max-w-3xl" />}
             {mode === 'decide' && (flow ? <StepsWalker flow={flow} /> : chart.kind === 'flow' ? <FlowWalker chart={chart} /> : <TreeWalker chart={chart} />)}
-            {mode === 'typed' && <Typed chart={chart} />}
         </Frame>
     );
 }
@@ -417,10 +491,10 @@ export function ChartView({ chart }) {
     if (!chart) return null;
     switch (chart.kind) {
         case 'tiers': return <Tiers chart={chart} />;
-        case 'figure': return decisionFlow(chart.id) && chart.image ? <DecisionChart chart={chart} Typed={TypedFigure} flow={decisionFlow(chart.id)} /> : <Figure chart={chart} />;
+        case 'figure': return decisionFlow(chart.id) && chart.image ? <DecisionChart chart={chart} flow={decisionFlow(chart.id)} /> : <Figure chart={chart} />;
         case 'sum': return <Sum chart={chart} />;
-        case 'tree': return chart.image ? <DecisionChart chart={chart} Typed={Tree} /> : <Tree chart={chart} />;
-        case 'flow': return chart.image ? <DecisionChart chart={chart} Typed={Flow} /> : <Flow chart={chart} />;
+        case 'tree': return chart.image ? <DecisionChart chart={chart} /> : <Tree chart={chart} />;
+        case 'flow': return chart.image ? <DecisionChart chart={chart} /> : <Flow chart={chart} />;
         default: return null;
     }
 }
