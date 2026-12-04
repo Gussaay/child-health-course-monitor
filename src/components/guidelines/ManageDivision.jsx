@@ -9,17 +9,32 @@
 //              editor).
 // What users see is the approved copy, in the division's Interactive
 // protocol and Forms; "See as users see it" opens it.
+//
+// Small & Sick Newborn (a guidelines book): Manage is the guideline itself,
+// every section editable in its printed structure (GuidelineEditor). The
+// training manual's content is edited in the training module, not here.
 import React, { Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FileText, ClipboardList } from 'lucide-react';
 import { Spinner } from '../CommonComponents';
-import { hasInteractive } from './guidelinesModel';
+import { hasInteractive, isGuidelineBook } from './guidelinesModel';
 
 const ProtocolEditor = lazy(() => import('../imnci/protocol'));
 const CourseAnnexes = lazy(() => import('../imnci/CourseAnnexes'));
+const GuidelineEditor = lazy(() => import('./neonatal/GuidelineEditor'));
 
 export default function ManageDivision({ division, permissions = {}, place, go }) {
     const { t } = useTranslation();
+    if (isGuidelineBook(division)) {
+        return (
+            <div className="space-y-3" data-testid="pg-manage">
+                <p className="text-sm rounded-lg border border-amber-300 bg-amber-50 text-amber-900 px-3 py-2">
+                    {t('guidelines.manage.book_note', 'Every section of the guideline, in the same structure as printed. Save keeps your working copy; Approve for users publishes a section. The training manual is edited in the training module (Online Courses).')}
+                </p>
+                <Suspense fallback={<Spinner />}><GuidelineEditor canEdit={!!permissions.canManageProtocols} /></Suspense>
+            </div>
+        );
+    }
     // The working copy is the IMNCI chart booklet's; the neonatal guidelines
     // book is built from its PDF and has no working copy.
     const canProtocol = !!permissions.canManageProtocols && hasInteractive(division) && division === 'IMNCI';

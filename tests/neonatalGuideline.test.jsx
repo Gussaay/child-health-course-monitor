@@ -446,7 +446,9 @@ describe('The page', async () => {
     const go = () => {};
     it('opens on the contents page: chapter cards with names, counts and pages, the front matter last, no tabs', () => {
         const html = renderToStaticMarkup(<NeonatalGuideline place={place()} go={go} preloaded={book} />);
-        ['ng-contents', 'ng-search', 'ng-toc-menu', 'ng-expand-all', 'ng-collapse-all', 'ng-chapter-jump'].forEach((id) => expect(html).toContain(id));
+        ['ng-contents', 'ng-search', 'ng-toc-menu', 'ng-expand-all', 'ng-collapse-all'].forEach((id) => expect(html).toContain(id));
+        // the start is the search, then the contents: no chapter number row, no offline card, no quick row, no PDF
+        ['ng-chapter-jump', 'ng-offline', 'ng-quick', 'ng-suggestions'].forEach((id) => expect(html).not.toContain(`data-testid="${id}"`));
         expect(html).toContain('Perinatology Issues');
         expect(html).toContain('Chapter 11 · pp. 571');
         expect(html).toContain('6 sections');
@@ -479,12 +481,15 @@ describe('The page', async () => {
         // a list by chapter: chapter 1 open, each chart folded until opened
         expect(charts).toContain('ng-charts');
         expect(charts.match(/data-testid="ng-list-part"/g)).toHaveLength(13);
-        expect(charts).toContain('5 charts and flowcharts');
-        // chapter 1 opens by itself; the others fold
-        expect(charts.match(/data-list-item=/g)).toHaveLength(5);
+        // only the flowcharts that guide a decision: in chapter 1 the resuscitation flowchart and its assessment
+        expect(charts).toContain('2 flowcharts');
+        expect(charts.match(/data-list-item=/g)).toHaveLength(2);
+        expect(charts).not.toContain('Standard Interventions According to Level of Care');
         expect(chartsOf(book).length).toBe(5 + chartsOf(ch234).length + chartsOf(ch59all).length + chartsOf(ch1013).length);
         expect(charts).not.toContain('data-testid="ng-chart"');
-        ['Standard Interventions According to Level of Care', 'SUDAN NEONATAL RESUSCITATION FLOWCHART'].forEach((x) => expect(charts).toContain(x));
+        expect(charts).toContain('SUDAN NEONATAL RESUSCITATION FLOWCHART');
+        // any chart still opens there by its id (the quick charts)
+        expect(renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'charts', part: 'levels-of-care' })} go={go} preloaded={book} />)).toContain('data-chart="levels-of-care"');
         // a chart opens in a pop-up (a link to one chart opens it there)
         const one = renderToStaticMarkup(<NeonatalGuideline place={place({ sec: 'charts', part: 'sudan-resuscitation-flowchart' })} go={go} preloaded={book} />);
         expect(one).toContain('data-testid="ng-popup"');
@@ -510,7 +515,7 @@ describe('The page', async () => {
     });
     it('keeps every chart and form in its place in the guideline too', () => {
         const h3 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.3' })} go={go} preloaded={book} />);
-        ['ng-table', 'ng-caption', 'data-chart="sudan-resuscitation-flowchart"', 'data-chart="resuscitation-effectiveness"', 'data-chart="epinephrine-indications"', 'data-chart="thumb-position"', 'ng-aside', 'ng-check'].forEach((x) => expect(h3).toContain(x));
+        ['ng-table', 'ng-caption', 'data-chart="sudan-resuscitation-flowchart"', 'data-chart="resuscitation-effectiveness"', 'data-chart="epinephrine-indications"', 'data-chart="thumb-position"', 'ng-decision-open', 'sudan-resuscitation-flowchart.webp', 'resuscitation-effectiveness.webp'].forEach((x) => expect(h3).toContain(x));
         expect(h3).toContain('rowspan="3"');
         const h4 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.4' })} go={go} preloaded={book} />);
         expect(h4.match(/data-testid="ng-table"/g)).toHaveLength(7);
@@ -569,20 +574,43 @@ describe('Reading tools', async () => {
         // "section 7.4 Management of Pain" opens 7.4
         expect(html).toMatch(/data-testid="ng-xref"[^>]*>section 7\.4</);
     });
-    it('starts with quick charts, chapter shortcuts and suggested searches; one search box finds pages and contents too', () => {
+    it('starts with the search and the contents; suggested searches open under the search box; one search box finds pages and contents too', () => {
         const html = renderToStaticMarkup(<NeonatalGuideline place={place()} go={go} preloaded={book} />);
-        expect(html.match(/data-quick=/g)).toHaveLength(QUICK_CHARTS.length);
-        expect(html).toContain('data-testid="ng-chapter-jump"');
+        expect(html).not.toContain('data-quick=');
+        expect(html).not.toContain('data-testid="ng-chapter-jump"');
         expect(html).not.toContain('ng-toc-filter');
         expect(html.match(/type="search"/g)).toHaveLength(1);
-        expect(html).toContain('data-testid="ng-suggestions"');
+        // the suggestions are inside the search: shown only while it is in use
+        expect(html).not.toContain('data-testid="ng-suggestions"');
+        expect(html.indexOf('ng-search')).toBeLessThan(html.indexOf('ng-contents'));
         const found = renderToStaticMarkup(<NeonatalGuideline place={place({ q: 'resuscitation flowchart' })} go={go} preloaded={book} />);
         expect(found).toContain('data-testid="ng-toc-results"');
         expect(found).toContain('data-testid="ng-toc-hit"');
         const page = renderToStaticMarkup(<NeonatalGuideline place={place({ q: '245' })} go={go} preloaded={book} />);
         expect(page).toContain('data-testid="ng-goto-page"');
         expect(page).toContain('Go to page 245');
-        expect(chartsOf(book).filter((c) => QUICK_CHARTS.includes(c.id))).toHaveLength(QUICK_CHARTS.length);
+        const ids = chartsOf(book).map((c) => c.id);
+        QUICK_CHARTS.forEach((c) => expect(ids).toContain(c.id));
+    });
+    it('puts the quick charts and bookmarks on the division page', async () => {
+        const { default: QuickLinks } = await import('../src/components/guidelines/neonatal/QuickLinks');
+        const html = renderToStaticMarkup(<QuickLinks go={go} />);
+        expect(html.match(/data-quick=/g)).toHaveLength(QUICK_CHARTS.length);
+        expect(html).toContain('Resuscitation flowchart');
+    });
+    it('keeps only decision flowcharts under decision support, and walks the resuscitation flowchart step by step', async () => {
+        const { DECISION_CHARTS, isDecisionChart } = await import('../src/components/guidelines/neonatal/neonatalModel');
+        const all = chartsOf(book);
+        const ids = new Set(all.map((c) => c.id));
+        DECISION_CHARTS.forEach((id) => expect(ids.has(id), id).toBe(true));
+        expect(all.filter(isDecisionChart).length).toBe(DECISION_CHARTS.length);
+        ['levels-of-care', 'thumb-position', 'fig-326-1', 'fig-253-1'].forEach((id) => expect(isDecisionChart({ id })).toBe(false));
+        const { flowStep } = await import('../src/components/guidelines/neonatal/ChartView');
+        const flow = all.find((c) => c.id === 'sudan-resuscitation-flowchart');
+        expect(flowStep(flow, 'term').out).toEqual([{ to: 'routine', label: 'YES' }, { to: 'initial', label: 'NO' }]);
+        expect(flowStep(flow, 'adrenaline').out).toEqual([]);
+        // every arrow of the printed chart leads to a box of the chart
+        flow.edges.forEach((e) => { expect(flow.nodes[e.from]).toBeTruthy(); expect(flow.nodes[e.to]).toBeTruthy(); });
     });
     it('lists every sub-section at the start of a section, right under its title', () => {
         const html = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '3.1' })} go={go} preloaded={book} />);
@@ -662,6 +690,8 @@ describe('Links to the references', async () => {
         expect(html.match(/data-testid="ng-ref-link"/g)).toHaveLength(1);
         expect(html).toContain('href="https://doi.org/10.1/abc"');
         expect(html).toContain('Volpe JJ. Neurology of the newborn.');
+        // the citation's own words open the reference too
+        expect(html.match(/data-testid="ng-ref-cite"/g)).toHaveLength(1);
         expect(renderToStaticMarkup(<BlockView block={block} />)).not.toContain('ng-ref-link');
     });
     it('describes a work from OpenAlex for the pop-up, and keeps it on the device', async () => {
@@ -677,5 +707,28 @@ describe('Links to the references', async () => {
     });
     it('keeps the whole citation when it was printed over several lines', () => {
         expect(Object.values(links).flatMap((b) => Object.values(b).flatMap((i) => Object.values(i))).filter((l) => l.cite).length).toBeGreaterThan(20);
+    });
+});
+
+describe('Editing the guideline (Manage)', async () => {
+    const { withEdits } = await import('../src/components/guidelines/neonatal/NeonatalGuideline');
+    const { startingPoint } = await import('../src/components/guidelines/neonatal/GuidelineEditor');
+    const printed = { id: '9.9', title: 'Printed', blocks: [{ type: 'p', id: 'a', text: 'printed text', page: 1 }], charts: [], forms: [] };
+    it('shows readers an approved section in place of the printed one', () => {
+        const [x, y] = withEdits([printed, { id: '9.8', title: 'Other', blocks: [] }], { '9.9': { title: 'Edited', blocks: [{ type: 'p', id: 'a', text: 'new text', page: 1 }], approvedAt: '2026-12-04' } });
+        expect(x.title).toBe('Edited');
+        expect(x.blocks[0].text).toBe('new text');
+        expect(x.edited).toBe('2026-12-04');
+        expect(y.title).toBe('Other');
+        expect(withEdits([printed])[0]).toBe(printed);
+    });
+    it('starts the editor from the working copy, else the approved copy, else the printed text', () => {
+        expect(startingPoint(printed, null, null).blocks[0].text).toBe('printed text');
+        expect(startingPoint(printed, null, { title: 'A', blocks: [{ type: 'p', text: 'approved' }] }).blocks[0].text).toBe('approved');
+        expect(startingPoint(printed, { title: 'D', blocks: [{ type: 'p', text: 'draft' }] }, { title: 'A', blocks: [] }).title).toBe('D');
+        // a copy: editing it does not change the printed section
+        const sp = startingPoint(printed, null, null);
+        sp.blocks[0].text = 'changed';
+        expect(printed.blocks[0].text).toBe('printed text');
     });
 });

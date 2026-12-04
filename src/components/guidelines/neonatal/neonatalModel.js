@@ -213,11 +213,30 @@ export function groupByChapter(results = []) {
 /** Words offered under the search box before anything is typed. */
 export const SUGGESTED_SEARCHES = ['Resuscitation', 'Hypoglycaemia', 'Jaundice', 'Sepsis', 'CPAP', 'Apnoea', 'Hypothermia', 'KMC', 'Feeding', 'ROP', 'Ventilation', 'Seizures'];
 
-/** The charts offered on the contents page for quick use at the bedside. */
+/** The charts offered for quick use at the bedside, on the division's page: id and a short name. */
 export const QUICK_CHARTS = [
-    'sudan-resuscitation-flowchart', 'epinephrine-indications', 'hypoglycaemia-management', 'fig-306-1', 'fig-489-1', 'fig-488-1',
-    'apnoea-flowchart', 'fig-205-1', 'fig-244-1', 'fig-192-1', 'desaturation-ventilated', 'fig-71-1',
+    ['sudan-resuscitation-flowchart', 'Resuscitation flowchart'], ['epinephrine-indications', 'Epinephrine indications'],
+    ['hypoglycaemia-management', 'Hypoglycaemia'], ['fig-306-1', 'Jaundice'], ['fig-489-1', 'Sepsis in hospital'],
+    ['fig-488-1', 'Sepsis treatment regimen'], ['apnoea-flowchart', 'Apnoea of prematurity'], ['fig-205-1', 'IV fluid preparation'],
+    ['fig-244-1', 'Feeding volumes'], ['fig-192-1', 'Shock'], ['desaturation-ventilated', 'Desaturation on the ventilator'], ['fig-71-1', 'CPAP weaning'],
+].map(([id, name]) => ({ id, name }));
+
+/** The flowcharts that guide a decision (algorithms, management and screening
+ *  flowcharts), shown under "Flowchart decision support system". Pictures,
+ *  tables and lists are not among them; they stay in place in the sections. */
+export const DECISION_CHARTS = [
+    'sudan-resuscitation-flowchart', 'resuscitation-effectiveness',
+    'fig-554-1', 'fig-563-1', 'fig-610-1', 'fig-623-1', 'fig-624-1', 'fig-625-1', 'fig-626-1', 'fig-592-1', 'fig-594-1', 'fig-605-1', 'fig-606-1',
+    'fig-71-1', 'desaturation-ventilated', 'apnoea-flowchart', 'fig-138-1', 'fig-178-1', 'fig-179-1', 'fig-186-1', 'fig-192-1', 'fig-194-1',
+    'fig-199-2', 'fig-200-1', 'fig-219-1', 'feeding-intolerance-approach', 'feeding-intolerance-risk', 'fig-266-1', 'fig-268-1', 'fig-283-1',
+    'hypoglycaemia-management', 'hypoglycaemia-flowchart-2', 'hyperglycaemia-guideline', 'fig-306-1', 'fig-319-1', 'fig-324-1', 'fig-325-1',
+    'fig-333-1', 'thrombocytopenia-evaluation', 'fig-446-1', 'tsh-screening', 'fig-461-1', 'fig-535-1', 'fig-543-1', 'fig-488-1', 'fig-489-1',
+    'fig-493-1', 'fig-497-1',
 ];
+const DECISION = new Set(DECISION_CHARTS);
+export const isDecisionChart = (c) => DECISION.has(c?.id);
+/** Charts with a step-by-step decision tool (kinds the app can walk through). */
+export const hasDecisionTool = (c) => c?.kind === 'flow' || c?.kind === 'tree';
 
 // ---- Abbreviations and cross-references -------------------------------------
 /** The book's own abbreviations list (front matter), as a Map: ABBR -> meaning. */

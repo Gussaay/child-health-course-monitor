@@ -9,8 +9,8 @@
 //   flow     a flowchart: the main column top to bottom; each printed arrow
 //            out of it (YES / NO / Good Response ...) leads to the boxes
 //            beside it, on a wide screen to the right, on a phone below
-import React from 'react';
-import { ArrowDown, ArrowRight, CornerDownRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowDown, ArrowRight, CornerDownRight, Image as ImageIcon, ListTree, RotateCcw, Undo2, Waypoints } from 'lucide-react';
 import { Rich, PictureTable } from './BlockView';
 import { ZoomImage } from './ZoomImage';
 
@@ -109,7 +109,7 @@ function Figure({ chart }) {
             {img}
             {chart.labels?.length ? <figcaption className="text-center text-xs text-slate-500">{chart.labels.join(' · ')}</figcaption> : null}
             {(chart.text || []).length > 0 && (
-                <details open={chart.group === 'chart'} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                <details className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
                     <summary className="cursor-pointer text-xs font-semibold text-slate-600">The words of this picture (typed from the page)</summary>
                     <div className="pt-2"><TypedText lines={chart.text} /></div>
                 </details>
@@ -265,14 +265,109 @@ function Flow({ chart }) {
     );
 }
 
+// ---- Decision support -------------------------------------------------------
+// A flowchart the app can walk through, one box at a time: the box, then a
+// button for each printed arrow out of it (YES / NO / Good Response ...).
+// Only what the chart prints: where it prints no arrow, the walk ends there.
+const stepText = (node) => (node?.lines || []).map((l) => (typeof l === 'string' ? l : l.text)).join(' ');
+
+export function flowStep(chart, id) {
+    const node = chart.nodes?.[id];
+    const out = (chart.edges || []).filter((e) => e.from === id).map((e) => ({ to: e.to, label: e.label || '' }));
+    return { id, node, out };
+}
+
+function FlowWalker({ chart }) {
+    const start = (chart.main || [])[0];
+    const [path, setPath] = useState([start]);
+    const step = flowStep(chart, path[path.length - 1]);
+    const go = (to) => setPath((p) => [...p, to]);
+    return (
+        <div className="space-y-3" data-testid="ng-decision">
+            {path.length > 1 && (
+                <ol className="space-y-1 text-xs text-slate-500" data-testid="ng-decision-path">
+                    {path.slice(0, -1).map((id, i) => {
+                        const e = (chart.edges || []).find((x) => x.from === id && x.to === path[i + 1]);
+                        return <li key={`${id}-${i}`} className="flex gap-1.5"><span className="shrink-0">{i + 1}.</span><span className="min-w-0">{stepText(chart.nodes[id])}{e?.label ? <b className="ms-1 text-slate-700">→ {e.label}</b> : null}</span></li>;
+                    })}
+                </ol>
+            )}
+            <Node node={step.node} id={step.id} />
+            <div className="flex flex-wrap gap-2">
+                {step.out.map((e) => (
+                    <button key={e.to} type="button" onClick={() => go(e.to)} data-testid="ng-decision-next"
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-bold ${e.label ? 'bg-[#13294b] text-white hover:bg-[#1f497d]' : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50'}`}>
+                        {e.label || 'Next'}<ArrowRight size={15} className="rtl:-scale-x-100" />
+                    </button>
+                ))}
+                {step.out.length === 0 && <p className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700" data-testid="ng-decision-end">End of the steps printed on this flowchart.</p>}
+            </div>
+            <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-2">
+                <button type="button" onClick={() => setPath((p) => p.slice(0, -1))} disabled={path.length < 2} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40"><Undo2 size={14} />Back a step</button>
+                <button type="button" onClick={() => setPath([start])} disabled={path.length < 2} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-40"><RotateCcw size={14} />Start again</button>
+            </div>
+            {(chart.aside || []).map((a) => (
+                <div key={a.title} className="max-w-xs rounded-2xl border border-amber-400 bg-amber-100 px-4 py-2 text-sm font-semibold text-slate-900">
+                    <div className="mb-1 font-bold">{a.title}</div>
+                    <table className="w-full"><tbody>{(a.rows || []).map((r) => <tr key={r[0]}>{r.map((x, j) => <td key={j} className="py-0.5">{x}</td>)}</tr>)}</tbody></table>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function TreeWalker({ chart }) {
+    const [pick, setPick] = useState(null);
+    const b = pick == null ? null : chart.branches[pick];
+    return (
+        <div className="space-y-3" data-testid="ng-decision">
+            <div className="rounded-xl bg-[#2f6aa8] px-4 py-3 text-sm text-white shadow"><Lines lines={chart.root?.lines} /></div>
+            {!b && (
+                <div className="flex flex-wrap gap-2">
+                    {(chart.branches || []).map((x, i) => (
+                        <button key={x.when} type="button" onClick={() => setPick(i)} data-testid="ng-decision-next"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-start text-sm font-bold text-white hover:bg-red-700">{x.when}<ArrowRight size={15} className="shrink-0 rtl:-scale-x-100" /></button>
+                    ))}
+                </div>
+            )}
+            {b && (
+                <>
+                    <div className="rounded-lg bg-red-600 px-3 py-2 text-sm font-bold text-white">{b.when}</div>
+                    <div className="rounded-xl bg-[#2f6aa8] px-4 py-3 text-sm text-white shadow" data-testid="ng-decision-end"><Lines lines={b.then} /></div>
+                    <button type="button" onClick={() => setPick(null)} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100"><RotateCcw size={14} />Start again</button>
+                </>
+            )}
+        </div>
+    );
+}
+
+// A flowchart with a decision tool: the picture as printed, with "Decision
+// support" above it (step by step) and the typed flowchart a tap away.
+function DecisionChart({ chart, Typed }) {
+    const [mode, setMode] = useState('picture');
+    const btn = (on) => `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-bold ${on ? 'bg-emerald-700 text-white' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}`;
+    return (
+        <Frame chart={chart}>
+            <div className="flex flex-wrap items-center gap-2" data-pdf-hide="">
+                <button type="button" onClick={() => setMode('decide')} aria-pressed={mode === 'decide'} className={btn(mode === 'decide')} data-testid="ng-decision-open"><Waypoints size={16} />Decision support</button>
+                <button type="button" onClick={() => setMode('picture')} aria-pressed={mode === 'picture'} className={btn(mode === 'picture')}><ImageIcon size={16} />Picture</button>
+                <button type="button" onClick={() => setMode('typed')} aria-pressed={mode === 'typed'} className={btn(mode === 'typed')}><ListTree size={16} />Typed</button>
+            </div>
+            {mode === 'picture' && <ZoomImage src={asset(chart.image)} alt={chart.title || ''} className="mx-auto w-full max-w-3xl" />}
+            {mode === 'decide' && (chart.kind === 'flow' ? <FlowWalker chart={chart} /> : <TreeWalker chart={chart} />)}
+            {mode === 'typed' && <Typed chart={chart} />}
+        </Frame>
+    );
+}
+
 export function ChartView({ chart }) {
     if (!chart) return null;
     switch (chart.kind) {
         case 'tiers': return <Tiers chart={chart} />;
         case 'figure': return <Figure chart={chart} />;
         case 'sum': return <Sum chart={chart} />;
-        case 'tree': return <Tree chart={chart} />;
-        case 'flow': return <Flow chart={chart} />;
+        case 'tree': return chart.image ? <DecisionChart chart={chart} Typed={Tree} /> : <Tree chart={chart} />;
+        case 'flow': return chart.image ? <DecisionChart chart={chart} Typed={Flow} /> : <Flow chart={chart} />;
         default: return null;
     }
 }

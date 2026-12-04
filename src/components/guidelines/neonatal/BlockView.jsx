@@ -8,7 +8,7 @@ import { CROSS_REF, boldParts, plain, resolveRef, tableGrid } from './neonatalMo
 import { ChartView } from './ChartView';
 import { FormView } from './FormView';
 import { ZoomImage } from './ZoomImage';
-import { RefLink } from './RefDetails';
+import { RefCitation, RefLink } from './RefDetails';
 
 const URL_RE = /(https?:\/\/[^\s]+)/g;
 const asset = (path) => `${import.meta.env.BASE_URL || '/'}${path}`;
@@ -116,7 +116,7 @@ function List({ items = [], depth = 0, links = null, path = '' }) {
                 {items.map((it, i) => (
                     <li key={i} className="flex gap-2">
                         <span className="shrink-0 min-w-[1.6rem] text-end">{style === 'dash' ? '-' : (it.num || `${i + 1}.`)}</span>
-                        <span className="min-w-0"><Rich text={it.text} />{links && <RefLink link={links[at(i)]} text={plain(it.text)} />}{it.items?.length ? <List items={it.items} depth={depth + 1} links={links} path={at(i)} /> : null}</span>
+                        <span className="min-w-0">{links?.[at(i)] ? <RefCitation link={links[at(i)]} text={plain(it.text)}><Rich text={it.text} /></RefCitation> : <Rich text={it.text} />}{it.items?.length ? <List items={it.items} depth={depth + 1} links={links} path={at(i)} /> : null}</span>
                     </li>
                 ))}
             </ol>
@@ -126,8 +126,7 @@ function List({ items = [], depth = 0, links = null, path = '' }) {
         <ul className={`${LIST_STYLE[style] || 'list-disc'} space-y-1 ps-6 ${depth ? 'mt-1' : ''}`}>
             {items.map((it, i) => (
                 <li key={i} className="ps-1">
-                    <Rich text={it.text} />
-                    {links && <RefLink link={links[at(i)]} text={plain(it.text)} />}
+                    {links?.[at(i)] ? <RefCitation link={links[at(i)]} text={plain(it.text)}><Rich text={it.text} /></RefCitation> : <Rich text={it.text} />}
                     {it.items?.length ? <List items={it.items} depth={depth + 1} links={links} path={at(i)} /> : null}
                 </li>
             ))}
@@ -244,7 +243,7 @@ export function BlockView({ block: b, charts = [], forms = [], signatures = [] }
         case 'h4':
             return <h4 id={id} className="font-bold pt-2 scroll-mt-20"><Rich text={b.text} still /></h4>;
         case 'p':
-            return <p id={id} className="py-1"><Rich text={b.text} />{links && <RefLink link={links['']} text={plain(b.text)} />}</p>;
+            return <p id={id} className="py-1">{links?.[''] ? <RefCitation link={links['']} text={plain(b.text)}><Rich text={b.text} /></RefCitation> : <Rich text={b.text} />}</p>;
         case 'caption':
             return <p id={id} className="pt-2 font-sans text-xs italic text-[#4f81bd]" data-testid="ng-caption"><Rich text={b.text} /></p>;
         case 'callout':

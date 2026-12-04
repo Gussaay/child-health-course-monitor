@@ -114,14 +114,51 @@ function Button({ href, icon: Icon, children, primary = false, testid }) {
     );
 }
 
+function Tab({ on, onClick, children, testid }) {
+    return (
+        <button type="button" role="tab" aria-selected={on} onClick={onClick} data-testid={testid}
+            className={`rounded-lg px-3 py-1.5 text-sm font-bold ${on ? 'bg-sky-700 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>{children}</button>
+    );
+}
+
+// The website itself, inside the pop-up. Many journals do not let another
+// app show their pages: the note says so, and "Open the full website" is
+// always there.
+function SitePane({ url }) {
+    const { t } = useTranslation();
+    const [loaded, setLoaded] = useState(false);
+    return (
+        <div className="space-y-2" data-testid="ng-ref-site">
+            <p className="text-xs text-slate-500">{t('guidelines.neonatal.ref_site_note', 'If the page stays blank, the website does not allow being shown inside the app: use “Open the full website”.')}</p>
+            <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-white">
+                {!loaded && <div className="absolute inset-0 grid place-items-center text-slate-400"><Loader2 size={22} className="animate-spin" /></div>}
+                <iframe src={url} title={url} onLoad={() => setLoaded(true)} className="block h-[62vh] w-full bg-white" data-testid="ng-ref-frame"
+                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads" referrerPolicy="no-referrer" />
+            </div>
+        </div>
+    );
+}
+
 function RefPopup({ link, text, onClose }) {
     const { t } = useTranslation();
     const { d, status, source } = useDetails(link, true);
     const title = d?.title || link.title || '';
     const web = link.kind === 'web';
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    const [tab, setTab] = useState(online ? 'site' : 'about');
+    const siteUrl = (!web && d?.free) || link.url;
     return (
-        <Popup title={t('guidelines.neonatal.ref_title', 'Reference')} onClose={onClose} testid="ng-ref-popup">
-            <div className="space-y-3 text-sm text-slate-800">
+        <Popup title={t('guidelines.neonatal.ref_title', 'Reference')} onClose={onClose} wide testid="ng-ref-popup">
+            <div className="mx-auto max-w-4xl space-y-3 text-sm text-slate-800">
+                <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1" role="tablist">
+                        <Tab on={tab === 'site'} onClick={() => setTab('site')} testid="ng-ref-tab-site">{t('guidelines.neonatal.ref_site', 'Website')}</Tab>
+                        <Tab on={tab === 'about'} onClick={() => setTab('about')} testid="ng-ref-tab-about">{t('guidelines.neonatal.ref_about', 'Summary')}</Tab>
+                    </div>
+                    <span className="ms-auto"><Button href={siteUrl} icon={ExternalLink} primary testid="ng-ref-full">{t('guidelines.neonatal.ref_open_full', 'Open the full website')}</Button></span>
+                </div>
+                {tab === 'site' && <SitePane url={siteUrl} />}
+                {tab === 'about' && <div className="space-y-3">
                 {title && <h4 className="text-base font-bold leading-snug text-slate-900" data-testid="ng-ref-found">{title}</h4>}
                 {d && (d.authors.length > 0 || d.journal || d.year) && (
                     <div className="space-y-0.5 text-slate-600">
@@ -154,23 +191,41 @@ function RefPopup({ link, text, onClose }) {
                 </div>
                 <div className="break-all text-[11px] text-slate-400">{link.url}</div>
                 {(status === 'kept' || status === 'new') && <div className="text-[11px] text-slate-400" data-testid="ng-ref-kept">{t('guidelines.neonatal.ref_kept', 'Saved on this device: opens again without internet.')}</div>}
+                </div>}
             </div>
         </Popup>
     );
 }
 
-export function RefLink({ link, text = '' }) {
+const PILL = 'ms-1.5 inline-flex translate-y-[-1px] items-center gap-1 whitespace-nowrap rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 align-middle font-sans text-[11px] font-semibold text-sky-800 no-underline hover:border-sky-400 hover:bg-sky-100';
+
+/** A citation found online: its printed words open the pop-up, and so does the small link after them. */
+export function RefCitation({ link, text = '', children }) {
     const [open, setOpen] = useState(false);
-    if (!link?.url) return null;
+    if (!link?.url) return children;
+    const show = (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        // a cross-reference or abbreviation inside the citation keeps its own action
+        if (e.target instanceof Element && e.target.closest('button, a:not([data-testid=ng-ref-link])')) return;
+        e.preventDefault();
+        setOpen(true);
+    };
     return (
         <>
+            <span role="link" tabIndex={0} onClick={show} onKeyDown={(e) => { if (e.key === 'Enter') setOpen(true); }} data-testid="ng-ref-cite"
+                title={link.title || link.url}
+                className="cursor-pointer decoration-sky-400 decoration-dotted underline-offset-4 hover:text-sky-800 hover:underline">{children}</span>
             <a href={link.url} target="_blank" rel="noreferrer noopener" data-testid="ng-ref-link" data-pdf-hide=""
-                title={link.title ? `${link.title} (${link.url})` : link.url}
-                onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); setOpen(true); }}
-                className="ms-1.5 inline-flex translate-y-[-1px] items-center gap-1 whitespace-nowrap rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 align-middle font-sans text-[11px] font-semibold text-sky-800 no-underline hover:border-sky-400 hover:bg-sky-100">
+                title={link.title ? `${link.title} (${link.url})` : link.url} onClick={show} className={PILL}>
                 <ExternalLink size={11} />{REF_LABEL[link.kind] || 'Open'}
             </a>
             {open && createPortal(<RefPopup link={link} text={link.cite || text} onClose={() => setOpen(false)} />, document.body)}
         </>
     );
+}
+
+/** The small link alone (kept for callers that place the citation themselves). */
+export function RefLink({ link, text = '' }) {
+    if (!link?.url) return null;
+    return <RefCitation link={link} text={text}>{null}</RefCitation>;
 }

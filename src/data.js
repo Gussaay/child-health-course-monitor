@@ -3416,6 +3416,59 @@ export async function getIMNCIProtocolHistory() {
 // With `lastSync` (server time) only the protocols saved after it come back,
 // so a device that already holds them pays one read when nothing changed
 // instead of re-reading every protocol (DataContext merges the answer).
+// --- Sudan National Neonatal Guidelines: edited sections -------------------
+// The guideline is printed text built into the app (one file per section).
+// Editors change a section in Protocols and Guidelines > Small & Sick Newborn
+// > Manage. Saving keeps a working copy (ng_draft_<section>); "Approve for
+// users" copies it to ng_approved_<section>, which every reader then sees in
+// place of the printed section. Both live in imnciProtocols, under the same
+// rules as the IMNCI protocol (federal editors and canManageProtocols write,
+// anyone signed in reads), and are left out of getIMNCIProtocols.
+export const NG_PREFIX = 'ng_';
+export const NG_DRAFT = 'ng_draft_';
+export const NG_APPROVED = 'ng_approved_';
+
+function ngPayload(prefix, sectionId, section, extra) {
+    const { title = '', blocks = [] } = section || {};
+    return { ...packNestedArrays({ title, blocks }), formType: `${prefix}${sectionId}`, sectionId, ...extra, lastUpdatedAt: serverTimestamp() };
+}
+
+/** Saves the working copy of a section (not seen by users until approved). */
+export async function saveNeonatalSectionDraft(sectionId, section, savedBy = null) {
+    if (!isOnline()) throw new Error('You appear to be offline. Connect to the internet and save again — nothing was saved.');
+    await fbSetDoc(doc(db, "imnciProtocols", `${NG_DRAFT}${sectionId}`), ngPayload(NG_DRAFT, sectionId, section, { savedBy, savedAt: new Date().toISOString() }));
+}
+
+/** Publishes a section to every reader. */
+export async function approveNeonatalSection(sectionId, section, approvedBy = null) {
+    if (!isOnline()) throw new Error('You appear to be offline. Connect to the internet and approve again — nothing was approved.');
+    const approvedAt = new Date().toISOString();
+    const batch = writeBatch(db);
+    batch.set(doc(db, "imnciProtocols", `${NG_DRAFT}${sectionId}`), ngPayload(NG_DRAFT, sectionId, section, { savedBy: approvedBy, savedAt: approvedAt }));
+    batch.set(doc(db, "imnciProtocols", `${NG_APPROVED}${sectionId}`), ngPayload(NG_APPROVED, sectionId, section, { approvedBy, approvedAt }));
+    await batch.commit();
+    return approvedAt;
+}
+
+/** Drops the working copy, or the approved copy (readers then see the printed section again). */
+export async function removeNeonatalSection(sectionId, which = 'draft') {
+    if (!isOnline()) throw new Error('You appear to be offline. Connect to the internet and try again.');
+    await fbDeleteDoc(doc(db, "imnciProtocols", `${which === 'approved' ? NG_APPROVED : NG_DRAFT}${sectionId}`));
+}
+
+/** The edited sections: { [sectionId]: { title, blocks, ... } }, the drafts or the approved ones. */
+export async function getNeonatalSections(which = 'approved') {
+    const prefix = which === 'draft' ? NG_DRAFT : NG_APPROVED;
+    const q = query(collection(db, "imnciProtocols"), where("formType", ">=", prefix), where("formType", "<", `${prefix}\uf8ff`));
+    const snapshot = await fbGetDocs(q);
+    const out = {};
+    snapshot.docs.forEach((d) => {
+        const { lastUpdatedAt, ...data } = unpackNestedArrays(d.data());
+        out[data.sectionId || d.id.slice(prefix.length)] = { ...data, updatedAt: lastUpdatedAt?.toMillis?.() || 0 };
+    });
+    return out;
+}
+
 export async function getIMNCIProtocols(sourceOptions = {}, lastSync = 0) {
     try {
         let q = collection(db, "imnciProtocols");
@@ -3424,7 +3477,7 @@ export async function getIMNCIProtocols(sourceOptions = {}, lastSync = 0) {
         const protocols = {};
         // The change history lives in the same collection (history_YYYY_MM) so
         // it is covered by the same rules; it is read only when asked for.
-        snapshot.docs.forEach(d => { if (!d.id.startsWith(PROTOCOL_HISTORY_PREFIX)) protocols[d.id] = unpackNestedArrays(d.data()); });
+        snapshot.docs.forEach(d => { if (!d.id.startsWith(PROTOCOL_HISTORY_PREFIX) && !d.id.startsWith(NG_PREFIX)) protocols[d.id] = unpackNestedArrays(d.data()); });
         // The newest server time of every document read, history included, so
         // the delta mark moves past a history entry instead of re-reading it on
         // each sync. Not enumerable: it never reaches the protocol list itself.

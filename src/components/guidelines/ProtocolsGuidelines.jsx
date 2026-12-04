@@ -31,6 +31,7 @@ const ImnciForms = lazy(() => import('./ImnciForms'));
 const NeonatalGuideline = lazy(() => import('./neonatal/NeonatalGuideline'));
 const IMNCIRecordingForm = lazy(() => import('../imnci/form'));
 const ManageDivision = lazy(() => import('./ManageDivision'));
+const QuickLinks = lazy(() => import('./neonatal/QuickLinks'));
 
 // The same icons as the Child Health Library's divisions.
 const DIVISION_ICONS = {
@@ -78,7 +79,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
     const secName = (s) => ({
         protocol: division && isGuidelineBook(division.key) ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
         forms: t('guidelines.sections.forms', 'Forms'),
-        charts: t('guidelines.sections.charts', 'Charts & flowcharts'),
+        charts: t('guidelines.sections.decision', 'Flowchart decision support system'),
         records: t('guidelines.records.title', 'Patient records & reports'),
         manage: t('guidelines.sections.manage', 'Manage'),
     }[s] || s);
@@ -112,7 +113,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
             </MenuGrid>
         );
     } else if (!place.sec) {
-        body = <DivisionHome division={division} canManage={canManage} onOpen={(sec) => go({ div: division.key, sec })} />;
+        body = <DivisionHome division={division} canManage={canManage} onOpen={(sec) => go({ div: division.key, sec })} go={go} />;
     } else {
         body = (
             <Suspense fallback={<Spinner />}>
@@ -142,9 +143,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
             <PageHeader
                 title={headTitle}
                 subtitle={headSub}
-                // A guidelines book offers its PDF once, at its start (not on every section).
-                actions={division && hasInteractive(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
-                    && !(isGuidelineBook(division.key) && (place.topic || place.sec === 'forms'))
+                actions={division && hasInteractive(division.key) && !isGuidelineBook(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
                     ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null}
                 onBack={goUp}
                 backLabel={place.sec ? divShort(division) : title} />
@@ -179,7 +178,7 @@ function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text
     );
 }
 
-function DivisionHome({ division, canManage, onOpen }) {
+function DivisionHome({ division, canManage, onOpen, go }) {
     const { t } = useTranslation();
     const ready = hasInteractive(division.key);
     const book = isGuidelineBook(division.key);
@@ -204,18 +203,19 @@ function DivisionHome({ division, canManage, onOpen }) {
                 {book && (
                     <div className="grid sm:col-start-2 sm:row-start-2">
                         <SectionCard icon={LineChart} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-charts" onClick={() => onOpen('charts')}
-                            title={t('guidelines.sections.charts', 'Charts & flowcharts')}
-                            desc={t('guidelines.sections.charts_desc', 'Every chart and flowchart of the guideline, such as the Sudan Neonatal Resuscitation Flowchart.')} />
+                            title={t('guidelines.sections.decision', 'Flowchart decision support system')}
+                            desc={t('guidelines.sections.decision_desc', 'The flowcharts and algorithms that guide a decision, as printed; the Sudan Neonatal Resuscitation Flowchart step by step.')} />
                     </div>
                 )}
                 {book && canManage && (
                     <div className="grid sm:col-start-1 sm:row-start-2">
                         <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
                             title={t('guidelines.sections.manage', 'Manage')}
-                            desc={t('guidelines.sections.manage_desc', 'Editors only: the working copy of the protocol, the annexes (forms, checklists, SOPs), and Approve for users.')} />
+                            desc={t('guidelines.sections.manage_book_desc', 'Editors only: edit any section of the guideline in its printed structure, and approve it for users.')} />
                     </div>
                 )}
             </div>
+            {book && <Suspense fallback={null}><QuickLinks go={go} /></Suspense>}
             {division.key === 'IMNCI' && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={ClipboardCheck} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-records" onClick={() => onOpen('records')}

@@ -1170,7 +1170,8 @@
       }
      ]
     }
-   ]
+   ],
+   "image": "neonatal-guideline/book/resuscitation-effectiveness.webp"
   },
   {
    "id": "sudan-resuscitation-flowchart",
@@ -1442,7 +1443,8 @@
    ],
    "check": [
     "As printed on the chart. Section 1.3.5 of this guideline reads: “UVC / IV (or Intraosseous) dose 0.1- 0.3 ml/kg (0.2ml/kg) follow with a 3ml flush NS” and “Epinephrine is indicated when heart rate remains <60”."
-   ]
+   ],
+   "image": "neonatal-guideline/book/sudan-resuscitation-flowchart.webp"
   }
  ],
  "forms": [],
