@@ -6980,7 +6980,33 @@
           "spec": "Statistician",
           "role": "IMNCI Unit"
         }
-      }
+      },
+      "tab_team": "Team",
+      "tab_dashboard": "Dashboard",
+      "team_heading": "Team Members",
+      "no_members": "No team members yet.",
+      "save_success": "Team saved.",
+      "save_failed": "Failed to save the team.",
+      "dashboard_hint": "Add, edit or remove team members. The main developer is always shown at the top; the other members appear in a random order each time the page opens.",
+      "add_member": "Add Member",
+      "edit_member": "Edit Member",
+      "unsaved": "You have unsaved changes.",
+      "confirm_delete": "Remove {{name}} from the team?",
+      "name_required": "Name is required.",
+      "remove_image": "Remove image",
+      "field_name": "Name",
+      "field_title": "Title (e.g. Technical Developer, Reviewer)",
+      "field_spec": "Specialty",
+      "field_role": "Position",
+      "apply": "Apply",
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "main_badge": "Main developer",
+      "field_is_main": "Main developer (always shown at the top)"
     },
     "admin_dashboard": {
       "tabs": {

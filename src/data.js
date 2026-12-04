@@ -4122,6 +4122,23 @@ export async function updateAboutTeamImage(memberId, imageUrl) {
     return true;
 }
 
+// The team list itself (names, titles, photos). Only super users edit it,
+// from the About Team page's Dashboard tab; firestore.rules enforces that.
+export async function getAboutTeamMembers(sourceOptions = {}) {
+    const docRef = doc(db, "settings", "aboutTeam");
+    const docSnap = await getDoc(docRef, sourceOptions);
+    if (!docSnap.exists()) return null;
+    const members = docSnap.data()?.members;
+    return Array.isArray(members) ? members : null;
+}
+
+export async function saveAboutTeamMembers(members) {
+    const docRef = doc(db, "settings", "aboutTeam");
+    const writePromise = setDoc(docRef, { members, updatedAt: new Date().toISOString() });
+    await executeOfflineSafeWrite(writePromise, `Team Members`);
+    return true;
+}
+
 // ============================================================================
 // --- ONLINE EXERCISES (IMNCI Online Training) ---
 // Collection: exerciseAttempts
