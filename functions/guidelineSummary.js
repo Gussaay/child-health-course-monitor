@@ -15,7 +15,9 @@
 //                             then. It only adds up finished days; it returns
 //                             no usage data, only how many days it added.
 //
-// Both look back LOOKBACK_DAYS; a day already done costs one read.
+// Both look back LOOKBACK_DAYS; a day already done costs one read. After
+// adding up, raw actions older than a month (KEEP_RAW_DAYS) are deleted; the
+// summaries keep their numbers for good.
 // builtAt (days) and updatedAt (people) let the dashboard download only the
 // summaries changed since its last sync (guidelineUsageSync.js).
 const { onSchedule } = require("firebase-functions/v2/scheduler");
@@ -24,8 +26,14 @@ const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 const s = require("./generated/guidelineSummary.cjs");
 const { tallyFor, queryReads, flushUsage } = require("./usageTally");
 
-const LOOKBACK_DAYS = 60;
+// Long enough to catch up after the paid plan was off for a while.
+const LOOKBACK_DAYS = 400;
 const PAGE = 2000;
+// Raw actions are kept one month; the summaries made from them are kept for
+// good. Only actions of days already added up are deleted, at most
+// MAX_DELETES a night (the free plan's daily deletes are 20,000).
+const KEEP_RAW_DAYS = 30;
+const MAX_DELETES = 15000;
 
 /** Adds up every finished day not done yet. Returns { days: [{ day, events, guidelines }] }. */
 async function runGuidelineSummary(db, { now = Date.now(), lookbackDays = LOOKBACK_DAYS, log = () => {}, tally = () => {} } = {}) {
@@ -71,7 +79,30 @@ async function runGuidelineSummary(db, { now = Date.now(), lookbackDays = LOOKBA
     done.push({ day, events: events.length, guidelines: groups.size });
     log(`${day}: ${events.length} events, ${groups.size} guideline-days`);
   }
-  return { days: done };
+  const deleted = await deleteOldEvents(db, { now, log, tally });
+  return { days: done, deleted };
+}
+
+/** Deletes raw actions older than KEEP_RAW_DAYS whose day is added up. Returns how many. */
+async function deleteOldEvents(db, { now = Date.now(), keepDays = KEEP_RAW_DAYS, max = MAX_DELETES, log = () => {}, tally = () => {} } = {}) {
+  const last = await db.collection(s.SUMMARY_RUNS).orderBy("day", "desc").limit(1).get();
+  tally(s.SUMMARY_RUNS, queryReads(last));
+  if (last.empty) return 0;
+  // Not past the last day added up, whatever the age.
+  const cutoff = Math.min(now - keepDays * s.DAY_MS, s.dayStartMs(last.docs[0].data().day) + s.DAY_MS);
+  let deleted = 0;
+  while (deleted < max) {
+    const snap = await db.collection("guidelineEvents").where("at", "<", Timestamp.fromMillis(cutoff)).orderBy("at").limit(Math.min(500, max - deleted)).get();
+    tally("guidelineEvents", queryReads(snap));
+    if (snap.empty) break;
+    const writer = db.bulkWriter();
+    snap.docs.forEach((d) => writer.delete(d.ref));
+    await writer.close();
+    deleted += snap.size;
+    if (snap.size < 500) break;
+  }
+  if (deleted) log(`deleted ${deleted} actions older than ${keepDays} days`);
+  return deleted;
 }
 
 const tally = tallyFor("guidelineSummary");
@@ -91,7 +122,7 @@ const guidelineSummaryCatchUp = onCall({ timeoutSeconds: 300, memory: "1GiB" }, 
   const db = getFirestore();
   const result = await runGuidelineSummary(db, { log, tally });
   await flushUsage(db);
-  return { added: result.days.length };
+  return { added: result.days.length, deleted: result.deleted };
 });
 
-module.exports = { guidelineNightlySummary, guidelineSummaryCatchUp, runGuidelineSummary };
+module.exports = { guidelineNightlySummary, guidelineSummaryCatchUp, runGuidelineSummary, deleteOldEvents, KEEP_RAW_DAYS };
