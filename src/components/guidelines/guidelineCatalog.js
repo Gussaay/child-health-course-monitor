@@ -17,10 +17,10 @@ export const isAgeGroup = (key) => AGE_GROUPS.some((a) => a.key === key);
 
 // The programme divisions (of the Child Health Library) under each age group.
 // Divisions in none of them are not listed, except those in SHARED_DIVISIONS
-// (beside the age groups on the first page). EENC, EmONC and the Community
+// (beside the age groups on the first page). EENC, EmONC, IPC and the Community
 // Midwives package are left out; their old links still open.
 export const AGE_DIVISIONS = {
-    newborn: ['IPC'],
+    newborn: [],
     childhood: ['IMNCI', 'ICCM', 'ETAT'],
     adolescent: [],
 };

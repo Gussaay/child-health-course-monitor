@@ -34,7 +34,7 @@ describe('Protocols and Guidelines pages', () => {
         at('');
         const html = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
         ['pg-age-newborn', 'pg-age-childhood', 'pg-age-adolescent', 'pg-div-Program-Management'].forEach((d) => expect(html).toContain(d));
-        // No title or subtitle; IPC is under Newborn; Community Midwives is gone.
+        // No title or subtitle; IPC and Community Midwives are gone.
         expect(html).not.toContain('<h2');
         expect(html).not.toContain('IPC');
         expect(html).not.toContain('Midwives');
@@ -45,8 +45,8 @@ describe('Protocols and Guidelines pages', () => {
         const nb = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
         expect(nb).toContain('pg-age-home-newborn');
         expect(nb).toContain('Sudan National Neonatal Guidelines for Managing Sick and Small Newborn');
-        ['pg-cover', 'pg-guideline-open', 'pg-share', 'IPC'].forEach((x) => expect(nb).toContain(x));
-        ['pg-age-childhood', 'EENC', 'EmONC', '<h2', '<h3'].forEach((x) => expect(nb).not.toContain(x));
+        ['pg-cover', 'pg-guideline-open', 'pg-share'].forEach((x) => expect(nb).toContain(x));
+        ['pg-age-childhood', 'EENC', 'EmONC', 'IPC', '<h2', '<h3'].forEach((x) => expect(nb).not.toContain(x));
         at('?age=childhood');
         const ch = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
         ['IMNCI', 'ETAT'].forEach((d) => expect(ch).toContain(d));
