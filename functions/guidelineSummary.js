@@ -15,7 +15,8 @@
 //                             then. It only adds up finished days; it returns
 //                             no usage data, only how many days it added.
 //
-// Both look back LOOKBACK_DAYS; a day already done costs one read. After
+// The nightly run is a Cloud Scheduler job (the deploy account needs Cloud
+// Scheduler Admin to create it). Both look back LOOKBACK_DAYS; a day already done costs one read. After
 // adding up, raw actions older than a month (KEEP_RAW_DAYS) are deleted; the
 // summaries keep their numbers for good.
 // builtAt (days) and updatedAt (people) let the dashboard download only the

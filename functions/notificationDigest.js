@@ -4,6 +4,7 @@
 // see src/utils/notificationAudience.js); the federal level gets one
 // notification a day that counts them by kind and state, instead of every
 // single one. Nothing is sent on a day with nothing to report.
+// Runs from a Cloud Scheduler job (the deploy account needs Cloud Scheduler Admin).
 
 const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
