@@ -54,6 +54,9 @@ REQUIRED=(
 
 # Needed only when something is created rather than updated.
 ADVISORY=(
+  # A scheduled function (guidelineNightlySummary) is a Cloud Scheduler job.
+  "cloudscheduler.jobs.create|roles/cloudscheduler.admin"
+  "cloudscheduler.jobs.update|roles/cloudscheduler.admin"
   "cloudfunctions.functions.create|roles/cloudfunctions.admin"
   # Deploying a NEW public HTTPS function needs this, to grant allUsers the
   # right to invoke it. Its absence is what failed the first deploy of the MCP

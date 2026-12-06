@@ -28,7 +28,7 @@ import { useTranslation } from 'react-i18next';
 import {
     ArrowUp, Baby, Bookmark, BookmarkCheck, BookOpen, Brain, Bug, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Clock, CornerDownRight,
     Droplet, FileText, FlaskConical, GlassWater, HeartPulse, LineChart, ListOrdered, ListTree, Moon, MoreVertical, Printer, ScanSearch, Scissors, Search, Send, Shapes,
-    Share2, Star, Sun, Syringe, Type, Utensils, Wind, X,
+    Share2, Star, Sun, Syringe, Utensils, Wind, X, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import '../arabic';
 import { Spinner } from '../../CommonComponents';
@@ -612,7 +612,6 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
     const [, setTheme, dark] = useTheme();
     const articleRef = useRef(null);
     const cardRef = useRef(null);
-    const textRef = useRef(null);
     const menuRef = useRef(null);
     const [panel, setPanel] = useState('');   // 'text' | 'menu' | ''
     const [outlineOpen, setOutlineOpen] = useState(false);
@@ -638,11 +637,13 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
         return () => { window.removeEventListener('scroll', onScroll); clearTimeout(timer); };
     }, [sectionId, setPrefs]);
     const close = useCallback(() => setPanel(''), []);
-    useOutside(panel === 'text' ? textRef : menuRef, !!panel, close);
+    useOutside(menuRef, !!panel, close);
     const swipe = useSwipe(prev ? () => onOpen(prev.id) : null, next ? () => onOpen(next.id) : null);
     const outline = useMemo(() => sectionOutline(section), [section]);
     const marked = (prefs.bookmarks || []).includes(sectionId);
-    const size = TEXT_SIZES[Math.min(TEXT_SIZES.length - 1, Math.max(0, prefs.size ?? 1))];
+    const sizeIndex = Math.min(TEXT_SIZES.length - 1, Math.max(0, prefs.size ?? 1));
+    const size = TEXT_SIZES[sizeIndex];
+    const zoom = (d) => setPrefs((p) => ({ size: Math.min(TEXT_SIZES.length - 1, Math.max(0, (p.size ?? 1) + d)) }));
     const title = `${where(section)}${shortTitle(section)}`;
 
     const makePdf = async (what) => {
@@ -690,13 +691,15 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
                         title={t('guidelines.neonatal.on_this_page', 'On this page')} aria-label={t('guidelines.neonatal.on_this_page', 'On this page')}>
                         <ListOrdered size={18} />
                     </button>
-                    <div ref={textRef} className="relative hidden sm:block">
-                        <button type="button" onClick={() => setPanel((p) => (p === 'text' ? '' : 'text'))} className={iconBtn} aria-expanded={panel === 'text'} data-testid="ng-text-size"
-                            title={t('guidelines.neonatal.text_size', 'Text size and night reading')} aria-label={t('guidelines.neonatal.text_size', 'Text size and night reading')}>
-                            <Type size={18} />
-                        </button>
-                        {panel === 'text' && <TextPanel prefs={prefs} setPrefs={setPrefs} dark={dark} setTheme={setTheme} />}
-                    </div>
+                    {/* Zoom: the text smaller or bigger, remembered on this device. */}
+                    <button type="button" onClick={() => zoom(-1)} disabled={sizeIndex <= 0} className={`${iconBtn} disabled:opacity-40`} data-testid="ng-zoom-out"
+                        title={t('guidelines.neonatal.zoom_out', 'Zoom out')} aria-label={t('guidelines.neonatal.zoom_out', 'Zoom out')}>
+                        <ZoomOut size={18} />
+                    </button>
+                    <button type="button" onClick={() => zoom(1)} disabled={sizeIndex >= TEXT_SIZES.length - 1} className={`${iconBtn} disabled:opacity-40`} data-testid="ng-zoom-in"
+                        title={t('guidelines.neonatal.zoom_in', 'Zoom in')} aria-label={t('guidelines.neonatal.zoom_in', 'Zoom in')}>
+                        <ZoomIn size={18} />
+                    </button>
                     <button type="button" onClick={() => setPrefs((p) => ({ bookmarks: toggleIn(p.bookmarks, sectionId) }))} className={`${iconBtn} hidden sm:grid ${marked ? 'text-sky-700' : ''}`} aria-pressed={marked} data-testid="ng-bookmark"
                         title={marked ? t('guidelines.neonatal.unbookmark', 'Remove the bookmark') : t('guidelines.neonatal.bookmark', 'Bookmark this section')}
                         aria-label={marked ? t('guidelines.neonatal.unbookmark', 'Remove the bookmark') : t('guidelines.neonatal.bookmark', 'Bookmark this section')}>
@@ -712,8 +715,10 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
                             <button type="button" role="menuitem" onClick={() => setPrefs((p) => ({ bookmarks: toggleIn(p.bookmarks, sectionId) }))} className={`${item} sm:hidden`}>
                                 {marked ? <BookmarkCheck size={17} className="text-sky-700" /> : <Bookmark size={17} />} {marked ? t('guidelines.neonatal.unbookmark', 'Remove the bookmark') : t('guidelines.neonatal.bookmark', 'Bookmark this section')}
                             </button>
-                            <div className="sm:hidden"><TextPanel prefs={prefs} setPrefs={setPrefs} dark={dark} setTheme={setTheme} inline /></div>
-                            <div className="my-1 border-t border-slate-100 sm:hidden" />
+                            <button type="button" role="menuitem" onClick={() => setTheme(dark ? 'light' : 'dark')} aria-pressed={dark} className={item} data-testid="ng-night">
+                                {dark ? <Sun size={17} /> : <Moon size={17} />} {dark ? t('guidelines.neonatal.day', 'Day reading') : t('guidelines.neonatal.night', 'Night reading')}
+                            </button>
+                            <div className="my-1 border-t border-slate-100" />
                             <button type="button" role="menuitem" onClick={() => makePdf('save')} disabled={!!pdf} className={item} data-testid="ng-print"><Printer size={17} /> {t('guidelines.neonatal.print_pdf', 'Print / save as PDF')}</button>
                             <button type="button" role="menuitem" onClick={() => makePdf('send')} disabled={!!pdf} className={item} data-testid="ng-send-pdf"><Send size={17} className="text-emerald-700" /> {t('guidelines.neonatal.send_pdf', 'Send the PDF on WhatsApp')}</button>
                             <button type="button" role="menuitem" onClick={sendLink} className={item} data-testid="ng-send-link"><Share2 size={17} className="text-emerald-700" /> {t('guidelines.neonatal.send_link', 'Send a link on WhatsApp')}</button>
@@ -846,29 +851,6 @@ function SectionIndex({ outline, onJump }) {
                 </div>
             )}
         </nav>
-    );
-}
-
-// Text size (A− / A+) and night reading, remembered on this device.
-function TextPanel({ prefs, setPrefs, dark, setTheme, inline = false }) {
-    const { t } = useTranslation();
-    const i = prefs.size ?? 1;
-    const step = (d) => setPrefs((p) => ({ size: Math.min(TEXT_SIZES.length - 1, Math.max(0, (p.size ?? 1) + d)) }));
-    const btn = 'grid h-10 min-w-[2.75rem] place-items-center rounded-lg border border-slate-300 bg-white px-2 font-bold text-slate-800 hover:bg-sky-50 disabled:opacity-40';
-    return (
-        <div className={inline ? 'space-y-2 px-3 py-2' : 'absolute end-0 top-full z-40 mt-1 w-64 space-y-3 rounded-xl border border-slate-200 bg-white p-3 shadow-xl'} data-testid="ng-text-panel">
-            <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-slate-700">{t('guidelines.neonatal.text_size_short', 'Text size')}</span>
-                <span className="flex items-center gap-1.5">
-                    <button type="button" onClick={() => step(-1)} disabled={i <= 0} className={`${btn} text-sm`} aria-label={t('guidelines.neonatal.smaller', 'Smaller text')}>A−</button>
-                    <button type="button" onClick={() => step(1)} disabled={i >= TEXT_SIZES.length - 1} className={`${btn} text-lg`} aria-label={t('guidelines.neonatal.bigger', 'Bigger text')}>A+</button>
-                </span>
-            </div>
-            <button type="button" onClick={() => setTheme(dark ? 'light' : 'dark')} aria-pressed={dark} data-testid="ng-night"
-                className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-sky-50">
-                <span className="flex items-center gap-2">{dark ? <Sun size={16} /> : <Moon size={16} />} {dark ? t('guidelines.neonatal.day', 'Day reading') : t('guidelines.neonatal.night', 'Night reading')}</span>
-            </button>
-        </div>
     );
 }
 

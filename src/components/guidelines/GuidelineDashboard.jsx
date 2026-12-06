@@ -16,9 +16,10 @@ import { CHART_COLORS } from '../chartSetup';
 import { auth } from '../../firebase';
 import { confirmDialog, notify } from '../dialogs';
 import { COMMENT_STATES } from './guidelineCatalog';
-import {
-    EVENT_LABELS, commentCounts, dailyUse, duration, eventMillis, filterComments, guidelineKpis, peopleTable, topicTable, who,
-} from './guidelineStats';
+import { EVENT_LABELS, commentCounts, duration, eventMillis, filterComments, who } from './guidelineStats';
+import { usageFromSummaries, utcDay } from './guidelineSummary';
+import { combineUsage, emptyCache, syncGuidelineUsage } from './guidelineUsageSync';
+import { usageStore } from './guidelineUsageStore';
 
 const DAY = 86400000;
 const PERIODS = [
@@ -188,23 +189,51 @@ function CommentCard({ c, openTopic, onChanged }) {
 function ActivityTab({ guideline, openTopic }) {
     const { t } = useTranslation();
     const [period, setPeriod] = useState('30');
-    const [events, setEvents] = useState(null);
+    const [data, setData] = useState(null); // { combined, pending, lastDone, deviceDays, reads, synced }
+    const [log, setLog] = useState(null); // the latest actions, when asked
     const [err, setErr] = useState('');
     const days = PERIODS.find((p) => p.key === period)?.days || 0;
+    const fromDay = days ? utcDay(Date.now() - (days - 1) * DAY) : '';
+    // Delta sync: the device's copy shows at once, then only what changed is downloaded
+    // (guidelineUsageSync.js). The period is applied on the device: changing it reads nothing.
+    const view = (cache, extra = {}) => ({
+        combined: combineUsage(cache), pending: cache.pending || [], lastDone: cache.server.lastDone,
+        deviceDays: Object.keys(cache.device.days).length, ...extra,
+    });
     const load = useCallback(async () => {
-        setErr(''); setEvents(null);
+        setErr(''); setLog(null);
+        const key = `usage:${guideline.id}`;
+        const kept = await usageStore.read(key);
+        if (kept) setData((d) => d || view(kept, { synced: false }));
         try {
-            const { listGuidelineEvents } = await import('./guidelineData');
-            setEvents(await listGuidelineEvents(guideline.id, days ? Date.now() - days * DAY : 0));
-        } catch (e) { setErr(e?.message || String(e)); setEvents([]); }
-    }, [guideline.id, days]);
+            const api = await import('./guidelineData');
+            const r = await syncGuidelineUsage(guideline.id, {
+                lastSummarisedDay: api.lastSummarisedDay, dailySince: api.dailySince, peopleSince: api.peopleSince, eventsAfter: api.eventsAfter,
+            }, usageStore);
+            setData(view(r.cache, { synced: true, reads: r.reads }));
+        } catch (e) {
+            setErr(e?.message || String(e));
+            setData((d) => d || view(kept || emptyCache(), { synced: false }));
+        }
+    }, [guideline.id]);
     useEffect(() => { load(); }, [load]);
-    const list = useMemo(() => events || [], [events]);
-    const k = useMemo(() => guidelineKpis(list), [list]);
-    const topics = useMemo(() => topicTable(list), [list]);
-    const people = useMemo(() => peopleTable(list), [list]);
-    const daily = useMemo(() => dailyUse(list, Math.min(days || 90, 90)), [list, days]);
-    const recent = useMemo(() => [...list].filter((e) => e.type !== 'time' || e.seconds >= 10).sort((a, b) => eventMillis(b.at) - eventMillis(a.at)), [list]);
+    // Days the night missed are added up on the server (paid plan), then synced.
+    // On the free plan this fails quietly and the device adds the days up itself.
+    useEffect(() => {
+        let alive = true;
+        import('./guidelineData').then(({ catchUpSummary }) => catchUpSummary()).then((added) => { if (alive && added > 0) load(); });
+        return () => { alive = false; };
+    }, [guideline.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    const usage = useMemo(() => usageFromSummaries(data?.combined || {}, { fromDay, chartDays: Math.min(days || 90, 90) }), [data, fromDay, days]);
+    const { kpis: k, topics, people, daily, states } = usage;
+    const loadLog = async () => {
+        try {
+            const { latestEvents } = await import('./guidelineData');
+            setLog(await latestEvents(guideline.id, 500));
+        } catch (e) { notify(e?.message || String(e), 'error'); }
+    };
+    const recent = useMemo(() => [...(log || data?.pending || [])].filter((e) => e.type !== 'time' || e.seconds >= 10).sort((a, b) => eventMillis(b.at) - eventMillis(a.at)), [log, data]);
+    const events = data && (people.length || k.opens || k.topics) ? [1] : (data ? [] : null);
     const [showAll, setShowAll] = useState(false);
     const [showAllTopics, setShowAllTopics] = useState(false);
 
@@ -223,7 +252,10 @@ function ActivityTab({ guideline, openTopic }) {
                 { k: 'Users', v: k.users }, { k: 'Times opened', v: k.opens }, { k: 'Topics opened', v: k.topics },
                 { k: 'Downloads', v: k.downloads }, { k: 'Sent to WhatsApp', v: k.whatsapp }, { k: 'Links shared', v: k.shares },
                 { k: 'Total time of use', v: duration(k.seconds) }, { k: 'Average time per visit', v: duration(k.avgSeconds) },
+                { k: 'Added up every night to', v: data?.lastDone || 'Not run (added up on this device)' },
             ]);
+            sheet('Per day', [['Day', 'day', 12], ['Visits', 'opens', 10], ['Topics opened', 'topics', 14], ['Downloads', 'downloads', 12], ['WhatsApp', 'whatsapp', 12], ['Minutes', 'minutes', 10]], daily);
+            sheet('States', [['State', 'state', 24], ['Users', 'users', 10], ['Visits', 'opens', 10], ['Time', 'time', 14]], states.map((r) => ({ ...r, state: r.state || 'Not given', time: duration(r.seconds) })));
             sheet('Topics', [['Topic', 'topic', 12], ['Title', 'title', 48], ['Opened', 'count', 10], ['People', 'people', 10], ['Time', 'time', 14], ['Downloads', 'downloads', 12], ['WhatsApp', 'whatsapp', 12]],
                 topics.map((r) => ({ ...r, time: duration(r.seconds) })));
             sheet('People', [['Who', 'who', 30], ['E-mail', 'email', 30], ['Role', 'role'], ['State', 'state'], ['Locality', 'locality'], ['Device', 'platform'], ['Opened', 'opens', 10], ['Topics', 'topics', 10], ['Downloads', 'downloads', 12], ['WhatsApp', 'whatsapp', 12], ['Shares', 'shares', 10], ['Time of use', 'time', 14], ['Last seen', 'lastAt', 20]],
@@ -256,7 +288,16 @@ function ActivityTab({ guideline, openTopic }) {
                 <button type="button" onClick={exportExcel} disabled={!events?.length} className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-40"><Download size={16} /> Excel</button>
             </div>
             {err && <p className="text-sm text-rose-700">{err}</p>}
-            {events === null ? <p className="p-6 text-center text-slate-500"><Loader2 className="inline animate-spin" /></p> : (
+            {data && (
+                <p className="text-xs text-slate-500" data-testid="pg-summary-note">
+                    {data.lastDone
+                        ? t('guidelines.dash.summary_note', 'Added up every night (last: {{day}}); today is live. A person\'s topics are counted by month.', { day: data.lastDone })
+                        : t('guidelines.dash.summary_device', 'Added up on this device (the nightly summary has not run).')}
+                    {data.lastDone && data.deviceDays > 0 ? ` ${t('guidelines.dash.summary_fallback', '{{n}} later day(s) added up on this device.', { n: data.deviceDays })}` : ''}
+                    {data.synced ? ` ${t('guidelines.dash.synced', 'Synced: {{n}} new record(s) downloaded.', { n: data.reads || 0 })}` : ` ${t('guidelines.dash.syncing', 'Showing the copy on this device; syncing…')}`}
+                </p>
+            )}
+            {data === null ? <p className="p-6 text-center text-slate-500"><Loader2 className="inline animate-spin" /></p> : (
                 <>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="pg-kpis">
                         <Kpi label={t('guidelines.dash.users', 'Users')} value={k.users} />
@@ -266,7 +307,7 @@ function ActivityTab({ guideline, openTopic }) {
                         <Kpi label={t('guidelines.dash.time', 'Total time of use')} value={duration(k.seconds)} tone="text-violet-700" />
                         <Kpi label={t('guidelines.dash.avg_time', 'Average per visit')} value={duration(k.avgSeconds)} tone="text-slate-700" />
                     </div>
-                    {list.length === 0 ? (
+                    {!events?.length ? (
                         <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">{t('guidelines.dash.no_activity', 'No activity in this period yet.')}</p>
                     ) : (
                         <>
@@ -289,8 +330,17 @@ function ActivityTab({ guideline, openTopic }) {
                                     </ul>
                                 </Panel>
                             </div>
-                            <Panel title={t('guidelines.dash.log', 'Every action')} actions={recent.length > 60 && (
-                                <button type="button" onClick={() => setShowAll((v) => !v)} className="text-sm font-semibold text-sky-700 hover:underline">{showAll ? t('guidelines.dash.fewer', 'Show fewer') : t('guidelines.dash.all_n', 'Show all {{n}}', { n: recent.length })}</button>
+                            {states.length > 1 && (
+                                <Panel title={t('guidelines.dash.states', 'By state')}>
+                                    <Table head={[t('guidelines.dash.state', 'State'), t('guidelines.dash.users', 'Users'), t('guidelines.dash.opens_title', 'Visits'), t('guidelines.dash.time_short', 'Time')]}
+                                        rows={states.map((r) => [r.state || t('guidelines.dash.no_state', 'Not given'), r.users, r.opens, duration(r.seconds)])} />
+                                </Panel>
+                            )}
+                            <Panel title={log ? t('guidelines.dash.log_latest', 'Every action, the latest 500') : t('guidelines.dash.log_today', 'Every action, today')} actions={(
+                                <span className="flex flex-wrap gap-3">
+                                    {!log && <button type="button" onClick={loadLog} className="text-sm font-semibold text-sky-700 hover:underline" data-testid="pg-log-7">{t('guidelines.dash.log_more', 'Show the latest 500')}</button>}
+                                    {recent.length > 60 && <button type="button" onClick={() => setShowAll((v) => !v)} className="text-sm font-semibold text-sky-700 hover:underline">{showAll ? t('guidelines.dash.fewer', 'Show fewer') : t('guidelines.dash.all_n', 'Show all {{n}}', { n: recent.length })}</button>}
+                                </span>
                             )}>
                                 <Table head={[t('guidelines.dash.when', 'When'), t('guidelines.dash.action', 'Action'), t('guidelines.dash.topic', 'Topic'), t('guidelines.dash.who', 'Who')]}
                                     rows={(showAll ? recent : recent.slice(0, 60)).map((e) => [

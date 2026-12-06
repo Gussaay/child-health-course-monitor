@@ -57,9 +57,9 @@ describe('Protocols and Guidelines pages', () => {
     it('shows the guideline page with its header; Settings and Dashboard for its editors only', () => {
         at('?div=Small+%26+Sick+Newborn');
         const user = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
-        // Straight to the list: no title, cover or description; Share in the bar.
-        ['pg-share', 'pg-sec-protocol', 'pg-sec-forms'].forEach((x) => expect(user).toContain(x));
-        ['pg-guideline-header', 'pg-cover', '<h2', 'pg-admin-tabs', 'pg-tab-settings'].forEach((x) => expect(user).not.toContain(x));
+        // Straight to the list: no title, cover, description or Share (Share is on the cover card).
+        ['pg-sec-protocol', 'pg-sec-forms'].forEach((x) => expect(user).toContain(x));
+        ['pg-share', 'pg-guideline-header', 'pg-cover', '<h2', 'pg-admin-tabs', 'pg-tab-settings'].forEach((x) => expect(user).not.toContain(x));
         const editor = renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageProtocols: true }} />);
         ['pg-admin-tabs', 'pg-tab-guideline', 'pg-tab-settings', 'pg-tab-dashboard', 'pg-tab-manage'].forEach((x) => expect(editor).toContain(x));
         const fedManager = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} userRoles={['federal_manager']} />);

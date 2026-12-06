@@ -13,14 +13,16 @@
 //                                editor; editors read and update the status.
 //   guidelineEvents/{auto}       usage (guidelineTracking.js); editors read.
 import { db, isOnline } from '../../firebase';
+import { SUMMARY_DAILY, SUMMARY_PEOPLE, SUMMARY_RUNS } from './guidelineSummary';
 import {
-    addDoc, collection, deleteDoc, doc, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, Timestamp, updateDoc, where,
+    addDoc, collection, deleteDoc, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, Timestamp, updateDoc, where,
 } from 'firebase/firestore';
 
 export const GUIDELINES = 'guidelines';
 export const REVIEW_LINKS = 'guidelineReviewLinks';
 export const REVIEWS = 'guidelineReviews';
 export const EVENTS = 'guidelineEvents';
+export { SUMMARY_DAILY, SUMMARY_PEOPLE, SUMMARY_RUNS };
 
 const online = (what) => {
     if (!isOnline()) throw new Error(`You appear to be offline. Connect to the internet and ${what} again.`);
@@ -136,4 +138,54 @@ export async function listGuidelineEvents(guidelineId, fromMs = 0) {
         : query(col, where('guidelineId', '==', guidelineId), orderBy('at'));
     const snap = await getDocs(q);
     return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+// ---- The nightly summary (functions/guidelineSummary.js, guidelineSummary.js) -----
+// Delta sync (guidelineUsageSync.js): only what changed since the last sync.
+/** The day summaries of a guideline written since `ms` (0: all). */
+export async function dailySince(guidelineId, ms = 0) {
+    const col = collection(db, SUMMARY_DAILY);
+    const q = ms > 0
+        ? query(col, where('guidelineId', '==', guidelineId), where('builtAt', '>', Timestamp.fromMillis(ms)))
+        : query(col, where('guidelineId', '==', guidelineId));
+    return (await getDocs(q)).docs.map((d) => d.data());
+}
+
+/** The person-month summaries of a guideline changed since `ms` (0: all). */
+export async function peopleSince(guidelineId, ms = 0) {
+    const col = collection(db, SUMMARY_PEOPLE);
+    const q = ms > 0
+        ? query(col, where('guidelineId', '==', guidelineId), where('updatedAt', '>', Timestamp.fromMillis(ms)))
+        : query(col, where('guidelineId', '==', guidelineId));
+    return (await getDocs(q)).docs.map((d) => d.data());
+}
+
+/** The raw actions of a guideline from `ms` on (the cursor's own millisecond included). */
+export async function eventsAfter(guidelineId, ms = 0) {
+    const q = query(collection(db, EVENTS), where('guidelineId', '==', guidelineId), where('at', '>=', Timestamp.fromMillis(ms)), orderBy('at'));
+    return (await getDocs(q)).docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+/** The latest actions, newest first (for the log; at most `max`). */
+export async function latestEvents(guidelineId, max = 500) {
+    const q = query(collection(db, EVENTS), where('guidelineId', '==', guidelineId), orderBy('at', 'desc'), limit(max));
+    return (await getDocs(q)).docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+/** The last day the summary has added up ('' when it never ran). */
+export async function lastSummarisedDay() {
+    const snap = await getDocs(query(collection(db, SUMMARY_RUNS), orderBy('day', 'desc'), limit(1)));
+    return snap.empty ? '' : snap.docs[0].data().day || '';
+}
+
+/** Asks the server to add up the finished days the night missed. Never throws. */
+export async function catchUpSummary() {
+    try {
+        const { getFunctions, httpsCallable } = await import('firebase/functions');
+        const r = await httpsCallable(getFunctions(), 'guidelineSummaryCatchUp', { timeout: 300000 })({});
+        return r?.data?.added || 0;
+    } catch (e) {
+        console.warn('Guideline summary catch-up:', e?.message || e);
+        return 0;
+    }
 }

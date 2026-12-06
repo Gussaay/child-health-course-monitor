@@ -441,6 +441,20 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if request.auth != null && isSuperUser();
     }
+    // The nightly summary of the events (functions/guidelineSummary.js): only
+    // the server writes it; the guideline's editors read it on its dashboard.
+    match /guidelineDaily/{id} {
+      allow read: if isGuidelineEditor();
+      allow write: if false;
+    }
+    match /guidelinePeople/{id} {
+      allow read: if isGuidelineEditor();
+      allow write: if false;
+    }
+    match /guidelineSummaryRuns/{day} {
+      allow read: if isGuidelineEditor();
+      allow write: if false;
+    }
 
     match /onlineCourses/{courseId} {
       allow read: if request.auth != null;

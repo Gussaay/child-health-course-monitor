@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 const KEY = 'neonatal-guideline-prefs';
 const DEFAULTS = { size: 1, bookmarks: [], recent: [], searches: [], read: [], last: null };
 /** Text sizes of the reading page, in px; `size` is the index (1 is the book's own). */
-export const TEXT_SIZES = [14, 15, 17, 19, 22];
+export const TEXT_SIZES = [14, 15, 17, 19, 22, 25, 28];
 
 const listeners = new Set();
 let cache = null;

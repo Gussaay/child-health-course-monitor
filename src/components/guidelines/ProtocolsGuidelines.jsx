@@ -34,7 +34,7 @@ import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library
 import { listLibraryItems } from '../library/libraryData';
 import { readPlace, placePath, PLACE_KEYS, hasInteractive, isGuidelineBook } from './guidelinesModel';
 import { AGE_DIVISIONS, AGE_GROUPS, SHARED_DIVISIONS, ageOfDivision, canOpen, guidelineOfDivision, guidelinesOfAge, isDraft } from './guidelineCatalog';
-import { GuidelineCard, ShareButton, useGuideline } from './GuidelineParts';
+import { GuidelineCard, useGuideline } from './GuidelineParts';
 import { setTrackContext, useGuidelineSession } from './guidelineTracking';
 import { publicBaseUrl } from '../../utils/publicLink';
 
@@ -228,8 +228,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
         : [];
     const pdf = division && hasInteractive(division.key) && !isGuidelineBook(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
         ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null;
-    const share = guideline && mayRead && !isDraft(guideline) && !place.sec
-        ? <ShareButton link={linkOf({ div: division.key })} title={guideline.title} /> : null;
+    // Share is on the guideline's cover card (its age group's page), not here.
 
     return (
         <div className="space-y-4" data-testid="protocols-guidelines">
@@ -251,7 +250,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
                             </nav>
                         )}
                     </div>
-                    {(pdf || share) && <div className="flex flex-wrap items-center gap-2">{pdf}{share}</div>}
+                    {pdf && <div className="flex flex-wrap items-center gap-2">{pdf}</div>}
                 </div>
             )}
             {adminTabs.length > 1 && (

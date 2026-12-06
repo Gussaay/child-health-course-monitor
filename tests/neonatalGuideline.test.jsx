@@ -580,7 +580,7 @@ describe('Reading tools', async () => {
     });
     it('reads a section under a slim bar: contents, sections, on this page, text size, bookmark, print / PDF / WhatsApp', () => {
         const html = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '2.8' })} go={go} preloaded={book} />);
-        ['ng-bar', 'ng-back-contents', 'ng-section-select', 'ng-outline-open', 'ng-text-size', 'ng-bookmark', 'ng-menu', 'ng-print', 'ng-send-pdf', 'ng-send-link', 'ng-progress', 'ng-pager'].forEach((id) => expect(html).toContain(`data-testid="${id}"`));
+        ['ng-bar', 'ng-back-contents', 'ng-section-select', 'ng-outline-open', 'ng-zoom-out', 'ng-zoom-in', 'ng-night', 'ng-bookmark', 'ng-menu', 'ng-print', 'ng-send-pdf', 'ng-send-link', 'ng-progress', 'ng-pager'].forEach((id) => expect(html).toContain(`data-testid="${id}"`));
         expect(html).toContain('data-testid="ng-abbr"');
         // "section 7.4 Management of Pain" opens 7.4
         expect(html).toMatch(/data-testid="ng-xref"[^>]*>section 7\.4</);

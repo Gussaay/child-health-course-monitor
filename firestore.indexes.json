@@ -69,6 +69,48 @@
           "order": "ASCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "guidelineDaily",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "guidelineId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "builtAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "guidelinePeople",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "guidelineId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updatedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "guidelineEvents",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "guidelineId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "at",
+          "order": "DESCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": []

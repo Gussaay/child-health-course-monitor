@@ -48,9 +48,35 @@ export function setTrackContext(next) { ctx = { ...ctx, ...next }; }
 export const trackContext = () => ctx;
 
 /** Records one action. `type`: open, topic, download, whatsapp, share, review, time. */
+// Free plan: every action is one database write (20,000 a day free), so
+// repeats that add nothing are not written: the guideline opened again on the
+// same device within 30 minutes (a reload, back and forth) is one visit, the
+// same topic opened again within 10 minutes is one reading, and less than 5
+// seconds on a topic (scrolling past) is not time of use.
+export const REPEAT_MS = { open: 30 * 60 * 1000, topic: 10 * 60 * 1000 };
+export const MIN_SECONDS = 5;
+const RECENT_KEY = 'pgGuidelineRecent';
+/** True when the same action was recorded on this device a moment ago (and notes it if not). */
+export function isRepeat(type, guidelineId, topic = '', at = Date.now(), storage = typeof localStorage !== 'undefined' ? localStorage : null) {
+    const window_ = REPEAT_MS[type];
+    if (!window_ || !storage) return false;
+    try {
+        const recent = JSON.parse(storage.getItem(RECENT_KEY) || '{}') || {};
+        const key = `${type}|${guidelineId}|${topic}`;
+        if (recent[key] && at - recent[key] < window_) return true;
+        recent[key] = at;
+        // Keep the list short: drop what is past every window.
+        Object.keys(recent).forEach((k) => { if (at - recent[k] > REPEAT_MS.open) delete recent[k]; });
+        storage.setItem(RECENT_KEY, JSON.stringify(recent));
+    } catch { /* not kept: recorded */ }
+    return false;
+}
+
 export function trackGuideline(type, { topic, topicTitle, detail = '', seconds = 0, last = false } = {}) {
     try {
         if (!ctx.guidelineId || typeof window === 'undefined') return;
+        if (type === 'time' && seconds < MIN_SECONDS) return;
+        if (isRepeat(type, ctx.guidelineId, String(topic ?? ctx.topic ?? ''))) return;
         const user = auth?.currentUser || null;
         const signedIn = !!user;
         const v = ctx.viewer || {};
@@ -94,7 +120,7 @@ function take() {
 }
 function flush(last = false) {
     const ms = take();
-    if (ms >= 3000) trackGuideline('time', { ...timeTopic, seconds: ms / 1000, last });
+    if (ms >= MIN_SECONDS * 1000) trackGuideline('time', { ...timeTopic, seconds: ms / 1000, last });
 }
 
 /** Moves the clock to another topic (what was read so far goes to the one before). */

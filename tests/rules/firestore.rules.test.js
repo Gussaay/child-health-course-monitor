@@ -1521,6 +1521,15 @@ describe('guidelines — settings, review links, comments and usage', () => {
         });
     });
 
+    it('the nightly summary: guideline editors read it; nobody in the app writes it', async () => {
+        for (const col of ['guidelineDaily', 'guidelinePeople', 'guidelineSummaryRuns']) {
+            await assertSucceeds(getDocs(collection(as('federalManager'), col)));
+            await assertFails(getDocs(collection(as('plainUser'), col)));
+            await assertFails(getDocs(collection(anonymous(), col)));
+            await assertFails(setDoc(doc(as('superUser'), col, 'ssn_2026-12-01'), { guidelineId: 'ssn', day: '2026-12-01', opens: 1 }));
+        }
+    });
+
     it('anyone reads settings; only guideline editors change them', async () => {
         await assertSucceeds(getDoc(doc(anonymous(), 'guidelines', 'ssn')));
         await assertSucceeds(setDoc(doc(as('federalManager'), 'guidelines', 'ssn'), { status: 'draft' }));
