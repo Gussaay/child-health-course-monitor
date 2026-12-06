@@ -28,6 +28,7 @@ import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { getMessaging, getToken, onMessage, isSupported } from 'firebase/messaging';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { CURRENT_SITE } from '../siteMode';
 import { db } from '../firebase';
 import { useAuth } from './useAuth';
 
@@ -133,7 +134,10 @@ export function usePushNotifications() {
       if (!token || cancelled) return;
       // Token is stored per user: switching accounts on one phone used to skip
       // the write, so notifications kept going to the previous account.
-      const cacheKey = `fcm_token:${uid}`;
+      // The site is saved with it, so the regular facility, mentorship and
+      // course pushes skip the ch-sudan and EmONC apps (functions/index.js).
+      // A new key, so every device saves its site once.
+      const cacheKey = `fcm_token_site:${uid}`;
       if (localStorage.getItem(cacheKey) === token) return;
 
       try {
@@ -142,7 +146,7 @@ export function usePushNotifications() {
         // brand-new users. Offline, this is queued and uploaded automatically.
         await setDoc(
           doc(db, 'users', uid),
-          { fcmToken: token, fcmTokenUpdatedAt: serverTimestamp() },
+          { fcmToken: token, fcmTokenSite: CURRENT_SITE, fcmTokenUpdatedAt: serverTimestamp() },
           { merge: true }
         );
         localStorage.setItem(cacheKey, token);

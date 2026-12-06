@@ -5,6 +5,7 @@ const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { tally, queryReads, flushUsage } = require("./usageTally");
 const { getMessaging } = require("firebase-admin/messaging");
 const { getAuth } = require("firebase-admin/auth");
+const scope = require("./notificationScope");
 
 // Initialize Firebase Admin
 initializeApp();
@@ -114,8 +115,30 @@ exports.sendFCMNotification = onCall(async (request) => {
   try {
     const tokens = [];
 
+    // Scenario S: a facility, mentorship or course notification, for the
+    // managers of the states and localities it concerns only, on the sites
+    // it belongs to. Federal managers get the daily summary instead.
+    if (targetUserId === "scoped") {
+      const audience = scope.cleanAudience(data.audience);
+      const sites = scope.cleanSites(data.sites);
+      const states = scope.statesOf(audience);
+      for (let i = 0; i < states.length; i += 30) {
+        const snap = await db.collection("users")
+          .where("assignedState", "in", states.slice(i, i + 30)).get();
+        tally("sendFCMNotification", "users", queryReads(snap));
+        snap.forEach((doc) => {
+          if (doc.id === senderUid) return;
+          const userData = doc.data();
+          if (!userData.fcmToken || !sites.includes(scope.tokenSite(userData))) return;
+          if (scope.userAudienceKeys(userData).some((k) => audience.includes(k))) {
+            tokens.push(userData.fcmToken);
+          }
+        });
+      }
+      await flushUsage(db);
+    }
     // Scenario A: Notify all Federal Managers and Super Users
-    if (targetUserId === "managers_and_super_users") {
+    else if (targetUserId === "managers_and_super_users") {
       const usersSnapshot = await db.collection("users").get();
       tally("sendFCMNotification", "users", queryReads(usersSnapshot));
       await flushUsage(db);
@@ -128,6 +151,9 @@ exports.sendFCMNotification = onCall(async (request) => {
 
         // Match against existing roles setup
         if (roles.includes("federal_manager") || roles.includes("super_user") || roles.includes("manager")) {
+          // Manager broadcasts are about the main app's work: not to the
+          // ch-sudan or EmONC apps.
+          if (scope.tokenSite(userData) !== "main") return;
           const userToken = userData.fcmToken;
           if (userToken) tokens.push(userToken);
         }
@@ -171,9 +197,17 @@ exports.sendFCMNotification = onCall(async (request) => {
     }
 
     // Multicast message packet
+    // Lets a tap on the push open the right page (strings only, as FCM requires).
+    const extra = {};
+    if (data.data && typeof data.data === "object") {
+      for (const key of ["actionView", "actionParams"]) {
+        if (typeof data.data[key] === "string" && data.data[key].length <= 500) extra[key] = data.data[key];
+      }
+    }
     const message = {
       notification: { title, body },
       tokens: uniqueTokens,
+      ...(Object.keys(extra).length ? { data: extra } : {}),
     };
 
     const messaging = getMessaging();
@@ -321,6 +355,9 @@ exports.setUserRoles = onCall(async (request) => {
 // Certificate emails, sent directly instead of through the Trigger Email extension.
 exports.sendCertificateEmails = require("./certificateEmail").sendCertificateEmails;
 exports.libraryNotifyOnPublish = require("./libraryNotify").libraryNotifyOnPublish;
+// Daily summary of facility, mentorship and course notifications for
+// federal managers and super users.
+exports.notificationDigest = require("./notificationDigest").notificationDigest;
 
 const claudeEndpoints = require("./claudeEndpoints");
 exports.claudeQuery = claudeEndpoints.claudeQuery;

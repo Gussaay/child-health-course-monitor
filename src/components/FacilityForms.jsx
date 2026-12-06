@@ -4,8 +4,8 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Search, Building2, MapPin, X, CheckCircle, WifiOff, XCircle, ArrowRightLeft, AlertTriangle } from 'lucide-react';
 import { db } from '../firebase'; 
-import { collection, getDocs, doc, addDoc, serverTimestamp } from 'firebase/firestore'; 
-import { getFunctions, httpsCallable } from 'firebase/functions'; 
+import { collection, getDocs, doc } from 'firebase/firestore';
+import { sendScopedNotification } from '../utils/scopedNotify';
 
 import {
     Card, PageHeader, Button, FormGroup, Input, Select,
@@ -290,27 +290,15 @@ export function PublicFacilityUpdateForm({ setToast, serviceType }) {
                     const notifTitle = isUpdate ? 'Facility Updated' : 'New Facility Added';
                     const notifBody = `${submitterName} (${submitterRole}) has ${actionText} facility: ${formData['اسم_المؤسسة']}.`;
 
-                    await addDoc(collection(db, 'notifications'), {
+                    // Only the managers of the facility's state and locality.
+                    await sendScopedNotification({
+                        category: 'facility',
                         title: notifTitle,
                         message: notifBody,
-                        targetUser: 'managers_and_super_users',
-                        createdAt: serverTimestamp(),
-                        deliveredTo: [],
-                        readBy: [],
-                        deletedBy: [],
-                        status: 'active',
-                        actionView: 'childHealthServices'
+                        states: formData['الولاية'],
+                        localities: formData['المحلية'],
+                        actionView: 'childHealthServices',
                     });
-
-                    const functions = getFunctions(db.app);
-                    const sendFCMNotification = httpsCallable(functions, 'sendFCMNotification');
-                    
-                    sendFCMNotification({
-                        targetUserId: 'managers_and_super_users',
-                        title: notifTitle,
-                        body: notifBody,
-                        data: { actionView: 'childHealthServices' }
-                    }).catch(e => console.warn("FCM Send Error:", e));
                     
                 } catch (fcmError) {
                     console.warn("FCM Error", fcmError);
@@ -503,29 +491,15 @@ export function NewFacilityEntryForm({ setToast, serviceType }) {
                     const notifTitle = isUpdate ? 'Facility Updated' : 'New Facility Added';
                     const notifBody = `${submitterName} (${submitterRole}) has ${actionText} facility: ${formData['اسم_المؤسسة']}.`;
 
-                    if (currentUser) {
-                        await addDoc(collection(db, 'notifications'), {
-                            title: notifTitle,
-                            message: notifBody,
-                            targetUser: 'managers_and_super_users',
-                            createdAt: serverTimestamp(),
-                            deliveredTo: [],
-                            readBy: [],
-                            deletedBy: [],
-                            status: 'active',
-                            actionView: 'childHealthServices'
-                        });
-                    }
-
-                    const functions = getFunctions(db.app);
-                    const sendFCMNotification = httpsCallable(functions, 'sendFCMNotification');
-                    
-                    sendFCMNotification({
-                        targetUserId: 'managers_and_super_users',
+                    // Only the managers of the facility's state and locality.
+                    await sendScopedNotification({
+                        category: 'facility',
                         title: notifTitle,
-                        body: notifBody,
-                        data: { actionView: 'childHealthServices' }
-                    }).catch(e => console.warn("FCM Send Error:", e));
+                        message: notifBody,
+                        states: formData['الولاية'],
+                        localities: formData['المحلية'],
+                        actionView: 'childHealthServices',
+                    });
                     
                 } catch (fcmError) {
                     console.warn("FCM Error", fcmError);

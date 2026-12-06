@@ -2,6 +2,8 @@
 import { db, auth as firebaseAuth, isOnline } from './firebase';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import { publicBaseUrl } from './utils/publicLink';
+import { sendScopedNotification } from './utils/scopedNotify.js';
+import { EMONC_COURSE_TYPES } from './siteMode.js';
 import {
     collection,
     query,
@@ -1811,20 +1813,18 @@ export async function requestParticipantReadd({ course, existing, participantDat
 
     // Tell the managers, the same way a new course does. A failure here must
     // not lose the request, which is already saved.
-    try {
-        await addDoc(collection(db, 'notifications'), {
-            title: 'Participant re-add needs approval',
-            message: `${requestedBy} asked to add ${request.name || 'a participant'} (${request.phone}) again to ${request.courseLabel}.`,
-            targetUser: 'managers_and_super_users',
-            createdAt: serverTimestamp(),
-            deliveredTo: [], readBy: [], deletedBy: [],
-            status: 'active',
-            actionView: 'courses',
-            actionParams: JSON.stringify({ courseId: course.id }),
-        });
-    } catch (e) {
-        console.warn("Could not create re-add notification", e);
-    }
+    // Goes to the managers of the course's states and localities only.
+    await sendScopedNotification({
+        category: 'course',
+        title: 'Participant re-add needs approval',
+        message: `${requestedBy} asked to add ${request.name || 'a participant'} (${request.phone}) again to ${request.courseLabel}.`,
+        states: course.states?.length ? course.states : course.state,
+        localities: course.localities?.length ? course.localities : course.locality,
+        actionView: 'courses',
+        actionParams: { courseId: course.id },
+        sites: EMONC_COURSE_TYPES.includes(course.course_type) ? ['main', 'emonc'] : ['main'],
+        push: false,
+    }).catch((e) => console.warn("Could not create re-add notification", e));
     return ref.id;
 }
 

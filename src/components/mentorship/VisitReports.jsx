@@ -2,8 +2,8 @@
 import React, { useState, useMemo, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getAuth } from "firebase/auth";
-import { Timestamp, collection, getDocs, doc, addDoc, serverTimestamp } from 'firebase/firestore';
-import { getFunctions, httpsCallable } from 'firebase/functions';
+import { Timestamp, collection, getDocs, doc } from 'firebase/firestore';
+import { sendScopedNotification } from '../../utils/scopedNotify';
 import { db } from '../../firebase'; 
 import { 
     uploadFile, 
@@ -646,7 +646,7 @@ export const IMNCIVisitReport = ({
                 localStorage.setItem(offlineKey, savedVisitNumber.toString());
             }
 
-            // --- TRIGGER DB SAVE AND POPUP NOTIFICATION FOR FEDERAL MANAGERS ---
+            // --- NOTIFY THE FACILITY'S STATE AND LOCALITY MANAGERS ---
             try {
                 const isUpdate = !!existingReportData?.id;
                 const submitterName = user.displayName || user.email || 'A monitor';
@@ -654,29 +654,16 @@ export const IMNCIVisitReport = ({
                 const notifTitle = isUpdate ? `Visit Report Updated` : `New Visit Report Submitted`;
                 const notifBody = `${submitterName} has ${actionText} visit report for ${facility['اسم_المؤسسة']}.`;
 
-                // 1. DISTINCT DB SAVE
-                await addDoc(collection(db, 'notifications'), {
+                // Only the managers of the facility's state and locality;
+                // federal managers get the daily summary.
+                await sendScopedNotification({
+                    category: 'mentorship',
                     title: notifTitle,
                     message: notifBody,
-                    targetUser: 'managers_and_super_users',
-                    createdAt: serverTimestamp(),
-                    deliveredTo: [],
-                    readBy: [],
-                    deletedBy: [],
-                    status: 'active',
-                    actionView: 'skillsMentorship'
+                    states: facility['الولاية'],
+                    localities: facility['المحلية'],
+                    actionView: 'skillsMentorship',
                 });
-
-                // 2. FIRE AND FORGET PUSH NOTIFICATION
-                const functions = getFunctions(db.app);
-                const sendFCMNotification = httpsCallable(functions, 'sendFCMNotification');
-                
-                sendFCMNotification({
-                    targetUserId: 'managers_and_super_users',
-                    title: notifTitle,
-                    body: notifBody,
-                    data: { actionView: 'skillsMentorship' } 
-                }).catch(e => console.warn("FCM Send Error: Notification popup skipped.", e));
             } catch (fcmError) {
                 console.warn("FCM Send Error: Notification popup skipped.", fcmError);
             }
@@ -1435,7 +1422,7 @@ export const EENCVisitReport = ({
                 localStorage.setItem(offlineKey, payload.visitNumber.toString());
             }
 
-            // --- TRIGGER DB SAVE AND POPUP NOTIFICATION FOR FEDERAL MANAGERS ---
+            // --- NOTIFY THE FACILITY'S STATE AND LOCALITY MANAGERS ---
             try {
                 const isUpdate = !!existingReportData?.id;
                 const submitterName = user.displayName || user.email || 'A monitor';
@@ -1443,29 +1430,16 @@ export const EENCVisitReport = ({
                 const notifTitle = isUpdate ? `Visit Report Updated` : `New Visit Report Submitted`;
                 const notifBody = `${submitterName} has ${actionText} visit report for ${facility['اسم_المؤسسة']}.`;
 
-                // 1. DISTINCT DB SAVE
-                await addDoc(collection(db, 'notifications'), {
+                // Only the managers of the facility's state and locality;
+                // federal managers get the daily summary.
+                await sendScopedNotification({
+                    category: 'mentorship',
                     title: notifTitle,
                     message: notifBody,
-                    targetUser: 'managers_and_super_users',
-                    createdAt: serverTimestamp(),
-                    deliveredTo: [],
-                    readBy: [],
-                    deletedBy: [],
-                    status: 'active',
-                    actionView: 'skillsMentorship'
+                    states: facility['الولاية'],
+                    localities: facility['المحلية'],
+                    actionView: 'skillsMentorship',
                 });
-
-                // 2. FIRE AND FORGET PUSH NOTIFICATION
-                const functions = getFunctions(db.app);
-                const sendFCMNotification = httpsCallable(functions, 'sendFCMNotification');
-                
-                sendFCMNotification({
-                    targetUserId: 'managers_and_super_users',
-                    title: notifTitle,
-                    body: notifBody,
-                    data: { actionView: 'skillsMentorship' } 
-                }).catch(e => console.warn("FCM Send Error: Notification popup skipped.", e));
             } catch (fcmError) {
                 console.warn("FCM Send Error: Notification popup skipped.", fcmError);
             }

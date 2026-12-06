@@ -3321,7 +3321,7 @@ case 'meetings':
                     <RefreshCw size={20} className={isRefreshingAll ? 'animate-spin' : ''} />
                 </button>
 
-                <NotificationBell user={user} navigate={guardedNavigate} />
+                <NotificationBell user={user} navigate={guardedNavigate} roles={userRoles} assignedState={userStates[0] || ''} assignedLocality={userLocalities[0] || ''} />
 
                 {/* Update arrow. Red and pulsing when an update is
                     waiting, green once a check confirms the app is
