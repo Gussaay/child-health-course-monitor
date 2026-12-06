@@ -524,7 +524,7 @@ describe('The page', async () => {
     });
     it('keeps every chart and form in its place in the guideline too', () => {
         const h3 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.3' })} go={go} preloaded={book} />);
-        ['ng-table', 'ng-caption', 'data-chart="sudan-resuscitation-flowchart"', 'data-chart="resuscitation-effectiveness"', 'data-chart="epinephrine-indications"', 'data-chart="thumb-position"', 'ng-decision-open', 'sudan-resuscitation-flowchart.webp', 'resuscitation-effectiveness.webp'].forEach((x) => expect(h3).toContain(x));
+        ['ng-table', 'ng-caption', 'data-chart="sudan-resuscitation-flowchart"', 'data-chart="resuscitation-effectiveness"', 'data-chart="epinephrine-indications"', 'data-chart="thumb-position"', 'ng-decision-open', 'data-testid="ng-decision"'].forEach((x) => expect(h3).toContain(x));
         expect(h3).toContain('rowspan="3"');
         const h4 = renderToStaticMarkup(<NeonatalGuideline place={place({ topic: '1.4' })} go={go} preloaded={book} />);
         expect(h4.match(/data-testid="ng-table"/g)).toHaveLength(7);
@@ -780,11 +780,14 @@ describe('Decision support for every flowchart', async () => {
         const text = flat(words(chart('fig-179-1')));
         Object.values(f.n).flatMap((n) => n.t).forEach((l) => expect(text).toContain(flat(l).replace(/^- /, '')));
     });
-    it('shows a picture-only flowchart with Decision support and Picture (no typed text)', () => {
+    it('opens a flowchart on the step-by-step Decision support, with Picture beside it (no typed text, no whole flow)', () => {
         const html = renderToStaticMarkup(<ChartView chart={chart('fig-306-1')} />);
         expect(html).not.toContain('>Typed<');
+        expect(html).not.toContain('Whole flow');
         expect(html).toContain('data-testid="ng-decision-open"');
-        expect(html).toContain('fig-306-1.webp');
+        expect(html).toContain('data-testid="ng-decision-step"');
+        expect(html).toContain('>Picture<');
+        expect(html).not.toContain('fig-306-1.webp');
     });
 });
 
