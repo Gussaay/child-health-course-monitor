@@ -196,6 +196,7 @@ import { useDataCache } from './DataContext';
 import { useAuth } from './hooks/useAuth';
 import { SignInBox } from './auth-ui.jsx';
 import NotificationBell from './components/NotificationBell.jsx';
+import NotificationPermissionPrompt from './components/NotificationPermissionPrompt.jsx';
 import { notify, confirmDialog, DialogHost } from './components/dialogs';
 import ErrorBoundary, { QuietBoundary } from './components/ErrorBoundary.jsx';
 import { publicBaseUrl } from './utils/publicLink';
@@ -3322,6 +3323,7 @@ case 'meetings':
                 </button>
 
                 <NotificationBell user={user} navigate={guardedNavigate} roles={userRoles} assignedState={userStates[0] || ''} assignedLocality={userLocalities[0] || ''} />
+                <NotificationPermissionPrompt user={user} />
 
                 {/* Update arrow. Red and pulsing when an update is
                     waiting, green once a check confirms the app is

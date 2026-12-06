@@ -137,3 +137,15 @@ describe('a push is shown by the device even while the app is closed', () => {
         expect(scope.deadTokens(['a', 'b', 'c'], response)).toEqual(['b']);
     });
 });
+
+describe('the allow-notifications prompt', () => {
+    it('shows only when notifications are not allowed', async () => {
+        const { shouldAskForNotifications } = await import('../src/components/NotificationPermissionPrompt.jsx');
+        expect(shouldAskForNotifications('denied', false)).toBe(true);
+        expect(shouldAskForNotifications('prompt', false)).toBe(true);
+        expect(shouldAskForNotifications('granted', false)).toBe(false);
+        expect(shouldAskForNotifications('unsupported', false)).toBe(false);
+        expect(shouldAskForNotifications('unknown', false)).toBe(false);
+        expect(shouldAskForNotifications('denied', true)).toBe(false);
+    });
+});
