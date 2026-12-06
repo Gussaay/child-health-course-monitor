@@ -2,9 +2,10 @@
 // drawn from its title), its card on an age group's page, its header on its
 // own page (title, years, description, editors, status) and the Share button
 // (the direct link, through the phone's share sheet, WhatsApp, or copied).
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { Baby, Check, Copy, Lock, MessageCircle, Share2, Users } from 'lucide-react';
+import { Baby, Check, Copy, Lock, MessageCircle, Share2, Users, X } from 'lucide-react';
 import { guidelineById, isDraft, withSettings } from './guidelineCatalog';
 
 const CACHE = 'pgGuidelineSettings';
@@ -98,37 +99,16 @@ export function GuidelineCard({ guideline, onOpen, locked = false, shareLink }) 
     );
 }
 
-/** The top of a guideline's own page. */
-export function GuidelineHeader({ guideline, shareLink, children }) {
-    return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row" data-testid="pg-guideline-header">
-            <GuidelineCover guideline={guideline} className="mx-auto h-48 w-36 shrink-0 rounded-xl shadow-md sm:mx-0" />
-            <div className="min-w-0 flex-1 space-y-2">
-                <div className="flex flex-wrap items-center gap-2"><StatusBadge guideline={guideline} /></div>
-                <h2 className="text-xl font-bold leading-snug text-slate-900">{guideline.title}</h2>
-                {guideline.years && <p className="text-sm font-semibold text-teal-700">{guideline.years}</p>}
-                {guideline.description && <p className="text-sm text-slate-600">{guideline.description}</p>}
-                <Editors editors={guideline.editors} />
-                <div className="flex flex-wrap gap-2 pt-1">
-                    {shareLink && <ShareButton link={shareLink} title={guideline.title} />}
-                    {children}
-                </div>
-            </div>
-        </div>
-    );
-}
-
-/** Shares a direct link: the share sheet where there is one, else WhatsApp or copy. */
+/** Shares a direct link in a pop-up: WhatsApp, copy, or the phone's other apps. */
 export function ShareButton({ link, title, label, onShared, track = true, className = '' }) {
     const { t } = useTranslation();
     const [open, setOpen] = useState(false);
     const [copied, setCopied] = useState(false);
-    const ref = useRef(null);
     useEffect(() => {
         if (!open) return undefined;
-        const close = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-        document.addEventListener('mousedown', close);
-        return () => document.removeEventListener('mousedown', close);
+        const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+        document.addEventListener('keydown', esc);
+        return () => document.removeEventListener('keydown', esc);
     }, [open]);
     const tracked = (how) => {
         onShared?.(how);
@@ -151,27 +131,35 @@ export function ShareButton({ link, title, label, onShared, track = true, classN
         tracked('whatsapp');
         setOpen(false);
     };
-    const share = async () => {
-        if (navigator.share) {
-            try { await navigator.share({ title, text: title, url: link }); tracked('share sheet'); return; } catch (e) { if (e?.name === 'AbortError') return; }
-        }
-        setOpen((o) => !o);
+    const more = async () => {
+        try { await navigator.share({ title, text: title, url: link }); tracked('share sheet'); setOpen(false); } catch { /* cancelled */ }
     };
+    const canShare = typeof navigator !== 'undefined' && !!navigator.share;
+    const row = 'flex w-full items-center gap-3 rounded-xl border border-slate-200 px-3 py-3 text-start text-sm font-bold hover:bg-slate-50';
     return (
-        <div className="relative" ref={ref}>
-            <button type="button" onClick={share} data-testid="pg-share"
+        <>
+            <button type="button" onClick={() => setOpen(true)} data-testid="pg-share"
                 className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-700 hover:bg-sky-50 ${className}`}>
                 <Share2 size={16} /> {label || t('guidelines.catalog.share', 'Share')}
             </button>
-            {open && (
-                <div className="absolute z-30 mt-1 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-lg start-0">
-                    <p className="break-all px-2 pb-2 text-xs text-slate-500">{link}</p>
-                    <button type="button" onClick={whatsapp} className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold hover:bg-emerald-50"><MessageCircle size={16} className="text-emerald-600" /> WhatsApp</button>
-                    <button type="button" onClick={copy} className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold hover:bg-sky-50">
-                        {copied ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />} {copied ? t('guidelines.catalog.copied', 'Copied') : t('guidelines.catalog.copy', 'Copy link')}
-                    </button>
-                </div>
+            {open && createPortal(
+                <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" onClick={() => setOpen(false)} data-testid="pg-share-popup">
+                    <div role="dialog" aria-modal="true" aria-label={t('guidelines.catalog.share', 'Share')} onClick={(e) => e.stopPropagation()}
+                        className="w-full max-w-sm space-y-3 rounded-t-2xl bg-white p-4 shadow-xl sm:rounded-2xl">
+                        <div className="flex items-start justify-between gap-2">
+                            <p className="font-bold text-slate-900 leading-snug">{title}</p>
+                            <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-1 text-slate-500 hover:bg-slate-100" aria-label={t('common.close', 'Close')}><X size={18} /></button>
+                        </div>
+                        <p className="break-all rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600" dir="ltr">{link}</p>
+                        <button type="button" onClick={whatsapp} className={row}><MessageCircle size={20} className="text-emerald-600" /> WhatsApp</button>
+                        <button type="button" onClick={copy} className={row}>
+                            {copied ? <Check size={20} className="text-emerald-600" /> : <Copy size={20} className="text-sky-700" />} {copied ? t('guidelines.catalog.copied', 'Copied') : t('guidelines.catalog.copy', 'Copy link')}
+                        </button>
+                        {canShare && <button type="button" onClick={more} className={row}><Share2 size={20} className="text-slate-600" /> {t('guidelines.catalog.more_apps', 'Other apps')}</button>}
+                    </div>
+                </div>,
+                document.body,
             )}
-        </div>
+        </>
     );
 }

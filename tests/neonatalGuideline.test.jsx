@@ -426,13 +426,15 @@ describe('Place in the app and the library link', () => {
 describe('The division page', async () => {
     const { default: ProtocolsGuidelines } = await import('../src/components/guidelines/ProtocolsGuidelines');
     const at = (search) => { window.history.replaceState({}, '', `/protocols-guidelines${search}`); };
-    it('has the guideline, forms, flowcharts, calculators, growth & bilirubin charts, then Manage for editors', () => {
+    it('has the guideline, forms, flowcharts, calculators, growth & bilirubin charts, with Manage as a tab for editors', () => {
         at('?div=Small+%26+Sick+Newborn');
         const html = renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageOnlineCourses: true }} />);
-        const order = ['pg-sec-protocol', 'pg-sec-forms', 'pg-sec-charts', 'pg-sec-calc', 'pg-sec-plots', 'pg-sec-manage'].map((id) => html.indexOf(id));
+        const order = ['pg-sec-protocol', 'pg-sec-forms', 'pg-sec-charts', 'pg-sec-calc', 'pg-sec-plots'].map((id) => html.indexOf(id));
+        expect(html).toContain('pg-tab-manage');
+        expect(html).not.toContain('pg-tab-settings');
         order.forEach((i) => expect(i).toBeGreaterThan(-1));
         expect([...order].sort((a, b) => a - b)).toEqual(order);
-        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).not.toContain('pg-sec-manage');
+        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).not.toContain('pg-tab-manage');
         // the book's buttons are titles only, without descriptions
         expect(html).not.toContain('pg-guideline-chapters');
         expect(html).not.toContain('Every form of the guideline');

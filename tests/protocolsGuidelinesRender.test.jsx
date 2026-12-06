@@ -33,9 +33,11 @@ describe('Protocols and Guidelines pages', () => {
     it('opens on the age groups: Newborn, Childhood, Adolescent', () => {
         at('');
         const html = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
-        ['pg-age-newborn', 'pg-age-childhood', 'pg-age-adolescent'].forEach((d) => expect(html).toContain(d));
-        // Programmes for every age stay reachable under them.
-        expect(html).toContain('IPC');
+        ['pg-age-newborn', 'pg-age-childhood', 'pg-age-adolescent', 'pg-div-Program-Management'].forEach((d) => expect(html).toContain(d));
+        // No title or subtitle; IPC is under Newborn; Community Midwives is gone.
+        expect(html).not.toContain('<h2');
+        expect(html).not.toContain('IPC');
+        expect(html).not.toContain('Midwives');
     });
 
     it('opens an age group on its own page: its guidelines (cover, Open, Share) then its programmes', () => {
@@ -43,8 +45,8 @@ describe('Protocols and Guidelines pages', () => {
         const nb = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
         expect(nb).toContain('pg-age-home-newborn');
         expect(nb).toContain('Sudan National Neonatal Guidelines for Managing Sick and Small Newborn');
-        ['pg-cover', 'pg-guideline-open', 'pg-share', 'EENC'].forEach((x) => expect(nb).toContain(x));
-        expect(nb).not.toContain('pg-age-childhood');
+        ['pg-cover', 'pg-guideline-open', 'pg-share', 'IPC'].forEach((x) => expect(nb).toContain(x));
+        ['pg-age-childhood', 'EENC', 'EmONC', '<h2', '<h3'].forEach((x) => expect(nb).not.toContain(x));
         at('?age=childhood');
         const ch = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
         ['IMNCI', 'ETAT'].forEach((d) => expect(ch).toContain(d));
@@ -55,10 +57,14 @@ describe('Protocols and Guidelines pages', () => {
     it('shows the guideline page with its header; Settings and Dashboard for its editors only', () => {
         at('?div=Small+%26+Sick+Newborn');
         const user = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
-        ['pg-guideline-header', 'pg-share', 'pg-sec-protocol'].forEach((x) => expect(user).toContain(x));
-        ['pg-sec-settings', 'pg-sec-dashboard'].forEach((x) => expect(user).not.toContain(x));
+        // Straight to the list: no title, cover or description; Share in the bar.
+        ['pg-share', 'pg-sec-protocol', 'pg-sec-forms'].forEach((x) => expect(user).toContain(x));
+        ['pg-guideline-header', 'pg-cover', '<h2', 'pg-admin-tabs', 'pg-tab-settings'].forEach((x) => expect(user).not.toContain(x));
         const editor = renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageProtocols: true }} />);
-        ['pg-sec-settings', 'pg-sec-dashboard'].forEach((x) => expect(editor).toContain(x));
+        ['pg-admin-tabs', 'pg-tab-guideline', 'pg-tab-settings', 'pg-tab-dashboard', 'pg-tab-manage'].forEach((x) => expect(editor).toContain(x));
+        const fedManager = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} userRoles={['federal_manager']} />);
+        expect(fedManager).toContain('pg-tab-dashboard');
+        expect(fedManager).not.toContain('pg-tab-manage');
     });
 
     it('keeps a draft guideline closed to users but open to its editors', () => {

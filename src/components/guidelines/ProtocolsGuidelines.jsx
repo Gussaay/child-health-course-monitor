@@ -28,13 +28,13 @@ import {
     Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart, Calculator, TrendingUp,
     BarChart3, Lock, Smile, UserRound, SlidersHorizontal,
 } from 'lucide-react';
-import { IS_NATIVE, MenuGrid, MenuTile, PageHeader, Spinner, useInPageBack } from '../CommonComponents';
+import { BackArrow, IS_NATIVE, MenuGrid, MenuTile, Spinner, useInPageBack } from '../CommonComponents';
 import { useFormTitle } from '../../utils/pageChrome';
 import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library/libraryModel';
 import { listLibraryItems } from '../library/libraryData';
 import { readPlace, placePath, PLACE_KEYS, hasInteractive, isGuidelineBook } from './guidelinesModel';
-import { AGE_DIVISIONS, AGE_GROUPS, BUILTIN_GUIDELINES, ageOfDivision, canOpen, guidelineOfDivision, guidelinesOfAge, isDraft } from './guidelineCatalog';
-import { GuidelineCard, GuidelineHeader, useGuideline } from './GuidelineParts';
+import { AGE_DIVISIONS, AGE_GROUPS, SHARED_DIVISIONS, ageOfDivision, canOpen, guidelineOfDivision, guidelinesOfAge, isDraft } from './guidelineCatalog';
+import { GuidelineCard, ShareButton, useGuideline } from './GuidelineParts';
 import { setTrackContext, useGuidelineSession } from './guidelineTracking';
 import { publicBaseUrl } from '../../utils/publicLink';
 
@@ -52,8 +52,10 @@ const GuidelineDashboard = lazy(() => import('./GuidelineDashboard'));
 
 const AGE_ICONS = { newborn: Baby, childhood: Smile, adolescent: UserRound };
 const AGE_TONES = { newborn: 'bg-rose-100 text-rose-700', childhood: 'bg-sky-100 text-sky-700', adolescent: 'bg-violet-100 text-violet-700' };
-// Divisions in no age group (and not a guideline book): listed under the age groups.
-const OTHER_DIVISIONS = LIBRARY_SERVICES.filter((d) => !Object.values(AGE_DIVISIONS).flat().includes(d.key) && !BUILTIN_GUIDELINES.some((g) => g.div === d.key));
+// Programmes for every age: beside the age groups on the first page.
+const OTHER_DIVISIONS = LIBRARY_SERVICES.filter((d) => SHARED_DIVISIONS.includes(d.key));
+// A guideline's tabs for its managers (the guideline itself, then the editors' tabs).
+const ADMIN_TABS = ['settings', 'dashboard', 'manage'];
 // The reading parts of a guideline (the time spent in them is counted).
 const READER_SECTIONS = ['protocol', 'forms', 'charts', 'calc', 'plots'];
 const linkOf = (place) => `${publicBaseUrl()}${placePath(place)}`;
@@ -129,23 +131,16 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
 
     // Inside a guidelines book the title says where you are, so the path under it is not repeated.
     const inBook = !!(division && isGuidelineBook(division.key) && place.sec && READER_SECTIONS.includes(place.sec));
+    // Only the Android app's own top bar names the page (it has no room for the path).
     let headTitle = title;
-    let headSub = t('guidelines.subtitle_age', 'National protocols and guidelines by age group: read, search, decide and use the forms.');
-    if (division) {
-        headTitle = place.sec ? secName(place.sec) : (book ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : divTitle(division));
-        headSub = place.sec
-            ? (inBook ? `${divShort(division)} · ${t('guidelines.neonatal.book_short', 'Sudan National Neonatal Guidelines 2026–2030')}` : divShort(division))
-            : (book ? `${age ? ageLabel(age) : ''} · ${divShort(division)}` : t('guidelines.division_sub', 'The protocol to read and search, and the forms to use, print or share.'));
-    } else if (age) {
-        headTitle = ageLabel(age);
-        headSub = t(`guidelines.age.${age.key}_hint`, age.hint);
-    }
+    if (division) headTitle = place.sec ? secName(place.sec) : (book ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : divShort(division));
+    else if (age) headTitle = ageLabel(age);
     let goUp;
     if (division) goUp = () => go(place.sec ? { div: division.key } : (age ? { age: age.key } : {}));
     else if (age) goUp = () => go({});
     // Android app: the title goes in the app's own top bar (not repeated below it),
     // and that bar's arrow goes up one level here.
-    useFormTitle(headTitle, headSub, IS_NATIVE && !!(division || age));
+    useFormTitle(headTitle, '', IS_NATIVE && !!(division || age));
     useInPageBack(goUp, IS_NATIVE && !!(division || age));
     const crumbs = [{ label: title, to: {} }];
     if (age) crumbs.push({ label: ageLabel(age), to: { age: age.key } });
@@ -167,50 +162,26 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     let body;
     if (!division && !age) {
         body = (
-            <div className="space-y-6">
-                <div className="grid gap-3 sm:grid-cols-3" data-testid="pg-ages">
-                    {AGE_GROUPS.map((a) => {
-                        const Icon = AGE_ICONS[a.key] || Library;
-                        const n = guidelinesOfAge(a.key).length + AGE_DIVISIONS[a.key].length;
-                        return (
-                            <button key={a.key} type="button" onClick={() => go({ age: a.key })} data-testid={`pg-age-${a.key}`}
-                                className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-start shadow-sm transition hover:border-sky-400 hover:shadow-md sm:flex-col sm:items-start sm:p-5">
-                                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${AGE_TONES[a.key]}`}><Icon size={30} /></span>
-                                <span className="min-w-0">
-                                    <span className="block text-xl font-bold text-slate-900">{ageLabel(a)}</span>
-                                    <span className="block text-sm text-slate-500">{t(`guidelines.age.${a.key}_hint`, a.hint)}</span>
-                                    {n === 0 && <span className="mt-1 block text-xs font-semibold text-slate-400">{t('guidelines.age.coming', 'Coming soon')}</span>}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
-                {OTHER_DIVISIONS.length > 0 && (
-                    <div className="space-y-2">
-                        <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.age.other', 'Programmes for every age')}</h3>
-                        <MenuGrid columns="sm:grid-cols-3 lg:grid-cols-4">
-                            {OTHER_DIVISIONS.map((d) => (
-                                <MenuTile key={d.key} icon={DIVISION_ICONS[d.key] || Library} label={divShort(d)} title={divTitle(d)}
-                                    hint={hasInteractive(d.key) ? t('guidelines.hint.ready', 'Interactive protocol and forms') : t('guidelines.hint.soon', 'Printed guidelines')}
-                                    onClick={() => go({ div: d.key })} />
-                            ))}
-                        </MenuGrid>
-                    </div>
-                )}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="pg-ages">
+                {AGE_GROUPS.map((a) => {
+                    const Icon = AGE_ICONS[a.key] || Library;
+                    const n = guidelinesOfAge(a.key).length + AGE_DIVISIONS[a.key].length;
+                    return (
+                        <BigTile key={a.key} icon={Icon} tone={AGE_TONES[a.key]} testId={`pg-age-${a.key}`} onClick={() => go({ age: a.key })}
+                            label={ageLabel(a)} note={n === 0 ? t('guidelines.age.coming', 'Coming soon') : ''} />
+                    );
+                })}
+                {OTHER_DIVISIONS.map((d) => (
+                    <BigTile key={d.key} icon={DIVISION_ICONS[d.key] || Library} tone="bg-amber-100 text-amber-700" testId={`pg-div-${d.key.replace(/\W+/g, '-')}`}
+                        onClick={() => go({ div: d.key })} label={divShort(d)} />
+                ))}
             </div>
         );
     } else if (!division) {
         body = <AgeHome age={age} canEditGuideline={canEditGuideline} go={go} divShort={divShort} divTitle={divTitle} />;
     } else if (!place.sec) {
-        body = (
-            <div className="space-y-4">
-                {guideline && (
-                    <GuidelineHeader guideline={guideline} shareLink={mayRead ? linkOf({ div: division.key }) : ''} />
-                )}
-                {guideline && !mayRead ? draftWall : (
-                    <DivisionHome division={division} canManage={canManage} canEditGuideline={canEditGuideline && !!guideline} onOpen={(sec) => go({ div: division.key, sec })} go={go} />
-                )}
-            </div>
+        body = guideline && !mayRead ? draftWall : (
+            <DivisionHome division={division} canManage={canManage} onOpen={(sec) => go({ div: division.key, sec })} go={go} />
         );
     } else if (guideline && !mayRead) {
         body = draftWall;
@@ -246,57 +217,92 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
         );
     }
 
+    // A guideline's managers switch between the guideline and its Settings, Dashboard and Manage.
+    const adminTabs = book && (!place.sec || ADMIN_TABS.includes(place.sec))
+        ? [
+            { sec: '', label: t('guidelines.sections.the_guideline', 'Guideline'), icon: BookOpen, show: true },
+            { sec: 'settings', label: secName('settings'), icon: SlidersHorizontal, show: canEditGuideline },
+            { sec: 'dashboard', label: secName('dashboard'), icon: BarChart3, show: canEditGuideline },
+            { sec: 'manage', label: secName('manage'), icon: Settings2, show: canManage },
+        ].filter((x) => x.show)
+        : [];
+    const pdf = division && hasInteractive(division.key) && !isGuidelineBook(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
+        ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null;
+    const share = guideline && mayRead && !isDraft(guideline) && !place.sec
+        ? <ShareButton link={linkOf({ div: division.key })} title={guideline.title} /> : null;
+
     return (
         <div className="space-y-4" data-testid="protocols-guidelines">
-            <PageHeader
-                title={headTitle}
-                subtitle={headSub}
-                actions={division && hasInteractive(division.key) && !isGuidelineBook(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
-                    ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null}
-                onBack={goUp}
-                backLabel={crumbs.length > 1 ? crumbs[crumbs.length - 2].label : title} />
-
-            {(division || age) && !inBook && (
-                <nav aria-label={t('protocol_manager.you_are_here', 'You are here')} className="flex flex-wrap items-center gap-1 text-sm" data-testid="pg-path">
-                    {crumbs.map((c, i) => (
-                        <React.Fragment key={i}>
-                            {i > 0 && <ChevronRight size={14} className="text-slate-400 rtl:-scale-x-100" />}
-                            {c.to && i < crumbs.length - 1
-                                ? <button type="button" onClick={() => go(c.to)} className="font-semibold text-sky-700 hover:underline">{c.label}</button>
-                                : <span className="font-semibold text-slate-800" aria-current="page">{c.label}</span>}
-                        </React.Fragment>
-                    ))}
-                </nav>
+            {/* No title or subtitle: the way back, where you are, and the page's buttons. */}
+            {(division || age || pdf) && (
+                <div className="flex flex-wrap items-center justify-between gap-2" data-testid="pg-bar">
+                    <div className="flex min-w-0 items-center gap-1">
+                        {goUp && !IS_NATIVE && <BackArrow onClick={goUp} label={crumbs.length > 1 ? crumbs[crumbs.length - 2].label : title} className="-ms-2" />}
+                        {(division || age) && !inBook && (
+                            <nav aria-label={t('protocol_manager.you_are_here', 'You are here')} className="flex flex-wrap items-center gap-1 text-sm" data-testid="pg-path">
+                                {crumbs.map((c, i) => (
+                                    <React.Fragment key={i}>
+                                        {i > 0 && <ChevronRight size={14} className="text-slate-400 rtl:-scale-x-100" />}
+                                        {c.to && i < crumbs.length - 1
+                                            ? <button type="button" onClick={() => go(c.to)} className="font-semibold text-sky-700 hover:underline">{c.label}</button>
+                                            : <span className="font-semibold text-slate-800" aria-current="page">{c.label}</span>}
+                                    </React.Fragment>
+                                ))}
+                            </nav>
+                        )}
+                    </div>
+                    {(pdf || share) && <div className="flex flex-wrap items-center gap-2">{pdf}{share}</div>}
+                </div>
+            )}
+            {adminTabs.length > 1 && (
+                <div className="flex flex-wrap gap-1 border-b border-slate-200" role="tablist" data-testid="pg-admin-tabs">
+                    {adminTabs.map(({ sec, label, icon: Icon }) => {
+                        const on = (place.sec || '') === sec;
+                        return (
+                            <button key={sec || 'guideline'} type="button" role="tab" aria-selected={on} data-testid={`pg-tab-${sec || 'guideline'}`}
+                                onClick={() => go(sec ? { div: division.key, sec } : { div: division.key })}
+                                className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-bold ${on ? 'border-sky-700 text-sky-800' : 'border-transparent text-slate-500 hover:text-slate-800'}`}>
+                                <Icon size={16} /> {label}
+                            </button>
+                        );
+                    })}
+                </div>
             )}
             {body}
         </div>
     );
 }
 
-// An age group: its national guidelines (each with its cover and Share), then its programmes.
+function BigTile({ icon: Icon, tone, label, note = '', onClick, testId }) {
+    return (
+        <button type="button" onClick={onClick} data-testid={testId}
+            className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-start shadow-sm transition hover:border-sky-400 hover:shadow-md sm:flex-col sm:items-start sm:p-5">
+            <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${tone}`}><Icon size={30} /></span>
+            <span className="min-w-0">
+                <span className="block text-xl font-bold text-slate-900">{label}</span>
+                {note && <span className="mt-1 block text-xs font-semibold text-slate-400">{note}</span>}
+            </span>
+        </button>
+    );
+}
+
+// An age group: its national guidelines (each with its cover and Share), then its programmes. No headings.
 function AgeHome({ age, canEditGuideline, go, divShort, divTitle }) {
     const { t } = useTranslation();
     const books = guidelinesOfAge(age.key);
     const divisions = LIBRARY_SERVICES.filter((d) => AGE_DIVISIONS[age.key].includes(d.key));
     return (
-        <div className="space-y-6" data-testid={`pg-age-home-${age.key}`}>
-            <section className="space-y-3">
-                <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.age.guidelines', 'National guidelines')}</h3>
-                {books.length === 0
-                    ? <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-slate-500" data-testid="pg-age-empty">{t('guidelines.age.none', 'No national guideline for this age group in the app yet.')}</p>
-                    : <div className="grid gap-3 lg:grid-cols-2">{books.map((b) => <BookCard key={b.id} book={b} canEditGuideline={canEditGuideline} go={go} />)}</div>}
-            </section>
+        <div className="space-y-4" data-testid={`pg-age-home-${age.key}`}>
+            {books.length === 0 && divisions.length === 0 && (
+                <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-slate-500" data-testid="pg-age-empty">{t('guidelines.age.none', 'No national guideline for this age group in the app yet.')}</p>
+            )}
+            {books.length > 0 && <div className="grid gap-3 lg:grid-cols-2">{books.map((b) => <BookCard key={b.id} book={b} canEditGuideline={canEditGuideline} go={go} />)}</div>}
             {divisions.length > 0 && (
-                <section className="space-y-3">
-                    <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.age.programmes', 'Programme protocols')}</h3>
-                    <MenuGrid columns="sm:grid-cols-3 lg:grid-cols-4">
-                        {divisions.map((d) => (
-                            <MenuTile key={d.key} icon={DIVISION_ICONS[d.key] || Library} label={divShort(d)} title={divTitle(d)}
-                                hint={hasInteractive(d.key) ? t('guidelines.hint.ready', 'Interactive protocol and forms') : t('guidelines.hint.soon', 'Printed guidelines')}
-                                onClick={() => go({ div: d.key })} />
-                        ))}
-                    </MenuGrid>
-                </section>
+                <MenuGrid columns="sm:grid-cols-3 lg:grid-cols-4">
+                    {divisions.map((d) => (
+                        <MenuTile key={d.key} icon={DIVISION_ICONS[d.key] || Library} label={divShort(d)} title={divTitle(d)} onClick={() => go({ div: d.key })} />
+                    ))}
+                </MenuGrid>
             )}
         </div>
     );
@@ -321,7 +327,7 @@ function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text
     );
 }
 
-function DivisionHome({ division, canManage, canEditGuideline = false, onOpen, go }) {
+function DivisionHome({ division, canManage, onOpen, go }) {
     const { t } = useTranslation();
     const book = isGuidelineBook(division.key);
     return (
@@ -343,25 +349,6 @@ function DivisionHome({ division, canManage, canEditGuideline = false, onOpen, g
                     </>
                 )}
             </div>
-            {book && (canManage || canEditGuideline) && (
-                <div className="space-y-2">
-                    <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.sections.editors_only', 'For the guideline editors')}</h3>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="pg-admin">
-                        {canEditGuideline && (
-                            <SectionCard icon={SlidersHorizontal} tone="bg-teal-100 text-teal-700" testId="pg-sec-settings" onClick={() => onOpen('settings')}
-                                title={t('guidelines.sections.settings', 'Settings')} desc={t('guidelines.sections.settings_hint', 'Cover, description, editors, draft or published, review links')} />
-                        )}
-                        {canEditGuideline && (
-                            <SectionCard icon={BarChart3} tone="bg-violet-100 text-violet-700" testId="pg-sec-dashboard" onClick={() => onOpen('dashboard')}
-                                title={t('guidelines.sections.dashboard', 'Dashboard')} desc={t('guidelines.sections.dashboard_hint', 'Review comments and suggestions, and every action by every user')} />
-                        )}
-                        {canManage && (
-                            <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
-                                title={t('guidelines.sections.manage', 'Manage')} desc={t('guidelines.sections.manage_hint', 'Edit the sections of the guideline')} />
-                        )}
-                    </div>
-                </div>
-            )}
             {book && <Suspense fallback={null}><QuickLinks go={go} /></Suspense>}
             {division.key === 'IMNCI' && (
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -369,6 +356,7 @@ function DivisionHome({ division, canManage, canEditGuideline = false, onOpen, g
                         title={t('guidelines.records.title', 'Patient records & reports')} />
                 </div>
             )}
+            {/* A guideline's Manage is in its tabs. */}
             {canManage && !book && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}

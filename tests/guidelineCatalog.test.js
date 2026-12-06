@@ -81,3 +81,13 @@ describe('guideline usage', () => {
         expect(filterComments(list).map((c) => c.topic)).toEqual(['5.5', '1.3']);
     });
 });
+
+describe('dashboard tracking guide', () => {
+    it('explains every tracked action, with the way to track it with many users', async () => {
+        const { TRACKING_PLAN } = await import('../src/components/guidelines/GuidelineDashboard');
+        const { EVENT_LABELS } = await import('../src/components/guidelines/guidelineStats');
+        const tracked = Object.keys(EVENT_LABELS).filter((k) => k !== 'comment');
+        expect(TRACKING_PLAN.map((r) => r.type).sort()).toEqual(tracked.sort());
+        TRACKING_PLAN.forEach((r) => { expect(r.when && r.answers && r.scale).toBeTruthy(); });
+    });
+});

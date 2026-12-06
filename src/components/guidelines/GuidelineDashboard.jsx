@@ -32,10 +32,11 @@ const STATE_TONE = { open: 'bg-sky-100 text-sky-800', accepted: 'bg-emerald-100 
 
 export default function GuidelineDashboard({ guideline, place, go, openTopic }) {
     const { t } = useTranslation();
-    const tab = place.part === 'activity' ? 'activity' : 'review';
+    const tab = ['activity', 'tracking'].includes(place.part) ? place.part : 'review';
     const tabs = [
         { id: 'review', icon: MessageSquare, label: t('guidelines.dash.review', 'Review comments & suggestions') },
         { id: 'activity', icon: RefreshCw, label: t('guidelines.dash.activity', 'Activity & use') },
+        { id: 'tracking', icon: Lightbulb, label: t('guidelines.dash.tracking', 'How each action is tracked') },
     ];
     return (
         <div className="space-y-4" data-testid="pg-dashboard">
@@ -47,7 +48,99 @@ export default function GuidelineDashboard({ guideline, place, go, openTopic }) 
                     </button>
                 ))}
             </div>
-            {tab === 'review' ? <ReviewTab guideline={guideline} openTopic={openTopic} /> : <ActivityTab guideline={guideline} openTopic={openTopic} />}
+            {tab === 'review' && <ReviewTab guideline={guideline} openTopic={openTopic} />}
+            {tab === 'activity' && <ActivityTab guideline={guideline} openTopic={openTopic} />}
+            {tab === 'tracking' && <TrackingGuide />}
+        </div>
+    );
+}
+
+// For every action: when it is recorded, what it answers, and the way to keep
+// tracking it when the guideline has many users (thousands a day).
+export const TRACKING_PLAN = [
+    {
+        type: 'open',
+        when: 'Once per visit, when the guideline (or a review link) is opened.',
+        answers: 'How many people use the guideline, from which state and on which device.',
+        scale: 'Count visits per day in a daily summary (one document per day) instead of reading every visit; keep one visit per device per 30 minutes so reloads are not counted twice.',
+    },
+    {
+        type: 'topic',
+        when: 'Each time a section, form or flowchart is opened (with its number and title).',
+        answers: 'Which topics are read most, and which topics each person reads.',
+        scale: 'Add each day\'s opens per topic to the daily summary (topic → count, people). Keep the per-person detail from the raw events of the last 90 days only.',
+    },
+    {
+        type: 'time',
+        when: 'Time on screen, per topic: sent when the topic changes, when the person leaves, and every 5 minutes (time with the screen hidden is not counted).',
+        answers: 'How long the guideline and each topic are used; the average time per visit.',
+        scale: 'Already batched (one record per topic stay, not per second). Sum the minutes per topic per day in the daily summary; drop stays under 5 seconds as accidental.',
+    },
+    {
+        type: 'download',
+        when: 'When a PDF of a section or form is saved.',
+        answers: 'What is kept for use offline or printed.',
+        scale: 'Low volume: keep every record. Count per topic in the daily summary.',
+    },
+    {
+        type: 'whatsapp',
+        when: 'When a section, form or the link is sent to WhatsApp.',
+        answers: 'What is passed on between health workers, and so spreads the guideline.',
+        scale: 'Low volume: keep every record. The links sent carry the guideline\'s address, so opens from them show as new visits.',
+    },
+    {
+        type: 'share',
+        when: 'When the guideline\'s link is shared from the Share pop-up (copied or to other apps).',
+        answers: 'How the guideline reaches new users.',
+        scale: 'Low volume: keep every record.',
+    },
+    {
+        type: 'review',
+        when: 'When a reviewer opens a review link; their comments and suggestions are kept with the topic.',
+        answers: 'Which reviewers took part, and on which topics.',
+        scale: 'Low volume: keep every record and every comment (they are the review\'s record).',
+    },
+];
+
+const SCALE_STEPS = [
+    ['Daily summary', 'A scheduled cloud function adds up each day\'s events once a night into one summary document per day (counts per action, per topic, per state). The dashboard then reads 30 small documents for a month instead of tens of thousands of events.'],
+    ['Keep raw events 90 days', 'Give each event an expiry date and turn on Firestore\'s time-to-live clean-up, so the store does not grow without end; the daily summaries are kept for good.'],
+    ['Write little, offline first', 'Events are written once per action (time once per topic stay) and wait on the phone while offline; nothing is written while the screen is hidden.'],
+    ['Big questions in BigQuery', 'For analysis across years or with other data, stream the events to BigQuery (Firebase extension) and keep the app\'s dashboard for the day-to-day view.'],
+    ['People with consent', 'Names are kept for signed-in users and reviewers only; visitors are counted by an anonymous device number.'],
+];
+
+function TrackingGuide() {
+    const { t } = useTranslation();
+    return (
+        <div className="space-y-4" data-testid="pg-tracking">
+            <Panel title={t('guidelines.dash.tracking_actions', 'Every action: when it is recorded and how to track it with many users')}>
+                <div className="overflow-x-auto">
+                    <table className="w-full min-w-[640px] text-sm">
+                        <thead><tr className="border-b text-start text-xs uppercase tracking-wide text-slate-500">
+                            <th className="p-2 text-start">{t('guidelines.dash.action', 'Action')}</th>
+                            <th className="p-2 text-start">{t('guidelines.dash.recorded', 'Recorded')}</th>
+                            <th className="p-2 text-start">{t('guidelines.dash.answers', 'It tells you')}</th>
+                            <th className="p-2 text-start">{t('guidelines.dash.at_scale', 'With many users')}</th>
+                        </tr></thead>
+                        <tbody>
+                            {TRACKING_PLAN.map((r) => (
+                                <tr key={r.type} className="border-b border-slate-100 align-top">
+                                    <td className="p-2 font-bold text-slate-900">{EVENT_LABELS[r.type]}</td>
+                                    <td className="p-2 text-slate-600">{r.when}</td>
+                                    <td className="p-2 text-slate-600">{r.answers}</td>
+                                    <td className="p-2 text-slate-700">{r.scale}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </Panel>
+            <Panel title={t('guidelines.dash.scale_title', 'Suggested way to track a protocol used by many people')}>
+                <ol className="list-decimal space-y-2 ps-5 text-sm text-slate-700">
+                    {SCALE_STEPS.map(([h, d]) => <li key={h}><span className="font-bold text-slate-900">{h}.</span> {d}</li>)}
+                </ol>
+            </Panel>
         </div>
     );
 }
