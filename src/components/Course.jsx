@@ -9,8 +9,7 @@ import {
 
 // --- Firebase Imports ---
 import { db } from '../firebase';
-import { doc, updateDoc, collection, getDocs, addDoc, serverTimestamp } from 'firebase/firestore'; 
-import { getFunctions, httpsCallable } from 'firebase/functions'; 
+import { doc, updateDoc, collection, getDocs } from 'firebase/firestore';
 
 import { 
     getCourseById, 
@@ -75,7 +74,8 @@ import { textIncludes, lowerText } from '../utils/textSearch';
 import { facilitatorOptionsFor } from '../utils/facilitatorOptions';
 import { participantPlace } from '../utils/participantAffiliation';
 import { withoutPractice } from '../utils/practiceParticipants';
-import { IS_EMONC_SITE } from '../siteMode';
+import { IS_EMONC_SITE, EMONC_COURSE_TYPES } from '../siteMode';
+import { sendScopedNotification } from '../utils/scopedNotify';
 import { usePageAddButton } from '../utils/pageChrome';
 import { courseStateText, courseLocationText } from './constants';
 
@@ -2206,33 +2206,18 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                     const notifTitle = isUpdate ? 'Course Updated' : 'New Course Added';
                     const notifBody = `${submitterName} (${submitterRole}) has ${actionText} ${payload.course_type} course in ${payload.state} - ${payload.locality}.`;
 
-                    // 1. DISTINCT DB SAVE
-                    await addDoc(collection(db, 'notifications'), {
+                    // Only the managers of the course's states and localities;
+                    // federal managers get the daily summary (scopedNotify.js).
+                    await sendScopedNotification({
+                        category: 'course',
                         title: notifTitle,
                         message: notifBody,
-                        targetUser: 'managers_and_super_users',
-                        createdAt: serverTimestamp(),
-                        deliveredTo: [],
-                        readBy: [],
-                        deletedBy: [], 
-                        status: 'active',
+                        states: payload.states?.length ? payload.states : payload.state,
+                        localities: payload.localities?.length ? payload.localities : payload.locality,
                         actionView: 'courses',
-                        actionParams: JSON.stringify({ courseId: payload.id })
+                        actionParams: { courseId: payload.id },
+                        sites: EMONC_COURSE_TYPES.includes(payload.course_type) ? ['main', 'emonc'] : ['main'],
                     });
-
-                    // 2. FIRE AND FORGET PUSH
-                    const functions = getFunctions(db.app);
-                    const sendFCMNotification = httpsCallable(functions, 'sendFCMNotification');
-                    
-                    sendFCMNotification({
-                        targetUserId: 'managers_and_super_users',
-                        title: notifTitle,
-                        body: notifBody,
-                        data: {
-                            actionView: 'courses',
-                            actionParams: JSON.stringify({ courseId: payload.id })
-                        }
-                    }).catch(e => console.warn("FCM Send Error:", e));
                     
                 } catch (fcmError) {
                     console.warn("FCM Error", fcmError);

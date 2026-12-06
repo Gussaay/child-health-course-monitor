@@ -19,19 +19,31 @@ firebase.initializeApp(firebaseConfig);
 // 3. Retrieve an instance of Firebase Messaging
 const messaging = firebase.messaging();
 
-// 4. Handle background messages
+// 4. Background messages (the site's tab is closed or in the background).
+// A message with a `notification` part — every message the Cloud Functions
+// send — is shown by the Firebase SDK itself, even with the browser tab
+// closed. Showing it here as well made every push appear twice, so only a
+// data-only message is drawn here.
 messaging.onBackgroundMessage((payload) => {
-    console.log('[firebase-messaging-sw.js] Received background message ', payload);
+    if (payload.notification) return;
+    const data = payload.data || {};
+    if (!data.title && !data.body) return;
+    self.registration.showNotification(data.title || 'New Notification', {
+        body: data.body || '',
+        icon: '/favicon.ico',
+        badge: '/favicon.ico',
+        data,
+    });
+});
 
-    // Customize the notification UI here
-    const notificationTitle = payload.notification?.title || 'New Notification';
-    const notificationOptions = {
-        body: payload.notification?.body,
-        icon: '/favicon.ico', 
-        badge: '/favicon.ico', 
-        data: payload.data 
-    };
-
-    // Show the system tray notification
-    self.registration.showNotification(notificationTitle, notificationOptions);
+// 5. A tap opens the app (or brings an open tab forward) instead of doing
+// nothing. The bell then shows the notification.
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    event.waitUntil((async () => {
+        const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        const open = windows.find((w) => new URL(w.url).origin === self.location.origin);
+        if (open) return open.focus();
+        return self.clients.openWindow('/');
+    })());
 });

@@ -5,8 +5,10 @@ import { collection, query, where, onSnapshot, doc, updateDoc, arrayUnion } from
 import { Bell, Trash2, ChevronRight, ArrowLeft } from 'lucide-react';
 import { Modal, Button, Toast } from './CommonComponents';
 import { useTranslation } from 'react-i18next';
+import { CURRENT_SITE } from '../siteMode';
+import { userAudienceKeys, receivesSummary, shownOnSite, FEDERAL_SUMMARY_TARGET } from '../utils/notificationAudience';
 
-export default function NotificationBell({ user, navigate }) {
+export default function NotificationBell({ user, navigate, roles = [], assignedState = '', assignedLocality = '' }) {
     const { t } = useTranslation();
     const [notifications, setNotifications] = useState([]);
     const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
@@ -15,75 +17,123 @@ export default function NotificationBell({ user, navigate }) {
     const [actionAlert, setActionAlert] = useState(null); 
     
     const initialLoadRef = useRef(true);
+    const selectedIdRef = useRef(null);
+    useEffect(() => { selectedIdRef.current = selectedNotif?.id || null; }, [selectedNotif]);
+
+    // Who this person is for notifications (utils/notificationAudience.js):
+    // state and locality managers hear about their own state or locality,
+    // federal managers and super users get the daily summary, everyone else
+    // only what is sent to them by name or to all users.
+    const roleKey = JSON.stringify(roles || []);
+    const audienceKeys = useMemo(
+        () => userAudienceKeys(roles, assignedState, assignedLocality),
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [roleKey, assignedState, assignedLocality]
+    );
+    const getsSummary = useMemo(() => receivesSummary(roles), [roleKey]); // eslint-disable-line react-hooks/exhaustive-deps
+    const audienceKey = audienceKeys.join('\n');
 
     useEffect(() => {
         if (!user) return;
+        initialLoadRef.current = true;
 
-        const q = query(
-            collection(db, 'notifications'),
-            where('targetUser', 'in', ['all', 'managers_and_super_users', user.uid]),
-            where('status', '==', 'active')
-        );
+        const targets = ['all', user.uid];
+        if (getsSummary) targets.push('managers_and_super_users', FEDERAL_SUMMARY_TARGET);
 
-        const unsubscribe = onSnapshot(q, (snapshot) => {
-            const notifs = [];
-            snapshot.forEach(docSnap => {
-                const data = docSnap.data();
-                // Hide if user explicitly deleted/dismissed it
-                if (!(data.deletedBy || []).includes(user.uid)) {
-                    notifs.push({ id: docSnap.id, ...data });
-                }
-            });
-            
-            notifs.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+        // Results of each listener, merged into one list.
+        const parts = { direct: new Map(), scoped: new Map() };
+        const pending = new Set(['direct', ...(audienceKeys.length ? ['scoped'] : [])]);
+
+        const visible = (data) =>
+            data.status === 'active'
+            && !(data.deletedBy || []).includes(user.uid)
+            && shownOnSite(data, CURRENT_SITE);
+
+        const publish = () => {
+            const merged = new Map([...parts.direct, ...parts.scoped]);
+            const notifs = [...merged.values()];
+            notifs.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
             setNotifications(notifs);
-
-            if (selectedNotif) {
-                const updatedSelected = notifs.find(n => n.id === selectedNotif.id);
+            if (selectedIdRef.current) {
+                const updatedSelected = notifs.find(n => n.id === selectedIdRef.current);
                 if (updatedSelected) setSelectedNotif(updatedSelected);
             }
+        };
+
+        const handleSnapshot = (part) => (snapshot) => {
+            const map = new Map();
+            snapshot.forEach(docSnap => {
+                const data = docSnap.data();
+                if (visible(data)) map.set(docSnap.id, { id: docSnap.id, ...data });
+            });
+            parts[part] = map;
+            publish();
 
             snapshot.docChanges().forEach((change) => {
-                if (change.type === "added") {
-                    const data = change.doc.data();
-                    const notifId = change.doc.id;
+                if (change.type !== "added") return;
+                const data = change.doc.data();
+                const notifId = change.doc.id;
+                if (!visible(data)) return;
 
-                    if ((data.deletedBy || []).includes(user.uid)) return;
+                if (!(data.deliveredTo || []).includes(user.uid)) {
+                    const notifRef = doc(db, 'notifications', notifId);
+                    updateDoc(notifRef, { deliveredTo: arrayUnion(user.uid) }).catch(() => {});
+                }
 
-                    if (!(data.deliveredTo || []).includes(user.uid)) {
-                        const notifRef = doc(db, 'notifications', notifId);
-                        updateDoc(notifRef, { deliveredTo: arrayUnion(user.uid) }).catch(() => {});
+                if (!initialLoadRef.current && !(data.readBy || []).includes(user.uid)) {
+                    // --- SMART FALLBACK INTERCEPTOR ---
+                    // Reconstructs the action layout if Firestore stripped the data object
+                    let targetView = data.actionView || data.data?.actionView;
+
+                    if (!targetView && data.title) {
+                        const lowerTitle = data.title.toLowerCase();
+                        if (lowerTitle.includes('facility')) targetView = 'childHealthServices';
+                        else if (lowerTitle.includes('visit report')) targetView = 'skillsMentorship';
+                        else if (lowerTitle.includes('course')) targetView = 'courses';
                     }
 
-                    if (!initialLoadRef.current && !(data.readBy || []).includes(user.uid)) {
-                        
-                        // --- SMART FALLBACK INTERCEPTOR ---
-                        // Reconstructs the action layout if Firestore stripped the data object
-                        let targetView = data.actionView || data.data?.actionView;
-                        
-                        if (!targetView && data.title) {
-                            const lowerTitle = data.title.toLowerCase();
-                            if (lowerTitle.includes('facility')) targetView = 'childHealthServices';
-                            else if (lowerTitle.includes('visit report')) targetView = 'skillsMentorship';
-                            else if (lowerTitle.includes('course')) targetView = 'courses';
-                        }
-
-                        if (targetView) {
-                            setActionAlert({ id: notifId, actionView: targetView, ...data });
-                        } else {
-                            setToast({ show: true, message: data.title, type: 'info' });
-                        }
+                    if (targetView) {
+                        setActionAlert({ id: notifId, actionView: targetView, ...data });
+                    } else {
+                        setToast({ show: true, message: data.title, type: 'info' });
                     }
                 }
             });
 
-            if (initialLoadRef.current) {
-                initialLoadRef.current = false;
-            }
-        });
+            pending.delete(part);
+            if (pending.size === 0) initialLoadRef.current = false;
+        };
 
-        return () => unsubscribe();
-    }, [user, selectedNotif]);
+        const unsubscribers = [
+            onSnapshot(
+                query(
+                    collection(db, 'notifications'),
+                    where('targetUser', 'in', targets),
+                    where('status', '==', 'active')
+                ),
+                handleSnapshot('direct')
+            ),
+        ];
+        if (audienceKeys.length) {
+            // No status filter here: array-contains-any with an equality would
+            // need a composite index; `visible` drops inactive ones instead.
+            unsubscribers.push(onSnapshot(
+                query(
+                    collection(db, 'notifications'),
+                    where('audience', 'array-contains-any', audienceKeys.slice(0, 30))
+                ),
+                handleSnapshot('scoped'),
+                (err) => {
+                    console.warn('[notifications] scoped listener stopped:', err?.message);
+                    pending.delete('scoped');
+                    if (pending.size === 0) initialLoadRef.current = false;
+                }
+            ));
+        }
+
+        return () => unsubscribers.forEach((u) => u());
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [user, getsSummary, audienceKey]);
 
     const handleClearNotification = async (notificationId, currentTargetUser) => {
         if (!user) return;

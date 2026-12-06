@@ -1928,7 +1928,15 @@
       "just_now": "Just now",
       "delete_notification": "Delete Notification",
       "back_to_list": "Back to List",
-      "close": "Close"
+      "close": "Close",
+      "permission": {
+        "title": "Turn on notifications",
+        "body": "Notifications are turned off on this device, so you will not be told about new courses, facilities, visit reports or messages for you.",
+        "steps_app": "Open your phone Settings > Apps > this app > Notifications, and turn notifications on. Then come back to the app.",
+        "steps_web": "Click the lock or settings icon beside the address bar, set Notifications to Allow, then reload the page.",
+        "later": "Later",
+        "allow": "Allow notifications"
+      }
     },
     "dialogs": {
       "dismiss": "Dismiss",

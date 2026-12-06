@@ -28,6 +28,7 @@ import { Capacitor } from '@capacitor/core';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { getMessaging, getToken, onMessage, isSupported } from 'firebase/messaging';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { CURRENT_SITE } from '../siteMode';
 import { db } from '../firebase';
 import { useAuth } from './useAuth';
 
@@ -38,6 +39,87 @@ const VAPID_KEY =
 // EVENT BUS — module level, so native and web deliver through one path and
 // the UI never has to know which platform it is running on.
 // =========================================================================
+// =========================================================================
+// PERMISSION STATE — 'granted', 'denied', 'prompt' or 'unsupported' ('unknown'
+// until checked). NotificationPermissionPrompt.jsx asks the person to allow
+// notifications only when they are blocked ('denied'); asking again re-runs
+// the setup below through `setupRound`.
+// =========================================================================
+let permissionState = 'unknown';
+let setupRound = 0;
+const permissionListeners = new Set();
+
+function setPermissionState(next) {
+  if (next === permissionState) return;
+  permissionState = next;
+  permissionListeners.forEach((l) => { try { l(next); } catch { /* ignore */ } });
+}
+
+const roundListeners = new Set();
+function startNewSetupRound() {
+  setupRound += 1;
+  roundListeners.forEach((l) => { try { l(setupRound); } catch { /* ignore */ } });
+}
+
+/** The current notification permission, kept up to date. */
+export function useNotificationPermission() {
+  const [state, setState] = useState(permissionState);
+  useEffect(() => {
+    permissionListeners.add(setState);
+    setState(permissionState);
+    return () => permissionListeners.delete(setState);
+  }, []);
+  return state;
+}
+
+/** Reads the permission again without asking (e.g. back from the phone's settings). */
+export async function checkNotificationPermission() {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      const perm = await PushNotifications.checkPermissions();
+      const next = perm.receive === 'granted' ? 'granted' : perm.receive === 'denied' ? 'denied' : 'prompt';
+      const wasBlocked = permissionState !== 'granted';
+      setPermissionState(next);
+      if (next === 'granted' && wasBlocked) startNewSetupRound();
+      return next;
+    }
+    if (typeof Notification === 'undefined' || !(await isSupported())) {
+      setPermissionState('unsupported');
+      return 'unsupported';
+    }
+    const next = Notification.permission === 'default' ? 'prompt' : Notification.permission;
+    const wasBlocked = permissionState !== 'granted';
+    setPermissionState(next);
+    if (next === 'granted' && wasBlocked) startNewSetupRound();
+    return next;
+  } catch {
+    return permissionState;
+  }
+}
+
+/**
+ * Asks for the permission again (from a button, so browsers allow it). Returns
+ * the result; 'denied' means the phone or browser no longer asks and the
+ * person has to allow it in its settings.
+ */
+export async function requestNotificationPermission() {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      const perm = await PushNotifications.requestPermissions();
+      if (perm.receive === 'granted') { setPermissionState('granted'); startNewSetupRound(); return 'granted'; }
+      setPermissionState('denied');
+      return 'denied';
+    }
+    if (typeof Notification === 'undefined') return 'unsupported';
+    const result = await Notification.requestPermission();
+    if (result === 'granted') { setPermissionState('granted'); startNewSetupRound(); return 'granted'; }
+    setPermissionState(result === 'default' ? 'prompt' : 'denied');
+    return result === 'default' ? 'prompt' : 'denied';
+  } catch {
+    return permissionState;
+  }
+}
+
 const pushListeners = new Set();
 const recentIds = new Map(); // messageId -> timestamp, for de-duplication
 const DEDUPE_WINDOW_MS = 8000;
@@ -114,17 +196,32 @@ export function useLatestPush() {
 export function usePushNotifications() {
   const { user } = useAuth();
   const setupForUid = useRef(null);
+  const [round, setRound] = useState(setupRound);
+  useEffect(() => {
+    roundListeners.add(setRound);
+    return () => roundListeners.delete(setRound);
+  }, []);
+
+  // Coming back to the app (e.g. from the phone's settings) reads the
+  // permission again, so allowing it there takes effect at once.
+  useEffect(() => {
+    if (!user?.uid) return undefined;
+    const onVisible = () => { if (document.visibilityState === 'visible') checkNotificationPermission(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [user?.uid]);
 
   useEffect(() => {
     const uid = user?.uid;
     if (!uid) return;
+    const setupKey = `${uid}#${round}`;
 
     // Re-running for the SAME person (a new user object, same uid) would stack
     // listeners and show each notification two or three times. Re-running after
     // a real teardown must still be allowed, which is why this is cleared in
     // the cleanup below instead of being left set forever.
-    if (setupForUid.current === uid) return;
-    setupForUid.current = uid;
+    if (setupForUid.current === setupKey) return;
+    setupForUid.current = setupKey;
 
     let cancelled = false;
     let unsubscribeWebMessages = null;
@@ -133,7 +230,10 @@ export function usePushNotifications() {
       if (!token || cancelled) return;
       // Token is stored per user: switching accounts on one phone used to skip
       // the write, so notifications kept going to the previous account.
-      const cacheKey = `fcm_token:${uid}`;
+      // The site is saved with it, so the regular facility, mentorship and
+      // course pushes skip the ch-sudan and EmONC apps (functions/index.js).
+      // A new key, so every device saves its site once.
+      const cacheKey = `fcm_token_site:${uid}`;
       if (localStorage.getItem(cacheKey) === token) return;
 
       try {
@@ -142,7 +242,7 @@ export function usePushNotifications() {
         // brand-new users. Offline, this is queued and uploaded automatically.
         await setDoc(
           doc(db, 'users', uid),
-          { fcmToken: token, fcmTokenUpdatedAt: serverTimestamp() },
+          { fcmToken: token, fcmTokenSite: CURRENT_SITE, fcmTokenUpdatedAt: serverTimestamp() },
           { merge: true }
         );
         localStorage.setItem(cacheKey, token);
@@ -161,8 +261,10 @@ export function usePushNotifications() {
         }
         if (perm.receive !== 'granted') {
           console.warn('[FCM] Notification permission was not granted.');
+          setPermissionState(perm.receive === 'denied' ? 'denied' : 'prompt');
           return;
         }
+        setPermissionState('granted');
 
         if (platform === 'android') {
           // The server must send android.notification.channel_id = "default"
@@ -214,16 +316,21 @@ export function usePushNotifications() {
         // Without this check, getMessaging() throws and the whole hook dies.
         if (!(await isSupported())) {
           console.log('[FCM] Web push is not supported in this browser.');
+          setPermissionState('unsupported');
           return;
         }
         // Do not call requestPermission() automatically: browsers block prompts
         // that are not started by a user action, and a refused prompt cannot be
         // asked again. Ask from a button, then call this hook.
-        if (Notification.permission === 'denied') return;
+        if (Notification.permission === 'denied') { setPermissionState('denied'); return; }
         if (Notification.permission !== 'granted') {
           const permission = await Notification.requestPermission();
-          if (permission !== 'granted') return;
+          if (permission !== 'granted') {
+            setPermissionState(permission === 'denied' ? 'denied' : 'prompt');
+            return;
+          }
         }
+        setPermissionState('granted');
 
         const messaging = getMessaging();
         const token = await getToken(messaging, { vapidKey: VAPID_KEY });
@@ -250,5 +357,6 @@ export function usePushNotifications() {
       if (Capacitor.isNativePlatform()) PushNotifications.removeAllListeners();
     };
     // uid only: a new user object for the same person must not restart setup.
-  }, [user?.uid]);
+    // A new round (permission just allowed) runs it again.
+  }, [user?.uid, round]);
 }

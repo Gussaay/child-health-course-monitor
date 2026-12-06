@@ -4,8 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspens
 const DeletedItemsPanel = lazy(() => import('./DeletedItemsPanel.jsx'));
 import * as XLSX from 'xlsx';
 import { getAuth } from "firebase/auth";
-import { writeBatch, collection, getDocs, doc, addDoc, serverTimestamp } from "firebase/firestore"; 
-import { getFunctions, httpsCallable } from 'firebase/functions';
+import { writeBatch, collection, getDocs, doc } from "firebase/firestore";
 import { db } from "../firebase";
 import { useDataCache } from '../DataContext';
 import { amiriFontBase64 } from './AmiriFont.js';
@@ -55,6 +54,7 @@ import {
     SaveStatusModal 
 } from './FacilityForms.jsx';
 import { STATE_LOCALITIES } from "./constants.js";
+import { sendScopedNotification } from "../utils/scopedNotify";
 import { notify, confirmDialog } from './dialogs';
 import { publicBaseUrl } from '../utils/publicLink';
 import { useRememberedState } from '../utils/rememberedState';
@@ -1690,17 +1690,15 @@ const ChildHealthServicesView = ({
                         const notifTitle = isUpdate ? 'Facility Update Requires Approval' : 'New Facility Requires Approval';
                         const notifBody = `${submitterName} (${submitterRole}) has ${actionText} facility: ${cleanedPayload['اسم_المؤسسة']}.`;
 
-                        const functions = getFunctions(db.app);
-                        const sendFCMNotification = httpsCallable(functions, 'sendFCMNotification');
-                        
-                        sendFCMNotification({
-                            targetUserId: 'managers_and_super_users',
+                        // Only the managers of the facility's state and locality.
+                        await sendScopedNotification({
+                            category: 'facility',
                             title: notifTitle,
-                            body: notifBody,
-                            data: {
-                                actionView: 'childHealthServices'
-                            }
-                        }).catch(e => console.warn("FCM Send Error:", e));
+                            message: notifBody,
+                            states: cleanedPayload['الولاية'],
+                            localities: cleanedPayload['المحلية'],
+                            actionView: 'childHealthServices',
+                        });
                     } catch (fcmError) {
                         console.warn("FCM Error", fcmError);
                     }
