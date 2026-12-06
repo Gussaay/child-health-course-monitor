@@ -3,9 +3,9 @@ const functionsV1 = require("firebase-functions/v1");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { tally, queryReads, flushUsage } = require("./usageTally");
-const { getMessaging } = require("firebase-admin/messaging");
 const { getAuth } = require("firebase-admin/auth");
 const scope = require("./notificationScope");
+const { sendPush } = require("./push");
 
 // Initialize Firebase Admin
 initializeApp();
@@ -72,6 +72,7 @@ async function enforceSendRateLimit(db, uid, field, limit, message) {
     tx.set(ref, { [field]: recent }, { merge: true });
   });
 }
+
 
 // ============================================================================
 // 1. PUSH NOTIFICATION FUNCTION (EXCLUDES SENDER)
@@ -197,21 +198,14 @@ exports.sendFCMNotification = onCall(async (request) => {
     }
 
     // Multicast message packet
-    // Lets a tap on the push open the right page (strings only, as FCM requires).
-    const extra = {};
+    // A tap on the push opens the right page; data.actionView/actionParams only.
+    const tapData = {};
     if (data.data && typeof data.data === "object") {
       for (const key of ["actionView", "actionParams"]) {
-        if (typeof data.data[key] === "string" && data.data[key].length <= 500) extra[key] = data.data[key];
+        if (typeof data.data[key] === "string") tapData[key] = data.data[key];
       }
     }
-    const message = {
-      notification: { title, body },
-      tokens: uniqueTokens,
-      ...(Object.keys(extra).length ? { data: extra } : {}),
-    };
-
-    const messaging = getMessaging();
-    const response = await messaging.sendEachForMulticast(message);
+    const response = await sendPush(db, { title, body, tokens: uniqueTokens, data: tapData });
 
     return {
       success: true,

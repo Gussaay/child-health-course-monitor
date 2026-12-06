@@ -75,7 +75,77 @@ function buildDigest(notifications) {
   };
 }
 
+// FCM keeps an undelivered message for at most 28 days. Keeping it that long
+// means a phone that is switched off, offline or not opened for days still
+// shows the notification as soon as it is reachable again.
+const PUSH_TTL_SECONDS = 28 * 24 * 60 * 60;
+
+/**
+ * One push for the given tokens, set up to be shown by the phone or browser
+ * itself while the app is closed:
+ *  - a `notification` part (the system draws it; a data-only message would
+ *    need the app running),
+ *  - high priority, so Android's battery saving (Doze) does not hold it back,
+ *  - the "default" channel the app creates (AndroidManifest.xml names the
+ *    same one for when the app has never run),
+ *  - the longest lifetime FCM allows, on every platform.
+ */
+function buildPushMessage({ title, body, tokens, data }) {
+  const extra = {};
+  if (data && typeof data === "object") {
+    for (const [key, value] of Object.entries(data)) {
+      if (typeof value === "string" && value.length <= 500) extra[key] = value;
+    }
+  }
+  const hasData = Object.keys(extra).length > 0;
+  return {
+    tokens,
+    notification: { title, body },
+    ...(hasData ? { data: extra } : {}),
+    android: {
+      priority: "high",
+      ttl: PUSH_TTL_SECONDS * 1000,
+      notification: {
+        channelId: "default",
+        priority: "high",
+        defaultSound: true,
+        defaultVibrateTimings: true,
+        visibility: "public",
+      },
+    },
+    apns: {
+      headers: {
+        "apns-priority": "10",
+        "apns-push-type": "alert",
+        "apns-expiration": String(Math.floor(Date.now() / 1000) + PUSH_TTL_SECONDS),
+      },
+      payload: { aps: { sound: "default" } },
+    },
+    webpush: {
+      headers: { Urgency: "high", TTL: String(PUSH_TTL_SECONDS) },
+      notification: { icon: "/favicon.ico", badge: "/favicon.ico", requireInteraction: true },
+    },
+  };
+}
+
+// FCM's answer for a token that no longer belongs to an installed app
+// (uninstalled, data cleared, or replaced by a newer token).
+const DEAD_TOKEN_CODES = [
+  "messaging/registration-token-not-registered",
+  "messaging/invalid-registration-token",
+];
+
+/** The tokens FCM rejected as gone for good, from a sendEachForMulticast response. */
+function deadTokens(tokens, response) {
+  const dead = [];
+  (response?.responses || []).forEach((r, i) => {
+    if (!r.success && DEAD_TOKEN_CODES.includes(r.error?.code)) dead.push(tokens[i]);
+  });
+  return dead;
+}
+
 module.exports = {
+  PUSH_TTL_SECONDS, buildPushMessage, deadTokens,
   userRoles, userAudienceKeys, tokenSite, cleanAudience, cleanSites, statesOf, SUMMARY_ROLES, buildDigest,
 };
 

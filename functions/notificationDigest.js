@@ -7,9 +7,9 @@
 
 const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
-const { getMessaging } = require("firebase-admin/messaging");
 const { tally, queryReads, flushUsage } = require("./usageTally");
 const scope = require("./notificationScope");
+const { sendPush } = require("./push");
 
 const { SUMMARY_ROLES, buildDigest } = scope;
 
@@ -65,11 +65,6 @@ exports.notificationDigest = onSchedule(
     if (tokens.length === 0) return;
 
     const body = digest.message.length > 500 ? `${digest.message.slice(0, 497)}...` : digest.message;
-    for (let i = 0; i < tokens.length; i += 500) {
-      await getMessaging().sendEachForMulticast({
-        notification: { title: digest.title, body },
-        tokens: tokens.slice(i, i + 500),
-      });
-    }
+    await sendPush(db, { title: digest.title, body, tokens });
   }
 );

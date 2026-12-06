@@ -110,3 +110,30 @@ describe('the federal daily summary', () => {
         expect(scope.buildDigest([{ targetUser: 'all' }])).toBeNull();
     });
 });
+
+describe('a push is shown by the device even while the app is closed', () => {
+    const msg = scope.buildPushMessage({ title: 'T', body: 'B', tokens: ['a'], data: { actionView: 'courses', n: 5 } });
+
+    it('carries a notification part, not data only', () => {
+        expect(msg.notification).toEqual({ title: 'T', body: 'B' });
+        expect(msg.data).toEqual({ actionView: 'courses' });
+    });
+
+    it('is high priority on the app channel, and kept 28 days on every platform', () => {
+        expect(msg.android.priority).toBe('high');
+        expect(msg.android.notification.channelId).toBe('default');
+        expect(msg.android.ttl).toBe(28 * 24 * 3600 * 1000);
+        expect(msg.apns.headers['apns-priority']).toBe('10');
+        expect(Number(msg.apns.headers['apns-expiration'])).toBeGreaterThan(Date.now() / 1000 + 27 * 24 * 3600);
+        expect(msg.webpush.headers).toEqual({ Urgency: 'high', TTL: String(28 * 24 * 3600) });
+    });
+
+    it('spots tokens of devices that no longer have the app', () => {
+        const response = { responses: [
+            { success: true },
+            { success: false, error: { code: 'messaging/registration-token-not-registered' } },
+            { success: false, error: { code: 'messaging/internal-error' } },
+        ] };
+        expect(scope.deadTokens(['a', 'b', 'c'], response)).toEqual(['b']);
+    });
+});
