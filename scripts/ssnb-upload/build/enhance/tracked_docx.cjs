@@ -4,7 +4,7 @@ const fs = require('fs');
 const {
   Document, Packer, Paragraph, TextRun, InsertedTextRun, DeletedTextRun, HeadingLevel, Table, TableRow, TableCell,
   WidthType, ShadingType, BorderStyle, ImageRun, AlignmentType, LevelFormat, CommentRangeStart, CommentRangeEnd,
-  CommentReference, PageBreak, Footer, PageNumber,
+  CommentReference, Footer, PageNumber,
 } = require('docx');
 
 const [inp, out] = process.argv.slice(2);
