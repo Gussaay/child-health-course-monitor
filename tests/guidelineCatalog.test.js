@@ -82,3 +82,28 @@ describe('guideline usage', () => {
     });
 });
 
+
+describe('childhood protocols and reference links', () => {
+    it('lists IMNCI under Childhood as a guideline, with no fixed programme tiles', async () => {
+        const { AGE_DIVISIONS: ages, guidelineOfDivision } = await import('../src/components/guidelines/guidelineCatalog');
+        expect(guidelinesOfAge('childhood').map((g) => g.id)).toEqual(['imnci']);
+        expect(ages.childhood).toEqual([]);
+        expect(guidelineOfDivision('IMNCI').id).toBe('imnci');
+        expect(guidelineOfDivision('ETAT')).toBeFalsy();
+    });
+    it('gives every reference of the neonatal guideline a link; those not found get searches, never a guess', async () => {
+        const links = (await import('../src/components/guidelines/neonatal/referenceLinks.json')).default;
+        const all = Object.values(links).flatMap((s) => Object.values(s).flatMap((b) => Object.values(b)));
+        expect(all.length).toBeGreaterThan(300);
+        all.forEach((l) => expect(l.url).toMatch(/^https?:\/\//));
+        const search = all.filter((l) => l.kind === 'search');
+        expect(search.length).toBeGreaterThan(0);
+        search.forEach((l) => { expect(l.url).toContain('scholar.google.com'); expect(l.query).toBeTruthy(); });
+        const sat = links['1.1']['1.1-123']['10'];
+        expect(sat).toMatchObject({ kind: 'search' });
+        expect(sat.query).toContain('Survive and thrive');
+        const { searchLinks } = await import('../src/components/guidelines/neonatal/RefDetails');
+        expect(searchLinks(sat).map((x) => x.key)).toEqual(['who', 'scholar', 'pubmed', 'google']);
+        expect(searchLinks({ query: 'Weiner GM. Textbook of Neonatal Resuscitation' }).map((x) => x.key)).toEqual(['scholar', 'pubmed', 'google']);
+    });
+});

@@ -1,6 +1,20 @@
 {
  "1.1": {
   "1.1-123": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Ian Laing,Tony Ducker,Alison Leaf ,Penny Newmarch. Designing a Neonatal Unit. Report for the British Association of Perinatal Medicine May 2004",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Ian%20Laing%2CTony%20Ducker%2CAlison%20Leaf%20%2CPenny%20Newmarch.%20Designing%20a%20Neonatal%20Unit.%20Report%20for%20the%20British%20Association%20of%20Perinatal%20Medicine%20May%202004"
+   },
+   "10": {
+    "how": "search",
+    "kind": "search",
+    "query": "Survive and thrive: transforming care for every small and sick newborn. Geneva: World Health Organization; 2019. Licence: CC BY-NC-SA 3.0 IGO.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Survive%20and%20thrive%3A%20transforming%20care%20for%20every%20small%20and%20sick%20newborn.%20Geneva%3A%20World%20Health%20Organization%3B%202019.%20Licence%3A%20CC%20BY-NC-SA%203.0%20IGO."
+   },
    "2": {
     "cite": "Michale, C. J., Southgate M, Taylor S, Cox T, Finch, C (2007). The Neonatal Survival Guide Recommended standards for newborn ICU design. Opinions of the Fifth Consensus Committee. Perinat 2003;23:S3-24",
     "how": "crossref search",
@@ -8,12 +22,40 @@
     "title": "Recommended Standards for Newborn ICU Design",
     "url": "https://doi.org/10.1038/sj.jp.7210833"
    },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Maternity Department Health Building Note/Scottish Hospital Planning Note 21.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Maternity%20Department%20Health%20Building%20Note/Scottish%20Hospital%20Planning%20Note%2021."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "London MSO. Pp3.183-3.225",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=London%20MSO.%20Pp3.183-3.225"
+   },
    "7": {
     "cite": "Basler DS. Principles of building a perinatal center. In: Clinics in Perinatology. Innovative planning of perinatal centers. Ed Brans YW. Pp9-30. Feb 1983. WB Saunders Neonatal Care Protocol for Hospital Physicians, March 2010, Egypt Trevor Duke (2014) CPAP: a guide for clinicians in developing countries, Paediatrics and International Child Health, 34:1, 3-11, DOI:10.1179/2046905513Y.0000000102",
     "how": "printed DOI",
     "kind": "doi",
     "title": "CPAP: a guide for clinicians in developing countries",
     "url": "https://doi.org/10.1179/2046905513Y.0000000102"
+   },
+   "8": {
+    "how": "search",
+    "kind": "search",
+    "query": "Weiner GM, Zaichkin J, Kattwinkel J (eds): Textbook of Neonatal Resuscitation, ed 7. Elk Grove Village, American Academy of Pediatrics, 2016.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Weiner%20GM%2C%20Zaichkin%20J%2C%20Kattwinkel%20J%20%28eds%29%3A%20Textbook%20of%20Neonatal%20Resuscitation%2C%20ed%207.%20Elk%20Grove%20Village%2C%20American%20Academy%20of%20Pediatrics%2C%202016."
+   },
+   "9": {
+    "how": "search",
+    "kind": "search",
+    "query": "WHO - UNICEF technical specifications and guidance for oxygen therapy devices 2019",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=WHO%20-%20UNICEF%20technical%20specifications%20and%20guidance%20for%20oxygen%20therapy%20devices%202019"
    }
   }
  },
@@ -25,6 +67,36 @@
     "kind": "doi",
     "title": "Developmental Care for Preemies and their Families: One Neonatologist’s Journey toward NIDCAP Practice",
     "url": "https://doi.org/10.1542/neo.18-10-e568"
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Papile L, Turnage Spruill C. Chapter 14: Developmentally Supportive Care. In: Eichenwald E, Hansen AR, Martin CR, Stark AR, editors.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Papile%20L%2C%20Turnage%20Spruill%20C.%20Chapter%2014%3A%20Developmentally%20Supportive%20Care.%20In%3A%20Eichenwald%20E%2C%20Hansen%20AR%2C%20Martin%20CR%2C%20Stark%20AR%2C%20editors."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Cloherty and Stark’s Manual of Neonatal Care. Eight ed. Philadelphia, PA; Wolters Kluwer; 2017. p.172-84.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Cloherty%20and%20Stark%E2%80%99s%20Manual%20of%20Neonatal%20Care.%20Eight%20ed.%20Philadelphia%2C%20PA%3B%20Wolters%20Kluwer%3B%202017.%20p.172-84."
+   },
+   "5": {
+    "cite": "McGrath JM, Diallo AF, Paquette RJ, Samra H. Chapter 19: Developmentally Supportive and Family-Centered Care. In: Bassinger RL, Annibale DJ, editors. Golden Hours: Care of the Very Low Birth Weight Infant. First ed. Chicago, Ill; NCC; 2014. p. 315-22.",
+    "how": "search",
+    "kind": "search",
+    "query": "McGrath JM, Diallo AF, Paquette RJ, Samra H. Chapter 19: Developmentally Supportive and Family-Centered Care. In: Bassinger RL, Annibale DJ, editors. Golden Hours: Care of the Very Low Birth Weight Infant. First ed. Chicago, Ill; NCC; 2014. p. 315-22.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=McGrath%20JM%2C%20Diallo%20AF%2C%20Paquette%20RJ%2C%20Samra%20H.%20Chapter%2019%3A%20Developmentally%20Supportive%20and%20Family-Centered%20Care.%20In%3A%20Bassinger%20RL%2C%20Annibale%20DJ%2C%20editors.%20Golden%20Hours%3A%20Care%20of%20the%20Very%20Low%20Birth%20Weight%20Infant.%20First%20ed.%20Chicago%2C%20Ill%3B%20NCC%3B%202014.%20p.%20315-22."
+   },
+   "8": {
+    "cite": "White RD. Chapter 37: The Sensory Environment of the Intensive Care Nursery. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff and Martin’s Neonatal-Perinatal Medicine: Diseases of the Fetus and Infant. 10th ed. Philadelphia, PA; Elsevier Saunders; 2015. p. 513-15.:",
+    "how": "search",
+    "kind": "search",
+    "query": "White RD. Chapter 37: The Sensory Environment of the Intensive Care Nursery. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff and Martin’s Neonatal-Perinatal Medicine: Diseases of the Fetus and Infant. 10th ed. Philadelphia, PA; Elsevier Saunders; 2015.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=White%20RD.%20Chapter%2037%3A%20The%20Sensory%20Environment%20of%20the%20Intensive%20Care%20Nursery.%20In%3A%20Martin%20RJ%2C%20Fanaroff%20AA%2C%20Walsh%20MC%2C%20editors.%20Fanaroff%20and%20Martin%E2%80%99s%20Neonatal-Perinatal%20Medicine%3A%20Diseases%20of%20the%20Fetus%20and%20Infant.%2010th%20ed.%20Philadelphia%2C%20PA%3B%20Elsevier%20Saunders%3B%202015."
    }
   }
  },
@@ -133,6 +205,13 @@
     "title": "",
     "url": "https://www.clinicalguidelines.scot.nhs.uk/"
    },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Ministry of Health, Trinidad and Tobago. Directorate of Women's Health. National Neonatal Transfer Protocol. Port of Spain: Ministry of Health; September 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Ministry%20of%20Health%2C%20Trinidad%20and%20Tobago.%20Directorate%20of%20Women%27s%20Health.%20National%20Neonatal%20Transfer%20Protocol.%20Port%20of%20Spain%3A%20Ministry%20of%20Health%3B%20September%202020."
+   },
    "4": {
     "how": "printed web address",
     "kind": "web",
@@ -147,8 +226,62 @@
    }
   }
  },
+ "10.1": {
+  "10.1-33": {
+   "1": {
+    "cite": "Joint Committee on Infant Hearing (JCIH). Year 2019 Position Statement: Principles and Guideline s for Early Hearing Detection and Intervention Programs. J Early Hear Detect Interv. 2019.",
+    "how": "search",
+    "kind": "search",
+    "query": "Joint Committee on Infant Hearing (JCIH). Year 2019 Position Statement: Principles and Guideline s for Early Hearing Detection and Intervention Programs. J Early Hear Detect Interv. 2019.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Joint%20Committee%20on%20Infant%20Hearing%20%28JCIH%29.%20Year%202019%20Position%20Statement%3A%20Principles%20and%20Guideline%20s%20for%20Early%20Hearing%20Detection%20and%20Intervention%20Programs.%20J%20Early%20Hear%20Detect%20Interv.%202019."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Kennedy CR et al. Lancet 2006; 368:278–288.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Kennedy%20CR%20et%20al.%20Lancet%202006%3B%20368%3A278%E2%80%93288."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "American Academy of Pediatrics (AAP) EHDI Guidelines. 2023 update.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20Academy%20of%20Pediatrics%20%28AAP%29%20EHDI%20Guidelines.%202023%20update."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "WHO. Newborn and Infant Hearing Screening: Current Issues and Guiding Principles. Geneva, 2010",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=WHO.%20Newborn%20and%20Infant%20Hearing%20Screening%3A%20Current%20Issues%20and%20Guiding%20Principles.%20Geneva%2C%202010"
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Yoshinaga-Itano C. Pediatrics 1998; 102:1161–1171",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Yoshinaga-Itano%20C.%20Pediatrics%201998%3B%20102%3A1161%E2%80%931171"
+   }
+  }
+ },
  "10.2": {
   "10.2-48": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "rayan. rayan ophthalmology.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=rayan.%20rayan%20ophthalmology."
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "UK screening of rop guidelines. 2025.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=UK%20screening%20of%20rop%20guidelines.%202025."
+   },
    "2": {
     "how": "crossref search",
     "kind": "doi",
@@ -160,6 +293,13 @@
     "kind": "doi",
     "title": "Tailoring Screening Guidelines for Retinopathy of Prematurity in Egypt: An Exploratory Multicentric Study",
     "url": "https://doi.org/10.2147/opth.s383497"
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "PROJECT OPERATIONAL GUIDELINES Prevention of Blindness from Retinopathy of Prematurity in Neonatal Care Units. IIPH, Hyderabad, india : s.n., 2013.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=PROJECT%20OPERATIONAL%20GUIDELINES%20Prevention%20of%20Blindness%20from%20Retinopathy%20of%20Prematurity%20in%20Neonatal%20Care%20Units.%20IIPH%2C%20Hyderabad%2C%20india%20%3A%20s.n.%2C%202013."
    }
   }
  },
@@ -177,11 +317,57 @@
     "title": "International evidence-based recommendations for point-of-care lung ultrasound",
     "url": "https://doi.org/10.1007/s00134-012-2513-4"
    },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Papile L, Burstein J, Burstein R, Koffler H. Incidence and evolution of subependymal and intraventricular hemorrhage: a study of infants with birth weight less than 1500 g. J Pediatr. 1978;92(4):529–34.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Papile%20L%2C%20Burstein%20J%2C%20Burstein%20R%2C%20Koffler%20H.%20Incidence%20and%20evolution%20of%20subependymal%20and%20intraventricular%20hemorrhage%3A%20a%20study%20of%20infants%20with%20birth%20weight%20less%20than%201500%20g.%20J%20Pediatr.%201978%3B92%284%29%3A529%E2%80%9334."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Cuna A, Manole MD, Scafidi J. Point-of-care ultrasound in the neonatal intensive care unit. Clin Perinatol. 2018;45(2):193–208.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Cuna%20A%2C%20Manole%20MD%2C%20Scafidi%20J.%20Point-of-care%20ultrasound%20in%20the%20neonatal%20intensive%20care%20unit.%20Clin%20Perinatol.%202018%3B45%282%29%3A193%E2%80%93208."
+   },
    "4": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Neonatal lung ultrasound exam guidelines",
     "url": "https://doi.org/10.1038/jp.2017.140"
+   }
+  }
+ },
+ "11.1": {
+  "11.1-19": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Mossey PA, et al. \"Global birth prevalence of orofacial clefts: a systematic review.\" Cleft Palate Craniofac J, 2009.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Mossey%20PA%2C%20et%20al.%20%22Global%20birth%20prevalence%20of%20orofacial%20clefts%3A%20a%20systematic%20review.%22%20Cleft%20Palate%20Craniofac%20J%2C%202009."
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Peterson-Falzone SJ, et al. Cleft Palate Speech, 4th ed.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Peterson-Falzone%20SJ%2C%20et%20al.%20Cleft%20Palate%20Speech%2C%204th%20ed."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "American Cleft Palate-Craniofacial Association (ACPA) Guidelines.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20Cleft%20Palate-Craniofacial%20Association%20%28ACPA%29%20Guidelines."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Cochrane Database: \"Interventions for cleft palate and speech outcomes.\"",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Cochrane%20Database%3A%20%22Interventions%20for%20cleft%20palate%20and%20speech%20outcomes.%22"
    }
   }
  },
@@ -224,6 +410,44 @@
    }
   }
  },
+ "11.12": {
+  "11.12-36": {
+   "2": {
+    "cite": "Hefti, F., Pediatric Orthopedics in Practice 2007th Edition, Paediatric Orthopaedics in Clinical Practice Samir Shaheen, Atlas of Paediatric Orthopaedics, in Press.",
+    "how": "search",
+    "kind": "search",
+    "query": "Hefti, F., Pediatric Orthopedics in Practice 2007th Edition, Paediatric Orthopaedics in Clinical Practice Samir Shaheen, Atlas of Paediatric Orthopaedics, in Press.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Hefti%2C%20F.%2C%20Pediatric%20Orthopedics%20in%20Practice%202007th%20Edition%2C%20Paediatric%20Orthopaedics%20in%20Clinical%20Practice%20Samir%20Shaheen%2C%20Atlas%20of%20Paediatric%20Orthopaedics%2C%20in%20Press."
+   }
+  }
+ },
+ "11.6": {
+  "11.6-32": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Grosfeld JL. Pediatric Surgery. 7th ed. 2012.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Grosfeld%20JL.%20Pediatric%20Surgery.%207th%20ed.%202012."
+   },
+   "2": {
+    "cite": "Holcomb GW, Murphy JP, Ostlie DJ. Ashcraft’s Pediatric Surgery. 6th ed. 2014. AAP Neonatal Surgical Emergencies Guidelines. Pediatrics. 2020.",
+    "how": "search",
+    "kind": "search",
+    "query": "Holcomb GW, Murphy JP, Ostlie DJ. Ashcraft’s Pediatric Surgery. 6th ed. 2014. AAP Neonatal Surgical Emergencies Guidelines. Pediatrics. 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Holcomb%20GW%2C%20Murphy%20JP%2C%20Ostlie%20DJ.%20Ashcraft%E2%80%99s%20Pediatric%20Surgery.%206th%20ed.%202014.%20AAP%20Neonatal%20Surgical%20Emergencies%20Guidelines.%20Pediatrics.%202020."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Puri P, Höllwarth M. Pediatric Surgery. Springer, 2021.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Puri%20P%2C%20H%C3%B6llwarth%20M.%20Pediatric%20Surgery.%20Springer%2C%202021."
+   }
+  }
+ },
  "11.9": {
   "11.9-16": {
    "0": {
@@ -248,6 +472,14 @@
  },
  "12.2": {
   "12.2-117": {
+   "1": {
+    "cite": "Jones KL, Adam MP. Diagnosis of the dysmorphic infant. Clin Perinatol. 2015;42(2):243–261.",
+    "how": "search",
+    "kind": "search",
+    "query": "Jones KL, Adam MP. Diagnosis of the dysmorphic infant. Clin Perinatol. 2015;42(2):243–261.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Jones%20KL%2C%20Adam%20MP.%20Diagnosis%20of%20the%20dysmorphic%20infant.%20Clin%20Perinatol.%202015%3B42%282%29%3A243%E2%80%93261."
+   },
    "10": {
     "cite": "Haldeman-Englert CR, Saitta SC, Zackai EH. Evaluation of the dysmorphic infant. In: Gleason CA, Devashar SU, eds. Avery’s Diseases of the Newborn. 9th ed. Philadelphia: Elsevier Saunders; 2012:186–195.",
     "how": "crossref search",
@@ -262,12 +494,109 @@
     "title": "Congenital anomalies",
     "url": "https://doi.org/10.1016/b978-0-323-06545-0.00038-8"
    },
+   "4": {
+    "cite": "Leppig KA, et al. Predictive value of minor anomalies: in association with major malformations: study based on data from four malformation registers. Am J Med Genet. 2001;101:26.",
+    "how": "search",
+    "kind": "search",
+    "query": "Leppig KA, et al. Predictive value of minor anomalies: in association with major malformations: study based on data from four malformation registers. Am J Med Genet. 2001;101:26.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Leppig%20KA%2C%20et%20al.%20Predictive%20value%20of%20minor%20anomalies%3A%20in%20association%20with%20major%20malformations%3A%20study%20based%20on%20data%20from%20four%20malformation%20registers.%20Am%20J%20Med%20Genet.%202001%3B101%3A26."
+   },
    "7": {
     "cite": "Moh W, et al. Extrinsic factors influencing fetal deformations and intrauterine growth restriction. J Pregnancy. 2012. https://doi. org/10.1155/2012/750485.",
     "how": "printed DOI",
     "kind": "doi",
     "title": "Extrinsic Factors Influencing Fetal Deformations and Intrauterine Growth Restriction",
     "url": "https://doi.org/10.1155/2012/750485"
+   }
+  }
+ },
+ "12.3": {
+  "12.3-16": {
+   "": {
+    "how": "search",
+    "kind": "search",
+    "query": "1- American Academy of Pediatrics(AA), Committee on genetics, health supervision for children with Down syndrome.Pediatrics,2022;149(5):e2022057010 2- Royal College of paediatrics and Child health(RCPCH). Down syndrome medical interest group(DSMIG,UK), clinica",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=1-%20American%20Academy%20of%20Pediatrics%28AA%29%2C%20Committee%20on%20genetics%2C%20health%20supervision%20for%20children%20with%20Down%20syndrome.Pediatrics%2C2022%3B149%285%29%3Ae2022057010%202-%20Royal%20College%20of%20paediatrics%20and%20Child%20health%28RCPCH%29.%20Down%20syndrome%20medical%20interest%20group%28DSMIG%2CUK%29%2C%20clinica"
+   }
+  }
+ },
+ "12.5": {
+  "12.5-14": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "National institute for health and care excellence (NICE)",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=National%20institute%20for%20health%20and%20care%20excellence%20%28NICE%29"
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Bedside clinical guidelines partnership in association with partners in Paediatric",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Bedside%20clinical%20guidelines%20partnership%20in%20association%20with%20partners%20in%20Paediatric"
+   }
+  }
+ },
+ "12.6": {
+  "12.6-77": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization (WHO). Essential Newborn Care Course. Geneva: WHO; 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization%20%28WHO%29.%20Essential%20Newborn%20Care%20Course.%20Geneva%3A%20WHO%3B%202020."
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization (WHO). Standards for Improving Quality of Care for Small and Sick Newborns in Health Facilities. Geneva: WHO; 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization%20%28WHO%29.%20Standards%20for%20Improving%20Quality%20of%20Care%20for%20Small%20and%20Sick%20Newborns%20in%20Health%20Facilities.%20Geneva%3A%20WHO%3B%202020."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "American Academy of Pediatrics (AAP). Textbook of Neonatal Resuscitation (NRP), 8th Edition. Elk Grove Village, Illinois: AAP; 2022.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20Academy%20of%20Pediatrics%20%28AAP%29.%20Textbook%20of%20Neonatal%20Resuscitation%20%28NRP%29%2C%208th%20Edition.%20Elk%20Grove%20Village%2C%20Illinois%3A%20AAP%3B%202022."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Helping Babies Survive. Helping Babies Breathe 2.0 Provider Manual. American Academy of Pediatrics.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Helping%20Babies%20Survive.%20Helping%20Babies%20Breathe%202.0%20Provider%20Manual.%20American%20Academy%20of%20Pediatrics."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "UNICEF & WHO. Every Newborn Action Plan. Geneva: WHO and UNICEF; 2023.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=UNICEF%20%26%20WHO.%20Every%20Newborn%20Action%20Plan.%20Geneva%3A%20WHO%20and%20UNICEF%3B%202023."
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization (WHO). Kangaroo Mother Care: A Practical Guide. Geneva: WHO.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization%20%28WHO%29.%20Kangaroo%20Mother%20Care%3A%20A%20Practical%20Guide.%20Geneva%3A%20WHO."
+   },
+   "6": {
+    "how": "search",
+    "kind": "search",
+    "query": "UNICEF. Sudan Humanitarian Situation Reports. Latest edition.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=UNICEF.%20Sudan%20Humanitarian%20Situation%20Reports.%20Latest%20edition."
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization (WHO). Standards for Maternal and Newborn Care. Geneva: WHO",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization%20%28WHO%29.%20Standards%20for%20Maternal%20and%20Newborn%20Care.%20Geneva%3A%20WHO"
    }
   }
  },
@@ -279,11 +608,65 @@
     "title": "Neonatal Life Support: 2025 International Liaison Committee on Resuscitation Consensus on Science With Treatment Recommendations",
     "url": "https://doi.org/10.1542/peds.2025-074766"
    },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Royal Children’s Hospital Melbourne. Oxygen Saturation SpO2 Level Targeting in Neonates. Clinical Practice Guideline. Royal Children’s Hospital; 2025.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Royal%20Children%E2%80%99s%20Hospital%20Melbourne.%20Oxygen%20Saturation%20SpO2%20Level%20Targeting%20in%20Neonates.%20Clinical%20Practice%20Guideline.%20Royal%20Children%E2%80%99s%20Hospital%3B%202025."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Nguyen TC, Patel S, Chawla D, Dargaville PA. Oxygen saturation targets in neonatal care. Early Hum Dev. 2024;190:105917.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Nguyen%20TC%2C%20Patel%20S%2C%20Chawla%20D%2C%20Dargaville%20PA.%20Oxygen%20saturation%20targets%20in%20neonatal%20care.%20Early%20Hum%20Dev.%202024%3B190%3A105917."
+   },
    "3": {
     "how": "pubmed search",
     "kind": "pubmed",
     "title": "Guidelines for high-flow nasal cannula oxygen therapy in neonates (2022)",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37674304/"
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Kapadia VS, Wyckoff MH. Oxygen therapy strategies for preterm infants. Front Pediatr. 2020;8:590331.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Kapadia%20VS%2C%20Wyckoff%20MH.%20Oxygen%20therapy%20strategies%20for%20preterm%20infants.%20Front%20Pediatr.%202020%3B8%3A590331."
+   }
+  }
+ },
+ "2.10": {
+  "2.10-52": {
+   "2": {
+    "cite": "Journal of Perinatology Seminars In Perinatology Clinics In Perinatology",
+    "how": "search",
+    "kind": "search",
+    "query": "Journal of Perinatology Seminars In Perinatology Clinics In Perinatology",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Journal%20of%20Perinatology%20Seminars%20In%20Perinatology%20Clinics%20In%20Perinatology"
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Avery’s Diseases of The Newborn 11th Edition",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Avery%E2%80%99s%20Diseases%20of%20The%20Newborn%2011th%20Edition"
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Fanaroff And Martin’s Neonatal And Perinatal Medicine Twelfth Edition",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Fanaroff%20And%20Martin%E2%80%99s%20Neonatal%20And%20Perinatal%20Medicine%20Twelfth%20Edition"
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Avery & Macdonald’s Neonatology Eight Edition",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Avery%20%26%20Macdonald%E2%80%99s%20Neonatology%20Eight%20Edition"
    }
   }
  },
@@ -305,6 +688,13 @@
  },
  "2.13": {
   "2.13-33": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Gisondo c., Donn S. Bronchopulmonary Dysplasia: An Overview. Research and Reports in Neonatology 2020; 10: 67 – 79",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Gisondo%20c.%2C%20Donn%20S.%20Bronchopulmonary%20Dysplasia%3A%20An%20Overview.%20Research%20and%20Reports%20in%20Neonatology%202020%3B%2010%3A%2067%20%E2%80%93%2079"
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
@@ -325,6 +715,31 @@
    }
   }
  },
+ "2.15": {
+  "2.15-33": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Liz Silverstone,Congenital heart disease chest x-ray: an approach. 27 Nov 2025. Charles B. Higgins, Radiography of Congenital Heart Disease, Radiology Key, Oct 2016, Donoghue, V. (2012). The neonatal chest. Seminars in Roentgenology, 47(4), 297–313.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Liz%20Silverstone%2CCongenital%20heart%20disease%20chest%20x-ray%3A%20an%20approach.%2027%20Nov%202025.%20Charles%20B.%20Higgins%2C%20Radiography%20of%20Congenital%20Heart%20Disease%2C%20Radiology%20Key%2C%20Oct%202016%2C%20Donoghue%2C%20V.%20%282012%29.%20The%20neonatal%20chest.%20Seminars%20in%20Roentgenology%2C%2047%284%29%2C%20297%E2%80%93313."
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Lee, Y., et al. (2018). Medical Pulmonary Diseases That Cause Neonatal Respiratory Distress: A Radiological Pictorial Essay. Hong Kong Journal of Radiology, 23(1), 51– 57.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Lee%2C%20Y.%2C%20et%20al.%20%282018%29.%20Medical%20Pulmonary%20Diseases%20That%20Cause%20Neonatal%20Respiratory%20Distress%3A%20A%20Radiological%20Pictorial%20Essay.%20Hong%20Kong%20Journal%20of%20Radiology%2C%2023%281%29%2C%2051%E2%80%93%2057."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Restrepo, R., et al. (2014). Neonatal Pulmonary Pathology. Pediatric Clinics of North America, 61(6), 1187–1213. Whalen, R. (2014). Neonatal Chest Radiography. Radiologic Clinics of North America, 52(6), 1159–1177.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Restrepo%2C%20R.%2C%20et%20al.%20%282014%29.%20Neonatal%20Pulmonary%20Pathology.%20Pediatric%20Clinics%20of%20North%20America%2C%2061%286%29%2C%201187%E2%80%931213.%20Whalen%2C%20R.%20%282014%29.%20Neonatal%20Chest%20Radiography.%20Radiologic%20Clinics%20of%20North%20America%2C%2052%286%29%2C%201159%E2%80%931177."
+   }
+  }
+ },
  "2.2": {
   "2.2-27": {
    "1": {
@@ -333,6 +748,33 @@
     "kind": "doi",
     "title": "Guidelines for high‐flow nasal cannula oxygen therapy in neonates (2022)",
     "url": "https://doi.org/10.1111/jebm.12546"
+   }
+  }
+ },
+ "2.3": {
+  "2.3-34": {
+   "1": {
+    "cite": "Sweet DG, Carnielli V, Greisen G, et al. European Consensus Guidelines on RDS – 2023 Update. Neonatology. 2023;120(1):3–23.",
+    "how": "search",
+    "kind": "search",
+    "query": "Sweet DG, Carnielli V, Greisen G, et al. European Consensus Guidelines on RDS – 2023 Update. Neonatology. 2023;120(1):3–23.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Sweet%20DG%2C%20Carnielli%20V%2C%20Greisen%20G%2C%20et%20al.%20European%20Consensus%20Guidelines%20on%20RDS%20%E2%80%93%202023%20Update.%20Neonatology.%202023%3B120%281%29%3A3%E2%80%9323."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Martin RJ, Fanaroff AA, Walsh MC. Fanaroff and Martin’s Neonatal-Perinatal Medicine. 11th ed. Elsevier, 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Martin%20RJ%2C%20Fanaroff%20AA%2C%20Walsh%20MC.%20Fanaroff%20and%20Martin%E2%80%99s%20Neonatal-Perinatal%20Medicine.%2011th%20ed.%20Elsevier%2C%202020."
+   },
+   "5": {
+    "cite": "Koyamaibole L, Kado J, Qovu JD, Duke T. Nurse-driven bubble CPAP in resource-limited settings. J Trop Pediatr. 2006;52(4):249–253. 4.Guidelines for ACute Care of the Neonate Edition 33,2025-2026 Neonatal Guidelines 2025–28 Bedside Clinical Guidelines Partnership (University Hospital of North Midlands NHS Trust England.",
+    "how": "search",
+    "kind": "search",
+    "query": "Koyamaibole L, Kado J, Qovu JD, Duke T. Nurse-driven bubble CPAP in resource-limited settings. J Trop Pediatr. 2006;52(4):249–253. 4.Guidelines for ACute Care of the Neonate Edition 33,2025-2026 Neonatal Guidelines 2025–28 Bedside Clinical Guidelines Partnersh",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Koyamaibole%20L%2C%20Kado%20J%2C%20Qovu%20JD%2C%20Duke%20T.%20Nurse-driven%20bubble%20CPAP%20in%20resource-limited%20settings.%20J%20Trop%20Pediatr.%202006%3B52%284%29%3A249%E2%80%93253.%204.Guidelines%20for%20ACute%20Care%20of%20the%20Neonate%20Edition%2033%2C2025-2026%20Neonatal%20Guidelines%202025%E2%80%9328%20Bedside%20Clinical%20Guidelines%20Partnersh"
    }
   }
  },
@@ -349,6 +791,34 @@
     "kind": "doi",
     "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update",
     "url": "https://doi.org/10.1159/000528914"
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "American Academy of Pediatrics. Neonatal mechanical ventilation and lung-protective strategies. NeoReviews. American Academy of Pediatrics; [latest update].",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20Academy%20of%20Pediatrics.%20Neonatal%20mechanical%20ventilation%20and%20lung-protective%20strategies.%20NeoReviews.%20American%20Academy%20of%20Pediatrics%3B%20%5Blatest%20update%5D."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization. Standards for improving the quality of care for small and sick newborns in health facilities. Geneva: World Health Organization; 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization.%20Standards%20for%20improving%20the%20quality%20of%20care%20for%20small%20and%20sick%20newborns%20in%20health%20facilities.%20Geneva%3A%20World%20Health%20Organization%3B%202020."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Cochrane Neonatal Group. Mechanical ventilation strategies for neonates. Cochrane Database of Systematic Reviews. Cochrane Collaboration; [most recent update].",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Cochrane%20Neonatal%20Group.%20Mechanical%20ventilation%20strategies%20for%20neonates.%20Cochrane%20Database%20of%20Systematic%20Reviews.%20Cochrane%20Collaboration%3B%20%5Bmost%20recent%20update%5D."
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Keszler M, Abubakar K, editors. Essentials of Neonatal Ventilation. 1st ed. Cham (CH): Springer; 2019. Chapters 11A–13.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Keszler%20M%2C%20Abubakar%20K%2C%20editors.%20Essentials%20of%20Neonatal%20Ventilation.%201st%20ed.%20Cham%20%28CH%29%3A%20Springer%3B%202019.%20Chapters%2011A%E2%80%9313."
    }
   }
  },
@@ -431,15 +901,95 @@
     "title": "Apnoea of Prematurity and Neurodevelopmental Outcomes: Current Understanding and Future Prospects for Research",
     "url": "https://doi.org/10.3389/fped.2021.755677"
    }
+  },
+  "2.6-46": {
+   "": {
+    "how": "search",
+    "kind": "search",
+    "query": "Appendix 1",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Appendix%201"
+   }
   }
  },
  "2.7": {
   "2.7-71": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Guglani L, Lakshminrusimha S. Transient tachypnea of the newborn. Pediatr Rev. 2020;41(6):297–308.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Guglani%20L%2C%20Lakshminrusimha%20S.%20Transient%20tachypnea%20of%20the%20newborn.%20Pediatr%20Rev.%202020%3B41%286%29%3A297%E2%80%93308."
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Bates SE, et al. Respiratory disorders in the newborn. NeoReviews. 2021;22(1): e1– e15.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Bates%20SE%2C%20et%20al.%20Respiratory%20disorders%20in%20the%20newborn.%20NeoReviews.%202021%3B22%281%29%3A%20e1%E2%80%93%20e15."
+   },
+   "11": {
+    "cite": "Barber CA, et al. Reducing unnecessary investigations in transient tachypnea of the newborn. Pediatrics. 2020;145(2): e20193142. van Veenendaal NR, et al. Parent involvement and minimal handling in neonatal respiratory illness. Lancet Child Adolesc Health. 2021;5(5):360– 368.",
+    "how": "search",
+    "kind": "search",
+    "query": "Barber CA, et al. Reducing unnecessary investigations in transient tachypnea of the newborn. Pediatrics. 2020;145(2): e20193142. van Veenendaal NR, et al. Parent involvement and minimal handling in neonatal respiratory illness. Lancet Child Adolesc Health. 202",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Barber%20CA%2C%20et%20al.%20Reducing%20unnecessary%20investigations%20in%20transient%20tachypnea%20of%20the%20newborn.%20Pediatrics.%202020%3B145%282%29%3A%20e20193142.%20van%20Veenendaal%20NR%2C%20et%20al.%20Parent%20involvement%20and%20minimal%20handling%20in%20neonatal%20respiratory%20illness.%20Lancet%20Child%20Adolesc%20Health.%20202"
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Hermansen CL, Lorah KN. Respiratory distress in the newborn. Am Fam Physician. 2021;103(4):217–224.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Hermansen%20CL%2C%20Lorah%20KN.%20Respiratory%20distress%20in%20the%20newborn.%20Am%20Fam%20Physician.%202021%3B103%284%29%3A217%E2%80%93224."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Gleason CA, Juul SE, editors. Avery’s Diseases of the Newborn. 11th ed. Philadelphia: Elsevier; 2023.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Gleason%20CA%2C%20Juul%20SE%2C%20editors.%20Avery%E2%80%99s%20Diseases%20of%20the%20Newborn.%2011th%20ed.%20Philadelphia%3A%20Elsevier%3B%202023."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Eichenwald EC, Hansen AR, Martin CR, Stark AR, editors. Manual of Neonatal Care. 8th ed. Philadelphia: Wolters Kluwer; 2022.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Eichenwald%20EC%2C%20Hansen%20AR%2C%20Martin%20CR%2C%20Stark%20AR%2C%20editors.%20Manual%20of%20Neonatal%20Care.%208th%20ed.%20Philadelphia%3A%20Wolters%20Kluwer%3B%202022."
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Koyama N, et al. Predictive factors and clinical course of transient tachypnea of the newborn: a contemporary analysis. J Perinatol. 2022;42(5):620–627.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Koyama%20N%2C%20et%20al.%20Predictive%20factors%20and%20clinical%20course%20of%20transient%20tachypnea%20of%20the%20newborn%3A%20a%20contemporary%20analysis.%20J%20Perinatol.%202022%3B42%285%29%3A620%E2%80%93627."
+   },
    "6": {
     "how": "crossref search",
     "kind": "doi",
     "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update",
     "url": "https://doi.org/10.1159/000528914"
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "Rojas-Reyes MX, et al. Supportive interventions for the management of transient tachypnea of the newborn. Cochrane Database System Rev. 2021;5:CD003214.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Rojas-Reyes%20MX%2C%20et%20al.%20Supportive%20interventions%20for%20the%20management%20of%20transient%20tachypnea%20of%20the%20newborn.%20Cochrane%20Database%20System%20Rev.%202021%3B5%3ACD003214."
+   },
+   "8": {
+    "how": "search",
+    "kind": "search",
+    "query": "Malakian A, et al. High-flow nasal cannula versus CPAP in transient tachypnea of the newborn in resource-limited settings. BMC Pediatr. 2020; 20:320.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Malakian%20A%2C%20et%20al.%20High-flow%20nasal%20cannula%20versus%20CPAP%20in%20transient%20tachypnea%20of%20the%20newborn%20in%20resource-limited%20settings.%20BMC%20Pediatr.%202020%3B%2020%3A320."
+   },
+   "9": {
+    "how": "search",
+    "kind": "search",
+    "query": "Jain L. Physiology of fetal lung fluid clearance and neonatal adaptation. Clin Perinatol. 2019;46(3):439–451.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Jain%20L.%20Physiology%20of%20fetal%20lung%20fluid%20clearance%20and%20neonatal%20adaptation.%20Clin%20Perinatol.%202019%3B46%283%29%3A439%E2%80%93451."
    }
   }
  },
@@ -456,6 +1006,13 @@
     "kind": "doi",
     "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome - 2016 Update",
     "url": "https://doi.org/10.1159/000448985"
+   },
+   "10": {
+    "how": "search",
+    "kind": "search",
+    "query": "Raghuram K, Mukerji A, Young J, et al. Surfactant utilization and short-term outcomes in the era of noninvasive respiratory support. J Perinatol. 2017;37:106–112.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Raghuram%20K%2C%20Mukerji%20A%2C%20Young%20J%2C%20et%20al.%20Surfactant%20utilization%20and%20short-term%20outcomes%20in%20the%20era%20of%20noninvasive%20respiratory%20support.%20J%20Perinatol.%202017%3B37%3A106%E2%80%93112."
    },
    "11": {
     "how": "crossref search",
@@ -487,6 +1044,34 @@
     "title": "Respiratory Distress Syndrome",
     "url": "https://doi.org/10.1007/978-3-319-39839-6_69"
    },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Eichenwald EC, Hansen AR, Martin CR, Stark AR, editors. Cloherty and Stark’s Manual of Neonatal Care. 8th ed. Wolters Kluwer; 2017.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Eichenwald%20EC%2C%20Hansen%20AR%2C%20Martin%20CR%2C%20Stark%20AR%2C%20editors.%20Cloherty%20and%20Stark%E2%80%99s%20Manual%20of%20Neonatal%20Care.%208th%20ed.%20Wolters%20Kluwer%3B%202017."
+   },
+   "6": {
+    "how": "search",
+    "kind": "search",
+    "query": "Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff and Martin’s Neonatal-Perinatal Medicine: Diseases of the Fetus and Infant. 11th ed. Elsevier; 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Martin%20RJ%2C%20Fanaroff%20AA%2C%20Walsh%20MC%2C%20editors.%20Fanaroff%20and%20Martin%E2%80%99s%20Neonatal-Perinatal%20Medicine%3A%20Diseases%20of%20the%20Fetus%20and%20Infant.%2011th%20ed.%20Elsevier%3B%202020."
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "Goldsmith JP, Karotkin EH, Keszler M, Suresh GK, editors. Assisted Ventilation of the Neonate: An Evidence-Based Approach. 7th ed. Elsevier; 2022.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Goldsmith%20JP%2C%20Karotkin%20EH%2C%20Keszler%20M%2C%20Suresh%20GK%2C%20editors.%20Assisted%20Ventilation%20of%20the%20Neonate%3A%20An%20Evidence-Based%20Approach.%207th%20ed.%20Elsevier%3B%202022."
+   },
+   "8": {
+    "how": "search",
+    "kind": "search",
+    "query": "Wambach JA, Hamvas A. Respiratory Distress Syndrome in the Neonate. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Neonatal-Perinatal Medicine. 10th ed. Elsevier; 2015.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Wambach%20JA%2C%20Hamvas%20A.%20Respiratory%20Distress%20Syndrome%20in%20the%20Neonate.%20In%3A%20Martin%20RJ%2C%20Fanaroff%20AA%2C%20Walsh%20MC%2C%20editors.%20Neonatal-Perinatal%20Medicine.%2010th%20ed.%20Elsevier%3B%202015."
+   },
    "9": {
     "how": "crossref search",
     "kind": "doi",
@@ -495,11 +1080,46 @@
    }
   },
   "2.8-110": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Roberts D, Brown J, Medley N, Dalziel SR. Antenatal corticosteroids for accelerating fetal lung maturation. Cochrane Database Syst Rev. 2017;3:CD004454.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Roberts%20D%2C%20Brown%20J%2C%20Medley%20N%2C%20Dalziel%20SR.%20Antenatal%20corticosteroids%20for%20accelerating%20fetal%20lung%20maturation.%20Cochrane%20Database%20Syst%20Rev.%202017%3B3%3ACD004454."
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Antenatal Corticosteroid Therapy for Fetal Maturation",
     "url": "https://doi.org/10.1542/peds.2017-2082"
+   },
+   "10": {
+    "how": "search",
+    "kind": "search",
+    "query": "Benitz WE. Patent ductus arteriosus and its relationship to RDS management. Pediatrics. 2016;137(1):e20153730.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Benitz%20WE.%20Patent%20ductus%20arteriosus%20and%20its%20relationship%20to%20RDS%20management.%20Pediatrics.%202016%3B137%281%29%3Ae20153730."
+   },
+   "11": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization (WHO). Recommendations on Interventions to Improve Preterm Birth Outcomes. WHO; 2015 (updated guidance applicable).",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization%20%28WHO%29.%20Recommendations%20on%20Interventions%20to%20Improve%20Preterm%20Birth%20Outcomes.%20WHO%3B%202015%20%28updated%20guidance%20applicable%29."
+   },
+   "12": {
+    "how": "search",
+    "kind": "search",
+    "query": "Stoll BJ, Hansen NI, Bell EF, et al. Neonatal outcomes of extremely preterm infants. JAMA. 2015;314(10):1039–1051.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Stoll%20BJ%2C%20Hansen%20NI%2C%20Bell%20EF%2C%20et%20al.%20Neonatal%20outcomes%20of%20extremely%20preterm%20infants.%20JAMA.%202015%3B314%2810%29%3A1039%E2%80%931051."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "American College of Obstetricians and Gynecologists (ACOG). Management of Preterm Labor. Obstet Gynecol. 2016;128:e155–e164.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20College%20of%20Obstetricians%20and%20Gynecologists%20%28ACOG%29.%20Management%20of%20Preterm%20Labor.%20Obstet%20Gynecol.%202016%3B128%3Ae155%E2%80%93e164."
    },
    "3": {
     "how": "crossref search",
@@ -507,11 +1127,39 @@
     "title": "Volume-targeted versus pressure-limited ventilation in neonates",
     "url": "https://doi.org/10.1002/14651858.cd003666.pub4"
    },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Schmolzer GM, Kumar M, Pichler G, et al. Non-invasive versus invasive respiratory support in preterm infants. Lancet Child Adolesc Health. 2019;3(6):397–407.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Schmolzer%20GM%2C%20Kumar%20M%2C%20Pichler%20G%2C%20et%20al.%20Non-invasive%20versus%20invasive%20respiratory%20support%20in%20preterm%20infants.%20Lancet%20Child%20Adolesc%20Health.%202019%3B3%286%29%3A397%E2%80%93407."
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Owen LS, Manley BJ. Nasal intermittent positive pressure ventilation in preterm infants: evidence and practice. Arch Dis Child Fetal Neonatal Ed. 2016;101:F495– F498.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Owen%20LS%2C%20Manley%20BJ.%20Nasal%20intermittent%20positive%20pressure%20ventilation%20in%20preterm%20infants%3A%20evidence%20and%20practice.%20Arch%20Dis%20Child%20Fetal%20Neonatal%20Ed.%202016%3B101%3AF495%E2%80%93%20F498."
+   },
    "6": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Mechanisms of Lung Injury and Bronchopulmonary Dysplasia",
     "url": "https://doi.org/10.1055/s-0036-1586107"
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "Doyle LW, Cheong JL, Ehrenkranz RA, Halliday HL. Early (<8 days) postnatal corticosteroids for preventing BPD. Cochrane Database Syst Rev. 2017;10:CD001146.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Doyle%20LW%2C%20Cheong%20JL%2C%20Ehrenkranz%20RA%2C%20Halliday%20HL.%20Early%20%28%3C8%20days%29%20postnatal%20corticosteroids%20for%20preventing%20BPD.%20Cochrane%20Database%20Syst%20Rev.%202017%3B10%3ACD001146."
+   },
+   "8": {
+    "how": "search",
+    "kind": "search",
+    "query": "Doyle LW, et al. Late (≥7 days) postnatal corticosteroids for BPD. Cochrane Database Syst Rev. 2021 update.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Doyle%20LW%2C%20et%20al.%20Late%20%28%E2%89%A57%20days%29%20postnatal%20corticosteroids%20for%20BPD.%20Cochrane%20Database%20Syst%20Rev.%202021%20update."
    },
    "9": {
     "how": "crossref search",
@@ -553,22 +1201,82 @@
     "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update",
     "url": "https://doi.org/10.1159/000528914"
    },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Lakshminrusimha S, Mathew B, Leach CL. Pharmacologic strategies in neonatal pulmonary hypertension other than nitric oxide. Clin Perinatol. 2022;49(4):843–868.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Lakshminrusimha%20S%2C%20Mathew%20B%2C%20Leach%20CL.%20Pharmacologic%20strategies%20in%20neonatal%20pulmonary%20hypertension%20other%20than%20nitric%20oxide.%20Clin%20Perinatol.%202022%3B49%284%29%3A843%E2%80%93868."
+   },
    "6": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Pulmonary Vascular Phenotypes of Prematurity: The Path to Precision Medicine",
     "url": "https://doi.org/10.1016/j.jpeds.2023.113444"
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "McNamara PJ, El-Khuffash A. Milrinone in persistent pulmonary hypertension of the newborn. NeoReviews. 2020;21(10): e651–e660.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=McNamara%20PJ%2C%20El-Khuffash%20A.%20Milrinone%20in%20persistent%20pulmonary%20hypertension%20of%20the%20newborn.%20NeoReviews.%202020%3B21%2810%29%3A%20e651%E2%80%93e660."
+   }
+  },
+  "2.9-156": {
+   "": {
+    "cite": "Ministry of Health, Republic of Maldives. National guideline for the management of persistent pulmonary hypertension of the newborn. Malé: Ministry of Health; 2024. 139",
+    "how": "search",
+    "kind": "search",
+    "query": "Ministry of Health, Republic of Maldives. National guideline for the management of persistent pulmonary hypertension of the newborn. Malé: Ministry of Health; 2024. 139",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Ministry%20of%20Health%2C%20Republic%20of%20Maldives.%20National%20guideline%20for%20the%20management%20of%20persistent%20pulmonary%20hypertension%20of%20the%20newborn.%20Mal%C3%A9%3A%20Ministry%20of%20Health%3B%202024.%20139"
    }
   }
  },
  "3.1": {
   "3.1-26": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Mahle WT, et al. N Engl J Med. 2009;360:195–203.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Mahle%20WT%2C%20et%20al.%20N%20Engl%20J%20Med.%202009%3B360%3A195%E2%80%93203."
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Ewer AK, et al. Lancet. 2011;378:785–794.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Ewer%20AK%2C%20et%20al.%20Lancet.%202011%3B378%3A785%E2%80%93794."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "AHA Guidelines for Neonatal Resuscitation and CCHD screening.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=AHA%20Guidelines%20for%20Neonatal%20Resuscitation%20and%20CCHD%20screening."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Hoffman JIE, Kaplan S. J Am Coll Cardiol. 2002;39:1890–900.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Hoffman%20JIE%2C%20Kaplan%20S.%20J%20Am%20Coll%20Cardiol.%202002%3B39%3A1890%E2%80%93900."
+   },
    "5": {
     "cite": "Tomar M. Neonatal Cardiac Emergencies: Evaluation and Management. J Intensive & Crit Care 2016, 2:2 http://dx.doi.org/10.1053/j.semperi.2015.12.005",
     "how": "crossref search",
     "kind": "doi",
     "title": "Neonatal Cardiac Emergencies: Evaluation and Management",
     "url": "https://doi.org/10.21767/2471-8505.100021"
+   },
+   "7": {
+    "cite": "PCICS Consensus Guidelines for Critical CHD management, 2022 app.org; Newborn screening for critical CHD Dec 2024",
+    "how": "search",
+    "kind": "search",
+    "query": "PCICS Consensus Guidelines for Critical CHD management, 2022 app.org; Newborn screening for critical CHD Dec 2024",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=PCICS%20Consensus%20Guidelines%20for%20Critical%20CHD%20management%2C%202022%20app.org%3B%20Newborn%20screening%20for%20critical%20CHD%20Dec%202024"
    }
   }
  },
@@ -641,6 +1349,20 @@
     "title": "",
     "url": "https://www.uptodate.com/contents/neonatal-shock-etiology-clinical-manifestations-and-evaluation"
    },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Mahle WT, et al. N Engl J Med. 2009; 360:195–203.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Mahle%20WT%2C%20et%20al.%20N%20Engl%20J%20Med.%202009%3B%20360%3A195%E2%80%93203."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Ewer AK, et al. Lancet. 2011; 378:785–794.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Ewer%20AK%2C%20et%20al.%20Lancet.%202011%3B%20378%3A785%E2%80%93794."
+   },
    "6": {
     "cite": "Hoffman JIE, Kaplan S. J Am Coll Cardiol. 2002; 39:1890–900. http://dx.doi.org/10.1053/j.semperi.2015.12.005 https://www.uptodate.com/contents/neonatal-shock-management?search=neonatal%20shock&source=search_result&selectedTitle=1~28 &usage_type=default&display_rank=1",
     "how": "printed web address",
@@ -712,6 +1434,50 @@
     "kind": "doi",
     "title": "Pharmacological Management of Cardiac Arrhythmias in the Fetal and Neonatal Periods: A Scientific Statement From the American Heart Association",
     "url": "https://doi.org/10.1161/cir.0000000000001206"
+   }
+  }
+ },
+ "4.1": {
+  "4.1-32": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "John P Cloherty, Eric C. Eichenwald, Anne R. Hansen, Ann R. Stark. Manual of Neonatal Care. 7th edition. Lippincott, Williams & Wilkins.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=John%20P%20Cloherty%2C%20Eric%20C.%20Eichenwald%2C%20Anne%20R.%20Hansen%2C%20Ann%20R.%20Stark.%20Manual%20of%20Neonatal%20Care.%207th%20edition.%20Lippincott%2C%20Williams%20%26%20Wilkins."
+   },
+   "2": {
+    "cite": "Tricia LG, M. Douglas c, Fabien GE, Karin EZ. Neonatology: management, procedures, on- call problems, diseases and drugs. 4th edition",
+    "how": "search",
+    "kind": "search",
+    "query": "Tricia LG, M. Douglas c, Fabien GE, Karin EZ. Neonatology: management, procedures, on- call problems, diseases and drugs. 4th edition",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Tricia%20LG%2C%20M.%20Douglas%20c%2C%20Fabien%20GE%2C%20Karin%20EZ.%20Neonatology%3A%20management%2C%20procedures%2C%20on-%20call%20problems%2C%20diseases%20and%20drugs.%204th%20edition"
+   },
+   "4": {
+    "cite": "Suhair A. Othman. A practical Guide to Neonatal Care. 3rd edition. Neonatal Guidelines 2025 – 28.",
+    "how": "search",
+    "kind": "search",
+    "query": "Suhair A. Othman. A practical Guide to Neonatal Care. 3rd edition. Neonatal Guidelines 2025 – 28.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Suhair%20A.%20Othman.%20A%20practical%20Guide%20to%20Neonatal%20Care.%203rd%20edition.%20Neonatal%20Guidelines%202025%20%E2%80%93%2028."
+   }
+  },
+  "4.1-34": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Suhair A. Othman. A Practical Guide to Neonatal Care. 3rd edition. Pp 72-74.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Suhair%20A.%20Othman.%20A%20Practical%20Guide%20to%20Neonatal%20Care.%203rd%20edition.%20Pp%2072-74."
+   },
+   "2": {
+    "cite": "John P Cloherty, Eric C. Eichenwald, Anne R. Hansen, Ann R. Stark. Manual of Neonatal Care. 7th edition. Lippincott, Williams & Wilkins. 3-Tricia LG, M. Douglas c, Fabien GE, Karin EZ. Neonatology: management, procedures, on- call problems, diseases and drugs. 4th edition",
+    "how": "search",
+    "kind": "search",
+    "query": "John P Cloherty, Eric C. Eichenwald, Anne R. Hansen, Ann R. Stark. Manual of Neonatal Care. 7th edition. Lippincott, Williams & Wilkins. 3-Tricia LG, M. Douglas c, Fabien GE, Karin EZ. Neonatology: management, procedures, on- call problems, diseases and drugs.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=John%20P%20Cloherty%2C%20Eric%20C.%20Eichenwald%2C%20Anne%20R.%20Hansen%2C%20Ann%20R.%20Stark.%20Manual%20of%20Neonatal%20Care.%207th%20edition.%20Lippincott%2C%20Williams%20%26%20Wilkins.%203-Tricia%20LG%2C%20M.%20Douglas%20c%2C%20Fabien%20GE%2C%20Karin%20EZ.%20Neonatology%3A%20management%2C%20procedures%2C%20on-%20call%20problems%2C%20diseases%20and%20drugs."
    }
   }
  },
@@ -821,6 +1587,20 @@
     "title": "Human Milk Feeding in Inherited Metabolic Disorders: A Systematic Review of Growth, Metabolic Control, and Neurodevelopment Outcomes",
     "url": "https://doi.org/10.1002/jimd.70001"
    },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Jung S, Raman I, Hughes, Joshi R., A Post-Extubation Early Feeding Protocol (PEEF) in a Tertiary Paediatric Intensive Care Unit: A Quality Improvement Initiative. Journal of Paediatrics and Child Health. 2026;62(2): 194=201.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Jung%20S%2C%20Raman%20I%2C%20Hughes%2C%20Joshi%20R.%2C%20A%20Post-Extubation%20Early%20Feeding%20Protocol%20%28PEEF%29%20in%20a%20Tertiary%20Paediatric%20Intensive%20Care%20Unit%3A%20A%20Quality%20Improvement%20Initiative.%20Journal%20of%20Paediatrics%20and%20Child%20Health.%202026%3B62%282%29%3A%20194%3D201."
+   },
+   "6": {
+    "how": "search",
+    "kind": "search",
+    "query": "Lau C, Smith EO, Schanler RJ. Coordination of suck-swallow and swallow respiration in preterm infants. Acta Paediatrica. 2003;92(6):721–727.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Lau%20C%2C%20Smith%20EO%2C%20Schanler%20RJ.%20Coordination%20of%20suck-swallow%20and%20swallow%20respiration%20in%20preterm%20infants.%20Acta%20Paediatrica.%202003%3B92%286%29%3A721%E2%80%93727."
+   },
    "7": {
     "how": "printed DOI",
     "kind": "doi",
@@ -838,6 +1618,15 @@
     "kind": "doi",
     "title": "To Feed or Not to Feed: A Critical Overview of Enteral Feeding Management and Gastrointestinal Complications in Preterm Neonates with a Patent Ductus Arteriosus",
     "url": "https://doi.org/10.3390/nu12010083"
+   }
+  },
+  "4.4-112": {
+   "": {
+    "how": "search",
+    "kind": "search",
+    "query": "•",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=%E2%80%A2"
    }
   },
   "4.4-113": {
@@ -893,6 +1682,20 @@
  },
  "4.5": {
   "4.5-85": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Saudi Neonatology Society Guidelines of Enteral Feeding for Preterm Infants in Saudi Arabia.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Saudi%20Neonatology%20Society%20Guidelines%20of%20Enteral%20Feeding%20for%20Preterm%20Infants%20in%20Saudi%20Arabia."
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Suhair A. Othman. A Practical Guide to Neonatal Care. 3rd edition.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Suhair%20A.%20Othman.%20A%20Practical%20Guide%20to%20Neonatal%20Care.%203rd%20edition."
+   },
    "10": {
     "how": "printed DOI",
     "kind": "doi",
@@ -916,6 +1719,13 @@
     "kind": "doi",
     "title": "An Evidence-Based Guideline for Introducing Oral Feeding to Healthy Preterm Infants",
     "url": "https://doi.org/10.1891/0730-0832.22.5.45"
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Lau C, Smith EO, Schanler RJ. Coordination of suck-swallow and swallow respiration in preterm infants. Acta Paediatrica. 2003;92(6):721-7.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Lau%20C%2C%20Smith%20EO%2C%20Schanler%20RJ.%20Coordination%20of%20suck-swallow%20and%20swallow%20respiration%20in%20preterm%20infants.%20Acta%20Paediatrica.%202003%3B92%286%29%3A721-7."
    },
    "5": {
     "how": "printed DOI",
@@ -951,6 +1761,13 @@
  },
  "4.8": {
   "4.8-20": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Koletzko B, Poindexter B, Uauy R. Nutritional Care of Preterm Infants: Scientific Basis and Practical Guidelines. World Review of Nutrition and Dietetics. Series Editor B. Koletzko. Vol.110. Basel, Karger; 2014.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Koletzko%20B%2C%20Poindexter%20B%2C%20Uauy%20R.%20Nutritional%20Care%20of%20Preterm%20Infants%3A%20Scientific%20Basis%20and%20Practical%20Guidelines.%20World%20Review%20of%20Nutrition%20and%20Dietetics.%20Series%20Editor%20B.%20Koletzko.%20Vol.110.%20Basel%2C%20Karger%3B%202014."
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
@@ -962,6 +1779,13 @@
     "kind": "doi",
     "title": "Nutritional Strategies for the Very Low Birthweight Infant",
     "url": "https://doi.org/10.1017/cbo9780511605444"
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Anderson DM, Poindexter BB, Martin CR. Chapter 21: Nutrition. In: Eichenwald E, Hansen AR, Martin CR, Stark AR, editors. Cloherty and Stark’s Manual of Neonatal Care. Eight ed. Philadelphia, PA; Wolters Kluwer; 2017. p. 248-83.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Anderson%20DM%2C%20Poindexter%20BB%2C%20Martin%20CR.%20Chapter%2021%3A%20Nutrition.%20In%3A%20Eichenwald%20E%2C%20Hansen%20AR%2C%20Martin%20CR%2C%20Stark%20AR%2C%20editors.%20Cloherty%20and%20Stark%E2%80%99s%20Manual%20of%20Neonatal%20Care.%20Eight%20ed.%20Philadelphia%2C%20PA%3B%20Wolters%20Kluwer%3B%202017.%20p.%20248-83."
    }
   }
  },
@@ -984,11 +1808,25 @@
     "kind": "doi",
     "title": "Developing a neonatal acute kidney injury research definition: a report from the NIDDK neonatal AKI workshop",
     "url": "https://doi.org/10.1038/pr.2017.136"
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Selewski DT, Charlton JR, Jetton JG, Guillet R, Mhanna MJ, Askenazi DJ, Kent AL.Pediatrics. 2015",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Selewski%20DT%2C%20Charlton%20JR%2C%20Jetton%20JG%2C%20Guillet%20R%2C%20Mhanna%20MJ%2C%20Askenazi%20DJ%2C%20Kent%20AL.Pediatrics.%202015"
    }
   }
  },
  "5.1": {
   "5.1-25": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Suhair A. Othman. A Practical Guide to Neonatal Care, 3rd edition, page 38.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Suhair%20A.%20Othman.%20A%20Practical%20Guide%20to%20Neonatal%20Care%2C%203rd%20edition%2C%20page%2038."
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
@@ -1000,11 +1838,66 @@
     "kind": "doi",
     "title": "Early postoperative outcomes of surgery for intestinal perforation in NEC based on intestinal location of disease",
     "url": "https://doi.org/10.1097/md.0000000000012234"
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Jacob G. Ginglen; Nikolai Butki. Necrotizing Enterocolitis. August 8, 2023. NCBI.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Jacob%20G.%20Ginglen%3B%20Nikolai%20Butki.%20Necrotizing%20Enterocolitis.%20August%208%2C%202023.%20NCBI."
+   }
+  }
+ },
+ "5.2": {
+  "5.2-27": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Vandenplas, Y., et al. (2023). Gastroesophageal reflux in infants and children: A global consensus. Journal of Pediatric Gastroenterology and Nutrition, 76(1), 1-30.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Vandenplas%2C%20Y.%2C%20et%20al.%20%282023%29.%20Gastroesophageal%20reflux%20in%20infants%20and%20children%3A%20A%20global%20consensus.%20Journal%20of%20Pediatric%20Gastroenterology%20and%20Nutrition%2C%2076%281%29%2C%201-30.",
+    "wrongDoi": "10.1097/MPG.0000000000003435"
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Hatzis, C., et al. (2024). Updates in the pharmacological management of gastroesophageal reflux disease in children. Pediatric Drugs, 26(2), 123-132.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Hatzis%2C%20C.%2C%20et%20al.%20%282024%29.%20Updates%20in%20the%20pharmacological%20management%20of%20gastroesophageal%20reflux%20disease%20in%20children.%20Pediatric%20Drugs%2C%2026%282%29%2C%20123-132."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "DeMeester, S. R., et al. (2023). Surgical options for pediatric gastroesophageal reflux disease: A review of the literature. Surgical Endoscopy, 37(6), 3001-3010.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=DeMeester%2C%20S.%20R.%2C%20et%20al.%20%282023%29.%20Surgical%20options%20for%20pediatric%20gastroesophageal%20reflux%20disease%3A%20A%20review%20of%20the%20literature.%20Surgical%20Endoscopy%2C%2037%286%29%2C%203001-3010."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Wong, T., et al. (2022). Clinical practice guidelines for the management of gastroesophageal reflux in infants and children. Archives of Disease in Childhood, 107(8), 757-762.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Wong%2C%20T.%2C%20et%20al.%20%282022%29.%20Clinical%20practice%20guidelines%20for%20the%20management%20of%20gastroesophageal%20reflux%20in%20infants%20and%20children.%20Archives%20of%20Disease%20in%20Childhood%2C%20107%288%29%2C%20757-762."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Patel, A., et al. (2023). The relationship between gastroesophageal reflux and respiratory complications in infants. Journal of Pediatric Gastroenterology and Nutrition, 76(3), 274-280.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Patel%2C%20A.%2C%20et%20al.%20%282023%29.%20The%20relationship%20between%20gastroesophageal%20reflux%20and%20respiratory%20complications%20in%20infants.%20Journal%20of%20Pediatric%20Gastroenterology%20and%20Nutrition%2C%2076%283%29%2C%20274-280.",
+    "wrongDoi": "10.1097/MPG.0000000000003450"
    }
   }
  },
  "5.3": {
   "5.3-43": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "British Association of Perinatal Medicine. Identification and Management of Neonatal Hypoglycaemia in the Full Term Infant (Birth–72 Hours). London: BAPM; 2024.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=British%20Association%20of%20Perinatal%20Medicine.%20Identification%20and%20Management%20of%20Neonatal%20Hypoglycaemia%20in%20the%20Full%20Term%20Infant%20%28Birth%E2%80%9372%20Hours%29.%20London%3A%20BAPM%3B%202024."
+   },
    "1": {
     "how": "printed web address",
     "kind": "web",
@@ -1079,6 +1972,14 @@
  },
  "5.4": {
   "5.4-42": {
+   "1": {
+    "cite": "NHS Greater Glasgow and Clyde. Hyperglycemia in the Neonate (1208). Right Decisions Neonatology Guidelines; 2025. Available from: Hyperglycemia in the Neonate",
+    "how": "search",
+    "kind": "search",
+    "query": "NHS Greater Glasgow and Clyde. Hyperglycemia in the Neonate (1208). Right Decisions Neonatology Guidelines; 2025. Available from: Hyperglycemia in the Neonate",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=NHS%20Greater%20Glasgow%20and%20Clyde.%20Hyperglycemia%20in%20the%20Neonate%20%281208%29.%20Right%20Decisions%20Neonatology%20Guidelines%3B%202025.%20Available%20from%3A%20Hyperglycemia%20in%20the%20Neonate"
+   },
    "4": {
     "cite": "Ghanim RF, Omar MS, Khan A. Managing transient neonatal hyperglycemia in an extreme premature baby with subcutaneous insulin Degludec: a case report. BMJ Paediatrics Open. 2024;8(Suppl 4):A23.2. Available from: BMJ Paediatrics Case Report Thames Valley & Wessex Neonatal Network. Insulin Infusion Guideline. University Hospital Southampton NHS Foundation Trust; 2025. Available from: TVW Insulin Guideline Medusa Injectable Medicines Guide. Soluble Insulin for Neonatal Use. Royal College of Paediatrics and Child Health; 2025. Available from: Medusa Guide",
     "how": "crossref search",
@@ -1109,11 +2010,67 @@
     "title": "Jaundice in newborn babies under 28 days: NICE guideline 2016 (CG98)",
     "url": "https://doi.org/10.1136/archdischild-2016-311556"
    },
+   "10": {
+    "how": "search",
+    "kind": "search",
+    "query": "American Academy of Family Physicians. Hyperbilirubinemia in the term newborn. Am Fam Physician. 2002;65(3):599–606.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20Academy%20of%20Family%20Physicians.%20Hyperbilirubinemia%20in%20the%20term%20newborn.%20Am%20Fam%20Physician.%202002%3B65%283%29%3A599%E2%80%93606."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization. Pocket book of hospital care for children: guidelines for the management of common childhood illnesses. 2nd ed. Geneva: WHO; 2013.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization.%20Pocket%20book%20of%20hospital%20care%20for%20children%3A%20guidelines%20for%20the%20management%20of%20common%20childhood%20illnesses.%202nd%20ed.%20Geneva%3A%20WHO%3B%202013."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Sampurna MTA, Sjahrir R, Effendi SH, Nafi A, Arif M, Roeslani RD, et al. A review of existing neonatal hyperbilirubinemia guidelines and their applicability in low-resource settings. F1000Research. 2023;11:1534.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Sampurna%20MTA%2C%20Sjahrir%20R%2C%20Effendi%20SH%2C%20Nafi%20A%2C%20Arif%20M%2C%20Roeslani%20RD%2C%20et%20al.%20A%20review%20of%20existing%20neonatal%20hyperbilirubinemia%20guidelines%20and%20their%20applicability%20in%20low-resource%20settings.%20F1000Research.%202023%3B11%3A1534."
+   },
    "4": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Predictive Ability of a Predischarge Hour-specific Serum Bilirubin for Subsequent Significant Hyperbilirubinemia in Healthy Term and Near-term Newborns",
     "url": "https://doi.org/10.1542/peds.103.1.6"
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Schutzman DL, Kase JS, Foman J, Farina C, Wong RJ, Stevenson DK, et al. Hour-specific bilirubin nomogram in infants with ABO incompatibility. Arch Pediatr Adolesc Med. 2010;164(11):1158–64.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Schutzman%20DL%2C%20Kase%20JS%2C%20Foman%20J%2C%20Farina%20C%2C%20Wong%20RJ%2C%20Stevenson%20DK%2C%20et%20al.%20Hour-specific%20bilirubin%20nomogram%20in%20infants%20with%20ABO%20incompatibility.%20Arch%20Pediatr%20Adolesc%20Med.%202010%3B164%2811%29%3A1158%E2%80%9364."
+   },
+   "6": {
+    "how": "search",
+    "kind": "search",
+    "query": "Bahr TM, Christensen RD, Agarwal AM, Smith K, Eggert LD, Pysher TJ, et al. A new hour-specific serum bilirubin nomogram for healthy term and near-term newborns. J Pediatr. 2021;232:58–63.e3.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Bahr%20TM%2C%20Christensen%20RD%2C%20Agarwal%20AM%2C%20Smith%20K%2C%20Eggert%20LD%2C%20Pysher%20TJ%2C%20et%20al.%20A%20new%20hour-specific%20serum%20bilirubin%20nomogram%20for%20healthy%20term%20and%20near-term%20newborns.%20J%20Pediatr.%202021%3B232%3A58%E2%80%9363.e3."
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "American Academy of Family Physicians. Neonatal hyperbilirubinemia: evaluation and treatment. Am Fam Physician. 2023;107(6):607–16.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20Academy%20of%20Family%20Physicians.%20Neonatal%20hyperbilirubinemia%3A%20evaluation%20and%20treatment.%20Am%20Fam%20Physician.%202023%3B107%286%29%3A607%E2%80%9316."
+   },
+   "8": {
+    "how": "search",
+    "kind": "search",
+    "query": "NHS England. Jaundice in the newborn: screening and assessment. London: NHS England; 2019.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=NHS%20England.%20Jaundice%20in%20the%20newborn%3A%20screening%20and%20assessment.%20London%3A%20NHS%20England%3B%202019."
+   },
+   "9": {
+    "how": "search",
+    "kind": "search",
+    "query": "Kliegman RM, St. Geme JW, Blum NJ, Shah SS, Tasker RC, Wilson KM, editors. Nelson textbook of pediatrics. 21st ed. Philadelphia: Elsevier; 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Kliegman%20RM%2C%20St.%20Geme%20JW%2C%20Blum%20NJ%2C%20Shah%20SS%2C%20Tasker%20RC%2C%20Wilson%20KM%2C%20editors.%20Nelson%20textbook%20of%20pediatrics.%2021st%20ed.%20Philadelphia%3A%20Elsevier%3B%202020."
    }
   }
  },
@@ -1131,6 +2088,13 @@
     "title": "Phototherapy for Neonatal Jaundice",
     "url": "https://doi.org/10.1056/NEJMct0708376"
    },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Cloherty JP, Eichenwald EC, Hansen AR, Stark AR. Manual of Neonatal Care. 8th ed. Philadelphia: Wolters Kluwer; 2017.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Cloherty%20JP%2C%20Eichenwald%20EC%2C%20Hansen%20AR%2C%20Stark%20AR.%20Manual%20of%20Neonatal%20Care.%208th%20ed.%20Philadelphia%3A%20Wolters%20Kluwer%3B%202017."
+   },
    "3": {
     "how": "printed DOI",
     "kind": "doi",
@@ -1142,6 +2106,43 @@
     "kind": "doi",
     "title": "Therapeutic Approaches to Neonatal Jaundice: An International Survey",
     "url": "https://doi.org/10.1177/000992289603500604"
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Cloherty JP, Eichenwald EC, Hansen AR, Stark AR. Neonatal Hyperbilirubinemia. In: Manual of Neonatal Care. 8th ed. Philadelphia: Wolters Kluwer; 2017. p. 304–39.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Cloherty%20JP%2C%20Eichenwald%20EC%2C%20Hansen%20AR%2C%20Stark%20AR.%20Neonatal%20Hyperbilirubinemia.%20In%3A%20Manual%20of%20Neonatal%20Care.%208th%20ed.%20Philadelphia%3A%20Wolters%20Kluwer%3B%202017.%20p.%20304%E2%80%9339."
+   },
+   "6": {
+    "how": "search",
+    "kind": "search",
+    "query": "Rennie JM, Roberton NRC. Textbook of Neonatology. 5th ed. London: Churchill Livingstone Elsevier; 2012.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Rennie%20JM%2C%20Roberton%20NRC.%20Textbook%20of%20Neonatology.%205th%20ed.%20London%3A%20Churchill%20Livingstone%20Elsevier%3B%202012."
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "Shankaran S, Laptook AR. Exchange transfusion in neonatal hyperbilirubinemia: Indications and outcomes. Semin Perinatol. 2020;44(7):151223.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Shankaran%20S%2C%20Laptook%20AR.%20Exchange%20transfusion%20in%20neonatal%20hyperbilirubinemia%3A%20Indications%20and%20outcomes.%20Semin%20Perinatol.%202020%3B44%287%29%3A151223.",
+    "wrongDoi": "10.1016/j.semperi.2020.151223"
+   },
+   "8": {
+    "how": "search",
+    "kind": "search",
+    "query": "Kleinman RE, Greer FR, editors. Nelson Textbook of Pediatrics. 21st ed. Philadelphia: Elsevier; 2020. Chapter 103: Jaundice and Hyperbilirubinemia in the Newborn.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Kleinman%20RE%2C%20Greer%20FR%2C%20editors.%20Nelson%20Textbook%20of%20Pediatrics.%2021st%20ed.%20Philadelphia%3A%20Elsevier%3B%202020.%20Chapter%20103%3A%20Jaundice%20and%20Hyperbilirubinemia%20in%20the%20Newborn."
+   },
+   "9": {
+    "how": "search",
+    "kind": "search",
+    "query": "British Committee for Standards in Haematology (BCSH). Guidelines for neonatal blood transfusion. Br J Haematol. 2016;175(5):784–828.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=British%20Committee%20for%20Standards%20in%20Haematology%20%28BCSH%29.%20Guidelines%20for%20neonatal%20blood%20transfusion.%20Br%20J%20Haematol.%202016%3B175%285%29%3A784%E2%80%93828.",
+    "wrongDoi": "10.1111/bjh.14240"
    }
   }
  },
@@ -1158,6 +2159,13 @@
  },
  "5.9": {
   "5.9-37": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Suchy FJ, Sokol RJ, Balistreri WF. Liver Disease in Children. 5th ed. Cambridge: Cambridge University Press; 2021.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Suchy%20FJ%2C%20Sokol%20RJ%2C%20Balistreri%20WF.%20Liver%20Disease%20in%20Children.%205th%20ed.%20Cambridge%3A%20Cambridge%20University%20Press%3B%202021."
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
@@ -1181,6 +2189,13 @@
     "kind": "doi",
     "title": "Neonatal Cholestasis",
     "url": "https://doi.org/10.1542/neo.14-2-e63"
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Nelson Textbook of Pediatrics. 21st ed. Philadelphia: Elsevier; 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Nelson%20Textbook%20of%20Pediatrics.%2021st%20ed.%20Philadelphia%3A%20Elsevier%3B%202020."
    }
   }
  },
@@ -1203,6 +2218,27 @@
  },
  "6.11": {
   "6.11-33": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Vitamin K and the Newborn Infant\\\\ — American Academy of Pediatrics (Pediatrics). (AAP statement on vitamin K prophylaxis and dosing). ([AAP Publications][4])",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Vitamin%20K%20and%20the%20Newborn%20Infant%5C%5C%20%E2%80%94%20American%20Academy%20of%20Pediatrics%20%28Pediatrics%29.%20%28AAP%20statement%20on%20vitamin%20K%20prophylaxis%20and%20dosing%29.%20%28%5BAAP%20Publications%5D%5B4%5D%29"
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Oral and IM Vitamin K prophylaxis — review\\\\ (Jullien S. review on vitamin K prophylaxis). ([PubMed Central][1])",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Oral%20and%20IM%20Vitamin%20K%20prophylaxis%20%E2%80%94%20review%5C%5C%20%28Jullien%20S.%20review%20on%20vitamin%20K%20prophylaxis%29.%20%28%5BPubMed%20Central%5D%5B1%5D%29"
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Diagnostic Scores and Treatment Options for Acute DIC in Neonates / DIC reviews\\\\ — Kunwar et al., review (discusses replacement therapy as mainstay) and Go et al. (neonatal DIC treatment factors). ([PubMed Central][3])",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Diagnostic%20Scores%20and%20Treatment%20Options%20for%20Acute%20DIC%20in%20Neonates%20/%20DIC%20reviews%5C%5C%20%E2%80%94%20Kunwar%20et%20al.%2C%20review%20%28discusses%20replacement%20therapy%20as%20mainstay%29%20and%20Go%20et%20al.%20%28neonatal%20DIC%20treatment%20factors%29.%20%28%5BPubMed%20Central%5D%5B3%5D%29"
+   },
    "9": {
     "cite": "Subgaleal hemorrhage — reviews & management guidance\\\\ (NeoReviews / Pediatrics review and regional neonatal transport guideline summaries). ([AAP Publications Routine Neuroimaging of the Preterm Brain / cranial ultrasound screening guidance\\\\ — AAP policy / review on cranial ultrasound timing and IVH screening. ([AAP Publications][2]) https://pmc.ncbi.nlm.nih.gov/articles/PMC8424792/?utm_source=chatgpt.com \"Vitamin K prophylaxis in newborns - PMC\" https://publications.aap.org/pediatrics/article/146/5/e2020029082/75330/Routine- Neuroimaging-of-the-Preterm-Brain?utm_source=chatgpt.com \"Routine Neuroimaging of the Preterm Brain | Pediatrics\" https://pmc.ncbi.nlm.nih.gov/articles/PMC8415803/?utm_source=chatgpt.com \"Diagnostic Scores and Treatment Options for Acute ...\" https://publications.aap.org/pediatrics/article/149/3/e2021056036/184866/Vitamin-K-and-the-Newborn-Infant?utm_source=chatgpt.com \"Vitamin K and the Newborn Infant | Pediatrics\" https://publications.aap.org/neoreviews/article/19/8/e490/91960/Fluctuant-Mass-on-an-Infant-s-Scalp?utm_source=chatgpt.com \"Fluctuant Mass on an Infant's Scalp | NeoReviews",
     "how": "printed PMC number",
@@ -1316,6 +2352,15 @@
     "title": "Guidelines on the diagnosis and management of thrombotic thrombocytopenic purpura and other thrombotic microangiopathies",
     "url": "https://doi.org/10.1111/j.1365-2141.2012.09167.x"
    }
+  },
+  "6.7-28": {
+   "": {
+    "how": "search",
+    "kind": "search",
+    "query": "Figure 1 (Diagnostic Evaluation of Neonatal Thrombocytopenia)",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Figure%201%20%28Diagnostic%20Evaluation%20of%20Neonatal%20Thrombocytopenia%29"
+   }
   }
  },
  "6.8": {
@@ -1358,6 +2403,13 @@
  },
  "7.1": {
   "7.1-51": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Volpe JJ. Neurology of the newborn. 5th ed. Philadelphia: Saunders Elsevier; 2008.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Volpe%20JJ.%20Neurology%20of%20the%20newborn.%205th%20ed.%20Philadelphia%3A%20Saunders%20Elsevier%3B%202008."
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
@@ -1397,12 +2449,66 @@
     "title": "Neonatal Seizures",
     "url": "https://doi.org/10.1016/b978-0-323-42876-7.00012-0"
    },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Sansevere AJ, Bergin AM. Chapter 56: Neonatal Seizures. In: Eichenwald E, Hansen AR, Martin CR, Stark AR, editors. Cloherty and Stark’s Manual of Neonatal Care. Eight ed. Philadelphia, PA; Wolters Kluwer; 2017. p. 812- 28.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Sansevere%20AJ%2C%20Bergin%20AM.%20Chapter%2056%3A%20Neonatal%20Seizures.%20In%3A%20Eichenwald%20E%2C%20Hansen%20AR%2C%20Martin%20CR%2C%20Stark%20AR%2C%20editors.%20Cloherty%20and%20Stark%E2%80%99s%20Manual%20of%20Neonatal%20Care.%20Eight%20ed.%20Philadelphia%2C%20PA%3B%20Wolters%20Kluwer%3B%202017.%20p.%20812-%2028."
+   },
+   "5": {
+    "cite": "Scher MS. Chapter 62: Seizures in Neonates. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff and Martin’s Neonatal-Perinatal Medicine: Diseases of the Fetus and Infant. 10th ed. Philadelphia, PA; Elsevier Saunders; 2015. p. 927-48.",
+    "how": "search",
+    "kind": "search",
+    "query": "Scher MS. Chapter 62: Seizures in Neonates. In: Martin RJ, Fanaroff AA, Walsh MC, editors. Fanaroff and Martin’s Neonatal-Perinatal Medicine: Diseases of the Fetus and Infant. 10th ed. Philadelphia, PA; Elsevier Saunders; 2015. p. 927-48.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Scher%20MS.%20Chapter%2062%3A%20Seizures%20in%20Neonates.%20In%3A%20Martin%20RJ%2C%20Fanaroff%20AA%2C%20Walsh%20MC%2C%20editors.%20Fanaroff%20and%20Martin%E2%80%99s%20Neonatal-Perinatal%20Medicine%3A%20Diseases%20of%20the%20Fetus%20and%20Infant.%2010th%20ed.%20Philadelphia%2C%20PA%3B%20Elsevier%20Saunders%3B%202015.%20p.%20927-48."
+   },
+   "6": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization. Guidelines on Neonatal Seizures. World Health Organization. Geneva, Switzerland; 2011. p. 21–36.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization.%20Guidelines%20on%20Neonatal%20Seizures.%20World%20Health%20Organization.%20Geneva%2C%20Switzerland%3B%202011.%20p.%2021%E2%80%9336."
+   },
    "8": {
     "cite": "Pressler RM. Neonatal seizures. Available at: https://www.epilepsysociety.org.uk/sites/default/files/attachments/Chapter06Pressler2015.pdf.",
     "how": "printed web address",
     "kind": "web",
     "title": "",
     "url": "https://www.epilepsysociety.org.uk/sites/default/files/attachments/Chapter06Pressler2015.pdf"
+   }
+  }
+ },
+ "7.2": {
+  "7.2-29": {
+   "1": {
+    "cite": "EUR J Pediatric neurology. vol 38, May 2022, pages A6-A11 enichel GM. Neonatal Neurology 3rd edition. Churchill Livingston Inc. 1990",
+    "how": "search",
+    "kind": "search",
+    "query": "EUR J Pediatric neurology. vol 38, May 2022, pages A6-A11 enichel GM. Neonatal Neurology 3rd edition. Churchill Livingston Inc. 1990",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=EUR%20J%20Pediatric%20neurology.%20vol%2038%2C%20May%202022%2C%20pages%20A6-A11%20enichel%20GM.%20Neonatal%20Neurology%203rd%20edition.%20Churchill%20Livingston%20Inc.%201990"
+   },
+   "4": {
+    "cite": "Swaiman's Pediatric Neurology Principles and Practice 7th Edition - April 23, 20",
+    "how": "search",
+    "kind": "search",
+    "query": "Swaiman's Pediatric Neurology Principles and Practice 7th Edition - April 23, 20",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Swaiman%27s%20Pediatric%20Neurology%20Principles%20and%20Practice%207th%20Edition%20-%20April%2023%2C%2020"
+   }
+  }
+ },
+ "7.3": {
+  "7.3-52": {
+   "6": {
+    "cite": "-Neonatal Encephalopathy and Neurologic Outcome 2-Edition ACOG/AAP -Neoreviews -Clinics in Perinatology -Journal of Perinatology -Seminars in Perinatology -Up Todate -Volpe’s Neurology of The Newborn Seventh Edition",
+    "how": "search",
+    "kind": "search",
+    "query": "-Neonatal Encephalopathy and Neurologic Outcome 2-Edition ACOG/AAP -Neoreviews -Clinics in Perinatology -Journal of Perinatology -Seminars in Perinatology -Up Todate -Volpe’s Neurology of The Newborn Seventh Edition",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=-Neonatal%20Encephalopathy%20and%20Neurologic%20Outcome%202-Edition%20ACOG/AAP%20-Neoreviews%20-Clinics%20in%20Perinatology%20-Journal%20of%20Perinatology%20-Seminars%20in%20Perinatology%20-Up%20Todate%20-Volpe%E2%80%99s%20Neurology%20of%20The%20Newborn%20Seventh%20Edition"
    }
   }
  },
@@ -1430,6 +2536,69 @@
     "kind": "doi",
     "title": "Consensus statement on management of intersex disorders",
     "url": "https://doi.org/10.1016/j.jpurol.2006.03.004"
+   },
+   "1": {
+    "how": "search",
+    "kind": "search",
+    "query": "Speiser PW, Arlt W, Auchus RJ, et al. CAH: Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2018.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Speiser%20PW%2C%20Arlt%20W%2C%20Auchus%20RJ%2C%20et%20al.%20CAH%3A%20Endocrine%20Society%20Clinical%20Practice%20Guideline.%20J%20Clin%20Endocrinol%20Metab.%202018."
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Kliegman RM, St. Geme JW, et al. Nelson Textbook of Pediatrics, 21st Ed. 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Kliegman%20RM%2C%20St.%20Geme%20JW%2C%20et%20al.%20Nelson%20Textbook%20of%20Pediatrics%2C%2021st%20Ed.%202020."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Brook CGD, Clayton PE, Brown RS. Clinical Pediatric Endocrinology, 7th Ed. 2019.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Brook%20CGD%2C%20Clayton%20PE%2C%20Brown%20RS.%20Clinical%20Pediatric%20Endocrinology%2C%207th%20Ed.%202019."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Dawson KJ, et al. Global Disorders of Sex Development Update. Lancet Diabetes Endocrinol. 2021.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Dawson%20KJ%2C%20et%20al.%20Global%20Disorders%20of%20Sex%20Development%20Update.%20Lancet%20Diabetes%20Endocrinol.%202021."
+   },
+   "5": {
+    "how": "search",
+    "kind": "search",
+    "query": "Achermann JC, Domenice S, et al. Disorders of Sex Development: Current Concepts. Nat Rev Endocrinol. 2020.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Achermann%20JC%2C%20Domenice%20S%2C%20et%20al.%20Disorders%20of%20Sex%20Development%3A%20Current%20Concepts.%20Nat%20Rev%20Endocrinol.%202020."
+   },
+   "6": {
+    "how": "search",
+    "kind": "search",
+    "query": "Wherrett DK. Approach to the Newborn with Ambiguous Genitalia. UpToDate, 2024.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Wherrett%20DK.%20Approach%20to%20the%20Newborn%20with%20Ambiguous%20Genitalia.%20UpToDate%2C%202024."
+   },
+   "7": {
+    "how": "search",
+    "kind": "search",
+    "query": "Ahmed SF, Krone N, et al. Society for Endocrinology UK Guidance on Initial Evaluation of DSD. Clin Endocrinol. 2021.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Ahmed%20SF%2C%20Krone%20N%2C%20et%20al.%20Society%20for%20Endocrinology%20UK%20Guidance%20on%20Initial%20Evaluation%20of%20DSD.%20Clin%20Endocrinol.%202021."
+   },
+   "8": {
+    "how": "search",
+    "kind": "search",
+    "query": "Cools M, Looijenga L, et al. DSD & Germ Cell Tumour Risk Update. Nat Rev Urol. 2018.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Cools%20M%2C%20Looijenga%20L%2C%20et%20al.%20DSD%20%26%20Germ%20Cell%20Tumour%20Risk%20Update.%20Nat%20Rev%20Urol.%202018."
+   },
+   "9": {
+    "how": "search",
+    "kind": "search",
+    "query": "Houk CP, Lee PA. Update on DSD Terminology and Management. J Pediatr Endocrinol Metab. 2022.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Houk%20CP%2C%20Lee%20PA.%20Update%20on%20DSD%20Terminology%20and%20Management.%20J%20Pediatr%20Endocrinol%20Metab.%202022."
    }
   }
  },
@@ -1458,6 +2627,13 @@
     "kind": "doi",
     "title": "Diagnostic implications of pitfalls in causal variant identification based on 4577 molecularly characterized families",
     "url": "https://doi.org/10.1038/s41467-023-40909-3"
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Saudubray J-M, Baumgartner MR, Walter JH. Inborn Metabolic Diseases: Diagnosis and Treatment. 6th ed. Springer; 2016.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Saudubray%20J-M%2C%20Baumgartner%20MR%2C%20Walter%20JH.%20Inborn%20Metabolic%20Diseases%3A%20Diagnosis%20and%20Treatment.%206th%20ed.%20Springer%3B%202016."
    }
   }
  },
@@ -1486,6 +2662,13 @@
     "kind": "doi",
     "title": "Diagnostic implications of pitfalls in causal variant identification based on 4577 molecularly characterized families",
     "url": "https://doi.org/10.1038/s41467-023-40909-3"
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Saudubray J-M, Baumgartner MR, Walter JH. Inborn Metabolic Diseases: Diagnosis and Treatment. 6th ed. Springer; 2016.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Saudubray%20J-M%2C%20Baumgartner%20MR%2C%20Walter%20JH.%20Inborn%20Metabolic%20Diseases%3A%20Diagnosis%20and%20Treatment.%206th%20ed.%20Springer%3B%202016."
    }
   },
   "8.4-44": {
@@ -1516,32 +2699,113 @@
     "kind": "doi",
     "title": "Red Book: 2024–2027 Report of the Committee on Infectious Diseases",
     "url": "https://doi.org/10.1542/9781610027373"
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization (WHO). Guidelines for the treatment of Treponema pallidum infection. 2016.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization%20%28WHO%29.%20Guidelines%20for%20the%20treatment%20of%20Treponema%20pallidum%20infection.%202016."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Hogewoning A., et al. The global elimination of congenital syphilis: rationale and strategy for action. Bulletin of the World Health Organization, 2011.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Hogewoning%20A.%2C%20et%20al.%20The%20global%20elimination%20of%20congenital%20syphilis%3A%20rationale%20and%20strategy%20for%20action.%20Bulletin%20of%20the%20World%20Health%20Organization%2C%202011."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Dukers-Mueller S., et al. Congenital syphilis: a guide to diagnosis and management. Paediatrics & Child Health, 2008.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Dukers-Mueller%20S.%2C%20et%20al.%20Congenital%20syphilis%3A%20a%20guide%20to%20diagnosis%20and%20management.%20Paediatrics%20%26%20Child%20Health%2C%202008."
    }
   }
  },
  "9.14": {
   "9.14-36": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "World Health Organization (WHO). Guidance for national tuberculosis programmes on the management of tuberculosis in children. 2nd edition. Geneva: WHO; 2014. (Updates are available in subsequent Consolidated Guidelines).",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=World%20Health%20Organization%20%28WHO%29.%20Guidance%20for%20national%20tuberculosis%20programmes%20on%20the%20management%20of%20tuberculosis%20in%20children.%202nd%20edition.%20Geneva%3A%20WHO%3B%202014.%20%28Updates%20are%20available%20in%20subsequent%20Consolidated%20Guidelines%29."
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Congenital Tuberculosis",
     "url": "https://doi.org/10.1056/nejm199404143301505"
+   },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "American Academy of Pediatrics (AAP). Red Book: Report of the Committee on Infectious Diseases. Latest Edition. Elk Grove Village, IL: AAP. (Provides updated US-based drug dosing and management recommendations for infants).",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=American%20Academy%20of%20Pediatrics%20%28AAP%29.%20Red%20Book%3A%20Report%20of%20the%20Committee%20on%20Infectious%20Diseases.%20Latest%20Edition.%20Elk%20Grove%20Village%2C%20IL%3A%20AAP.%20%28Provides%20updated%20US-based%20drug%20dosing%20and%20management%20recommendations%20for%20infants%29."
+   },
+   "3": {
+    "how": "search",
+    "kind": "search",
+    "query": "Centers for Disease Control and Prevention (CDC). Managing Tuberculosis in Children: Guidelines. (Updated clinical guidelines, particularly for drug resistance).",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Centers%20for%20Disease%20Control%20and%20Prevention%20%28CDC%29.%20Managing%20Tuberculosis%20in%20Children%3A%20Guidelines.%20%28Updated%20clinical%20guidelines%2C%20particularly%20for%20drug%20resistance%29."
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Starke JR. Tuberculosis in the Neonate. JAMA Pediatrics. 2014;168(4):393-394. (Review of diagnostic challenges and contemporary management).",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Starke%20JR.%20Tuberculosis%20in%20the%20Neonate.%20JAMA%20Pediatrics.%202014%3B168%284%29%3A393-394.%20%28Review%20of%20diagnostic%20challenges%20and%20contemporary%20management%29."
+   }
+  }
+ },
+ "9.15": {
+  "9.15-25": {
+   "": {
+    "how": "search",
+    "kind": "search",
+    "query": "WHO dengue guidelines (2009, 2023 update) adapted for neonatal physiology.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=WHO%20dengue%20guidelines%20%282009%2C%202023%20update%29%20adapted%20for%20neonatal%20physiology."
    }
   }
  },
  "9.8": {
   "9.8-33": {
+   "0": {
+    "how": "search",
+    "kind": "search",
+    "query": "Tzialla C, Borghesi A, Serra G, Stronati M, Corsello G. Antimi crobial therapy in neonatal intensive care unit. Ital J Pediatr 2015; 41: 27.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Tzialla%20C%2C%20Borghesi%20A%2C%20Serra%20G%2C%20Stronati%20M%2C%20Corsello%20G.%20Antimi%20crobial%20therapy%20in%20neonatal%20intensive%20care%20unit.%20Ital%20J%20Pediatr%202015%3B%2041%3A%2027."
+   },
    "1": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Antibiotic Use and Misuse in the Neonatal Intensive Care Unit",
     "url": "https://doi.org/10.1016/j.clp.2011.12.003"
    },
+   "2": {
+    "how": "search",
+    "kind": "search",
+    "query": "Gupta A, Della-Latta P, Todd B, et al. Outbreak of extended spectrum beta-lactamase-producing Klebsiella pneumoniae in a neonatal intensive care unit linked to artificial nails. Infect Control Hosp Epidemiol 2004; 25(3): 210-5.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Gupta%20A%2C%20Della-Latta%20P%2C%20Todd%20B%2C%20et%20al.%20Outbreak%20of%20extended%20spectrum%20beta-lactamase-producing%20Klebsiella%20pneumoniae%20in%20a%20neonatal%20intensive%20care%20unit%20linked%20to%20artificial%20nails.%20Infect%20Control%20Hosp%20Epidemiol%202004%3B%2025%283%29%3A%20210-5."
+   },
    "3": {
     "how": "crossref search",
     "kind": "doi",
     "title": "Medication safety in neonatal care: a review of medication errors among neonates",
     "url": "https://doi.org/10.1177/2042098616642231"
+   },
+   "4": {
+    "how": "search",
+    "kind": "search",
+    "query": "Grissinger M. Medication errors affecting pediatric patients: Unique challenges for this special population. Pennsylvania Patient Safety Advisory. 2015;12(3):96-102.",
+    "title": "",
+    "url": "https://scholar.google.com/scholar?q=Grissinger%20M.%20Medication%20errors%20affecting%20pediatric%20patients%3A%20Unique%20challenges%20for%20this%20special%20population.%20Pennsylvania%20Patient%20Safety%20Advisory.%202015%3B12%283%29%3A96-102."
    },
    "5": {
     "how": "crossref search",

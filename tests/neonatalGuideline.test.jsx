@@ -688,7 +688,7 @@ describe('Links to the references', async () => {
                     n += 1;
                     expect(path === '' ? block.type : itemAt(block, path)?.text, `${bid} ${path}`).toBeTruthy();
                     expect(link.url).toMatch(/^https?:\/\/\S+$/);
-                    expect(['doi', 'pubmed', 'pmc', 'web', 'openalex']).toContain(link.kind);
+                    expect(['doi', 'pubmed', 'pmc', 'web', 'openalex', 'search']).toContain(link.kind);
                 });
             });
         });

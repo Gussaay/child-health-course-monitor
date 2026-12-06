@@ -15,6 +15,10 @@ back into citations first. Each citation is then looked up:
      citation gives one, matches.
 
 The book's text is never changed: the app shows a link beside the citation.
+A citation not found gets a search link instead (kind 'search': Google
+Scholar, with PubMed and the WHO library in the app's pop-up), so every
+reference can be followed; when its printed DOI opens a different work, the
+link says so (wrongDoi) for the guideline team.
 Writes src/components/guidelines/neonatal/referenceLinks.json:
   { section: { block id: { item: { url, kind, title, how } } } }
 where item is the list item's path ("3", or "3.1" for a nested item; "" for
@@ -297,6 +301,19 @@ def mend_urls(text):
     return re.sub(r'(https?://[^\s<>"]*?)&(?:ved|usg)=[^\s<>"]*', r'\1', text)
 
 
+WRONG_DOIS = {}  # citation text -> printed DOIs that open a different work
+
+
+def search_link(text):
+    flat = re.sub(r'\s+', ' ', mend_urls(text)).strip()
+    query = re.sub(r'^\[?\d{1,3}[.)\]]\s+', '', flat)
+    query = re.sub(r'\s*(https?://\S+|doi:?\s*\S+|PMID:?\s*\d+|PMCID:?\s*PMC\d+)', '', query, flags=re.I).strip()[:260]
+    link = {'url': 'https://scholar.google.com/scholar?q=' + urllib.parse.quote(query), 'kind': 'search', 'title': '', 'how': 'search', 'query': query}
+    if WRONG_DOIS.get(text):
+        link['wrongDoi'] = sorted(WRONG_DOIS[text])[0]
+    return link
+
+
 def resolve(text):
     flat = mend_urls(text)
     wrong = set()
@@ -307,6 +324,8 @@ def resolve(text):
         if OFFLINE or (meta and same_work(meta.get('title', ''), flat)):
             return {'url': 'https://doi.org/' + doi, 'kind': 'doi', 'title': (meta or {}).get('title', ''), 'how': 'printed DOI'}
         wrong.add(doi.lower())
+        if not OFFLINE and meta:
+            WRONG_DOIS.setdefault(text, set()).add(doi)
     m = re.search(r'\bPMCID:?\s*(PMC\d+)|\b(PMC\d{5,})', flat)
     if m:
         pmc = m.group(1) or m.group(2)
@@ -341,11 +360,10 @@ def main():
             hit = resolve(g['text'])
             block, item, _ = g['lines'][-1]
             rows.append([sid, block, item, str(len(g['lines'])), hit['how'] if hit else 'not found', hit['url'] if hit else '', (hit or {}).get('title', ''), g['text']])
-            if hit:
-                link = {k: hit[k] for k in ('url', 'kind', 'title', 'how')}
-                if len(g['lines']) > 1:  # printed over several lines: the whole citation, for the pop-up
-                    link['cite'] = re.sub(r'\s+', ' ', g['text']).strip()
-                links.setdefault(sid, {}).setdefault(block, {})[item] = link
+            link = {k: hit[k] for k in ('url', 'kind', 'title', 'how')} if hit else search_link(g['text'])
+            if len(g['lines']) > 1:  # printed over several lines: the whole citation, for the pop-up
+                link['cite'] = re.sub(r'\s+', ' ', g['text']).strip()
+            links.setdefault(sid, {}).setdefault(block, {})[item] = link
         json.dump(CACHED, open(CACHE, 'w'))
     json.dump(links, open(OUT, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
     with open(REPORT, 'w') as f:

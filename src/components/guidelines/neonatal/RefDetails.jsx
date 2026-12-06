@@ -3,14 +3,16 @@
 // authors, journal, year, abstract and a free full text where there is one,
 // fetched from OpenAlex the first time and then kept on this device, so it
 // opens again without internet. The work itself opens from the pop-up, in
-// the phone app inside the app's own browser window.
+// the phone app inside the app's own browser window. The pop-up opens on the
+// summary. A citation not found for sure has a "Find" link instead: its
+// printed words and where to search for it.
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, ExternalLink, FileText, Loader2, WifiOff } from 'lucide-react';
+import { AlertTriangle, BookOpen, ExternalLink, FileText, Loader2, Search, WifiOff } from 'lucide-react';
 import { Popup } from '../Popup';
 
-const REF_LABEL = { doi: 'Article', pubmed: 'PubMed', pmc: 'Full text', web: 'Website', openalex: 'Article' };
+const REF_LABEL = { doi: 'Article', pubmed: 'PubMed', pmc: 'Full text', web: 'Website', openalex: 'Article', search: 'Find' };
 const STORE = 'ngRefDetails';
 const KEEP = 400;
 const FIELDS = 'id,doi,title,publication_year,authorships,primary_location,abstract_inverted_index,open_access,best_oa_location,ids,type';
@@ -51,6 +53,21 @@ export function workDetails(w) {
         pdf: (w.open_access?.is_oa && oa.pdf_url) || '',
         pmid: (w.ids?.pmid || '').replace(/^.*\//, ''),
     };
+}
+
+/** Where a citation not found in the article databases can be searched. */
+export function searchLinks(link) {
+    const q = encodeURIComponent(link?.query || link?.cite || '');
+    if (!q) return [];
+    const out = [
+        { key: 'scholar', label: 'Google Scholar', url: `https://scholar.google.com/scholar?q=${q}` },
+        { key: 'pubmed', label: 'PubMed', url: `https://pubmed.ncbi.nlm.nih.gov/?term=${q}` },
+    ];
+    if (/\b(WHO|World Health Organi[sz]ation|UNICEF)\b/i.test(link.query || link.cite || '')) {
+        out.unshift({ key: 'who', label: 'WHO library (IRIS)', url: `https://iris.who.int/discover?query=${q}` });
+    }
+    out.push({ key: 'google', label: 'Google', url: `https://www.google.com/search?q=${q}` });
+    return out;
 }
 
 function readStore() {
@@ -144,16 +161,18 @@ function RefPopup({ link, text, onClose }) {
     const { d, status, source } = useDetails(link, true);
     const title = d?.title || link.title || '';
     const web = link.kind === 'web';
-    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
-    const [tab, setTab] = useState(online ? 'site' : 'about');
+    const search = link.kind === 'search';
+    // The summary (title, authors, abstract) first; the website is a tab away.
+    const [tab, setTab] = useState('about');
     const siteUrl = (!web && d?.free) || link.url;
+    if (search) return <SearchPopup link={link} text={text} onClose={onClose} />;
     return (
         <Popup title={t('guidelines.neonatal.ref_title', 'Reference')} onClose={onClose} wide testid="ng-ref-popup">
             <div className="mx-auto max-w-4xl space-y-3 text-sm text-slate-800">
                 <div className="flex flex-wrap items-center gap-2">
                     <div className="inline-flex gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1" role="tablist">
-                        <Tab on={tab === 'site'} onClick={() => setTab('site')} testid="ng-ref-tab-site">{t('guidelines.neonatal.ref_site', 'Website')}</Tab>
                         <Tab on={tab === 'about'} onClick={() => setTab('about')} testid="ng-ref-tab-about">{t('guidelines.neonatal.ref_about', 'Summary')}</Tab>
+                        <Tab on={tab === 'site'} onClick={() => setTab('site')} testid="ng-ref-tab-site">{t('guidelines.neonatal.ref_site', 'Website')}</Tab>
                     </div>
                     <span className="ms-auto"><Button href={siteUrl} icon={ExternalLink} primary testid="ng-ref-full">{t('guidelines.neonatal.ref_open_full', 'Open the full website')}</Button></span>
                 </div>
@@ -197,6 +216,35 @@ function RefPopup({ link, text, onClose }) {
     );
 }
 
+// A citation the article databases did not find for sure: the printed words,
+// and where to search for it (nothing is guessed, so no wrong article opens).
+function SearchPopup({ link, text, onClose }) {
+    const { t } = useTranslation();
+    const links = searchLinks(link);
+    return (
+        <Popup title={t('guidelines.neonatal.ref_title', 'Reference')} onClose={onClose} testid="ng-ref-popup">
+            <div className="space-y-3 text-sm text-slate-800" data-testid="ng-ref-search">
+                {text && (
+                    <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                        <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t('guidelines.neonatal.ref_printed', 'As printed in the guideline')}</div>
+                        <div className="font-serif leading-relaxed">{text}</div>
+                    </div>
+                )}
+                {link.wrongDoi && (
+                    <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-amber-900" data-testid="ng-ref-wrong-doi">
+                        <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+                        {t('guidelines.neonatal.ref_wrong_doi', 'The DOI printed here ({{doi}}) opens a different work, so it is not linked. Search for the reference below.', { doi: link.wrongDoi })}
+                    </p>
+                )}
+                <p className="text-slate-600">{t('guidelines.neonatal.ref_search_note', 'This reference is not in the article databases (often a book, report or WHO document). Search for it:')}</p>
+                <div className="flex flex-wrap gap-2">
+                    {links.map((l, i) => <Button key={l.key} href={l.url} icon={Search} primary={i === 0} testid={`ng-ref-search-${l.key}`}>{l.label}</Button>)}
+                </div>
+            </div>
+        </Popup>
+    );
+}
+
 const PILL = 'ms-1.5 inline-flex translate-y-[-1px] items-center gap-1 whitespace-nowrap rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 align-middle font-sans text-[11px] font-semibold text-sky-800 no-underline hover:border-sky-400 hover:bg-sky-100';
 
 /** A citation found online: its printed words open the pop-up, and so does the small link after them. */
@@ -217,7 +265,7 @@ export function RefCitation({ link, text = '', children }) {
                 className="cursor-pointer decoration-sky-400 decoration-dotted underline-offset-4 hover:text-sky-800 hover:underline">{children}</span>
             <a href={link.url} target="_blank" rel="noreferrer noopener" data-testid="ng-ref-link" data-pdf-hide=""
                 title={link.title ? `${link.title} (${link.url})` : link.url} onClick={show} className={PILL}>
-                <ExternalLink size={11} />{REF_LABEL[link.kind] || 'Open'}
+                {link.kind === 'search' ? <Search size={11} /> : <ExternalLink size={11} />}{REF_LABEL[link.kind] || 'Open'}
             </a>
             {open && createPortal(<RefPopup link={link} text={link.cite || text} onClose={() => setOpen(false)} />, document.body)}
         </>

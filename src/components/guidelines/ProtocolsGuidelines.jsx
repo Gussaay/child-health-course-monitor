@@ -133,7 +133,8 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     const inBook = !!(division && isGuidelineBook(division.key) && place.sec && READER_SECTIONS.includes(place.sec));
     // Only the Android app's own top bar names the page (it has no room for the path).
     let headTitle = title;
-    if (division) headTitle = place.sec ? secName(place.sec) : (book ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : divShort(division));
+    const bookName = book ? (book.id === 'ssn' ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : (book.short || book.title)) : '';
+    if (division) headTitle = place.sec ? secName(place.sec) : (book ? bookName : divShort(division));
     else if (age) headTitle = ageLabel(age);
     let goUp;
     if (division) goUp = () => go(place.sec ? { div: division.key } : (age ? { age: age.key } : {}));
@@ -144,7 +145,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     useInPageBack(goUp, IS_NATIVE && !!(division || age));
     const crumbs = [{ label: title, to: {} }];
     if (age) crumbs.push({ label: ageLabel(age), to: { age: age.key } });
-    if (division) crumbs.push({ label: book ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : divShort(division), to: { div: division.key } });
+    if (division) crumbs.push({ label: book ? bookName : divShort(division), to: { div: division.key } });
     if (division && place.sec) crumbs.push({ label: secName(place.sec), to: null });
 
     const draftWall = (

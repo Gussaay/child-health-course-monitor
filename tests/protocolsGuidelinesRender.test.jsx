@@ -49,7 +49,9 @@ describe('Protocols and Guidelines pages', () => {
         ['pg-age-childhood', 'EENC', 'EmONC', 'IPC', '<h2', '<h3'].forEach((x) => expect(nb).not.toContain(x));
         at('?age=childhood');
         const ch = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
-        ['IMNCI', 'ETAT'].forEach((d) => expect(ch).toContain(d));
+        // Childhood: the available protocol only, as a guideline card like the neonatal one.
+        ['pg-guideline-imnci', 'Integrated Management of Newborn and Childhood Illness', 'pg-cover', 'pg-guideline-open', 'pg-share'].forEach((d) => expect(ch).toContain(d));
+        ['ETAT', 'ICCM', 'pg-guideline-ssn'].forEach((d) => expect(ch).not.toContain(d));
         at('?age=adolescent');
         expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).toContain('pg-age-empty');
     });

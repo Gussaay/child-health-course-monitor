@@ -21,7 +21,7 @@ export const isAgeGroup = (key) => AGE_GROUPS.some((a) => a.key === key);
 // Midwives package are left out; their old links still open.
 export const AGE_DIVISIONS = {
     newborn: [],
-    childhood: ['IMNCI', 'ICCM', 'ETAT'],
+    childhood: [],
     adolescent: [],
 };
 export const SHARED_DIVISIONS = ['Program Management'];
@@ -41,6 +41,19 @@ export const BUILTIN_GUIDELINES = [
         editors: [],
         cover: '',
         status: 'published',
+        short: 'Sudan National Neonatal Guidelines',
+    },
+    {
+        id: 'imnci',
+        ageGroup: 'childhood',
+        div: 'IMNCI',
+        title: 'Integrated Management of Newborn and Childhood Illness (IMNCI)',
+        years: '',
+        description: 'The national IMNCI chart booklet, interactive: assess, classify and treat the sick young infant and the sick child aged 2 months up to 5 years, counsel the mother and follow up — with the recording forms that fill in the chart for the child in front of you.',
+        editors: [],
+        cover: '',
+        status: 'published',
+        short: 'IMNCI',
     },
 ];
 

@@ -5,7 +5,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { Baby, Check, Copy, Lock, MessageCircle, Share2, Users, X } from 'lucide-react';
+import { Baby, Check, Smile, Copy, Lock, MessageCircle, Share2, Users, X } from 'lucide-react';
 import { guidelineById, isDraft, withSettings } from './guidelineCatalog';
 
 const CACHE = 'pgGuidelineSettings';
@@ -39,7 +39,7 @@ export function GuidelineCover({ guideline, className = '' }) {
             <div className="absolute -bottom-8 -start-4 h-28 w-28 rounded-full bg-white/10" />
             <div className="relative flex h-full flex-col justify-between p-3">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-sky-100">Federal Ministry of Health · Sudan</span>
-                <Baby size={34} className="text-white/90" />
+                {guideline?.ageGroup === 'childhood' ? <Smile size={34} className="text-white/90" /> : <Baby size={34} className="text-white/90" />}
                 <span className="text-xs font-bold leading-snug line-clamp-4">{guideline?.title}</span>
                 {guideline?.years && <span className="text-[11px] font-semibold text-teal-100">{guideline.years}</span>}
             </div>

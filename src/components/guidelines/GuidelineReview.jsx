@@ -8,7 +8,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Lightbulb, Loader2, MessageSquarePlus, MessageSquare, X } from 'lucide-react';
 import { Spinner } from '../CommonComponents';
-import { readPlace, PLACE_KEYS } from './guidelinesModel';
+import { isGuidelineBook, readPlace, PLACE_KEYS } from './guidelinesModel';
 import { guidelineById, isDraft } from './guidelineCatalog';
 import { GuidelineCover, StatusBadge, useGuideline } from './GuidelineParts';
 import { setTrackContext, trackContext, trackGuideline, useGuidelineSession } from './guidelineTracking';
@@ -16,6 +16,8 @@ import { setTrackContext, trackContext, trackGuideline, useGuidelineSession } fr
 const NeonatalGuideline = lazy(() => import('./neonatal/NeonatalGuideline'));
 const Calculators = lazy(() => import('./neonatal/Calculators'));
 const Plotters = lazy(() => import('./neonatal/Plotters'));
+const ImnciInteractive = lazy(() => import('./ImnciInteractive'));
+const ImnciForms = lazy(() => import('./ImnciForms'));
 
 const NAME_KEY = 'pgReviewerName';
 const readName = () => { try { return JSON.parse(localStorage.getItem(NAME_KEY) || '{}') || {}; } catch { return {}; } };
@@ -78,12 +80,18 @@ function ReviewReader({ base, reviewKey, user }) {
     useEffect(() => { trackGuideline('review', { topic: '', topicTitle: '' }); }, []);
     useGuidelineSession(true, 'review link');
 
-    const tabs = [
+    // Each guideline's own sections: the neonatal book has its flowcharts,
+    // calculators and charts; a protocol (IMNCI) its chart booklet and forms.
+    const neonatal = isGuidelineBook(base.div);
+    const tabs = neonatal ? [
         ['protocol', t('guidelines.sections.guideline', 'Interactive guideline')],
         ['forms', t('guidelines.sections.forms', 'Forms')],
         ['charts', t('guidelines.sections.decision', 'Flowchart decision support system')],
         ['calc', t('guidelines.sections.calc', 'Calculators')],
         ['plots', t('guidelines.sections.plots', 'Growth & bilirubin charts')],
+    ] : [
+        ['protocol', t('guidelines.sections.protocol', 'Interactive protocol')],
+        ['forms', t('guidelines.sections.forms', 'Forms')],
     ];
     const sec = tabs.some(([k]) => k === place.sec) ? place.sec : 'protocol';
 
@@ -109,9 +117,11 @@ function ReviewReader({ base, reviewKey, user }) {
             </div>
             <Suspense fallback={<Spinner />}>
                 <div key={sec}>
-                    {['protocol', 'forms', 'charts'].includes(sec) && <NeonatalGuideline place={{ ...place, sec }} go={go} />}
-                    {sec === 'calc' && <Calculators place={{ ...place, sec }} go={go} />}
-                    {sec === 'plots' && <Plotters place={{ ...place, sec }} go={go} />}
+                    {neonatal && ['protocol', 'forms', 'charts'].includes(sec) && <NeonatalGuideline place={{ ...place, sec }} go={go} />}
+                    {neonatal && sec === 'calc' && <Calculators place={{ ...place, sec }} go={go} />}
+                    {neonatal && sec === 'plots' && <Plotters place={{ ...place, sec }} go={go} />}
+                    {!neonatal && sec === 'protocol' && <ImnciInteractive place={{ ...place, div: base.div, sec }} go={go} />}
+                    {!neonatal && sec === 'forms' && <ImnciForms place={{ ...place, div: base.div, sec }} go={go} />}
                 </div>
             </Suspense>
             <ReviewBox guideline={guideline} reviewKey={reviewKey} place={{ ...place, sec }} me={me} setMe={setMe} user={user} sent={sent} onSent={() => setSent((n) => n + 1)} />
