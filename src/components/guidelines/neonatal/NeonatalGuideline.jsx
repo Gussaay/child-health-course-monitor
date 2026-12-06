@@ -145,6 +145,18 @@ export default function NeonatalGuideline({ place, go, preloaded = null }) {
         if (sectionId && section) setPrefs((p) => ({ recent: pushFront(p.recent, sectionId, 6), read: (p.read || []).includes(sectionId) ? p.read : [...(p.read || []), sectionId] }));
     }, [sectionId, section, setPrefs]);
     useEffect(() => { setShowSearch(false); }, [sectionId]);
+    // Usage for the guideline dashboard: a topic (a section, or a form or chart opened) and the time spent on it.
+    const usedTitle = section ? `${where(section)}${shortTitle(section)}` : '';
+    const usedItem = mode !== 'protocol' && place.part ? `${mode === 'forms' ? 'form' : 'chart'}:${place.part}`.slice(0, 40) : '';
+    useEffect(() => {
+        if (preloaded) return;
+        const topic = (mode === 'protocol' ? sectionId : usedItem) || '';
+        const title = mode === 'protocol' ? usedTitle : (([...forms, ...charts].find((x) => x.id === place.part)?.title) || place.part);
+        import('../guidelineTracking').then(({ trackGuideline, timeTopicChanged }) => {
+            timeTopicChanged(topic, plain(title || ''));
+            if (topic) trackGuideline('topic', { topic, topicTitle: plain(title || '') });
+        }).catch(() => {});
+    }, [preloaded, mode, sectionId, usedTitle, usedItem]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const typing = (v) => { setQuery(v); setHighlight(''); go({ q: v }, { keep: true, replace: true }); };
     const open = useCallback((id, part = '') => { setHighlight(''); go({ div: SSN_DIVISION, sec: 'protocol', topic: id, part }); }, [go]);

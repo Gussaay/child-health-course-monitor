@@ -1,6 +1,14 @@
 // Protocols and Guidelines (the home tile that was "IMNCI Protocol").
 //
-//   first page   the child health divisions, as in the Child Health Library
+//   first page   the age groups: Newborn, Childhood, Adolescent (and the
+//                programmes for every age under them)
+//   an age group its national guidelines (cover, title, description,
+//                editors, Draft / Published, Share), then its programme
+//                divisions
+//   a guideline  its header (cover, description, editors, Share), its
+//                sections, and for its editors Settings (cover, editors,
+//                status, review links) and the Dashboard (review comments
+//                and suggestions, and what every user did)
 //   a division   two sections:
 //                  Interactive protocol / guideline   the full protocol as
 //                      printed, read-only, searchable, with decision support
@@ -18,12 +26,17 @@ import { useTranslation } from 'react-i18next';
 import {
     Activity, Baby, BookOpen, ChevronRight, ClipboardList, FileText, HeartPulse, Home, Library, Settings2,
     Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart, Calculator, TrendingUp,
+    BarChart3, Lock, Smile, UserRound, SlidersHorizontal,
 } from 'lucide-react';
 import { IS_NATIVE, MenuGrid, MenuTile, PageHeader, Spinner, useInPageBack } from '../CommonComponents';
 import { useFormTitle } from '../../utils/pageChrome';
 import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library/libraryModel';
 import { listLibraryItems } from '../library/libraryData';
-import { readPlace, PLACE_KEYS, hasInteractive, isGuidelineBook } from './guidelinesModel';
+import { readPlace, placePath, PLACE_KEYS, hasInteractive, isGuidelineBook } from './guidelinesModel';
+import { AGE_DIVISIONS, AGE_GROUPS, BUILTIN_GUIDELINES, ageOfDivision, canOpen, guidelineOfDivision, guidelinesOfAge, isDraft } from './guidelineCatalog';
+import { GuidelineCard, GuidelineHeader, useGuideline } from './GuidelineParts';
+import { setTrackContext, useGuidelineSession } from './guidelineTracking';
+import { publicBaseUrl } from '../../utils/publicLink';
 
 const ImnciInteractive = lazy(() => import('./ImnciInteractive'));
 const PdfVersion = lazy(() => import('./PdfVersion'));
@@ -34,6 +47,16 @@ const ManageDivision = lazy(() => import('./ManageDivision'));
 const QuickLinks = lazy(() => import('./neonatal/QuickLinks'));
 const Calculators = lazy(() => import('./neonatal/Calculators'));
 const Plotters = lazy(() => import('./neonatal/Plotters'));
+const GuidelineSettings = lazy(() => import('./GuidelineSettings'));
+const GuidelineDashboard = lazy(() => import('./GuidelineDashboard'));
+
+const AGE_ICONS = { newborn: Baby, childhood: Smile, adolescent: UserRound };
+const AGE_TONES = { newborn: 'bg-rose-100 text-rose-700', childhood: 'bg-sky-100 text-sky-700', adolescent: 'bg-violet-100 text-violet-700' };
+// Divisions in no age group (and not a guideline book): listed under the age groups.
+const OTHER_DIVISIONS = LIBRARY_SERVICES.filter((d) => !Object.values(AGE_DIVISIONS).flat().includes(d.key) && !BUILTIN_GUIDELINES.some((g) => g.div === d.key));
+// The reading parts of a guideline (the time spent in them is counted).
+const READER_SECTIONS = ['protocol', 'forms', 'charts', 'calc', 'plots'];
+const linkOf = (place) => `${publicBaseUrl()}${placePath(place)}`;
 
 // The same icons as the Child Health Library's divisions.
 const DIVISION_ICONS = {
@@ -51,7 +74,7 @@ function usePlace() {
     // `replace`: change the address without a new history step (typing a search).
     const go = useCallback((next, { replace = false, keep = false } = {}) => {
         setPlace((cur) => {
-            const merged = keep ? { ...cur, ...next } : { div: '', sec: '', part: '', topic: '', form: '', q: '', ...next };
+            const merged = keep ? { ...cur, ...next } : { age: '', div: '', sec: '', part: '', topic: '', form: '', q: '', ...next };
             const url = new URL(window.location.href);
             PLACE_KEYS.forEach((k) => url.searchParams.delete(k));
             PLACE_KEYS.forEach((k) => { if (merged[k]) url.searchParams.set(k, merged[k]); });
@@ -65,18 +88,32 @@ function usePlace() {
     return [place, go];
 }
 
-export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }) {
+export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], viewer = null }) {
     const { t } = useTranslation();
     const [place, go] = usePlace();
     const title = t('landing.modules.imci', 'Protocols and Guidelines');
     const division = LIBRARY_SERVICES.find((d) => d.key === place.div) || null;
+    const age = AGE_GROUPS.find((a) => a.key === (division ? ageOfDivision(division.key) : place.age)) || null;
     const divShort = (d) => t(`library.services.short.${d.titleKey}`, d.short);
     const divTitle = (d) => t(`library.services.${d.titleKey}`, d.title);
+    const ageLabel = (a) => t(`guidelines.age.${a.key}`, a.label);
     // Manage is for editors only: the protocol's working copy needs
     // canManageProtocols, the annexes (forms, checklists, SOPs) need
     // canManageOnlineCourses. Course managers and facilitators get nothing
     // here; their tools are in Online Courses.
     const canManage = !!permissions.canManageProtocols || !!permissions.canManageOnlineCourses;
+    // A guideline's settings, review links and dashboard: its editors
+    // (firestore.rules: canManageProtocols, federal managers, super users).
+    const canEditGuideline = !!permissions.canManageProtocols || (userRoles || []).some((r) => ['super_user', 'federal_manager'].includes(r));
+
+    // The guideline of this division (a national guidelines book), with its saved settings.
+    const book = division ? guidelineOfDivision(division.key) : null;
+    const { guideline, reload } = useGuideline(book?.id || '', { skip: !book });
+    const mayRead = canOpen(guideline, { canManage: canEditGuideline });
+
+    // Usage, for the guideline's dashboard: who, and the time spent reading it.
+    if (guideline) setTrackContext({ guidelineId: guideline.id, viewer, entry: 'app' });
+    useGuidelineSession(!!guideline && mayRead && READER_SECTIONS.includes(place.sec));
 
     const secName = (s) => ({
         protocol: division && isGuidelineBook(division.key) ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
@@ -86,38 +123,97 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
         plots: t('guidelines.sections.plots', 'Growth & bilirubin charts'),
         records: t('guidelines.records.title', 'Patient records & reports'),
         manage: t('guidelines.sections.manage', 'Manage'),
+        settings: t('guidelines.sections.settings', 'Settings'),
+        dashboard: t('guidelines.sections.dashboard', 'Dashboard'),
     }[s] || s);
 
     // Inside a guidelines book the title says where you are, so the path under it is not repeated.
-    const inBook = !!(division && isGuidelineBook(division.key) && place.sec);
-    const headTitle = division ? (place.sec ? secName(place.sec) : divTitle(division)) : title;
-    const headSub = division
-        ? (place.sec
+    const inBook = !!(division && isGuidelineBook(division.key) && place.sec && READER_SECTIONS.includes(place.sec));
+    let headTitle = title;
+    let headSub = t('guidelines.subtitle_age', 'National protocols and guidelines by age group: read, search, decide and use the forms.');
+    if (division) {
+        headTitle = place.sec ? secName(place.sec) : (book ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : divTitle(division));
+        headSub = place.sec
             ? (inBook ? `${divShort(division)} · ${t('guidelines.neonatal.book_short', 'Sudan National Neonatal Guidelines 2026–2030')}` : divShort(division))
-            : t('guidelines.division_sub', 'The protocol to read and search, and the forms to use, print or share.'))
-        : t('guidelines.subtitle', 'National protocols and guidelines by division: read, search, decide and use the forms.');
-    const goUp = division ? () => go(place.sec ? { div: division.key } : {}) : undefined;
+            : (book ? `${age ? ageLabel(age) : ''} · ${divShort(division)}` : t('guidelines.division_sub', 'The protocol to read and search, and the forms to use, print or share.'));
+    } else if (age) {
+        headTitle = ageLabel(age);
+        headSub = t(`guidelines.age.${age.key}_hint`, age.hint);
+    }
+    let goUp;
+    if (division) goUp = () => go(place.sec ? { div: division.key } : (age ? { age: age.key } : {}));
+    else if (age) goUp = () => go({});
     // Android app: the title goes in the app's own top bar (not repeated below it),
     // and that bar's arrow goes up one level here.
-    useFormTitle(headTitle, headSub, IS_NATIVE && !!division);
-    useInPageBack(goUp, IS_NATIVE && !!division);
+    useFormTitle(headTitle, headSub, IS_NATIVE && !!(division || age));
+    useInPageBack(goUp, IS_NATIVE && !!(division || age));
     const crumbs = [{ label: title, to: {} }];
-    if (division) crumbs.push({ label: divShort(division), to: { div: division.key } });
+    if (age) crumbs.push({ label: ageLabel(age), to: { age: age.key } });
+    if (division) crumbs.push({ label: book ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : divShort(division), to: { div: division.key } });
     if (division && place.sec) crumbs.push({ label: secName(place.sec), to: null });
 
+    const draftWall = (
+        <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50 p-8 text-center text-amber-900" data-testid="pg-draft-wall">
+            <Lock className="mx-auto mb-2" />
+            {t('guidelines.catalog.draft_wall', 'This guideline is in draft and not published yet. It opens for everyone once its editors publish it.')}
+        </div>
+    );
+    const openTopic = (topic) => {
+        const m = String(topic || '').match(/^(form|chart):(.+)$/);
+        if (m) go({ div: division.key, sec: m[1] === 'form' ? 'forms' : 'charts', part: m[2] });
+        else go({ div: division.key, sec: 'protocol', topic });
+    };
+
     let body;
-    if (!division) {
+    if (!division && !age) {
         body = (
-            <MenuGrid columns="sm:grid-cols-3 lg:grid-cols-4">
-                {LIBRARY_SERVICES.map((d) => (
-                    <MenuTile key={d.key} icon={DIVISION_ICONS[d.key] || Library} label={divShort(d)} title={divTitle(d)}
-                        hint={hasInteractive(d.key) ? t('guidelines.hint.ready', 'Interactive protocol and forms') : t('guidelines.hint.soon', 'Printed guidelines')}
-                        onClick={() => go({ div: d.key })} />
-                ))}
-            </MenuGrid>
+            <div className="space-y-6">
+                <div className="grid gap-3 sm:grid-cols-3" data-testid="pg-ages">
+                    {AGE_GROUPS.map((a) => {
+                        const Icon = AGE_ICONS[a.key] || Library;
+                        const n = guidelinesOfAge(a.key).length + AGE_DIVISIONS[a.key].length;
+                        return (
+                            <button key={a.key} type="button" onClick={() => go({ age: a.key })} data-testid={`pg-age-${a.key}`}
+                                className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-start shadow-sm transition hover:border-sky-400 hover:shadow-md sm:flex-col sm:items-start sm:p-5">
+                                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${AGE_TONES[a.key]}`}><Icon size={30} /></span>
+                                <span className="min-w-0">
+                                    <span className="block text-xl font-bold text-slate-900">{ageLabel(a)}</span>
+                                    <span className="block text-sm text-slate-500">{t(`guidelines.age.${a.key}_hint`, a.hint)}</span>
+                                    {n === 0 && <span className="mt-1 block text-xs font-semibold text-slate-400">{t('guidelines.age.coming', 'Coming soon')}</span>}
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+                {OTHER_DIVISIONS.length > 0 && (
+                    <div className="space-y-2">
+                        <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.age.other', 'Programmes for every age')}</h3>
+                        <MenuGrid columns="sm:grid-cols-3 lg:grid-cols-4">
+                            {OTHER_DIVISIONS.map((d) => (
+                                <MenuTile key={d.key} icon={DIVISION_ICONS[d.key] || Library} label={divShort(d)} title={divTitle(d)}
+                                    hint={hasInteractive(d.key) ? t('guidelines.hint.ready', 'Interactive protocol and forms') : t('guidelines.hint.soon', 'Printed guidelines')}
+                                    onClick={() => go({ div: d.key })} />
+                            ))}
+                        </MenuGrid>
+                    </div>
+                )}
+            </div>
         );
+    } else if (!division) {
+        body = <AgeHome age={age} canEditGuideline={canEditGuideline} go={go} divShort={divShort} divTitle={divTitle} />;
     } else if (!place.sec) {
-        body = <DivisionHome division={division} canManage={canManage} onOpen={(sec) => go({ div: division.key, sec })} go={go} />;
+        body = (
+            <div className="space-y-4">
+                {guideline && (
+                    <GuidelineHeader guideline={guideline} shareLink={mayRead ? linkOf({ div: division.key }) : ''} />
+                )}
+                {guideline && !mayRead ? draftWall : (
+                    <DivisionHome division={division} canManage={canManage} canEditGuideline={canEditGuideline && !!guideline} onOpen={(sec) => go({ div: division.key, sec })} go={go} />
+                )}
+            </div>
+        );
+    } else if (guideline && !mayRead) {
+        body = draftWall;
     } else {
         body = (
             <Suspense fallback={<Spinner />}>
@@ -127,6 +223,12 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
                     )}
                     {place.sec === 'calc' && isGuidelineBook(place.div) && <Calculators place={place} go={go} />}
                     {place.sec === 'plots' && isGuidelineBook(place.div) && <Plotters place={place} go={go} />}
+                    {place.sec === 'settings' && guideline && (canEditGuideline
+                        ? <GuidelineSettings guideline={guideline} onSaved={reload} />
+                        : <p className="p-4 text-sm text-slate-500">{t('guidelines.manage.none', 'Nothing to manage here with your role.')}</p>)}
+                    {place.sec === 'dashboard' && guideline && (canEditGuideline
+                        ? <GuidelineDashboard guideline={guideline} place={place} go={go} openTopic={openTopic} />
+                        : <p className="p-4 text-sm text-slate-500">{t('guidelines.manage.none', 'Nothing to manage here with your role.')}</p>)}
                     {place.sec === 'protocol' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
                         ? <ImnciInteractive place={place} go={go} />
                         : <NotYet division={division} what="protocol" />)}
@@ -152,9 +254,9 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
                 actions={division && hasInteractive(division.key) && !isGuidelineBook(division.key) && (place.sec === 'protocol' || place.sec === 'forms')
                     ? <Suspense fallback={null}><PdfVersion key={place.sec} target={`${division.key}:${place.sec}`} compact /></Suspense> : null}
                 onBack={goUp}
-                backLabel={place.sec ? divShort(division) : title} />
+                backLabel={crumbs.length > 1 ? crumbs[crumbs.length - 2].label : title} />
 
-            {division && !inBook && (
+            {(division || age) && !inBook && (
                 <nav aria-label={t('protocol_manager.you_are_here', 'You are here')} className="flex flex-wrap items-center gap-1 text-sm" data-testid="pg-path">
                     {crumbs.map((c, i) => (
                         <React.Fragment key={i}>
@@ -171,6 +273,41 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [] }
     );
 }
 
+// An age group: its national guidelines (each with its cover and Share), then its programmes.
+function AgeHome({ age, canEditGuideline, go, divShort, divTitle }) {
+    const { t } = useTranslation();
+    const books = guidelinesOfAge(age.key);
+    const divisions = LIBRARY_SERVICES.filter((d) => AGE_DIVISIONS[age.key].includes(d.key));
+    return (
+        <div className="space-y-6" data-testid={`pg-age-home-${age.key}`}>
+            <section className="space-y-3">
+                <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.age.guidelines', 'National guidelines')}</h3>
+                {books.length === 0
+                    ? <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-slate-500" data-testid="pg-age-empty">{t('guidelines.age.none', 'No national guideline for this age group in the app yet.')}</p>
+                    : <div className="grid gap-3 lg:grid-cols-2">{books.map((b) => <BookCard key={b.id} book={b} canEditGuideline={canEditGuideline} go={go} />)}</div>}
+            </section>
+            {divisions.length > 0 && (
+                <section className="space-y-3">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.age.programmes', 'Programme protocols')}</h3>
+                    <MenuGrid columns="sm:grid-cols-3 lg:grid-cols-4">
+                        {divisions.map((d) => (
+                            <MenuTile key={d.key} icon={DIVISION_ICONS[d.key] || Library} label={divShort(d)} title={divTitle(d)}
+                                hint={hasInteractive(d.key) ? t('guidelines.hint.ready', 'Interactive protocol and forms') : t('guidelines.hint.soon', 'Printed guidelines')}
+                                onClick={() => go({ div: d.key })} />
+                        ))}
+                    </MenuGrid>
+                </section>
+            )}
+        </div>
+    );
+}
+
+function BookCard({ book, canEditGuideline, go }) {
+    const { guideline } = useGuideline(book.id);
+    const locked = !canOpen(guideline, { canManage: canEditGuideline });
+    return <GuidelineCard guideline={guideline} locked={locked} onOpen={() => go({ div: book.div })} shareLink={isDraft(guideline) ? '' : linkOf({ div: book.div })} />;
+}
+
 function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text-sky-700', testId }) {
     return (
         <button type="button" onClick={onClick} data-testid={testId}
@@ -184,7 +321,7 @@ function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text
     );
 }
 
-function DivisionHome({ division, canManage, onOpen, go }) {
+function DivisionHome({ division, canManage, canEditGuideline = false, onOpen, go }) {
     const { t } = useTranslation();
     const book = isGuidelineBook(division.key);
     return (
@@ -205,11 +342,26 @@ function DivisionHome({ division, canManage, onOpen, go }) {
                             title={t('guidelines.sections.plots', 'Growth & bilirubin charts')} />
                     </>
                 )}
-                {book && canManage && (
-                    <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
-                        title={t('guidelines.sections.manage', 'Manage')} />
-                )}
             </div>
+            {book && (canManage || canEditGuideline) && (
+                <div className="space-y-2">
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500">{t('guidelines.sections.editors_only', 'For the guideline editors')}</h3>
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="pg-admin">
+                        {canEditGuideline && (
+                            <SectionCard icon={SlidersHorizontal} tone="bg-teal-100 text-teal-700" testId="pg-sec-settings" onClick={() => onOpen('settings')}
+                                title={t('guidelines.sections.settings', 'Settings')} desc={t('guidelines.sections.settings_hint', 'Cover, description, editors, draft or published, review links')} />
+                        )}
+                        {canEditGuideline && (
+                            <SectionCard icon={BarChart3} tone="bg-violet-100 text-violet-700" testId="pg-sec-dashboard" onClick={() => onOpen('dashboard')}
+                                title={t('guidelines.sections.dashboard', 'Dashboard')} desc={t('guidelines.sections.dashboard_hint', 'Review comments and suggestions, and every action by every user')} />
+                        )}
+                        {canManage && (
+                            <SectionCard icon={Settings2} tone="bg-amber-100 text-amber-700" testId="pg-sec-manage" onClick={() => onOpen('manage')}
+                                title={t('guidelines.sections.manage', 'Manage')} desc={t('guidelines.sections.manage_hint', 'Edit the sections of the guideline')} />
+                        )}
+                    </div>
+                </div>
+            )}
             {book && <Suspense fallback={null}><QuickLinks go={go} /></Suspense>}
             {division.key === 'IMNCI' && (
                 <div className="grid gap-3 sm:grid-cols-2">

@@ -1497,3 +1497,78 @@ describe('sign-in links work for a brand-new account', () => {
         await assertSucceeds(setDoc(doc(as('plainUser'), 'surveyResponses', 'sv9'), { submittedVia: 'public_link', isDeleted: false, surveyId: 'cmm', createdByUid: 'plainUser' }));
     });
 });
+
+// =============================================================================
+// National guidelines: settings, review links, review comments and usage
+// (src/components/guidelines/guidelineData.js, guidelineTracking.js).
+// =============================================================================
+describe('guidelines — settings, review links, comments and usage', () => {
+    const KEY = 'a1b2c3d4e5f60718293a4b5c';
+    const asUser = (uid) => testEnv.authenticatedContext(uid, { email: `${uid}@example.org` }).firestore();
+    const comment = (extra = {}) => ({
+        guidelineId: 'ssn', key: KEY, kind: 'suggestion', topic: '1.3', topicTitle: '1.3 Resuscitation', place: 'protocol · 1.3',
+        quote: 'dry the baby', text: 'Add timing', suggestion: 'Dry within 30 seconds', name: 'Dr Reviewer', email: '', uid: '',
+        status: 'open', at: serverTimestamp(), ...extra,
+    });
+    const event = (extra = {}) => ({
+        type: 'topic', guidelineId: 'ssn', topic: '1.3', topicTitle: '1.3 Resuscitation', detail: '', seconds: 0, last: false,
+        at: serverTimestamp(), deviceId: 'dev-1', signedIn: false, uid: '', email: '', name: '', role: '', state: '', locality: '',
+        entry: 'review', platform: 'Android browser', ...extra,
+    });
+    beforeEach(async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'guidelineReviewLinks', KEY), { guidelineId: 'ssn', label: 'TWG' });
+        });
+    });
+
+    it('anyone reads settings; only guideline editors change them', async () => {
+        await assertSucceeds(getDoc(doc(anonymous(), 'guidelines', 'ssn')));
+        await assertSucceeds(setDoc(doc(as('federalManager'), 'guidelines', 'ssn'), { status: 'draft' }));
+        await assertFails(setDoc(doc(as('plainUser'), 'guidelines', 'ssn'), { status: 'published' }));
+        await assertFails(setDoc(doc(anonymous(), 'guidelines', 'ssn'), { status: 'published' }));
+    });
+
+    it('a review link opens by its key, but nobody else lists or makes links', async () => {
+        await assertSucceeds(getDoc(doc(anonymous(), 'guidelineReviewLinks', KEY)));
+        await assertFails(getDocs(collection(anonymous(), 'guidelineReviewLinks')));
+        await assertFails(getDocs(collection(as('plainUser'), 'guidelineReviewLinks')));
+        await assertSucceeds(getDocs(collection(as('federalManager'), 'guidelineReviewLinks')));
+        await assertFails(setDoc(doc(anonymous(), 'guidelineReviewLinks', 'f'.repeat(24)), { guidelineId: 'ssn' }));
+        await assertSucceeds(setDoc(doc(as('superUser'), 'guidelineReviewLinks', 'e'.repeat(24)), { guidelineId: 'ssn' }));
+    });
+
+    it('a reviewer with the key comments without an account; without it, nobody can', async () => {
+        await assertSucceeds(addDoc(collection(anonymous(), 'guidelineReviews'), comment()));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineReviews'), comment({ key: 'f'.repeat(24) })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineReviews'), comment({ guidelineId: 'other' })));
+        await assertFails(addDoc(collection(as('plainUser'), 'guidelineReviews'), comment({ key: '' })));
+        await assertSucceeds(addDoc(collection(as('federalManager'), 'guidelineReviews'), comment({ key: '' })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineReviews'), comment({ status: 'accepted' })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineReviews'), comment({ uid: 'plainUser' })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineReviews'), comment({ name: '' })));
+    });
+
+    it('only editors read comments and set their status', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'guidelineReviews', 'c1'), { ...comment(), at: Timestamp.now() });
+        });
+        await assertFails(getDocs(collection(anonymous(), 'guidelineReviews')));
+        await assertFails(getDocs(collection(as('plainUser'), 'guidelineReviews')));
+        await assertSucceeds(getDocs(collection(as('federalManager'), 'guidelineReviews')));
+        await assertSucceeds(updateDoc(doc(as('federalManager'), 'guidelineReviews', 'c1'), { status: 'accepted', reply: 'Done in 1.3', handledBy: null, handledAt: serverTimestamp() }));
+        await assertFails(updateDoc(doc(as('federalManager'), 'guidelineReviews', 'c1'), { text: 'changed' }));
+        await assertFails(updateDoc(doc(as('plainUser'), 'guidelineReviews', 'c1'), { status: 'done' }));
+    });
+
+    it('anyone records usage in the right shape as themselves; only editors read it', async () => {
+        await assertSucceeds(addDoc(collection(anonymous(), 'guidelineEvents'), event()));
+        await assertSucceeds(addDoc(collection(asUser('plainUser'), 'guidelineEvents'), event({ signedIn: true, uid: 'plainUser', email: 'plainUser@example.org', entry: 'app', type: 'time', seconds: 125, last: true })));
+        await assertFails(addDoc(collection(asUser('plainUser'), 'guidelineEvents'), event({ signedIn: true, uid: 'facilitator', entry: 'app' })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineEvents'), event({ type: 'delete' })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineEvents'), event({ seconds: 1.5 })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineEvents'), event({ at: Timestamp.fromMillis(0) })));
+        await assertFails(addDoc(collection(anonymous(), 'guidelineEvents'), event({ extra: 'x' })));
+        await assertFails(getDocs(collection(as('plainUser'), 'guidelineEvents')));
+        await assertSucceeds(getDocs(collection(as('federalManager'), 'guidelineEvents')));
+    });
+});

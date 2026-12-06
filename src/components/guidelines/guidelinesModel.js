@@ -14,6 +14,7 @@ import { LIBRARY_SERVICES } from '../library/libraryModel';
 import { GENERAL, FORM, topicsFor, drugTopics, guideForTopic } from '../imnci/topics';
 import { ruleSigns } from '../imnci/bookletLayout';
 import { fold } from './searchText';
+import { isAgeGroup } from './guidelineCatalog';
 
 export const DIVISIONS = LIBRARY_SERVICES;
 export const SECTIONS = ['protocol', 'forms'];
@@ -36,17 +37,22 @@ export const hasInteractive = (key) => INTERACTIVE_DIVISIONS.includes(key);
 // support), the calculators, and the growth and bilirubin charts to plot on.
 export const BOOK_EXTRA_SECTIONS = ['charts', 'calc', 'plots'];
 
-const ALL_SECTIONS = [...SECTIONS, ...IMNCI_EXTRA_SECTIONS, ...BOOK_EXTRA_SECTIONS, MANAGE_SECTION];
+// And, for its editors, its settings (cover, description, editors, draft /
+// published, review links) and its dashboard (review comments and usage).
+export const BOOK_ADMIN_SECTIONS = ['settings', 'dashboard'];
 
-/** The place in the address: ?div=IMNCI&sec=protocol&part=child&topic=cough&q=... */
+const ALL_SECTIONS = [...SECTIONS, ...IMNCI_EXTRA_SECTIONS, ...BOOK_EXTRA_SECTIONS, ...BOOK_ADMIN_SECTIONS, MANAGE_SECTION];
+
+/** The place in the address: ?age=newborn, or ?div=IMNCI&sec=protocol&part=child&topic=cough&q=... */
 export function readPlace(search = '') {
     const p = new URLSearchParams(search);
     const div = isDivision(p.get('div')) ? p.get('div') : '';
     const rawSec = p.get('sec') || '';
     const sec = div && ALL_SECTIONS.includes(rawSec)
         && (!IMNCI_EXTRA_SECTIONS.includes(rawSec) || div === 'IMNCI')
-        && (!BOOK_EXTRA_SECTIONS.includes(rawSec) || isGuidelineBook(div)) ? rawSec : '';
+        && (![...BOOK_EXTRA_SECTIONS, ...BOOK_ADMIN_SECTIONS].includes(rawSec) || isGuidelineBook(div)) ? rawSec : '';
     return {
+        age: !div && isAgeGroup(p.get('age')) ? p.get('age') : '',
         div,
         sec,
         part: p.get('part') || '',
@@ -58,7 +64,7 @@ export function readPlace(search = '') {
 
 // Keys this module keeps in the address; going to another division or
 // section drops the inner ones.
-export const PLACE_KEYS = ['div', 'sec', 'part', 'topic', 'form', 'q'];
+export const PLACE_KEYS = ['age', 'div', 'sec', 'part', 'topic', 'form', 'q'];
 
 /** The address (path and query) of a place, for links and sharing. */
 export function placePath(place = {}) {

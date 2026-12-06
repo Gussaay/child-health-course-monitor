@@ -29,9 +29,49 @@ const go = () => {};
 const place = (p = {}) => ({ div: 'IMNCI', sec: 'protocol', part: '', topic: '', form: '', q: '', ...p });
 
 describe('Protocols and Guidelines pages', () => {
-    it('shows the divisions of the library on the first page', () => {
+    const at = (search) => { window.history.replaceState({}, '', `/protocols-guidelines${search}`); };
+    it('opens on the age groups: Newborn, Childhood, Adolescent', () => {
+        at('');
         const html = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
-        ['IMNCI', 'ETAT', 'EmONC'].forEach((d) => expect(html).toContain(d));
+        ['pg-age-newborn', 'pg-age-childhood', 'pg-age-adolescent'].forEach((d) => expect(html).toContain(d));
+        // Programmes for every age stay reachable under them.
+        expect(html).toContain('IPC');
+    });
+
+    it('opens an age group on its own page: its guidelines (cover, Open, Share) then its programmes', () => {
+        at('?age=newborn');
+        const nb = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
+        expect(nb).toContain('pg-age-home-newborn');
+        expect(nb).toContain('Sudan National Neonatal Guidelines for Managing Sick and Small Newborn');
+        ['pg-cover', 'pg-guideline-open', 'pg-share', 'EENC'].forEach((x) => expect(nb).toContain(x));
+        expect(nb).not.toContain('pg-age-childhood');
+        at('?age=childhood');
+        const ch = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
+        ['IMNCI', 'ETAT'].forEach((d) => expect(ch).toContain(d));
+        at('?age=adolescent');
+        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).toContain('pg-age-empty');
+    });
+
+    it('shows the guideline page with its header; Settings and Dashboard for its editors only', () => {
+        at('?div=Small+%26+Sick+Newborn');
+        const user = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
+        ['pg-guideline-header', 'pg-share', 'pg-sec-protocol'].forEach((x) => expect(user).toContain(x));
+        ['pg-sec-settings', 'pg-sec-dashboard'].forEach((x) => expect(user).not.toContain(x));
+        const editor = renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageProtocols: true }} />);
+        ['pg-sec-settings', 'pg-sec-dashboard'].forEach((x) => expect(editor).toContain(x));
+    });
+
+    it('keeps a draft guideline closed to users but open to its editors', () => {
+        localStorage.setItem('pgGuidelineSettings', JSON.stringify({ ssn: { status: 'draft' } }));
+        at('?div=Small+%26+Sick+Newborn&sec=protocol');
+        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />)).toContain('pg-draft-wall');
+        expect(renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageProtocols: true }} />)).not.toContain('pg-draft-wall');
+        at('?age=newborn');
+        const card = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} />);
+        expect(card).toContain('pg-draft');
+        expect(card).not.toContain('pg-guideline-open');
+        localStorage.removeItem('pgGuidelineSettings');
+        at('');
     });
 
     it('says so when nothing is approved yet', () => {

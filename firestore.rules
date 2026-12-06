@@ -348,6 +348,100 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // =========================================================================
+    // --- NATIONAL GUIDELINES: settings, review links, review comments, usage ---
+    // (src/components/guidelines/guidelineData.js and guidelineTracking.js)
+    // Guideline editors are the protocol editors: federal managers, super
+    // users and canManageProtocols.
+    // =========================================================================
+    function isGuidelineEditor() {
+      return request.auth != null && (isSubCourseEditor() || hasPermission('canManageProtocols'));
+    }
+    // A review link is a document whose id is the key handed to reviewers:
+    // holding the key is the permission. Nobody may list the links but editors.
+    function reviewLinkOpens(key, guidelineId) {
+      return key is string && key.size() >= 16 && key.size() <= 64
+        && exists(/databases/$(database)/documents/guidelineReviewLinks/$(key))
+        && get(/databases/$(database)/documents/guidelineReviewLinks/$(key)).data.guidelineId == guidelineId;
+    }
+
+    // Settings (title, cover, description, editors, draft / published): the
+    // review page shows the cover to reviewers without an account.
+    match /guidelines/{guidelineId} {
+      allow read: if true;
+      allow write: if isGuidelineEditor();
+    }
+
+    match /guidelineReviewLinks/{key} {
+      allow get: if true;
+      allow list: if isGuidelineEditor();
+      allow create, update, delete: if isGuidelineEditor();
+    }
+
+    // A comment or suggestion: from a review link (with its key), or from an
+    // editor in the app. Only editors read them and set their status.
+    function isReviewComment(d) {
+      return d.keys().hasOnly(['guidelineId', 'key', 'kind', 'topic', 'topicTitle', 'place', 'quote', 'text', 'suggestion', 'name', 'email', 'uid', 'status', 'at'])
+        && d.guidelineId is string && d.guidelineId.size() > 0 && d.guidelineId.size() <= 64
+        && d.kind in ['comment', 'suggestion']
+        && d.status == 'open'
+        && d.at == request.time
+        && d.topic is string && d.topic.size() <= 40
+        && d.topicTitle is string && d.topicTitle.size() <= 300
+        && d.place is string && d.place.size() <= 300
+        && d.quote is string && d.quote.size() <= 2000
+        && d.text is string && d.text.size() <= 4000
+        && d.suggestion is string && d.suggestion.size() <= 4000
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 200
+        && d.email is string && d.email.size() <= 200
+        && d.uid is string && (d.uid == '' || (request.auth != null && d.uid == request.auth.uid))
+        && (reviewLinkOpens(d.key, d.guidelineId) || (isGuidelineEditor() && d.key is string));
+    }
+    match /guidelineReviews/{commentId} {
+      allow create: if isReviewComment(request.resource.data);
+      allow read, delete: if isGuidelineEditor();
+      allow update: if isGuidelineEditor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reply', 'handledBy', 'handledAt'])
+        && request.resource.data.status in ['open', 'accepted', 'done', 'declined'];
+    }
+
+    // Usage of a guideline, for its dashboard: anyone reading it (signed in,
+    // or through a review link) adds events in the exact shape
+    // guidelineTracking.js writes, stamped with the server's time; a
+    // signed-in event carries the caller's own uid. Only editors read them
+    // (they name users). Events are never changed.
+    function isGuidelineEvent(d) {
+      return d.keys().hasOnly(['type', 'guidelineId', 'topic', 'topicTitle', 'detail', 'seconds', 'last', 'at', 'deviceId',
+                               'signedIn', 'uid', 'email', 'name', 'role', 'state', 'locality', 'entry', 'platform'])
+        && d.type in ['open', 'topic', 'download', 'whatsapp', 'share', 'review', 'comment', 'time']
+        && d.at == request.time
+        && d.guidelineId is string && d.guidelineId.size() > 0 && d.guidelineId.size() <= 64
+        && d.topic is string && d.topic.size() <= 40
+        && d.topicTitle is string && d.topicTitle.size() <= 300
+        && d.detail is string && d.detail.size() <= 200
+        && d.seconds is int && d.seconds >= 0 && d.seconds <= 86400
+        && d.last is bool
+        && d.signedIn is bool
+        && d.entry in ['app', 'review']
+        && d.deviceId is string && d.deviceId.size() > 0 && d.deviceId.size() <= 64
+        && d.name is string && d.name.size() <= 200
+        && d.role is string && d.role.size() <= 60
+        && d.state is string && d.state.size() <= 300
+        && d.locality is string && d.locality.size() <= 300
+        && d.platform is string && d.platform.size() <= 40
+        && (request.auth == null
+              ? (d.signedIn == false && d.uid == '' && d.email == '')
+              : (d.signedIn == false && d.uid == '' && d.email == '')
+                || (d.signedIn == true && d.uid == request.auth.uid
+                    && (d.email == '' || d.email == request.auth.token.get('email', ''))));
+    }
+    match /guidelineEvents/{eventId} {
+      allow create: if isGuidelineEvent(request.resource.data);
+      allow read: if isGuidelineEditor();
+      allow update: if false;
+      allow delete: if request.auth != null && isSuperUser();
+    }
+
     match /onlineCourses/{courseId} {
       allow read: if request.auth != null;
       allow write: if request.auth != null && (isSubCourseEditor() || hasPermission('canManageOnlineCourses'));

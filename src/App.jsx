@@ -99,6 +99,7 @@ const SkillsMentorshipView = lazy(() => import('./components/mentorship/SkillsMe
 
 const ProjectTrackerView = lazy(() => import('./components/ProjectTrackerView'));
 const ChildHealthLibraryView = lazy(() => import('./components/library/ChildHealthLibraryView.jsx'));
+const GuidelineReview = lazy(() => import('./components/guidelines/GuidelineReview.jsx'));
 const SupplyManagementView = lazy(() => import('./components/SupplyManagementView'));
 const SupervisionView = lazy(() => import('./components/SupervisionView'));
 const SurveyView = lazy(() => import('./components/SurveyView'));
@@ -202,6 +203,7 @@ import { DataAssistantCard, PageAddButton } from './components/DataAssistantLaun
 import { ScanQrCard } from './components/QrScanLauncher';
 import { LibraryEntryCard } from './components/library/LibraryEntryCard.jsx';
 import { parseLibraryPath } from './components/library/libraryModel';
+import { parseReviewPath } from './components/guidelines/guidelineCatalog';
 import { isPublicAppPath, parseScannedCode } from './utils/appLinks';
 import { courseLocationText } from './utils/coursePlaceText.js';
 import GetAppBanner from './components/GetAppBanner';
@@ -1226,6 +1228,8 @@ export default function App() {
     // /public/library: the Child Health Library, open to everyone.
     const [isPublicLibraryView, setIsPublicLibraryView] = useState(false);
     const [publicLibraryTarget, setPublicLibraryTarget] = useState(null);
+    // /public/guideline-review/<id>?k=<key>: a guideline opened for review (even a draft).
+    const [publicGuidelineReview, setPublicGuidelineReview] = useState(null);
 
     const [operationCounts, setOperationCounts] = useState({ reads: 0, writes: 0 });
     const [isMonitorVisible, setIsMonitorVisible] = useState(true);
@@ -1384,6 +1388,7 @@ export default function App() {
 
             setIsPublicProjectsView(false);
             setIsPublicLibraryView(false);
+            setPublicGuidelineReview(null);
 
             setPublicSupervisionFormId(null);
             setPublicSurveyId(null);
@@ -1396,6 +1401,12 @@ export default function App() {
             // link that does not.
             const connectRequest = searchParamsPath.get('connect_claude');
             if (connectRequest) { setConnectClaudeId(connectRequest); return; }
+
+            const reviewTarget = parseReviewPath(path, window.location.search);
+            if (reviewTarget) {
+                setPublicGuidelineReview(reviewTarget);
+                return;
+            }
 
             const libraryTarget = parseLibraryPath(path);
             if (libraryTarget) {
@@ -2743,6 +2754,9 @@ export default function App() {
         locality: (userLocalities || []).filter(Boolean).join(', '),
     } : null), [user, userRole, userRoles, userStates, userLocalities]);
 
+    // Who is reading a guideline, for its usage dashboard (guidelineTracking.js).
+    const guidelineViewer = useMemo(() => (user ? { ...libraryViewer, name: user.displayName || '' } : null), [user, libraryViewer]);
+
     const renderView = () => {
         const currentParticipant = (courseDetails.participants || []).find(p => p.id === selectedParticipantId);
         const viewToRender = view;
@@ -2752,7 +2766,7 @@ export default function App() {
             case 'admin': return <AdminDashboard appRoles={userRoles} />;
             case 'about': return permissions.modules?.about && <AboutDeveloperPage permissions={permissions} userRoles={userRoles} />;
             case 'imciForm': 
-                return permissions.modules?.imciForm ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} /></ImnciProvider></Suspense> ) : null;
+                return permissions.modules?.imciForm ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} viewer={guidelineViewer} /></ImnciProvider></Suspense> ) : null;
 
             case 'humanResources': return <HumanResourcesPage
                 activeTab={activeHRTab} setActiveTab={setActiveHRTab}
@@ -2918,7 +2932,7 @@ case 'meetings':
     // window. Drawn with the full app chrome — header, navigation, bottom bar —
     // the consent card is pushed below the fold of a 600px popup and the window
     // looks empty, which is exactly how it was reported.
-    const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || isPublicLibraryView || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId;
+    const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || isPublicLibraryView || !!publicGuidelineReview || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId;
 
     let mainContent;
 
@@ -2954,6 +2968,13 @@ case 'meetings':
                     authLoading={authLoading}
                     onDone={() => { setConnectClaudeId(null); window.history.replaceState({}, '', '/'); }}
                 />
+            </Suspense>
+        );
+    }
+    else if (publicGuidelineReview) {
+        mainContent = (
+            <Suspense fallback={<PageSkeleton />}>
+                <GuidelineReview guidelineId={publicGuidelineReview.guidelineId} reviewKey={publicGuidelineReview.key} user={user} />
             </Suspense>
         );
     }

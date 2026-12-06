@@ -6,6 +6,7 @@
 import { publicBaseUrl } from '../../../utils/publicLink';
 import { placePath } from '../guidelinesModel';
 import { BOOK_TITLE, SSN_DIVISION, plain } from './neonatalModel';
+import { trackGuideline } from '../guidelineTracking';
 
 const pdf = () => import('../../../utils/formPdf');
 
@@ -36,13 +37,17 @@ export async function sectionPdf(card, section, onProgress) {
 
 export async function savePdf(built) {
     const { savePdf: save } = await pdf();
-    return save(built);
+    const r = await save(built);
+    trackGuideline('download', { detail: built?.fileName || 'PDF' });
+    return r;
 }
 
 /** Through the share sheet (WhatsApp and the rest); where files cannot be shared it is downloaded. */
 export async function sendPdf(built, { title, text }) {
     const [{ pdfBase64 }, { sharePdf }] = await Promise.all([pdf(), import('../../../utils/sharePdf')]);
-    return sharePdf(pdfBase64(built), built.fileName, { title, text });
+    const r = await sharePdf(pdfBase64(built), built.fileName, { title, text });
+    trackGuideline(r === 'downloaded' ? 'download' : 'whatsapp', { detail: `PDF: ${built?.fileName || ''}` });
+    return r;
 }
 
 /** The live address of a place in the guideline. */
@@ -50,6 +55,7 @@ export const linkTo = (place) => `${publicBaseUrl()}${placePath({ div: SSN_DIVIS
 
 /** Opens WhatsApp with a message ready to send (the person picks the chat). */
 export function whatsappMessage(text) {
+    trackGuideline('whatsapp', { detail: 'Link' });
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     const w = window.open(url, '_blank', 'noopener');
     if (!w) window.location.href = url;

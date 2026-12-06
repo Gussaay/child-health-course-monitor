@@ -40,6 +40,7 @@ const PUBLIC_ROUTES = [
     [/^\/public\/profile\/team\//, 'profile'],
     [/^\/public\/projects\/?$/, 'projects'],
     [/^\/public\/library(\/[\w-]+){0,2}\/?$/, 'library'],
+    [/^\/public\/guideline-review\/[\w-]+\/?$/, 'guideline'],
     [/^\/public\/(facilitator|team-member)-application\/?$/, 'application'],
 ];
 
