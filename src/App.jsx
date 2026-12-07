@@ -1094,6 +1094,11 @@ export default function App() {
     const [userRoles, setUserRoles] = useState([]); 
     const [userPermissions, setUserPermissions] = useState({});
     const [permissionsLoading, setPermissionsLoading] = useState(true);
+    // Whose permissions are loaded (uid). `permissionsLoading` is already
+    // false from the signed-out pass when the account arrives, so the page
+    // named in the address must wait for this instead, or it is judged with
+    // no permissions at all and sent to the home page.
+    const [permissionsFor, setPermissionsFor] = useState(null);
     const [permissionsError, setPermissionsError] = useState(false);
     const [toast, setToast] = useState({ show: false, message: '', type: '' });
 
@@ -1680,7 +1685,7 @@ export default function App() {
                               path.startsWith('/mentorship/') ||
                               path.startsWith('/attendance/');
                               
-        if (!isSpecialPath && user && !permissionsLoading && !initialViewIsSet.current) {
+        if (!isSpecialPath && user && !permissionsLoading && permissionsFor === user.uid && !initialViewIsSet.current) {
             initialViewIsSet.current = true;
             // Open the page the address names, so refresh and opened links
             // land where they point. A ?view= link is left to the deep-link
@@ -1694,7 +1699,7 @@ export default function App() {
             else setView("landing");
             setPageRestored(true);
         }
-    }, [user, permissionsLoading]);
+    }, [user, permissionsLoading, permissionsFor]);
 
     // =========================================================================
     // THE NATIVE-SAFE ROLE SYNC (WITH RETRY LOOP)
@@ -1779,6 +1784,7 @@ export default function App() {
                 setUserRole(null); setUserRoles([]); setUserPermissions({});
                 setUserStates([]); setUserLocalities([]);
                 setPermissionsLoading(false);
+                setPermissionsFor(null);
                 return;
             }
 
@@ -1816,6 +1822,7 @@ export default function App() {
                 // The saved profile is enough to open the app straight away;
                 // the server copy below refreshes it in the background.
                 setPermissionsLoading(false);
+                setPermissionsFor(user.uid);
             }
 
             try {
@@ -1942,7 +1949,7 @@ export default function App() {
                     setPermissionsError(true);
                 }
             } finally {
-                if (isMounted) setPermissionsLoading(false);
+                if (isMounted) { setPermissionsLoading(false); setPermissionsFor(user.uid); }
             }
         };
 
