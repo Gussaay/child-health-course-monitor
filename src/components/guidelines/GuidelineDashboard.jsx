@@ -147,7 +147,7 @@ function CommentCard({ c, openTopic, onChanged }) {
         onChanged();
     };
     const topicId = String(c.topic || '');
-    const canOpen = /^\d+\.\d+$|^front|^ch/.test(topicId) || /^(form|chart):/.test(topicId);
+    const canOpen = /^\d+\.\d+$|^front|^ch/.test(topicId) || /^(form|chart):/.test(topicId) || /^(child|infant)\//.test(topicId);
     return (
         <li className="space-y-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm" data-testid="pg-comment">
             <div className="flex flex-wrap items-center gap-2">

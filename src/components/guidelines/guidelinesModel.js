@@ -14,7 +14,7 @@ import { LIBRARY_SERVICES } from '../library/libraryModel';
 import { GENERAL, FORM, topicsFor, drugTopics, guideForTopic } from '../imnci/topics';
 import { ruleSigns } from '../imnci/bookletLayout';
 import { fold } from './searchText';
-import { isAgeGroup } from './guidelineCatalog';
+import { guidelineOfDivision, isAgeGroup } from './guidelineCatalog';
 
 export const DIVISIONS = LIBRARY_SERVICES;
 export const SECTIONS = ['protocol', 'forms'];
@@ -38,7 +38,9 @@ export const hasInteractive = (key) => INTERACTIVE_DIVISIONS.includes(key);
 export const BOOK_EXTRA_SECTIONS = ['charts', 'calc', 'plots'];
 
 // And, for its editors, its settings (cover, description, editors, draft /
-// published, review links) and its dashboard (review comments and usage).
+// published, review links) and its dashboard (review comments and usage):
+// every division with a national guideline (guidelineCatalog.js), not only
+// the books.
 export const BOOK_ADMIN_SECTIONS = ['settings', 'dashboard'];
 
 const ALL_SECTIONS = [...SECTIONS, ...IMNCI_EXTRA_SECTIONS, ...BOOK_EXTRA_SECTIONS, ...BOOK_ADMIN_SECTIONS, MANAGE_SECTION];
@@ -50,7 +52,9 @@ export function readPlace(search = '') {
     const rawSec = p.get('sec') || '';
     const sec = div && ALL_SECTIONS.includes(rawSec)
         && (!IMNCI_EXTRA_SECTIONS.includes(rawSec) || div === 'IMNCI')
-        && (![...BOOK_EXTRA_SECTIONS, ...BOOK_ADMIN_SECTIONS].includes(rawSec) || isGuidelineBook(div)) ? rawSec : '';
+        && (!BOOK_EXTRA_SECTIONS.includes(rawSec) || isGuidelineBook(div))
+        // Settings and Dashboard: every division that has a national guideline (IMNCI too).
+        && (!BOOK_ADMIN_SECTIONS.includes(rawSec) || !!guidelineOfDivision(div)) ? rawSec : '';
     return {
         age: !div && isAgeGroup(p.get('age')) ? p.get('age') : '',
         div,

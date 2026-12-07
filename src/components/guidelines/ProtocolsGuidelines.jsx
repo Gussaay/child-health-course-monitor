@@ -156,10 +156,16 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
             {t('guidelines.catalog.draft_wall', 'This guideline is in draft and not published yet. It opens for everyone once its editors publish it.')}
         </div>
     );
+    // A topic from the dashboard: a neonatal section (2.1), a form or chart
+    // (form:<id>, chart:<id>), or an IMNCI topic (<part>/<topic>).
     const openTopic = (topic) => {
-        const m = String(topic || '').match(/^(form|chart):(.+)$/);
-        if (m) go({ div: division.key, sec: m[1] === 'form' ? 'forms' : 'charts', part: m[2] });
-        else go({ div: division.key, sec: 'protocol', topic });
+        const id = String(topic || '');
+        const m = id.match(/^(form|chart):(.+)$/);
+        const imnci = id.match(/^(child|infant)\/(.*)$/);
+        if (m && !isGuidelineBook(division.key)) go({ div: division.key, sec: 'forms', form: m[2] });
+        else if (m) go({ div: division.key, sec: m[1] === 'form' ? 'forms' : 'charts', part: m[2] });
+        else if (imnci) go({ div: division.key, sec: 'protocol', part: imnci[1], topic: imnci[2] === 'start' ? '' : imnci[2] });
+        else go({ div: division.key, sec: 'protocol', topic: id });
     };
 
     let body;

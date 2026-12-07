@@ -36,7 +36,16 @@ describe('guideline catalog', () => {
         expect(readPlace('?age=nope').age).toBe('');
         expect(placePath({ age: 'childhood' })).toBe('/protocols-guidelines?age=childhood');
         expect(readPlace('?div=Small+%26+Sick+Newborn&sec=dashboard').sec).toBe('dashboard');
-        expect(readPlace('?div=IMNCI&sec=dashboard').sec).toBe('');
+    });
+    // Settings and Dashboard work the same for every national guideline, IMNCI too;
+    // a programme with no guideline has neither, and only the book has its charts.
+    it('opens Settings and Dashboard for every guideline', () => {
+        ['settings', 'dashboard'].forEach((sec) => {
+            expect(readPlace(`?div=IMNCI&sec=${sec}`).sec).toBe(sec);
+            expect(readPlace(`?div=Small+%26+Sick+Newborn&sec=${sec}`).sec).toBe(sec);
+            expect(readPlace(`?div=Program+Management&sec=${sec}`).sec).toBe('');
+        });
+        expect(readPlace('?div=IMNCI&sec=calc').sec).toBe('');
     });
 });
 

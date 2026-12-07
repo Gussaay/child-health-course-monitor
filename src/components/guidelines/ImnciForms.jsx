@@ -76,6 +76,15 @@ export default function ImnciForms({ place, go }) {
     ].filter(Boolean);
 
     const current = forms.find((f) => f.id === place.form) || null;
+    // Usage for the guideline dashboard: the form opened (form:<id>).
+    const usedForm = current ? `form:${current.id}`.slice(0, 60) : '';
+    const usedFormTitle = current?.title || '';
+    useEffect(() => {
+        import('./guidelineTracking').then(({ trackGuideline, timeTopicChanged }) => {
+            timeTopicChanged(usedForm, usedFormTitle);
+            if (usedForm) trackGuideline('topic', { topic: usedForm, topicTitle: usedFormTitle });
+        }).catch(() => {});
+    }, [usedForm, usedFormTitle]);
     const share = async (f) => {
         const r = await shareLink(placePath({ div: 'IMNCI', sec: 'forms', form: f.id }), f.title);
         if (r === 'copied') notify(t('guidelines.forms.copied', 'Link copied.'), 'success');

@@ -80,6 +80,17 @@ export default function ImnciInteractive({ place, go }) {
 
     useHighlight(bodyRef, highlight, [part, place.topic]);
 
+    // Usage for the guideline dashboard, as in the neonatal guideline: the
+    // topic read (<part>/<topic>) and the time spent on it.
+    const usedTitle = `${part === 'child' ? 'Sick child' : 'Young infant'}${place.topic ? ` › ${TOPIC_LABELS[place.topic] || docs[part]?.categories?.[place.topic]?.title || place.topic}` : ''}`;
+    useEffect(() => {
+        const topic = `${part}/${place.topic || 'start'}`.slice(0, 60);
+        import('./guidelineTracking').then(({ trackGuideline, timeTopicChanged }) => {
+            timeTopicChanged(topic, usedTitle);
+            trackGuideline('topic', { topic, topicTitle: usedTitle });
+        }).catch(() => {});
+    }, [part, place.topic, usedTitle]);
+
     const typing = (v) => { setQuery(v); setHighlight(''); go({ q: v }, { keep: true, replace: true }); };
     const openResult = (r) => {
         const term = query;
