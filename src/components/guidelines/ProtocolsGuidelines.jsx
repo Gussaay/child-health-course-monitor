@@ -90,7 +90,9 @@ function usePlace() {
     return [place, go];
 }
 
-export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], viewer = null }) {
+// `isPublic`: opened from a shared link without an account (App.jsx), so
+// patient records, which need one, are left out.
+export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], viewer = null, isPublic = false }) {
     const { t } = useTranslation();
     const [place, go] = usePlace();
     const title = t('landing.modules.imci', 'Protocols and Guidelines');
@@ -182,7 +184,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
         body = <AgeHome age={age} canEditGuideline={canEditGuideline} go={go} divShort={divShort} divTitle={divTitle} />;
     } else if (!place.sec) {
         body = guideline && !mayRead ? draftWall : (
-            <DivisionHome division={division} canManage={canManage} onOpen={(sec) => go({ div: division.key, sec })} go={go} />
+            <DivisionHome division={division} canManage={canManage} records={!isPublic} onOpen={(sec) => go({ div: division.key, sec })} go={go} />
         );
     } else if (guideline && !mayRead) {
         body = draftWall;
@@ -207,7 +209,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
                     {place.sec === 'forms' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
                         ? <ImnciForms place={place} go={go} />
                         : <NotYet division={division} what="forms" />)}
-                    {place.sec === 'records' && (
+                    {place.sec === 'records' && !isPublic && (
                         <IMNCIRecordingForm permissions={permissions} userRoles={userRoles} embedded startView={place.part === 'patients' ? 'patients' : 'hub'} />
                     )}
                     {place.sec === 'manage' && (canManage
@@ -327,7 +329,7 @@ function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text
     );
 }
 
-function DivisionHome({ division, canManage, onOpen, go }) {
+function DivisionHome({ division, canManage, records = true, onOpen, go }) {
     const { t } = useTranslation();
     const book = isGuidelineBook(division.key);
     return (
@@ -350,7 +352,7 @@ function DivisionHome({ division, canManage, onOpen, go }) {
                 )}
             </div>
             {book && <Suspense fallback={null}><QuickLinks go={go} /></Suspense>}
-            {division.key === 'IMNCI' && (
+            {division.key === 'IMNCI' && records && (
                 <div className="grid gap-3 sm:grid-cols-2">
                     <SectionCard icon={ClipboardCheck} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-records" onClick={() => onOpen('records')}
                         title={t('guidelines.records.title', 'Patient records & reports')} />

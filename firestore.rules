@@ -486,8 +486,14 @@ service cloud.firestore {
     // existing helper for "federal manager or super user", and it deliberately
     // excludes states_manager, which isManager() would admit.
     // =========================================================================
+    // A visitor without an account (a shared guideline link) reads only
+    // what an editor approved for users: the IMNCI documents one by one
+    // (approved_<formType>) and the neonatal guideline's edited sections as
+    // one list (ng_approved_<section>, see getNeonatalSections in data.js).
     match /imnciProtocols/{formType} {
-      allow read: if request.auth != null;
+      allow get: if request.auth != null || formType.matches('(ng_)?approved_.+');
+      allow list: if request.auth != null
+        || (resource.data.formType >= 'ng_approved_' && resource.data.formType < 'ng_approved_~');
       allow write: if request.auth != null && (isSubCourseEditor() || hasPermission('canManageProtocols'));
     }
 

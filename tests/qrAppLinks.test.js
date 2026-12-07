@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { parseScannedCode, isPublicAppPath } from '../src/utils/appLinks';
+import { parseScannedCode, isPublicAppPath, isGuidelinesPath } from '../src/utils/appLinks';
 import { findLinkedParticipant, rememberLinkedParticipant, samePhone } from '../src/utils/linkedParticipant';
 
 describe('parseScannedCode', () => {
@@ -63,5 +63,16 @@ describe('linked participant', () => {
     it('compares Sudanese phone numbers in any form', () => {
         expect(samePhone('0912345678', '+249912345678')).toBe(true);
         expect(samePhone('0912345678', '0912345679')).toBe(false);
+    });
+});
+
+describe('isGuidelinesPath — a shared guideline link opens without an account', () => {
+    it('knows the Protocols and Guidelines address and its old name', () => {
+        expect(isGuidelinesPath('/protocols-guidelines')).toBe(true);
+        expect(isGuidelinesPath('/protocols-guidelines/')).toBe(true);
+        expect(isGuidelinesPath('/imnci-protocol')).toBe(true);
+        expect(isGuidelinesPath('/')).toBe(false);
+        expect(isGuidelinesPath('/library')).toBe(false);
+        expect(isGuidelinesPath('/protocols-guidelines/x')).toBe(false);
     });
 });

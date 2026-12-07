@@ -4,7 +4,7 @@ import {
     assertFails,
     assertSucceeds,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, Timestamp, addDoc, serverTimestamp, arrayUnion, arrayRemove } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, writeBatch, Timestamp, addDoc, serverTimestamp, arrayUnion, arrayRemove } from 'firebase/firestore';
 import fs from 'node:fs';
 
 // Run with:  npm run test:rules   (starts the Firestore emulator around them)
@@ -371,6 +371,28 @@ describe('imnciProtocols — everyone signed in reads, federal writes', () => {
     it('does NOT let an anonymous visitor read or write', async () => {
         await assertFails(getDocs(collection(anonymous(), 'imnciProtocols')));
         await assertFails(setDoc(doc(anonymous(), 'imnciProtocols', 'child'), protocol));
+        await assertFails(getDoc(doc(anonymous(), 'imnciProtocols', 'child')));
+    });
+
+    // A shared guideline link opened without an account shows what editors
+    // approved for users, and nothing else (drafts, working copies, history).
+    it('lets an anonymous visitor read only the approved copies', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            const db = context.firestore();
+            await setDoc(doc(db, 'imnciProtocols', 'approved_child'), { ...protocol, formType: 'approved_child' });
+            await setDoc(doc(db, 'imnciProtocols', 'ng_approved_1.1'), { formType: 'ng_approved_1.1', sectionId: '1.1', blocks: [] });
+            await setDoc(doc(db, 'imnciProtocols', 'ng_draft_1.1'), { formType: 'ng_draft_1.1', sectionId: '1.1', blocks: [] });
+        });
+        const db = anonymous();
+        await assertSucceeds(getDoc(doc(db, 'imnciProtocols', 'approved_child')));
+        await assertSucceeds(getDoc(doc(db, 'imnciProtocols', 'ng_approved_1.1')));
+        await assertFails(getDoc(doc(db, 'imnciProtocols', 'ng_draft_1.1')));
+        await assertFails(getDoc(doc(db, 'imnciProtocols', 'history_2026_01')));
+        const col = collection(db, 'imnciProtocols');
+        const approved = await assertSucceeds(getDocs(query(col, where('formType', '>=', 'ng_approved_'), where('formType', '<', 'ng_approved_~'))));
+        expect(approved.docs.map((d) => d.id)).toEqual(['ng_approved_1.1']);
+        await assertFails(getDocs(query(col, where('formType', '>=', 'ng_draft_'), where('formType', '<', 'ng_draft_~'))));
+        await assertFails(setDoc(doc(db, 'imnciProtocols', 'approved_child'), protocol));
     });
 });
 

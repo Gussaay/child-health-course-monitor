@@ -51,6 +51,13 @@ export function isPublicAppPath(pathname) {
         .some((prefix) => path.startsWith(prefix));
 }
 
+// Protocols and Guidelines (/protocols-guidelines, once /imnci-protocol): a
+// page of the signed-in app that is also shared as a link, so App.jsx opens it
+// for a visitor without an account too.
+export function isGuidelinesPath(pathname) {
+    return /^\/(protocols-guidelines|imnci-protocol)\/?$/.test(String(pathname || ''));
+}
+
 function toUrl(text) {
     const raw = String(text || '').trim();
     if (!raw) return null;

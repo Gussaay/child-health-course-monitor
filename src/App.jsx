@@ -205,7 +205,7 @@ import { ScanQrCard } from './components/QrScanLauncher';
 import { LibraryEntryCard } from './components/library/LibraryEntryCard.jsx';
 import { parseLibraryPath } from './components/library/libraryModel';
 import { parseReviewPath } from './components/guidelines/guidelineCatalog';
-import { isPublicAppPath, parseScannedCode } from './utils/appLinks';
+import { isGuidelinesPath, isPublicAppPath, parseScannedCode } from './utils/appLinks';
 import { courseLocationText } from './utils/coursePlaceText.js';
 import GetAppBanner from './components/GetAppBanner';
 import { shareApp } from './utils/shareApp';
@@ -1228,6 +1228,10 @@ export default function App() {
     const [isPublicProjectsView, setIsPublicProjectsView] = useState(false);
     // /public/library: the Child Health Library, open to everyone.
     const [isPublicLibraryView, setIsPublicLibraryView] = useState(false);
+    // A shared guideline link (/protocols-guidelines?div=...): opens the
+    // guideline itself for a visitor who is not signed in, or whose account
+    // has no Protocols and Guidelines module, instead of the main page.
+    const [isGuidelineLink, setIsGuidelineLink] = useState(false);
     const [publicLibraryTarget, setPublicLibraryTarget] = useState(null);
     // /public/guideline-review/<id>?k=<key>: a guideline opened for review (even a draft).
     const [publicGuidelineReview, setPublicGuidelineReview] = useState(null);
@@ -1390,6 +1394,7 @@ export default function App() {
             setIsPublicProjectsView(false);
             setIsPublicLibraryView(false);
             setPublicGuidelineReview(null);
+            setIsGuidelineLink(isGuidelinesPath(path));
 
             setPublicSupervisionFormId(null);
             setPublicSurveyId(null);
@@ -2767,7 +2772,7 @@ export default function App() {
             case 'admin': return <AdminDashboard appRoles={userRoles} />;
             case 'about': return permissions.modules?.about && <AboutDeveloperPage permissions={permissions} userRoles={userRoles} />;
             case 'imciForm': 
-                return permissions.modules?.imciForm ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} viewer={guidelineViewer} /></ImnciProvider></Suspense> ) : null;
+                return (permissions.modules?.imciForm || isGuidelineLink) ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} viewer={guidelineViewer} /></ImnciProvider></Suspense> ) : null;
 
             case 'humanResources': return <HumanResourcesPage
                 activeTab={activeHRTab} setActiveTab={setActiveHRTab}
@@ -2933,7 +2938,8 @@ case 'meetings':
     // window. Drawn with the full app chrome — header, navigation, bottom bar —
     // the consent card is pushed below the fold of a 600px popup and the window
     // looks empty, which is exactly how it was reported.
-    const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || isPublicLibraryView || !!publicGuidelineReview || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId;
+    const isPublicGuidelineView = isGuidelineLink && !user && !authLoading;
+    const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || isPublicLibraryView || !!publicGuidelineReview || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId || isPublicGuidelineView;
 
     let mainContent;
 
@@ -2986,6 +2992,15 @@ case 'meetings':
             <Suspense fallback={<PageSkeleton />}>
                 <div className="max-w-6xl mx-auto w-full p-3 md:p-6">
                     <ChildHealthLibraryView key={JSON.stringify(publicLibraryTarget)} permissions={user ? permissions : {}} user={user} viewer={user ? libraryViewer : null} entry="link" isPublic={!user} initial={publicLibraryTarget} syncAddress onBack={scannedPublicOpen ? leaveScannedPage : undefined} />
+                </div>
+            </Suspense>
+        );
+    }
+    else if (isPublicGuidelineView) {
+        mainContent = (
+            <Suspense fallback={<PageSkeleton />}>
+                <div className="max-w-6xl mx-auto w-full p-3 md:p-6">
+                    <ImnciProvider><ProtocolsGuidelines permissions={{}} userRoles={[]} viewer={null} isPublic /></ImnciProvider>
                 </div>
             </Suspense>
         );

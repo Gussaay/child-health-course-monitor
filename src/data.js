@@ -3459,7 +3459,9 @@ export async function removeNeonatalSection(sectionId, which = 'draft') {
 /** The edited sections: { [sectionId]: { title, blocks, ... } }, the drafts or the approved ones. */
 export async function getNeonatalSections(which = 'approved') {
     const prefix = which === 'draft' ? NG_DRAFT : NG_APPROVED;
-    const q = query(collection(db, "imnciProtocols"), where("formType", ">=", prefix), where("formType", "<", `${prefix}\uf8ff`));
+    // `~` sorts after every character a section id uses; the rules let a
+    // visitor without an account list exactly this range of approved sections.
+    const q = query(collection(db, "imnciProtocols"), where("formType", ">=", prefix), where("formType", "<", `${prefix}~`));
     const snapshot = await fbGetDocs(q);
     const out = {};
     snapshot.docs.forEach((d) => {
@@ -3469,8 +3471,25 @@ export async function getNeonatalSections(which = 'approved') {
     return out;
 }
 
+// What a visitor without an account may read: the approved copy of each
+// IMNCI document (guidelinesModel.js IMNCI_DOC_TYPES), one by one.
+const PUBLIC_IMNCI_DOCS = ['child', 'infant']
+    .flatMap((p) => [p, `dosages_${p}`, `guide_${p}`, `form_${p}`])
+    .map((ft) => `approved_${ft}`);
+
+async function getPublicIMNCIProtocols() {
+    const snaps = await Promise.all(PUBLIC_IMNCI_DOCS.map((id) => fbGetDoc(doc(db, "imnciProtocols", id))));
+    const protocols = {};
+    snaps.forEach((d) => { if (d.exists()) protocols[d.id] = unpackNestedArrays(d.data()); });
+    const newest = snaps.reduce((m, d) => Math.max(m, d.data()?.lastUpdatedAt?.toMillis?.() || 0), 0);
+    Object.defineProperty(protocols, 'newestReadStamp', { value: newest, enumerable: false });
+    return protocols;
+}
+
 export async function getIMNCIProtocols(sourceOptions = {}, lastSync = 0) {
     try {
+        // A shared guideline link opened without an account.
+        if (!firebaseAuth.currentUser) return await getPublicIMNCIProtocols();
         let q = collection(db, "imnciProtocols");
         if (lastSync > 0) q = query(q, where("lastUpdatedAt", ">", Timestamp.fromMillis(lastSync)));
         const snapshot = await getData(q, sourceOptions);
