@@ -21,9 +21,6 @@
                 <data android:scheme="https" />
                 <data android:host="rh-sudan.web.app" />
                 <data android:host="rh-sudan.firebaseapp.com" />
-                <!-- The retired EmONC site: old shared links and QR codes still open the app. -->
-                <data android:host="emonc-sudan.web.app" />
-                <data android:host="emonc-sudan.firebaseapp.com" />
                 <data android:pathPrefix="/public/" />
                 <data android:pathPrefix="/attendance/" />
                 <data android:pathPrefix="/monitor/" />

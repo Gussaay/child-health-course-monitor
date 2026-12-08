@@ -13,7 +13,7 @@
 import { IS_EMONC_SITE, IS_CH_SITE } from '../siteMode';
 
 export const LIVE_SITE = 'https://imnci-courses-monitor.web.app';
-// The National Reproductive Health Program site (it replaced emonc-sudan.web.app).
+// The National Reproductive Health Program site.
 export const EMONC_LIVE_SITE = 'https://rh-sudan.web.app';
 export const CH_LIVE_SITE = 'https://ch-sudan.web.app';
 export const LIVE_HOSTS = [

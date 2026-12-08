@@ -5,7 +5,6 @@
 //   imnci-courses-monitor.web.app / .firebaseapp.com   the main site
 //   ch-sudan.web.app / .firebaseapp.com                 the same app, second site
 //   rh-sudan.web.app / .firebaseapp.com                 the National Reproductive Health Program site
-//   emonc-sudan.web.app / .firebaseapp.com              the retired EmONC site (old QR codes)
 //   com.nchp.monitoring.app                             the Android app's own address
 //   localhost                                           a test computer
 // Every one of them serves the same pages at the same paths, so a scanned link
@@ -15,7 +14,6 @@ export const APP_LINK_HOSTS = [
     'imnci-courses-monitor.web.app', 'imnci-courses-monitor.firebaseapp.com',
     'ch-sudan.web.app', 'ch-sudan.firebaseapp.com',
     'rh-sudan.web.app', 'rh-sudan.firebaseapp.com',
-    'emonc-sudan.web.app', 'emonc-sudan.firebaseapp.com',
     'com.nchp.monitoring.app',
     'localhost', '127.0.0.1',
 ];

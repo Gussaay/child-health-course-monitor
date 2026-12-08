@@ -354,8 +354,8 @@ jobs:
           cp -rp dist/assets previous-assets
 
       # No `target`, so this publishes every site listed in firebase.json from
-      # the same dist/: imnci-courses-monitor, ch-sudan and rh-sudan (it
-      # replaced the retired emonc-sudan). The RH site picks its Courses-only mode from its address (src/siteMode.js).
+      # the same dist/: imnci-courses-monitor, ch-sudan and rh-sudan.
+      # The RH site picks its Courses-only mode from its address (src/siteMode.js).
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

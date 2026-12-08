@@ -22,7 +22,7 @@ android {
     //   nchp   the National Child Health Program app (com.nchp.monitoring.app),
     //          imnci-courses-monitor.web.app
     //   emonc  the National Reproductive Health Program app (com.nchp.monitoring.emonc),
-    //          rh-sudan.web.app (it replaced emonc-sudan.web.app):
+    //          rh-sudan.web.app:
     //          its own name, MCH icon and splash (src/emonc/res)
     //   ch     the ch-sudan app (com.nchp.monitoring.ch), ch-sudan.web.app:
     //          the full app with the NCHP icon, named "Child Health Sudan"

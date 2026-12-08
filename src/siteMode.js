@@ -4,8 +4,7 @@
 //   ch-sudan.web.app                                     only the modules chosen in Admin > Sites
 //                                                        (default: Dashboard and Online Courses)
 //   rh-sudan.web.app                                     the National Reproductive Health Program
-//                                                        site (it replaced the retired
-//                                                        emonc-sudan.web.app): only the modules chosen
+//                                                        site: only the modules chosen
 //                                                        in Admin > Sites (default: Courses, Surveys and
 //                                                        Protocols and Guidelines), only the EmONC
 //                                                        package in it, and the RH guideline, which no
@@ -18,7 +17,7 @@
 
 // The old addresses still count as this site, in case they are ever served again.
 export const RH_HOST = 'rh-sudan.web.app';
-const EMONC_HOSTS = [RH_HOST, 'rh-sudan.firebaseapp.com', 'emonc-sudan.web.app', 'emonc-sudan.firebaseapp.com'];
+const EMONC_HOSTS = [RH_HOST, 'rh-sudan.firebaseapp.com'];
 
 const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
 
