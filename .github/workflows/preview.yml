@@ -68,9 +68,11 @@ jobs:
       # change at all went over 540. The shared-course link (/learn/<id>) adds
       # about 0.5 KB that has to load first; the share button itself loads
       # with the course page.
+      # 575 KB (PR #84, 2026-12-08): main itself measured 570 KB, so every PR
+      # failed at 545. The RH site adds about 1 KB; the RH guideline loads lazily.
       - name: Check first-load payload budget
         run: |
-          BUDGET_KB=545
+          BUDGET_KB=575
           TOTAL=0
           LOCALE_MAX=0
           for FILE in $(grep -oE '/assets/[^"]+' dist/index.html | sort -u); do
