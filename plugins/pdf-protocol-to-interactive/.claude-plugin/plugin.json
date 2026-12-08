@@ -1,0 +1,9 @@
+{
+  "name": "pdf-protocol-to-interactive",
+  "version": "2.0.0",
+  "description": "Turn a PDF clinical protocol, chart booklet or guideline book (Arabic or English) into an interactive, searchable version that keeps the exact printed content and layout: contents, search, zoom, flowchart decision support, fillable forms, calculators and growth charts, verified word for word against the PDF.",
+  "author": { "name": "National Child Health Program, Sudan" },
+  "homepage": "https://github.com/gussaay/child-health-course-monitor/tree/main/plugins/pdf-protocol-to-interactive",
+  "repository": "https://github.com/gussaay/child-health-course-monitor",
+  "keywords": ["clinical-guidelines", "protocol", "pdf", "imnci", "neonatal", "arabic", "interactive"]
+}

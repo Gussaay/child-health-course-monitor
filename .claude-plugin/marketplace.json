@@ -1,0 +1,17 @@
+{
+  "name": "child-health-sudan",
+  "owner": { "name": "National Child Health Program, Sudan" },
+  "metadata": {
+    "description": "Skills of the Sudan National Child Health Program for Claude.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "pdf-protocol-to-interactive",
+      "source": "./plugins/pdf-protocol-to-interactive",
+      "description": "Turn a PDF clinical protocol, chart booklet or guideline book into an interactive, searchable version that keeps the exact printed content and layout.",
+      "version": "2.0.0",
+      "category": "productivity"
+    }
+  ]
+}
