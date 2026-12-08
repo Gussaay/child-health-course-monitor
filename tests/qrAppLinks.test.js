@@ -4,7 +4,7 @@ import { findLinkedParticipant, rememberLinkedParticipant, samePhone } from '../
 
 describe('parseScannedCode', () => {
     it('opens a pre-test link from any of the app\'s addresses', () => {
-        for (const host of ['imnci-courses-monitor.web.app', 'imnci-courses-monitor.firebaseapp.com', 'ch-sudan.web.app', 'emonc-sudan.web.app', 'com.nchp.monitoring.app', 'www.ch-sudan.web.app']) {
+        for (const host of ['imnci-courses-monitor.web.app', 'imnci-courses-monitor.firebaseapp.com', 'ch-sudan.web.app', 'rh-sudan.web.app', 'com.nchp.monitoring.app', 'www.ch-sudan.web.app']) {
             const r = parseScannedCode(`https://${host}/public/test/course/abc123?type=pre-test`);
             expect(r).toMatchObject({ type: 'app', public: true, kind: 'test', testType: 'pre-test', path: '/public/test/course/abc123?type=pre-test' });
         }

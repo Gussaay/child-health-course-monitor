@@ -18,10 +18,10 @@ describe('site modules', () => {
         ['courses', 'courseReport', 'humanResources', 'facilitatorForm', 'admin', 'imciForm', 'meetings'].forEach(v => expect(hidden.has(v)).toBe(true));
     });
 
-    it('EmONC defaults to courses and surveys', () => {
+    it('the RH site (EmONC) defaults to courses, surveys and the guidelines (RH guideline)', () => {
         const hidden = hiddenViewsFor('emonc', null);
-        ['courses', 'participants', 'observe', 'survey'].forEach(v => expect(hidden.has(v)).toBe(false));
-        ['dashboard', 'onlineCourses', 'admin', 'imciForm'].forEach(v => expect(hidden.has(v)).toBe(true));
+        ['courses', 'participants', 'observe', 'survey', 'imciForm'].forEach(v => expect(hidden.has(v)).toBe(false));
+        ['dashboard', 'onlineCourses', 'admin'].forEach(v => expect(hidden.has(v)).toBe(true));
     });
 
     it('uses the saved choice and ignores unknown modules', () => {

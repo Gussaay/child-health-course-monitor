@@ -22,7 +22,7 @@ describe('site apps', () => {
         expect(siteApkUrl(NCHP_URL, SITE_APPS.ch)).toContain('apks%2FCH_Sudan_APP_v37.6.0.apk');
         const appPage = { hostname: 'com.nchp.monitoring.app', origin: 'https://com.nchp.monitoring.app' };
         expect(publicBaseUrl(appPage, { ch: true })).toBe('https://ch-sudan.web.app');
-        expect(publicBaseUrl(appPage, { emonc: true })).toBe('https://emonc-sudan.web.app');
+        expect(publicBaseUrl(appPage, { emonc: true })).toBe('https://rh-sudan.web.app');
         expect(publicBaseUrl(appPage)).toBe('https://imnci-courses-monitor.web.app');
     });
 

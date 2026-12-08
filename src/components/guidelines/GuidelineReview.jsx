@@ -9,11 +9,13 @@ import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Lightbulb, Loader2, MessageSquarePlus, MessageSquare, X } from 'lucide-react';
 import { Spinner } from '../CommonComponents';
 import { isGuidelineBook, readPlace, PLACE_KEYS } from './guidelinesModel';
+import { IS_EMONC_SITE, RH_HOST } from '../../siteMode';
 import { guidelineById, isDraft } from './guidelineCatalog';
 import { GuidelineCover, StatusBadge, useGuideline } from './GuidelineParts';
 import { setTrackContext, trackContext, trackGuideline, useGuidelineSession } from './guidelineTracking';
 
 const NeonatalGuideline = lazy(() => import('./neonatal/NeonatalGuideline'));
+const RhGuideline = lazy(() => import('./rh/RhGuideline'));
 const Calculators = lazy(() => import('./neonatal/Calculators'));
 const Plotters = lazy(() => import('./neonatal/Plotters'));
 const ImnciInteractive = lazy(() => import('./ImnciInteractive'));
@@ -58,6 +60,9 @@ export default function GuidelineReview({ guidelineId, reviewKey, user = null })
     }, [guidelineId, reviewKey]);
 
     if (!base) return <Message text={t('guidelines.review.unknown', 'This guideline is not in the app.')} />;
+    // The RH guideline is reviewed, like it is read, on the RH site only.
+    if (!base.rhOnly && IS_EMONC_SITE) return <Message text={t('rh.not_on_rh_site', 'This guideline is not on the RH site. The RH site holds the reproductive health guidelines only.')} />;
+    if (base.rhOnly && !IS_EMONC_SITE) return <Message text={`${t('rh.review_rh_site', 'Open this review link on the RH site')}: https://${RH_HOST}${window.location.pathname}${window.location.search}`} />;
     if (ok === null) return <Spinner />;
     if (!ok) return <Message text={t('guidelines.review.invalid', 'This review link is not valid or was closed. Ask the guideline editors for a new one.')} />;
     return <ReviewReader base={base} reviewKey={reviewKey} user={user} />;
@@ -83,7 +88,13 @@ function ReviewReader({ base, reviewKey, user }) {
     // Each guideline's own sections: the neonatal book has its flowcharts,
     // calculators and charts; a protocol (IMNCI) its chart booklet and forms.
     const neonatal = isGuidelineBook(base.div);
-    const tabs = neonatal ? [
+    const rh = !!base.rhOnly;
+    const tabs = rh ? [
+        ['protocol', t('guidelines.sections.guideline', 'Interactive guideline')],
+        ['forms', t('guidelines.sections.forms', 'Forms')],
+        ['charts', t('rh.charts', 'Flow charts')],
+        ['calc', t('guidelines.sections.calc', 'Calculators')],
+    ] : neonatal ? [
         ['protocol', t('guidelines.sections.guideline', 'Interactive guideline')],
         ['forms', t('guidelines.sections.forms', 'Forms')],
         ['charts', t('guidelines.sections.decision', 'Flowchart decision support system')],
@@ -120,8 +131,9 @@ function ReviewReader({ base, reviewKey, user }) {
                     {neonatal && ['protocol', 'forms', 'charts'].includes(sec) && <NeonatalGuideline place={{ ...place, sec }} go={go} />}
                     {neonatal && sec === 'calc' && <Calculators place={{ ...place, sec }} go={go} />}
                     {neonatal && sec === 'plots' && <Plotters place={{ ...place, sec }} go={go} />}
-                    {!neonatal && sec === 'protocol' && <ImnciInteractive place={{ ...place, div: base.div, sec }} go={go} />}
-                    {!neonatal && sec === 'forms' && <ImnciForms place={{ ...place, div: base.div, sec }} go={go} />}
+                    {rh && <RhGuideline place={{ ...place, div: base.div, sec }} go={go} />}
+                    {!neonatal && !rh && sec === 'protocol' && <ImnciInteractive place={{ ...place, div: base.div, sec }} go={go} />}
+                    {!neonatal && !rh && sec === 'forms' && <ImnciForms place={{ ...place, div: base.div, sec }} go={go} />}
                 </div>
             </Suspense>
             <ReviewBox guideline={guideline} reviewKey={reviewKey} place={{ ...place, sec }} me={me} setMe={setMe} user={user} sent={sent} onSent={() => setSent((n) => n + 1)} />
