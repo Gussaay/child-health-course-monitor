@@ -32,16 +32,19 @@ import { BackArrow, IS_NATIVE, MenuGrid, MenuTile, Spinner, useInPageBack } from
 import { useFormTitle } from '../../utils/pageChrome';
 import { LIBRARY_SERVICES, itemsFor, isDraftItem, libraryPath } from '../library/libraryModel';
 import { listLibraryItems } from '../library/libraryData';
-import { readPlace, placePath, PLACE_KEYS, hasInteractive, isGuidelineBook } from './guidelinesModel';
-import { AGE_DIVISIONS, AGE_GROUPS, SHARED_DIVISIONS, ageOfDivision, canOpen, guidelineOfDivision, guidelinesOfAge, isDraft } from './guidelineCatalog';
+import { readPlace, placePath, PLACE_KEYS, hasInteractive, isGuidelineBook, isRhBook, RH_SECTIONS } from './guidelinesModel';
+import { AGE_DIVISIONS, AGE_GROUPS, RH_GROUP, SHARED_DIVISIONS, ageOfDivision, canOpen, guidelineOfDivision, guidelinesOfAge, isDraft } from './guidelineCatalog';
 import { GuidelineCard, useGuideline } from './GuidelineParts';
 import { setTrackContext, useGuidelineSession } from './guidelineTracking';
 import { publicBaseUrl } from '../../utils/publicLink';
+import { IS_EMONC_SITE, RH_HOST, EMONC_SITE_TITLE } from '../../siteMode';
+import './arabic';
 
 const ImnciInteractive = lazy(() => import('./ImnciInteractive'));
 const PdfVersion = lazy(() => import('./PdfVersion'));
 const ImnciForms = lazy(() => import('./ImnciForms'));
 const NeonatalGuideline = lazy(() => import('./neonatal/NeonatalGuideline'));
+const RhGuideline = lazy(() => import('./rh/RhGuideline'));
 const IMNCIRecordingForm = lazy(() => import('../imnci/form'));
 const ManageDivision = lazy(() => import('./ManageDivision'));
 const QuickLinks = lazy(() => import('./neonatal/QuickLinks'));
@@ -50,8 +53,11 @@ const Plotters = lazy(() => import('./neonatal/Plotters'));
 const GuidelineSettings = lazy(() => import('./GuidelineSettings'));
 const GuidelineDashboard = lazy(() => import('./GuidelineDashboard'));
 
-const AGE_ICONS = { newborn: Baby, childhood: Smile, adolescent: UserRound };
-const AGE_TONES = { newborn: 'bg-rose-100 text-rose-700', childhood: 'bg-sky-100 text-sky-700', adolescent: 'bg-violet-100 text-violet-700' };
+const AGE_ICONS = { newborn: Baby, childhood: Smile, adolescent: UserRound, rh: HeartPulse };
+const AGE_TONES = { newborn: 'bg-rose-100 text-rose-700', childhood: 'bg-sky-100 text-sky-700', adolescent: 'bg-violet-100 text-violet-700', rh: 'bg-fuchsia-100 text-fuchsia-700' };
+// The age groups, and Reproductive Health (its guidelines open only on the RH site).
+const GROUPS = [...AGE_GROUPS, RH_GROUP];
+const RH_LINK = `https://${RH_HOST}`;
 // Programmes for every age: beside the age groups on the first page.
 const OTHER_DIVISIONS = LIBRARY_SERVICES.filter((d) => SHARED_DIVISIONS.includes(d.key));
 // A guideline's tabs for its managers (the guideline itself, then the editors' tabs).
@@ -97,7 +103,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     const [place, go] = usePlace();
     const title = t('landing.modules.imci', 'Protocols and Guidelines');
     const division = LIBRARY_SERVICES.find((d) => d.key === place.div) || null;
-    const age = AGE_GROUPS.find((a) => a.key === (division ? ageOfDivision(division.key) : place.age)) || null;
+    const age = GROUPS.find((a) => a.key === (division ? ageOfDivision(division.key) : place.age)) || null;
     const divShort = (d) => t(`library.services.short.${d.titleKey}`, d.short);
     const divTitle = (d) => t(`library.services.${d.titleKey}`, d.title);
     const ageLabel = (a) => t(`guidelines.age.${a.key}`, a.label);
@@ -113,16 +119,20 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     // The guideline of this division (a national guidelines book), with its saved settings.
     const book = division ? guidelineOfDivision(division.key) : null;
     const { guideline, reload } = useGuideline(book?.id || '', { skip: !book });
-    const mayRead = canOpen(guideline, { canManage: canEditGuideline });
+    // The RH guideline is opened only on the RH site (rh-sudan.web.app).
+    const rhBlocked = !IS_EMONC_SITE && (age?.key === RH_GROUP.key || !!book?.rhOnly);
+    const mayRead = canOpen(guideline, { canManage: canEditGuideline }) && !rhBlocked;
+    const rhBook = !!division && isRhBook(division.key) && !!book?.rhOnly;
+    const anyBook = !!division && (isGuidelineBook(division.key) || rhBook);
 
     // Usage, for the guideline's dashboard: who, and the time spent reading it.
-    if (guideline) setTrackContext({ guidelineId: guideline.id, viewer, entry: 'app' });
+    if (guideline && !rhBlocked) setTrackContext({ guidelineId: guideline.id, viewer, entry: 'app' });
     useGuidelineSession(!!guideline && mayRead && READER_SECTIONS.includes(place.sec));
 
     const secName = (s) => ({
-        protocol: division && isGuidelineBook(division.key) ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
+        protocol: anyBook ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
         forms: t('guidelines.sections.forms', 'Forms'),
-        charts: t('guidelines.sections.decision', 'Flowchart decision support system'),
+        charts: rhBook ? t('rh.charts', 'Flow charts') : t('guidelines.sections.decision', 'Flowchart decision support system'),
         calc: t('guidelines.sections.calc', 'Calculators'),
         plots: t('guidelines.sections.plots', 'Growth & bilirubin charts'),
         records: t('guidelines.records.title', 'Patient records & reports'),
@@ -132,7 +142,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     }[s] || s);
 
     // Inside a guidelines book the title says where you are, so the path under it is not repeated.
-    const inBook = !!(division && isGuidelineBook(division.key) && place.sec && READER_SECTIONS.includes(place.sec));
+    const inBook = !!(anyBook && place.sec && READER_SECTIONS.includes(place.sec));
     // Only the Android app's own top bar names the page (it has no room for the path).
     let headTitle = title;
     const bookName = book ? (book.id === 'ssn' ? t('guidelines.neonatal.book_short_title', 'Sudan National Neonatal Guidelines') : (book.short || book.title)) : '';
@@ -162,17 +172,32 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
         const id = String(topic || '');
         const m = id.match(/^(form|chart):(.+)$/);
         const imnci = id.match(/^(child|infant)\/(.*)$/);
-        if (m && !isGuidelineBook(division.key)) go({ div: division.key, sec: 'forms', form: m[2] });
+        const rh = id.match(/^(form|chart|calc):(.+)$/);
+        if (rh && rhBook) go({ div: division.key, sec: { form: 'forms', chart: 'charts', calc: 'calc' }[rh[1]], part: rh[2] });
+        else if (m && !isGuidelineBook(division.key)) go({ div: division.key, sec: 'forms', form: m[2] });
         else if (m) go({ div: division.key, sec: m[1] === 'form' ? 'forms' : 'charts', part: m[2] });
         else if (imnci) go({ div: division.key, sec: 'protocol', part: imnci[1], topic: imnci[2] === 'start' ? '' : imnci[2] });
         else go({ div: division.key, sec: 'protocol', topic: id });
     };
 
+    const rhWall = (
+        <div className="rounded-xl border border-dashed border-fuchsia-300 bg-fuchsia-50 p-8 text-center text-fuchsia-900" data-testid="pg-rh-only">
+            <HeartPulse className="mx-auto mb-2" />
+            <p>{t('rh.only_rh_site', 'The RH guideline opens only on the website of the {{name}}.', { name: EMONC_SITE_TITLE })}</p>
+            <a href={`${RH_LINK}${placePath(place)}`} className="mt-3 inline-flex items-center gap-1 font-bold text-fuchsia-800 underline">
+                {RH_HOST} <ExternalLink size={14} />
+            </a>
+        </div>
+    );
+
     let body;
-    if (!division && !age) {
+    if (rhBlocked) {
+        body = rhWall;
+    } else if (!division && !age) {
         body = (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="pg-ages">
-                {AGE_GROUPS.map((a) => {
+                {/* The RH site: Reproductive Health first. */}
+                {(IS_EMONC_SITE ? [RH_GROUP, ...AGE_GROUPS] : AGE_GROUPS).map((a) => {
                     const Icon = AGE_ICONS[a.key] || Library;
                     const n = guidelinesOfAge(a.key).length + AGE_DIVISIONS[a.key].length;
                     return (
@@ -190,7 +215,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
         body = <AgeHome age={age} canEditGuideline={canEditGuideline} go={go} divShort={divShort} divTitle={divTitle} />;
     } else if (!place.sec) {
         body = guideline && !mayRead ? draftWall : (
-            <DivisionHome division={division} canManage={canManage} records={!isPublic} onOpen={(sec) => go({ div: division.key, sec })} go={go} />
+            <DivisionHome division={division} rhBook={rhBook} canManage={canManage} records={!isPublic} onOpen={(sec) => go({ div: division.key, sec })} go={go} />
         );
     } else if (guideline && !mayRead) {
         body = draftWall;
@@ -198,6 +223,7 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
         body = (
             <Suspense fallback={<Spinner />}>
                 <div key={`${place.div}-${place.sec}`}>
+                    {rhBook && RH_SECTIONS.includes(place.sec) && <RhGuideline place={place} go={go} />}
                     {['protocol', 'forms', 'charts'].includes(place.sec) && isGuidelineBook(place.div) && (
                         <NeonatalGuideline place={place} go={go} />
                     )}
@@ -209,10 +235,10 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
                     {place.sec === 'dashboard' && guideline && (canEditGuideline
                         ? <GuidelineDashboard guideline={guideline} place={place} go={go} openTopic={openTopic} />
                         : <p className="p-4 text-sm text-slate-500">{t('guidelines.manage.none', 'Nothing to manage here with your role.')}</p>)}
-                    {place.sec === 'protocol' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
+                    {place.sec === 'protocol' && !isGuidelineBook(place.div) && !rhBook && (hasInteractive(place.div)
                         ? <ImnciInteractive place={place} go={go} />
                         : <NotYet division={division} what="protocol" />)}
-                    {place.sec === 'forms' && !isGuidelineBook(place.div) && (hasInteractive(place.div)
+                    {place.sec === 'forms' && !isGuidelineBook(place.div) && !rhBook && (hasInteractive(place.div)
                         ? <ImnciForms place={place} go={go} />
                         : <NotYet division={division} what="forms" />)}
                     {place.sec === 'records' && !isPublic && (
@@ -335,9 +361,20 @@ function SectionCard({ icon: Icon, title, desc, onClick, tone = 'bg-sky-100 text
     );
 }
 
-function DivisionHome({ division, canManage, records = true, onOpen, go }) {
+function DivisionHome({ division, rhBook = false, canManage, records = true, onOpen, go }) {
     const { t } = useTranslation();
     const book = isGuidelineBook(division.key);
+    if (rhBook) {
+        // The RH guideline: its text, forms, flow charts and calculators (Manage is in its tabs).
+        return (
+            <div className="grid gap-3 sm:grid-cols-2" data-testid="pg-sections">
+                <SectionCard icon={Stethoscope} testId="pg-sec-protocol" onClick={() => onOpen('protocol')} title={t('guidelines.sections.guideline', 'Interactive guideline')} />
+                <SectionCard icon={FileText} tone="bg-emerald-100 text-emerald-700" testId="pg-sec-forms" onClick={() => onOpen('forms')} title={t('guidelines.sections.forms', 'Forms')} />
+                <SectionCard icon={LineChart} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-charts" onClick={() => onOpen('charts')} title={t('rh.charts', 'Flow charts')} />
+                <SectionCard icon={Calculator} tone="bg-sky-100 text-sky-700" testId="pg-sec-calc" onClick={() => onOpen('calc')} title={t('guidelines.sections.calc', 'Calculators')} />
+            </div>
+        );
+    }
     return (
         <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2" data-testid="pg-sections">

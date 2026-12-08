@@ -13,12 +13,13 @@
 import { IS_EMONC_SITE, IS_CH_SITE } from '../siteMode';
 
 export const LIVE_SITE = 'https://imnci-courses-monitor.web.app';
-export const EMONC_LIVE_SITE = 'https://emonc-sudan.web.app';
+// The National Reproductive Health Program site (it replaced emonc-sudan.web.app).
+export const EMONC_LIVE_SITE = 'https://rh-sudan.web.app';
 export const CH_LIVE_SITE = 'https://ch-sudan.web.app';
 export const LIVE_HOSTS = [
     'imnci-courses-monitor.web.app', 'imnci-courses-monitor.firebaseapp.com',
     'ch-sudan.web.app', 'ch-sudan.firebaseapp.com',
-    'emonc-sudan.web.app', 'emonc-sudan.firebaseapp.com',
+    'rh-sudan.web.app', 'rh-sudan.firebaseapp.com',
 ];
 
 export function publicBaseUrl(location = typeof window !== 'undefined' ? window.location : null, { emonc = IS_EMONC_SITE, ch = IS_CH_SITE } = {}) {

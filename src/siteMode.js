@@ -3,13 +3,22 @@
 //   imnci-courses-monitor.web.app                        the full app
 //   ch-sudan.web.app                                     only the modules chosen in Admin > Sites
 //                                                        (default: Dashboard and Online Courses)
-//   emonc-sudan.web.app                                  only the modules chosen in Admin > Sites
-//                                                        (default: Courses and Surveys),
-//                                                        and only the EmONC package in it
+//   rh-sudan.web.app                                     the National Reproductive Health Program
+//                                                        site (it replaced the retired
+//                                                        emonc-sudan.web.app): only the modules chosen
+//                                                        in Admin > Sites (default: Courses, Surveys and
+//                                                        Protocols and Guidelines), only the EmONC
+//                                                        package in it, and the RH guideline, which no
+//                                                        other site shows
+// Inside the code this site keeps the id 'emonc' (IS_EMONC_SITE, VITE_SITE=emonc,
+// the Android flavor, meta/siteSettings sites.emonc), so saved settings and the
+// installed app carry over.
 // The site is told apart by its address at run time, so every site gets the
 // exact same files. `VITE_SITE=emonc npm run dev` shows the EmONC site locally.
 
-const EMONC_HOSTS = ['emonc-sudan.web.app', 'emonc-sudan.firebaseapp.com'];
+// The old addresses still count as this site, in case they are ever served again.
+export const RH_HOST = 'rh-sudan.web.app';
+const EMONC_HOSTS = [RH_HOST, 'rh-sudan.firebaseapp.com', 'emonc-sudan.web.app', 'emonc-sudan.firebaseapp.com'];
 
 const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
 
@@ -28,9 +37,12 @@ export const CH_SITE_TITLE_AR = 'التدريب الإلكتروني والمو�
 // Shown in the header on phones and tablets, where the full name does not fit.
 export const CH_SHORT_TITLE = 'Sudan Child Health';
 
-export const EMONC_SITE_TITLE = 'Emergency Obstetrics and Newborn Care (EmONC)';
+// The same words are in scripts/emoncPage.js (page title and link previews),
+// functions/*LinkPage.js and the Android app name (android/app/src/emonc/res).
+export const EMONC_SITE_TITLE = 'National Reproductive Health Program';
+export const EMONC_SITE_TITLE_AR = 'البرنامج القومي للصحة الإنجابية';
 // Shown in the header on phones and tablets, where the full name does not fit.
-export const EMONC_SHORT_TITLE = 'EmONC';
+export const EMONC_SHORT_TITLE = 'RH Program';
 
 // The EmONC site's logo, used instead of the Child Health Program logo in the
 // header, the loading screen, the browser tab and the installed-app icon.
@@ -40,7 +52,7 @@ export const EMONC_SHORT_TITLE = 'EmONC';
 export const EMONC_LOGO_URL = '/emonc-logo.png';
 
 // Used where the main site shows "NCHP Logo".
-export const EMONC_LOGO_ALT = 'EmONC logo';
+export const EMONC_LOGO_ALT = 'National Reproductive Health Program logo';
 
 // Each site has its own Android app (android/app/build.gradle productFlavors).
 // The EmONC and ch-sudan apps are built from this same code with
@@ -54,14 +66,14 @@ const NCHP_APK_PREFIX = 'National_Child_Health_Program_APP_v';
 // deploy.yml SITE_APPS and android/app/build.gradle productFlavors list the same apps.
 export const SITE_APPS = {
     nchp: { package: 'com.nchp.monitoring.app', name: 'NCHP', versionFile: 'native-version.json', updateManifest: 'latest/update.json', apkFilePrefix: NCHP_APK_PREFIX, downloadName: 'NCHP' },
-    emonc: { package: 'com.nchp.monitoring.emonc', name: 'EmONC', versionFile: 'native-version-emonc.json', updateManifest: 'latest-emonc/update.json', apkFilePrefix: 'EmONC_APP_v', downloadName: 'EmONC' },
+    emonc: { package: 'com.nchp.monitoring.emonc', name: 'National Reproductive Health Program', versionFile: 'native-version-emonc.json', updateManifest: 'latest-emonc/update.json', apkFilePrefix: 'EmONC_APP_v', downloadName: 'RH-Sudan' },
     ch: { package: 'com.nchp.monitoring.ch', name: 'Sudan Child Health Online Training and Guidelines', versionFile: 'native-version-ch.json', updateManifest: 'latest-ch/update.json', apkFilePrefix: 'CH_Sudan_APP_v', downloadName: 'CH-Sudan' },
 };
 // What each app is called where it is offered (the get-the-app bar, the
 // "Share app" message). The ch-sudan subtitle is the one Qusay chose.
 export const SITE_APP_TEXT = {
     nchp: { title: 'National Child Health Program', titleAr: 'البرنامج القومي لصحة الطفل', subtitle: 'Program & Course Monitoring System', subtitleAr: 'نظام متابعة البرامج والدورات' },
-    emonc: { title: 'EmONC', titleAr: 'EmONC', subtitle: 'Course Monitoring System', subtitleAr: 'نظام متابعة الدورات' },
+    emonc: { title: EMONC_SITE_TITLE, titleAr: EMONC_SITE_TITLE_AR, subtitle: 'Courses, surveys and RH guidelines', subtitleAr: 'الدورات والمسوحات وموجهات الصحة الإنجابية' },
     ch: { title: CH_SITE_TITLE, titleAr: CH_SITE_TITLE_AR, subtitle: 'National Child Health Program', subtitleAr: 'البرنامج القومي لصحة الطفل' },
 };
 export const NATIVE_APP_ID = IS_EMONC_SITE ? 'emonc' : IS_CH_SITE ? 'ch' : 'nchp';
@@ -92,7 +104,7 @@ export const CURRENT_SITE = IS_EMONC_SITE ? 'emonc' : IS_CH_SITE ? 'ch' : 'main'
 
 // The sites Admin > Sites manages, in the order shown there.
 export const MANAGED_SITES = [
-    { id: 'emonc', name: 'EmONC', host: 'emonc-sudan.web.app' },
+    { id: 'emonc', name: 'National Reproductive Health Program', host: RH_HOST },
     { id: 'ch', name: 'CH Sudan', host: 'ch-sudan.web.app' },
 ];
 
@@ -131,7 +143,7 @@ export const MAIN_SITE_ONLY_VIEWS = ['admin', 'onlineCoursesManage', 'protocolMa
 
 // What each site shows until a super user saves a choice in Admin > Sites.
 export const DEFAULT_SITE_MODULES = {
-    emonc: ['courses', 'survey'],
+    emonc: ['courses', 'survey', 'imciForm'],
     ch: ['dashboard', 'onlineCourses'],
 };
 
@@ -155,5 +167,8 @@ export function hiddenViewsFor(site, settings) {
     // ch-sudan is the online-course site: every signed-in user gets Online
     // Courses there, whatever module list was saved in Admin > Sites.
     if (site === 'ch') hidden.delete('onlineCourses');
+    // The RH site is where the RH guideline lives (Protocols and Guidelines),
+    // so it always shows that module, whatever was saved in Admin > Sites.
+    if (site === 'emonc') hidden.delete('imciForm');
     return hidden;
 }

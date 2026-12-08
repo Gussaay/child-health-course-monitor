@@ -8,7 +8,7 @@ const { SITE_APPS, SITE_APP_TEXT } = await import('../src/siteMode.js');
 describe('share the app', () => {
     it('names the APK after its own app', () => {
         expect(shareAppFileName('3.2', SITE_APPS.ch)).toBe('CH-Sudan-v3.2.apk');
-        expect(shareAppFileName('', SITE_APPS.emonc)).toBe('EmONC.apk');
+        expect(shareAppFileName('', SITE_APPS.emonc)).toBe('RH-Sudan.apk');
     });
     it('gives the ch-sudan app its subtitle', () => {
         expect(SITE_APP_TEXT.ch.title).toBe('Sudan Child Health Online Training and Guidelines');

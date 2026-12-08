@@ -20,6 +20,7 @@ const AR = {
             clear_form: 'امسح الاستمارة',
         },
         pdf: { download: 'تنزيل PDF', open: 'فتح PDF' },
+        age: { rh: 'الصحة الإنجابية' },
         // The national neonatal guidelines (English book; only the screen's labels are Arabic).
         neonatal: {
             tab_text: 'نص الدليل',
@@ -203,6 +204,21 @@ const AR = {
         },
     },
     clinical_ui: { protocol: { topics: { __counsel: 'نصح الأم', __followup: 'رعاية المتابعة' } } },
+    // The RH guideline (English book; only the screen's labels are Arabic).
+    rh: {
+        charts: 'المخططات الانسيابية',
+        search: 'ابحث في الدليل',
+        results: '{{count}} نتيجة',
+        page: 'صفحة',
+        pages: 'الصفحة المطبوعة',
+        where: 'في الدليل',
+        failed: 'تعذّر تحميل الدليل. تحقق من الاتصال وحاول مرة أخرى.',
+        review_rh_site: 'افتح رابط المراجعة هذا على موقع الصحة الإنجابية',
+        only_rh_site: 'دليل الصحة الإنجابية يُفتح فقط على موقع {{name}}.',
+        flow: { hint: 'اضغط على إجابة لتتبع مسارها، واضغط عليها مرة أخرى لترى كل المسارات كما طُبعت.', all: 'اعرض كل الإجابات' },
+        calc: { from: 'يطبّق القاعدة المطبوعة' },
+        form: { clear: 'امسح الاستمارة', print: 'اطبع', aid: 'أداة عمل: لا يُحفظ شيء مما تكتبه هنا. اطبعها لتحفظها مع ملف المريضة.' },
+    },
 };
 
 const add = () => i18n.addResourceBundle('ar', 'translation', AR, true, true);

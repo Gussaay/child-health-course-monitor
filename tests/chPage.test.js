@@ -27,7 +27,7 @@ describe('ch-sudan start page and link previews', () => {
         expect(source).toContain('property="og:image" content="https://imnci-courses-monitor.web.app/og-main.png"');
         const emonc = makeEmoncHtml(source);
         expect(emonc.match(/property="og:title"/g)).toHaveLength(1);
-        expect(emonc).toContain('og:title" content="Emergency Obstetrics');
+        expect(emonc).toContain('og:title" content="National Reproductive Health Program');
     });
 });
 

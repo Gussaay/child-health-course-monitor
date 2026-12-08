@@ -29,6 +29,10 @@ export const MANAGE_SECTION = 'manage';
 // (built from the PDF, neonatal/).
 export const INTERACTIVE_DIVISIONS = ['IMNCI', 'Small & Sick Newborn'];
 export const isGuidelineBook = (key) => key === 'Small & Sick Newborn';
+// The RH guideline (maternal death protocols, rh/), under EmONC: a book with
+// flow charts, forms and calculators, opened only on the RH site.
+export const isRhBook = (key) => key === 'EmONC';
+export const RH_SECTIONS = ['protocol', 'forms', 'charts', 'calc'];
 
 export const isDivision = (key) => DIVISIONS.some((d) => d.key === key);
 export const hasInteractive = (key) => INTERACTIVE_DIVISIONS.includes(key);
@@ -52,7 +56,7 @@ export function readPlace(search = '') {
     const rawSec = p.get('sec') || '';
     const sec = div && ALL_SECTIONS.includes(rawSec)
         && (!IMNCI_EXTRA_SECTIONS.includes(rawSec) || div === 'IMNCI')
-        && (!BOOK_EXTRA_SECTIONS.includes(rawSec) || isGuidelineBook(div))
+        && (!BOOK_EXTRA_SECTIONS.includes(rawSec) || isGuidelineBook(div) || (isRhBook(div) && RH_SECTIONS.includes(rawSec)))
         // Settings and Dashboard: every division that has a national guideline (IMNCI too).
         && (!BOOK_ADMIN_SECTIONS.includes(rawSec) || !!guidelineOfDivision(div)) ? rawSec : '';
     return {
