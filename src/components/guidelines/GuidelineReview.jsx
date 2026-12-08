@@ -61,6 +61,7 @@ export default function GuidelineReview({ guidelineId, reviewKey, user = null })
 
     if (!base) return <Message text={t('guidelines.review.unknown', 'This guideline is not in the app.')} />;
     // The RH guideline is reviewed, like it is read, on the RH site only.
+    if (!base.rhOnly && IS_EMONC_SITE) return <Message text={t('rh.not_on_rh_site', 'This guideline is not on the RH site. The RH site holds the reproductive health guidelines only.')} />;
     if (base.rhOnly && !IS_EMONC_SITE) return <Message text={`${t('rh.review_rh_site', 'Open this review link on the RH site')}: https://${RH_HOST}${window.location.pathname}${window.location.search}`} />;
     if (ok === null) return <Spinner />;
     if (!ok) return <Message text={t('guidelines.review.invalid', 'This review link is not valid or was closed. Ask the guideline editors for a new one.')} />;

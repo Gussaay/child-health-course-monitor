@@ -103,7 +103,8 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     const [place, go] = usePlace();
     const title = t('landing.modules.imci', 'Protocols and Guidelines');
     const division = LIBRARY_SERVICES.find((d) => d.key === place.div) || null;
-    const age = GROUPS.find((a) => a.key === (division ? ageOfDivision(division.key) : place.age)) || null;
+    // The RH site holds only Reproductive Health: its first page is that group.
+    const age = GROUPS.find((a) => a.key === (division ? ageOfDivision(division.key) : (IS_EMONC_SITE ? RH_GROUP.key : place.age))) || null;
     const divShort = (d) => t(`library.services.short.${d.titleKey}`, d.short);
     const divTitle = (d) => t(`library.services.${d.titleKey}`, d.title);
     const ageLabel = (a) => t(`guidelines.age.${a.key}`, a.label);
@@ -121,6 +122,8 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     const { guideline, reload } = useGuideline(book?.id || '', { skip: !book });
     // The RH guideline is opened only on the RH site (rh-sudan.web.app).
     const rhBlocked = !IS_EMONC_SITE && (age?.key === RH_GROUP.key || !!book?.rhOnly);
+    // And the RH site shows no child health guideline or programme (old links included).
+    const childOnRh = IS_EMONC_SITE && !!division && age?.key !== RH_GROUP.key;
     const mayRead = canOpen(guideline, { canManage: canEditGuideline }) && !rhBlocked;
     const rhBook = !!division && isRhBook(division.key) && !!book?.rhOnly;
     const anyBook = !!division && (isGuidelineBook(division.key) || rhBook);
@@ -150,13 +153,13 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     else if (age) headTitle = ageLabel(age);
     let goUp;
     if (division) goUp = () => go(place.sec ? { div: division.key } : (age ? { age: age.key } : {}));
-    else if (age) goUp = () => go({});
+    else if (age && !IS_EMONC_SITE) goUp = () => go({});
     // Android app: the title goes in the app's own top bar (not repeated below it),
     // and that bar's arrow goes up one level here.
-    useFormTitle(headTitle, '', IS_NATIVE && !!(division || age));
-    useInPageBack(goUp, IS_NATIVE && !!(division || age));
+    useFormTitle(headTitle, '', IS_NATIVE && !!goUp);
+    useInPageBack(goUp, IS_NATIVE && !!goUp);
     const crumbs = [{ label: title, to: {} }];
-    if (age) crumbs.push({ label: ageLabel(age), to: { age: age.key } });
+    if (age && !IS_EMONC_SITE) crumbs.push({ label: ageLabel(age), to: { age: age.key } });
     if (division) crumbs.push({ label: book ? bookName : divShort(division), to: { div: division.key } });
     if (division && place.sec) crumbs.push({ label: secName(place.sec), to: null });
 
@@ -193,6 +196,13 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     let body;
     if (rhBlocked) {
         body = rhWall;
+    } else if (childOnRh) {
+        body = (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600" data-testid="pg-not-on-rh">
+                <p>{t('rh.not_on_rh_site', 'This guideline is not on the RH site. The RH site holds the reproductive health guidelines only.')}</p>
+                <button type="button" onClick={() => go({})} className="mt-3 font-bold text-sky-700 underline">{ageLabel(RH_GROUP)}</button>
+            </div>
+        );
     } else if (!division && !age) {
         body = (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="pg-ages">
