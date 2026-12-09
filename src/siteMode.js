@@ -72,7 +72,7 @@ export const SITE_APPS = {
 // "Share app" message). The ch-sudan subtitle is the one Qusay chose.
 export const SITE_APP_TEXT = {
     nchp: { title: 'National Child Health Program', titleAr: 'البرنامج القومي لصحة الطفل', subtitle: 'Program & Course Monitoring System', subtitleAr: 'نظام متابعة البرامج والدورات' },
-    emonc: { title: EMONC_SITE_TITLE, titleAr: EMONC_SITE_TITLE_AR, subtitle: 'Courses, surveys and RH guidelines', subtitleAr: 'الدورات والمسوحات وموجهات الصحة الإنجابية' },
+    emonc: { title: EMONC_SITE_TITLE, titleAr: EMONC_SITE_TITLE_AR, subtitle: 'Program Monitoring System', subtitleAr: 'نظام متابعة البرامج' },
     ch: { title: CH_SITE_TITLE, titleAr: CH_SITE_TITLE_AR, subtitle: 'National Child Health Program', subtitleAr: 'البرنامج القومي لصحة الطفل' },
 };
 export const NATIVE_APP_ID = IS_EMONC_SITE ? 'emonc' : IS_CH_SITE ? 'ch' : 'nchp';

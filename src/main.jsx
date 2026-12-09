@@ -32,7 +32,7 @@ window.Buffer = Buffer;
 if (IS_EMONC_SITE) {
     document.title = EMONC_SITE_TITLE;
     document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((l) => { l.href = EMONC_LOGO_URL; });
-    document.querySelector('meta[name="description"]')?.setAttribute('content', `${EMONC_SITE_TITLE} - Course Monitoring System`);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', `${EMONC_SITE_TITLE} - Program Monitoring System`);
     document.querySelector('#boot-splash img')?.setAttribute('src', EMONC_LOGO_URL);
 }
 
