@@ -65,7 +65,7 @@ const NCHP_APK_PREFIX = 'National_Child_Health_Program_APP_v';
 // deploy.yml SITE_APPS and android/app/build.gradle productFlavors list the same apps.
 export const SITE_APPS = {
     nchp: { package: 'com.nchp.monitoring.app', name: 'NCHP', versionFile: 'native-version.json', updateManifest: 'latest/update.json', apkFilePrefix: NCHP_APK_PREFIX, downloadName: 'NCHP' },
-    emonc: { package: 'com.nchp.monitoring.emonc', name: 'National Reproductive Health Program', versionFile: 'native-version-emonc.json', updateManifest: 'latest-emonc/update.json', apkFilePrefix: 'EmONC_APP_v', downloadName: 'RH-Sudan' },
+    emonc: { package: 'com.nchp.monitoring.emonc', name: 'RH Program', versionFile: 'native-version-emonc.json', updateManifest: 'latest-emonc/update.json', apkFilePrefix: 'RH_Program_APP_v', downloadName: 'RH-Program' },
     ch: { package: 'com.nchp.monitoring.ch', name: 'Sudan Child Health Online Training and Guidelines', versionFile: 'native-version-ch.json', updateManifest: 'latest-ch/update.json', apkFilePrefix: 'CH_Sudan_APP_v', downloadName: 'CH-Sudan' },
 };
 // What each app is called where it is offered (the get-the-app bar, the
