@@ -13,7 +13,7 @@
 // It is opened only on the RH site (rh-sudan.web.app): ProtocolsGuidelines.
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ListTree, Search, X } from 'lucide-react';
 import { Spinner } from '../../CommonComponents';
 import '../arabic';
 import { useHighlight, HIGHLIGHT_CSS } from '../useSearchHighlight';
@@ -59,7 +59,8 @@ export default function RhGuideline({ place, go, preloaded = null }) {
     const list = useMemo(() => (doc ? sectionList(doc) : []), [doc]);
     const index = useMemo(() => (doc ? buildIndex(doc) : []), [doc]);
     const results = useMemo(() => (mode === 'protocol' ? search(index, query) : []), [index, query, mode]);
-    const here = doc ? findSection(doc, place.topic) : null;
+    // No topic: the start page (the full contents), like the neonatal guideline.
+    const here = doc && place.topic ? findSection(doc, place.topic) : null;
     const forms = useMemo(() => (doc ? blocksOfType(doc, 'form') : []), [doc]);
     const flows = useMemo(() => (doc ? blocksOfType(doc, 'flow') : []), [doc]);
     const calcs = useMemo(() => (doc ? blocksOfType(doc, 'calc') : []), [doc]);
@@ -106,12 +107,13 @@ export default function RhGuideline({ place, go, preloaded = null }) {
 
     let body;
     if (mode === 'protocol') {
-        const i = here.index;
-        const prev = list[i - 1];
-        const next = list[i + 1];
+        const i = here ? here.index : -1;
+        const prev = here ? list[i - 1] : null;
+        const next = here ? list[i + 1] : list[0];
         body = (
             <>
                 <div className="flex flex-wrap items-center gap-2" data-print-hide="">
+                    {here && (
                     <label className="min-w-0 flex-1 basis-64">
                         <span className="sr-only">{t('guidelines.contents', 'Contents')}</span>
                         <select value={topic} onChange={(e) => openSection(e.target.value)} data-testid="rh-section-select"
@@ -123,6 +125,7 @@ export default function RhGuideline({ place, go, preloaded = null }) {
                             ))}
                         </select>
                     </label>
+                    )}
                     <label className="relative min-w-0 flex-1 basis-56">
                         <span className="sr-only">{t('rh.search', 'Search the guideline')}</span>
                         <Search size={16} className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -145,6 +148,8 @@ export default function RhGuideline({ place, go, preloaded = null }) {
                             ))}
                         </ul>
                     </div>
+                ) : !here ? (
+                    <Contents doc={doc} onOpen={openSection} />
                 ) : (
                     <article ref={bodyRef} className="rounded-2xl border border-slate-200 bg-white p-3 text-[15px] text-slate-800 sm:p-5" data-testid="rh-section">
                         <p className="text-xs font-bold uppercase tracking-wide text-rose-700">{here.chapter.title}</p>
@@ -153,6 +158,7 @@ export default function RhGuideline({ place, go, preloaded = null }) {
                         {here.section.blocks.map((b) => <Block key={b.bid} b={b} />)}
                     </article>
                 )}
+                {here && (
                 <nav className="flex items-stretch justify-between gap-2" data-print-hide="">
                     {prev ? (
                         <button type="button" onClick={() => openSection(topicOf(prev.chapter, prev.section))} data-testid="rh-prev"
@@ -167,6 +173,11 @@ export default function RhGuideline({ place, go, preloaded = null }) {
                         </button>
                     ) : <span className="flex-1" />}
                 </nav>
+                )}
+                {here && (
+                    <button type="button" onClick={() => { setHighlight(''); go({ div: RH_DIVISION, sec: 'protocol' }); }} data-testid="rh-to-contents" data-print-hide=""
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline"><ListTree size={16} /> {t('guidelines.contents', 'Contents')}</button>
+                )}
             </>
         );
     } else {
@@ -201,6 +212,73 @@ export default function RhGuideline({ place, go, preloaded = null }) {
                 {!preloaded && <Suspense fallback={null}><PdfVersion target={`${RH_DIVISION}:protocol`} compact /></Suspense>}
             </div>
             {body}
+        </div>
+    );
+}
+
+// The start page: the whole book as a table of contents, like the printed
+// contents page. The front pages (preface, acknowledgement, committees,
+// abbreviations, introduction) come first, then chapter 1 onwards. On a phone
+// a chapter opens with a tap; on a wider screen every chapter is open.
+const countOf = (section, type) => {
+    let n = 0;
+    const walk = (bs) => bs.forEach((b) => { if (b.type === type && !(type === 'table' && b.inForm)) n += 1; if (b.blocks) walk(b.blocks); });
+    walk(section.blocks);
+    return n;
+};
+function Contents({ doc, onOpen }) {
+    const { t } = useTranslation();
+    const [open, setOpen] = useState(() => new Set());
+    const toggle = (id) => setOpen((cur) => { const next = new Set(cur); if (next.has(id)) next.delete(id); else next.add(id); return next; });
+    let n = 0;
+    return (
+        <div className="space-y-2.5" data-testid="rh-contents" dir="ltr">
+            <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900"><ListTree size={20} className="text-rose-700" /> {t('guidelines.contents', 'Contents')}</h3>
+            <ol className="space-y-2 md:block md:columns-2 md:gap-3 md:space-y-0 xl:columns-3">
+                {doc.chapters.map((c) => {
+                    const front = c.id === 'front';
+                    const refs = c.id === 'references';
+                    if (!front && !refs) n += 1;
+                    const pages = c.sections.flatMap((x) => x.pages);
+                    const from = Math.min(...pages);
+                    const to = Math.max(...pages);
+                    const sum = (type) => c.sections.reduce((k, x) => k + countOf(x, type), 0);
+                    const many = (k, one, other, count) => (count === 1 ? t(`rh.one_${k}`, one) : t(`rh.n_${k}`, other, { count }));
+                    const facts = [
+                        many('sections', '1 section', '{{count}} sections', c.sections.length),
+                        sum('table') ? many('tables', '1 table', '{{count}} tables', sum('table')) : '',
+                        sum('flow') ? many('flows', '1 flow chart', '{{count}} flow charts', sum('flow')) : '',
+                        sum('form') ? many('forms', '1 form', '{{count}} forms', sum('form')) : '',
+                    ].filter(Boolean).join(' · ');
+                    const isOpen = open.has(c.id);
+                    const label = front ? t('rh.before_chapter_1', 'Before chapter 1') : refs ? t('rh.after_chapters', 'After the chapters') : t('rh.chapter_n', 'Chapter {{n}}', { n });
+                    // The front chapter's own title is the book's title page; list its sections under "Front pages".
+                    const name = front ? t('rh.front_pages', 'Preface, committees and introduction') : c.title;
+                    return (
+                        <li key={c.id} className={`break-inside-avoid rounded-xl border border-s-4 border-slate-200 bg-white md:mb-3 ${front || refs ? 'border-s-slate-400' : 'border-s-rose-500'}`} data-testid="rh-toc-chapter">
+                            <button type="button" onClick={() => toggle(c.id)} aria-expanded={isOpen} className="flex w-full items-center gap-3 px-3 py-2.5 text-start md:cursor-default">
+                                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl font-bold ${front || refs ? 'bg-slate-100 text-slate-600' : 'bg-rose-100 text-rose-700'}`}>{front ? '·' : refs ? '¶' : n}</span>
+                                <span className="min-w-0 flex-1">
+                                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label} · pp. {from}–{to}</span>
+                                    <span className="block font-bold leading-snug text-slate-900">{name}</span>
+                                    <span className="block text-[11px] text-slate-500">{facts}</span>
+                                </span>
+                                <ChevronDown size={18} className={`shrink-0 text-slate-400 transition md:hidden ${isOpen ? '' : '-rotate-90'}`} />
+                            </button>
+                            <ol className={`border-t border-slate-100 px-2 pb-1.5 md:block ${isOpen ? '' : 'hidden'}`}>
+                                {c.sections.map((x) => (
+                                    <li key={x.id} className="border-b border-slate-100 last:border-0">
+                                        <button type="button" onClick={() => onOpen(topicOf(c, x))} className="flex w-full items-baseline gap-2 py-2 text-start text-sm hover:text-rose-700" data-testid="rh-toc-open">
+                                            <span className="min-w-0 flex-1 font-semibold text-slate-800">{x.title.replace(/:$/, '')}</span>
+                                            <span className="shrink-0 text-xs text-slate-400">{x.pages[0]}</span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ol>
+                        </li>
+                    );
+                })}
+            </ol>
         </div>
     );
 }

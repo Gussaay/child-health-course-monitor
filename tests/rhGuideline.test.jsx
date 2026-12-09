@@ -145,6 +145,11 @@ describe('RH guideline in Protocols & Guidelines', () => {
         expect(renderToStaticMarkup(<RhGuideline preloaded={doc} go={go} place={{ div: 'EmONC', sec: 'charts', part: 'fig2' }} />)).toContain('rh-flow-fig2');
         expect(renderToStaticMarkup(<RhGuideline preloaded={doc} go={go} place={{ div: 'EmONC', sec: 'forms', part: 'fig3' }} />)).toContain('rh-form-fig3');
         expect(renderToStaticMarkup(<RhGuideline preloaded={doc} go={go} place={{ div: 'EmONC', sec: 'calc', part: 'heparin' }} />)).toContain('rh-calc-heparin');
+        const start = renderToStaticMarkup(<RhGuideline preloaded={doc} go={go} place={{ div: 'EmONC', sec: 'protocol' }} />);
+        expect(start).toContain('data-testid="rh-contents"');
+        expect(start.split('data-testid="rh-toc-chapter"').length - 1).toBe(7);
+        expect(start.indexOf('Preface')).toBeLessThan(start.indexOf('Chapter 1'));
+        expect(start).toContain('Introduction');
         const forms = renderToStaticMarkup(<RhGuideline preloaded={doc} go={go} place={{ div: 'EmONC', sec: 'forms' }} />);
         expect(forms).toContain('Obstetric Hemorrhage Chart');
     });

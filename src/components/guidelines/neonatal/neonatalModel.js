@@ -353,8 +353,8 @@ export function pageQuery(query, sections = []) {
 /** The chapter number shown on the contents page (its place in the book), or '' for the front matter. */
 export const chapterNumber = (ch) => (ch?.front ? '' : String(CHAPTERS.indexOf(ch) + 1));
 
-/** The contents page's order: the chapters, then the front matter at the end. */
-export const CONTENTS_ORDER = [...CHAPTERS, FRONT_MATTER];
+/** The contents page's order: the front matter (preface, committees, abbreviations) first, then the chapters, as printed. */
+export const CONTENTS_ORDER = [FRONT_MATTER, ...CHAPTERS];
 
 /** What a chapter holds: sections, charts, forms and its printed pages (first and last). */
 export function chapterStats(ch, byId = {}) {

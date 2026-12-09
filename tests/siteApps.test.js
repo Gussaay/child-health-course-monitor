@@ -5,7 +5,7 @@ import { publicBaseUrl } from '../src/utils/publicLink';
 // Each site has its own Android app; both are built in every release with the
 // same version, and the EmONC APK is found from the NCHP APK's address.
 const NCHP_URL = 'https://firebasestorage.googleapis.com/v0/b/imnci-courses-monitor.firebasestorage.app/o/apks%2FNational_Child_Health_Program_APP_v37.6.0.apk?alt=media';
-const EMONC_APP = { package: 'com.nchp.monitoring.emonc', apkFilePrefix: 'EmONC_APP_v' };
+const EMONC_APP = { package: 'com.nchp.monitoring.emonc', apkFilePrefix: 'RH_Program_APP_v' };
 
 describe('site apps', () => {
     it('the main site keeps the NCHP app and its APK address', () => {
@@ -15,7 +15,7 @@ describe('site apps', () => {
     });
 
     it('the EmONC app downloads the EmONC APK of the same release', () => {
-        expect(siteApkUrl(NCHP_URL, EMONC_APP)).toBe(NCHP_URL.replace('National_Child_Health_Program_APP_v', 'EmONC_APP_v'));
+        expect(siteApkUrl(NCHP_URL, EMONC_APP)).toBe(NCHP_URL.replace('National_Child_Health_Program_APP_v', 'RH_Program_APP_v'));
     });
 
     it('the ch-sudan app downloads its own APK and shares ch-sudan links', () => {

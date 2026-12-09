@@ -207,6 +207,18 @@ const AR = {
     // The RH guideline (English book; only the screen's labels are Arabic).
     rh: {
         charts: 'المخططات الانسيابية',
+        n_sections: '{{count}} أقسام',
+        one_sections: 'قسم واحد',
+        one_tables: 'جدول واحد',
+        one_flows: 'مخطط انسيابي واحد',
+        one_forms: 'استمارة واحدة',
+        n_tables: '{{count}} جداول',
+        n_flows: '{{count}} مخططات انسيابية',
+        n_forms: '{{count}} استمارات',
+        before_chapter_1: 'قبل الفصل الأول',
+        after_chapters: 'بعد الفصول',
+        chapter_n: 'الفصل {{n}}',
+        front_pages: 'التمهيد واللجان والمقدمة',
         search: 'ابحث في الدليل',
         results: '{{count}} نتيجة',
         page: 'صفحة',

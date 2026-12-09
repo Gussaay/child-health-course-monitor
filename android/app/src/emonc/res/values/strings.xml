@@ -2,7 +2,7 @@
 <!-- The EmONC app (product flavor "emonc" in app/build.gradle). Only what
      differs from src/main/res/values/strings.xml is here. -->
 <resources>
-    <string name="app_name">RH Sudan</string>
+    <string name="app_name">RH Program</string>
     <string name="title_activity_main">National Reproductive Health Program</string>
     <!-- Live updates of the EmONC app come from its own web build (deploy.yml). -->
     <string name="update_manifest_url">https://imnci-courses-monitor.web.app/latest-emonc/update.json</string>

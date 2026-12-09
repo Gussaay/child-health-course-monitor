@@ -21,7 +21,7 @@ env:
   # Each one runs its site's web build (VITE_SITE=<name>) and is built only
   # once google-services.json has its package (Firebase console, Add app >
   # Android); until then it is skipped and the NCHP app ships as before.
-  SITE_APPS: "emonc:com.nchp.monitoring.emonc:EmONC_APP_v ch:com.nchp.monitoring.ch:CH_Sudan_APP_v"
+  SITE_APPS: "emonc:com.nchp.monitoring.emonc:RH_Program_APP_v ch:com.nchp.monitoring.ch:CH_Sudan_APP_v"
 
 # =============================================================================
 # The pipeline is split so one broken thing stops only what depends on it.
@@ -628,6 +628,13 @@ jobs:
               android/app/build/outputs/apk/$NAME/release/app-$NAME-release-aligned.apk \
               gs://imnci-courses-monitor.firebasestorage.app/apks/${PREFIX}${BUILD_VERSION}.apk \
               --cache-control="public, max-age=31536000, immutable"
+            # RH apps installed before the rename look for the old file name.
+            if [ "$NAME" = emonc ]; then
+              gcloud storage cp \
+                android/app/build/outputs/apk/$NAME/release/app-$NAME-release-aligned.apk \
+                gs://imnci-courses-monitor.firebasestorage.app/apks/EmONC_APP_v${BUILD_VERSION}.apk \
+                --cache-control="public, max-age=31536000, immutable"
+            fi
           done
 
   # ---------------------------------------------------------------------------
