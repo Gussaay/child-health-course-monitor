@@ -455,7 +455,7 @@ describe('The page', async () => {
     const { default: NeonatalGuideline } = await import('../src/components/guidelines/neonatal/NeonatalGuideline');
     const place = (p = {}) => ({ div: 'Small & Sick Newborn', sec: 'protocol', part: '', topic: '', form: '', q: '', ...p });
     const go = () => {};
-    it('opens on the contents page: chapter cards with names, counts and pages, the front matter last, no tabs', () => {
+    it('opens on the contents page: chapter cards with names, counts and pages, the front matter first, no tabs', () => {
         const html = renderToStaticMarkup(<NeonatalGuideline place={place()} go={go} preloaded={book} />);
         ['ng-contents', 'ng-search', 'ng-toc-menu', 'ng-expand-all', 'ng-collapse-all'].forEach((id) => expect(html).toContain(id));
         // the start is the search, then the contents: no chapter number row, no offline card, no quick row, no PDF
@@ -463,7 +463,7 @@ describe('The page', async () => {
         expect(html).toContain('Perinatology Issues');
         expect(html).toContain('Chapter 11 · pp. 571');
         expect(html).toContain('6 sections');
-        expect(html.indexOf('id="ng-part-0"')).toBeGreaterThan(html.indexOf('id="ng-part-13"'));
+        expect(html.indexOf('id="ng-part-0"')).toBeLessThan(html.indexOf('id="ng-part-1"'));
         // every chapter starts folded on a phone (its list is hidden until it opens; shown on a wide screen)
         expect(html.match(/aria-expanded="true"/g) || []).toHaveLength(0);
         expect(html).not.toContain('ng-tabs');
@@ -635,7 +635,7 @@ describe('Reading tools', async () => {
     });
     it('contents helpers: chapter numbers, counts, pages typed in the search, contents matches', () => {
         const byId = Object.fromEntries(book.map((x) => [x.id, x]));
-        expect(CONTENTS_ORDER[CONTENTS_ORDER.length - 1].front).toBe(true);
+        expect(CONTENTS_ORDER[0].front).toBe(true);
         expect(chapterNumber(PARTS[11])).toBe('11');
         expect(chapterNumber(PARTS[0])).toBe('');
         expect(chapterStats(PARTS[1], byId)).toMatchObject({ sections: 6, from: 1, to: 55, forms: 1 });
