@@ -3268,13 +3268,16 @@ case 'meetings':
         // The phone app offers the QR scanner before sign-in too: a
         // participant opening their pre-test needs no account.
         // The library needs no account, so it is offered above the sign-in box.
+        // The RH site does not offer the (child health) library there; links
+        // shared to single library items still open.
         const openLibrary = () => openScannedLink({ path: '/public/library', public: true });
-        mainContent = <SignInBox above={(
+        const showLibraryCard = !IS_EMONC_SITE;
+        mainContent = <SignInBox above={(QR_SCAN_ENABLED || showLibraryCard) ? (
             <div className="space-y-2">
                 {QR_SCAN_ENABLED && <ScanQrCard onOpen={openQrScanner} />}
-                <LibraryEntryCard onOpen={openLibrary} />
+                {showLibraryCard && <LibraryEntryCard onOpen={openLibrary} />}
             </div>
-        )} />;
+        ) : null} />;
     }
     else if (user && isProfileIncomplete) {
         mainContent = <SignInBox />;
