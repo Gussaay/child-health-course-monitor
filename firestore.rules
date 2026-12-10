@@ -712,6 +712,11 @@ service cloud.firestore {
     match /healthFacilities/{facilityId} {
       allow read: if true;
       allow write: if request.auth != null && (isManager() || hasPermission('canManageFacilities'));
+      // Facility edits from the mentorship forms (add/update a health worker,
+      // the facility data form opened during a visit) save directly, without
+      // the facilitySubmissions approval step (saveFacilityFromMentorship in
+      // src/data.js). Create and update only; deleting stays manager-only.
+      allow create, update: if mayUseMentorshipLink();
     }
     match /facilitySnapshots/{snapshotId} {
       // Read was manager-only, but the Child Health Services screens call
@@ -722,6 +727,8 @@ service cloud.firestore {
       // manager-only.
       allow read: if request.auth != null;
       allow write: if request.auth != null && (isManager() || hasPermission('canManageFacilities'));
+      // The history snapshot written with a mentorship-form facility save.
+      allow create: if mayUseMentorshipLink();
     }
 
     // --- Pending Submissions ---

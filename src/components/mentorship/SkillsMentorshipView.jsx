@@ -6,7 +6,7 @@ import { PlusCircle, Trash2, FileText, Users, Building, ClipboardCheck, Archive,
 import {
     saveMentorshipSession,
     importMentorshipSessions,
-    submitFacilityDataForApproval,
+    saveFacilityFromMentorship,
     addHealthWorkerToFacility,
     deleteMentorshipSession,
     uploadFile, 
@@ -3883,10 +3883,11 @@ const SkillsMentorshipView = ({
                 ...selectedFacility,
                 [staffField]: newStaffList,
                 updated_by: user ? (user.displayName || user.email) : (publicSubmissionMode ? 'PublicMentorshipForm' : 'SkillsMentorshipForm'),
-                'اخر تحديث': new Date().toISOString() 
+                'اخر تحديث': new Date().toISOString(),
+                date_of_visit: new Date().toISOString().split('T')[0]
             };
             
-            await submitFacilityDataForApproval(payload, user?.email || (publicSubmissionMode ? 'PublicMentorshipForm' : 'SkillsMentorshipForm'));
+            await saveFacilityFromMentorship(payload, user?.email || (publicSubmissionMode ? 'PublicMentorshipForm' : 'SkillsMentorshipForm'));
 
             setLocalHealthFacilities(prevFacilities => 
                 prevFacilities.map(f => f.id === payload.id ? payload : f)
@@ -3898,7 +3899,7 @@ const SkillsMentorshipView = ({
             setStatusAction('addWorker');
 
         } catch (error) {
-            console.error("Error submitting new health worker for approval:", error);
+            console.error("Error saving new health worker:", error);
             setStatusData({ status: 'error', message: error.message });
         }
     };
@@ -3931,10 +3932,11 @@ const SkillsMentorshipView = ({
                 ...selectedFacility,
                 [staffField]: newStaffList,
                 updated_by: user ? (user.displayName || user.email) : (publicSubmissionMode ? 'PublicMentorshipForm' : 'SkillsMentorshipForm'),
-                'اخر تحديث': new Date().toISOString()
+                'اخر تحديث': new Date().toISOString(),
+                date_of_visit: new Date().toISOString().split('T')[0]
             };
 
-            await submitFacilityDataForApproval(payload, user?.email || (publicSubmissionMode ? 'PublicMentorshipForm' : 'SkillsMentorshipForm'));
+            await saveFacilityFromMentorship(payload, user?.email || (publicSubmissionMode ? 'PublicMentorshipForm' : 'SkillsMentorshipForm'));
 
             setLocalHealthFacilities(prevFacilities => 
                 prevFacilities.map(f => f.id === payload.id ? payload : f)
@@ -3953,7 +3955,7 @@ const SkillsMentorshipView = ({
             setStatusAction('updateWorker');
 
         } catch (error) {
-             console.error("Error submitting health worker update for approval:", error);
+             console.error("Error saving health worker update:", error);
              setStatusData({ status: 'error', message: error.message });
         } finally {
             setIsUpdatingWorker(false);
@@ -5501,7 +5503,7 @@ const SkillsMentorshipView = ({
                                 initialData={selectedFacility}
                                 onSave={async (formData) => {
                                     try {
-                                        await submitFacilityDataForApproval(formData);
+                                        await saveFacilityFromMentorship(formData, auth.currentUser?.email || (publicSubmissionMode ? 'PublicMentorshipForm' : 'SkillsMentorshipForm'));
                                         setStatusData({ status: navigator.onLine ? 'success' : 'queued', message: '' });
                                         setStatusAction('standaloneFacility');
                                     } catch (error) {
@@ -5513,7 +5515,7 @@ const SkillsMentorshipView = ({
                                 title="تحديث بيانات المنشأة"
                                 subtitle={`المنشأة: ${selectedFacility['اسم_المؤسسة']}`}
                                 isPublicForm={false}
-                                saveButtonText="إرسال التحديث للموافقة"
+                                saveButtonText="حفظ بيانات المنشأة"
                                 cancelButtonText="إغلاق"
                             >
                                 {(props) => {
