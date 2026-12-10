@@ -966,6 +966,23 @@ describe('mentorship visits — mentors on the public submission link', () => {
         await assertFails(setDoc(doc(anonymous(), 'eencVisitReports', 'v4'), { createdByUid: null }));
     });
 
+    it('lets a mentor save facility edits from the mentorship forms directly, without approval', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'healthFacilities', 'fac1'), { 'اسم_المؤسسة': 'Clinic', imnci_staff: [] });
+        });
+        const db = as('mentor1');
+        await assertSucceeds(setDoc(doc(db, 'healthFacilities', 'fac1'), { imnci_staff: [{ name: 'Nurse' }] }, { merge: true }));
+        await assertSucceeds(setDoc(doc(db, 'facilitySnapshots', 'snap1'), { facilityId: 'fac1', effectiveDate: Timestamp.now() }));
+        await assertSucceeds(setDoc(doc(as('facilitator'), 'healthFacilities', 'fac1'), { imnci_staff: [] }, { merge: true }));
+        // deleting a facility or rewriting its history stays with managers
+        await assertFails(deleteDoc(doc(db, 'healthFacilities', 'fac1')));
+        await assertFails(updateDoc(doc(db, 'facilitySnapshots', 'snap1'), { facilityId: 'other' }));
+        // and a normal signed-in account still cannot touch facilities
+        await assertFails(setDoc(doc(as('plainUser'), 'healthFacilities', 'fac1'), { imnci_staff: [] }, { merge: true }));
+        await assertFails(setDoc(doc(as('plainUser'), 'facilitySnapshots', 'snap2'), { facilityId: 'fac1' }));
+        await assertFails(setDoc(doc(anonymous(), 'healthFacilities', 'fac1'), { imnci_staff: [] }, { merge: true }));
+    });
+
     it('lets them finish or soft-delete their own visit, not anyone else\'s', async () => {
         const db = as('mentor1');
         await assertSucceeds(setDoc(doc(db, 'skillMentorship', 'mine'), { status: 'complete' }, { merge: true }));
