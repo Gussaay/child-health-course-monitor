@@ -7,11 +7,13 @@ import { Trash2, File, ExternalLink, ArrowLeft, RefreshCw, HardDrive } from 'luc
 import { Card, PageHeader, Button, EmptyState, IS_NATIVE, SkeletonTable } from './CommonComponents';
 import { confirmDialog } from './dialogs';
 import { useTranslation } from 'react-i18next';
+import PaperPdfReader from './PaperPdfReader';
 
 export default function DownloadedFilesView({ onBack, setToast }) {
     const { t } = useTranslation();
     const [files, setFiles] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [reading, setReading] = useState(null); // { title, bytes }
 
     const loadFiles = async () => {
         if (!Capacitor.isNativePlatform()) {
@@ -76,6 +78,20 @@ export default function DownloadedFilesView({ onBack, setToast }) {
     };
 
     const handleOpenFile = async (file) => {
+        // PDFs open in the in-app Paper Mode reader (paper themes,
+        // brightness, listen, bookmarks); other files go external.
+        if (file.name.toLowerCase().endsWith('.pdf')) {
+            try {
+                const { data } = await Filesystem.readFile({ path: `NCHP_Downloads/${file.name}`, directory: Directory.Documents });
+                const bin = atob(data);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                setReading({ title: file.name, bytes });
+                return;
+            } catch (error) {
+                console.error('In-app reader failed, opening externally:', error);
+            }
+        }
         try {
             let mimeType = '*/*';
             const lowerName = file.name.toLowerCase();
@@ -128,6 +144,9 @@ export default function DownloadedFilesView({ onBack, setToast }) {
 
     return (
         <div className="space-y-4 pb-20">
+            {reading && (
+                <PaperPdfReader title={reading.title} bytes={reading.bytes} onClose={() => setReading(null)} />
+            )}
             <div className={`flex items-center mb-4 ${IS_NATIVE ? 'justify-end' : 'justify-between'}`}>
                 {!IS_NATIVE && (
                 <Button variant="secondary" onClick={onBack} className="flex items-center gap-2">
