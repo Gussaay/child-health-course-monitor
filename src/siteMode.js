@@ -125,6 +125,7 @@ export const SITE_MODULES = [
     { id: 'imciForm', label: 'Protocols and Guidelines (was IMNCI Protocol)', views: ['imciForm'] },
     { id: 'library', label: 'Child Health Library', views: ['library'] },
     { id: 'onlineCourses', label: 'Online Courses (online training)', views: ['onlineCourses'] },
+    { id: 'webinars', label: 'Webinars', views: ['webinars'] },
     { id: 'supervision', label: 'Supervision', views: ['supervision'] },
     { id: 'survey', label: 'Surveys', views: ['survey'] },
     { id: 'supplyManagement', label: 'Supply Management', views: ['supplyManagement'] },
