@@ -80,7 +80,7 @@ export default function DownloadedFilesView({ onBack, setToast }) {
     const handleOpenFile = async (file) => {
         // PDFs open in the in-app Paper Mode reader (paper themes,
         // brightness, listen, bookmarks); other files go external.
-        if (file.name.toLowerCase().endsWith('.pdf')) {
+        if (/\.(pdf|epub|txt)$/i.test(file.name)) {
             try {
                 const { data } = await Filesystem.readFile({ path: `NCHP_Downloads/${file.name}`, directory: Directory.Documents });
                 const bin = atob(data);
