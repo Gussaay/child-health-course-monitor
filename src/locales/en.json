@@ -1488,7 +1488,8 @@
       "online_courses_manage": "Courses, enrolment, groups and progress",
       "protocol_manager": "Protocols, facilitator guides and online courses by service",
       "mentorship_dashboard": "Mentorship results at a glance",
-      "library": "Training, guidelines, protocols and SOPs"
+      "library": "Training, guidelines, protocols and SOPs",
+      "webinars": "Live online sessions and recordings"
     },
     "welcome": "Welcome",
     "subtitle": "Select a module to get started",
@@ -1522,7 +1523,8 @@
       "online_courses_manage": "Course Manager",
       "protocol_manager": "Protocol & Course Management",
       "mentorship_dashboard": "Mentorship Dashboard",
-      "library": "Child Health Library"
+      "library": "Child Health Library",
+      "webinars": "Webinars"
     }
   },
   "auth": {
@@ -9573,5 +9575,73 @@
       "load_failed": "Could not load the library activity.",
       "empty": "No library activity in this period yet."
     }
+  },
+  "webinars": {
+    "errors": {
+      "title_required": "Enter a title.",
+      "topic_required": "Enter the topic.",
+      "date_required": "Choose the date.",
+      "time_invalid": "Enter the time as HH:MM.",
+      "link_invalid": "Enter a full link starting with https://"
+    },
+    "count_sessions": "{{n}} sessions",
+    "count_recordings": "{{n}} recordings",
+    "next": "Next",
+    "ended": "This series has ended.",
+    "watch": "Watch recording",
+    "not_recorded": "Not recorded",
+    "recording_pending": "Recording not online yet",
+    "register": "Register to attend",
+    "edit_session": "Edit session",
+    "delete_session": "Delete session",
+    "all_series": "All webinars",
+    "edit_series": "Edit series",
+    "add_session": "Add session",
+    "when": "When",
+    "for_whom": "For",
+    "organiser": "Organised by",
+    "format": "Each session",
+    "register_series": "Register for the series",
+    "upcoming": "Upcoming sessions",
+    "no_upcoming": "The next sessions will be listed here once they are scheduled.",
+    "past": "Past sessions",
+    "no_past": "No sessions yet.",
+    "delete_series": "Remove series",
+    "f": {
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "description": "Description",
+      "schedule": "When (for example: Every Friday, 7:00 PM Sudan time)",
+      "platform": "Platform",
+      "audience": "For",
+      "organiser": "Organised by",
+      "registration": "Registration or join link",
+      "format": "Steps of each session, one per line",
+      "area": "Programme area",
+      "status": "Status",
+      "status_active": "Running",
+      "status_ended": "Ended",
+      "topic": "Topic",
+      "date": "Date",
+      "time": "Time, Sudan time (optional)",
+      "speaker": "Speaker",
+      "note": "Note (optional)",
+      "recording": "Recording",
+      "recording_unknown": "Not known yet",
+      "recording_yes": "Recorded",
+      "recording_no": "Not recorded",
+      "recording_url": "Recording link (YouTube or another link)",
+      "join_url": "Join link for this session (optional; the series link is used otherwise)"
+    },
+    "cancel": "Cancel",
+    "save": "Save",
+    "save_failed": "Could not save. Check your connection and try again.",
+    "saved": "Saved.",
+    "confirm_delete_session": "Delete the session \"{{topic}}\"?",
+    "deleted": "Deleted.",
+    "confirm_delete_series": "Remove \"{{title}}\" from Webinars? Its sessions are kept and can be restored.",
+    "add_series": "Add series",
+    "subtitle": "Live online sessions and their recordings",
+    "empty": "No webinars yet"
   }
 }

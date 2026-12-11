@@ -1225,6 +1225,34 @@ describe('libraryItems — public library, federal authors', () => {
     });
 });
 
+describe('webinarSeries — signed-in readers, federal editors', () => {
+    const series = { title: 'Neonatal Guidelines in Action', sessions: [{ id: 's1', date: '2026-08-14', topic: 'Perinatal care' }] };
+
+    beforeEach(async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'webinarSeries', 'w1'), series);
+        });
+    });
+
+    it('lets any signed-in user read, but not an anonymous visitor', async () => {
+        await assertSucceeds(getDocs(collection(as('plainUser'), 'webinarSeries')));
+        await assertSucceeds(getDoc(doc(as('facilitator'), 'webinarSeries', 'w1')));
+        await assertFails(getDocs(collection(anonymous(), 'webinarSeries')));
+    });
+
+    it('lets a federal manager and a super user save series', async () => {
+        await assertSucceeds(setDoc(doc(as('federalManager'), 'webinarSeries', 'w2'), series));
+        await assertSucceeds(updateDoc(doc(as('superUser'), 'webinarSeries', 'w1'), { title: 'New title' }));
+    });
+
+    it('does NOT let anyone else write', async () => {
+        await assertFails(setDoc(doc(anonymous(), 'webinarSeries', 'w3'), series));
+        await assertFails(setDoc(doc(as('plainUser'), 'webinarSeries', 'w3'), series));
+        await assertFails(setDoc(doc(as('statesManager'), 'webinarSeries', 'w3'), series));
+        await assertFails(deleteDoc(doc(as('facilitator'), 'webinarSeries', 'w1')));
+    });
+});
+
 describe('libraryEvents — anyone records library use, federal reads it', () => {
     const anon = () => ({
         type: 'open', itemId: 'l1', itemName: 'Chart booklet', service: 'IMNCI', category: 'training',

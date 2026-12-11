@@ -26,6 +26,7 @@ const VIEW_SLUGS = {
     supervision: 'supervision',
     survey: 'survey',
     onlineCourses: 'online-courses',
+    webinars: 'webinars',
     onlineCoursesManage: 'online-courses-manage',
     protocolManager: 'protocol-manager',
     projects: 'projects',

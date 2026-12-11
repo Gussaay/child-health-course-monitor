@@ -32,6 +32,7 @@ const LABELS = {
     skillsMentorship: ['الإشراف المهاري', 'Skills mentorship'],
     imciForm: ['بروتوكول العلاج', 'IMNCI protocol'],
     onlineCourses: ['الدورات الإلكترونية', 'Online courses'],
+    webinars: ['الندوات الإلكترونية', 'Webinars'],
     supervision: ['الإشراف', 'Supervision'],
     survey: ['المسوحات', 'Surveys'],
     supplyManagement: ['الإمداد', 'Supply management'],
