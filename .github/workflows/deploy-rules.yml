@@ -2,12 +2,13 @@ name: Deploy Firestore and Storage rules
 
 # One-off: deploys firestore.rules and storage.rules after the rules tests
 # pass. Runs only for pushes to this branch, so it never touches the main
-# deploy. (Last used for the super-user About Team list; before that, module View/Edit permissions, plain accounts and the
+# deploy. (Last used for mentorship-form facility saves without approval;
+# before that, the super-user About Team list; before that, module View/Edit permissions, plain accounts and the
 # mentorship link; before that, the Child Health Library.)
 on:
   push:
     branches:
-      - claude/brave-franklin-yqjtkq
+      - claude/project-thread-b658fy
 
 jobs:
   rules:
