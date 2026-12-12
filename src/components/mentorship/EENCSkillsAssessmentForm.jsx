@@ -8,7 +8,6 @@ import {
 } from '../CommonComponents';
 import { getAuth } from "firebase/auth";
 import { GenericFacilityForm, EENCFormFields } from '../FacilityForms.jsx'; 
-import { submitFacilityDataForApproval } from '../../data';
 
 import FormPdfButton from '../FormPdfButton';
 import { PrintModeProvider, usePrintMode, ConditionNote } from '../pdfPrint';
