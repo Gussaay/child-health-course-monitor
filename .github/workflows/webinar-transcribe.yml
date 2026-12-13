@@ -6,7 +6,7 @@ name: One-off - transcribe webinar recordings
 on:
   push:
     branches: [claude/webinars-module]
-    paths: ['scripts/webinar-transcripts/whisper/**', '.github/workflows/webinar-transcribe.yml']
+    paths: ['scripts/webinar-transcripts/whisper/files.txt', 'scripts/webinar-transcripts/whisper/run.py']
 jobs:
   run:
     runs-on: ubuntu-latest

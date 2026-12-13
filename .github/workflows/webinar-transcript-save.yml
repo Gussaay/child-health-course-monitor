@@ -1,0 +1,30 @@
+name: One-off - save webinar transcripts to the branch
+# Copies the transcripts made by "One-off - transcribe webinar recordings"
+# (run id in scripts/webinar-transcripts/whisper/save-run.txt) into
+# scripts/webinar-transcripts/whisper/out/ on this branch.
+on:
+  push:
+    branches: [claude/webinars-module]
+    paths: ['scripts/webinar-transcripts/whisper/save-run.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: run
+        run: echo "id=$(tr -d '[:space:]' < scripts/webinar-transcripts/whisper/save-run.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: webinar-transcripts
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: scripts/webinar-transcripts/whisper/out
+      - run: |
+          ls -la scripts/webinar-transcripts/whisper/out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/webinar-transcripts/whisper/out
+          git commit -m "Webinar transcripts from run ${{ steps.run.outputs.id }}" && git push
