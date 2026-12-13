@@ -47,6 +47,7 @@ export const SEED_SERIES = [
             { id: 's2026-10-16', date: '2026-10-16', topic: 'Hepatitis B in newborns (HBIG and immunoprophylaxis)', speaker: 'Prof Satti', note: '', recording: 'recorded', recordingUrl: '' },
             { id: 's2026-10-23', date: '2026-10-23', topic: 'High index of suspicion in the nursery, session 1: the systematic newborn examination', speaker: 'Dr Mutaz Arabi', note: '', recording: 'recorded', recordingUrl: '' },
             { id: 's2026-10-30', date: '2026-10-30', topic: 'High index of suspicion in the nursery, session 2', speaker: 'Dr Mutaz Arabi', note: '', recording: 'recorded', recordingUrl: '' },
+            { id: 's2026-11-27', date: '2026-11-27', topic: 'Complications of prematurity', speaker: '', note: 'Streamed live on the child health sudan YouTube channel.', recording: 'recorded', recordingUrl: 'https://www.youtube.com/live/rplJJXQCsGU' },
             { id: 's2026-12-04', date: '2026-12-04', topic: 'Newborn eye screening and retinopathy of prematurity (ROP)', speaker: 'Dr Nesrin Abdalla', note: '', recording: 'recorded', recordingUrl: '' },
         ],
     },
