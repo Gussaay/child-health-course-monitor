@@ -1,29 +1,50 @@
 name: One-off - transcribe webinar recordings
 # Transcribes the Drive recordings listed in
 # scripts/webinar-transcripts/whisper/files.txt with free, open-source
-# faster-whisper on the runner. The transcripts come back as an artifact,
-# which build.py turns into a session guide's source text.
+# faster-whisper, in parallel pieces, and commits the joined transcript to
+# scripts/webinar-transcripts/whisper/out/ on this branch.
 on:
   push:
     branches: [claude/webinars-module]
     paths: ['scripts/webinar-transcripts/whisper/files.txt', 'scripts/webinar-transcripts/whisper/run.py']
+permissions:
+  contents: write
 jobs:
-  run:
+  piece:
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        piece: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - name: Tools
-        run: |
-          pip install -q faster-whisper==1.1.1 requests
+      - run: pip install -q faster-whisper==1.1.1 requests
       - name: Transcribe
         working-directory: scripts/webinar-transcripts/whisper
-        run: |
-          python3 run.py files.txt "$RUNNER_TEMP/transcripts"
+        run: python3 run.py files.txt "$RUNNER_TEMP/pieces" ${{ matrix.piece }} 6
       - uses: actions/upload-artifact@v4
         with:
-          name: webinar-transcripts
-          path: ${{ runner.temp }}/transcripts
-          retention-days: 14
+          name: piece-${{ matrix.piece }}
+          path: ${{ runner.temp }}/pieces
+          retention-days: 3
+  join:
+    needs: piece
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: piece-*
+          merge-multiple: true
+          path: scripts/webinar-transcripts/whisper/out
+      - run: |
+          cd scripts/webinar-transcripts/whisper
+          python3 run.py merge out
+          cd ../../..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/webinar-transcripts/whisper/out
+          git commit -m "Webinar transcripts (Whisper, run ${{ github.run_id }})" && git push
