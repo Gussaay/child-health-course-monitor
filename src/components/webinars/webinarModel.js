@@ -154,3 +154,19 @@ export function formatSessionDate(date, lang = 'en') {
     if (Number.isNaN(d.getTime())) return date;
     return new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
 }
+
+/**
+ * Sessions that have a session guide (webinarGuides.js), and whether it has
+ * been reviewed. Kept here so the page knows which sessions get a "Session
+ * guide" button without loading the guides; a test keeps the two in step.
+ */
+export const GUIDE_INDEX = {
+    's2026-10-09': { reviewed: false },
+    's2026-10-30': { reviewed: false },
+};
+
+/** Whether this person sees the session's guide button (drafts: managers only). */
+export const hasVisibleGuide = (sessionId, canManage) => {
+    const g = GUIDE_INDEX[sessionId];
+    return Boolean(g && (g.reviewed || canManage));
+};

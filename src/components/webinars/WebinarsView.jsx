@@ -8,18 +8,21 @@
 // Everyone who may open the module reads it. Editors of the module (federal
 // managers and super users unless an administrator decides otherwise) add and
 // edit series and sessions, and add recording links once a recording is up.
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-    CalendarDays, Clock, ExternalLink, Pencil, PlayCircle, Plus, Presentation, Trash2, Users, Video, VideoOff,
+    CalendarDays, Clock, ExternalLink, ListTree, Pencil, PlayCircle, Plus, Presentation, Trash2, Users, Video, VideoOff,
 } from 'lucide-react';
 import { Button, Card, EmptyState, Input, Modal, PageHeader, Select, SkeletonCard, Textarea, useInPageBack } from '../CommonComponents';
 import { notify, confirmDialog } from '../dialogs';
 import {
     WEBINAR_AREAS, canManageWebinars, formatSessionDate, mergeSeries, newSeriesId, newSessionId, nextSession,
-    seriesCounts, splitSessions, todayInSudan, validateSeries, validateSession,
+    hasVisibleGuide, seriesCounts, splitSessions, todayInSudan, validateSeries, validateSession,
 } from './webinarModel';
 import { hideSeries, listSavedSeries, saveSeries } from './webinarData';
+
+// The session guide (map, summary and questions) loads only when opened.
+const SessionGuide = lazy(() => import('./SessionGuide'));
 
 const ERROR_TEXT = {
     title_required: ['webinars.errors.title_required', 'Enter a title.'],
@@ -84,7 +87,7 @@ function RecordingAction({ session }) {
     return null;
 }
 
-function SessionRow({ session, upcoming, registrationUrl, canEdit, onEdit, onDelete }) {
+function SessionRow({ session, upcoming, registrationUrl, canEdit, onEdit, onDelete, onGuide }) {
     const { t, i18n } = useTranslation();
     const joinUrl = session.joinUrl || registrationUrl;
     return (
@@ -101,6 +104,9 @@ function SessionRow({ session, upcoming, registrationUrl, canEdit, onEdit, onDel
                 {upcoming
                     ? (joinUrl && <ExtLink href={joinUrl} className="bg-emerald-600 text-white hover:bg-emerald-700"><ExternalLink size={16} /> {t('webinars.register', 'Register to attend')}</ExtLink>)
                     : <RecordingAction session={session} />}
+                {!upcoming && hasVisibleGuide(session.id, canEdit) && (
+                    <Button variant="secondary" onClick={onGuide}><ListTree size={16} /> {t('webinars.guide.open', 'Session guide')}</Button>
+                )}
                 {canEdit && (
                     <>
                         <Button variant="ghost" onClick={onEdit} className="!px-2"><Pencil size={14} /><span className="sr-only">{t('webinars.edit_session', 'Edit session')}</span></Button>
@@ -115,9 +121,10 @@ function SessionRow({ session, upcoming, registrationUrl, canEdit, onEdit, onDel
 function SeriesPage({ series, canEdit, onEditSeries, onAddSession, onEditSession, onDeleteSession, onDeleteSeries, onBack }) {
     const { t } = useTranslation();
     const { upcoming, past } = useMemo(() => splitSessions(series.sessions, todayInSudan()), [series.sessions]);
+    const [guideSession, setGuideSession] = useState(null);
     const rowProps = (s) => ({
         session: s, registrationUrl: series.registrationUrl, canEdit,
-        onEdit: () => onEditSession(s), onDelete: () => onDeleteSession(s),
+        onEdit: () => onEditSession(s), onDelete: () => onDeleteSession(s), onGuide: () => setGuideSession(s),
     });
     return (
         <div>
@@ -172,6 +179,14 @@ function SeriesPage({ series, canEdit, onEditSeries, onAddSession, onEditSession
                     ? <ul>{past.map((s) => <SessionRow key={s.id} upcoming={false} {...rowProps(s)} />)}</ul>
                     : <p className="py-4 text-sm text-slate-500">{t('webinars.no_past', 'No sessions yet.')}</p>}
             </Card>
+
+            <Modal isOpen={!!guideSession} onClose={() => setGuideSession(null)} title={guideSession?.topic || ''}>
+                {guideSession && (
+                    <Suspense fallback={<SkeletonCard />}>
+                        <SessionGuide session={guideSession} canManage={canEdit} />
+                    </Suspense>
+                )}
+            </Modal>
 
             {canEdit && (
                 <div className="mt-6 flex justify-end">
