@@ -8,7 +8,7 @@ link. Writes out/<sessionId>.vtt (for build.py) and out/<sessionId>.json.
 """
 import json, os, subprocess, sys, time
 
-from faster_whisper import WhisperModel
+from faster_whisper import BatchedInferencePipeline, WhisperModel
 
 MODEL = os.environ.get("WHISPER_MODEL", "small")
 
@@ -21,7 +21,7 @@ def stamp(t):
 
 def main(listing, out):
     os.makedirs(out, exist_ok=True)
-    model = WhisperModel(MODEL, device="cpu", compute_type="int8")
+    model = BatchedInferencePipeline(model=WhisperModel(MODEL, device="cpu", compute_type="int8"))
     for line in open(listing):
         line = line.strip()
         if not line or line.startswith("#"):
@@ -38,8 +38,7 @@ def main(listing, out):
             continue
         started = time.time()
         segments, info = model.transcribe(video,  # decoded by faster-whisper's own PyAV, no ffmpeg needed
-                                          multilingual=True, vad_filter=True,
-                                          condition_on_previous_text=False,
+                                          batch_size=8, beam_size=1,
                                           initial_prompt="Neonatal medicine lecture, Sudan. Newborn, preterm, sepsis, NICU, CPAP, Apgar.")
         rows = []
         with open(os.path.join(out, f"{sid}.vtt"), "w", encoding="utf-8") as vtt:
