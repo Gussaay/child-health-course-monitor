@@ -28,7 +28,6 @@ def main(listing, out):
             continue
         sid, fid = line.split()[:2]
         video = f"/tmp/{sid}.mp4"
-        audio = f"/tmp/{sid}.wav"
         subprocess.run(["curl", "-sL", "-o", video,
                         f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"], check=True)
         size = os.path.getsize(video)
@@ -37,9 +36,9 @@ def main(listing, out):
         if size < 1_000_000 or "HTML" in kind:
             print(sid, "not downloaded: is the file shared by link?", flush=True)
             continue
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", video, "-ac", "1", "-ar", "16000", audio], check=True)
         started = time.time()
-        segments, info = model.transcribe(audio, multilingual=True, vad_filter=True,
+        segments, info = model.transcribe(video,  # decoded by faster-whisper's own PyAV, no ffmpeg needed
+                                          multilingual=True, vad_filter=True,
                                           condition_on_previous_text=False,
                                           initial_prompt="Neonatal medicine lecture, Sudan. Newborn, preterm, sepsis, NICU, CPAP, Apgar.")
         rows = []
@@ -57,7 +56,6 @@ def main(listing, out):
         print(sid, len(rows), "segments,", round(info.duration / 60), "min audio,",
               round((time.time() - started) / 60), "min to transcribe", flush=True)
         os.remove(video)
-        os.remove(audio)
 
 
 if __name__ == "__main__":

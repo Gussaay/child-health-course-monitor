@@ -17,13 +17,10 @@ jobs:
         with: { python-version: '3.11' }
       - name: Tools
         run: |
-          curl -sL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar xJ -C "$RUNNER_TEMP"
-          echo "$(ls -d $RUNNER_TEMP/ffmpeg-*-static)" >> "$GITHUB_PATH"
           pip install -q faster-whisper==1.1.1 requests
       - name: Transcribe
         working-directory: scripts/webinar-transcripts/whisper
         run: |
-          ffmpeg -version | head -1
           python3 run.py files.txt "$RUNNER_TEMP/transcripts"
       - uses: actions/upload-artifact@v4
         with:
