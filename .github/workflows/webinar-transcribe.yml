@@ -16,7 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        piece: [0, 1, 2, 3, 4, 5]
+        # Two model settings side by side, to see which handles the mix of
+        # English and Sudanese Arabic better.
+        variant:
+          - { name: large-v3-en, model: large-v3, language: en, task: transcribe }
+          - { name: large-v2-translate, model: large-v2, language: ar, task: translate }
+        piece: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,10 +29,15 @@ jobs:
       - run: pip install -q faster-whisper==1.1.1 requests
       - name: Transcribe
         working-directory: scripts/webinar-transcripts/whisper
-        run: python3 run.py files.txt "$RUNNER_TEMP/pieces" ${{ matrix.piece }} 6
+        env:
+          WHISPER_MODEL: ${{ matrix.variant.model }}
+          WHISPER_LANGUAGE: ${{ matrix.variant.language }}
+          WHISPER_TASK: ${{ matrix.variant.task }}
+          WHISPER_VARIANT: ${{ matrix.variant.name }}
+        run: python3 run.py files.txt "$RUNNER_TEMP/pieces" ${{ matrix.piece }} 8
       - uses: actions/upload-artifact@v4
         with:
-          name: piece-${{ matrix.piece }}
+          name: piece-${{ matrix.variant.name }}-${{ matrix.piece }}
           path: ${{ runner.temp }}/pieces
           retention-days: 3
   join:

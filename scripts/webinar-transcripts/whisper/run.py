@@ -14,14 +14,17 @@ English session guides need.
 """
 import json, os, subprocess, sys, time
 
-from faster_whisper import WhisperModel, decode_audio
-
-MODEL = os.environ.get("WHISPER_MODEL", "medium")
+MODEL = os.environ.get("WHISPER_MODEL", "large-v3")
 LANGUAGE = os.environ.get("WHISPER_LANGUAGE", "en")
+TASK = os.environ.get("WHISPER_TASK", "transcribe")
+# A name for this model/language/task, so two variants of one session can be
+# compared side by side: out/<sessionId>__<variant>.json
+VARIANT = os.environ.get("WHISPER_VARIANT", "")
 RATE = 16000
 
 
 def main(listing, out, piece=0, pieces=1):
+    from faster_whisper import WhisperModel, decode_audio  # only the transcribe jobs need it
     os.makedirs(out, exist_ok=True)
     model = WhisperModel(MODEL, device="cpu", compute_type="int8")
     for line in open(listing):
@@ -45,17 +48,17 @@ def main(listing, out, piece=0, pieces=1):
         clip = audio[start:start + step]
         offset = start / RATE
         started = time.time()
-        segments, info = model.transcribe(clip, language=LANGUAGE, vad_filter=True, beam_size=5,
-                                          condition_on_previous_text=False,
-                                          initial_prompt="Neonatal medicine lecture, Sudan. Newborn, preterm, sepsis, NICU, CPAP, Apgar.")
+        segments, info = model.transcribe(clip, language=LANGUAGE, task=TASK, vad_filter=True, beam_size=5,
+                                          condition_on_previous_text=False)
         rows = []
         for seg in segments:
             text = seg.text.strip()
             if text:
                 rows.append({"start": round(seg.start + offset, 1), "end": round(seg.end + offset, 1), "text": text})
-        json.dump({"sessionId": sid, "model": MODEL, "language": LANGUAGE, "piece": piece, "pieces": pieces,
+        name = f"{sid}__{VARIANT}" if VARIANT else sid
+        json.dump({"sessionId": sid, "model": MODEL, "language": LANGUAGE, "task": TASK, "piece": piece, "pieces": pieces,
                    "offset": offset, "segments": rows},
-                  open(os.path.join(out, f"{sid}.{piece}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+                  open(os.path.join(out, f"{name}.{piece}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         print(sid, "piece", piece, len(rows), "segments,", round(len(clip) / RATE / 60), "min audio,",
               round((time.time() - started) / 60), "min to transcribe", flush=True)
 
@@ -74,8 +77,8 @@ def merge(out):
     for sid, chunks in groups.items():
         chunks.sort(key=lambda c: c["piece"])
         rows = [r for c in chunks for r in c["segments"]]
-        meta = {k: chunks[0][k] for k in ("model", "language")}
-        json.dump({"sessionId": sid, **meta, "segments": rows},
+        meta = {k: chunks[0].get(k) for k in ("model", "language", "task")}
+        json.dump({"sessionId": chunks[0]["sessionId"], **meta, "segments": rows},
                   open(os.path.join(out, f"{sid}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         with open(os.path.join(out, f"{sid}.vtt"), "w", encoding="utf-8") as vtt:
             vtt.write("WEBVTT\n\n")
