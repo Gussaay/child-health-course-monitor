@@ -1,0 +1,29 @@
+name: One-off - transcribe webinar recordings
+# Transcribes the Drive recordings listed in
+# scripts/webinar-transcripts/whisper/files.txt with free, open-source
+# faster-whisper on the runner. The transcripts come back as an artifact,
+# which build.py turns into a session guide's source text.
+on:
+  push:
+    branches: [claude/webinars-module]
+    paths: ['scripts/webinar-transcripts/whisper/**', '.github/workflows/webinar-transcribe.yml']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper==1.1.1
+      - name: Transcribe
+        working-directory: scripts/webinar-transcripts/whisper
+        run: python3 run.py files.txt "$RUNNER_TEMP/transcripts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webinar-transcripts
+          path: ${{ runner.temp }}/transcripts
+          retention-days: 14
