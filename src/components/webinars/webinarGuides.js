@@ -194,6 +194,170 @@ export const GUIDES = {
         ],
     },
 
+    // 23 Oct 2026: High index of suspicion in the nursery, session 1, Dr Mutaz Arabi.
+    // No Zoom transcript; transcribed with free Whisper (large-v2, translated to
+    // English) from the Drive recording. The speaker mixes Arabic and English, so
+    // the transcript has many errors: the guide keeps to what is clear, and the
+    // chat is off until the guide has been checked.
+    's2026-10-23': {
+        reviewed: false,
+        chat: false,
+        source: 'Whisper transcript, translated to English (many errors where the speaker uses Arabic)',
+        reviewNotes: [
+            'Made from a machine transcript of a lecture in mixed Arabic and English. Medical terms were often misheard (for example "high index of submission"); they are written here in their usual form. Every point needs the speaker\'s check.',
+            'Numbers were the least reliable part of the transcript. The pulse oximetry cut-offs (108:16) match what the speaker gave in session 2 (30 Oct). The transcript says "right hand and left hand"; the guide says hand and foot, as in session 2. Please check both against the national guideline.',
+            'The GBS part (23:09 to 30:00) walks through the CDC approach, but the thresholds in the transcript are muddled, so the guide gives only the points that were clear.',
+            'The chat ("Ask") is off for this session because its answers would come from this transcript. It can be turned on once the guide is checked.',
+        ],
+        map: [
+            node('5:58', 'Why a high index of suspicion in the nursery', [
+                node('6:11', 'Serious problems missed at birth come back days later as shock or gasping'),
+                node('7:14', 'Advice to keep babies 72 hours, and why early discharge is the reality'),
+                node('8:46', 'Risk factors from the history, then a systematic examination'),
+            ]),
+            node('10:43', 'Antenatal history', [
+                node('10:59', 'IVF, gestational age and multiple pregnancy'),
+                node('11:38', 'Maternal illness and medicines'),
+                node('12:25', 'Urinary infection, group B streptococcus and risk factors for sepsis'),
+                node('14:02', 'Antenatal ultrasound and what it can miss'),
+                node('15:40', 'Planning high-risk deliveries with the obstetric team'),
+            ]),
+            node('17:40', 'Labour and delivery history', [
+                node('18:01', 'Instrumental delivery and subgaleal haemorrhage'),
+                node('18:27', 'Known malformations that need a team at delivery'),
+                node('20:04', 'Abdominal wall defects'),
+            ]),
+            node('20:30', 'Previous pregnancies and family history', [
+                node('20:34', 'Recurrent miscarriage and stillbirth'),
+                node('21:44', 'Family history: early neonatal death, metabolic disease, heart disease, jaundice'),
+            ]),
+            node('23:09', 'Early-onset sepsis and group B streptococcus', [
+                node('24:17', 'Unknown GBS status and other risk factors'),
+                node('25:02', 'Was prophylaxis given at least 4 hours before delivery?'),
+                node('26:14', 'The CDC approach: observe, evaluate or treat'),
+            ]),
+            node('30:08', 'A systematic head-to-toe examination', [
+                node('30:38', 'Head circumference, skull, eyes and ears'),
+                node('31:58', 'Screening for critical congenital heart disease (overview)'),
+                node('36:15', 'Gestational age assessment'),
+                node('39:12', 'Size for dates and blood sugar checks'),
+                node('41:25', 'Discordant twins'),
+                node('43:17', 'Acrocyanosis'),
+            ]),
+            node('45:10', 'Jaundice and blood group incompatibility', [
+                node('45:20', 'Risk factors and early, frequent checks'),
+                node('45:47', 'Rh and ABO incompatibility'),
+                node('46:46', 'Maternal antibody screening, with a case'),
+            ]),
+            node('48:28', 'Head', [
+                node('48:28', 'Measuring head circumference accurately'),
+                node('51:37', 'Cephalhaematoma or subgaleal haemorrhage?'),
+                node('52:24', 'Sutures and abnormal skull shapes (craniosynostosis)'),
+                node('56:41', 'Subgaleal haemorrhage: why it must not be missed'),
+            ]),
+            node('61:57', 'Eyes', [
+                node('62:44', 'Wide-set eyes and associated syndromes'),
+                node('65:16', 'Swollen eyelids and discharge'),
+                node('68:51', 'The red reflex, with a case'),
+                node('71:52', 'Cloudy cornea'),
+                node('73:30', 'White reflex: retinoblastoma and cataract'),
+                node('74:12', 'Coloboma and CHARGE association'),
+            ]),
+            node('76:45', 'Ears', [
+                node('77:07', 'Ear tags and small malformed ears (microtia)'),
+                node('77:25', 'Hearing assessment and ENT referral'),
+            ]),
+            node('81:25', 'Nose and face', [
+                node('81:33', 'Nasal septum deformity'),
+                node('82:48', 'Asymmetric crying face or facial palsy?'),
+            ]),
+            node('90:19', 'Mouth', [
+                node('90:45', 'Tongue tie: when it matters'),
+                node('91:35', 'High-arched palate'),
+            ]),
+            node('92:51', 'Neck', [
+                node('93:56', 'Congenital hypothyroidism: signs come too late'),
+                node('95:28', 'Sternocleidomastoid tumour (torticollis)'),
+                node('96:03', 'Other neck masses'),
+            ]),
+            node('100:30', 'Chest', [
+                node('101:11', 'Absent or extra nipples'),
+                node('104:10', 'Sternal cleft'),
+            ]),
+            node('105:49', 'Heart: screening for critical congenital heart disease', [
+                node('106:41', 'The lesions it is meant to find'),
+                node('108:16', 'Pulse oximetry screening steps'),
+            ]),
+            node('112:38', 'Discussion', [
+                node('112:51', 'Newborn examination as an exam station'),
+                node('114:31', 'Red and white reflex, and the fundus'),
+                node('116:38', 'Discordant twins: one placenta or two?'),
+                node('122:00', 'A checklist, and a missed imperforate anus'),
+                node('128:08', 'Spine: dimples and hair tufts'),
+                node('130:55', 'Can the red reflex be checked with a torch?'),
+            ]),
+        ],
+        summary: [
+            part('5:58', 'Why this matters', [
+                'In Sudan many babies go home within 24 hours, often after only 6 to 12 hours, so a problem missed at birth can return days later as gasping or shock (6:11).',
+                'International advice is not to discharge before 72 hours, which is hard to follow here (7:14).',
+                'Every baby needs a full examination before discharge, and passing urine and stool should be confirmed (8:07).',
+                'A high index of suspicion comes from risk factors in the antenatal, maternal and family history, plus a systematic examination (8:52).',
+            ]),
+            part('10:43', 'History', [
+                'Ask whether the pregnancy was spontaneous or after IVF, and how sure the gestational age is (10:59).',
+                'Maternal illness matters, for example hypertension and diabetes; check the baby\'s blood sugar when the mother is diabetic (11:38).',
+                'Maternal medicines matter, for example antiepileptics and antidepressants, and the mother may need advice on breastfeeding (12:01).',
+                'If the mother had antibiotics before delivery, the obstetric team suspected an infection risk: treat it as a risk factor for sepsis in the baby (13:52).',
+                'Antenatal ultrasound can miss serious malformations, congenital heart disease above all (14:40).',
+                'The speaker\'s unit meets the obstetric team weekly to plan the delivery of high-risk babies (15:40).',
+                'Recurrent stillbirth, and a family history of early neonatal death, are red flags; a family history of a metabolic disease means admitting the baby to the NICU for investigation (20:48).',
+            ]),
+            part('23:09', 'Group B streptococcus', [
+                'GBS screening is not done routinely in Sudan, so GBS status is often unknown (13:08, 24:17).',
+                'Prophylaxis counts only if the mother\'s first antibiotic dose was given at least 4 hours before delivery (25:02).',
+                'A baby with signs of sepsis, term or preterm, gets a full work-up and antibiotics (26:21).',
+                'A well term baby whose mother needed prophylaxis but did not get it in time is observed in the nursery for 48 hours, without antibiotics or blood tests (25:50).',
+            ]),
+            part('30:08', 'The examination', [
+                'The examination need not be slow, but it must be systematic, from head to toe (30:11).',
+                'Babies under 2.5 kg or 4 kg and over need their blood sugar checked (39:57).',
+                'With twins, compare their weights; a big difference means a blood count and blood sugar for both (41:25).',
+                'Acrocyanosis is harmless; reassure the parents (43:17).',
+                'Jaundice in the first 24 hours is high risk (45:30).',
+                'Mothers who are blood group O are at risk of ABO incompatibility in the baby; the speaker\'s unit checks the baby\'s blood group and direct antiglobulin test (46:01).',
+            ]),
+            part('48:28', 'Head', [
+                'Measure the head circumference carefully; wrong technique or a wrong gestational age gives wrong conclusions (48:33).',
+                'A cephalhaematoma does not cross the sutures; a subgaleal haemorrhage does (51:43).',
+                'A subgaleal haemorrhage can grow over hours; any suspected one needs a blood count and admission to the NICU (57:39, 59:26).',
+                'An abnormal skull shape may be early closure of the sutures; if missed, it affects brain growth (52:38).',
+            ]),
+            part('61:57', 'Eyes, ears, face, mouth and neck', [
+                'Wide-set eyes can go with syndromes: refer to the ophthalmologist (64:12).',
+                'An absent red reflex needs action (69:01); a white reflex can mean retinoblastoma (73:30) or cataract (115:19).',
+                'A coloboma should prompt a search for other anomalies, such as CHARGE association (74:12).',
+                'A baby with a small malformed ear needs a hearing assessment and ENT referral (77:12).',
+                'An asymmetric crying face: decide whether it is a facial palsy (82:48).',
+                'Many tongue ties cause no problem; assess feeding, and treat only if feeding is affected (90:54).',
+                'Signs of congenital hypothyroidism appear too late to rely on, which is why screening matters (93:56).',
+                'A sternocleidomastoid tumour is treated with stretching exercises and followed up; most resolve by one year (97:07).',
+            ]),
+            part('100:30', 'Chest and heart', [
+                'Count the nipples: absent or extra nipples can point to other anomalies (101:11).',
+                'Critical heart lesions such as coarctation of the aorta and interrupted aortic arch are often missed before and after birth and can present in shock at 3 to 5 days; rule them out in any baby in shock, not only sepsis (32:16).',
+                'Pulse oximetry at about 24 hours in the right hand and a foot: below 90% fails; 90 to 95%, or more than 3% difference, means repeating after an hour (108:16).',
+            ]),
+            part('112:38', 'Discussion', [
+                'The chair recommended a newborn examination station in every postgraduate clinical exam (113:45).',
+                'Doctors should learn to use an ophthalmoscope for the red reflex and the fundus (115:46).',
+                'Use a checklist for the newborn examination, especially in the first 24 hours (122:00).',
+                'A baby was discharged without the nappy being removed; an imperforate anus was found 10 days later with abdominal distension and sepsis (122:42).',
+                'Spinal dimples and hair tufts will be covered in the next session (128:18).',
+            ]),
+        ],
+    },
+
     // 30 Oct 2026: High index of suspicion in the nursery, session 2, Dr Mutaz Arabi.
     // Transcript: usable to about 33 minutes, then often garbled.
     's2026-10-30': {

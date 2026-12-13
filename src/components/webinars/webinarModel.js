@@ -162,6 +162,7 @@ export function formatSessionDate(date, lang = 'en') {
  */
 export const GUIDE_INDEX = {
     's2026-10-09': { reviewed: false },
+    's2026-10-23': { reviewed: false },
     's2026-10-30': { reviewed: false },
 };
 
