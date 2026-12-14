@@ -22,9 +22,9 @@ describe('webinars module', () => {
 
     it('starts with the Neonatal Guidelines in Action series', () => {
         expect(ngia.title).toBe('Neonatal Guidelines in Action');
-        expect(ngia.sessions).toHaveLength(13);
+        expect(ngia.sessions).toHaveLength(15);
         const ids = new Set(ngia.sessions.map((s) => s.id));
-        expect(ids.size).toBe(13);
+        expect(ids.size).toBe(15);
         ngia.sessions.forEach((s) => expect(validateSession(s)).toEqual({}));
         expect(validateSeries(ngia)).toEqual({});
         expect(ngia.sessions[0]).toMatchObject({ date: '2026-08-14', speaker: 'Prof Eisa Osman' });
