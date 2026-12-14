@@ -1,0 +1,8903 @@
+{
+"sessionId": "s2026-10-23",
+"model": "large-v3",
+"language": "en",
+"task": "transcribe",
+"segments": [
+{
+"start": 47.0,
+"end": 219.3,
+"text": "Peace be upon you."
+},
+{
+"start": 219.4,
+"end": 221.5,
+"text": "No problem, we can start."
+},
+{
+"start": 223.1,
+"end": 223.4,
+"text": "Okay."
+},
+{
+"start": 225.0,
+"end": 227.2,
+"text": "Peace be upon you, and God's blessings and blessings be upon you."
+},
+{
+"start": 228.8,
+"end": 242.5,
+"text": "Okay, first of all, we will answer the last question, but honestly, I was very excited and we met with Houda, and he was able to present four of our teachers,"
+},
+{
+"start": 242.5,
+"end": 247.3,
+"text": "We were not able to go to the hospital because the doctors were very busy."
+},
+{
+"start": 247.3,
+"end": 250.3,
+"text": "That's why we were unable to pay for the treatment."
+},
+{
+"start": 250.3,
+"end": 255.3,
+"text": "We were very worried that people might get infected."
+},
+{
+"start": 255.3,
+"end": 259.3,
+"text": "I had to wait for an hour before the treatment."
+},
+{
+"start": 259.3,
+"end": 269.7,
+"text": "I had to wait for about half an hour, and I had to go to the nearest department to see if there was any infection in the hospital."
+},
+{
+"start": 269.7,
+"end": 275.7,
+"text": "some of the benefits that we can give to the people who are living in this country."
+},
+{
+"start": 275.7,
+"end": 285.7,
+"text": "It is important to know how many of these benefits we can give to the people who are living in this country."
+},
+{
+"start": 285.7,
+"end": 292.7,
+"text": "Today's topic is a bit different."
+},
+{
+"start": 292.7,
+"end": 301.1,
+"text": "Of course, some of you may be wondering what will be the content of these sessions."
+},
+{
+"start": 301.9,
+"end": 305.8,
+"text": "But first of all, this session will be an interactive session. I mean,"
+},
+{
+"start": 306.4,
+"end": 314.9,
+"text": "we have to participate. I don't like a long lecture or a spoon-filled lecture. We have"
+},
+{
+"start": 314.9,
+"end": 320.9,
+"text": "20 minutes"
+},
+{
+"start": 320.9,
+"end": 324.9,
+"text": "we have to be"
+},
+{
+"start": 324.9,
+"end": 325.4,
+"text": "interactive"
+},
+{
+"start": 325.4,
+"end": 333.2,
+"text": "this is about high index of submission"
+},
+{
+"start": 333.2,
+"end": 333.9,
+"text": "in the neighborhood"
+},
+{
+"start": 333.9,
+"end": 344.0,
+"text": "you can raise your voice a little"
+},
+{
+"start": 344.0,
+"end": 365.2,
+"text": "Today we are going to talk about the High Index of Subdition in NIRSA."
+},
+{
+"start": 365.2,
+"end": 372.2,
+"text": "Why did I write this article?"
+},
+{
+"start": 372.2,
+"end": 378.2,
+"text": "First of all, because we are in the most serious area, which is nursery."
+},
+{
+"start": 378.2,
+"end": 384.2,
+"text": "Because you don't know, especially in Sudan, there is no antenatal care."
+},
+{
+"start": 384.2,
+"end": 390.2,
+"text": "For a newborn child, you don't know what's going on."
+},
+{
+"start": 390.2,
+"end": 396.2,
+"text": "on condition that baby did come in the human and very important that in the class in the trick is"
+},
+{
+"start": 397.4,
+"end": 406.5,
+"text": "discard decisions the newborn and you after 24 hours and you have to be sure in this baby will"
+},
+{
+"start": 406.5,
+"end": 412.9,
+"text": "be described safely and this baby will not come to you after three days or five days"
+},
+{
+"start": 412.9,
+"end": 426.6,
+"text": "is an emergency with a gas bill and shock and serious problem that was not discovered"
+},
+{
+"start": 427.3,
+"end": 432.6,
+"text": "when the baby delivered and stayed in the hospital for 24 hours or 48 hours."
+},
+{
+"start": 433.4,
+"end": 442.1,
+"text": "Ideally, the international recommendation that any baby that delivered should not leave the"
+},
+{
+"start": 442.1,
+"end": 451.4,
+"text": "hospital at least not before 72 hours then international right this is difficult even"
+},
+{
+"start": 451.4,
+"end": 452.8,
+"text": "even in our hospital"
+},
+{
+"start": 457.2,
+"end": 461.5,
+"text": "is very difficult because of high demand and high term office"
+},
+{
+"start": 462.3,
+"end": 466.9,
+"text": "uh of the patient for them and normal began deliveries diamond and mother"
+},
+{
+"start": 466.9,
+"end": 471.9,
+"text": "24 hours"
+},
+{
+"start": 471.9,
+"end": 475.9,
+"text": "I know the prayers are taken 24 hours but you tell me that it is 6 hours"
+},
+{
+"start": 475.9,
+"end": 479.9,
+"text": "12 hours, you tell me what I should take"
+},
+{
+"start": 479.9,
+"end": 483.9,
+"text": "Because they need the baby. This is very serious frankly"
+},
+{
+"start": 483.9,
+"end": 486.9,
+"text": "Of course if you have not been discharged"
+},
+{
+"start": 486.9,
+"end": 489.9,
+"text": "The baby must be examined"
+},
+{
+"start": 489.9,
+"end": 493.9,
+"text": "Complete elimination, passing urine and passing stool"
+},
+{
+"start": 493.9,
+"end": 501.9,
+"text": "This is very important, this is a very important thing."
+},
+{
+"start": 501.9,
+"end": 514.0,
+"text": "The problem is that the number of tests will always be in the history and the examination will not be focusing or appropriate."
+},
+{
+"start": 514.8,
+"end": 523.5,
+"text": "and i put this down uh pictures uh this is what yeah i mean the physicians when"
+},
+{
+"start": 523.5,
+"end": 528.6,
+"text": "them in the newborn baby fresh newborn dead you don't have any ideas about the history"
+},
+{
+"start": 528.6,
+"end": 532.6,
+"text": "Because these things are not accepted, to be honest, right?"
+},
+{
+"start": 532.6,
+"end": 537.6,
+"text": "History, you depend on antenatal history, you depend on family history,"
+},
+{
+"start": 537.6,
+"end": 545.6,
+"text": "and you depend on maternal history, because it's very important to pick up the risk factors, right?"
+},
+{
+"start": 545.6,
+"end": 548.6,
+"text": "And then there is also the clinical examination."
+},
+{
+"start": 548.6,
+"end": 558.6,
+"text": "So, if you have high suspicions, you have to go for a smart focused history."
+},
+{
+"start": 558.6,
+"end": 563.6,
+"text": "If you have systematic clinical examinations, be highly suspicious."
+},
+{
+"start": 563.6,
+"end": 568.6,
+"text": "We always tell the newborns who are in the nursery,"
+},
+{
+"start": 568.6,
+"end": 574.6,
+"text": "it is more dangerous than those who are admitted to the ICU in the UK or Britain."
+},
+{
+"start": 574.6,
+"end": 594.6,
+"text": "they sit with you for more than a day, but if they sit with you for hours and the examination is fast and you are not busy, you can have a very big problem, and then you will have a very big problem."
+},
+{
+"start": 594.6,
+"end": 601.6,
+"text": "And we have two of the biggest complaints that people with disabilities always have."
+},
+{
+"start": 601.6,
+"end": 604.6,
+"text": "Most of them are from Saudi Arabia or the Gulf."
+},
+{
+"start": 604.6,
+"end": 614.6,
+"text": "Newborns are deliberately misdiagnosed, misproblems."
+},
+{
+"start": 614.6,
+"end": 618.6,
+"text": "That's why I decided to give this lecture."
+},
+{
+"start": 618.6,
+"end": 621.6,
+"text": "It's basic, but it's very important."
+},
+{
+"start": 621.6,
+"end": 623.6,
+"text": "I tried to be quick about it."
+},
+{
+"start": 623.6,
+"end": 625.6,
+"text": "Of course, it's very long."
+},
+{
+"start": 625.6,
+"end": 627.6,
+"text": "I have to explain it in two parts."
+},
+{
+"start": 627.6,
+"end": 634.6,
+"text": "if we talk about the lecture, we will talk about the ultimate slides"
+},
+{
+"start": 634.6,
+"end": 638.6,
+"text": "and I was talking about the part"
+},
+{
+"start": 638.6,
+"end": 641.6,
+"text": "so let's start from the beginning"
+},
+{
+"start": 641.6,
+"end": 643.6,
+"text": "ok"
+},
+{
+"start": 643.6,
+"end": 647.6,
+"text": "of course, for the history it is very important"
+},
+{
+"start": 647.6,
+"end": 651.6,
+"text": "the ultimate history, unfortunately we don't have it"
+},
+{
+"start": 651.6,
+"end": 659.8,
+"text": "patients but this is and i just i make a systematic uh layout organized uh internet industry as they"
+},
+{
+"start": 659.8,
+"end": 666.1,
+"text": "might have been into getting the cell top on the pregnancy that is spontaneous from interviews with"
+},
+{
+"start": 666.1,
+"end": 674.2,
+"text": "ivf so on the ivf you have to be high such bishops yani mushafna kateera risk of the anomalous kateera"
+},
+{
+"start": 674.2,
+"end": 679.3,
+"text": "you can mature by clinical examinations so you have to be careful and extension egg"
+},
+{
+"start": 679.3,
+"end": 688.0,
+"text": "Of course, you have to be correct, many times the primary pregnancy and even the multi-pregnancy are not sure if it is actually 10 babies or 3-10 babies."
+},
+{
+"start": 688.7,
+"end": 694.5,
+"text": "Of course, multiple pregnancy, the problem is in the community, it means transfusions, discordant, it means disarmament."
+},
+{
+"start": 695.8,
+"end": 698.1,
+"text": "Pregnancy, I say, disorder is very important."
+},
+{
+"start": 699.1,
+"end": 708.0,
+"text": "If there is any risk factor, hypertension, distension, diabetes, and I am saying home, colostasis, distension, thrombocytogenes, it's very important."
+},
+{
+"start": 708.0,
+"end": 721.0,
+"text": "Diabetes, you have to take the blood sugar in the full level of the blood."
+},
+{
+"start": 721.0,
+"end": 723.0,
+"text": "Medication is very important."
+},
+{
+"start": 723.0,
+"end": 725.0,
+"text": "Antiepileptic or antidepressant."
+},
+{
+"start": 725.0,
+"end": 730.0,
+"text": "And even very important to counsel the mother regarding the breastfeeding."
+},
+{
+"start": 730.0,
+"end": 733.0,
+"text": "Antimicrobial steroids also."
+},
+{
+"start": 733.0,
+"end": 742.6,
+"text": "so that the baby can retain a bit of power disability of RDS and other associated premature complications."
+},
+{
+"start": 742.6,
+"end": 749.0,
+"text": "Antenatal care, this is my history of UTI is very important."
+},
+{
+"start": 749.0,
+"end": 753.6,
+"text": "I feel that if the mother has a urinary tract infection, this urinary tract infection,"
+},
+{
+"start": 753.6,
+"end": 759.4,
+"text": "the breast can, for example, GBS, it will be streptococcal, so this baby should be,"
+},
+{
+"start": 759.4,
+"end": 767.6,
+"text": "have what we call anti-biotic or this could be at least if I can tell you can tell baby"
+},
+{
+"start": 767.6,
+"end": 773.9,
+"text": "who is asymptomatic but the patient did not take antibiotics four hours before delivery at least"
+},
+{
+"start": 773.9,
+"end": 783.1,
+"text": "you have to keep the baby on hospital for at least 48 hours just for observations history"
+},
+{
+"start": 783.1,
+"end": 788.2,
+"text": "of baggage car history of leaking or from the maternal risk factor for sepsis and of course"
+},
+{
+"start": 788.2,
+"end": 792.2,
+"text": "Unfortunately, GBS is still a certified way of distinction."
+},
+{
+"start": 792.2,
+"end": 795.2,
+"text": "Unfortunately, it is not used in Sudan."
+},
+{
+"start": 795.2,
+"end": 797.2,
+"text": "And here it is very important."
+},
+{
+"start": 797.2,
+"end": 799.2,
+"text": "I think Dr. Abdelhad talked about it."
+},
+{
+"start": 799.2,
+"end": 801.2,
+"text": "It is also a success."
+},
+{
+"start": 801.2,
+"end": 805.2,
+"text": "So, this is one of the most difficult things for us in Sudan."
+},
+{
+"start": 805.2,
+"end": 810.2,
+"text": "How to identify the risk of this baby may have septic."
+},
+{
+"start": 810.2,
+"end": 811.2,
+"text": "This is a success."
+},
+{
+"start": 811.2,
+"end": 812.2,
+"text": "We can go out after 6 hours."
+},
+{
+"start": 812.2,
+"end": 813.2,
+"text": "12 hours."
+},
+{
+"start": 813.2,
+"end": 814.2,
+"text": "4 hours."
+},
+{
+"start": 814.2,
+"end": 815.2,
+"text": "At that time, for example, you go home."
+},
+{
+"start": 815.2,
+"end": 817.2,
+"text": "And the mother pays attention to him."
+},
+{
+"start": 817.2,
+"end": 822.8,
+"text": "we collapse the last septic shot an indication of antepartum prophylaxis being human give them"
+},
+{
+"start": 822.8,
+"end": 827.8,
+"text": "and you have to discuss with the collegian opposition department in mohalla in mothers"
+},
+{
+"start": 828.5,
+"end": 834.9,
+"text": "and the a risk factor that you start at the bottom antibiotics so any mothers the opposition start"
+},
+{
+"start": 834.9,
+"end": 840.9,
+"text": "and the part of antibiotics means that there is antenna risk factor for neonatal services"
+},
+{
+"start": 840.9,
+"end": 852.9,
+"text": "Antenatal ultrasound is very important, of course, if the baby had a fetal anatomy, one of the most important things is the fetal anatomy of the ultrasound."
+},
+{
+"start": 852.9,
+"end": 859.9,
+"text": "For example, the ultrasound is done in the last trimester or even the second trimester is useless."
+},
+{
+"start": 859.9,
+"end": 869.9,
+"text": "The position can miss a lethal muscle and very serious congenital malformation, especially the heart."
+},
+{
+"start": 869.9,
+"end": 880.9,
+"text": "The position can identify abnormalities in the brain and kidneys."
+},
+{
+"start": 880.9,
+"end": 888.9,
+"text": "A heart, especially congenital heart disease, can be easily missed by the antenatal ultrasound."
+},
+{
+"start": 888.9,
+"end": 895.9,
+"text": "Of course, if the mother had any risk of fetal anatomies or anamnesis,"
+},
+{
+"start": 895.9,
+"end": 898.9,
+"text": "the immune system, the disease, the parietal assembly,"
+},
+{
+"start": 898.9,
+"end": 900.9,
+"text": "of course, the neutro-transfusion,"
+},
+{
+"start": 900.9,
+"end": 905.9,
+"text": "although I don't know if you know what it is,"
+},
+{
+"start": 905.9,
+"end": 909.9,
+"text": "it is a disease that has severe hemolysis."
+},
+{
+"start": 909.9,
+"end": 911.9,
+"text": "So, the neutro-blood transfusion,"
+},
+{
+"start": 911.9,
+"end": 916.9,
+"text": "which is the blood of the fetus during the pregnancy."
+},
+{
+"start": 916.9,
+"end": 926.9,
+"text": "Finding of antenatal ultrasound, IGR, amniotic fluid, polyhadraminase is very important by the physical profile."
+},
+{
+"start": 926.9,
+"end": 933.9,
+"text": "Placenta and amniotic sac in case of pregnancy."
+},
+{
+"start": 933.9,
+"end": 940.9,
+"text": "Monochorionic diamniotic, which means they have high risk for the twin to twin transseasons."
+},
+{
+"start": 940.9,
+"end": 958.6,
+"text": "Of course, this is one of the things that is very lacking in Sudan, which is that we have any case, we have a weekly meeting with the obstetrician team, we discuss the high-risk baby, and even during this meeting, we have a very hot discussion."
+},
+{
+"start": 958.6,
+"end": 967.4,
+"text": "sometimes we take a decision to call the community to this baby for palliative care"
+},
+{
+"start": 967.4,
+"end": 975.2,
+"text": "and it means that you will not make any interstitial because of a poor outcome or even"
+},
+{
+"start": 975.2,
+"end": 978.1,
+"text": "lethal anomalies okay"
+},
+{
+"start": 978.1,
+"end": 987.8,
+"text": "I will not do fetal monitoring I will not go for the"
+},
+{
+"start": 987.8,
+"end": 993.9,
+"text": "a cesarean section and i will not exclude the mother cesarean section because of guarding"
+},
+{
+"start": 993.9,
+"end": 1001.8,
+"text": "of uh poor prognosis as uh you have to attend the delivery"
+},
+{
+"start": 1002.3,
+"end": 1007.2,
+"text": "and then we can assist the baby if for pnr or not for dna"
+},
+{
+"start": 1008.8,
+"end": 1024.8,
+"text": "Many times I tell you that this baby has lethal skeletal dysplasia in the small lung volumes and this baby most probably because of this lethal skeletal dysplasia will not exhibit the normal condition."
+},
+{
+"start": 1024.8,
+"end": 1031.8,
+"text": "If the mother is normal, why do we need to have an excretion section and a dyscalculia section for the long term?"
+},
+{
+"start": 1032.8,
+"end": 1035.8,
+"text": "So the baby was born and we had a lot of problems."
+},
+{
+"start": 1035.8,
+"end": 1039.8,
+"text": "The baby, yes, has dwarfism and dysplasia."
+},
+{
+"start": 1039.8,
+"end": 1045.8,
+"text": "But the main cause is the lung, which causes the baby to have D&R and to have dysplasia."
+},
+{
+"start": 1045.8,
+"end": 1048.8,
+"text": "The baby is very normal, mild respiratory distress."
+},
+{
+"start": 1048.8,
+"end": 1050.8,
+"text": "He doesn't even need any intubation."
+},
+{
+"start": 1050.8,
+"end": 1052.8,
+"text": "The baby is fine."
+},
+{
+"start": 1052.8,
+"end": 1059.8,
+"text": "And we can do full support, so these are very important things that people should know about."
+},
+{
+"start": 1059.8,
+"end": 1070.8,
+"text": "Okay, the prenatal labor and delivery history, of course, this is in the case that the baby is out for, you are attending your oncologist in a pediatric emergency,"
+},
+{
+"start": 1070.8,
+"end": 1078.8,
+"text": "and you have a baby from home, of course, this is very important, this is a very important part of the history."
+},
+{
+"start": 1078.8,
+"end": 1082.0,
+"text": "Very quickly, three, normal, spontaneous delivery or abuse,"
+},
+{
+"start": 1082.0,
+"end": 1083.5,
+"text": "a healthy instrumental delivery,"
+},
+{
+"start": 1083.5,
+"end": 1085.9,
+"text": "the adipose iris of first trauma."
+},
+{
+"start": 1085.9,
+"end": 1088.6,
+"text": "When has a liver delusional, hemorrhage,"
+},
+{
+"start": 1088.6,
+"end": 1089.6,
+"text": "when you start the baby,"
+},
+{
+"start": 1089.6,
+"end": 1091.3,
+"text": "cause the baby will need to eat,"
+},
+{
+"start": 1091.3,
+"end": 1093.6,
+"text": "and the onset can take about 12 hours,"
+},
+{
+"start": 1093.6,
+"end": 1096.1,
+"text": "or maybe 36 hours."
+},
+{
+"start": 1096.1,
+"end": 1099.0,
+"text": "Okay, you tell baby, hyper-volumetric shock."
+},
+{
+"start": 1099.0,
+"end": 1101.1,
+"text": "I'm sorry, hyper-volumetric shock."
+},
+{
+"start": 1101.1,
+"end": 1102.9,
+"text": "Elective emergency restriction,"
+},
+{
+"start": 1102.9,
+"end": 1106.1,
+"text": "in that kind of emergency, it is an indication."
+},
+{
+"start": 1106.1,
+"end": 1107.5,
+"text": "A limited risk factor,"
+},
+{
+"start": 1107.5,
+"end": 1111.9,
+"text": "Any congenital fetal malformations, these are very important things."
+},
+{
+"start": 1112.4,
+"end": 1124.0,
+"text": "Of course, I mentioned here some of the congenital malformations which need special care after delivery, during rotations."
+},
+{
+"start": 1124.6,
+"end": 1130.1,
+"text": "For example, for the fetal hadrosis, there should be an endometriosis, styration, and diaphragmatic care."
+},
+{
+"start": 1130.1,
+"end": 1137.1,
+"text": "You have to know that we have a disease called Diaphragmatic Hernia and Diaphragmatic Hernia is unfortunately not diagnosed antenatally."
+},
+{
+"start": 1137.1,
+"end": 1140.1,
+"text": "It happens a lot."
+},
+{
+"start": 1140.1,
+"end": 1147.1,
+"text": "So, instead of doing an immediate intubation, you start to give, for example, C-PAP, pressure, and B-Diabetes,"
+},
+{
+"start": 1147.1,
+"end": 1151.1,
+"text": "you start the intubation, you do an X-ray, and you end up with Diaphragmatic Hernia."
+},
+{
+"start": 1151.1,
+"end": 1155.1,
+"text": "We have cases called NICMAS and Cystic Hygroma."
+},
+{
+"start": 1155.1,
+"end": 1159.1,
+"text": "These are called Combinatory Airway Obstruction or Severe Microglycemia."
+},
+{
+"start": 1159.1,
+"end": 1167.1,
+"text": "This is what is called the exit procedure. The exit procedure is when the EMG team comes with you for the delivery, and it must be a delivery with zero infections."
+},
+{
+"start": 1167.1,
+"end": 1173.1,
+"text": "It is done in many cases. We have two cases in our unit of laryngeal atresia. They do not have an anemia."
+},
+{
+"start": 1173.1,
+"end": 1199.5,
+"text": "So, diagnose antenatally, okay, and the ANT at 10, and then, before they do a cross, I mean, they do a placenta cut, they do an inspection, actually, in the community airway, malformation, and then they do a tracheostomy, they do a tracheostomy, still the baby is out, but still not disconnected from the placenta."
+},
+{
+"start": 1199.5,
+"end": 1206.0,
+"text": "and then after that if one of us can accept force and limit but didn't understand abdominal wall"
+},
+{
+"start": 1206.0,
+"end": 1211.6,
+"text": "defects in pharisee with that pieces to my need to cover it by normal saline goals"
+},
+{
+"start": 1217.1,
+"end": 1221.3,
+"text": "position and uh cover the defect by normal saline goals"
+},
+{
+"start": 1221.3,
+"end": 1229.9,
+"text": "Maternal history, as we know, is the final age of the pregnancy."
+},
+{
+"start": 1229.9,
+"end": 1233.9,
+"text": "Detailed history of previous pregnancy and the outcome is very important."
+},
+{
+"start": 1233.9,
+"end": 1236.9,
+"text": "History of recurrent abortion, history of IFD."
+},
+{
+"start": 1236.9,
+"end": 1239.9,
+"text": "Where is the recurrent IFD?"
+},
+{
+"start": 1239.9,
+"end": 1242.9,
+"text": "Is the problem in the baby the same as the problem in the mother?"
+},
+{
+"start": 1242.9,
+"end": 1244.9,
+"text": "Does she have autoimmune disease? Does she have SLE?"
+},
+{
+"start": 1244.9,
+"end": 1246.9,
+"text": "Does she have uncontrolled diabetes?"
+},
+{
+"start": 1246.9,
+"end": 1247.9,
+"text": "This is very important."
+},
+{
+"start": 1247.9,
+"end": 1249.9,
+"text": "This is one of the red flags in maternal history."
+},
+{
+"start": 1249.9,
+"end": 1256.6,
+"text": "this is the history of ifd classes that can recur the current ifd regarding abortion you have to"
+},
+{
+"start": 1256.6,
+"end": 1262.1,
+"text": "know now is it related to the mother well it's not related to the mother that alexander you don't"
+},
+{
+"start": 1262.1,
+"end": 1267.3,
+"text": "know if you don't have any problem it means something wrong you may have a metabolic disease"
+},
+{
+"start": 1269.6,
+"end": 1274.0,
+"text": "history of chronic disease as we said diabetes or hypertension or autoimmune disease or mother"
+},
+{
+"start": 1274.0,
+"end": 1278.9,
+"text": "to environmental failure lung disease whatever protein s protein c deficiency"
+},
+{
+"start": 1296.5,
+"end": 1298.7,
+"text": "regular medication history of course"
+},
+{
+"start": 1305.4,
+"end": 1317.8,
+"text": "history family history this is red flag okay family history of global developmental delay"
+},
+{
+"start": 1317.8,
+"end": 1321.3,
+"text": "and family history of congenital neurosensory deepness"
+},
+{
+"start": 1325.0,
+"end": 1328.2,
+"text": "uh family history of inborn error metabolism"
+},
+{
+"start": 1328.2,
+"end": 1336.9,
+"text": "we have to admit the baby to the NICU, investigate, get MBO, call the metabolic"
+},
+{
+"start": 1336.9,
+"end": 1341.5,
+"text": "when you are sure that the child is not investigated, you call the NICU."
+},
+{
+"start": 1341.5,
+"end": 1346.7,
+"text": "Sometimes they know the disease, and they did ammunition tests,"
+},
+{
+"start": 1346.7,
+"end": 1352.2,
+"text": "they know the chromosomes, and they say, oh, this is a carrier or a cell."
+},
+{
+"start": 1352.2,
+"end": 1358.7,
+"text": "It is affected by recent inborn irritability due to an ulcer termination before 28th and the second year of age."
+},
+{
+"start": 1359.4,
+"end": 1361.4,
+"text": "Family history of congenital malformation."
+},
+{
+"start": 1361.4,
+"end": 1363.4,
+"text": "Family history of congenital heart disease."
+},
+{
+"start": 1363.4,
+"end": 1364.4,
+"text": "Third degree relative."
+},
+{
+"start": 1365.2,
+"end": 1367.2,
+"text": "This is one of the most important things."
+},
+{
+"start": 1367.2,
+"end": 1369.2,
+"text": "Any baby who has a third degree relative."
+},
+{
+"start": 1369.2,
+"end": 1374.0,
+"text": "Whether it is his brother, sister, mother or father who has congenital heart disease."
+},
+{
+"start": 1374.6,
+"end": 1382.0,
+"text": "These babies should not be discharged unless they have a family history of neonatal malformation."
+},
+{
+"start": 1382.0,
+"end": 1389.0,
+"text": "This is very important for the family history of hematopoietic disease and for the family history of fibromyalgia and lupus, as I mentioned."
+},
+{
+"start": 1389.0,
+"end": 1392.0,
+"text": "The early onset of sepsis is very important."
+},
+{
+"start": 1392.0,
+"end": 1395.0,
+"text": "Of course, we are talking about the start of this problem."
+},
+{
+"start": 1395.0,
+"end": 1398.0,
+"text": "But again, we will focus on it more."
+},
+{
+"start": 1398.0,
+"end": 1405.0,
+"text": "You have to identify if this baby has a risk for early onset of sepsis or not."
+},
+{
+"start": 1405.0,
+"end": 1411.0,
+"text": "Because you can start the baby and give you a 24-hour baby onset shot."
+},
+{
+"start": 1411.0,
+"end": 1419.1,
+"text": "shock because of BDS or severe distress phallus gasp okay but you have to know this is the"
+},
+{
+"start": 1419.1,
+"end": 1426.8,
+"text": "indication of the antibiotic prophylaxis animals have received antibiotic prophylaxis"
+},
+{
+"start": 1426.8,
+"end": 1433.2,
+"text": "mean that they are at least having mental effects but here I command them to feel like a"
+},
+{
+"start": 1433.2,
+"end": 1435.2,
+"text": "Infant with invasive DBS disease"
+},
+{
+"start": 1435.2,
+"end": 1437.2,
+"text": "You ask"
+},
+{
+"start": 1437.2,
+"end": 1439.2,
+"text": "You can see that it has BGI with DBS"
+},
+{
+"start": 1439.2,
+"end": 1441.2,
+"text": "At any trimester"
+},
+{
+"start": 1441.2,
+"end": 1443.2,
+"text": "I am not telling you that the first few months"
+},
+{
+"start": 1443.2,
+"end": 1445.2,
+"text": "of treatment is over"
+},
+{
+"start": 1445.2,
+"end": 1447.2,
+"text": "Whatever"
+},
+{
+"start": 1447.2,
+"end": 1449.2,
+"text": "During culture it has DBS even if it is treated"
+},
+{
+"start": 1449.2,
+"end": 1451.2,
+"text": "from the third trimester"
+},
+{
+"start": 1451.2,
+"end": 1453.2,
+"text": "It is at risk of the neonatal sex"
+},
+{
+"start": 1453.2,
+"end": 1455.2,
+"text": "Of course, the positive DBS is the same"
+},
+{
+"start": 1455.2,
+"end": 1457.2,
+"text": "as the one after 35 weeks"
+},
+{
+"start": 1457.2,
+"end": 1459.2,
+"text": "It is positive"
+},
+{
+"start": 1459.2,
+"end": 1461.2,
+"text": "Ok, I told you that the DBS"
+},
+{
+"start": 1461.2,
+"end": 1463.2,
+"text": "This is because it happens a lot."
+},
+{
+"start": 1463.2,
+"end": 1465.2,
+"text": "He didn't do the GPS."
+},
+{
+"start": 1465.2,
+"end": 1467.2,
+"text": "This is the case of the 35-year-old boy."
+},
+{
+"start": 1467.2,
+"end": 1469.2,
+"text": "He has normal delivery."
+},
+{
+"start": 1469.2,
+"end": 1471.2,
+"text": "He told me that if he had unknown GPS status"
+},
+{
+"start": 1471.2,
+"end": 1473.2,
+"text": "at the onset of labor"
+},
+{
+"start": 1473.2,
+"end": 1475.2,
+"text": "okay"
+},
+{
+"start": 1475.2,
+"end": 1477.2,
+"text": "and"
+},
+{
+"start": 1477.2,
+"end": 1479.2,
+"text": "I mean"
+},
+{
+"start": 1479.2,
+"end": 1481.2,
+"text": "at any of the requests"
+},
+{
+"start": 1481.2,
+"end": 1483.2,
+"text": "there are other very serious factors."
+},
+{
+"start": 1483.2,
+"end": 1485.2,
+"text": "For example, if the baby was"
+},
+{
+"start": 1485.2,
+"end": 1487.2,
+"text": "less than 37 weeks old"
+},
+{
+"start": 1487.2,
+"end": 1489.2,
+"text": "or the amniotic membrane"
+},
+{
+"start": 1489.2,
+"end": 1494.1,
+"text": "of more than 18 or in the significant in the report contained the research said the eight and more"
+},
+{
+"start": 1506.3,
+"end": 1513.8,
+"text": "antibiotic prophylaxis the most important in the last minute before four hours before"
+},
+{
+"start": 1513.8,
+"end": 1518.0,
+"text": "four hours of delivery it means that the mother is not receiving the antibiotic"
+},
+{
+"start": 1518.0,
+"end": 1521.7,
+"text": "The other antibiotic is actually not for the mother, it's an antibiotic for the baby."
+},
+{
+"start": 1521.7,
+"end": 1522.7,
+"text": "Right?"
+},
+{
+"start": 1522.7,
+"end": 1531.0,
+"text": "For four hours, less than four hours, mother receives the IV antibiotic, and baby delivered"
+},
+{
+"start": 1531.0,
+"end": 1533.7,
+"text": "less than four hours from the first dose."
+},
+{
+"start": 1533.7,
+"end": 1537.5,
+"text": "So this baby is still on the risk of ALA-Oxidase."
+},
+{
+"start": 1537.5,
+"end": 1544.0,
+"text": "So if the final baby is symptomatic, whatever term or the preterm baby, you have to pressure"
+},
+{
+"start": 1544.0,
+"end": 1545.0,
+"text": "the baby to start antibiotics."
+},
+{
+"start": 1545.0,
+"end": 1552.0,
+"text": "and not go like the TPM Allah Allah this very important that is I can't care baby"
+},
+{
+"start": 1552.0,
+"end": 1558.8,
+"text": "more than said seven we can for asymptomatic smell any symptoms okay so"
+},
+{
+"start": 1558.8,
+"end": 1564.1,
+"text": "you have no need to give antibiotic no need to do any body weight but don't"
+},
+{
+"start": 1564.1,
+"end": 1569.4,
+"text": "disturb the daily for 48 hours keep on the nursery observation for 48 hours"
+},
+{
+"start": 1569.4,
+"end": 1578.4,
+"text": "This is very clear. This is from the CDC, which is the reason."
+},
+{
+"start": 1578.4,
+"end": 1584.4,
+"text": "In that, of course, we said at the beginning, baby in the science of neonatosepsis, yes, that's it."
+},
+{
+"start": 1584.4,
+"end": 1586.4,
+"text": "Full diagnostic and antibiotic effects."
+},
+{
+"start": 1586.4,
+"end": 1593.4,
+"text": "Okay, now you ask, does the mother have maternal chorioaminitis or suspicions of chorioaminitis?"
+},
+{
+"start": 1593.4,
+"end": 1598.4,
+"text": "Okay, yes, limited evaluations."
+},
+{
+"start": 1598.4,
+"end": 1601.1,
+"text": "Okay. Antibiotics."
+},
+{
+"start": 1601.5,
+"end": 1602.6,
+"text": "Antibiotics."
+},
+{
+"start": 1602.6,
+"end": 1609.7,
+"text": "CBC, CRP, or C-reactive, and then you start antibiotics."
+},
+{
+"start": 1610.7,
+"end": 1611.9,
+"text": "They differ in that."
+},
+{
+"start": 1611.9,
+"end": 1613.1,
+"text": "Some people say, no, whatever,"
+},
+{
+"start": 1613.1,
+"end": 1615.1,
+"text": "if you decide to start antibiotics,"
+},
+{
+"start": 1615.1,
+"end": 1618.6,
+"text": "it's better to go blood pressure with CBC and C-reactive."
+},
+{
+"start": 1619.4,
+"end": 1620.9,
+"text": "Okay. Okay."
+},
+{
+"start": 1621.4,
+"end": 1625.5,
+"text": "Here, GBS, of course, it doesn't have a Korean name."
+},
+{
+"start": 1625.5,
+"end": 1627.9,
+"text": "It doesn't have the sign of the substance."
+},
+{
+"start": 1627.9,
+"end": 1633.3,
+"text": "After that, does this mother indicate that she is taking antibiotics?"
+},
+{
+"start": 1633.3,
+"end": 1635.3,
+"text": "Antibiotic prophylaxis?"
+},
+{
+"start": 1635.3,
+"end": 1637.3,
+"text": "If she knows, then there is no problem."
+},
+{
+"start": 1637.3,
+"end": 1640.3,
+"text": "This means that the mother does not have any risk factor for sepsis."
+},
+{
+"start": 1640.3,
+"end": 1642.3,
+"text": "The baby is asymptomatic."
+},
+{
+"start": 1642.3,
+"end": 1645.3,
+"text": "And she does not have a history of scoriaminitis."
+},
+{
+"start": 1645.3,
+"end": 1646.3,
+"text": "Okay."
+},
+{
+"start": 1646.3,
+"end": 1650.3,
+"text": "And she has no risk factor to receive the antibiotics."
+},
+{
+"start": 1650.3,
+"end": 1651.3,
+"text": "Nothing to do with that."
+},
+{
+"start": 1651.3,
+"end": 1654.3,
+"text": "No, the obstetrician team told you no."
+},
+{
+"start": 1654.3,
+"end": 1661.9,
+"text": "we have the risk factor whatever in the uh uti gps bacteria or in the previous invasive uh"
+},
+{
+"start": 1661.9,
+"end": 1669.3,
+"text": "greener baby have bbs okay our unknown gps will other risk factor mahal then motor receive and"
+},
+{
+"start": 1669.3,
+"end": 1673.9,
+"text": "the venus and nobody go either i've been sending or understanding or participating"
+},
+{
+"start": 1673.9,
+"end": 1677.9,
+"text": "it'd be more than four hours more than four hours before the limits"
+},
+{
+"start": 1677.9,
+"end": 1684.7,
+"text": "is that time yes the lack of the nation for 48 hours the time no matter that"
+},
+{
+"start": 1684.7,
+"end": 1690.4,
+"text": "latin and baby more than seven meter at the racial effeminate rupture let that"
+},
+{
+"start": 1690.4,
+"end": 1696.1,
+"text": "18 hour yes part of the day okay there is a tension 10 said seven"
+},
+{
+"start": 1696.1,
+"end": 1702.0,
+"text": "I know you got a little you got a little more time in the observation was"
+},
+{
+"start": 1702.0,
+"end": 1706.9,
+"text": "that was a little yeah we can yeah I mean I said that said to seven we can"
+},
+{
+"start": 1706.9,
+"end": 1711.3,
+"text": "yeah I mean what I said to six will control it I said to five because what"
+},
+{
+"start": 1711.3,
+"end": 1717.0,
+"text": "I said before we can okay no much time in the air I see new admissions can you"
+},
+{
+"start": 1717.0,
+"end": 1722.3,
+"text": "have to keep in the nursery or in the hospital for 48 hours laughing to do what"
+},
+{
+"start": 1722.3,
+"end": 1738.7,
+"text": "you have to keep the daily for 48 hours and then it's very important you have to follow this okay"
+},
+{
+"start": 1743.6,
+"end": 1746.6,
+"text": "when the end duration of membrane rupture more than 15 hours"
+},
+{
+"start": 1746.6,
+"end": 1758.6,
+"text": "is"
+},
+{
+"start": 1770.0,
+"end": 1776.3,
+"text": "but you have to focus on this is one of the most important uh organism that you have"
+},
+{
+"start": 1776.6,
+"end": 1779.6,
+"text": "This was the first time I was there."
+},
+{
+"start": 1779.6,
+"end": 1783.6,
+"text": "And yes, the very important diamond, the MISP,"
+},
+{
+"start": 1783.6,
+"end": 1786.6,
+"text": "which I was there, was very important to me."
+},
+{
+"start": 1786.6,
+"end": 1789.6,
+"text": "I mean, when something like this happens,"
+},
+{
+"start": 1789.6,
+"end": 1792.6,
+"text": "for example, in Mustafa or in the Bay,"
+},
+{
+"start": 1792.6,
+"end": 1797.6,
+"text": "you start from the nursery,"
+},
+{
+"start": 1797.6,
+"end": 1800.6,
+"text": "after whatever, 38 hours,"
+},
+{
+"start": 1800.6,
+"end": 1803.6,
+"text": "and then after 72 hours,"
+},
+{
+"start": 1803.6,
+"end": 1807.6,
+"text": "and then we do the investigation and report analysis"
+},
+{
+"start": 1807.6,
+"end": 1809.6,
+"text": "to see what is missed"
+},
+{
+"start": 1809.6,
+"end": 1811.6,
+"text": "this is very important"
+},
+{
+"start": 1811.6,
+"end": 1815.8,
+"text": "a newborn examination is not easy"
+},
+{
+"start": 1815.8,
+"end": 1817.8,
+"text": "but the most important thing in a newborn examination"
+},
+{
+"start": 1817.8,
+"end": 1818.8,
+"text": "you have to be systematic"
+},
+{
+"start": 1818.8,
+"end": 1820.8,
+"text": "you have to be systematic"
+},
+{
+"start": 1820.8,
+"end": 1824.8,
+"text": "as you know"
+},
+{
+"start": 1824.8,
+"end": 1828.8,
+"text": "a newborn examination takes from the head to the infarct"
+},
+{
+"start": 1828.8,
+"end": 1832.8,
+"text": "I will not take much time in this slide"
+},
+{
+"start": 1832.8,
+"end": 1838.6,
+"text": "and the general, and normal appearance, and vital science."
+},
+{
+"start": 1838.6,
+"end": 1841.6,
+"text": "Of course, in medical measurement, it is very important,"
+},
+{
+"start": 1841.6,
+"end": 1844.4,
+"text": "especially health and medical experience, which is not a problem,"
+},
+{
+"start": 1844.4,
+"end": 1849.2,
+"text": "but health and medical experience is very important, and of course, the first way."
+},
+{
+"start": 1849.2,
+"end": 1852.8,
+"text": "It has to be brought into the cross-cut."
+},
+{
+"start": 1852.8,
+"end": 1857.8,
+"text": "Of course, the head is very important, the skull shape,"
+},
+{
+"start": 1857.8,
+"end": 1861.8,
+"text": "The normal sculpture is very important to give the anterior and posterior"
+},
+{
+"start": 1861.8,
+"end": 1863.8,
+"text": "to the plane is close or not close."
+},
+{
+"start": 1863.8,
+"end": 1867.8,
+"text": "Because of course, the risk of that plane is very positive."
+},
+{
+"start": 1867.8,
+"end": 1870.8,
+"text": "The eye is one of the very important things."
+},
+{
+"start": 1870.8,
+"end": 1872.8,
+"text": "Unfortunately, we did not do it in Sudan."
+},
+{
+"start": 1872.8,
+"end": 1875.8,
+"text": "The eye is an animation from the stop to the reflex."
+},
+{
+"start": 1875.8,
+"end": 1877.8,
+"text": "This is very important."
+},
+{
+"start": 1877.8,
+"end": 1880.8,
+"text": "And I saw in the lecture that it is very important."
+},
+{
+"start": 1880.8,
+"end": 1882.8,
+"text": "You have to give two eyes."
+},
+{
+"start": 1882.8,
+"end": 1886.8,
+"text": "You have to identify whether the light is reacting or not."
+},
+{
+"start": 1886.8,
+"end": 1896.8,
+"text": "The ears are very important, it is not necessary to have an ear tax, it is necessary to have an ultrasound."
+},
+{
+"start": 1896.8,
+"end": 1904.8,
+"text": "Meanwhile, you can also have an ultrasound at the outpatient."
+},
+{
+"start": 1904.8,
+"end": 1907.8,
+"text": "The nose, the mouth is very important."
+},
+{
+"start": 1907.8,
+"end": 1915.3,
+"text": "This is from the high arch palate, because people are not seeing inside the mouth"
+},
+{
+"start": 1915.3,
+"end": 1926.6,
+"text": "Cardiovascular, the most important thing in cardiovascular examination is what is called ethical fungal disease screening"
+},
+{
+"start": 1926.6,
+"end": 1936.6,
+"text": "There is a protocol that is being done to make sure that the patient does not have the so-called critical heart disease, which is the same disease as the heart disease."
+},
+{
+"start": 1936.6,
+"end": 1941.6,
+"text": "This is the coarcturcature or the interruption of the heart."
+},
+{
+"start": 1941.6,
+"end": 1946.6,
+"text": "This disease is 30% least antenatally and postnatally."
+},
+{
+"start": 1946.6,
+"end": 1950.6,
+"text": "Any patient who comes to the hospital is shocked."
+},
+{
+"start": 1950.6,
+"end": 1955.4,
+"text": "At the age of 3 or 5 days, you have to rule three things as the accepted."
+},
+{
+"start": 1955.4,
+"end": 1963.0,
+"text": "First, critical congenital heart disease that depends on systemic perfusion ."
+},
+{
+"start": 1963.0,
+"end": 1965.3,
+"text": "Second, the end-born error metabolism."
+},
+{
+"start": 1965.3,
+"end": 1967.4,
+"text": "With no baby shock, it's accepted."
+},
+{
+"start": 1967.4,
+"end": 1969.6,
+"text": "Of course, you have to start antibiotics."
+},
+{
+"start": 1969.6,
+"end": 1975.4,
+"text": "But you have to rule the other causes, especially the critical congenital heart disease that depends on the baby."
+},
+{
+"start": 1975.4,
+"end": 1978.9,
+"text": "and immediately take fill for three to five days."
+},
+{
+"start": 1978.9,
+"end": 1980.2,
+"text": "You give a death and baby."
+},
+{
+"start": 1980.2,
+"end": 1981.6,
+"text": "So."
+},
+{
+"start": 1981.6,
+"end": 1983.0,
+"text": "Okay."
+},
+{
+"start": 1983.0,
+"end": 1984.1,
+"text": "The femoral pulse."
+},
+{
+"start": 1984.1,
+"end": 1985.0,
+"text": "Of course, you will feel it"
+},
+{
+"start": 1985.0,
+"end": 1986.2,
+"text": "when you do the examination,"
+},
+{
+"start": 1986.2,
+"end": 1987.0,
+"text": "but that's not the first thing."
+},
+{
+"start": 1987.0,
+"end": 1988.7,
+"text": "I think very important."
+},
+{
+"start": 1988.7,
+"end": 1991.9,
+"text": "But the most important thing is to take the four-leaf blood pressures."
+},
+{
+"start": 1991.9,
+"end": 1993.6,
+"text": "Okay, before any of the..."
+},
+{
+"start": 1993.6,
+"end": 1995.8,
+"text": "Of course, I know that some women"
+},
+{
+"start": 1995.8,
+"end": 1996.4,
+"text": "don't do it,"
+},
+{
+"start": 1996.4,
+"end": 1997.4,
+"text": "but I think they do it"
+},
+{
+"start": 1997.4,
+"end": 1998.4,
+"text": "simple,"
+},
+{
+"start": 1998.4,
+"end": 2000.7,
+"text": "or something basic."
+},
+{
+"start": 2000.7,
+"end": 2001.2,
+"text": "Okay."
+},
+{
+"start": 2001.2,
+"end": 2002.9,
+"text": "The pulmonary, or the chest."
+},
+{
+"start": 2002.9,
+"end": 2005.1,
+"text": "There is no stress, not the stress."
+},
+{
+"start": 2005.1,
+"end": 2008.4,
+"text": "it's very important to guess the whole truth and rivers"
+},
+{
+"start": 2015.4,
+"end": 2016.1,
+"text": "abdominal"
+},
+{
+"start": 2017.6,
+"end": 2045.6,
+"text": "This is very important for male genitalia and female genitalia, and it is also very important for the female genitalia."
+},
+{
+"start": 2045.6,
+"end": 2049.6,
+"text": "10-20 seconds of transition is very important."
+},
+{
+"start": 2049.6,
+"end": 2053.6,
+"text": "You need to know all these procedures."
+},
+{
+"start": 2053.6,
+"end": 2057.6,
+"text": "You need to do an examination of the body."
+},
+{
+"start": 2057.6,
+"end": 2063.0,
+"text": "Females are also very important."
+},
+{
+"start": 2063.0,
+"end": 2067.0,
+"text": "Musculoskeletal is also very important."
+},
+{
+"start": 2067.0,
+"end": 2071.0,
+"text": "We will talk about distal patients at the head point."
+},
+{
+"start": 2071.0,
+"end": 2075.0,
+"text": "But there is screening and bacteria."
+},
+{
+"start": 2108.6,
+"end": 2109.6,
+"text": "Okay?"
+},
+{
+"start": 2109.6,
+"end": 2112.6,
+"text": "And of course, the general examination is very important."
+},
+{
+"start": 2112.6,
+"end": 2115.6,
+"text": "This is from the phlobic infants."
+},
+{
+"start": 2115.6,
+"end": 2118.6,
+"text": "The congenital hypotonia is very common."
+},
+{
+"start": 2118.6,
+"end": 2123.6,
+"text": "So you have, of course, if the baby has a risk factor, it's better to let the natalist"
+},
+{
+"start": 2123.6,
+"end": 2124.6,
+"text": "fix it."
+},
+{
+"start": 2124.6,
+"end": 2127.6,
+"text": "So you have to do admissions."
+},
+{
+"start": 2127.6,
+"end": 2132.6,
+"text": "And you have to assess the 36 hours using, of course, the lower stomach, stomach calcification."
+},
+{
+"start": 2132.6,
+"end": 2143.6,
+"text": "and you have to assess the 36 hours, using, of course, some calcification, if you can read it, that is eligible for the cooling therapy, or not, it does not require the cooling therapy."
+},
+{
+"start": 2143.6,
+"end": 2147.0,
+"text": "Okay."
+},
+{
+"start": 2147.0,
+"end": 2155.0,
+"text": "This is a general picture of the newborn examinations, which are the distension, age, general opinions, and head and neck, cardiovascular, respiratory, abdominal, and so on."
+},
+{
+"start": 2155.0,
+"end": 2158.0,
+"text": "the spine is very important"
+},
+{
+"start": 2158.0,
+"end": 2161.0,
+"text": "the spine dimple"
+},
+{
+"start": 2161.0,
+"end": 2164.0,
+"text": "is it a spinal bifida occulta or a spinal dimple"
+},
+{
+"start": 2164.0,
+"end": 2167.0,
+"text": "because we are going to listen to the spinal preferance"
+},
+{
+"start": 2167.0,
+"end": 2170.0,
+"text": "and we will listen to the spinal tricep to be sure"
+},
+{
+"start": 2170.0,
+"end": 2173.0,
+"text": "the armulator on may be a weakness"
+},
+{
+"start": 2173.0,
+"end": 2176.0,
+"text": "in the ultralisence"
+},
+{
+"start": 2176.0,
+"end": 2179.0,
+"text": "the bestial assessment"
+},
+{
+"start": 2179.0,
+"end": 2182.0,
+"text": "I will explain it quickly"
+},
+{
+"start": 2182.0,
+"end": 2187.0,
+"text": "by the gestational assessment of course you know that it depends on either the mother's"
+},
+{
+"start": 2187.0,
+"end": 2192.0,
+"text": "death or it depends on the antenatal ultrasound or the assessment."
+},
+{
+"start": 2192.0,
+"end": 2197.0,
+"text": "The most accurate is the ultrasound before pregnancy."
+},
+{
+"start": 2197.0,
+"end": 2202.0,
+"text": "This is the most accurate. Even if it is related to the mother's"
+},
+{
+"start": 2202.0,
+"end": 2207.0,
+"text": "coronation regarding the last miscarriage, we are talking about the antenatal ultrasound."
+},
+{
+"start": 2207.0,
+"end": 2210.6,
+"text": "it is very important that you do this work towards the week of the second"
+},
+{
+"start": 2210.6,
+"end": 2214.1,
+"text": "to keep the accuracy of the stertial aid otherwise"
+},
+{
+"start": 2214.1,
+"end": 2217.4,
+"text": "mass ultrasound will on the skin agra and gravida"
+},
+{
+"start": 2217.4,
+"end": 2221.7,
+"text": "that would be the height of course you have to do what is the barrage assessment tool"
+},
+{
+"start": 2221.7,
+"end": 2224.4,
+"text": "and the barrage assessment tool of course you don't have to memorize it"
+},
+{
+"start": 2224.4,
+"end": 2227.8,
+"text": "very quickly but if you know the component of it"
+},
+{
+"start": 2227.8,
+"end": 2231.1,
+"text": "yes of course this is the thing that did the"
+},
+{
+"start": 2231.1,
+"end": 2234.6,
+"text": "barrage score the accuracy of course gives you plus"
+},
+{
+"start": 2234.6,
+"end": 2238.4,
+"text": "minus one to two weeks because it is subjective"
+},
+{
+"start": 2238.4,
+"end": 2243.1,
+"text": "it's on a test and it depends on the assessment of the physicians"
+},
+{
+"start": 2243.1,
+"end": 2247.6,
+"text": "and making physical assessment of other physicians"
+},
+{
+"start": 2247.6,
+"end": 2252.3,
+"text": "of course it depends on two parts of the physical characteristics"
+},
+{
+"start": 2252.3,
+"end": 2256.4,
+"text": "okay and it also depends on the physical"
+},
+{
+"start": 2256.4,
+"end": 2261.5,
+"text": "which is the maturity, the skin, the cell fine and the mental health"
+},
+{
+"start": 2261.5,
+"end": 2278.5,
+"text": "As you can see here, the plantar surface, the breast, the cataract, the eyelid, the opulence, the talus, the uterus, the neuromuscular maturity, the ulcer, the square window, as we know, the arm, the foal, the pleated ankle, the scar of the sinus, and the VCE of the sinus."
+},
+{
+"start": 2278.5,
+"end": 2303.5,
+"text": "So, this is the posture, of course, okay, the diamond and frog positions, of course, for the baby, it means the baby has to be hypotonic, of course, it has to do flexions, okay, of course, knee, hypotonic, baby, of course, it will like, frog like, the posture will be like, you know, it will be a little bit interesting, it will be a little bit interesting."
+},
+{
+"start": 2303.5,
+"end": 2311.5,
+"text": "uh"
+},
+{
+"start": 2324.7,
+"end": 2327.5,
+"text": "the textbook okay uh"
+},
+{
+"start": 2333.5,
+"end": 2335.5,
+"text": "as well as the Scarf Scion"
+},
+{
+"start": 2335.5,
+"end": 2337.5,
+"text": "which is in the middle line"
+},
+{
+"start": 2337.5,
+"end": 2339.5,
+"text": "this one is in the middle line"
+},
+{
+"start": 2339.5,
+"end": 2341.5,
+"text": "of the"
+},
+{
+"start": 2341.5,
+"end": 2343.5,
+"text": "I was in the middle line"
+},
+{
+"start": 2343.5,
+"end": 2345.5,
+"text": "of the botanics"
+},
+{
+"start": 2345.5,
+"end": 2347.5,
+"text": "here to here"
+},
+{
+"start": 2347.5,
+"end": 2349.5,
+"text": "ok"
+},
+{
+"start": 2349.5,
+"end": 2351.5,
+"text": "both are the same"
+},
+{
+"start": 2351.5,
+"end": 2353.5,
+"text": "ok"
+},
+{
+"start": 2353.5,
+"end": 2355.5,
+"text": "one of the important things"
+},
+{
+"start": 2355.5,
+"end": 2357.5,
+"text": "which is known as the small for distention"
+},
+{
+"start": 2357.5,
+"end": 2359.5,
+"text": "egg"
+},
+{
+"start": 2359.5,
+"end": 2361.5,
+"text": "ok"
+},
+{
+"start": 2361.5,
+"end": 2365.5,
+"text": "I think it is very important for you to take care of your breast weight."
+},
+{
+"start": 2365.5,
+"end": 2376.5,
+"text": "If you have a small or big breast, you will have the risk of high glycemia."
+},
+{
+"start": 2376.5,
+"end": 2383.5,
+"text": "If you have a small or big breast, you will have the risk of high glycemia, high glycemia, and polycythemia."
+},
+{
+"start": 2383.5,
+"end": 2391.1,
+"text": "while in the small to the essential age, they also have the risk of the metastatic syndrome that we talked about."
+},
+{
+"start": 2391.8,
+"end": 2396.7,
+"text": "But the nursery is very important in breast weight and it's a conference that you have to be taught it."
+},
+{
+"start": 2397.4,
+"end": 2407.6,
+"text": "As a general, for any baby less than 2.5 kg, less than 2.5 kg should take for the blood sugar test."
+},
+{
+"start": 2407.6,
+"end": 2412.8,
+"text": "and any baby 4K or more also can be taken for the blood check-up"
+},
+{
+"start": 2412.8,
+"end": 2415.3,
+"text": "we do this in the case of the mothers"
+},
+{
+"start": 2415.3,
+"end": 2419.2,
+"text": "mothers don't do any antenatal care in the case of the obstetrician or diabetics"
+},
+{
+"start": 2419.2,
+"end": 2428.4,
+"text": "antenatal care is not regular and must be done in the case of the obstetrician or diabetics"
+},
+{
+"start": 2428.4,
+"end": 2434.9,
+"text": "so it is always very important to be sure about the obstetrician age"
+},
+{
+"start": 2434.9,
+"end": 2439.9,
+"text": "classify in the day small for the physical age large substantial age or ivr"
+},
+{
+"start": 2459.0,
+"end": 2460.4,
+"text": "non-communication of uh"
+},
+{
+"start": 2469.4,
+"end": 2472.4,
+"text": "monochromatic diameters, okay?"
+},
+{
+"start": 2472.4,
+"end": 2476.4,
+"text": "So, all fields can be transduced."
+},
+{
+"start": 2476.4,
+"end": 2478.4,
+"text": "Okay?"
+},
+{
+"start": 2478.4,
+"end": 2480.4,
+"text": "It is very important."
+},
+{
+"start": 2480.4,
+"end": 2483.4,
+"text": "We call them cordon fields."
+},
+{
+"start": 2483.4,
+"end": 2487.4,
+"text": "The most important thing is that you must know"
+},
+{
+"start": 2487.4,
+"end": 2491.4,
+"text": "if there is a difference, a large difference"
+},
+{
+"start": 2491.4,
+"end": 2494.4,
+"text": "between the first field and the second field."
+},
+{
+"start": 2494.4,
+"end": 2497.4,
+"text": "And this has a specific formula,"
+},
+{
+"start": 2497.4,
+"end": 2498.4,
+"text": "as you can see."
+},
+{
+"start": 2498.4,
+"end": 2502.4,
+"text": "weight of the smaller baby. Okay."
+},
+{
+"start": 2502.4,
+"end": 2506.4,
+"text": "Okay."
+},
+{
+"start": 2506.4,
+"end": 2510.4,
+"text": "Okay."
+},
+{
+"start": 2510.4,
+"end": 2514.4,
+"text": "Okay."
+},
+{
+"start": 2514.4,
+"end": 2518.4,
+"text": "Okay."
+},
+{
+"start": 2518.4,
+"end": 2522.4,
+"text": "Okay."
+},
+{
+"start": 2522.4,
+"end": 2533.4,
+"text": "those babies you have to do CBC"
+},
+{
+"start": 2533.4,
+"end": 2541.4,
+"text": "to be sure about the hemoglobin"
+},
+{
+"start": 2541.4,
+"end": 2552.4,
+"text": "Also, you have to take the polycycine, which is also used for blood sugar and blood serum."
+},
+{
+"start": 2552.4,
+"end": 2566.4,
+"text": "You also have to take the polycycine, which is also used for blood sugar and blood serum."
+},
+{
+"start": 2566.4,
+"end": 2596.4,
+"text": "But this is very important, you have to be sure, you have to be sure, you have to be sure, you have to be sure."
+},
+{
+"start": 2596.4,
+"end": 2607.9,
+"text": "The acrocynose is very important, because even though it is benign, the brain is always very worried."
+},
+{
+"start": 2607.9,
+"end": 2612.9,
+"text": "Because it is in the blood vessels."
+},
+{
+"start": 2612.9,
+"end": 2622.9,
+"text": "So acrocynose is important for us, of course, just to reassure the brain that there is nothing wrong."
+},
+{
+"start": 2622.9,
+"end": 2633.9,
+"text": "If you want to take a sample, you need to take samples, it's not a good area for samples."
+},
+{
+"start": 2633.9,
+"end": 2636.9,
+"text": "It's faster if you take a sample."
+},
+{
+"start": 2636.9,
+"end": 2641.9,
+"text": "Of course, it will give you acid acid respiration, because there are good proteins."
+},
+{
+"start": 2641.9,
+"end": 2643.9,
+"text": "It's not a good protein."
+},
+{
+"start": 2643.9,
+"end": 2647.9,
+"text": "Acrocyanosis is very important."
+},
+{
+"start": 2647.9,
+"end": 2667.9,
+"text": "So you have to be taking the leaves, not cold, okay, with the fusions,"
+},
+{
+"start": 2667.9,
+"end": 2669.9,
+"text": "you can do it with a little bit of time"
+},
+{
+"start": 2669.9,
+"end": 2671.9,
+"text": "just make sure"
+},
+{
+"start": 2671.9,
+"end": 2673.9,
+"text": "with a little bit of time"
+},
+{
+"start": 2673.9,
+"end": 2675.9,
+"text": "and if it is a little bit"
+},
+{
+"start": 2675.9,
+"end": 2677.9,
+"text": "a little bit"
+},
+{
+"start": 2677.9,
+"end": 2679.9,
+"text": "you can do it with a little bit of time"
+},
+{
+"start": 2679.9,
+"end": 2681.9,
+"text": "you can do it with a little bit of time"
+},
+{
+"start": 2681.9,
+"end": 2683.9,
+"text": "this is very important for the"
+},
+{
+"start": 2683.9,
+"end": 2685.9,
+"text": "acrocynopsis"
+},
+{
+"start": 2685.9,
+"end": 2687.9,
+"text": "ok"
+},
+{
+"start": 2687.9,
+"end": 2689.9,
+"text": "the facial presentation"
+},
+{
+"start": 2689.9,
+"end": 2691.9,
+"text": "they always say"
+},
+{
+"start": 2691.9,
+"end": 2693.9,
+"text": "for example the baby has"
+},
+{
+"start": 2693.9,
+"end": 2695.9,
+"text": "endoprosis or"
+},
+{
+"start": 2695.9,
+"end": 2697.9,
+"text": "which does"
+},
+{
+"start": 2697.9,
+"end": 2699.9,
+"text": "so this is usually"
+},
+{
+"start": 2699.9,
+"end": 2701.9,
+"text": "before it happens"
+},
+{
+"start": 2701.9,
+"end": 2703.9,
+"text": "or there is a"
+},
+{
+"start": 2710.8,
+"end": 2712.8,
+"text": "several"
+},
+{
+"start": 2712.8,
+"end": 2714.8,
+"text": "we will talk about the"
+},
+{
+"start": 2714.8,
+"end": 2716.8,
+"text": "I will not talk about the"
+},
+{
+"start": 2716.8,
+"end": 2718.8,
+"text": "but the important things"
+},
+{
+"start": 2718.8,
+"end": 2720.8,
+"text": "for"
+},
+{
+"start": 2720.8,
+"end": 2722.8,
+"text": "number one"
+},
+{
+"start": 2722.8,
+"end": 2724.8,
+"text": "you have to identify"
+},
+{
+"start": 2724.8,
+"end": 2726.8,
+"text": "most factors"
+},
+{
+"start": 2726.8,
+"end": 2728.8,
+"text": "like CBC and"
+},
+{
+"start": 2728.8,
+"end": 2730.8,
+"text": "the serum will be in frequency"
+},
+{
+"start": 2730.8,
+"end": 2736.8,
+"text": "if it is less than 24 hours it is very high risk"
+},
+{
+"start": 2736.8,
+"end": 2738.8,
+"text": "the serum will be in 4 hours"
+},
+{
+"start": 2738.8,
+"end": 2740.8,
+"text": "every 4 hours to 6 hours"
+},
+{
+"start": 2740.8,
+"end": 2744.8,
+"text": "at least to the first maybe 40"
+},
+{
+"start": 2744.8,
+"end": 2746.8,
+"text": "to the before"
+},
+{
+"start": 2746.8,
+"end": 2748.8,
+"text": "of course"
+},
+{
+"start": 2748.8,
+"end": 2750.8,
+"text": "now"
+},
+{
+"start": 2750.8,
+"end": 2752.8,
+"text": "the reason for the incompatibility"
+},
+{
+"start": 2752.8,
+"end": 2754.8,
+"text": "is very rare"
+},
+{
+"start": 2754.8,
+"end": 2756.8,
+"text": "because most people have anti-natal care"
+},
+{
+"start": 2756.8,
+"end": 2762.8,
+"text": "but the ABO compatibility is 20%"
+},
+{
+"start": 2762.8,
+"end": 2767.8,
+"text": "for mothers who have O positive"
+},
+{
+"start": 2767.8,
+"end": 2771.8,
+"text": "we have an international note message"
+},
+{
+"start": 2771.8,
+"end": 2773.8,
+"text": "any mother's O"
+},
+{
+"start": 2773.8,
+"end": 2775.8,
+"text": "we take a blood sample from the baby"
+},
+{
+"start": 2775.8,
+"end": 2778.8,
+"text": "to see the direct test"
+},
+{
+"start": 2778.8,
+"end": 2781.8,
+"text": "the DCT takes serum from the baby"
+},
+{
+"start": 2781.8,
+"end": 2783.8,
+"text": "from a blood sample in the lab"
+},
+{
+"start": 2783.8,
+"end": 2794.8,
+"text": "and then we even follow the baby with another postnatal serum to be sure that there is no ABO in the blood."
+},
+{
+"start": 2794.8,
+"end": 2805.8,
+"text": "Antenatal visits are very important, and one of the most important factors is the presence of antibodies in the blood."
+},
+{
+"start": 2805.8,
+"end": 2808.8,
+"text": "Antibodies cleaning for the mother is very important."
+},
+{
+"start": 2808.8,
+"end": 2813.8,
+"text": "And of course, there are minor blood groups such as anti-E, anti-K, and anti-D."
+},
+{
+"start": 2813.8,
+"end": 2816.8,
+"text": "This is very high risk, very high risk, okay?"
+},
+{
+"start": 2816.8,
+"end": 2823.8,
+"text": "For example, our mother had multiple antibodies."
+},
+{
+"start": 2823.8,
+"end": 2827.8,
+"text": "Anti-B, anti-K, and anti-D, all of them."
+},
+{
+"start": 2827.8,
+"end": 2832.8,
+"text": "And unfortunately, the second baby's liver was normal."
+},
+{
+"start": 2832.8,
+"end": 2834.8,
+"text": "after that, we pray for her first"
+},
+{
+"start": 2834.8,
+"end": 2836.8,
+"text": "and of course"
+},
+{
+"start": 2836.8,
+"end": 2838.8,
+"text": "I have these, I have these, a portion"
+},
+{
+"start": 2838.8,
+"end": 2840.8,
+"text": "the last one we will drop in the next"
+},
+{
+"start": 2840.8,
+"end": 2842.8,
+"text": "after that, we will see what we have"
+},
+{
+"start": 2842.8,
+"end": 2846.4,
+"text": "what we have"
+},
+{
+"start": 2846.4,
+"end": 2848.4,
+"text": "we will pray for her"
+},
+{
+"start": 2848.4,
+"end": 2850.4,
+"text": "and we will see what we have in the next"
+},
+{
+"start": 2852.4,
+"end": 2854.4,
+"text": "we deliver this baby"
+},
+{
+"start": 2854.4,
+"end": 2856.4,
+"text": "baby that we have, insha Allah"
+},
+{
+"start": 2856.4,
+"end": 2858.4,
+"text": "we have a baby here"
+},
+{
+"start": 2858.4,
+"end": 2860.4,
+"text": "we made 4, it is 16,000"
+},
+{
+"start": 2860.4,
+"end": 2862.4,
+"text": "4, 16,000"
+},
+{
+"start": 2862.4,
+"end": 2866.4,
+"text": "For the reason for IDIG, right?"
+},
+{
+"start": 2866.4,
+"end": 2870.4,
+"text": "Thank God, things are good right now, things are good."
+},
+{
+"start": 2870.4,
+"end": 2874.4,
+"text": "Of course, before that, basically, I told you that you need to be transfused"
+},
+{
+"start": 2874.4,
+"end": 2877.4,
+"text": "twice, because you are going to have heart failures."
+},
+{
+"start": 2877.4,
+"end": 2879.4,
+"text": "Thank God, things are good right now."
+},
+{
+"start": 2879.4,
+"end": 2882.4,
+"text": "I don't know if it can be described so easily with this,"
+},
+{
+"start": 2882.4,
+"end": 2884.4,
+"text": "but it's very risky."
+},
+{
+"start": 2884.4,
+"end": 2887.4,
+"text": "Of course, still, of course, near developmental outcome before"
+},
+{
+"start": 2887.4,
+"end": 2889.4,
+"text": "and still guarding and counseling the brain,"
+},
+{
+"start": 2889.4,
+"end": 2891.4,
+"text": "because we are later on, like the baby,"
+},
+{
+"start": 2891.4,
+"end": 2895.9,
+"text": "only assessment boss alhamdulillah nothing uh you have to be very careful"
+},
+{
+"start": 2895.9,
+"end": 2902.8,
+"text": "in terms uh outcome uh our community functions today"
+},
+{
+"start": 2910.2,
+"end": 2915.9,
+"text": "is very very very very very important okay you have to be sure in our"
+},
+{
+"start": 2915.9,
+"end": 2923.5,
+"text": "accurate measurement to block it in the right and postcard okay"
+},
+{
+"start": 2923.5,
+"end": 2928.3,
+"text": "and the problem is that it gives you wrong values"
+},
+{
+"start": 2928.3,
+"end": 2935.8,
+"text": "either wrong technique or the baby's existential age is not right"
+},
+{
+"start": 2935.8,
+"end": 2939.6,
+"text": "okay the baby is either bigger or smaller so of course"
+},
+{
+"start": 2939.6,
+"end": 2943.3,
+"text": "the problem is here but the most important thing is always"
+},
+{
+"start": 2943.3,
+"end": 2954.3,
+"text": "So if you connect these two things, microtephales, you have to be assessed carefully, okay?"
+},
+{
+"start": 2954.3,
+"end": 2957.3,
+"text": "Even if you put a CT."
+},
+{
+"start": 2957.3,
+"end": 2963.3,
+"text": "And when we see the microtephale, make sure that the body is in the beginning of the tremors and torts, okay?"
+},
+{
+"start": 2963.3,
+"end": 2969.3,
+"text": "Because we are talking about fusions of the fissures, the skull fissures."
+},
+{
+"start": 2969.3,
+"end": 2979.3,
+"text": "Okay, let's ask now. Does anyone have an idea?"
+},
+{
+"start": 2979.3,
+"end": 2983.3,
+"text": "This is a picture for the spell of the baby."
+},
+{
+"start": 2983.3,
+"end": 2987.3,
+"text": "What is this?"
+},
+{
+"start": 2987.3,
+"end": 2991.1,
+"text": "Does anyone have an idea?"
+},
+{
+"start": 2991.1,
+"end": 3000.2,
+"text": "We just want to participate, we don't want to talk too much."
+},
+{
+"start": 3000.2,
+"end": 3002.5,
+"text": "You don't want to participate?"
+},
+{
+"start": 3002.5,
+"end": 3004.2,
+"text": "Sushars?"
+},
+{
+"start": 3004.2,
+"end": 3006.3,
+"text": "Aha."
+},
+{
+"start": 3006.3,
+"end": 3007.4,
+"text": "Sushar Closer."
+},
+{
+"start": 3007.4,
+"end": 3011.2,
+"text": "I don't know if there is a Sushar Closer."
+},
+{
+"start": 3011.2,
+"end": 3013.2,
+"text": "No."
+},
+{
+"start": 3013.2,
+"end": 3014.4,
+"text": "Molding?"
+},
+{
+"start": 3014.4,
+"end": 3020.4,
+"text": "I'm telling you, come on, I'm not going to shave my head, I'm going to shave my pants."
+},
+{
+"start": 3020.4,
+"end": 3022.1,
+"text": "Molding?"
+},
+{
+"start": 3022.1,
+"end": 3022.8,
+"text": "Molding?"
+},
+{
+"start": 3022.8,
+"end": 3024.4,
+"text": "Excellent, excellent."
+},
+{
+"start": 3024.4,
+"end": 3026.3,
+"text": "Aye, with the head blowed, no head."
+},
+{
+"start": 3026.4,
+"end": 3030.4,
+"text": "molding okay uh"
+},
+{
+"start": 3044.4,
+"end": 3050.5,
+"text": "why is the head moment"
+},
+{
+"start": 3058.5,
+"end": 3080.5,
+"text": "if it's missed, that's it, either you put it in the nursery and the baby gasping, or you take the baby out, or you come back the next morning and you say it's in your hand and the baby is gasping, that's it, you take the baby out, it's very bad."
+},
+{
+"start": 3080.5,
+"end": 3085.5,
+"text": "So, instrumental delivery, force of delivery, and ventouse delivery."
+},
+{
+"start": 3085.5,
+"end": 3091.5,
+"text": "Of course, this is what we call pushing science, given ventouse delivery."
+},
+{
+"start": 3091.5,
+"end": 3100.5,
+"text": "So, any ventouse delivery, you know, be sure that if there is any swelling, first of all,"
+},
+{
+"start": 3100.5,
+"end": 3104.5,
+"text": "is this kefalohematoma or is this subglial hemorrhage?"
+},
+{
+"start": 3104.5,
+"end": 3106.5,
+"text": "we can do Hematoma"
+},
+{
+"start": 3106.5,
+"end": 3108.5,
+"text": "like we did in the process of sutures"
+},
+{
+"start": 3108.5,
+"end": 3110.5,
+"text": "we can do Hematoma in process of sutures"
+},
+{
+"start": 3110.5,
+"end": 3112.5,
+"text": "ok, but by God"
+},
+{
+"start": 3112.5,
+"end": 3114.5,
+"text": "if you have a doubt"
+},
+{
+"start": 3114.5,
+"end": 3116.5,
+"text": "just a doubt"
+},
+{
+"start": 3116.5,
+"end": 3118.5,
+"text": "just do the hemoglobin"
+},
+{
+"start": 3118.5,
+"end": 3120.5,
+"text": "it is better than the hemoglobin"
+},
+{
+"start": 3120.5,
+"end": 3122.5,
+"text": "it is better than the hemoglobin"
+},
+{
+"start": 3122.5,
+"end": 3124.5,
+"text": "it is better than the hemoglobin"
+},
+{
+"start": 3124.5,
+"end": 3126.5,
+"text": "ok"
+},
+{
+"start": 3126.5,
+"end": 3128.5,
+"text": "ok"
+},
+{
+"start": 3128.5,
+"end": 3132.2,
+"text": "of course"
+},
+{
+"start": 3132.2,
+"end": 3134.2,
+"text": "this is the scapula"
+},
+{
+"start": 3134.2,
+"end": 3142.3,
+"text": "Okay, the scaphilic cathlete, which is the premature of the fusion of the sagittal sutures."
+},
+{
+"start": 3142.3,
+"end": 3153.5,
+"text": "We will always know that the skull contains the pulmonary sagittal sutures, which is the connection between the anterior fentanyl and the posterior fentanyl."
+},
+{
+"start": 3153.5,
+"end": 3156.2,
+"text": "Okay, and here are the coronal sutures."
+},
+{
+"start": 3156.9,
+"end": 3161.9,
+"text": "Okay, so the scaphilic cathletes, we are talking about abnormal skull shape."
+},
+{
+"start": 3161.9,
+"end": 3166.8,
+"text": "any abnormal skull shape you have to rule out canes and poisons"
+},
+{
+"start": 3167.5,
+"end": 3171.7,
+"text": "so it's very important so management planning you have to rule out canes and poisons"
+},
+{
+"start": 3172.5,
+"end": 3175.3,
+"text": "whereas at the moment"
+},
+{
+"start": 3175.3,
+"end": 3180.3,
+"text": "this is very important, especially for those who have very small skull-shades or abnormal skull-shades"
+},
+{
+"start": 3180.3,
+"end": 3185.3,
+"text": "those people need to be treated with CT-Bone Winding"
+},
+{
+"start": 3185.3,
+"end": 3190.3,
+"text": "CT-Bone Winding is used in Neurosurgery because it is used in anatomies"
+},
+{
+"start": 3190.3,
+"end": 3195.3,
+"text": "even in humans, otherwise if missed, it affects the brain growth"
+},
+{
+"start": 3195.3,
+"end": 3200.3,
+"text": "we know that the brain growth is the most important thing in the first two years"
+},
+{
+"start": 3200.3,
+"end": 3204.8,
+"text": "important uh about the skull shape especially especially tiffin's"
+},
+{
+"start": 3226.6,
+"end": 3228.8,
+"text": "material of the coronal features"
+},
+{
+"start": 3233.3,
+"end": 3239.4,
+"text": "socials that price then we dig on the digital sculpture while coronal and who"
+},
+{
+"start": 3239.4,
+"end": 3244.7,
+"text": "are you what I heal my is become English way to know somebody and break the"
+},
+{
+"start": 3244.7,
+"end": 3254.3,
+"text": "family then I can feel possibly the robot by the way by traditional we should"
+},
+{
+"start": 3254.3,
+"end": 3257.7,
+"text": "be killing fuck it up give her to get us away you know for you're not gonna be"
+},
+{
+"start": 3257.7,
+"end": 3270.1,
+"text": "down anyone there's a motorized bone catheters okay for that i'll be my teacher of metabolic"
+},
+{
+"start": 3270.1,
+"end": 3274.2,
+"text": "sutures and public sutures we don't die right uh"
+},
+{
+"start": 3287.4,
+"end": 3289.0,
+"text": "immediate left syndromes"
+},
+{
+"start": 3290.5,
+"end": 3297.4,
+"text": "you have to take them with window on your midline fix okay you have to be"
+},
+{
+"start": 3297.4,
+"end": 3301.9,
+"text": "shown invasion mind the midline fix just you know if in your mind or high arch"
+},
+{
+"start": 3301.9,
+"end": 3307.5,
+"text": "pellets at the month of high art bullet that the materials came for this is very"
+},
+{
+"start": 3307.5,
+"end": 3312.8,
+"text": "important to come on for the kind of a others for most associate anomalies"
+},
+{
+"start": 3312.8,
+"end": 3316.9,
+"text": "congenital anomalies or other significant and smothered features"
+},
+{
+"start": 3316.9,
+"end": 3327.9,
+"text": "So, of course, this is Phthalo-Hematomas, always, guys, any swallow, any swallow, of course, this is its differential."
+},
+{
+"start": 3327.9,
+"end": 3332.9,
+"text": "Cobalt, Subdivial, Phthalocele, Rheumatosis, Nitroglycerides, these are the differentials."
+},
+{
+"start": 3332.9,
+"end": 3341.9,
+"text": "Of course, the very common, of course, which is in our category, of course, is Cobalt, and in the category of Phthalocele and Subdivial, they are the same."
+},
+{
+"start": 3341.9,
+"end": 3351.9,
+"text": "It's very important to let them raise their hands to calm them down, so that they don't get a lot of risk."
+},
+{
+"start": 3351.9,
+"end": 3360.8,
+"text": "Okay, this is a 10-year-old boy."
+},
+{
+"start": 3360.8,
+"end": 3362.8,
+"text": "Okay."
+},
+{
+"start": 3362.8,
+"end": 3364.8,
+"text": "Ah..."
+},
+{
+"start": 3364.8,
+"end": 3365.8,
+"text": "The N-A-R-D-E-N-A-S..."
+},
+{
+"start": 3365.8,
+"end": 3367.8,
+"text": "..."
+},
+{
+"start": 3367.8,
+"end": 3369.8,
+"text": "..."
+},
+{
+"start": 3369.8,
+"end": 3371.8,
+"text": "..."
+},
+{
+"start": 3371.8,
+"end": 3373.8,
+"text": "..."
+},
+{
+"start": 3373.8,
+"end": 3375.8,
+"text": "..."
+},
+{
+"start": 3375.8,
+"end": 3381.5,
+"text": "thing what do you think you can shouldn't put up the session we can as well in the rock"
+},
+{
+"start": 3389.2,
+"end": 3394.7,
+"text": "what do you think are you suggestions"
+},
+{
+"start": 3412.5,
+"end": 3415.0,
+"text": "if you miss it, you trim the deads"
+},
+{
+"start": 3415.0,
+"end": 3416.6,
+"text": "you don't have to do it again, as long as you don't see it"
+},
+{
+"start": 3416.6,
+"end": 3417.4,
+"text": "ok"
+},
+{
+"start": 3417.4,
+"end": 3422.3,
+"text": "to confirm"
+},
+{
+"start": 3422.3,
+"end": 3423.2,
+"text": "the thing, of course"
+},
+{
+"start": 3423.2,
+"end": 3425.1,
+"text": "the sub-gelia is always"
+},
+{
+"start": 3425.1,
+"end": 3427.1,
+"text": "cross the sutures"
+},
+{
+"start": 3427.1,
+"end": 3427.9,
+"text": "ok"
+},
+{
+"start": 3427.9,
+"end": 3430.4,
+"text": "the T-falo"
+},
+{
+"start": 3430.4,
+"end": 3433.7,
+"text": "is always not cross the sutures"
+},
+{
+"start": 3433.7,
+"end": 3434.5,
+"text": "this is it"
+},
+{
+"start": 3434.5,
+"end": 3437.2,
+"text": "of course, sometimes"
+},
+{
+"start": 3437.2,
+"end": 3438.9,
+"text": "there is double sub-gelia"
+},
+{
+"start": 3438.9,
+"end": 3440.1,
+"text": "when you separate the two"
+},
+{
+"start": 3440.1,
+"end": 3442.7,
+"text": "the sub-gelia is a needle"
+},
+{
+"start": 3442.7,
+"end": 3448.3,
+"text": "You feel that your feeling is very strong"
+},
+{
+"start": 3448.3,
+"end": 3455.3,
+"text": "I don't know why, but of course the examination is different"
+},
+{
+"start": 3455.3,
+"end": 3459.3,
+"text": "But anyhow, I don't have a doubt that it's a blood test or a blood test"
+},
+{
+"start": 3459.3,
+"end": 3465.3,
+"text": "If you have a blood test, I'll let you know if you want to go to the CDC or not"
+},
+{
+"start": 3465.3,
+"end": 3468.3,
+"text": "You won't have a problem if you go to the CDC"
+},
+{
+"start": 3468.3,
+"end": 3490.3,
+"text": "The second important thing is that we are living in a space, and the most important thing about it is that the answer of the society, the science, can be rapid, and can be more slow."
+},
+{
+"start": 3490.3,
+"end": 3492.6,
+"text": "You can do it in a few days."
+},
+{
+"start": 3492.6,
+"end": 3493.8,
+"text": "It's easy."
+},
+{
+"start": 3493.8,
+"end": 3495.7,
+"text": "Just a little bit."
+},
+{
+"start": 3495.7,
+"end": 3496.9,
+"text": "Alright?"
+},
+{
+"start": 3496.9,
+"end": 3501.1,
+"text": "There is a course for study,"
+},
+{
+"start": 3501.1,
+"end": 3503.9,
+"text": "where the online session is available."
+},
+{
+"start": 3503.9,
+"end": 3508.0,
+"text": "The course will change from 30 minutes to 30 hours."
+},
+{
+"start": 3508.0,
+"end": 3508.9,
+"text": "Of course."
+},
+{
+"start": 3508.9,
+"end": 3512.4,
+"text": "The main course is 9 hours."
+},
+{
+"start": 3512.4,
+"end": 3514.1,
+"text": "This is very important."
+},
+{
+"start": 3514.1,
+"end": 3517.3,
+"text": "Risk factor is the instrumental difference."
+},
+{
+"start": 3517.3,
+"end": 3520.8,
+"text": "but the solid delivery is swelling in the spine."
+},
+{
+"start": 3520.8,
+"end": 3522.7,
+"text": "So it's very important to differentiate"
+},
+{
+"start": 3522.7,
+"end": 3527.7,
+"text": "between the hematoma and the post-cabot sexedema."
+},
+{
+"start": 3529.1,
+"end": 3533.1,
+"text": "Here it says, post-cabot sexedema and the hematoma"
+},
+{
+"start": 3533.1,
+"end": 3535.4,
+"text": "may obtain a combination of subgelial hemorrhage."
+},
+{
+"start": 3535.4,
+"end": 3536.8,
+"text": "You can combine the two."
+},
+{
+"start": 3536.8,
+"end": 3538.6,
+"text": "It's important to consider this diagnosis"
+},
+{
+"start": 3538.6,
+"end": 3541.1,
+"text": "even in the features of the other type of swelling."
+},
+{
+"start": 3541.1,
+"end": 3543.3,
+"text": "Ah, yes."
+},
+{
+"start": 3543.3,
+"end": 3545.7,
+"text": "But this is very important."
+},
+{
+"start": 3545.7,
+"end": 3559.7,
+"text": "A Sabjelian Hebrew is a language that can be used in many ways, especially in Arabic and Fishtan, and shifts freely across the switcher lines, okay, or continues with the movement of the head, or with the palpations."
+},
+{
+"start": 3559.7,
+"end": 3572.8,
+"text": "It is very important, Mr. President, that any submission of the people of Sardinia to get a loan from your house to NICU, secure your line."
+},
+{
+"start": 3572.8,
+"end": 3575.8,
+"text": "It is not necessary that you have to secure your line."
+},
+{
+"start": 3575.8,
+"end": 3578.8,
+"text": "It is necessary that you have to be secured, you know, in the street, right in front of the BBC."
+},
+{
+"start": 3578.8,
+"end": 3582.8,
+"text": "If you are going to the ISO, and the guards, you'll be safe lines."
+},
+{
+"start": 3582.8,
+"end": 3585.8,
+"text": "But that any swelling, you need to stop it."
+},
+{
+"start": 3585.8,
+"end": 3588.8,
+"text": "Don't do, you know, like, yes, we have a virus."
+},
+{
+"start": 3588.8,
+"end": 3601.7,
+"text": "again any fluctuating area that crosses the suture line of the nature because the police of gillian"
+},
+{
+"start": 3601.7,
+"end": 3605.4,
+"text": "in which until proven otherwise and for terminal"
+},
+{
+"start": 3607.2,
+"end": 3609.9,
+"text": "most important message for the last three days slides"
+},
+{
+"start": 3609.9,
+"end": 3618.3,
+"text": "This is called Cognitive Stalking Patients"
+},
+{
+"start": 3618.3,
+"end": 3621.3,
+"text": "where you find a chance to kill"
+},
+{
+"start": 3621.3,
+"end": 3626.3,
+"text": "It can be, unfortunately, for some believers"
+},
+{
+"start": 3626.3,
+"end": 3633.3,
+"text": "or it can be a child who has a large use of maternal fibroids"
+},
+{
+"start": 3633.3,
+"end": 3637.3,
+"text": "or had a maternal abdominal trauma or whatever, accidents"
+},
+{
+"start": 3637.3,
+"end": 3649.3,
+"text": "okay"
+},
+{
+"start": 3661.8,
+"end": 3663.3,
+"text": "divisions okay"
+},
+{
+"start": 3667.3,
+"end": 3675.1,
+"text": "and some of the deliveries how can be history of maternal severe maternal uh trauma you deserve to"
+},
+{
+"start": 3675.1,
+"end": 3681.3,
+"text": "do a discolored x-ray okay that's the value of the best highly enough factor and you can either"
+},
+{
+"start": 3681.3,
+"end": 3686.2,
+"text": "enroll them or stable it's not right"
+},
+{
+"start": 3703.8,
+"end": 3719.8,
+"text": "There is a very wide space between two eyes, and there is a difference between the eyes of one eye and the other."
+},
+{
+"start": 3719.8,
+"end": 3734.8,
+"text": "So, one of the different diagnosis, okay, we can put that, that was the Stoecil, which is the lacrimal ducts, which are the blood vessels that are closed, so this is one of the two, so this is what is in the blood."
+},
+{
+"start": 3734.8,
+"end": 3737.8,
+"text": "So, this is very common, we are going to do this."
+},
+{
+"start": 3737.8,
+"end": 3748.8,
+"text": "Of course, glaucoma, okay, you have to have the diabetes, you have to have the ptosis, okay, you have to have facial palsy, you have to have the tumors, so it is very important to do the psychological examination."
+},
+{
+"start": 3748.8,
+"end": 3755.6,
+"text": "I can't tell you just close the eyes, okay, but it is very important. You can see"
+},
+{
+"start": 3764.2,
+"end": 3767.7,
+"text": "you know what the widest space between the two eyes and you can see this"
+},
+{
+"start": 3767.7,
+"end": 3775.7,
+"text": "At dusky, where you swallow it, there are lacrimal duct constructions between the anus and the esophagus."
+},
+{
+"start": 3775.7,
+"end": 3777.7,
+"text": "And that which is T-C."
+},
+{
+"start": 3777.7,
+"end": 3779.7,
+"text": "Right?"
+},
+{
+"start": 3779.7,
+"end": 3784.7,
+"text": "Of course, we said that the appearance of the anus is due to anus hyperplasia."
+},
+{
+"start": 3784.7,
+"end": 3790.7,
+"text": "In fact, this clinical appearance was caused by the bilateral ducts T-C and IED."
+},
+{
+"start": 3790.7,
+"end": 3792.7,
+"text": "Okay, not abnormal IED."
+},
+{
+"start": 3792.7,
+"end": 3798.7,
+"text": "It's not like you have to do a pseudo-hypertension, you don't have to do it."
+},
+{
+"start": 3798.7,
+"end": 3801.7,
+"text": "But there are complications."
+},
+{
+"start": 3801.7,
+"end": 3805.7,
+"text": "The first complication is that you might get infected."
+},
+{
+"start": 3805.7,
+"end": 3807.7,
+"text": "You might get infected."
+},
+{
+"start": 3807.7,
+"end": 3810.7,
+"text": "You have to go to the ophthalmologist."
+},
+{
+"start": 3810.7,
+"end": 3817.7,
+"text": "Sometimes, we see therapists and physiotherapists,"
+},
+{
+"start": 3817.7,
+"end": 3820.7,
+"text": "they do a good job."
+},
+{
+"start": 3820.7,
+"end": 3825.7,
+"text": "However, it is better to say that it is the transformation of the human body, rather than saying that it is the transformation of the human body."
+},
+{
+"start": 3825.7,
+"end": 3827.7,
+"text": "As for the hypertyrism, of course, it is not obvious."
+},
+{
+"start": 3827.7,
+"end": 3829.7,
+"text": "It is said that it occurs in the period of Tradesmus."
+},
+{
+"start": 3829.7,
+"end": 3834.7,
+"text": "It is obvious that it occurs in the period of hypertyrism."
+},
+{
+"start": 3834.7,
+"end": 3837.7,
+"text": "It is very important to manage such kinds of things."
+},
+{
+"start": 3837.7,
+"end": 3844.8,
+"text": "The main hypertyrism depends on the syndromes that we know."
+},
+{
+"start": 3844.8,
+"end": 3852.8,
+"text": "Of course, I mentioned the Causer syndrome, the Abbot syndrome, the Kerr syndrome, the Monan syndrome, and the Dytorch syndrome."
+},
+{
+"start": 3852.8,
+"end": 3861.8,
+"text": "Okay, the consultation with the ophthalmologist will be indicated, should be either indicated even if the primary culprit is not an ophthalmologist."
+},
+{
+"start": 3861.8,
+"end": 3868.8,
+"text": "One, because after the problem that this is a hypertypism, they need early identification and treatment by the ophthalmologist."
+},
+{
+"start": 3868.8,
+"end": 3873.8,
+"text": "So, it is very important to have a message to meet your dermatologist."
+},
+{
+"start": 3873.8,
+"end": 3880.8,
+"text": "Because, what is the difference between the white space and the normal space?"
+},
+{
+"start": 3880.8,
+"end": 3890.2,
+"text": "Hypertension, for some people, they need to have a hypo-tension."
+},
+{
+"start": 3890.8,
+"end": 3896.8,
+"text": "And the other way around, they need to have a brain-injection,"
+},
+{
+"start": 3896.8,
+"end": 3899.6,
+"text": "if they want to get rid of some of the anomalies."
+},
+{
+"start": 3901.7,
+"end": 3903.4,
+"text": "This is known to you,"
+},
+{
+"start": 3903.7,
+"end": 3907.6,
+"text": "it's normal."
+},
+{
+"start": 3907.6,
+"end": 3912.3,
+"text": "But what happens is that venous congestion in the eyes leads to prolonged labor."
+},
+{
+"start": 3912.7,
+"end": 3914.1,
+"text": "Constructed labors,"
+},
+{
+"start": 3914.3,
+"end": 3915.0,
+"text": "okay,"
+},
+{
+"start": 3915.0,
+"end": 3924.0,
+"text": "what is the cause of these eye lids or buffins?"
+},
+{
+"start": 3924.0,
+"end": 3935.5,
+"text": "we have seen it for a long time in the nursery"
+},
+{
+"start": 3935.5,
+"end": 3940.5,
+"text": "it is possible that the eye lids are buffins"
+},
+{
+"start": 3940.5,
+"end": 3949.5,
+"text": "For Conectivitis, you have to examine the eye, of course, to see if there is any discoloration or not."
+},
+{
+"start": 3949.5,
+"end": 3954.5,
+"text": "But if there is nothing, this is normal in the first days."
+},
+{
+"start": 3954.5,
+"end": 3959.5,
+"text": "That is, first two days, three days, if it is normal, it is called normal eye stiffness."
+},
+{
+"start": 3959.5,
+"end": 3962.5,
+"text": "If you are bored, you open the door, there is no one."
+},
+{
+"start": 3962.5,
+"end": 3964.5,
+"text": "There is no over-closing of the neck or anything."
+},
+{
+"start": 3964.5,
+"end": 3975.5,
+"text": "It is a very normal treatment, and it is very good, but it is very good if you do not have the disease, if you do not have the disease, then you will have the virus, if you do not have the virus, then you will have the virus."
+},
+{
+"start": 3975.5,
+"end": 3981.1,
+"text": "This is also something that I have seen in other cases."
+},
+{
+"start": 3981.1,
+"end": 3985.1,
+"text": "It is called Tropian, it is very mild, but sometimes it can be very severe."
+},
+{
+"start": 3985.1,
+"end": 3989.1,
+"text": "I saw it in the case of Flodian Davis."
+},
+{
+"start": 3989.1,
+"end": 3999.1,
+"text": "Okay, you also have Down syndrome, but I haven't seen it before, but they say it's a problem."
+},
+{
+"start": 3999.1,
+"end": 4004.1,
+"text": "So yes, you can see here also, this way is water."
+},
+{
+"start": 4004.1,
+"end": 4008.1,
+"text": "Okay, so yes, so this is the regulation room."
+},
+{
+"start": 4008.1,
+"end": 4014.1,
+"text": "You have to involve yourself in the course of knowledge, or even the course of knowledge as it is."
+},
+{
+"start": 4014.1,
+"end": 4022.2,
+"text": "ways uh positions okay"
+},
+{
+"start": 4032.4,
+"end": 4034.2,
+"text": "infections"
+},
+{
+"start": 4035.2,
+"end": 4039.2,
+"text": "importance okay uh"
+},
+{
+"start": 4048.8,
+"end": 4052.8,
+"text": "as a patricians that come in the flesh eye or image of uh"
+},
+{
+"start": 4052.8,
+"end": 4058.8,
+"text": "drops okay out of the hypertonic saline the mass selection isines"
+},
+{
+"start": 4058.8,
+"end": 4062.9,
+"text": "okay and cause of psalmology"
+},
+{
+"start": 4065.2,
+"end": 4075.3,
+"text": "Again, as you can see, bilateral ductal cysts and lateral ductal obstructions."
+},
+{
+"start": 4075.3,
+"end": 4080.3,
+"text": "Of course, this is due to hyperpigmentation."
+},
+{
+"start": 4080.3,
+"end": 4083.3,
+"text": "As I said, complications and infections."
+},
+{
+"start": 4083.3,
+"end": 4086.3,
+"text": "It is possible that there is a developmental cyst."
+},
+{
+"start": 4086.3,
+"end": 4090.3,
+"text": "It is possible that there is a structural duct and duct cyst."
+},
+{
+"start": 4090.3,
+"end": 4097.3,
+"text": "Anyhow, we'll use the dimethysm from a mass effect in the eyes."
+},
+{
+"start": 4097.3,
+"end": 4103.3,
+"text": "It's very important also and such, and we'll take care of this before the day-to-day of time helps."
+},
+{
+"start": 4103.3,
+"end": 4108.7,
+"text": "Okay, now let's talk about the red reflexes."
+},
+{
+"start": 4108.7,
+"end": 4111.7,
+"text": "Do you do red reflex examinations?"
+},
+{
+"start": 4111.7,
+"end": 4114.7,
+"text": "Do you do them in hospitals in Syria, guys?"
+},
+{
+"start": 4114.7,
+"end": 4116.7,
+"text": "That's my only question."
+},
+{
+"start": 4116.7,
+"end": 4118.7,
+"text": "Do you do red reflex?"
+},
+{
+"start": 4118.7,
+"end": 4124.7,
+"text": "No, it doesn't work."
+},
+{
+"start": 4124.7,
+"end": 4126.7,
+"text": "It doesn't work?"
+},
+{
+"start": 4126.7,
+"end": 4128.7,
+"text": "No, it doesn't work."
+},
+{
+"start": 4128.7,
+"end": 4130.7,
+"text": "It doesn't work."
+},
+{
+"start": 4130.7,
+"end": 4135.7,
+"text": "You know that the red reflex is a problem."
+},
+{
+"start": 4135.7,
+"end": 4141.7,
+"text": "Of course, you have to know what the red reflex is."
+},
+{
+"start": 4141.7,
+"end": 4144.7,
+"text": "There is the absence of the red reflex."
+},
+{
+"start": 4144.7,
+"end": 4146.7,
+"text": "you will see the osmoloscopy"
+},
+{
+"start": 4146.7,
+"end": 4148.7,
+"text": "the osmoloscopy"
+},
+{
+"start": 4148.7,
+"end": 4152.7,
+"text": "you will see the pupils"
+},
+{
+"start": 4152.7,
+"end": 4154.7,
+"text": "the pupils itself"
+},
+{
+"start": 4154.7,
+"end": 4156.7,
+"text": "the colour of the pupils is pink or white"
+},
+{
+"start": 4156.7,
+"end": 4158.7,
+"text": "or sometimes it is white"
+},
+{
+"start": 4158.7,
+"end": 4160.7,
+"text": "or sometimes it is black"
+},
+{
+"start": 4160.7,
+"end": 4162.7,
+"text": "this is an examination"
+},
+{
+"start": 4162.7,
+"end": 4166.7,
+"text": "to see if the pupils are white"
+},
+{
+"start": 4166.7,
+"end": 4168.7,
+"text": "ok"
+},
+{
+"start": 4168.7,
+"end": 4170.7,
+"text": "you will see the osmoloscopy"
+},
+{
+"start": 4170.7,
+"end": 4172.7,
+"text": "and you will do"
+},
+{
+"start": 4172.7,
+"end": 4192.7,
+"text": "It is very important, and I can tell you the story"
+},
+{
+"start": 4192.7,
+"end": 4212.8,
+"text": "There was a case where the resident, Richard Rice, failed, and then the assistant consultant, who is always there when you come to the hospital, also failed, and then another one, and then another one, and then another one, and so on."
+},
+{
+"start": 4212.8,
+"end": 4217.6,
+"text": "That's it, you don't have to do the examinations, you don't have to do the examinations."
+},
+{
+"start": 4217.6,
+"end": 4225.4,
+"text": "When we did the examinations, they told us that this baby has vitreous hemorrhage."
+},
+{
+"start": 4225.4,
+"end": 4228.4,
+"text": "Why is this baby having vitreous hemorrhage?"
+},
+{
+"start": 4228.4,
+"end": 4232.4,
+"text": "Okay, why is he having vitreous hemorrhage?"
+},
+{
+"start": 4232.4,
+"end": 4240.8,
+"text": "When we did, of course, we did a routine, we did a CBC, just CBC, okay?"
+},
+{
+"start": 4240.8,
+"end": 4244.5,
+"text": "we found the net lead 2000 only."
+},
+{
+"start": 4244.5,
+"end": 4246.2,
+"text": "The mother spoke to mothers,"
+},
+{
+"start": 4246.2,
+"end": 4248.4,
+"text": "she didn't have any problem,"
+},
+{
+"start": 4248.4,
+"end": 4252.9,
+"text": "no problem with normal delivery."
+},
+{
+"start": 4252.9,
+"end": 4256.9,
+"text": "And then the diagnosis was that all immune from the syphilis."
+},
+{
+"start": 4256.9,
+"end": 4259.5,
+"text": "All immune from the syphilis."
+},
+{
+"start": 4259.5,
+"end": 4261.9,
+"text": "Okay."
+},
+{
+"start": 4261.9,
+"end": 4265.3,
+"text": "Unfortunately, the doctor got a little bit of detachment,"
+},
+{
+"start": 4265.3,
+"end": 4267.2,
+"text": "okay, and applying the syphilis,"
+},
+{
+"start": 4267.2,
+"end": 4269.8,
+"text": "that's very much."
+},
+{
+"start": 4269.8,
+"end": 4274.0,
+"text": "Okay, we'll find difficult that we have to be counseling the parents about this and that and something."
+},
+{
+"start": 4274.0,
+"end": 4275.8,
+"text": "I mean, they did it for the day."
+},
+{
+"start": 4275.8,
+"end": 4276.8,
+"text": "Okay?"
+},
+{
+"start": 4276.8,
+"end": 4280.8,
+"text": "So, I'm thinking that if you don't do it, later on, you'll have something like that."
+},
+{
+"start": 4280.8,
+"end": 4281.3,
+"text": "Okay?"
+},
+{
+"start": 4281.3,
+"end": 4283.3,
+"text": "See, all of the news are on the site."
+},
+{
+"start": 4283.3,
+"end": 4288.1,
+"text": "And we started the idea, and Alhamdulillah, we did it for about an hour, and it came out, and they started,"
+},
+{
+"start": 4288.1,
+"end": 4291.1,
+"text": "they even started a training, training image."
+},
+{
+"start": 4291.1,
+"end": 4292.9,
+"text": "That's the LICU."
+},
+{
+"start": 4292.9,
+"end": 4294.9,
+"text": "I mean, two or three days later, they got to see that."
+},
+{
+"start": 4294.9,
+"end": 4295.3,
+"text": "See?"
+},
+{
+"start": 4295.3,
+"end": 4296.6,
+"text": "Not only from what?"
+},
+{
+"start": 4296.6,
+"end": 4299.7,
+"text": "All of this started with the absence of federal feds"
+},
+{
+"start": 4299.7,
+"end": 4301.7,
+"text": "Okay, so it's very, very important"
+},
+{
+"start": 4301.7,
+"end": 4303.7,
+"text": "Honestly, I mean"
+},
+{
+"start": 4303.7,
+"end": 4305.7,
+"text": "I mean, there's a lot that can't be done"
+},
+{
+"start": 4305.7,
+"end": 4309.7,
+"text": "I mean, there's a lot of diseases that can't be cured"
+},
+{
+"start": 4309.7,
+"end": 4311.7,
+"text": "Okay, let's come here"
+},
+{
+"start": 4311.7,
+"end": 4313.7,
+"text": "This is one of the diseases that people suffer from"
+},
+{
+"start": 4313.7,
+"end": 4315.7,
+"text": "It's called Corneal Obesity"
+},
+{
+"start": 4315.7,
+"end": 4317.7,
+"text": "It's called Coma, and it's called Tula"
+},
+{
+"start": 4317.7,
+"end": 4319.7,
+"text": "Let me show you what it looks like"
+},
+{
+"start": 4319.7,
+"end": 4321.7,
+"text": "Coma is this, which is cloudy"
+},
+{
+"start": 4321.7,
+"end": 4323.7,
+"text": "Cloudy"
+},
+{
+"start": 4323.7,
+"end": 4335.4,
+"text": "So, of course, congenital glaucoma, congenital infection, multiple sclerosis, cheloderma,"
+},
+{
+"start": 4335.4,
+"end": 4342.6,
+"text": "deep differential diagnosis, and, you know, of course, congenital glaucoma, this is an"
+},
+{
+"start": 4342.6,
+"end": 4343.6,
+"text": "emergency."
+},
+{
+"start": 4343.6,
+"end": 4344.6,
+"text": "Emergency."
+},
+{
+"start": 4344.6,
+"end": 4363.6,
+"text": "And then you have to do a workup to know what you did have at the minute and the time."
+},
+{
+"start": 4363.6,
+"end": 4368.6,
+"text": "So, what is the trauma? The trauma or congenital corneal capacity."
+},
+{
+"start": 4368.6,
+"end": 4375.6,
+"text": "Now, let's see the difference between the white and the black"
+},
+{
+"start": 4375.6,
+"end": 4379.6,
+"text": "Here we have the coma or the corneal obesity"
+},
+{
+"start": 4379.6,
+"end": 4382.6,
+"text": "All the white, all the cornea"
+},
+{
+"start": 4382.6,
+"end": 4386.6,
+"text": "And here we have the cornea"
+},
+{
+"start": 4386.6,
+"end": 4389.6,
+"text": "And here we have, for example, the retina"
+},
+{
+"start": 4389.6,
+"end": 4400.6,
+"text": "When the reflected light reflects in the pupil is white instead of the normal orange-red color in the eyes of the eyesore or some spot."
+},
+{
+"start": 4400.6,
+"end": 4403.6,
+"text": "This can be seen or not seen except in the eyes."
+},
+{
+"start": 4403.6,
+"end": 4410.6,
+"text": "This is very important in mass damage in the amylase of the red reflex."
+},
+{
+"start": 4410.6,
+"end": 4411.6,
+"text": "Okay."
+},
+{
+"start": 4411.6,
+"end": 4415.6,
+"text": "Arfin, what is the differential diagnosis of the light force? Anyone?"
+},
+{
+"start": 4415.6,
+"end": 4421.3,
+"text": "Retinoblastoma."
+},
+{
+"start": 4421.3,
+"end": 4432.3,
+"text": "Yes, retinoblastoma, retinal detachment, retinal vasculature, retinal hematoma, retinal cataract, retinal symurit, retinal phlebotomy, retinal angioma."
+},
+{
+"start": 4432.3,
+"end": 4440.3,
+"text": "And you cannot see it, you cannot miss it, you cannot see it."
+},
+{
+"start": 4440.3,
+"end": 4443.3,
+"text": "This is the first step."
+},
+{
+"start": 4443.3,
+"end": 4446.3,
+"text": "This is very important."
+},
+{
+"start": 4446.3,
+"end": 4450.0,
+"text": "Do you know what is this?"
+},
+{
+"start": 4450.0,
+"end": 4454.0,
+"text": "Choloboron"
+},
+{
+"start": 4454.0,
+"end": 4456.0,
+"text": "Choloboron, excellent"
+},
+{
+"start": 4456.0,
+"end": 4458.0,
+"text": "What else?"
+},
+{
+"start": 4458.0,
+"end": 4461.8,
+"text": "Choloboron"
+},
+{
+"start": 4461.8,
+"end": 4463.8,
+"text": "Charles syndrome"
+},
+{
+"start": 4463.8,
+"end": 4465.8,
+"text": "Charles syndrome"
+},
+{
+"start": 4465.8,
+"end": 4467.8,
+"text": "We have Michael syndrome"
+},
+{
+"start": 4467.8,
+"end": 4469.8,
+"text": "Car associations"
+},
+{
+"start": 4469.8,
+"end": 4471.8,
+"text": "Clusters of congenital anomalies"
+},
+{
+"start": 4471.8,
+"end": 4473.8,
+"text": "Clusters of congenital anomalies"
+},
+{
+"start": 4473.8,
+"end": 4475.8,
+"text": "Clusters of congenital anomalies"
+},
+{
+"start": 4475.8,
+"end": 4477.8,
+"text": "Clusters of congenital anomalies"
+},
+{
+"start": 4477.8,
+"end": 4479.8,
+"text": "Okay"
+},
+{
+"start": 4479.8,
+"end": 4481.8,
+"text": "Okay"
+},
+{
+"start": 4481.8,
+"end": 4486.8,
+"text": "Okay, this is a philoboma."
+},
+{
+"start": 4486.8,
+"end": 4493.8,
+"text": "And then I want to tell you that I have a military association, but I don't have a philoboma, but I have a phobia."
+},
+{
+"start": 4493.8,
+"end": 4501.8,
+"text": "Okay, the type of risk of philoboma is phobia, phobias in Muslim regions, in the Muslim environment."
+},
+{
+"start": 4501.8,
+"end": 4505.8,
+"text": "It's very important that we involve them in the epidemiology."
+},
+{
+"start": 4505.8,
+"end": 4507.8,
+"text": "Okay, philoboma testing."
+},
+{
+"start": 4507.8,
+"end": 4514.8,
+"text": "Okay, it's unlikely to be in the future when the global is isolated."
+},
+{
+"start": 4514.8,
+"end": 4518.8,
+"text": "When it's isolated, it's not going to be with the card associations, okay?"
+},
+{
+"start": 4518.8,
+"end": 4521.8,
+"text": "Okay, of course, the RTL is very important."
+},
+{
+"start": 4521.8,
+"end": 4525.8,
+"text": "Do you still see a lot of cases in Sudan?"
+},
+{
+"start": 4525.8,
+"end": 4530.9,
+"text": "Do you see a lot of new cases?"
+},
+{
+"start": 4530.9,
+"end": 4532.9,
+"text": "Or is it over?"
+},
+{
+"start": 4532.9,
+"end": 4535.9,
+"text": "Yes, there are a lot of cases."
+},
+{
+"start": 4535.9,
+"end": 4537.9,
+"text": "There are a lot of cases, okay?"
+},
+{
+"start": 4537.9,
+"end": 4541.9,
+"text": "I have been living in Saudi Arabia for the past 12 years, and I have no problem with it."
+},
+{
+"start": 4541.9,
+"end": 4544.9,
+"text": "It is a very simple problem."
+},
+{
+"start": 4544.9,
+"end": 4547.9,
+"text": "The eye is reflexive."
+},
+{
+"start": 4547.9,
+"end": 4554.9,
+"text": "Unfortunately, it does not work in Sudan."
+},
+{
+"start": 4554.9,
+"end": 4557.9,
+"text": "Of course, the first thing you need is a home delivery."
+},
+{
+"start": 4557.9,
+"end": 4564.9,
+"text": "If you give them an eye ointment, or if they take an ointment,"
+},
+{
+"start": 4564.9,
+"end": 4594.8,
+"text": "Okay, or even sometimes, in some professional therapies, there is a simple problem, or it is not a simple problem, it is a simple treatment, that is, the colitivitis, the hemorrhage disease of the newborn, the loss of sepsis, for example, depending on who you are, people who know how to identify and determine sepsis, you can save, I mean, you can save the eyes,"
+},
+{
+"start": 4594.9,
+"end": 4596.3,
+"text": "you can say the baby's wife"
+},
+{
+"start": 4596.3,
+"end": 4597.1,
+"text": "and the brain disease"
+},
+{
+"start": 4597.1,
+"end": 4597.7,
+"text": "and the report"
+},
+{
+"start": 4597.7,
+"end": 4599.0,
+"text": "this sort of things"
+},
+{
+"start": 4599.0,
+"end": 4599.6,
+"text": "so"
+},
+{
+"start": 4599.6,
+"end": 4600.8,
+"text": "I mean"
+},
+{
+"start": 4600.8,
+"end": 4601.7,
+"text": "the prophylaxis"
+},
+{
+"start": 4601.7,
+"end": 4602.9,
+"text": "is very important"
+},
+{
+"start": 4602.9,
+"end": 4604.1,
+"text": "ok"
+},
+{
+"start": 4604.1,
+"end": 4606.6,
+"text": "let's go to the next"
+},
+{
+"start": 4606.6,
+"end": 4612.0,
+"text": "do you know what this is?"
+},
+{
+"start": 4612.0,
+"end": 4613.2,
+"text": "anyone who has an idea"
+},
+{
+"start": 4613.2,
+"end": 4614.2,
+"text": "or someone who has an idea"
+},
+{
+"start": 4614.2,
+"end": 4615.2,
+"text": "air tag"
+},
+{
+"start": 4615.2,
+"end": 4617.7,
+"text": "yes"
+},
+{
+"start": 4617.7,
+"end": 4619.4,
+"text": "yes"
+},
+{
+"start": 4619.4,
+"end": 4620.1,
+"text": "but no"
+},
+{
+"start": 4620.1,
+"end": 4621.7,
+"text": "see the air tag"
+},
+{
+"start": 4621.7,
+"end": 4623.0,
+"text": "the air is normal"
+},
+{
+"start": 4623.0,
+"end": 4623.6,
+"text": "a little bit"
+},
+{
+"start": 4623.6,
+"end": 4625.2,
+"text": "ok"
+},
+{
+"start": 4625.2,
+"end": 4626.4,
+"text": "but it's abnormal"
+},
+{
+"start": 4626.4,
+"end": 4627.2,
+"text": "ok"
+},
+{
+"start": 4627.2,
+"end": 4629.2,
+"text": "Microtia"
+},
+{
+"start": 4629.2,
+"end": 4631.2,
+"text": "Microtia"
+},
+{
+"start": 4631.2,
+"end": 4633.2,
+"text": "Microtia"
+},
+{
+"start": 4633.2,
+"end": 4635.2,
+"text": "Small malformed external ear"
+},
+{
+"start": 4635.2,
+"end": 4637.2,
+"text": "If you have a problem with the external ear"
+},
+{
+"start": 4637.2,
+"end": 4639.2,
+"text": "You can go to the doctor"
+},
+{
+"start": 4639.2,
+"end": 4641.2,
+"text": "He will examine you"
+},
+{
+"start": 4641.2,
+"end": 4643.2,
+"text": "The majority of cases are in the right ear"
+},
+{
+"start": 4643.2,
+"end": 4645.2,
+"text": "Of course"
+},
+{
+"start": 4645.2,
+"end": 4647.2,
+"text": "He needs"
+},
+{
+"start": 4647.2,
+"end": 4649.2,
+"text": "Hearing assessment"
+},
+{
+"start": 4649.2,
+"end": 4651.2,
+"text": "Hearing issues"
+},
+{
+"start": 4651.2,
+"end": 4653.2,
+"text": "He needs to be referred to"
+},
+{
+"start": 4653.2,
+"end": 4655.2,
+"text": "The ENT"
+},
+{
+"start": 4655.2,
+"end": 4663.2,
+"text": "Of course, as we have seen in the previous video, the hearing impairment is caused by the use of the real ultrasound to control the outcome of the renal anomalies."
+},
+{
+"start": 4663.2,
+"end": 4669.2,
+"text": "Sometimes, we can use the ADHD, which is used to control the renal language, to control the hearing."
+},
+{
+"start": 4669.2,
+"end": 4675.2,
+"text": "So, the hearing impairment is caused by the use of the real ultrasound to control the outcome of the renal anomalies."
+},
+{
+"start": 4675.2,
+"end": 4677.2,
+"text": "This is very important."
+},
+{
+"start": 4677.2,
+"end": 4680.2,
+"text": "Of course, we refer to the pediatric EAD."
+},
+{
+"start": 4680.2,
+"end": 4684.2,
+"text": "They have a big role in such kinds of cases."
+},
+{
+"start": 4684.2,
+"end": 4689.2,
+"text": "So, from what I know, you have to be very cautious."
+},
+{
+"start": 4689.2,
+"end": 4692.2,
+"text": "You have to be very careful."
+},
+{
+"start": 4692.2,
+"end": 4696.2,
+"text": "And you have to be very careful."
+},
+{
+"start": 4696.2,
+"end": 4700.2,
+"text": "There are people who don't have all the Eids."
+},
+{
+"start": 4700.2,
+"end": 4702.6,
+"text": "What is his name?"
+},
+{
+"start": 4702.6,
+"end": 4703.6,
+"text": "Anar Roshi."
+},
+{
+"start": 4703.6,
+"end": 4704.6,
+"text": "Anar Roshi."
+},
+{
+"start": 4704.6,
+"end": 4705.6,
+"text": "Yes, Anar Roshi."
+},
+{
+"start": 4705.6,
+"end": 4706.6,
+"text": "Do you see?"
+},
+{
+"start": 4706.6,
+"end": 4707.6,
+"text": "Anar Roshi."
+},
+{
+"start": 4707.6,
+"end": 4709.6,
+"text": "And they are on the job."
+},
+{
+"start": 4709.6,
+"end": 4715.6,
+"text": "But you can see here that there is a certain percentage in Saudi Arabia that is under-annoying."
+},
+{
+"start": 4715.6,
+"end": 4716.6,
+"text": "Okay?"
+},
+{
+"start": 4716.6,
+"end": 4719.6,
+"text": "They do a lot of operations and they do a lot of work."
+},
+{
+"start": 4719.6,
+"end": 4721.6,
+"text": "This is a very good operation."
+},
+{
+"start": 4721.6,
+"end": 4723.6,
+"text": "Okay."
+},
+{
+"start": 4723.6,
+"end": 4725.6,
+"text": "This is the PITS."
+},
+{
+"start": 4725.6,
+"end": 4726.6,
+"text": "I just wrote it down."
+},
+{
+"start": 4726.6,
+"end": 4728.6,
+"text": "You can see the PITS here."
+},
+{
+"start": 4728.6,
+"end": 4730.6,
+"text": "This disease is still the same."
+},
+{
+"start": 4730.6,
+"end": 4731.6,
+"text": "I haven't heard anything about it."
+},
+{
+"start": 4731.6,
+"end": 4732.6,
+"text": "I am very happy."
+},
+{
+"start": 4732.6,
+"end": 4733.6,
+"text": "I am very happy."
+},
+{
+"start": 4733.6,
+"end": 4734.6,
+"text": "I know, I don't know."
+},
+{
+"start": 4734.6,
+"end": 4740.6,
+"text": "before, for example, before you do an examination, if it's two quarters of a baby, of course, you won't see anything like that."
+},
+{
+"start": 4740.6,
+"end": 4743.6,
+"text": "But a hearing screen is not done in the survival assessment."
+},
+{
+"start": 4743.6,
+"end": 4746.6,
+"text": "Here, any baby has to be done before the screen comes out."
+},
+{
+"start": 4746.6,
+"end": 4748.6,
+"text": "It's very important. It's the language."
+},
+{
+"start": 4748.6,
+"end": 4754.6,
+"text": "And here, we have a hearing screen, a mobile screen, a computer-internet or hard-disk screen."
+},
+{
+"start": 4754.6,
+"end": 4757.6,
+"text": "These three things have to be done before the baby comes out of the house."
+},
+{
+"start": 4757.6,
+"end": 4771.0,
+"text": "We have to rule out typhalocele, it can be a very serious problem."
+},
+{
+"start": 4771.0,
+"end": 4780.0,
+"text": "With any disease in people, it can be Dermoid cyst or Dermoid myeloma."
+},
+{
+"start": 4780.0,
+"end": 4784.0,
+"text": "It can be the most dangerous thing in differential diagnosis."
+},
+{
+"start": 4784.0,
+"end": 4792.0,
+"text": "the nasal epithelial, the retinopathy, the retinopathy of the CT and the retinopathy of the sputum and the retinopathy of the retina."
+},
+{
+"start": 4792.0,
+"end": 4797.0,
+"text": "And of course, we have to involve the neurosurgery, and of course, we have to do a lot of lapses."
+},
+{
+"start": 4797.0,
+"end": 4802.0,
+"text": "Okay, and then to repair the disc defects and the bone."
+},
+{
+"start": 4802.0,
+"end": 4805.0,
+"text": "A very serious area for meningitis and syphilis."
+},
+{
+"start": 4805.0,
+"end": 4809.6,
+"text": "Okay."
+},
+{
+"start": 4809.6,
+"end": 4816.6,
+"text": "so if as i mentioned mediates stimuli from the lobe axis looking at the orbital cellulitis okay"
+},
+{
+"start": 4818.0,
+"end": 4822.6,
+"text": "uh referring to the diet again the common consultation with the neurosurgeon is"
+},
+{
+"start": 4822.6,
+"end": 4828.5,
+"text": "recommended if the brain extension is identified come on ct brain or mri brain whatever's"
+},
+{
+"start": 4829.4,
+"end": 4837.4,
+"text": "okay uh if the respiration is impaired oral feeding should be avoided okay a city brain"
+},
+{
+"start": 4837.4,
+"end": 4844.4,
+"text": "Is there any city brain or is there a problem?"
+},
+{
+"start": 4844.4,
+"end": 4852.7,
+"text": "Is there any city brain?"
+},
+{
+"start": 4852.7,
+"end": 4857.7,
+"text": "Okay, exactly."
+},
+{
+"start": 4857.7,
+"end": 4865.7,
+"text": "We hope to be able to work in any field."
+},
+{
+"start": 4865.7,
+"end": 4870.7,
+"text": "Of course, the tertiary centers have two MRI machines and eight MRI machines."
+},
+{
+"start": 4870.7,
+"end": 4873.7,
+"text": "And then all the concepts are the same."
+},
+{
+"start": 4873.7,
+"end": 4876.7,
+"text": "The CT brain of the ER has one CT brain."
+},
+{
+"start": 4876.7,
+"end": 4879.7,
+"text": "And the nurses have one CT brain."
+},
+{
+"start": 4879.7,
+"end": 4885.7,
+"text": "Okay, let's go."
+},
+{
+"start": 4885.7,
+"end": 4893.7,
+"text": "What is abnormality at least?"
+},
+{
+"start": 4893.7,
+"end": 4895.7,
+"text": "The deformity of the nasal septum."
+},
+{
+"start": 4895.7,
+"end": 4899.7,
+"text": "The deformity of the nasal septum, okay."
+},
+{
+"start": 4899.7,
+"end": 4905.7,
+"text": "There are nasal salmonella, nasal vein defects, and you have congenital nasal septal dislocations."
+},
+{
+"start": 4905.7,
+"end": 4907.7,
+"text": "This is also very important."
+},
+{
+"start": 4907.7,
+"end": 4911.7,
+"text": "the problem is that the triangle is not solid, it could be a solid, it could be a solid, it could be a solid."
+},
+{
+"start": 4911.7,
+"end": 4913.7,
+"text": "it could be a solid, it could be a solid, it could be a solid."
+},
+{
+"start": 4913.7,
+"end": 4917.7,
+"text": "So, all these things that you are referring to, C-T-Bone Sciences, are very important."
+},
+{
+"start": 4917.7,
+"end": 4920.7,
+"text": "C-T-Bone Sciences, yes, very important."
+},
+{
+"start": 4920.7,
+"end": 4923.7,
+"text": "You know, is this a solid or is this a dislocation?"
+},
+{
+"start": 4923.7,
+"end": 4925.7,
+"text": "So, don't go into too much detail."
+},
+{
+"start": 4925.7,
+"end": 4928.7,
+"text": "The triangle area is very simple."
+},
+{
+"start": 4928.7,
+"end": 4932.7,
+"text": "For example, the red triangle is any solid you see in this area."
+},
+{
+"start": 4932.7,
+"end": 4938.7,
+"text": "This is the area of the two eyes that are connected to the nose"
+},
+{
+"start": 4938.7,
+"end": 4941.7,
+"text": "This is the most dangerous area"
+},
+{
+"start": 4941.7,
+"end": 4944.7,
+"text": "This is very serious"
+},
+{
+"start": 4944.7,
+"end": 4945.7,
+"text": "Ok"
+},
+{
+"start": 4945.7,
+"end": 4950.7,
+"text": "You have experienced a situation where you feel like a crying face of the neighbor"
+},
+{
+"start": 4950.7,
+"end": 4951.7,
+"text": "Do you know this case?"
+},
+{
+"start": 4951.7,
+"end": 4954.1,
+"text": "Do you see it?"
+},
+{
+"start": 4954.1,
+"end": 4959.1,
+"text": "When you cry, you find a deviation of the mouth"
+},
+{
+"start": 4959.1,
+"end": 4962.1,
+"text": "To either the right side or the left side"
+},
+{
+"start": 4962.1,
+"end": 4964.1,
+"text": "do you uh"
+},
+{
+"start": 4994.0,
+"end": 5001.0,
+"text": "or a genesis of the depression and you lie on its muscles okay"
+},
+{
+"start": 5020.4,
+"end": 5021.0,
+"text": "okay"
+},
+{
+"start": 5024.0,
+"end": 5026.0,
+"text": "out"
+},
+{
+"start": 5026.0,
+"end": 5028.0,
+"text": "nice"
+},
+{
+"start": 5028.0,
+"end": 5030.0,
+"text": "uh"
+},
+{
+"start": 5030.0,
+"end": 5032.0,
+"text": "uh"
+},
+{
+"start": 5032.0,
+"end": 5034.0,
+"text": "uh"
+},
+{
+"start": 5034.0,
+"end": 5036.0,
+"text": "uh"
+},
+{
+"start": 5036.0,
+"end": 5038.0,
+"text": "uh"
+},
+{
+"start": 5038.0,
+"end": 5040.0,
+"text": "uh"
+},
+{
+"start": 5040.0,
+"end": 5042.0,
+"text": "uh"
+},
+{
+"start": 5042.0,
+"end": 5044.0,
+"text": "uh"
+},
+{
+"start": 5044.0,
+"end": 5046.0,
+"text": "uh"
+},
+{
+"start": 5046.0,
+"end": 5048.0,
+"text": "uh"
+},
+{
+"start": 5048.0,
+"end": 5050.0,
+"text": "uh"
+},
+{
+"start": 5050.0,
+"end": 5052.0,
+"text": "uh"
+},
+{
+"start": 5044.1,
+"end": 5047.8,
+"text": "okay connect to raise the eyes okay about that"
+},
+{
+"start": 5047.8,
+"end": 5051.4,
+"text": "cannot be mesolabial fault and i'm not going to be able to"
+},
+{
+"start": 5051.4,
+"end": 5055.8,
+"text": "yeah but i think it's very important uh to not differentiate"
+},
+{
+"start": 5055.8,
+"end": 5058.1,
+"text": "uh"
+},
+{
+"start": 5064.6,
+"end": 5068.8,
+"text": "multiple days okay large babies difficult neighbors for some"
+},
+{
+"start": 5068.8,
+"end": 5070.8,
+"text": "deliverance"
+},
+{
+"start": 5070.8,
+"end": 5072.8,
+"text": "facial muscle nerve"
+},
+{
+"start": 5072.8,
+"end": 5074.8,
+"text": "chromatic nerve"
+},
+{
+"start": 5074.8,
+"end": 5076.8,
+"text": "so it is very important"
+},
+{
+"start": 5076.8,
+"end": 5078.8,
+"text": "that you have the hematoma"
+},
+{
+"start": 5078.8,
+"end": 5080.8,
+"text": "in this case it is like this"
+},
+{
+"start": 5080.8,
+"end": 5082.8,
+"text": "the acidity trifecta is different"
+},
+{
+"start": 5082.8,
+"end": 5084.8,
+"text": "but the hypoglasia"
+},
+{
+"start": 5084.8,
+"end": 5086.8,
+"text": "of these muscles"
+},
+{
+"start": 5086.8,
+"end": 5088.8,
+"text": "I see a lot"
+},
+{
+"start": 5088.8,
+"end": 5090.8,
+"text": "but the facial muscle"
+},
+{
+"start": 5090.8,
+"end": 5092.8,
+"text": "I see one case is chromatic delivery"
+},
+{
+"start": 5092.8,
+"end": 5094.8,
+"text": "also facial nerve compressions"
+},
+{
+"start": 5094.8,
+"end": 5096.8,
+"text": "ok"
+},
+{
+"start": 5096.8,
+"end": 5105.8,
+"text": "So, this is a very important picture to show you how to do it."
+},
+{
+"start": 5105.8,
+"end": 5110.8,
+"text": "Look here, as you can see, you can close all the eyes."
+},
+{
+"start": 5110.8,
+"end": 5113.8,
+"text": "You can see them."
+},
+{
+"start": 5113.8,
+"end": 5115.8,
+"text": "So, how do you do it?"
+},
+{
+"start": 5115.8,
+"end": 5120.8,
+"text": "You can pull the picture a little."
+},
+{
+"start": 5120.8,
+"end": 5125.1,
+"text": "the patient will stop for a bit"
+},
+{
+"start": 5125.1,
+"end": 5127.8,
+"text": "and it will be good"
+},
+{
+"start": 5127.8,
+"end": 5130.8,
+"text": "then the patient will move forward"
+},
+{
+"start": 5130.8,
+"end": 5135.8,
+"text": "so the blades of the muscle are not a fatal person"
+},
+{
+"start": 5135.8,
+"end": 5139.8,
+"text": "so, what does this condition have?"
+},
+{
+"start": 5139.8,
+"end": 5141.8,
+"text": "from what you said earlier"
+},
+{
+"start": 5141.8,
+"end": 5143.8,
+"text": "it is a failure"
+},
+{
+"start": 5143.8,
+"end": 5145.8,
+"text": "ok, this is a failure"
+},
+{
+"start": 5145.8,
+"end": 5149.8,
+"text": "and this is the Benign Asymmetrical Crying Face"
+},
+{
+"start": 5149.8,
+"end": 5154.6,
+"text": "It is the Blasia of the Oris Muscles"
+},
+{
+"start": 5154.6,
+"end": 5155.6,
+"text": "Okay"
+},
+{
+"start": 5155.6,
+"end": 5158.6,
+"text": "This is the Blasia of the Oris Muscles"
+},
+{
+"start": 5158.6,
+"end": 5159.6,
+"text": "Okay"
+},
+{
+"start": 5159.6,
+"end": 5160.6,
+"text": "Okay"
+},
+{
+"start": 5160.6,
+"end": 5161.6,
+"text": "This"
+},
+{
+"start": 5161.6,
+"end": 5162.6,
+"text": "This"
+},
+{
+"start": 5162.6,
+"end": 5163.6,
+"text": "I will cover it like this"
+},
+{
+"start": 5163.6,
+"end": 5164.6,
+"text": "I will cover it like this"
+},
+{
+"start": 5164.6,
+"end": 5165.6,
+"text": "Then I will show you"
+},
+{
+"start": 5165.6,
+"end": 5166.6,
+"text": "Okay"
+},
+{
+"start": 5166.6,
+"end": 5167.6,
+"text": "The"
+},
+{
+"start": 5167.6,
+"end": 5168.6,
+"text": "The"
+},
+{
+"start": 5168.6,
+"end": 5171.3,
+"text": "The"
+},
+{
+"start": 5171.3,
+"end": 5172.3,
+"text": "The"
+},
+{
+"start": 5172.3,
+"end": 5173.3,
+"text": "The"
+},
+{
+"start": 5173.3,
+"end": 5177.0,
+"text": "The"
+},
+{
+"start": 5177.0,
+"end": 5178.0,
+"text": "The"
+},
+{
+"start": 5178.0,
+"end": 5179.0,
+"text": "The"
+},
+{
+"start": 5179.0,
+"end": 5180.0,
+"text": "The"
+},
+{
+"start": 5180.0,
+"end": 5181.0,
+"text": "The"
+},
+{
+"start": 5181.0,
+"end": 5182.0,
+"text": "The"
+},
+{
+"start": 5182.0,
+"end": 5184.8,
+"text": "Sometimes, we let Marika start with other fundamental numbers."
+},
+{
+"start": 5185.2,
+"end": 5187.0,
+"text": "Yeah, I mean, Marika started with the D, the D,"
+},
+{
+"start": 5187.1,
+"end": 5190.9,
+"text": "but in most cases, you have to be just,"
+},
+{
+"start": 5191.0,
+"end": 5192.2,
+"text": "you have to be true to the variance."
+},
+{
+"start": 5192.4,
+"end": 5193.8,
+"text": "There's no problem, I mean."
+},
+{
+"start": 5194.4,
+"end": 5195.9,
+"text": "And just follow, follow that."
+},
+{
+"start": 5197.1,
+"end": 5198.1,
+"text": "Okay, let's go to the mouse."
+},
+{
+"start": 5198.4,
+"end": 5200.4,
+"text": "Okay, is there anyone already concerned?"
+},
+{
+"start": 5200.8,
+"end": 5200.9,
+"text": "Let's go."
+},
+{
+"start": 5204.3,
+"end": 5204.9,
+"text": "What's that?"
+},
+{
+"start": 5204.9,
+"end": 5205.3,
+"text": "Beers."
+},
+{
+"start": 5206.2,
+"end": 5206.6,
+"text": "Huh?"
+},
+{
+"start": 5208.1,
+"end": 5208.6,
+"text": "Beers."
+},
+{
+"start": 5210.9,
+"end": 5211.4,
+"text": "Beers?"
+},
+{
+"start": 5212.7,
+"end": 5213.7,
+"text": "Nate, the teeth."
+},
+{
+"start": 5213.9,
+"end": 5230.9,
+"text": "This is the universal system, the universal system, it can be done in an aggressive way but it is not benign, it is just reassurance, it does not mean that you have to do something to change it, it is just reassurance, okay?"
+},
+{
+"start": 5230.9,
+"end": 5237.3,
+"text": "enough are uh as intimate as well as martin is in the universe if this is the young this time"
+},
+{
+"start": 5238.1,
+"end": 5243.5,
+"text": "okay they will resolve this corruption of the privates okay if i just react to the parents"
+},
+{
+"start": 5243.5,
+"end": 5246.1,
+"text": "okay now the inhibitions"
+},
+{
+"start": 5250.1,
+"end": 5260.0,
+"text": "any suggestions the populace okay uh the same thing"
+},
+{
+"start": 5264.3,
+"end": 5271.6,
+"text": "the east okay uh the uk's botanist relations if you're gonna have been deported by six to eight"
+},
+{
+"start": 5271.6,
+"end": 5285.3,
+"text": "months of folks like this one national bank bomb the money metal piece that eruptions"
+},
+{
+"start": 5286.2,
+"end": 5292.8,
+"text": "that eruptions okay the ruptures okay uh"
+},
+{
+"start": 5292.8,
+"end": 5300.8,
+"text": "There is no need to just wait for it to come out of the bag."
+},
+{
+"start": 5300.8,
+"end": 5305.8,
+"text": "Or you can do surgical extractions from the associated test."
+},
+{
+"start": 5305.8,
+"end": 5310.8,
+"text": "If you have a patient who has a ruptured cyst."
+},
+{
+"start": 5310.8,
+"end": 5313.8,
+"text": "Of course, you have the bag."
+},
+{
+"start": 5313.8,
+"end": 5316.8,
+"text": "But you have to do the bag."
+},
+{
+"start": 5316.8,
+"end": 5318.8,
+"text": "What do you have to do?"
+},
+{
+"start": 5318.8,
+"end": 5320.8,
+"text": "Extraction."
+},
+{
+"start": 5320.8,
+"end": 5322.8,
+"text": "Why?"
+},
+{
+"start": 5322.8,
+"end": 5324.8,
+"text": "Actually, it could be inhalation."
+},
+{
+"start": 5324.8,
+"end": 5326.8,
+"text": "Aspiration."
+},
+{
+"start": 5326.8,
+"end": 5330.3,
+"text": "Yes."
+},
+{
+"start": 5330.3,
+"end": 5332.3,
+"text": "Aspiration."
+},
+{
+"start": 5332.3,
+"end": 5334.3,
+"text": "Yes."
+},
+{
+"start": 5334.3,
+"end": 5336.3,
+"text": "Aspiration can lead to"
+},
+{
+"start": 5336.3,
+"end": 5338.3,
+"text": "feeding difficulties."
+},
+{
+"start": 5338.3,
+"end": 5340.3,
+"text": "Okay."
+},
+{
+"start": 5340.3,
+"end": 5342.3,
+"text": "It's hard."
+},
+{
+"start": 5342.3,
+"end": 5344.3,
+"text": "It can be very painful."
+},
+{
+"start": 5344.3,
+"end": 5346.3,
+"text": "Okay."
+},
+{
+"start": 5346.3,
+"end": 5349.6,
+"text": "So, the communication"
+},
+{
+"start": 5349.6,
+"end": 5351.6,
+"text": "with residual tools"
+},
+{
+"start": 5351.6,
+"end": 5353.6,
+"text": "you can do apps as well"
+},
+{
+"start": 5353.6,
+"end": 5355.6,
+"text": "or manipulation of terminal keys"
+},
+{
+"start": 5355.6,
+"end": 5357.6,
+"text": "ok"
+},
+{
+"start": 5357.6,
+"end": 5359.6,
+"text": "we want our normal keys"
+},
+{
+"start": 5359.6,
+"end": 5361.6,
+"text": "to be growing the normal"
+},
+{
+"start": 5361.6,
+"end": 5363.6,
+"text": "away"
+},
+{
+"start": 5363.6,
+"end": 5365.6,
+"text": "ok, what is it?"
+},
+{
+"start": 5365.6,
+"end": 5368.9,
+"text": "item type"
+},
+{
+"start": 5368.9,
+"end": 5370.9,
+"text": "ok, so you can say item"
+},
+{
+"start": 5370.9,
+"end": 5372.9,
+"text": "ok, so what should you do now?"
+},
+{
+"start": 5372.9,
+"end": 5376.7,
+"text": "what you will do?"
+},
+{
+"start": 5376.7,
+"end": 5378.7,
+"text": "we will do counseling"
+},
+{
+"start": 5378.7,
+"end": 5380.7,
+"text": "how?"
+},
+{
+"start": 5380.7,
+"end": 5385.1,
+"text": "you know what?"
+},
+{
+"start": 5385.1,
+"end": 5388.1,
+"text": "Does it affect the fetus or not?"
+},
+{
+"start": 5388.1,
+"end": 5393.1,
+"text": "If it affects the fetus, it is considered surgical."
+},
+{
+"start": 5393.1,
+"end": 5394.1,
+"text": "Yes."
+},
+{
+"start": 5394.1,
+"end": 5399.1,
+"text": "If it doesn't affect the fetus, it affects the fetus."
+},
+{
+"start": 5399.1,
+"end": 5402.1,
+"text": "Okay, as of now, if it affects the fetus,"
+},
+{
+"start": 5402.1,
+"end": 5405.1,
+"text": "you will not be able to come to the hospital."
+},
+{
+"start": 5405.1,
+"end": 5407.1,
+"text": "You will be transferred to surgery."
+},
+{
+"start": 5407.1,
+"end": 5408.1,
+"text": "Okay?"
+},
+{
+"start": 5408.1,
+"end": 5411.1,
+"text": "Of course, they will work on plastic surgery or whatever."
+},
+{
+"start": 5411.1,
+"end": 5413.1,
+"text": "They will work on plastic surgery."
+},
+{
+"start": 5413.1,
+"end": 5416.1,
+"text": "because you are working on other issues."
+},
+{
+"start": 5416.1,
+"end": 5417.1,
+"text": "Okay?"
+},
+{
+"start": 5418.1,
+"end": 5421.1,
+"text": "But if there is no freedom of status,"
+},
+{
+"start": 5421.1,
+"end": 5422.1,
+"text": "the council will say,"
+},
+{
+"start": 5422.1,
+"end": 5424.1,
+"text": "I swear to God, I am the one who is in charge."
+},
+{
+"start": 5424.1,
+"end": 5425.1,
+"text": "Okay?"
+},
+{
+"start": 5425.1,
+"end": 5427.1,
+"text": "So, it is possible,"
+},
+{
+"start": 5427.1,
+"end": 5431.1,
+"text": "if you have a problem with speech,"
+},
+{
+"start": 5431.1,
+"end": 5432.1,
+"text": "okay?"
+},
+{
+"start": 5432.1,
+"end": 5433.1,
+"text": "You are late in speech,"
+},
+{
+"start": 5433.1,
+"end": 5436.1,
+"text": "or you have a problem with articulation speakers,"
+},
+{
+"start": 5436.1,
+"end": 5438.1,
+"text": "then at that time,"
+},
+{
+"start": 5438.1,
+"end": 5439.1,
+"text": "you can,"
+},
+{
+"start": 5439.1,
+"end": 5440.1,
+"text": "I mean,"
+},
+{
+"start": 5440.1,
+"end": 5441.1,
+"text": "make sure you know,"
+},
+{
+"start": 5441.1,
+"end": 5442.1,
+"text": "make sure you're serious."
+},
+{
+"start": 5442.1,
+"end": 5454.5,
+"text": "Otherwise, if it doesn't happen like this, it can happen to any child, don't worry, because it should be very advanced, with any tongue-tied, it will cause you a problem, so this is what we call the tongue-tied, okay?"
+},
+{
+"start": 5454.5,
+"end": 5469.1,
+"text": "Many infants, like I have no problem, in some cases, a tight tongue or a phrenum will cause difficulty with the breastfeeding, speech, pronunciation errors, okay?"
+},
+{
+"start": 5469.1,
+"end": 5474.1,
+"text": "Careful assessment of feeding should be made for every infants."
+},
+{
+"start": 5474.1,
+"end": 5479.1,
+"text": "Of course, poor latch, prolonged feedings, poor weight gain,"
+},
+{
+"start": 5479.1,
+"end": 5482.1,
+"text": "maternal and middle gain, damage."
+},
+{
+"start": 5482.1,
+"end": 5491.1,
+"text": "Of course, it is not necessary for infants who are able to feed normally."
+},
+{
+"start": 5491.1,
+"end": 5493.1,
+"text": "You don't have to do anything."
+},
+{
+"start": 5493.1,
+"end": 5495.9,
+"text": "I think that being counseling in the community like that."
+},
+{
+"start": 5497.1,
+"end": 5499.1,
+"text": "What is this?"
+},
+{
+"start": 5503.3,
+"end": 5504.2,
+"text": "High arch bullet."
+},
+{
+"start": 5505.2,
+"end": 5506.7,
+"text": "The high arch bullet, yes."
+},
+{
+"start": 5507.5,
+"end": 5511.5,
+"text": "I got this picture because it's an examination of the newborn, but people don't know."
+},
+{
+"start": 5511.9,
+"end": 5516.1,
+"text": "I mean, if you see a child sleeping in a hospital, you know it's a high arch bullet."
+},
+{
+"start": 5517.5,
+"end": 5519.2,
+"text": "Yes, but it's very, very..."
+},
+{
+"start": 5519.2,
+"end": 5522.3,
+"text": "A few times, he was in a state where he had a high arch bullet."
+},
+{
+"start": 5522.3,
+"end": 5523.3,
+"text": "Right?"
+},
+{
+"start": 5523.3,
+"end": 5527.3,
+"text": "And from here, you go, and the next day, you come back to the door, and you say,"
+},
+{
+"start": 5527.3,
+"end": 5528.3,
+"text": "there are aspirations."
+},
+{
+"start": 5528.3,
+"end": 5529.3,
+"text": "Sorry."
+},
+{
+"start": 5529.3,
+"end": 5530.3,
+"text": "Right?"
+},
+{
+"start": 5530.3,
+"end": 5532.3,
+"text": "You can use, you can use cleft palate."
+},
+{
+"start": 5532.3,
+"end": 5535.3,
+"text": "I'll take one isolated cleft palate."
+},
+{
+"start": 5535.3,
+"end": 5536.3,
+"text": "But wait, you'll have to take."
+},
+{
+"start": 5536.3,
+"end": 5539.3,
+"text": "I have a vision, I say, there are aspirations that I have."
+},
+{
+"start": 5539.3,
+"end": 5540.3,
+"text": "Right?"
+},
+{
+"start": 5540.3,
+"end": 5543.3,
+"text": "Okay, let's go to the next."
+},
+{
+"start": 5543.3,
+"end": 5544.3,
+"text": "Any suspicions?"
+},
+{
+"start": 5544.3,
+"end": 5548.4,
+"text": "Is there anything natural?"
+},
+{
+"start": 5548.4,
+"end": 5551.4,
+"text": "Or unnatural?"
+},
+{
+"start": 5551.4,
+"end": 5552.5,
+"text": "This is the skin."
+},
+{
+"start": 5553.5,
+"end": 5553.7,
+"text": "Huh?"
+},
+{
+"start": 5559.2,
+"end": 5560.1,
+"text": "Very done dancing"
+},
+{
+"start": 5560.1,
+"end": 5560.9,
+"text": "like this on the skin."
+},
+{
+"start": 5561.7,
+"end": 5562.1,
+"text": "Okay."
+},
+{
+"start": 5562.4,
+"end": 5563.3,
+"text": "Come on."
+},
+{
+"start": 5563.3,
+"end": 5563.6,
+"text": "Let's see."
+},
+{
+"start": 5564.2,
+"end": 5570.1,
+"text": "This is the same baby."
+},
+{
+"start": 5570.1,
+"end": 5570.6,
+"text": "See the difference?"
+},
+{
+"start": 5572.7,
+"end": 5574.3,
+"text": "When you do the examination"
+},
+{
+"start": 5574.3,
+"end": 5575.5,
+"text": "your neck has to be"
+},
+{
+"start": 5575.5,
+"end": 5577.3,
+"text": "in a natural position."
+},
+{
+"start": 5578.0,
+"end": 5578.5,
+"text": "Straight."
+},
+{
+"start": 5580.0,
+"end": 5581.7,
+"text": "Now I'll show you the picture."
+},
+{
+"start": 5582.5,
+"end": 5582.7,
+"text": "See?"
+},
+{
+"start": 5583.5,
+"end": 5584.0,
+"text": "In the belly."
+},
+{
+"start": 5584.9,
+"end": 5585.3,
+"text": "Yes."
+},
+{
+"start": 5586.6,
+"end": 5587.8,
+"text": "This is how you can see."
+},
+{
+"start": 5588.1,
+"end": 5589.1,
+"text": "But when you put the baby"
+},
+{
+"start": 5589.1,
+"end": 5590.4,
+"text": "in the skin"
+},
+{
+"start": 5590.4,
+"end": 5602.4,
+"text": "You have to do an examination, you have to go to the doctor, you have to see if you agree with the right side or the left side."
+},
+{
+"start": 5602.4,
+"end": 5603.4,
+"text": "Okay?"
+},
+{
+"start": 5603.4,
+"end": 5604.4,
+"text": "I'll give you a good one."
+},
+{
+"start": 5604.4,
+"end": 5605.4,
+"text": "Refresher diagnosis?"
+},
+{
+"start": 5605.4,
+"end": 5606.4,
+"text": "Of course, as I told you."
+},
+{
+"start": 5606.4,
+"end": 5607.4,
+"text": "Did you see?"
+},
+{
+"start": 5607.4,
+"end": 5613.4,
+"text": "Start with muscle back cysts, cystic fibroma, tritoma, brachial cleft cysts, hemangiomas."
+},
+{
+"start": 5613.4,
+"end": 5614.4,
+"text": "Okay?"
+},
+{
+"start": 5614.4,
+"end": 5618.4,
+"text": "Who do we have in the neck?"
+},
+{
+"start": 5618.4,
+"end": 5620.4,
+"text": "It is very important."
+},
+{
+"start": 5620.4,
+"end": 5622.4,
+"text": "As Mohamed Ahmed said,"
+},
+{
+"start": 5622.4,
+"end": 5624.4,
+"text": "he was afraid that he would get a thyroid"
+},
+{
+"start": 5624.4,
+"end": 5626.4,
+"text": "screening. If you have any"
+},
+{
+"start": 5626.4,
+"end": 5628.4,
+"text": "patient with whom you are not aware,"
+},
+{
+"start": 5628.4,
+"end": 5630.4,
+"text": "or anything, of course,"
+},
+{
+"start": 5630.4,
+"end": 5632.4,
+"text": "this is not a new-born screen."
+},
+{
+"start": 5632.4,
+"end": 5634.4,
+"text": "The price is higher, but it is a thyroid"
+},
+{
+"start": 5634.4,
+"end": 5636.4,
+"text": "patient test."
+},
+{
+"start": 5636.4,
+"end": 5638.4,
+"text": "Any way, it is the least."
+},
+{
+"start": 5638.4,
+"end": 5640.4,
+"text": "Unfortunately, there are many cases"
+},
+{
+"start": 5640.4,
+"end": 5642.4,
+"text": "because there are no thyroid screenings."
+},
+{
+"start": 5642.4,
+"end": 5644.4,
+"text": "And we later"
+},
+{
+"start": 5644.4,
+"end": 5646.4,
+"text": "order to tell you, by Allah,"
+},
+{
+"start": 5646.4,
+"end": 5652.4,
+"text": "foreign"
+},
+{
+"start": 5662.8,
+"end": 5664.4,
+"text": "have to read the word at night"
+},
+{
+"start": 5676.4,
+"end": 5680.0,
+"text": "after the mix right it's very important"
+},
+{
+"start": 5687.8,
+"end": 5689.9,
+"text": "differential of the line cause of ultrasounds"
+},
+{
+"start": 5689.9,
+"end": 5710.8,
+"text": "as i mentioned classic symptoms of the hypothyroidism are often not present at this"
+},
+{
+"start": 5710.8,
+"end": 5716.0,
+"text": "but we will know it over weeks hypnosis in the condition is not recognized and treated"
+},
+{
+"start": 5716.0,
+"end": 5719.1,
+"text": "you have to optimize in the first four to six weeks"
+},
+{
+"start": 5719.1,
+"end": 5720.6,
+"text": "that's at the end of time"
+},
+{
+"start": 5720.6,
+"end": 5721.9,
+"text": "right"
+},
+{
+"start": 5721.9,
+"end": 5729.2,
+"text": "like what is this"
+},
+{
+"start": 5729.2,
+"end": 5730.8,
+"text": "sternocleidomastoid"
+},
+{
+"start": 5730.8,
+"end": 5732.7,
+"text": "right"
+},
+{
+"start": 5732.7,
+"end": 5736.5,
+"text": "sternocleidomastoid"
+},
+{
+"start": 5736.5,
+"end": 5739.0,
+"text": "sternocleidomastoid"
+},
+{
+"start": 5739.0,
+"end": 5741.5,
+"text": "sternocleidomastoid is one of the"
+},
+{
+"start": 5741.5,
+"end": 5742.9,
+"text": "differential"
+},
+{
+"start": 5742.9,
+"end": 5745.6,
+"text": "differential"
+},
+{
+"start": 5745.6,
+"end": 5746.4,
+"text": "diagnosis"
+},
+{
+"start": 5746.4,
+"end": 5748.8,
+"text": "right"
+},
+{
+"start": 5748.8,
+"end": 5749.5,
+"text": "others"
+},
+{
+"start": 5749.5,
+"end": 5754.2,
+"text": "Tranquil cyst."
+},
+{
+"start": 5754.2,
+"end": 5756.2,
+"text": "Tranquil cyst."
+},
+{
+"start": 5756.2,
+"end": 5758.2,
+"text": "Tranquil cyst."
+},
+{
+"start": 5758.2,
+"end": 5760.2,
+"text": "Tranquil cyst."
+},
+{
+"start": 5760.2,
+"end": 5762.2,
+"text": "Tranquil cyst, okay, come on."
+},
+{
+"start": 5762.2,
+"end": 5764.2,
+"text": "Any suggestions?"
+},
+{
+"start": 5764.2,
+"end": 5773.5,
+"text": "Lympho-angioma,"
+},
+{
+"start": 5773.5,
+"end": 5775.5,
+"text": "lympho-angioma,"
+},
+{
+"start": 5775.5,
+"end": 5777.5,
+"text": "thyroid-glossal duct cyst,"
+},
+{
+"start": 5777.5,
+"end": 5779.5,
+"text": "brachial cyst,"
+},
+{
+"start": 5779.5,
+"end": 5781.5,
+"text": "brachial cyst,"
+},
+{
+"start": 5781.5,
+"end": 5783.5,
+"text": "cervical,"
+},
+{
+"start": 5783.5,
+"end": 5785.5,
+"text": "vertebral."
+},
+{
+"start": 5785.5,
+"end": 5787.5,
+"text": "Okay?"
+},
+{
+"start": 5787.5,
+"end": 5794.9,
+"text": "is very important and instead of looking at my stories uh tumor we are not going to appreciate"
+},
+{
+"start": 5794.9,
+"end": 5800.5,
+"text": "at this so you see that i think about what you can make for howard islamic uh"
+},
+{
+"start": 5800.5,
+"end": 5802.5,
+"text": "uh"
+},
+{
+"start": 5816.9,
+"end": 5823.2,
+"text": "okay uh but you guys don't care but it is not less than one quarter of the nation interestingly"
+},
+{
+"start": 5823.2,
+"end": 5829.2,
+"text": "it may not like this until after the mass has resolved okay uh documented management"
+},
+{
+"start": 5829.2,
+"end": 5837.1,
+"text": "time machine physical therapy situation subsides feet ways from my dad daphne massage in the affected"
+},
+{
+"start": 5837.1,
+"end": 5842.8,
+"text": "area the electrical treatment will be considered is reserved for few patients that either develop"
+},
+{
+"start": 5843.4,
+"end": 5848.0,
+"text": "uh clearly future estimate related to the female or they not respond to that concern"
+},
+{
+"start": 5848.0,
+"end": 5852.8,
+"text": "that is therapy you watch no and selective subsides were and massage"
+},
+{
+"start": 5852.8,
+"end": 5859.3,
+"text": "resolution of the problem"
+},
+{
+"start": 5859.3,
+"end": 5861.4,
+"text": "for one year of age is expected"
+},
+{
+"start": 5861.4,
+"end": 5863.9,
+"text": "so he is reassured"
+},
+{
+"start": 5863.9,
+"end": 5865.4,
+"text": "with physical service in the beginning"
+},
+{
+"start": 5865.4,
+"end": 5867.2,
+"text": "and then he needs to follow up"
+},
+{
+"start": 5867.2,
+"end": 5871.2,
+"text": "it's very important"
+},
+{
+"start": 5871.2,
+"end": 5874.0,
+"text": "any suggestions"
+},
+{
+"start": 5874.0,
+"end": 5874.9,
+"text": "what is this"
+},
+{
+"start": 5874.9,
+"end": 5876.3,
+"text": "differential diagnosis"
+},
+{
+"start": 5876.3,
+"end": 5880.9,
+"text": "stichogram"
+},
+{
+"start": 5880.9,
+"end": 5881.0,
+"text": "stichogram"
+},
+{
+"start": 5881.0,
+"end": 5884.0,
+"text": "stichogram"
+},
+{
+"start": 5884.0,
+"end": 5904.0,
+"text": "Cervical Trachoma, Breaker Plexus, Cystic Hygroma, Hemangioma, Skin, Down Syndrome, Tyosomies,"
+},
+{
+"start": 5904.0,
+"end": 5912.0,
+"text": "Cystic Hygroma, Translucent Pest, Tumor of the Legs, and Cerebral Cystic Hygroma"
+},
+{
+"start": 5912.0,
+"end": 5920.4,
+"text": "They'll break the cleft cyst, or it can be carried by ultrasound."
+},
+{
+"start": 5920.4,
+"end": 5926.4,
+"text": "But if you don't have an ultrasound, you might have to get an X-ray."
+},
+{
+"start": 5926.4,
+"end": 5933.4,
+"text": "But of course, ultrasound is a gold standard for any mid-mass."
+},
+{
+"start": 5933.4,
+"end": 5939.4,
+"text": "So the main message here is that any mid-mass, secluded dotas,"
+},
+{
+"start": 5939.4,
+"end": 5940.6,
+"text": "I'm sorry, I'm not sure of this."
+},
+{
+"start": 5941.2,
+"end": 5942.6,
+"text": "So, if you're going to use any newborn,"
+},
+{
+"start": 5942.9,
+"end": 5943.5,
+"text": "any newborn,"
+},
+{
+"start": 5943.6,
+"end": 5944.8,
+"text": "I'm not sure if you're going to use it,"
+},
+{
+"start": 5944.8,
+"end": 5945.5,
+"text": "but if you're going to use it,"
+},
+{
+"start": 5945.8,
+"end": 5946.6,
+"text": "you have to do it."
+},
+{
+"start": 5947.1,
+"end": 5947.4,
+"text": "Okay?"
+},
+{
+"start": 5947.9,
+"end": 5949.0,
+"text": "The absolute amount of information"
+},
+{
+"start": 5949.0,
+"end": 5949.8,
+"text": "you're going to receive."
+},
+{
+"start": 5950.6,
+"end": 5950.8,
+"text": "Okay?"
+},
+{
+"start": 5950.9,
+"end": 5951.0,
+"text": "Because,"
+},
+{
+"start": 5951.6,
+"end": 5951.9,
+"text": "keep"
+},
+{
+"start": 5951.9,
+"end": 5953.9,
+"text": "the hysterectomy different."
+},
+{
+"start": 5955.0,
+"end": 5955.2,
+"text": "Okay?"
+},
+{
+"start": 5956.0,
+"end": 5958.3,
+"text": "And the other differential diagnosis,"
+},
+{
+"start": 5958.6,
+"end": 5959.7,
+"text": "the greater cleft cyst,"
+},
+{
+"start": 5960.0,
+"end": 5960.6,
+"text": "what can be found,"
+},
+{
+"start": 5960.8,
+"end": 5961.5,
+"text": "what can be seen,"
+},
+{
+"start": 5961.6,
+"end": 5962.1,
+"text": "can be seen,"
+},
+{
+"start": 5962.1,
+"end": 5962.5,
+"text": "can be seen."
+},
+{
+"start": 5962.5,
+"end": 5962.8,
+"text": "Extended."
+},
+{
+"start": 5963.8,
+"end": 5964.1,
+"text": "Okay?"
+},
+{
+"start": 5965.1,
+"end": 5965.3,
+"text": "So,"
+},
+{
+"start": 5965.6,
+"end": 5966.1,
+"text": "first of all,"
+},
+{
+"start": 5974.7,
+"end": 5976.0,
+"text": "we're going to do the last part,"
+},
+{
+"start": 5976.0,
+"end": 5977.2,
+"text": "and then we're going to do the second part."
+},
+{
+"start": 5977.2,
+"end": 5986.4,
+"text": "test but this is King tax mean get them by the highest in the test this"
+},
+{
+"start": 5986.4,
+"end": 5996.4,
+"text": "examination why this place you look um what is this table okay what's this"
+},
+{
+"start": 5996.4,
+"end": 6004.2,
+"text": "little tiny flat flat table by I mean I"
+},
+{
+"start": 6004.2,
+"end": 6007.2,
+"text": "Yes, that's right."
+},
+{
+"start": 6007.2,
+"end": 6010.2,
+"text": "Yes, it's enough."
+},
+{
+"start": 6010.2,
+"end": 6012.2,
+"text": "Okay, that's it."
+},
+{
+"start": 6012.2,
+"end": 6016.2,
+"text": "Okay, I'll show you what's wrong with the sound."
+},
+{
+"start": 6016.2,
+"end": 6018.2,
+"text": "This is a new bar."
+},
+{
+"start": 6018.2,
+"end": 6022.2,
+"text": "Okay, you could tell me to do it as a quiz."
+},
+{
+"start": 6022.2,
+"end": 6026.5,
+"text": "What sound effects would be in that cabinet?"
+},
+{
+"start": 6026.5,
+"end": 6028.5,
+"text": "Any sound effects?"
+},
+{
+"start": 6028.5,
+"end": 6030.5,
+"text": "Anything that would impress you?"
+},
+{
+"start": 6030.5,
+"end": 6033.5,
+"text": "Mouse deviation and Open Eye."
+},
+{
+"start": 6033.5,
+"end": 6035.5,
+"text": "Absent."
+},
+{
+"start": 6035.5,
+"end": 6037.5,
+"text": "Are you absent?"
+},
+{
+"start": 6037.5,
+"end": 6039.5,
+"text": "Yeah."
+},
+{
+"start": 6039.5,
+"end": 6045.5,
+"text": "Left, left knee, left muscle."
+},
+{
+"start": 6045.5,
+"end": 6052.8,
+"text": "Absent what?"
+},
+{
+"start": 6052.9,
+"end": 6056.9,
+"text": "I am sure there are people who say that there is a problem here."
+},
+{
+"start": 6056.9,
+"end": 6058.9,
+"text": "They say it's like a mouse."
+},
+{
+"start": 6058.9,
+"end": 6060.9,
+"text": "They say it has mouse deviations."
+},
+{
+"start": 6060.9,
+"end": 6063.9,
+"text": "They say it has an asymmetrical crying face."
+},
+{
+"start": 6063.9,
+"end": 6065.9,
+"text": "They say it has a nerve palsy."
+},
+{
+"start": 6065.9,
+"end": 6066.9,
+"text": "They say it has a fat eye."
+},
+{
+"start": 6066.9,
+"end": 6068.9,
+"text": "They say it has a congenital eye."
+},
+{
+"start": 6068.9,
+"end": 6069.9,
+"text": "Okay."
+},
+{
+"start": 6069.9,
+"end": 6071.9,
+"text": "But it is very important."
+},
+{
+"start": 6071.9,
+"end": 6072.9,
+"text": "These people have no nipples."
+},
+{
+"start": 6072.9,
+"end": 6073.9,
+"text": "So?"
+},
+{
+"start": 6073.9,
+"end": 6074.9,
+"text": "There are no nipples?"
+},
+{
+"start": 6074.9,
+"end": 6075.9,
+"text": "No."
+},
+{
+"start": 6075.9,
+"end": 6076.9,
+"text": "Okay."
+},
+{
+"start": 6076.9,
+"end": 6081.5,
+"text": "They have some more breast agenesis."
+},
+{
+"start": 6081.5,
+"end": 6082.5,
+"text": "Metasis."
+},
+{
+"start": 6082.5,
+"end": 6083.5,
+"text": "Okay."
+},
+{
+"start": 6083.5,
+"end": 6089.6,
+"text": "okay do you think this is something you know would be high risk low risk"
+},
+{
+"start": 6099.0,
+"end": 6103.4,
+"text": "i mean this baby and the absence of left needles"
+},
+{
+"start": 6106.0,
+"end": 6106.4,
+"text": "okay"
+},
+{
+"start": 6124.6,
+"end": 6128.0,
+"text": "why is for the booking if you are not going to focus on it okay"
+},
+{
+"start": 6131.2,
+"end": 6131.6,
+"text": "why is"
+},
+{
+"start": 6139.1,
+"end": 6139.4,
+"text": "okay"
+},
+{
+"start": 6139.4,
+"end": 6146.4,
+"text": "The Bollos syndrome is one of the most common syndromes."
+},
+{
+"start": 6146.4,
+"end": 6150.4,
+"text": "But it can be changed to X-Ray or ultrasound."
+},
+{
+"start": 6150.4,
+"end": 6152.4,
+"text": "This is how the disease might be."
+},
+{
+"start": 6152.4,
+"end": 6155.4,
+"text": "There are three tumors."
+},
+{
+"start": 6155.4,
+"end": 6158.4,
+"text": "Pilaric stenosis and native liver's reform."
+},
+{
+"start": 6158.4,
+"end": 6161.4,
+"text": "There might be an ulcerative renal adenosis."
+},
+{
+"start": 6161.4,
+"end": 6164.4,
+"text": "Lactate effects and native liver's."
+},
+{
+"start": 6164.4,
+"end": 6166.4,
+"text": "Rompocytopenia."
+},
+{
+"start": 6166.4,
+"end": 6172.9,
+"text": "first later on your team and informer right you need all this makeup with the"
+},
+{
+"start": 6172.9,
+"end": 6178.6,
+"text": "mentally high as I do the same my nutrition while this you missed this is"
+},
+{
+"start": 6178.6,
+"end": 6182.9,
+"text": "the index of missions in the nesters and can I become the order that the denial"
+},
+{
+"start": 6182.9,
+"end": 6189.0,
+"text": "police to take it more I live my face is the one who I know looks just that's a"
+},
+{
+"start": 6189.0,
+"end": 6193.0,
+"text": "one of the features of this Poland's syntax."
+},
+{
+"start": 6193.0,
+"end": 6199.8,
+"text": "Okay. What is this?"
+},
+{
+"start": 6199.8,
+"end": 6203.8,
+"text": "You see a lot."
+},
+{
+"start": 6203.8,
+"end": 6209.2,
+"text": "You can see it."
+},
+{
+"start": 6209.2,
+"end": 6213.2,
+"text": "Anyone?"
+},
+{
+"start": 6213.2,
+"end": 6217.2,
+"text": "Yes."
+},
+{
+"start": 6217.2,
+"end": 6221.2,
+"text": "This is a prominent, defoid process."
+},
+{
+"start": 6221.2,
+"end": 6225.2,
+"text": "And this is the same B-Fetix, the Floyd process."
+},
+{
+"start": 6225.2,
+"end": 6227.2,
+"text": "Normal, there is no problem."
+},
+{
+"start": 6227.2,
+"end": 6228.2,
+"text": "Okay?"
+},
+{
+"start": 6228.2,
+"end": 6230.2,
+"text": "Okay, re-extrude the brain."
+},
+{
+"start": 6230.2,
+"end": 6231.2,
+"text": "There is no surgery."
+},
+{
+"start": 6231.2,
+"end": 6232.2,
+"text": "Right?"
+},
+{
+"start": 6232.2,
+"end": 6233.2,
+"text": "It's normal."
+},
+{
+"start": 6233.2,
+"end": 6236.2,
+"text": "So, of course, I have a little pain and there are no muscles still."
+},
+{
+"start": 6236.2,
+"end": 6237.2,
+"text": "Very weak muscles."
+},
+{
+"start": 6237.2,
+"end": 6239.2,
+"text": "These things are broken."
+},
+{
+"start": 6239.2,
+"end": 6241.2,
+"text": "So, there is no problem."
+},
+{
+"start": 6241.2,
+"end": 6242.2,
+"text": "Okay, let's come here."
+},
+{
+"start": 6242.2,
+"end": 6243.2,
+"text": "What is this?"
+},
+{
+"start": 6243.2,
+"end": 6247.0,
+"text": "Any suggestions?"
+},
+{
+"start": 6247.0,
+"end": 6248.0,
+"text": "Absent sternum."
+},
+{
+"start": 6248.0,
+"end": 6249.0,
+"text": "Yes?"
+},
+{
+"start": 6249.0,
+"end": 6251.0,
+"text": "Absent sternum."
+},
+{
+"start": 6251.0,
+"end": 6253.0,
+"text": "Absent sternum."
+},
+{
+"start": 6253.0,
+"end": 6257.8,
+"text": "The same is true for the same-called"
+},
+{
+"start": 6257.8,
+"end": 6262.0,
+"text": "I will show you the results"
+},
+{
+"start": 6262.0,
+"end": 6265.2,
+"text": "Of course, this is a risk of the new model"
+},
+{
+"start": 6265.2,
+"end": 6267.4,
+"text": "Of course, we have a respiratory dynamics"
+},
+{
+"start": 6267.4,
+"end": 6269.3,
+"text": "We have respiratory stress"
+},
+{
+"start": 6269.3,
+"end": 6272.0,
+"text": "And it will be a long-term test infection"
+},
+{
+"start": 6272.0,
+"end": 6275.4,
+"text": "Okay, of course, the problem is of course"
+},
+{
+"start": 6275.4,
+"end": 6276.7,
+"text": "Increased risk of injury"
+},
+{
+"start": 6276.7,
+"end": 6278.0,
+"text": "If we do not have a heart"
+},
+{
+"start": 6278.0,
+"end": 6278.9,
+"text": "We have a heart protected heart"
+},
+{
+"start": 6278.9,
+"end": 6281.8,
+"text": "So, the heart gives us a little bit of any pressure"
+},
+{
+"start": 6281.8,
+"end": 6295.3,
+"text": "So this is a sign that the use of the new product was not a positive sign."
+},
+{
+"start": 6295.3,
+"end": 6301.0,
+"text": "So the market is not a positive sign, what does it mean?"
+},
+{
+"start": 6301.0,
+"end": 6310.2,
+"text": "It means that the price of the product is not favorable and the price of the growth is"
+},
+{
+"start": 6310.2,
+"end": 6314.2,
+"text": "This is a 7-shape shape, and this is a globe."
+},
+{
+"start": 6314.2,
+"end": 6317.2,
+"text": "On the contrary, it is 8-shape."
+},
+{
+"start": 6317.2,
+"end": 6319.2,
+"text": "Is it clear now?"
+},
+{
+"start": 6319.2,
+"end": 6323.2,
+"text": "Two different pathways, two different management,"
+},
+{
+"start": 6323.2,
+"end": 6324.2,
+"text": "two different signals."
+},
+{
+"start": 6324.2,
+"end": 6326.2,
+"text": "Specifics and notics."
+},
+{
+"start": 6326.2,
+"end": 6328.2,
+"text": "It is possible that if you have a big space,"
+},
+{
+"start": 6328.2,
+"end": 6330.2,
+"text": "or if you have a large space,"
+},
+{
+"start": 6330.2,
+"end": 6332.2,
+"text": "and you have a large space,"
+},
+{
+"start": 6332.2,
+"end": 6334.2,
+"text": "it is very serious problem."
+},
+{
+"start": 6334.2,
+"end": 6337.2,
+"text": "Of course, it is very simple."
+},
+{
+"start": 6337.2,
+"end": 6346.6,
+"text": "Anyhow, here we are talking about a series of corrections, but there is no problem."
+},
+{
+"start": 6346.6,
+"end": 6351.6,
+"text": "The last thing about cardiovascular examinations is very important in cardiovascular examinations."
+},
+{
+"start": 6351.6,
+"end": 6357.6,
+"text": "Of course, we know the heart cell, the myeloma, but the femoral pulse and the forebrain is very important."
+},
+{
+"start": 6357.6,
+"end": 6361.6,
+"text": "All of this is done by the forecapitulation of the woman and the baby."
+},
+{
+"start": 6361.6,
+"end": 6373.6,
+"text": "what we have seen is that almost 3 times before and after the surgery, the baby was treated with a surgical treatment"
+},
+{
+"start": 6373.6,
+"end": 6378.6,
+"text": "with a pulse extricator, a reducer, and a vasodilator"
+},
+{
+"start": 6378.6,
+"end": 6390.6,
+"text": "so the baby collapsed and after 3 days, we came to the ER and we found out that the baby had a coarctication and intractable aorta"
+},
+{
+"start": 6390.6,
+"end": 6394.6,
+"text": "Cannot be diagnosed antenatal and easy to be missed by a state-of-the-art anesthesiologist."
+},
+{
+"start": 6394.6,
+"end": 6399.6,
+"text": "30% of the cases of critical congenital heart disease are being missed."
+},
+{
+"start": 6399.6,
+"end": 6404.6,
+"text": "And the form of the survey is either before application or interrupted after application."
+},
+{
+"start": 6404.6,
+"end": 6407.6,
+"text": "And that depends on the extent of the symptoms."
+},
+{
+"start": 6407.6,
+"end": 6412.6,
+"text": "Of course, the main objective now is the treatment of critical congenital heart disease."
+},
+{
+"start": 6412.6,
+"end": 6418.5,
+"text": "and who ended in there and that to rule out this is very serious for application"
+},
+{
+"start": 6418.5,
+"end": 6423.4,
+"text": "and critical aortic stenosis and in the robotic are a high-class in the touch"
+},
+{
+"start": 6423.4,
+"end": 6427.9,
+"text": "and I have lost in the touch in the local antenatal scan can be diagnosed by"
+},
+{
+"start": 6427.9,
+"end": 6433.3,
+"text": "the way this album or circulation but the business were kind of TDA or"
+},
+{
+"start": 6433.3,
+"end": 6437.1,
+"text": "bimini at least a little bit of the military module for a 10-bit freezer"
+},
+{
+"start": 6437.1,
+"end": 6441.7,
+"text": "when obstructive type anomalies of the movie no training daily most probably"
+},
+{
+"start": 6441.7,
+"end": 6447.4,
+"text": "postnatal, it enters the sinus, the respiratory, the stress, and so on."
+},
+{
+"start": 6447.4,
+"end": 6451.4,
+"text": "But the problem is in the systemic circulation of the brain."
+},
+{
+"start": 6451.4,
+"end": 6454.5,
+"text": "This is what I am talking about when I talk about, for example,"
+},
+{
+"start": 6454.5,
+"end": 6460.5,
+"text": "what is called the heart-sleeve screen."
+},
+{
+"start": 6460.5,
+"end": 6465.9,
+"text": "This is now applied to all the systems in the world."
+},
+{
+"start": 6465.9,
+"end": 6470.3,
+"text": "It is used in many situations, from the respiratory to the body."
+},
+{
+"start": 6470.3,
+"end": 6477.3,
+"text": "you will put the product of the oxygen saturation above the oxygen saturated"
+},
+{
+"start": 6477.3,
+"end": 6481.3,
+"text": "the product is on the right hand"
+},
+{
+"start": 6481.3,
+"end": 6486.3,
+"text": "and here it shows you how to do the screen"
+},
+{
+"start": 6486.3,
+"end": 6491.3,
+"text": "and after that you can read after one hour"
+},
+{
+"start": 6491.3,
+"end": 6497.3,
+"text": "I don't want to go into details but it is very simple"
+},
+{
+"start": 6497.3,
+"end": 6506.3,
+"text": "So, first of all, you have to do at least 24 hours, at the end of 24 hours."
+},
+{
+"start": 6506.3,
+"end": 6510.3,
+"text": "Or you can say 20 to 24 hours."
+},
+{
+"start": 6510.3,
+"end": 6511.3,
+"text": "Okay?"
+},
+{
+"start": 6513.3,
+"end": 6521.3,
+"text": "If it is here at the beginning, if it is 1, 3, or 4, then the right hand or the left hand,"
+},
+{
+"start": 6521.3,
+"end": 6524.3,
+"text": "the left or right hand, the right hand, the left or right hand, the left or right hand,"
+},
+{
+"start": 6524.3,
+"end": 6534.3,
+"text": "less than 90 that i'm a new double double screen type if i come between 90 and less than 95 and"
+},
+{
+"start": 6534.3,
+"end": 6541.2,
+"text": "right hand and foot oh more than three percent difference between the right hand and foot"
+},
+{
+"start": 6541.2,
+"end": 6551.4,
+"text": "you have to repeat the screen after one hour okay then again came the same result you have to repeat"
+},
+{
+"start": 6551.4,
+"end": 6556.5,
+"text": "the screen after one hour okay the same result okay"
+},
+{
+"start": 6569.3,
+"end": 6572.7,
+"text": "right you have to do it before you start"
+},
+{
+"start": 6572.7,
+"end": 6577.5,
+"text": "we will not be in high risk if we do not have this disease"
+},
+{
+"start": 6577.5,
+"end": 6582.3,
+"text": "this is the result of the test"
+},
+{
+"start": 6582.3,
+"end": 6587.5,
+"text": "if it is more than 95% then it is over"
+},
+{
+"start": 6587.5,
+"end": 6591.9,
+"text": "in the right hand or foot, it is less than 3% different"
+},
+{
+"start": 6591.9,
+"end": 6593.9,
+"text": "if in the right hand it is 95%"
+},
+{
+"start": 6593.9,
+"end": 6598.9,
+"text": "and in the left hand it is 92%"
+},
+{
+"start": 6598.9,
+"end": 6600.9,
+"text": "then it is acceptable"
+},
+{
+"start": 6600.9,
+"end": 6602.9,
+"text": "So, what does this mean?"
+},
+{
+"start": 6602.9,
+"end": 6604.9,
+"text": "It means that you have passed the test."
+},
+{
+"start": 6604.9,
+"end": 6606.9,
+"text": "Okay?"
+},
+{
+"start": 6606.9,
+"end": 6608.9,
+"text": "So, of course, the other possibilities"
+},
+{
+"start": 6608.9,
+"end": 6610.9,
+"text": "are the same."
+},
+{
+"start": 6610.9,
+"end": 6612.9,
+"text": "So, this is the short answer."
+},
+{
+"start": 6612.9,
+"end": 6614.9,
+"text": "The problem is always the course of the test."
+},
+{
+"start": 6614.9,
+"end": 6616.9,
+"text": "Okay?"
+},
+{
+"start": 6616.9,
+"end": 6618.9,
+"text": "So, any test that is less than 90,"
+},
+{
+"start": 6618.9,
+"end": 6620.9,
+"text": "the first test that is less than 90,"
+},
+{
+"start": 6620.9,
+"end": 6622.9,
+"text": "you have to pass it."
+},
+{
+"start": 6622.9,
+"end": 6624.9,
+"text": "Otherwise, you will be discriminated against."
+},
+{
+"start": 6624.9,
+"end": 6626.9,
+"text": "If, by God's will,"
+},
+{
+"start": 6626.9,
+"end": 6628.9,
+"text": "there is a separation between 90 and 95,"
+},
+{
+"start": 6628.9,
+"end": 6638.6,
+"text": "So, I can read up to the right hand or the foot, or if there is a difference more than 30, okay?"
+},
+{
+"start": 6639.5,
+"end": 6646.8,
+"text": "So, if you are in this situation, twice, more than three, different, more than three, you have to do it twice, and the third time, that's it."
+},
+{
+"start": 6647.1,
+"end": 6647.7,
+"text": "So, what do you do?"
+},
+{
+"start": 6648.7,
+"end": 6652.8,
+"text": "If the saturation is more than 95, so I'm on the right hand."
+},
+{
+"start": 6652.8,
+"end": 6660.8,
+"text": "if it was 95, it would be less than 3, so it wouldn't be less than 92"
+},
+{
+"start": 6660.8,
+"end": 6664.8,
+"text": "so this is also a basis"
+},
+{
+"start": 6664.8,
+"end": 6666.8,
+"text": "so this is very important guys"
+},
+{
+"start": 6666.8,
+"end": 6671.8,
+"text": "this code is the one that I showed you in the beginning"
+},
+{
+"start": 6671.8,
+"end": 6673.8,
+"text": "because it is very important"
+},
+{
+"start": 6673.8,
+"end": 6676.8,
+"text": "so yes, sepsis can be treated with tomato heart disease"
+},
+{
+"start": 6676.8,
+"end": 6679.8,
+"text": "at least if not treated, it is not treated"
+},
+{
+"start": 6679.8,
+"end": 6720.5,
+"text": "Thank you very much."
+},
+{
+"start": 6720.5,
+"end": 6731.0,
+"text": "I think that the registrars, in particular, are very interested in this series."
+},
+{
+"start": 6732.1,
+"end": 6736.8,
+"text": "Even the invitation itself, or the recommendation from me to the young people,"
+},
+{
+"start": 6736.8,
+"end": 6742.9,
+"text": "is that people who are involved in the in-bending specialist will prepare for this test."
+},
+{
+"start": 6743.6,
+"end": 6750.2,
+"text": "I invite them to attend the rest of the sessions, because this approach is important for them in the test."
+},
+{
+"start": 6750.5,
+"end": 6754.2,
+"text": "The important thing for them is that they have glasses and so on."
+},
+{
+"start": 6754.3,
+"end": 6754.7,
+"text": "Five of them."
+},
+{
+"start": 6755.9,
+"end": 6757.5,
+"text": "We'll see. I'll go down to the professor."
+},
+{
+"start": 6758.8,
+"end": 6762.3,
+"text": "Professor Sati, go ahead."
+},
+{
+"start": 6767.3,
+"end": 6768.8,
+"text": "Okay, peace be upon you."
+},
+{
+"start": 6769.6,
+"end": 6770.7,
+"text": "Peace be upon you, too."
+},
+{
+"start": 6770.7,
+"end": 6780.8,
+"text": "In the beginning, I would like to thank Dr. Muattaz Ahrabi for the lecture."
+},
+{
+"start": 6780.8,
+"end": 6789.5,
+"text": "we know it's valuable, but we say it's very systematic and very simple."
+},
+{
+"start": 6790.4,
+"end": 6800.1,
+"text": "Even the young doctor really can capture what is made in this presentation."
+},
+{
+"start": 6800.7,
+"end": 6803.0,
+"text": "And he can remember it very well."
+},
+{
+"start": 6803.9,
+"end": 6808.8,
+"text": "And I think one of the very important things is that every doctor,"
+},
+{
+"start": 6808.8,
+"end": 6811.7,
+"text": "not the undergraduate"
+},
+{
+"start": 6811.7,
+"end": 6817.1,
+"text": "to know how to examine the newborn"
+},
+{
+"start": 6817.1,
+"end": 6820.2,
+"text": "and the problems that can be faced"
+},
+{
+"start": 6820.2,
+"end": 6825.2,
+"text": "when he examines a newborn baby"
+},
+{
+"start": 6825.2,
+"end": 6827.9,
+"text": "that's why I think"
+},
+{
+"start": 6827.9,
+"end": 6831.7,
+"text": "one of the things that we can"
+},
+{
+"start": 6831.7,
+"end": 6836.3,
+"text": "make a recommendation from this lecture"
+},
+{
+"start": 6836.3,
+"end": 6850.3,
+"text": "is that the OSCE station or neonatal examination station in the OSCE exam is one of the musts."
+},
+{
+"start": 6850.3,
+"end": 6858.3,
+"text": "In any postgraduate exam, there must be a station about neonatal examination."
+},
+{
+"start": 6858.3,
+"end": 6864.3,
+"text": "And this is very important. I think every postgraduate doctor is like this"
+},
+{
+"start": 6864.3,
+"end": 6871.3,
+"text": "So that way he can memorize all these things and he can practice them later on."
+},
+{
+"start": 6871.3,
+"end": 6881.3,
+"text": "As for the eye examination, I think it is very important that the eye examination is for the newborn."
+},
+{
+"start": 6881.3,
+"end": 6886.3,
+"text": "And as I said before, it gives you information about a lot of things."
+},
+{
+"start": 6886.3,
+"end": 6893.3,
+"text": "It has nothing to do with systemic diseases or other malformations, if they were syndromes or things like that."
+},
+{
+"start": 6893.3,
+"end": 6904.5,
+"text": "So, I think this is very important, and I can focus on the story of the white reflex and the red reflex."
+},
+{
+"start": 6904.7,
+"end": 6907.3,
+"text": "Of course, this is by ophthalmoscope, or by torch."
+},
+{
+"start": 6908.6,
+"end": 6918.9,
+"text": "When we do the person, either the red reflex comes, which is a normal thing, a response, and the white reflex can come."
+},
+{
+"start": 6918.9,
+"end": 6931.0,
+"text": "When I say white reflex, of course, here I know that there must be an abnormal thing in the eye and so on, especially in the case of cataract."
+},
+{
+"start": 6931.2,
+"end": 6946.2,
+"text": "And cataract, because neonatal cataract has a lot to do with some congenital infections and congenital malformations and so on, and it may need to intervene very quickly and cause other problems in the newborn."
+},
+{
+"start": 6946.2,
+"end": 6954.2,
+"text": "So, funder examination I think is important, any doctor, if he is a pediatrician or non-pediatrician,"
+},
+{
+"start": 6954.2,
+"end": 6959.2,
+"text": "I think that he should do the funder examination and know it well, this is very important."
+},
+{
+"start": 6959.2,
+"end": 6966.2,
+"text": "We know in the past that some young doctors, the ophthalmoscope, they couldn't see it at all,"
+},
+{
+"start": 6966.2,
+"end": 6973.2,
+"text": "until they graduated, and that until they hold the ophthalmoscope, how to examine the eye by ophthalmoscope,"
+},
+{
+"start": 6973.2,
+"end": 6991.9,
+"text": "And this is also very important, not only because of the white and red reflexes, but also to see the fundus of the eye, and especially to detect papilledema and optic atrophy, because they are two changes."
+},
+{
+"start": 6991.9,
+"end": 6998.3,
+"text": "I think they have something to do with the neonatal problem, so you have to know this story well."
+},
+{
+"start": 6998.3,
+"end": 7001.2,
+"text": "My last question is"
+},
+{
+"start": 7001.2,
+"end": 7003.1,
+"text": "regarding the"
+},
+{
+"start": 7003.1,
+"end": 7004.6,
+"text": "discordant twin"
+},
+{
+"start": 7004.6,
+"end": 7007.0,
+"text": "and that there must be a difference"
+},
+{
+"start": 7007.0,
+"end": 7007.6,
+"text": "in weight"
+},
+{
+"start": 7007.6,
+"end": 7010.7,
+"text": "according to the measure you mentioned"
+},
+{
+"start": 7010.7,
+"end": 7012.0,
+"text": "Mr. Mu'taz"
+},
+{
+"start": 7012.0,
+"end": 7014.2,
+"text": "does this story"
+},
+{
+"start": 7014.2,
+"end": 7016.8,
+"text": "have"
+},
+{
+"start": 7016.8,
+"end": 7018.1,
+"text": "anything to do with"
+},
+{
+"start": 7018.1,
+"end": 7019.2,
+"text": "these babies"
+},
+{
+"start": 7019.2,
+"end": 7022.7,
+"text": "are they in two different"
+},
+{
+"start": 7022.7,
+"end": 7024.2,
+"text": "sacks in pregnancy"
+},
+{
+"start": 7024.2,
+"end": 7026.9,
+"text": "or in one sack"
+},
+{
+"start": 7026.9,
+"end": 7030.9,
+"text": "Do we consider this story important or not?"
+},
+{
+"start": 7030.9,
+"end": 7032.9,
+"text": "Thank you very much."
+},
+{
+"start": 7032.9,
+"end": 7035.9,
+"text": "Thank you, Prof, for the comments."
+},
+{
+"start": 7035.9,
+"end": 7038.9,
+"text": "I would also like to agree with you."
+},
+{
+"start": 7038.9,
+"end": 7044.9,
+"text": "First of all, there must be one-stations in mythology."
+},
+{
+"start": 7044.9,
+"end": 7050.9,
+"text": "Here, of course, even in the last pediatric exam"
+},
+{
+"start": 7050.9,
+"end": 7056.9,
+"text": "of Saudi Arabia for pediatricians,"
+},
+{
+"start": 7056.9,
+"end": 7061.7,
+"text": "After written papers, 20% and 20% are in ecology."
+},
+{
+"start": 7062.2,
+"end": 7066.2,
+"text": "so it gives him a lot of power"
+},
+{
+"start": 7066.2,
+"end": 7071.2,
+"text": "The second thing is that, as I said, it's a very difficult thing"
+},
+{
+"start": 7071.2,
+"end": 7075.2,
+"text": "I know that there is nothing that can be done"
+},
+{
+"start": 7075.2,
+"end": 7078.2,
+"text": "just to take an example, but it's very important"
+},
+{
+"start": 7078.2,
+"end": 7082.2,
+"text": "even when I talked about the red reflexes"
+},
+{
+"start": 7082.2,
+"end": 7086.2,
+"text": "and after the red reflexes and the white reflexes"
+},
+{
+"start": 7086.2,
+"end": 7089.2,
+"text": "which are for Koreans, I mean, if you look at the two of them"
+},
+{
+"start": 7089.2,
+"end": 7093.0,
+"text": "you who you have made the line in the middle of the lot multinational we put"
+},
+{
+"start": 7093.0,
+"end": 7096.7,
+"text": "a little and it's really good bad yeah not well formed yeah you can order for"
+},
+{
+"start": 7096.7,
+"end": 7100.3,
+"text": "the last yeah we're for lucky but I become bad and to wipe the place of"
+},
+{
+"start": 7100.3,
+"end": 7104.8,
+"text": "Korea did my other the function that knows come on is very important you know"
+},
+{
+"start": 7104.8,
+"end": 7110.7,
+"text": "you might I'm a challenge for example new one if I am I mean we can use"
+},
+{
+"start": 7110.7,
+"end": 7112.7,
+"text": "I don't know how to explain it properly"
+},
+{
+"start": 7112.7,
+"end": 7114.7,
+"text": "I don't know"
+},
+{
+"start": 7114.7,
+"end": 7116.7,
+"text": "Ok"
+},
+{
+"start": 7116.7,
+"end": 7118.7,
+"text": "The last thing is"
+},
+{
+"start": 7118.7,
+"end": 7120.7,
+"text": "People ask about sports"
+},
+{
+"start": 7120.7,
+"end": 7122.7,
+"text": "Of course, they are the high risk twins"
+},
+{
+"start": 7122.7,
+"end": 7124.7,
+"text": "who have"
+},
+{
+"start": 7124.7,
+"end": 7126.7,
+"text": "monoclonal diamagnetic"
+},
+{
+"start": 7126.7,
+"end": 7128.7,
+"text": "which is one placenta"
+},
+{
+"start": 7128.7,
+"end": 7130.7,
+"text": "who are only participating in one placenta"
+},
+{
+"start": 7130.7,
+"end": 7132.7,
+"text": "right?"
+},
+{
+"start": 7132.7,
+"end": 7134.7,
+"text": "if you are participating in one placenta"
+},
+{
+"start": 7134.7,
+"end": 7136.7,
+"text": "they will be transferred"
+},
+{
+"start": 7136.7,
+"end": 7138.7,
+"text": "Ok, can I have"
+},
+{
+"start": 7138.7,
+"end": 7144.1,
+"text": "one is small and the other is big, it is possible for one to have a different placenta."
+},
+{
+"start": 7144.1,
+"end": 7151.5,
+"text": "It happens, but this is a risk only for the baby who is usually small,"
+},
+{
+"start": 7151.5,
+"end": 7156.4,
+"text": "who is usually a selective IVR baby, who only has a problem with his small placenta,"
+},
+{
+"start": 7156.4,
+"end": 7159.6,
+"text": "or has a scar, or something like that, it has nothing to do with the placenta,"
+},
+{
+"start": 7159.6,
+"end": 7164.4,
+"text": "but the most common of them is the high risk, which is what they call monodyne,"
+},
+{
+"start": 7164.4,
+"end": 7170.6,
+"text": "mono di mono monochorionic one placenta di-amniotic two amniotic side"
+},
+{
+"start": 7170.6,
+"end": 7175.3,
+"text": "so this is the risk they have and this is the one after that they have the technique between transfusions"
+},
+{
+"start": 7175.3,
+"end": 7178.6,
+"text": "and stakes about 5 to 5 stakes"
+},
+{
+"start": 7178.6,
+"end": 7183.0,
+"text": "ok for example the obstetricians of course they know details about this"
+},
+{
+"start": 7183.0,
+"end": 7189.8,
+"text": "so this is you as pediatricians ok it may be after the technique between transfusions so what happened the difference in weight"
+},
+{
+"start": 7189.8,
+"end": 7193.3,
+"text": "so of course this is one donor and the other is the obstetrician"
+},
+{
+"start": 7193.3,
+"end": 7204.3,
+"text": "The blood that is received is the highest of the morbidity, more than the donor."
+},
+{
+"start": 7204.3,
+"end": 7215.3,
+"text": "This is because it is a low hemoglobin, but this is because of the high volume of the blood."
+},
+{
+"start": 7215.3,
+"end": 7219.3,
+"text": "This is because of the high volume of the blood."
+},
+{
+"start": 7219.3,
+"end": 7248.4,
+"text": "The patient will be in the last stage of the surgery, but if the patient is in the nursery, it is very important if you notice the varicose veins with us, it may be a transition, but it did not affect much, but you have to take a CBC here and there, make sure that one of the cells is good, and the other one does not have any problems, most of the time the donor is in the nursery doing good things, the donor does not have a problem, the CBC is normal."
+},
+{
+"start": 7248.4,
+"end": 7255.4,
+"text": "they will not be able to reach the level they are supposed to be able to reach"
+},
+{
+"start": 7255.4,
+"end": 7258.4,
+"text": "but that will be after a while"
+},
+{
+"start": 7258.4,
+"end": 7262.4,
+"text": "because as you know, this is the bonus"
+},
+{
+"start": 7262.4,
+"end": 7267.4,
+"text": "if you are 16, 17 or 14 years old"
+},
+{
+"start": 7267.4,
+"end": 7272.4,
+"text": "if you get any of these bonuses, you can get a policy"
+},
+{
+"start": 7272.4,
+"end": 7280.6,
+"text": "So, the policy I see in it, of course, is that you have to have an employee, a policy I see in it, a management, a follow-up, a lawyer, and a policy I see in it, and a lawyer."
+},
+{
+"start": 7281.0,
+"end": 7287.1,
+"text": "In these cases, we have a requirement, you know, we have two CDC blood sugar tests, and a serum in the red, and that's it."
+},
+{
+"start": 7287.7,
+"end": 7290.8,
+"text": "So, if you have a serum in the red, then you have a policy I see in it."
+},
+{
+"start": 7291.8,
+"end": 7301.2,
+"text": "So, this is just, I mean, but if you find a big difference in weight, no, if you find a big difference in weight, that's it, I mean, I can't say it's a big difference, I don't have any problem with it."
+},
+{
+"start": 7301.2,
+"end": 7313.5,
+"text": "Thank you, Dr. Muhtaz."
+},
+{
+"start": 7313.5,
+"end": 7319.3,
+"text": "Thank you, Dr. Muhtaz."
+},
+{
+"start": 7331.2,
+"end": 7333.9,
+"text": "The hospital does not have a checklist for the newborn examination."
+},
+{
+"start": 7334.1,
+"end": 7334.8,
+"text": "God willing, you will do it yourself."
+},
+{
+"start": 7335.1,
+"end": 7340.0,
+"text": "You will have your own notebook and do everything with the approach that Dr. Muadaz has."
+},
+{
+"start": 7340.0,
+"end": 7344.2,
+"text": "You can see the head, you can see the eyes, the nose, the ears, and so on."
+},
+{
+"start": 7344.3,
+"end": 7349.8,
+"text": "To pick up anything that is serious or a surgical problem that is an urgent intervention."
+},
+{
+"start": 7350.6,
+"end": 7357.4,
+"text": "I was talking to Dr. Muadaz about a small story that happened to us during the rotation in Soba Hospital."
+},
+{
+"start": 7357.4,
+"end": 7359.9,
+"text": "for people to avoid"
+},
+{
+"start": 7359.9,
+"end": 7361.1,
+"text": "similar circumstances"
+},
+{
+"start": 7361.1,
+"end": 7362.2,
+"text": "when they fall into the same mistake"
+},
+{
+"start": 7362.2,
+"end": 7364.4,
+"text": "there was a baby in the postnatal ward"
+},
+{
+"start": 7364.4,
+"end": 7367.2,
+"text": "I did a check"
+},
+{
+"start": 7367.2,
+"end": 7368.1,
+"text": "and the register"
+},
+{
+"start": 7368.1,
+"end": 7369.9,
+"text": "and the postnatal check"
+},
+{
+"start": 7369.9,
+"end": 7370.9,
+"text": "I saw all of them"
+},
+{
+"start": 7370.9,
+"end": 7372.4,
+"text": "and I did a discharge"
+},
+{
+"start": 7372.4,
+"end": 7374.3,
+"text": "so after 10 days"
+},
+{
+"start": 7374.3,
+"end": 7375.5,
+"text": "we had a baby female"
+},
+{
+"start": 7375.5,
+"end": 7377.5,
+"text": "with abdominal distension"
+},
+{
+"start": 7377.5,
+"end": 7380.0,
+"text": "and signs of sepsis"
+},
+{
+"start": 7380.0,
+"end": 7381.5,
+"text": "and the mother said"
+},
+{
+"start": 7381.5,
+"end": 7382.9,
+"text": "I discovered"
+},
+{
+"start": 7382.9,
+"end": 7384.4,
+"text": "yesterday"
+},
+{
+"start": 7384.4,
+"end": 7385.5,
+"text": "that the baby"
+},
+{
+"start": 7385.5,
+"end": 7395.4,
+"text": "Unfortunately, she was a female, and she had a fistula, and after that, there was a postnatal"
+},
+{
+"start": 7395.4,
+"end": 7396.4,
+"text": "check."
+},
+{
+"start": 7396.4,
+"end": 7402.5,
+"text": "The checker asked the mother, did she pass urine on the stool, and the mother said, yes."
+},
+{
+"start": 7402.5,
+"end": 7408.0,
+"text": "At the first day, she passed urine on the stool, so unfortunately, he didn't release"
+},
+{
+"start": 7408.0,
+"end": 7409.0,
+"text": "the diaper."
+},
+{
+"start": 7409.0,
+"end": 7415.0,
+"text": "to do the check for the genitalia and to exclude the genital anomalies or the imperforated anus."
+},
+{
+"start": 7415.5,
+"end": 7420.4,
+"text": "Even the check itself for the developmental dysplasia of the hip was not done."
+},
+{
+"start": 7420.8,
+"end": 7424.6,
+"text": "Because he also needed to remove the diaper and he was discovering it."
+},
+{
+"start": 7426.2,
+"end": 7428.1,
+"text": "He was a very painful person."
+},
+{
+"start": 7428.4,
+"end": 7433.9,
+"text": "Even though we were used to the fact that the baby was taken away from us in a way."
+},
+{
+"start": 7433.9,
+"end": 7439.2,
+"text": "We were all embarrassed as MPs with our women and our girls there in the prison."
+},
+{
+"start": 7440.2,
+"end": 7441.8,
+"text": "It was a real shock for us."
+},
+{
+"start": 7442.1,
+"end": 7443.9,
+"text": "If God wills, we would have been thrown out alive."
+},
+{
+"start": 7444.6,
+"end": 7450.8,
+"text": "All the patch was exposed and all the patch was heard."
+},
+{
+"start": 7451.0,
+"end": 7455.6,
+"text": "It was hot because people were not supposed to be caught in such a thing."
+},
+{
+"start": 7456.7,
+"end": 7458.6,
+"text": "The MPs made a checklist to work with."
+},
+{
+"start": 7460.3,
+"end": 7461.5,
+"text": "Let's see what questions we have."
+},
+{
+"start": 7461.5,
+"end": 7470.5,
+"text": "I would like to comment on this story, of course, the unperforated anus was a mistake."
+},
+{
+"start": 7470.5,
+"end": 7472.5,
+"text": "I mean, it doesn't mean that the anus is okay."
+},
+{
+"start": 7472.5,
+"end": 7478.5,
+"text": "Because, especially in females, they can pass the stool through the rectum without a fistula."
+},
+{
+"start": 7478.5,
+"end": 7486.5,
+"text": "It is very normal to have a stool with a rectum, which is called the femoral fistula, and with an unperforated anus."
+},
+{
+"start": 7486.5,
+"end": 7489.5,
+"text": "Of course, the same thing applies to the exam."
+},
+{
+"start": 7489.5,
+"end": 7492.5,
+"text": "What does it mean?"
+},
+{
+"start": 7492.5,
+"end": 7495.5,
+"text": "It means that the exam is over."
+},
+{
+"start": 7495.5,
+"end": 7498.5,
+"text": "There is nothing that means that the exam is over."
+},
+{
+"start": 7498.5,
+"end": 7501.5,
+"text": "It is very important that the teacher or the student"
+},
+{
+"start": 7501.5,
+"end": 7504.5,
+"text": "has to see the A-Sign."
+},
+{
+"start": 7504.5,
+"end": 7507.5,
+"text": "I tell them that there is something called"
+},
+{
+"start": 7507.5,
+"end": 7510.5,
+"text": "opening exam."
+},
+{
+"start": 7510.5,
+"end": 7513.5,
+"text": "It is very important."
+},
+{
+"start": 7513.5,
+"end": 7543.1,
+"text": "This is very important, did you see the opening which is the eyes, the mouth, okay, then the upper opening which is the head, the sphincter, okay, and then for the female genitalia as well, don't be in any sphincter, the mouth is out or anything, okay, and the anus is very important to be sure, and then turn the door on the back to make sure that there is no opening in the back, okay, which is the sacral sinus or something like that."
+},
+{
+"start": 7543.5,
+"end": 7548.3,
+"text": "So, I will give you a quick opening exam, this is very important."
+},
+{
+"start": 7548.3,
+"end": 7556.0,
+"text": "Unfortunately, we had one of the registrars who did the examinations."
+},
+{
+"start": 7556.0,
+"end": 7564.9,
+"text": "Of course, he did not clean the stool, and it was a female who had a rectal vaginal fistula passing the stool."
+},
+{
+"start": 7564.9,
+"end": 7574.9,
+"text": "And of course, the skin came out, and then I tell you this, even the anus, there was a time when there was an anus in your face, do you know what it was after?"
+},
+{
+"start": 7574.9,
+"end": 7584.9,
+"text": "I mean, you find that there is a skin, I mean, like the skin and the dimpling, as if there is a hole, but no, there is no hole, if there is a hole, you will find that there is no hole."
+},
+{
+"start": 7584.9,
+"end": 7591.9,
+"text": "So anyhow, the baby was distracted for a couple of days, and after a few days, he started to feel better."
+},
+{
+"start": 7591.9,
+"end": 7593.9,
+"text": "He was 12 or 13 years old."
+},
+{
+"start": 7593.9,
+"end": 7595.9,
+"text": "So of course, what happened to him?"
+},
+{
+"start": 7595.9,
+"end": 7597.9,
+"text": "Abdominal distension."
+},
+{
+"start": 7597.9,
+"end": 7599.9,
+"text": "He came back after 3 days of the accident."
+},
+{
+"start": 7599.9,
+"end": 7602.9,
+"text": "And of course, the baby was fine."
+},
+{
+"start": 7602.9,
+"end": 7605.9,
+"text": "The baby was doing very well."
+},
+{
+"start": 7605.9,
+"end": 7607.9,
+"text": "He wasn't in any risk."
+},
+{
+"start": 7607.9,
+"end": 7609.9,
+"text": "In the end, the important thing was that his father had taken care of him."
+},
+{
+"start": 7609.9,
+"end": 7611.9,
+"text": "He said, I'm done, and that's it."
+},
+{
+"start": 7611.9,
+"end": 7613.9,
+"text": "There was no problem."
+},
+{
+"start": 7613.9,
+"end": 7620.9,
+"text": "He raised the case, of course, here he does not understand, he does not believe, he raised the case and said, God, it is my own fault."
+},
+{
+"start": 7620.9,
+"end": 7626.9,
+"text": "Of course, the house did not happen to him, the house is alive and there is no problem here, he said it is my own fault."
+},
+{
+"start": 7626.9,
+"end": 7634.9,
+"text": "The doctor did not explain to me, and the case continued for two years, and in the end, of course, the payment was high, of course, it was 500,000."
+},
+{
+"start": 7634.9,
+"end": 7638.9,
+"text": "The cost was about 200,000 to 250,000 LBP."
+},
+{
+"start": 7638.9,
+"end": 7642.9,
+"text": "Unfortunately, the cost of registration was very low."
+},
+{
+"start": 7642.9,
+"end": 7646.9,
+"text": "The cost of registration was about 250,000 LBP."
+},
+{
+"start": 7646.9,
+"end": 7650.9,
+"text": "If you don't have the money, you don't have to worry about the cost."
+},
+{
+"start": 7650.9,
+"end": 7654.9,
+"text": "If you don't have the money, you don't have to worry about the cost."
+},
+{
+"start": 7654.9,
+"end": 7658.9,
+"text": "The cost of registration was about 250,000 LBP."
+},
+{
+"start": 7658.9,
+"end": 7665.9,
+"text": "The story is not only about harajah, but you pay for it here in Sudan."
+},
+{
+"start": 7665.9,
+"end": 7667.9,
+"text": "Okay, thank you."
+},
+{
+"start": 7667.9,
+"end": 7683.2,
+"text": "Any questions?"
+},
+{
+"start": 7683.2,
+"end": 7684.2,
+"text": "Okay."
+},
+{
+"start": 7684.2,
+"end": 7685.2,
+"text": "Hello."
+},
+{
+"start": 7685.2,
+"end": 7687.2,
+"text": "If there are no questions, go ahead."
+},
+{
+"start": 7687.2,
+"end": 7691.2,
+"text": "I just want to ask about the spinal examination."
+},
+{
+"start": 7691.2,
+"end": 7698.2,
+"text": "If there is any type of hair or dimple, should ultrasound be done for it?"
+},
+{
+"start": 7698.2,
+"end": 7710.2,
+"text": "I would like to tell you that in the next lecture, we will talk about the Taf-Taf-Hair language, which is a very common language."
+},
+{
+"start": 7710.2,
+"end": 7714.2,
+"text": "Even in our country, people are very afraid of it."
+},
+{
+"start": 7714.2,
+"end": 7716.2,
+"text": "There are judges and so on."
+},
+{
+"start": 7716.2,
+"end": 7720.2,
+"text": "So, the Taf-Taf-Hair language is a common language."
+},
+{
+"start": 7720.2,
+"end": 7722.2,
+"text": "This is a very important thing."
+},
+{
+"start": 7722.2,
+"end": 7724.2,
+"text": "But is the Taf-Taf-Hair language common?"
+},
+{
+"start": 7724.2,
+"end": 7753.2,
+"text": "There is a problem with the Spina Bifida occulta, for example, any lesions, for example, you feel that, by God, for example, that either it is not in the middle eye, it is in the middle eye, or it has a certain criterion that the shape of the bone is different, or it is in the skin, or it is, for example, more than 2 cm distance."
+},
+{
+"start": 7754.2,
+"end": 7759.2,
+"text": "from the anus"
+},
+{
+"start": 7759.2,
+"end": 7763.2,
+"text": "so you have to think about this sacral tissues"
+},
+{
+"start": 7763.2,
+"end": 7767.2,
+"text": "you have to do a spinal examination"
+},
+{
+"start": 7767.2,
+"end": 7772.2,
+"text": "we have spinal cord anomalies"
+},
+{
+"start": 7772.2,
+"end": 7777.2,
+"text": "and the baby may have weakness later on"
+},
+{
+"start": 7777.2,
+"end": 7780.2,
+"text": "and delay in walking"
+},
+{
+"start": 7780.2,
+"end": 7789.3,
+"text": "I would like to show you a different method of the DIN-BIN cycle"
+},
+{
+"start": 7789.3,
+"end": 7797.1,
+"text": "And before the lecture, I would like to tell you about a very beautiful article in the magazine"
+},
+{
+"start": 7797.1,
+"end": 7801.6,
+"text": "About how to determine if this is a normal thing or a non-normal thing"
+},
+{
+"start": 7801.6,
+"end": 7802.6,
+"text": "Okay?"
+},
+{
+"start": 7802.6,
+"end": 7805.6,
+"text": "So, this is what we need to do."
+},
+{
+"start": 7805.6,
+"end": 7808.6,
+"text": "But yes, there are some things that we have to do."
+},
+{
+"start": 7808.6,
+"end": 7810.6,
+"text": "Sometimes, unfortunately, it is overestimated."
+},
+{
+"start": 7810.6,
+"end": 7812.6,
+"text": "You know, there are people who are worried."
+},
+{
+"start": 7812.6,
+"end": 7813.6,
+"text": "So, there is nothing."
+},
+{
+"start": 7813.6,
+"end": 7815.6,
+"text": "I mean, in many cases, they tell me that they don't need it."
+},
+{
+"start": 7815.6,
+"end": 7816.6,
+"text": "No, there is nothing."
+},
+{
+"start": 7816.6,
+"end": 7818.6,
+"text": "They sit and say, no, they don't need it."
+},
+{
+"start": 7818.6,
+"end": 7819.6,
+"text": "No, this is very normal."
+},
+{
+"start": 7819.6,
+"end": 7820.6,
+"text": "This is normal."
+},
+{
+"start": 7820.6,
+"end": 7821.6,
+"text": "It doesn't matter."
+},
+{
+"start": 7821.6,
+"end": 7822.6,
+"text": "Okay?"
+},
+{
+"start": 7822.6,
+"end": 7825.6,
+"text": "So, if in the case of an accident, we have to do this."
+},
+{
+"start": 7825.6,
+"end": 7828.6,
+"text": "We have to change the procedure like this."
+},
+{
+"start": 7828.6,
+"end": 7829.6,
+"text": "Okay?"
+},
+{
+"start": 7829.6,
+"end": 7831.9,
+"text": "Clear?"
+},
+{
+"start": 7831.9,
+"end": 7833.9,
+"text": "Is it clear?"
+},
+{
+"start": 7833.9,
+"end": 7842.0,
+"text": "It is clear, thank you."
+},
+{
+"start": 7842.0,
+"end": 7853.4,
+"text": "What do you think, guys?"
+},
+{
+"start": 7853.4,
+"end": 7855.4,
+"text": "Regarding the red reflex,"
+},
+{
+"start": 7855.4,
+"end": 7857.4,
+"text": "is it possible to do it with a torch"
+},
+{
+"start": 7857.4,
+"end": 7859.4,
+"text": "and have a certain distance"
+},
+{
+"start": 7859.4,
+"end": 7861.4,
+"text": "to do it like this?"
+},
+{
+"start": 7861.4,
+"end": 7863.4,
+"text": "Or do you have to use a microscope?"
+},
+{
+"start": 7863.4,
+"end": 7865.4,
+"text": "Honestly,"
+},
+{
+"start": 7865.4,
+"end": 7867.4,
+"text": "I have tried"
+},
+{
+"start": 7867.4,
+"end": 7869.4,
+"text": "to do it with a torch once"
+},
+{
+"start": 7869.4,
+"end": 7871.4,
+"text": "and found it difficult."
+},
+{
+"start": 7871.4,
+"end": 7873.4,
+"text": "Using a microscope is easier."
+},
+{
+"start": 7873.4,
+"end": 7875.4,
+"text": "Even if you did it many times"
+},
+{
+"start": 7875.4,
+"end": 7877.4,
+"text": "you can find difficulties"
+},
+{
+"start": 7877.4,
+"end": 7879.4,
+"text": "okay"
+},
+{
+"start": 7879.4,
+"end": 7881.4,
+"text": "in dict"
+},
+{
+"start": 7881.4,
+"end": 7883.4,
+"text": "because it does not help you to find the reflex"
+},
+{
+"start": 7883.4,
+"end": 7885.4,
+"text": "any question?"
+},
+{
+"start": 7885.4,
+"end": 7887.4,
+"text": "in this point, Muatez"
+},
+{
+"start": 7887.4,
+"end": 7889.4,
+"text": "in the case of the reflex or the white reflex"
+},
+{
+"start": 7889.4,
+"end": 7891.4,
+"text": "I think the ideal thing is to use the oscilloscope"
+},
+{
+"start": 7891.4,
+"end": 7893.4,
+"text": "because"
+},
+{
+"start": 7893.4,
+"end": 7901.1,
+"text": "the reflex is not good"
+},
+{
+"start": 7901.1,
+"end": 7903.1,
+"text": "in the case of the white reflex"
+},
+{
+"start": 7903.1,
+"end": 7905.1,
+"text": "the reflex is not good"
+},
+{
+"start": 7905.1,
+"end": 7907.1,
+"text": "in the case of the white reflex"
+},
+{
+"start": 7907.1,
+"end": 7909.1,
+"text": "the reflex is not good"
+},
+{
+"start": 7909.1,
+"end": 7924.1,
+"text": "Because the light doesn't reach the retina, that's why I think it should be done by an ophthalmoscope."
+},
+{
+"start": 7924.1,
+"end": 7942.3,
+"text": "I agree with you, but I don't know the technology in Saudi Arabia, I don't want to say that it shouldn't be done in Turkey, but if you remove the red reflex, you won't have a red reflex, but if you have it in Korea, you will have a white reflex, you will have it."
+},
+{
+"start": 7942.8,
+"end": 7954.6,
+"text": "Okay, do you have a question?"
+},
+{
+"start": 7959.0,
+"end": 7960.2,
+"text": "We will talk about it later."
+},
+{
+"start": 7961.0,
+"end": 7970.7,
+"text": "Okay, it looks like there is no question, there is no problem, God willing."
+},
+{
+"start": 7970.7,
+"end": 7972.7,
+"text": "Okay, bye."
+},
+{
+"start": 7973.8,
+"end": 7977.1,
+"text": "Okay, will we continue next week or what do you think?"
+},
+{
+"start": 7977.1,
+"end": 7978.6,
+"text": "Yes, we will continue next week."
+},
+{
+"start": 7978.6,
+"end": 7980.6,
+"text": "Or is Dr. Suheir coming back?"
+},
+{
+"start": 7980.6,
+"end": 7984.4,
+"text": "No, not yet. Dr. Suheir said that she is a little busy with her academic commitments."
+},
+{
+"start": 7984.4,
+"end": 7991.6,
+"text": "But we can continue this lecture after this."
+},
+{
+"start": 7991.6,
+"end": 7995.2,
+"text": "We will see the new topic, God willing."
+},
+{
+"start": 7995.2,
+"end": 7996.7,
+"text": "God willing. God willing."
+},
+{
+"start": 7996.7,
+"end": 7997.4,
+"text": "God bless you."
+},
+{
+"start": 7997.4,
+"end": 8001.5,
+"text": "God willing, all the systems will be completed."
+},
+{
+"start": 8001.5,
+"end": 8003.5,
+"text": "like the white and the skin"
+},
+{
+"start": 8003.5,
+"end": 8007.5,
+"text": "so it will be the same as the slide"
+},
+{
+"start": 8007.5,
+"end": 8009.5,
+"text": "and all the other things"
+},
+{
+"start": 8009.5,
+"end": 8011.5,
+"text": "thank you"
+},
+{
+"start": 8011.5,
+"end": 8013.5,
+"text": "God bless you all"
+},
+{
+"start": 8013.5,
+"end": 8015.5,
+"text": "God bless you all"
+},
+{
+"start": 8015.5,
+"end": 8017.5,
+"text": "God bless you all"
+}
+]
+}
