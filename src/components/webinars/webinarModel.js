@@ -8,7 +8,8 @@
 //     status: 'active' | 'ended', sessions: [session] }
 // A session: { id, date 'YYYY-MM-DD', time 'HH:MM' (optional, Sudan time),
 //   topic, speaker, note, recording: 'recorded' | 'not_recorded' | '',
-//   recordingUrl, joinUrl (optional, a session's own link) }
+//   recordingUrl, joinUrl (optional, a session's own link),
+//   duration (optional, the recording's length in seconds) }
 import { SEED_SERIES } from './webinarSeed';
 
 export const WEBINARS_COLLECTION = 'webinarSeries';
@@ -143,6 +144,7 @@ export function seriesRecord(series) {
         id: s.id, date: s.date || '', time: s.time || '', topic: String(s.topic || '').trim(), speaker: String(s.speaker || '').trim(),
         note: String(s.note || '').trim(), recording: RECORDING_STATES.includes(s.recording) ? s.recording : '',
         recordingUrl: String(s.recordingUrl || '').trim(), joinUrl: String(s.joinUrl || '').trim(),
+        ...(Number(s.duration) > 0 ? { duration: Math.round(Number(s.duration)) } : {}),
     }));
     return out;
 }
@@ -171,3 +173,207 @@ export const hasVisibleGuide = (sessionId, canManage) => {
     const g = GUIDE_INDEX[sessionId];
     return Boolean(g && (g.reviewed || canManage));
 };
+
+// ---------------------------------------------------------------------------
+// Recordings, viewing and comments
+// ---------------------------------------------------------------------------
+
+/** The YouTube video id in a recording link (watch, youtu.be, live, embed, shorts), or null. */
+export function youtubeIdOf(url) {
+    const s = String(url || '').trim();
+    if (!s) return null;
+    try {
+        const u = new URL(s);
+        const host = u.hostname.replace(/^www\.|^m\./, '');
+        if (host === 'youtu.be') return /^[\w-]{6,}$/.test(u.pathname.slice(1)) ? u.pathname.slice(1) : null;
+        if (!/(^|\.)youtube(-nocookie)?\.com$/.test(host)) return null;
+        const v = u.searchParams.get('v');
+        if (v && /^[\w-]{6,}$/.test(v)) return v;
+        const m = u.pathname.match(/^\/(?:live|embed|shorts|v)\/([\w-]{6,})/);
+        return m ? m[1] : null;
+    } catch {
+        return null;
+    }
+}
+
+/** The key of one session's recording across the app: '<series>/<session>'. */
+export const sessionKey = (seriesId, sessionId) => `${seriesId}/${sessionId}`;
+
+/** The id of one person's viewing record for a session (webinarViews). */
+export const viewDocId = (seriesId, sessionId, uid) => `${seriesId}__${sessionId}__${uid}`;
+
+/** Past sessions with a recording link, newest first, each with its video id. */
+export function recordingsOf(series, today = todayInSudan()) {
+    return splitSessions(series?.sessions, today).past
+        .filter((s) => s.recordingUrl)
+        .map((s) => ({ ...s, videoId: youtubeIdOf(s.recordingUrl) }));
+}
+
+/** Seconds as 'm:ss' or 'h:mm:ss'. */
+export function clockTime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const ss = String(s % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
+}
+
+/** Seconds as a short length: '2 h 12 min', '24 min', '45 s' (Arabic: '2 س 12 د'). */
+export function lengthLabel(sec, lang = 'en') {
+    const [hU, mU, sU] = lang === 'ar' ? ['س', 'د', 'ث'] : ['h', 'min', 's'];
+    const s = Math.round(Number(sec) || 0);
+    if (s < 60) return `${s} ${sU}`;
+    const h = Math.floor(s / 3600);
+    const m = Math.round((s % 3600) / 60);
+    return h ? `${h} ${hU}${m ? ` ${m} ${mU}` : ''}` : `${m} ${mU}`;
+}
+
+/** A total viewing time in hours ('15 h', '7.1 h') or minutes under an hour. */
+export function hoursLabel(sec, lang = 'en') {
+    const [hU, mU] = lang === 'ar' ? ['س', 'د'] : ['h', 'min'];
+    const h = (Number(sec) || 0) / 3600;
+    return h >= 10 ? `${Math.round(h)} ${hU}` : h >= 1 ? `${h.toFixed(1)} ${hU}` : `${Math.round((Number(sec) || 0) / 60)} ${mU}`;
+}
+
+// Which parts of a video someone has seen, in blocks of BLOCK_SEC seconds,
+// kept as a hex string (4 blocks per character), so "how much of it" counts
+// each part once however often it is replayed, and the dashboard can draw
+// how many people saw each moment.
+export const BLOCK_SEC = 30;
+export const MAX_BLOCKS = 4000; // 33 hours
+
+export function blocksFromHex(hex = '') {
+    const out = [];
+    String(hex || '').split('').forEach((c) => {
+        const n = parseInt(c, 16);
+        for (let b = 3; b >= 0; b -= 1) out.push(Number.isNaN(n) ? false : !!(n & (1 << b)));
+    });
+    return out;
+}
+
+export function blocksToHex(blocks = []) {
+    let hex = '';
+    for (let i = 0; i < blocks.length; i += 4) {
+        let n = 0;
+        for (let b = 0; b < 4; b += 1) if (blocks[i + b]) n |= 1 << (3 - b);
+        hex += n.toString(16);
+    }
+    return hex.replace(/0+$/, '');
+}
+
+/** The hex string with the blocks from `from` to `to` (seconds) marked as seen. */
+export function markSeen(hex, from, to) {
+    const a = Math.max(0, Math.floor(Math.min(from, to) / BLOCK_SEC));
+    const b = Math.min(MAX_BLOCKS - 1, Math.floor(Math.max(from, to) / BLOCK_SEC));
+    if (!(b >= a)) return hex || '';
+    const blocks = blocksFromHex(hex);
+    for (let i = a; i <= b; i += 1) blocks[i] = true;
+    return blocksToHex(blocks);
+}
+
+/** Share of a video seen (0 to 1), from its blocks and length. */
+export function seenShare(hex, duration) {
+    const total = Math.ceil((Number(duration) || 0) / BLOCK_SEC);
+    if (!total) return 0;
+    const seen = blocksFromHex(hex).slice(0, total).filter(Boolean).length;
+    return Math.min(1, seen / total);
+}
+
+/** A video counts as finished once 90% of it has been seen, or it played to the end. */
+export const FINISHED_SHARE = 0.9;
+
+/**
+ * Merges two copies of one person's viewing record (this device's and the
+ * saved one): the furthest of each count, the blocks seen on either.
+ */
+export function mergeViews(a, b) {
+    if (!a) return b || null;
+    if (!b) return a;
+    const later = (Number(b.lastAtMs) || 0) > (Number(a.lastAtMs) || 0) ? b : a;
+    const blocks = blocksFromHex(a.seen);
+    blocksFromHex(b.seen).forEach((v, i) => { if (v) blocks[i] = true; });
+    return {
+        ...a, ...b,
+        position: Number(later.position) || 0,
+        lastAtMs: Math.max(Number(a.lastAtMs) || 0, Number(b.lastAtMs) || 0),
+        firstAtMs: Math.min(Number(a.firstAtMs) || Infinity, Number(b.firstAtMs) || Infinity) === Infinity ? Date.now() : Math.min(Number(a.firstAtMs) || Infinity, Number(b.firstAtMs) || Infinity),
+        watchedSec: Math.max(Number(a.watchedSec) || 0, Number(b.watchedSec) || 0),
+        visits: Math.max(Number(a.visits) || 0, Number(b.visits) || 0),
+        duration: Math.max(Number(a.duration) || 0, Number(b.duration) || 0),
+        finished: !!(a.finished || b.finished),
+        seen: blocksToHex(blocks),
+    };
+}
+
+/** Where to pick a video up again: the saved place, or the start once it was finished or nearly. */
+export function resumePoint(view) {
+    const pos = Number(view?.position) || 0;
+    const dur = Number(view?.duration) || 0;
+    if (pos < 15) return 0;
+    if (dur && pos > dur - 20) return 0;
+    return Math.floor(pos);
+}
+
+/** How far through a video someone is (0 to 1) for a progress bar. */
+export function progressShare(view) {
+    if (!view) return 0;
+    if (view.finished) return 1;
+    const dur = Number(view.duration) || 0;
+    return dur ? Math.min(1, Math.max(seenShare(view.seen, dur), (Number(view.position) || 0) / dur)) : 0;
+}
+
+/**
+ * The dashboard's numbers for one recording, from everyone's viewing records:
+ *   viewers (people), visits (times opened and played), watchedSec (all
+ *   viewing time added up), avgWatchedSec, avgShare (average part seen),
+ *   finished (people who saw 90% or more), finishRate, lastAtMs,
+ *   retention (for each block, the share of viewers who saw it), and the
+ *   viewers themselves, furthest first.
+ */
+export function videoMetrics(views = [], duration = 0) {
+    const list = (views || []).filter((v) => v && v.uid);
+    const dur = Math.max(Number(duration) || 0, ...list.map((v) => Number(v.duration) || 0), 0);
+    const people = list.map((v) => {
+        const share = dur ? seenShare(v.seen, dur) : 0;
+        return { ...v, share, finished: !!v.finished || share >= FINISHED_SHARE };
+    }).sort((a, b) => (b.share - a.share) || ((b.lastAtMs || 0) - (a.lastAtMs || 0)));
+    const n = people.length;
+    const blocks = Math.ceil(dur / BLOCK_SEC);
+    const counts = new Array(blocks).fill(0);
+    people.forEach((p) => blocksFromHex(p.seen).slice(0, blocks).forEach((s, i) => { if (s) counts[i] += 1; }));
+    const watchedSec = people.reduce((sum, p) => sum + (Number(p.watchedSec) || 0), 0);
+    const finished = people.filter((p) => p.finished).length;
+    return {
+        duration: dur,
+        viewers: n,
+        visits: people.reduce((sum, p) => sum + (Number(p.visits) || 0), 0),
+        watchedSec,
+        avgWatchedSec: n ? watchedSec / n : 0,
+        avgShare: n ? people.reduce((sum, p) => sum + p.share, 0) / n : 0,
+        finished,
+        finishRate: n ? finished / n : 0,
+        lastAtMs: people.reduce((m, p) => Math.max(m, Number(p.lastAtMs) || 0), 0),
+        retention: counts.map((c) => (n ? c / n : 0)),
+        people,
+    };
+}
+
+/** Error key for a comment, or '' when it can be posted. */
+export function commentError(text) {
+    const s = String(text || '').trim();
+    if (!s) return 'comment_empty';
+    if (s.length > 2000) return 'comment_long';
+    return '';
+}
+
+/** Comments in reading order: newest threads first, replies oldest first under each. */
+export function threadComments(comments = []) {
+    const time = (c) => Number(c.createdAtMs) || 0;
+    const roots = comments.filter((c) => !c.parentId).sort((a, b) => time(b) - time(a));
+    const byParent = new Map();
+    comments.filter((c) => c.parentId).forEach((c) => {
+        if (!byParent.has(c.parentId)) byParent.set(c.parentId, []);
+        byParent.get(c.parentId).push(c);
+    });
+    return roots.map((r) => ({ ...r, replies: (byParent.get(r.id) || []).sort((a, b) => time(a) - time(b)) }));
+}
