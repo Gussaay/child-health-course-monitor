@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 
 import {
-    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library
+    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library, Presentation
 } from 'lucide-react';
 
 import { Capacitor } from '@capacitor/core';
@@ -106,6 +106,7 @@ const SurveyView = lazy(() => import('./components/SurveyView'));
 const PublicSurveyForm = lazy(() => import('./components/SurveyView').then(module => ({ default: module.PublicSurveyForm })));
 const PublicSupervisionForm = lazy(() => import('./components/SupervisionView').then(module => ({ default: module.PublicSupervisionForm })));
 const OnlineCoursesView = lazy(() => import('./components/imnci').then(m => ({ default: m.OnlineCoursesView })));
+const WebinarsView = lazy(() => import('./components/webinars/WebinarsView.jsx'));
 // The IMNCI screens share one load of the exercise definitions. Wrapping them
 // in the provider is what stops the course, the exercises and the patient form
 // each fetching their own copy, and what makes a case corrected in one of them
@@ -437,7 +438,7 @@ function pageTitles(t) {
     projects: t('landing.modules.projects', 'Project Tracker'), meetings: t('landing.modules.meetings', 'Meeting Tracker'),
     planning: t('landing.modules.planning', 'Master Plan'), localityPlan: t('landing.modules.locality_plan', 'Bottom-up Planning'),
     supplyManagement: t('landing.modules.supply', 'Supply Management'), supervision: t('landing.modules.supervision', 'Supervision'), survey: t('landing.modules.survey', 'Surveys'),
-    onlineCourses: t('landing.modules.online_courses', 'Online Courses'), onlineCoursesManage: t('landing.modules.online_courses_manage', 'Course Manager'), protocolManager: t('landing.modules.protocol_manager', 'Protocol & Course Management'), downloads: t('landing.modules.downloads', 'App Files & Downloads'),
+    onlineCourses: t('landing.modules.online_courses', 'Online Courses'), webinars: t('landing.modules.webinars', 'Webinars'), onlineCoursesManage: t('landing.modules.online_courses_manage', 'Course Manager'), protocolManager: t('landing.modules.protocol_manager', 'Protocol & Course Management'), downloads: t('landing.modules.downloads', 'App Files & Downloads'),
     admin: t('landing.modules.admin', 'Admin'), about: t('landing.modules.about', 'About Team'),
     library: t('landing.modules.library', 'Child Health Library'),
     courseReport: t('landing.modules.course_report', 'Course Report'), participantReport: t('landing.modules.participant_report', 'Participant Report'),
@@ -457,7 +458,7 @@ function buildModules(t, permissions, hiddenViews) {
 const MODULE_ICONS = {
     dashboard: Home, mentorshipDashboard: TrendingUp, courses: Book, humanResources: Users,
     childHealthServices: Hospital, skillsMentorship: ClipboardCheck, imciForm: Activity, library: Library,
-    onlineCourses: BookOpen, supervision: ClipboardCheck, survey: MapPin, supplyManagement: Package,
+    onlineCourses: BookOpen, webinars: Presentation, supervision: ClipboardCheck, survey: MapPin, supplyManagement: Package,
     projects: FolderKanban, meetings: CalendarDays, planning: TrendingUp, localityPlan: Layers,
     downloads: HardDrive, about: Info,
 };
@@ -2296,6 +2297,7 @@ export default function App() {
             'supervision': permissions.canViewSupervision,
             'survey': !!permissions.modules?.survey,
             'onlineCourses': permissions.canViewOnlineCourses,
+            'webinars': !!permissions.modules?.webinars,
             'onlineCoursesManage': permissions.canManageOnlineLearners,
             'protocolManager': permissions.canManageOnlineLearners,
             'downloads': Capacitor.isNativePlatform() && !!permissions.modules?.downloads, 'about': !!permissions.modules?.about,
@@ -2328,9 +2330,9 @@ export default function App() {
         if (state.openParticipantReport) { setSelectedParticipantId(state.openParticipantReport); setSelectedCourseId(state.openCourseReport); }
         if (state.caseToEdit) setEditingCaseFromReport(state.caseToEdit);
 
-        if (['courses', 'humanResources', 'dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) {
+        if (['courses', 'humanResources', 'dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'webinars', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) {
             setSelectedCourseId(null); setSelectedParticipantId(null); setFinalReportCourse(null);
-            if (['dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) setActiveCourseType(null);
+            if (['dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'webinars', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) setActiveCourseType(null);
         }
         if ((view === 'observe' || view === 'participantReport') && !['observe', 'participantReport'].includes(newView)) setSelectedParticipantId(null);
         return true;
@@ -2821,6 +2823,10 @@ export default function App() {
                         canCheckFacilityLocations={permissions.canUseSuperUserAdvancedFeatures}
                     />
                 ) : null;
+
+            case 'webinars':
+                if (!permissions.modules?.webinars) return null;
+                return <WebinarsView permissions={permissions} user={user} onBack={goBack} />;
 
             case 'library':
                 if (!permissions.modules?.library) return null;
