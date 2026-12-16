@@ -582,7 +582,7 @@
    "page": 365,
    "header": [
     [
-     "PLATLET COUNT"
+     "PLATELET COUNT"
     ],
     [
      "BABY CONDITION"
@@ -854,5 +854,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 365,
+   "printed": "PLATLET",
+   "corrected": "PLATELET"
+  }
+ ]
 }

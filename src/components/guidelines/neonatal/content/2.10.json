@@ -704,9 +704,9 @@
    "image": "neonatal-guideline/book/fig-141-1.webp",
    "pdfText": [],
    "text": [
-    "**Meconium aspiration** → Airway obstructio · Surfactant deactivati · Cytokines and complement activation · vasoconstriction",
-    "**Airway obstructio** → Air leak · Atelectasis",
-    "**Surfactant deactivati** → Atelectasis",
+    "**Meconium aspiration** → Airway obstruction · Surfactant deactivation · Cytokines and complement activation · vasoconstriction",
+    "**Airway obstruction** → Air leak · Atelectasis",
+    "**Surfactant deactivation** → Atelectasis",
     "**Cytokines and complement activation** → Inflammation",
     "**Air leak** · **Atelectasis** · **Inflammation** → Respiratory failure",
     "**vasoconstriction** → Persistent pulmonary hypertension",
@@ -726,5 +726,27 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 141,
+   "printed": "Airway obstructio",
+   "corrected": "Airway obstruction"
+  },
+  {
+   "page": 141,
+   "printed": "**Airway obstructio**",
+   "corrected": "**Airway obstruction**"
+  },
+  {
+   "page": 141,
+   "printed": "Surfactant deactivati",
+   "corrected": "Surfactant deactivation"
+  },
+  {
+   "page": 141,
+   "printed": "**Surfactant deactivati**",
+   "corrected": "**Surfactant deactivation**"
+  }
+ ]
 }

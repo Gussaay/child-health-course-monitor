@@ -111,7 +111,7 @@
   {
    "type": "p",
    "page": 240,
-   "text": "In all stable preterm, start with enteral feeds as soon as possible after birth. If there are no contraindications (refere to section 4.4)",
+   "text": "In all stable preterm, start with enteral feeds as soon as possible after birth. If there are no contraindications (refer to section 4.4)",
    "id": "4.5-9"
   },
   {
@@ -240,7 +240,7 @@
      "style": "disc"
     },
     {
-     "text": "Pumped breast milk should be labeled C kept refrigerated rather than frozen, as it has more anti-infective properties.",
+     "text": "Pumped breast milk should be labeled & kept refrigerated rather than frozen, as it has more anti-infective properties.",
      "style": "disc"
     },
     {
@@ -275,7 +275,7 @@
    "page": 241,
    "items": [
     {
-     "text": "Special preterm formulas (22, 24, 26 C 30 kcal/oz) can be used. Other forms of diluted milk, dextrose, or oral rehydration solutions are not recommended.",
+     "text": "Special preterm formulas (22, 24, 26 & 30 kcal/oz) can be used. Other forms of diluted milk, dextrose, or oral rehydration solutions are not recommended.",
      "style": "disc"
     }
    ],
@@ -2366,5 +2366,22 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 240,
+   "printed": "refere to",
+   "corrected": "refer to"
+  },
+  {
+   "page": 241,
+   "printed": "labeled C kept",
+   "corrected": "labeled & kept"
+  },
+  {
+   "page": 241,
+   "printed": "22, 24, 26 C 30 kcal/oz",
+   "corrected": "22, 24, 26 & 30 kcal/oz"
+  }
+ ]
 }

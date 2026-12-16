@@ -1139,7 +1139,7 @@
       },
       {
        "id": "ab4",
-       "label": "Cefotaxim",
+       "label": "Cefotaxime",
        "type": "choice",
        "options": [
         "Sensitive",
@@ -1288,7 +1288,7 @@
       },
       {
        "id": "by_date",
-       "label": "**Date of compeletion**",
+       "label": "**Date of completion**",
        "type": "date"
       }
      ]
@@ -1591,7 +1591,7 @@
       },
       {
        "id": "ab4",
-       "label": "Cefotaxim",
+       "label": "Cefotaxime",
        "type": "choice",
        "options": [
         "Sensitive",
@@ -1716,5 +1716,17 @@
    "pdfText": []
   }
  ],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 508,
+   "printed": "Cefotaxim",
+   "corrected": "Cefotaxime"
+  },
+  {
+   "page": 508,
+   "printed": "compeletion",
+   "corrected": "completion"
+  }
+ ]
 }

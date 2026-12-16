@@ -1416,7 +1416,7 @@
       "• skin burns or abrasions (transcutaneous probes, monitoring leads)",
       "• Severe diaper rash",
       "• Post-operative pain",
-      "• Congenital conditions (skin lesions, joint contractures, gastrochisis, myelomeningocele)",
+      "• Congenital conditions (skin lesions, joint contractures, gastroschisis, myelomeningocele)",
       "• Established and chronic pain"
      ]
     ]
@@ -2360,13 +2360,13 @@
     "- Multiply by 2 to 3 (morphine IV to enteral conversion factor)",
     "- Divide by 4 to 8 to calculate Morphine enteral dose to be administered at regular intervals",
     "~ e.g. 1.5 kg baby on 30mcg/kg/hr morphine infusion, morphine enteral dose approximately 270 to 400 mcg every 3 hours.",
-    "# Conversion of Fentannyl IV to Morphine enteral:",
-    "- Calculate 24 hour dose of Fentannyl IV",
+    "# Conversion of Fentanyl IV to Morphine enteral:",
+    "- Calculate 24 hour dose of Fentanyl IV",
     "- Multiply by 20 to 30, range of 10 to 40 has been used (fentanyl IV to morphine IV conversion factor).",
     "- Multiply by 2 to 3 (morphine IV to enteral conversion factor).",
     "- Divide by 4 to 8 to calculate morphine enteral dose to be administered at regular intervals.",
     "~ e.g 1.2 kg baby on 2 mcg/kg/hr fentanyl infusion, morphine enteral dose approximately 290 to 650 mcg every 3 hours.",
-    "# Conversion of Medazolam IV to Lorazepam enteral:",
+    "# Conversion of Midazolam IV to Lorazepam enteral:",
     "- Calculate 24-hour dose of midazolam IV in micrograms",
     "- Divideby 1000 to obtain daily dose in milligrams",
     "- Divide by 5 to 10 (midazolam to Lorazepam conversion factor).",
@@ -2649,5 +2649,22 @@
    ]
   }
  ],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 432,
+   "printed": "gastrochisis",
+   "corrected": "gastroschisis"
+  },
+  {
+   "page": 445,
+   "printed": "Fentannyl",
+   "corrected": "Fentanyl"
+  },
+  {
+   "page": 445,
+   "printed": "Medazolam",
+   "corrected": "Midazolam"
+  }
+ ]
 }

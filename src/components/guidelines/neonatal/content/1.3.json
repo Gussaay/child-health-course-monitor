@@ -75,7 +75,7 @@
   {
    "type": "h3",
    "page": 26,
-   "text": "1.3.2 INITIAL ASSESMENT:",
+   "text": "1.3.2 INITIAL ASSESSMENT:",
    "id": "1.3-6"
   },
   {
@@ -1221,13 +1221,13 @@
      "shape": "box",
      "lines": [
       "Maintain normal temperature",
-      "Dry, remove wet liven, Position, Stimulate and Clear airway if obstructed or meconium"
+      "Dry, remove wet linen, Position, Stimulate and Clear airway if obstructed or meconium"
      ]
     },
     "gasping": {
      "shape": "decision",
      "lines": [
-      "Gesping or apnona",
+      "Gasping or apnoea",
       "Heart rate below 100/min?"
      ]
     },
@@ -1262,7 +1262,7 @@
      "shape": "oval",
      "lines": [
       "Post-resuscitation care",
-      "Maintain normothermia and normoglyceamia",
+      "Maintain normothermia and normoglycaemia",
       "Monitor Spo2, HR.Temp,glucose",
       "NICU admission"
      ]
@@ -1271,7 +1271,7 @@
      "shape": "box",
      "lines": [
       "Ventilation corrective steps",
-      "Consider intubation or larnygeal mask.",
+      "Consider intubation or laryngeal mask.",
       "Check HR after 50ses of effective vent"
      ]
     },
@@ -1287,7 +1287,7 @@
       "3:1 coordinated chest compressions/PPV+100%O2",
       "intubation or laryngeal mask",
       "UVE or I/O",
-      "Check HR after 60 sec of effective ventitation and chest compression"
+      "Check HR after 60 sec of effective ventilation and chest compression"
      ]
     },
     "hr60b": {
@@ -1299,8 +1299,8 @@
     "adrenaline": {
      "shape": "box",
      "lines": [
-      "IV adrenaline 1:10000 (0.1- 0.3 ml/kg) follow with a 3nd flush NK every 3-5min",
-      "If HR remains±60/min, consider volume expansion(10ml/kg NS)",
+      "IV adrenaline 1:10000 (0.1- 0.3 ml/kg) follow with a 3 ml flush NS every 3-5min",
+      "If HR remains <60/min, consider volume expansion(10ml/kg NS)",
       "Consider pneumothorax"
      ]
     }
@@ -1448,5 +1448,47 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 26,
+   "printed": "INITIAL ASSESMENT",
+   "corrected": "INITIAL ASSESSMENT"
+  },
+  {
+   "page": 33,
+   "printed": "follow with a 3nd flush NK",
+   "corrected": "follow with a 3 ml flush NS"
+  },
+  {
+   "page": 33,
+   "printed": "If HR remains±60/min",
+   "corrected": "If HR remains <60/min"
+  },
+  {
+   "page": 33,
+   "printed": "Gesping or apnona",
+   "corrected": "Gasping or apnoea"
+  },
+  {
+   "page": 33,
+   "printed": "remove wet liven",
+   "corrected": "remove wet linen"
+  },
+  {
+   "page": 33,
+   "printed": "larnygeal",
+   "corrected": "laryngeal"
+  },
+  {
+   "page": 33,
+   "printed": "normoglyceamia",
+   "corrected": "normoglycaemia"
+  },
+  {
+   "page": 33,
+   "printed": "ventitation",
+   "corrected": "ventilation"
+  }
+ ]
 }

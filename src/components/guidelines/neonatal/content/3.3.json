@@ -630,11 +630,11 @@
    "text": [
     "# Simplified Algorithm: Initial Evaluation and Management of Neonatal Shock",
     "> **Initial Stabilization**",
-    "- Maintain alrway, breathing, an circulation (provide oxygen, start ventilation if needed)",
+    "- Maintain airway, breathing, and circulation (provide oxygen, start ventilation if needed)",
     "- Monitor HR. BP, spO , and urine output",
     "- Secure IV/umbilical access",
     "- Administer 10–20 mL/kg isotonic saline bolus if perfusion poor",
-    "- Start emplric ambiotics (sepsis is common cause)",
+    "- Start empiric antibiotics (sepsis is common cause)",
     "> **Initial Investigations**",
     "- CBC, electrolytes, glucose, lactate, CRP",
     "- Blood culture, possibly CSE if sepsis suspected",
@@ -645,19 +645,19 @@
     "- Continue supportive care, monitor clos-ely",
     "# If poor response:",
     "- Give 2nd bolus (10–20 mL/kg)",
-    "- If still no improvenet + start vasopressor/ intorepe (e.g). clopamine, epinephrine)",
-    "- Evaluate for cause of shock (cardlac, septic, adrenal, or other)",
+    "- If still no improvement + start vasopressor/ inotrope (e.g. dopamine, epinephrine)",
+    "- Evaluate for cause of shock (cardiac, septic, adrenal, or other)",
     "> **Targeted Management** (Based on Type of Shock)",
     "# Cardlogenic",
     "- Oxygen cautious fluids. monitor closely",
     "# Septic",
-    "- Continue antiblotics. fluid resuscitation, start vasopre-sors if neeale, identify infec.",
+    "- Continue antibiotics. fluid resuscitation, start vasopressors if needed, identify infec.",
     "# Adrenal / Cortisol Deficiency",
-    "- Givc Hydrocortisone 1 mg/kg 1V repeat every & hours if responsive",
+    "- Give Hydrocortisone 1 mg/kg IV repeat every & hours if responsive",
     "> **Ongoing Monitoring**",
-    "- Reassess vitals, perfusion, lactate, urine outpot. +, glucose.",
-    "- Adjust fluids and intoropes based on response",
-    "- Repeat ECHO/labs if shock persists to improve reonatal survival."
+    "- Reassess vitals, perfusion, lactate, urine output. +, glucose.",
+    "- Adjust fluids and inotropes based on response",
+    "- Repeat ECHO/labs if shock persists to improve neonatal survival."
    ],
    "region": {
     "pdf_page": 216,
@@ -724,5 +724,67 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 192,
+   "printed": "Maintain alrway, breathing, an circulation",
+   "corrected": "Maintain airway, breathing, and circulation"
+  },
+  {
+   "page": 192,
+   "printed": "emplric",
+   "corrected": "empiric"
+  },
+  {
+   "page": 192,
+   "printed": "ambiotics",
+   "corrected": "antibiotics"
+  },
+  {
+   "page": 192,
+   "printed": "antiblotics",
+   "corrected": "antibiotics"
+  },
+  {
+   "page": 192,
+   "printed": "vasopre-sors if neeale",
+   "corrected": "vasopressors if needed"
+  },
+  {
+   "page": 192,
+   "printed": "urine outpot",
+   "corrected": "urine output"
+  },
+  {
+   "page": 192,
+   "printed": "intoropes",
+   "corrected": "inotropes"
+  },
+  {
+   "page": 192,
+   "printed": "reonatal",
+   "corrected": "neonatal"
+  },
+  {
+   "page": 192,
+   "printed": "improvenet",
+   "corrected": "improvement"
+  },
+  {
+   "page": 192,
+   "printed": "intorepe (e.g). clopamine",
+   "corrected": "inotrope (e.g. dopamine"
+  },
+  {
+   "page": 192,
+   "printed": "cardlac",
+   "corrected": "cardiac"
+  },
+  {
+   "page": 192,
+   "printed": "Givc Hydrocortisone 1 mg/kg 1V",
+   "corrected": "Give Hydrocortisone 1 mg/kg IV"
+  }
+ ]
 }

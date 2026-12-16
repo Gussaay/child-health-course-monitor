@@ -604,7 +604,7 @@
        "style": "circle"
       },
       {
-       "text": "Obstructive or large Thrombus: Start anticoagulation with UFH. Anticoagulation Therapy is contraindicated in babies with active or recent Intra cerebral Haemorrhage, Pulmonary or Gastric Haemorrhage. Add Thrombolytic medications if further progression occur after 6 hours of UFH infusion or if organ threating features develop. Refer to Table 1 and Table 2 for anticoagulation and Table 3 for thrombolytic medications.",
+       "text": "Obstructive or large Thrombus: Start anticoagulation with UFH. Anticoagulation Therapy is contraindicated in babies with active or recent Intra cerebral Haemorrhage, Pulmonary or Gastric Haemorrhage. Add Thrombolytic medications if further progression occur after 6 hours of UFH infusion or if organ threatening features develop. Refer to Table 1 and Table 2 for anticoagulation and Table 3 for thrombolytic medications.",
        "style": "circle"
       },
       {
@@ -1266,5 +1266,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 381,
+   "printed": "organ threating",
+   "corrected": "organ threatening"
+  }
+ ]
 }

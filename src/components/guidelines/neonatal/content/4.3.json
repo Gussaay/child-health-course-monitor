@@ -774,7 +774,7 @@
     "# STEPWISE MANAGEMENT OF INSUFFICIENT BREAST MILK",
     "# STEP 1 Counselling on Breastfeeding Technique",
     "- Assess and correct attachment and positioning",
-    "- Encourage frequent breasfeeding (8–12 times daily)",
+    "- Encourage frequent breastfeeding (8–12 times daily)",
     "- Provide skin-to-skin contact",
     "- Reassure mother",
     "# STEP 2 Expressed Breast Milk (EBM)",
@@ -899,5 +899,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 219,
+   "printed": "breasfeeding",
+   "corrected": "breastfeeding"
+  }
+ ]
 }

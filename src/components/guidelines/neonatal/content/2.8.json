@@ -1488,7 +1488,7 @@
   {
    "type": "p",
    "page": 118,
-   "text": "**Monitoring pain:** (Refere to section 7.4 Management of Pain and Stress in the NICU)",
+   "text": "**Monitoring pain:** (Refer to section 7.4 Management of Pain and Stress in the NICU)",
    "id": "2.8-106"
   },
   {
@@ -1771,5 +1771,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 118,
+   "printed": "Refere to",
+   "corrected": "Refer to"
+  }
+ ]
 }

@@ -181,7 +181,7 @@
      "num": "2."
     },
     {
-     "text": "In-situe transfer for an equipped facility with NICU for threatened preterm deliveries.",
+     "text": "In-situ transfer for an equipped facility with NICU for threatened preterm deliveries.",
      "style": "num",
      "num": "3."
     }
@@ -610,7 +610,7 @@
      "style": "disc"
     },
     {
-     "text": "Screening Examination of Premature Infants for Retinopathy of Prematurity. pediatrics, american acsdemy of. 2013.",
+     "text": "Screening Examination of Premature Infants for Retinopathy of Prematurity. pediatrics, american academy of. 2013.",
      "style": "disc"
     },
     {
@@ -1119,5 +1119,17 @@
    ]
   }
  ],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 559,
+   "printed": "In-situe",
+   "corrected": "In-situ"
+  },
+  {
+   "page": 566,
+   "printed": "american acsdemy",
+   "corrected": "american academy"
+  }
+ ]
 }

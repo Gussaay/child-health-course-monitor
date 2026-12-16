@@ -240,7 +240,7 @@
      "style": "disc"
     },
     {
-     "text": "**Inotrops** to be used under the guidance of the Consultant Neonatologist/Cardiologist",
+     "text": "**Inotropes** to be used under the guidance of the Consultant Neonatologist/Cardiologist",
      "style": "disc"
     }
    ],
@@ -267,7 +267,7 @@
   {
    "type": "h3",
    "page": 180,
-   "text": "3.1.8 Summery Initial Management of Suspected Congenital Heart Disease in Neonates",
+   "text": "3.1.8 Summary Initial Management of Suspected Congenital Heart Disease in Neonates",
    "id": "3.1-22"
   },
   {
@@ -620,5 +620,17 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 177,
+   "printed": "Inotrops",
+   "corrected": "Inotropes"
+  },
+  {
+   "page": 180,
+   "printed": "Summery",
+   "corrected": "Summary"
+  }
+ ]
 }

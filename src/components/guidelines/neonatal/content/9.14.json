@@ -723,7 +723,7 @@
     "# NO ✕ — ✕ No Active TB Disease / Latent TB Infection",
     "**Separation & Breastfeeding**",
     "- Separate neonate ONLY if mother is highly infectious, MDR-TB, or non-adherent",
-    "- Encourage breastheeding in all other cases",
+    "- Encourage breastfeeding in all other cases",
     "**Treatment — Isoniazid Preventive Therapy (IPT)**",
     "- Isoniazid (H): 10–15 mg/kg daily",
     "- Duration: 6 months",
@@ -744,5 +744,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 543,
+   "printed": "breastheeding",
+   "corrected": "breastfeeding"
+  }
+ ]
 }

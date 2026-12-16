@@ -547,7 +547,7 @@
    "section": "5.4",
    "page": 298,
    "kind": "figure",
-   "title": "Guidelines of Neonatal Hypeglycaemia (August2025)",
+   "title": "Guidelines of Neonatal Hyperglycaemia (August 2025)",
    "group": "chart",
    "image": "neonatal-guideline/book/hyperglycaemia-guideline.webp",
    "pdfText": [
@@ -596,8 +596,8 @@
     "Check"
    ],
    "text": [
-    "# Guidelines of Neonatal Hypeglycaemia",
-    "**August2025**",
+    "# Guidelines of Neonatal Hyperglycaemia",
+    "**August 2025**",
     "> Blood Glucose ≥12mmol/L",
     "> Identify Hyperglycaemia",
     "Check for clinical signs(dehydration, poor feeding)",
@@ -620,7 +620,7 @@
     "> Consider insulin dependence",
     "Refer to Endocrinology for further Management",
     "> **Baby considered to have insulin dependence if:**",
-    "-BG levels persistently exceeds 10-15mmoll/L despite GIR reduced to 4-7mg/kg/hr",
+    "-BG levels persistently exceeds 10-15mmol/L despite GIR reduced to 4-7mg/kg/hr",
     "- Secondary causes addressed (Sepsis, Stress, Medications)",
     "-Glycosuria remains > +2 or +3",
     "-Clinical signs of:",
@@ -640,5 +640,22 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 298,
+   "printed": "mmoll/L",
+   "corrected": "mmol/L"
+  },
+  {
+   "page": 298,
+   "printed": "Hypeglycaemia",
+   "corrected": "Hyperglycaemia"
+  },
+  {
+   "page": 298,
+   "printed": "August2025",
+   "corrected": "August 2025"
+  }
+ ]
 }

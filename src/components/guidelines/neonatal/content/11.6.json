@@ -554,7 +554,7 @@
     "- **Duodenal Atresia** → Duodenoduodenostomy",
     "- **Jejunoileal / Colonic Atresia** → Resection + Anastomosis",
     "- **Meconium Ileus** → Contrast enema / Surgery",
-    "- **Hirschsprung’s s Disease** → Decompression → Pull-through",
+    "- **Hirschsprung’s Disease** → Decompression → Pull-through",
     "- **Anorectal Malformation** → Colostomy → Primary repair",
     "> ⑤ **Postoperative & Supportive Care**",
     "- Monitor vitals, NG output, urine output",
@@ -576,5 +576,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 594,
+   "printed": "Hirschsprung’s s Disease",
+   "corrected": "Hirschsprung’s Disease"
+  }
+ ]
 }

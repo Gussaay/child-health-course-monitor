@@ -335,7 +335,7 @@
       "Seizure"
      ],
      [
-      "Bulging fontannel (IVH)"
+      "Bulging fontanelle (IVH)"
      ]
     ]
    ],
@@ -988,5 +988,12 @@
    ]
   }
  ],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 88,
+   "printed": "fontannel",
+   "corrected": "fontanelle"
+  }
+ ]
 }

@@ -2,14 +2,14 @@
 // every chapter and section with its printed page. Typed from the PDF; kept as
 // printed, including the surgical chapter labelled "(12)" with sections 11.x.
 // The pages before Chapter 1, as the contents lists them (the cover and
-// Declaimer page, ii, is not in the printed contents). The printed contents
+// Disclaimer page, ii, is not in the printed contents). The printed contents
 // itself (vii-xi) is the app's contents page.
 // `name` is how the app's contents page shows a chapter: in ordinary capitals,
 // numbered by its place in the book (the printed label stays in `label`).
 export const FRONT_MATTER = { label: '', title: 'Front matter', name: 'Front matter', page: 'ii', front: true, sections: [
-    { id: 'cover', title: 'Cover and Declaimer', page: 'ii' },
+    { id: 'cover', title: 'Cover and Disclaimer', page: 'ii' },
     { id: 'preface', title: 'Preface:', page: 'iii' },
-    { id: 'forward', title: 'Forward', page: 'iv' },
+    { id: 'forward', title: 'Foreword', page: 'iv' },
     { id: 'acknowledgement', title: 'Acknowledgement:', page: 'v' },
     { id: 'committee', title: 'Editorial committee:', page: 'vi' },
     { id: 'contributors', title: 'Contributors', page: 'xii' },

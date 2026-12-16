@@ -539,7 +539,7 @@
     "- Dark urine? Acholic stools?",
     "- Dysmorphic features (e.g. Alagille syndrome)",
     "- Hepatosplenomegaly",
-    "- Growth fallure, bleeding, infection",
+    "- Growth failure, bleeding, infection",
     "# Laboratory Evaluation",
     "**Liver Function & Synthetic Tests**",
     "- AST, ALT, ALP, GGT",
@@ -553,7 +553,7 @@
     "- Blood/urine cultures",
     "# Specialized Tests",
     "**Liver Biopsy**",
-    "- Differentiates biliary atresia vs neonatal hepatifis/ metabolic disease",
+    "- Differentiates biliary atresia vs neonatal hepatitis/ metabolic disease",
     "**Intreoperative Cholangiogram**",
     "- Gold standard for biliary atresia diagnosis"
    ],
@@ -623,5 +623,17 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 324,
+   "printed": "fallure",
+   "corrected": "failure"
+  },
+  {
+   "page": 324,
+   "printed": "hepatifis",
+   "corrected": "hepatitis"
+  }
+ ]
 }

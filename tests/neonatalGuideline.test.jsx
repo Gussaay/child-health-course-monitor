@@ -958,3 +958,30 @@ describe('Neonatal guidelines: safety of the interactive tools (clinical review,
         expect(CHAPTERS.map((c) => c.label)).toEqual(CHAPTERS.map((_, i) => `CHAPTER (${i + 1})`));
     });
 });
+
+describe('spelling corrections to the printed book', () => {
+    const all = Object.values(import.meta.glob('../src/components/guidelines/neonatal/content/*.json', { eager: true })).map((m) => m.default || m);
+    // what a reader sees: everything but the text kept from the PDF for checking
+    const shown = (x) => JSON.stringify(x, (k, v) => (k === 'pdfText' || k === 'corrections' ? undefined : v));
+    it('no printed misspelling is shown, and each section lists its corrections', () => {
+        const text = all.map(shown).join('\n');
+        for (const w of ['Declaimer', 'TACHYARRHYTHIIA', 'Capillry', 'Abnoraml', 'INTERVENTTION', 'GASTROSCHESIS', 'Hypeglycaemia', 'Medazolam', 'Fentannyl',
+            'Givc Hydrocortisone', 'alrway', 'emplric', 'ambiotics', 'improvenet', 'Breadfeeding', 'skin-to-stin', 'mmoll/L', 'FiO_2', 'cmH_2O', 'Hirschsprung’s s ',
+            '3nd flush NK', 'remains±60', 'Gesping', 'normoglyceamia', 'fontannel', 'Macgill', 'billirubin', 'hypotoniaa', 'Staph aures', 'touching the the']) {
+            expect(text, w).not.toContain(w);
+        }
+        const n = all.reduce((s, x) => s + (x.corrections?.length || 0), 0);
+        expect(n).toBeGreaterThanOrEqual(85);
+        const s33 = all.find((x) => x.id === '3.3');
+        expect(s33.corrections.map((c) => c.corrected)).toContain('empiric');
+        expect(shown(s33)).toContain('Give Hydrocortisone 1 mg/kg IV repeat every & hours');   // the missing number stays for the committee
+        expect(FRONT_MATTER.sections.map((x) => x.title)).toEqual(expect.arrayContaining(['Cover and Disclaimer', 'Foreword']));
+    });
+    it('values the book leaves unclear stay as printed', () => {
+        const s13 = shown(all.find((x) => x.id === '1.3'));
+        expect(s13).toContain('85%-85%');
+        expect(s13).toContain('50ses');
+        expect(s13).toContain('3 ml flush NS');
+        expect(shown(all.find((x) => x.id === '4.5'))).toContain('Section 4.5.20');
+    });
+});

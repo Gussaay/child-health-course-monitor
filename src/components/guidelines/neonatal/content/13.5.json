@@ -283,7 +283,7 @@
    "page": 704,
    "items": [
     {
-     "text": "**Ensure the baby is stable** with SpO_2 > 92\\% & heart rate > 100 before starting.",
+     "text": "**Ensure the baby is stable** with SpO₂ > 92% & heart rate > 100 before starting.",
      "style": "disc"
     },
     {
@@ -374,5 +374,17 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 704,
+   "printed": "SpO_2",
+   "corrected": "SpO₂"
+  },
+  {
+   "page": 704,
+   "printed": "\\%",
+   "corrected": "%"
+  }
+ ]
 }

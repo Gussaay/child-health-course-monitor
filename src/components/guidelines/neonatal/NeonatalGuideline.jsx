@@ -755,6 +755,21 @@ function SectionReader({ section, sectionId, onOpen, onContents, onSearch, prefs
                         </React.Fragment>
                     );
                 })}
+                {section.corrections?.length > 0 && (
+                    <details className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-sans text-xs text-slate-600" data-testid="ng-corrections">
+                        <summary className="cursor-pointer font-semibold text-slate-700">
+                            {t('guidelines.neonatal.corrections', 'Spelling corrected from the printed book ({{n}})', { n: section.corrections.length })}
+                        </summary>
+                        <ul className="mt-2 space-y-1" dir="ltr">
+                            {section.corrections.map((c) => (
+                                <li key={`${c.page}-${c.printed}`}>
+                                    <span className="text-slate-400">p. {c.page}: </span>
+                                    <span className="line-through decoration-rose-400">{c.printed}</span>{' → '}<b className="text-slate-800">{c.corrected}</b>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                )}
                 <p className="mt-6 border-t border-slate-200 pt-2 font-sans text-[11px] text-slate-500">
                     {BOOK_TITLE} · {t('guidelines.neonatal.pages', 'Printed pages')} {section.pages[0]}{section.pages[1] !== section.pages[0] ? `–${section.pages[1]}` : ''}
                 </p>

@@ -388,7 +388,7 @@
      "style": "disc"
     },
     {
-     "text": "Avoid administering blood through percutaneous long lines (**PICC**). You may administer through peripheral venous cannula, central venous line or Umbilical Venos Catheter in a sterile technique. Use of umbilical arterial line for blood transfusion is only permissible after exhaustion of trials for securing a safer rote. This should be sanctioned by the Consultant.",
+     "text": "Avoid administering blood through percutaneous long lines (**PICC**). You may administer through peripheral venous cannula, central venous line or Umbilical Venous Catheter in a sterile technique. Use of umbilical arterial line for blood transfusion is only permissible after exhaustion of trials for securing a safer rote. This should be sanctioned by the Consultant.",
      "style": "disc"
     }
    ],
@@ -585,5 +585,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 338,
+   "printed": "Umbilical Venos",
+   "corrected": "Umbilical Venous"
+  }
+ ]
 }

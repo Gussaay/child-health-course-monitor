@@ -22,6 +22,7 @@ from forms import FORMS  # noqa: E402
 from signatures import SIGNATURES  # noqa: E402
 from pictures import PICTURES, REGIONS  # noqa: E402
 from typed_pages import TYPED  # noqa: E402
+from errata import apply as apply_errata  # noqa: E402
 
 PUBLIC = os.path.join(HERE, '..', '..', 'public')
 PIC_DIR = 'neonatal-guideline/book'
@@ -415,7 +416,7 @@ if __name__ == '__main__':
     ids = sys.argv[2:] or list(SECTIONS)
     os.makedirs(OUT, exist_ok=True)
     for sid in ids:
-        sec = build_section(pdf, sid)
+        sec = apply_errata(build_section(pdf, sid))   # approved spelling corrections (errata.py)
         path = os.path.join(OUT, f'{sid}.json')
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(sec, f, ensure_ascii=False, indent=1)

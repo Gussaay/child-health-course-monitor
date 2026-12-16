@@ -1,6 +1,6 @@
 {
  "id": "forward",
- "title": "Forward",
+ "title": "Foreword",
  "pages": [
   "iv",
   "iv"
@@ -10,7 +10,7 @@
   {
    "type": "h2",
    "page": "iv",
-   "text": "Forward",
+   "text": "Foreword",
    "id": "forward-1"
   },
   {
@@ -43,6 +43,13 @@
      ]
     }
    ]
+  }
+ ],
+ "corrections": [
+  {
+   "page": "iv",
+   "printed": "Forward",
+   "corrected": "Foreword"
   }
  ]
 }

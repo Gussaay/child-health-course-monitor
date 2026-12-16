@@ -694,7 +694,7 @@
   {
    "type": "p",
    "page": 417,
-   "text": "MODERATE to SEVERE Encephalopathy On clinical examination THERAPUTIC HYPOTHERMIA:",
+   "text": "MODERATE to SEVERE Encephalopathy On clinical examination THERAPEUTIC HYPOTHERMIA:",
    "id": "7.3-32"
   },
   {
@@ -1022,5 +1022,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 417,
+   "printed": "THERAPUTIC",
+   "corrected": "THERAPEUTIC"
+  }
+ ]
 }

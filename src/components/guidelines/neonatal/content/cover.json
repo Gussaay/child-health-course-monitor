@@ -28,7 +28,7 @@
   {
    "type": "h2",
    "page": "ii",
-   "text": "Declaimer",
+   "text": "Disclaimer",
    "id": "cover-4"
   },
   {
@@ -40,5 +40,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": "ii",
+   "printed": "Declaimer",
+   "corrected": "Disclaimer"
+  }
+ ]
 }

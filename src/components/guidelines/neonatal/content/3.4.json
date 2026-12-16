@@ -516,7 +516,7 @@
    "image": "neonatal-guideline/book/fig-200-1.webp",
    "pdfText": [],
    "text": [
-    "# TACHYARRHYTHIIA",
+    "# TACHYARRHYTHMIA",
     "# NARROW-QRS",
     "- **Stable** → Vagal maneuvers adenosine, propranolol or digoxin",
     "- **Unstable** → Synchronized Cardioversion",
@@ -539,5 +539,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 200,
+   "printed": "TACHYARRHYTHIIA",
+   "corrected": "TACHYARRHYTHMIA"
+  }
+ ]
 }

@@ -377,7 +377,7 @@
       "Tachycardia, cool hands, feet and nose, prolonged capillary refill, low Bp (late sign), dry mucous membrane, sunken eyes"
      ],
      [
-      "Fluid resuscitation 10ml/kg, normal saline over 30mintues asses urine output and repeat if necessary"
+      "Fluid resuscitation 10ml/kg, normal saline over 30 minutes, assess urine output and repeat if necessary"
      ]
     ],
     [
@@ -863,7 +863,7 @@
   {
    "type": "p",
    "page": 271,
-   "text": "GFR= Hight (cm)xk/Scr k=0.33 in infant <2.5kg.",
+   "text": "GFR= Height (cm)xk/Scr k=0.33 in infant <2.5kg.",
    "id": "4.9-47"
   },
   {
@@ -1061,7 +1061,7 @@
      "style": "disc"
     },
     {
-     "text": "Zappittelli M, Ambalavanan N, Askenazi DJ, et al. Developing a neonatal acuted kidney injury definition. A report form the NIDDK neonatal AKI workshop. Pediatr Res. 2017 doi: 10.1038/pr.2017.136.",
+     "text": "Zappittelli M, Ambalavanan N, Askenazi DJ, et al. Developing a neonatal acute kidney injury definition. A report from the NIDDK neonatal AKI workshop. Pediatr Res. 2017 doi: 10.1038/pr.2017.136.",
      "style": "disc"
     },
     {
@@ -1167,5 +1167,27 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 267,
+   "printed": "30mintues asses urine",
+   "corrected": "30 minutes, assess urine"
+  },
+  {
+   "page": 271,
+   "printed": "GFR= Hight (cm)",
+   "corrected": "GFR= Height (cm)"
+  },
+  {
+   "page": 273,
+   "printed": "neonatal acuted kidney",
+   "corrected": "neonatal acute kidney"
+  },
+  {
+   "page": 273,
+   "printed": "A report form the NIDDK",
+   "corrected": "A report from the NIDDK"
+  }
+ ]
 }

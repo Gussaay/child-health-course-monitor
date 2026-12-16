@@ -705,10 +705,10 @@
    "pdfText": [],
    "text": [
     "# Breastfeeding for the Normal Newborn",
-    "# Start of Breadfeeding",
-    "- Begin within the first hor hour of life (‘golden hour”)",
-    "- Provide skin-to-stin contact immediately after birth",
-    "- Feed colostrum – rich in antibiodes and nutritents",
+    "# Start of Breastfeeding",
+    "- Begin within the first hour of life (‘golden hour”)",
+    "- Provide skin-to-skin contact immediately after birth",
+    "- Feed colostrum – rich in antibodies and nutrients",
     "- No pre-lacteal feeds (no water, honey, or formula)",
     "# Type of Feeding",
     "- Exclusive breastfeeding for 6 months",
@@ -842,5 +842,32 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 212,
+   "printed": "Start of Breadfeeding",
+   "corrected": "Start of Breastfeeding"
+  },
+  {
+   "page": 212,
+   "printed": "first hor hour",
+   "corrected": "first hour"
+  },
+  {
+   "page": 212,
+   "printed": "skin-to-stin",
+   "corrected": "skin-to-skin"
+  },
+  {
+   "page": 212,
+   "printed": "antibiodes",
+   "corrected": "antibodies"
+  },
+  {
+   "page": 212,
+   "printed": "nutritents",
+   "corrected": "nutrients"
+  }
+ ]
 }

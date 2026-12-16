@@ -55,7 +55,7 @@
      "style": "disc"
     },
     {
-     "text": "Widespread blisters or erosions → may indicate hereditary Epidermolysis Bullosa or infection (HSV, Staph aures)",
+     "text": "Widespread blisters or erosions → may indicate hereditary Epidermolysis Bullosa or infection (HSV, Staph aureus)",
      "style": "disc"
     },
     {
@@ -1301,5 +1301,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 657,
+   "printed": "Staph aures",
+   "corrected": "Staph aureus"
+  }
+ ]
 }

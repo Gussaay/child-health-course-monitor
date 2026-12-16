@@ -183,7 +183,27 @@ if __name__ == '__main__':
         joined = ' '.join(a)
         for x, y in SECTIONS[sid][2].get('replace', []):
             joined = joined.replace(x, y)
+        # the approved spelling corrections (errata.py) are made to the PDF words too
+        nf = lambda t: unicodedata.normalize('NFKC', t)
+        for d in sec.get('corrections', []):
+            x = nf(d['printed'])
+            pat = (r'(?<!\w)' if re.match(r'\w', x) else '') + re.escape(x) + (r'(?!\w)' if re.search(r'\w$', x) else '')
+            joined = re.sub(pat, lambda m, d=d: nf(d['corrected']), joined)
         a = joined.split()
+        def correct_counter(pc):   # corrections inside table cells and pictures' text
+            for d in sec.get('corrections', []):
+                was, now = split(nf(d['printed'])), split(nf(d['corrected']))
+                if len(was) == 1 and len(now) == 1:
+                    for k in [k for k in pc if re.search(r'(?<!\w)' + re.escape(was[0]) + r'(?!\w)', k)]:
+                        pc[re.sub(r'(?<!\w)' + re.escape(was[0]) + r'(?!\w)', now[0], k)] += pc.pop(k)
+                elif was:
+                    while all(pc[w] >= was.count(w) for w in was) and was != now:
+                        pc.subtract(collections.Counter(was)); pc.update(collections.Counter(now))
+                        for k in [k for k in pc if pc[k] <= 0]: del pc[k]
+        for _, pc in ptables: correct_counter(pc)
+        for pc in pareas.values(): correct_counter(pc)
+        for x in areas:   # a picture's own text (pdfText) keeps the printed words: corrected the same way here
+            if x[0] != 'textform': correct_counter(x[3])
         b, btables = built_words(sec)
         ops = [op for op in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes() if op[0] != 'equal']
         # words that differ only in spacing ("90 %" / "90%", "SpO 2" / "SpO2") are the same text:

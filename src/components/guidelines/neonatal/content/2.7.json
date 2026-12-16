@@ -757,7 +757,7 @@
      "style": "dash"
     },
     {
-     "text": "If RR >70 → NG/OG feeding or intravenouse fluids.",
+     "text": "If RR >70 → NG/OG feeding or intravenous fluids.",
      "style": "dash"
     },
     {
@@ -990,5 +990,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 101,
+   "printed": "intravenouse",
+   "corrected": "intravenous"
+  }
+ ]
 }

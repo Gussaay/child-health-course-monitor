@@ -171,7 +171,7 @@
      "style": "disc"
     },
     {
-     "text": "Majority of drugs used to treat newborns are either not licensed for this age group or used off-label, therefor dose dilution is the routine practice",
+     "text": "Majority of drugs used to treat newborns are either not licensed for this age group or used off-label, therefore dose dilution is the routine practice",
      "style": "disc"
     },
     {
@@ -464,5 +464,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 514,
+   "printed": "therefor dose",
+   "corrected": "therefore dose"
+  }
+ ]
 }

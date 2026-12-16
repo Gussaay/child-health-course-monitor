@@ -113,13 +113,13 @@ export const DECISION_FLOWS = {
             a: { t: ['① **Initial Assessment**', '- Antenatal & postnatal history', '- Abdominal examination', '- Perineal examination'], o: [['', 'b']] },
             b: { t: ['② **Immediate Stabilization**', '- Airway, IV access, O₂', '- NPO + NG decompression', '- IV fluids, correct electrolytes', '- Broad-spectrum antibiotics'], o: [['', 'c']] },
             c: { t: ['③ **Investigations**', '- CBC, electrolytes, blood gases', '- X-ray abdomen (supine/erect)', '- Contrast studies', '- Ultrasound'], o: [['', 'd']] },
-            d: { t: ['④ **Suspected GIT Obstruction**', '~ Bilious vomiting · Abdominal distension · Failure to pass meconium'], o: [['Esophageal Atresia', 'e1'], ['Pyloric Stenosis', 'e2'], ['Duodenal Atresia', 'e3'], ['Jejunoileal / Colonic Atresia', 'e4'], ['Meconium Ileus', 'e5'], ['Hirschsprung’s s Disease', 'e6'], ['Anorectal Malformation', 'e7']] },
+            d: { t: ['④ **Suspected GIT Obstruction**', '~ Bilious vomiting · Abdominal distension · Failure to pass meconium'], o: [['Esophageal Atresia', 'e1'], ['Pyloric Stenosis', 'e2'], ['Duodenal Atresia', 'e3'], ['Jejunoileal / Colonic Atresia', 'e4'], ['Meconium Ileus', 'e5'], ['Hirschsprung’s Disease', 'e6'], ['Anorectal Malformation', 'e7']] },
             e1: { t: ['**Esophageal Atresia** → Surgical repair'], o: [['', 'f']] },
             e2: { t: ['**Pyloric Stenosis** → Ramstedt pyloromyotomy'], o: [['', 'f']] },
             e3: { t: ['**Duodenal Atresia** → Duodenoduodenostomy'], o: [['', 'f']] },
             e4: { t: ['**Jejunoileal / Colonic Atresia** → Resection + Anastomosis'], o: [['', 'f']] },
             e5: { t: ['**Meconium Ileus** → Contrast enema / Surgery'], o: [['', 'f']] },
-            e6: { t: ['**Hirschsprung’s s Disease** → Decompression → Pull-through'], o: [['', 'f']] },
+            e6: { t: ['**Hirschsprung’s Disease** → Decompression → Pull-through'], o: [['', 'f']] },
             e7: { t: ['**Anorectal Malformation** → Colostomy → Primary repair'], o: [['', 'f']] },
             f: { t: ['⑤ **Postoperative & Supportive Care**', '- Monitor vitals, NG output, urine output', '- Pain management', '- IV fluids + TPN', '- IV fluids + TPN', '- Gradual enteral feeding', '- Watch for complications'] },
         },
@@ -246,16 +246,16 @@ export const DECISION_FLOWS = {
     // 3.3 Shock: initial evaluation
     'fig-192-1': {
         n: {
-            a: { t: ['**Initial Stabilization**', '- Maintain alrway, breathing, an circulation (provide oxygen, start ventilation if needed)', '- Monitor HR. BP, spO , and urine output', '- Secure IV/umbilical access', '- Administer 10–20 mL/kg isotonic saline bolus if perfusion poor', '- Start emplric ambiotics (sepsis is common cause)'], o: [['', 'b']] },
+            a: { t: ['**Initial Stabilization**', '- Maintain airway, breathing, and circulation (provide oxygen, start ventilation if needed)', '- Monitor HR. BP, spO , and urine output', '- Secure IV/umbilical access', '- Administer 10–20 mL/kg isotonic saline bolus if perfusion poor', '- Start empiric antibiotics (sepsis is common cause)'], o: [['', 'b']] },
             b: { t: ['**Initial Investigations**', '- CBC, electrolytes, glucose, lactate, CRP', '- Blood culture, possibly CSE if sepsis suspected', '- Chest/abdominal X-ray', '- Consider bedside ECHO (if cardiac cause suspected)'], o: [['', 'c']] },
             c: { t: ['**Assess Response to Initial Fluid Bolus**'], o: [['If improved:', 'ok'], ['If poor response:', 'poor'], ['Targeted Management (Based on Type of Shock)', 'tm']] },
             ok: { t: ['**If improved:**', '- Continue supportive care, monitor clos-ely'] },
-            poor: { t: ['**If poor response:**', '- Give 2nd bolus (10–20 mL/kg)', '- If still no improvenet + start vasopressor/ intorepe (e.g). clopamine, epinephrine)', '- Evaluate for cause of shock (cardlac, septic, adrenal, or other)'] },
+            poor: { t: ['**If poor response:**', '- Give 2nd bolus (10–20 mL/kg)', '- If still no improvement + start vasopressor/ inotrope (e.g. dopamine, epinephrine)', '- Evaluate for cause of shock (cardiac, septic, adrenal, or other)'] },
             tm: { t: ['**Targeted Management** (Based on Type of Shock)'], o: [['Cardlogenic', 't1'], ['Septic', 't2'], ['Adrenal / Cortisol Deficiency', 't3']] },
             t1: { t: ['- Oxygen cautious fluids. monitor closely'], o: [['', 'mon']] },
-            t2: { t: ['- Continue antiblotics. fluid resuscitation, start vasopre-sors if neeale, identify infec.'], o: [['', 'mon']] },
-            t3: { t: ['- Givc Hydrocortisone 1 mg/kg 1V repeat every & hours if responsive'], o: [['', 'mon']] },
-            mon: { t: ['**Ongoing Monitoring**', '- Reassess vitals, perfusion, lactate, urine outpot. +, glucose.', '- Adjust fluids and intoropes based on response', '- Repeat ECHO/labs if shock persists to improve reonatal survival.'] },
+            t2: { t: ['- Continue antibiotics. fluid resuscitation, start vasopressors if needed, identify infec.'], o: [['', 'mon']] },
+            t3: { t: ['- Give Hydrocortisone 1 mg/kg IV repeat every & hours if responsive'], o: [['', 'mon']] },
+            mon: { t: ['**Ongoing Monitoring**', '- Reassess vitals, perfusion, lactate, urine output. +, glucose.', '- Adjust fluids and inotropes based on response', '- Repeat ECHO/labs if shock persists to improve neonatal survival.'] },
         },
     },
     // 3.3 Causes of shock
@@ -287,8 +287,8 @@ export const DECISION_FLOWS = {
     // 3.4 Tachy- and bradyarrhythmia
     'fig-200-1': {
         n: {
-            a: { t: ['# 3.4.6 Management Algorithm: Tachyarrhythmia and Bradyarrhythmia'], o: [['TACHYARRHYTHIIA', 'tachy'], ['BRADYARRHYTHMIA', 'brady']] },
-            tachy: { t: ['# TACHYARRHYTHIIA'], o: [['NARROW-QRS', 'nq'], ['WIDE-QRS', 'wq']] },
+            a: { t: ['# 3.4.6 Management Algorithm: Tachyarrhythmia and Bradyarrhythmia'], o: [['TACHYARRHYTHMIA', 'tachy'], ['BRADYARRHYTHMIA', 'brady']] },
+            tachy: { t: ['# TACHYARRHYTHMIA'], o: [['NARROW-QRS', 'nq'], ['WIDE-QRS', 'wq']] },
             nq: { t: ['# NARROW-QRS'], o: [['Stable', 'nqs'], ['Unstable', 'nqu']] },
             nqs: { t: ['Vagal maneuvers adenosine, propranolol or digoxin'] },
             nqu: { t: ['Synchronized Cardioversion'] },
@@ -303,7 +303,7 @@ export const DECISION_FLOWS = {
     // 4.3 Insufficient breast milk
     'fig-219-1': {
         n: {
-            s1: { t: ['# STEP 1 Counselling on Breastfeeding Technique', '- Assess and correct attachment and positioning', '- Encourage frequent breasfeeding (8–12 times daily)', '- Provide skin-to-skin contact', '- Reassure mother'], o: [['', 's2']] },
+            s1: { t: ['# STEP 1 Counselling on Breastfeeding Technique', '- Assess and correct attachment and positioning', '- Encourage frequent breastfeeding (8–12 times daily)', '- Provide skin-to-skin contact', '- Reassure mother'], o: [['', 's2']] },
             s2: { t: ['# STEP 2 Expressed Breast Milk (EBM)', '- Teach hand expression or pump use', '- Collect and store EBM safely', '- Offer EBM by cup, spoon, or IG tube'], o: [['', 's3']] },
             s3: { t: ['# STEP 3 Wet nurse Feeding', '- Identify a healthy wet nurse', '- Conduct medical screening for safety'], o: [['', 's4']] },
             s4: { t: ['# STEP 4 Alternative Milk (BMS', '- Use only if none of the above options are available', '- Requires physician approval'] },
@@ -407,7 +407,7 @@ export const DECISION_FLOWS = {
             q: { t: ['**Blood Glucose level stable?**'], o: [['YES', 'yes'], ['NO', 'no']] },
             yes: { t: ['Discontinue insulin infusion', 'Check blood gGlucose 4hrly'] },
             no: { t: ['Consider insulin dependence', 'Refer to Endocrinology for further Management'], o: [['', 'dep']] },
-            dep: { t: ['**Baby considered to have insulin dependence if:**', '-BG levels persistently exceeds 10-15mmoll/L despite GIR reduced to 4-7mg/kg/hr', '- Secondary causes addressed (Sepsis, Stress, Medications)', '-Glycosuria remains > +2 or +3', '-Clinical signs of:', '-- Osmotic diuresis', '-- Electrolytes imbalance', '-- Failure to thrive'] },
+            dep: { t: ['**Baby considered to have insulin dependence if:**', '-BG levels persistently exceeds 10-15mmol/L despite GIR reduced to 4-7mg/kg/hr', '- Secondary causes addressed (Sepsis, Stress, Medications)', '-Glycosuria remains > +2 or +3', '-Clinical signs of:', '-- Osmotic diuresis', '-- Electrolytes imbalance', '-- Failure to thrive'] },
         },
     },
     // 5.5 Jaundice
@@ -439,9 +439,9 @@ export const DECISION_FLOWS = {
         n: {
             a: { t: ['**Neonate with jaundice > 14 days**'], o: [['', 'b']] },
             b: { t: ['**Confirm conjugated hyperbilirubinemia**', 'Direct bilirubin > 1 mg/dL (if TSB < 5) OR > 20% of TSB (if TSB > 5)'], o: [['', 'c']] },
-            c: { t: ['**Initial Clinical Clues** History & Exam', '- Dark urine? Acholic stools?', '- Dysmorphic features (e.g. Alagille syndrome)', '- Hepatosplenomegaly', '- Growth fallure, bleeding, infection'], o: [['', 'd']] },
+            c: { t: ['**Initial Clinical Clues** History & Exam', '- Dark urine? Acholic stools?', '- Dysmorphic features (e.g. Alagille syndrome)', '- Hepatosplenomegaly', '- Growth failure, bleeding, infection'], o: [['', 'd']] },
             d: { t: ['# Laboratory Evaluation', '**Liver Function & Synthetic Tests**', '- AST, ALT, ALP, GGT', '- Albumin, PT/INR', '- CBC (anemia, Infection)', '**Metabolic & Endocrine Screen**', '- Galactosemia screen, tyrosinemia, aminolognic acids', '- TSH, cortisol, ACTH', '**Infection Workup**', '- TORCH (esp, CMV, HSV)', '- Blood/urine cultures'], o: [['', 'e']] },
-            e: { t: ['# Specialized Tests', '**Liver Biopsy**', '- Differentiates biliary atresia vs neonatal hepatifis/ metabolic disease', '**Intreoperative Cholangiogram**', '- Gold standard for biliary atresia diagnosis'] },
+            e: { t: ['# Specialized Tests', '**Liver Biopsy**', '- Differentiates biliary atresia vs neonatal hepatitis/ metabolic disease', '**Intreoperative Cholangiogram**', '- Gold standard for biliary atresia diagnosis'] },
         },
     },
     // 5.9 Cholestatic jaundice management
@@ -504,13 +504,13 @@ export const DECISION_FLOWS = {
     // 8.1 TSH screening
     'tsh-screening': {
         n: {
-            a: { t: ['# TSH Capillry Blood (48-72 hrs)'], o: [['<20 mIU/L Normal', 'n'], ['20-60 Borderline', 'b'], ['>60mIU/L', 'c']] },
+            a: { t: ['# TSH Capillary Blood (48-72 hrs)'], o: [['<20 mIU/L Normal', 'n'], ['20-60 Borderline', 'b'], ['>60mIU/L', 'c']] },
             n: { t: ['**<20 mIU/L Normal**'] },
             b: { t: ['**Do FT₄ on same sample**'], o: [['FT₄ >80 mmol/L (Normal)', 'n2'], ['FT₄ <80 mmol/L', 'c']] },
             n2: { t: ['**FT₄ >80 mmol/L (Normal)**'] },
-            c: { t: ['**Call for Confirmatory Test FT₄, TSH**'], o: [['Normal', 'cn'], ['Abnoraml', 'ca']] },
+            c: { t: ['**Call for Confirmatory Test FT₄, TSH**'], o: [['Normal', 'cn'], ['Abnormal', 'ca']] },
             cn: { t: ['**Normal**'] },
-            ca: { t: ['**Abnoraml Treat, Thyroid scan or U/S**'] },
+            ca: { t: ['**Abnormal Treat, Thyroid scan or U/S**'] },
         },
     },
     // 8.2 Ambiguous genitalia
@@ -522,7 +522,7 @@ export const DECISION_FLOWS = {
             d: { t: ['# ITS MANAGEMENT', 'MULTIDISCIPLINARY TEAM'], o: [['', 'e']] },
             e: { t: ['DISCUSS TREATMENT OPTIONS'], o: [['', 'f']] },
             f: { t: ['FAMILY COUNSELLING'], o: [['', 'g']] },
-            g: { t: ['SURGICAL INTERVENTTION'] },
+            g: { t: ['SURGICAL INTERVENTION'] },
         },
     },
     // 9.13 Syphilis
@@ -549,7 +549,7 @@ export const DECISION_FLOWS = {
             yes: { t: ['✓ Active TB Disease Confirmed', '**Admission & Isolation**', '- Admit neonate immediately', '- Isolate if mother remains infectious'], o: [['', 'y2']] },
             y2: { t: ['**Treatment — 4-Drug Regimen**', '- Isoniazid (H) + Rifampicin (R) + Pyrazinamide (Z) + Ethambutol (E)', '- Commence immediately upon diagnosis', '- Duration: 6–12 months depending on disease severity'], o: [['', 'y3']] },
             y3: { t: ['**Follow-Up Monitoring**', '- Repeat Chest X-Ray and laboratory investigations', '- Monitor for drug toxicity throughout treatment'] },
-            no: { t: ['✕ No Active TB Disease / Latent TB Infection', '**Separation & Breastfeeding**', '- Separate neonate ONLY if mother is highly infectious, MDR-TB, or non-adherent', '- Encourage breastheeding in all other cases'], o: [['', 'n2']] },
+            no: { t: ['✕ No Active TB Disease / Latent TB Infection', '**Separation & Breastfeeding**', '- Separate neonate ONLY if mother is highly infectious, MDR-TB, or non-adherent', '- Encourage breastfeeding in all other cases'], o: [['', 'n2']] },
             n2: { t: ['**Treatment — Isoniazid Preventive Therapy (IPT)**', '- Isoniazid (H): 10–15 mg/kg daily', '- Duration: 6 months'], o: [['', 'n3']] },
             n3: { t: ['**Follow-Up at 6 Months**', '- Repeat TST / IGRA at 6 months', '- If TST/IGRA positive → Re-evaluate for active TB disease'] },
         },

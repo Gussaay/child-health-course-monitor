@@ -446,7 +446,7 @@
     "D5 Dextrose 5% · D10 Dextrose 10% · D12.5 Dextrose 12.5% · D15 Dextrose 15% · D20 Dextrose 20%",
     "**Abbreviations:**",
     "D5W = 5% Dextrose in Water · D10W = 10% Dextrose in Water · D50W = 50% Dextrose in Water",
-    "NS = Normal Saline 0.9% · ½NS = Half Normal Saline 0.45% · ½NS = Quarter Normal Saline 0.225% · ½NS = One-Fifth Normal Saline 0.18%",
+    "NS = Normal Saline 0.9% · ½NS = Half Normal Saline 0.45% · ¼NS = Quarter Normal Saline 0.225% · ⅕NS = One-Fifth Normal Saline 0.18%",
     "# D5 ½NS",
     "~ 5% Dextrose + Half Normal Saline",
     "- Take 500 ml bag of Normal Saline (NS 0.9%)",
@@ -505,5 +505,17 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 205,
+   "printed": "½NS = Quarter",
+   "corrected": "¼NS = Quarter"
+  },
+  {
+   "page": 205,
+   "printed": "½NS = One-Fifth",
+   "corrected": "⅕NS = One-Fifth"
+  }
+ ]
 }

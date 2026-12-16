@@ -1014,7 +1014,7 @@
     "> MULTIDISCIPLINARY TEAM",
     "> DISCUSS TREATMENT OPTIONS",
     "> FAMILY COUNSELLING",
-    "> SURGICAL INTERVENTTION"
+    "> SURGICAL INTERVENTION"
    ],
    "region": {
     "pdf_page": 485,
@@ -1028,5 +1028,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 461,
+   "printed": "INTERVENTTION",
+   "corrected": "INTERVENTION"
+  }
+ ]
 }

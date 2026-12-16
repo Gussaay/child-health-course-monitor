@@ -43,7 +43,7 @@
   {
    "type": "p",
    "page": 705,
-   "text": "**Oxygenation** is affected by several factors such as the inspired oxygen concentration (FiO_2), mean airway pressure (MAP), the area of the gas exchange surface and diffusion across it.",
+   "text": "**Oxygenation** is affected by several factors such as the inspired oxygen concentration (FiO₂), mean airway pressure (MAP), the area of the gas exchange surface and diffusion across it.",
    "id": "13.6-5"
   },
   {
@@ -51,12 +51,12 @@
    "page": 705,
    "items": [
     {
-     "text": "To change oxygenation (PaO_2):",
+     "text": "To change oxygenation (PaO₂):",
      "style": "num",
      "num": "1.",
      "items": [
       {
-       "text": "Alter the FiO_2",
+       "text": "Alter the FiO₂",
        "style": "num",
        "num": "1."
       },
@@ -79,7 +79,7 @@
   {
    "type": "h4",
    "page": 705,
-   "text": "To change ventilation (PaCO_2):",
+   "text": "To change ventilation (PaCO₂):",
    "id": "13.6-8"
   },
   {
@@ -136,11 +136,11 @@
      "style": "disc"
     },
     {
-     "text": "Increase FiO_2 in increments of **5%** until an improvement.",
+     "text": "Increase FiO₂ in increments of **5%** until an improvement.",
      "style": "disc"
     },
     {
-     "text": "If significant increase in FiO_2 need to exclude pneumothorax.",
+     "text": "If significant increase in FiO₂ need to exclude pneumothorax.",
      "style": "disc"
     },
     {
@@ -247,7 +247,7 @@
    "page": 707,
    "items": [
     {
-     "text": "Continuous SpO_2 monitoring",
+     "text": "Continuous SpO₂ monitoring",
      "style": "disc"
     },
     {
@@ -581,7 +581,7 @@
   {
    "type": "p",
    "page": 710,
-   "text": "The bottom display allows you to set rate (Backup), Max Ti, PEEP, PIP and FiO_2",
+   "text": "The bottom display allows you to set rate (Backup), Max Ti, PEEP, PIP and FiO₂",
    "id": "13.6-41"
   },
   {
@@ -604,7 +604,7 @@
      "num": "3."
     },
     {
-     "text": "**PEEP** usually started at **5-6\\ cm\\ H_2O**.",
+     "text": "**PEEP** usually started at **5-6 cmH₂O**.",
      "style": "num",
      "num": "4."
     },
@@ -674,7 +674,7 @@
      "style": "disc"
     },
     {
-     "text": "A **short single nasal prong** may be used to deliver nCPAP during initial stabilisation in the delivery suite and during transfer to the NICU. An endotracheal tube should be cut **5cm** from the bevel and inserted approximately **1.5cms** into either nostril with the bevel pointing up. This should be held securely in place and taped in the same way as an endotracheal tube for intubation. Gas can be delivered via the Neopuff ® device at a pressure of **5-8 cmH_2O**.",
+     "text": "A **short single nasal prong** may be used to deliver nCPAP during initial stabilisation in the delivery suite and during transfer to the NICU. An endotracheal tube should be cut **5cm** from the bevel and inserted approximately **1.5cms** into either nostril with the bevel pointing up. This should be held securely in place and taped in the same way as an endotracheal tube for intubation. Gas can be delivered via the Neopuff ® device at a pressure of **5-8 cmH₂O**.",
      "style": "disc"
     }
    ],
@@ -699,7 +699,7 @@
      "style": "disc"
     },
     {
-     "text": "An initial nCPAP pressure should be set between **7-8 cm\\ H2O**. CPAP can be weaned by reducing the pressure in steps of **1\\ cm\\ H_2O** to a minimum of **4-5\\ cm\\ H_2O** or by weaning off nCPAP to low flow oxygen/room air at the consultants discretion.",
+     "text": "An initial nCPAP pressure should be set between **7-8 cm\\ H2O**. CPAP can be weaned by reducing the pressure in steps of **1 cmH₂O** to a minimum of **4-5 cmH₂O** or by weaning off nCPAP to low flow oxygen/room air at the consultants discretion.",
      "style": "disc"
     },
     {
@@ -823,7 +823,7 @@
   {
    "type": "h4",
    "page": 712,
-   "text": "When to Change Mode of Support back to NPCAP",
+   "text": "When to Change Mode of Support back to NPCPAP",
    "id": "13.6-58"
   },
   {
@@ -893,5 +893,42 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 704,
+   "printed": "FiO_2",
+   "corrected": "FiO₂"
+  },
+  {
+   "page": 704,
+   "printed": "PaO_2",
+   "corrected": "PaO₂"
+  },
+  {
+   "page": 704,
+   "printed": "PaCO_2",
+   "corrected": "PaCO₂"
+  },
+  {
+   "page": 704,
+   "printed": "SpO_2",
+   "corrected": "SpO₂"
+  },
+  {
+   "page": 704,
+   "printed": "cmH_2O",
+   "corrected": "cmH₂O"
+  },
+  {
+   "page": 704,
+   "printed": "\\ cm\\ H_2O",
+   "corrected": "cmH₂O"
+  },
+  {
+   "page": 712,
+   "printed": "back to NPCAP",
+   "corrected": "back to NPCPAP"
+  }
+ ]
 }

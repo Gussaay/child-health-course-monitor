@@ -302,11 +302,23 @@
   {
    "type": "p",
    "page": 656,
-   "text": "1- American Academy of Pediatrics(AA), Committee on genetics, health supervision for children with Down syndrome.Pediatrics,2022;149(5):e2022057010 2- Royal College of paediatrics and Child health(RCPCH). Down syndrome medical interest group(DSMIG,UK), clinical guiodelines 3- Wison GN,Cooley WC. Preventive management of children with congenital anomalies and syndromes. Cambridge University Press 4- Bull MJ. Down Syndrome, N ENGl J Med. 2020;382:2344-2352",
+   "text": "1- American Academy of Pediatrics(AA), Committee on genetics, health supervision for children with Down syndrome.Pediatrics,2022;149(5):e2022057010 2- Royal College of paediatrics and Child health(RCPCH). Down syndrome medical interest group(DSMIG,UK), clinical guidelines 3- Wilson GN,Cooley WC. Preventive management of children with congenital anomalies and syndromes. Cambridge University Press 4- Bull MJ. Down Syndrome, N ENGl J Med. 2020;382:2344-2352",
    "id": "12.3-16"
   }
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 656,
+   "printed": "guiodelines",
+   "corrected": "guidelines"
+  },
+  {
+   "page": 656,
+   "printed": "Wison GN",
+   "corrected": "Wilson GN"
+  }
+ ]
 }

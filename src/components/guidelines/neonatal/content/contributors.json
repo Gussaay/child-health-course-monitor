@@ -667,7 +667,7 @@
      ],
      [
       "Al-Neelain University. Noura Center for pediatric kidney disease and transplant.",
-      "Midical City Muscat"
+      "Medical City Muscat"
      ]
     ],
     [
@@ -984,5 +984,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": "xiv",
+   "printed": "Midical City",
+   "corrected": "Medical City"
+  }
+ ]
 }

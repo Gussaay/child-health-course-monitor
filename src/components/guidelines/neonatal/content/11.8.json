@@ -206,7 +206,7 @@
   {
    "type": "h3",
    "page": 601,
-   "text": "11.8.7 SURGICAL MANAGEMENT OF GASTROSCHESIS:",
+   "text": "11.8.7 SURGICAL MANAGEMENT OF GASTROSCHISIS:",
    "id": "11.8-14"
   },
   {
@@ -378,5 +378,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 601,
+   "printed": "GASTROSCHESIS",
+   "corrected": "GASTROSCHISIS"
+  }
+ ]
 }

@@ -281,7 +281,7 @@
    "page": 635,
    "items": [
     {
-     "text": "**General:** hypotoniaa (80%), joint hyperflexibility (80%),",
+     "text": "**General:** hypotonia (80%), joint hyperflexibility (80%),",
      "style": "disc"
     },
     {
@@ -2271,5 +2271,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 635,
+   "printed": "hypotoniaa",
+   "corrected": "hypotonia"
+  }
+ ]
 }

@@ -424,7 +424,7 @@
    "section": "8.1",
    "page": 453,
    "kind": "figure",
-   "title": "TSH Capillry Blood (48-72 hrs)",
+   "title": "TSH Capillary Blood (48-72 hrs)",
    "group": "chart",
    "image": "neonatal-guideline/book/tsh-screening.webp",
    "pdfText": [
@@ -446,7 +446,7 @@
     "scan or U/S"
    ],
    "text": [
-    "# TSH Capillry Blood (48-72 hrs)",
+    "# TSH Capillary Blood (48-72 hrs)",
     "- **<20 mIU/L Normal**",
     "- **20-60 Borderline** → **Do FT₄ on same sample**",
     "-- **FT₄ >80 mmol/L (Normal)**",
@@ -454,7 +454,7 @@
     "- **>60mIU/L** → Call for Confirmatory Test",
     "> **Call for Confirmatory Test FT₄, TSH**",
     "- **Normal**",
-    "- **Abnoraml Treat, Thyroid scan or U/S**"
+    "- **Abnormal Treat, Thyroid scan or U/S**"
    ],
    "region": {
     "pdf_page": 477,
@@ -468,5 +468,17 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 453,
+   "printed": "Capillry",
+   "corrected": "Capillary"
+  },
+  {
+   "page": 453,
+   "printed": "Abnoraml",
+   "corrected": "Abnormal"
+  }
+ ]
 }

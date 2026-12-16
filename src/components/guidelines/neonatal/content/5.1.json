@@ -325,7 +325,7 @@
       "plus pneumatosis Intestinalis."
      ],
      [
-      "NPO, NGT drainage Parenteral nut. Amp + Genta + clindamycin or metronidazol",
+      "NPO, NGT drainage Parenteral nut. Amp + Genta + clindamycin or metronidazole",
       "Inv: CBC, Blood C/S, electrolytes, stool",
       "occult blood, Surgical cons."
      ]
@@ -403,5 +403,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 276,
+   "printed": "metronidazol",
+   "corrected": "metronidazole"
+  }
+ ]
 }

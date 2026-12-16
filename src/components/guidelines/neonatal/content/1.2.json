@@ -476,7 +476,7 @@
      "style": "circle"
     },
     {
-     "text": "Compatible Macgill’s Forceps",
+     "text": "Compatible Magill’s Forceps",
      "style": "circle"
     },
     {
@@ -679,5 +679,12 @@
  ],
  "charts": [],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 23,
+   "printed": "Macgill",
+   "corrected": "Magill"
+  }
+ ]
 }

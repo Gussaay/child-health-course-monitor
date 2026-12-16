@@ -32,7 +32,7 @@
      "style": "circle"
     },
     {
-     "text": "After washing and gelling, the hands should not touch anything else before touching the the incubator doors using the elbows.",
+     "text": "After washing and gelling, the hands should not touch anything else before touching the incubator doors using the elbows.",
      "style": "circle"
     },
     {
@@ -189,5 +189,12 @@
   }
  ],
  "forms": [],
- "signatures": []
+ "signatures": [],
+ "corrections": [
+  {
+   "page": 685,
+   "printed": "touching the the incubator",
+   "corrected": "touching the incubator"
+  }
+ ]
 }
