@@ -44,6 +44,7 @@ export const INTERACTIVE_TARGETS = [
     { key: 'IMNCI:protocol', service: 'IMNCI', label: 'IMNCI interactive protocol', path: '/protocols-guidelines?div=IMNCI&sec=protocol' },
     { key: 'IMNCI:forms', service: 'IMNCI', label: 'IMNCI forms', path: '/protocols-guidelines?div=IMNCI&sec=forms' },
     { key: 'Small & Sick Newborn:protocol', service: 'Small & Sick Newborn', label: 'National neonatal guidelines (interactive)', path: '/protocols-guidelines?div=Small+%26+Sick+Newborn&sec=protocol' },
+    { key: 'EmONC:protocol', service: 'EmONC', label: 'RH guideline: maternal death protocols (interactive, RH site)', path: '/protocols-guidelines?div=EmONC&sec=protocol' },
     { key: 'Small & Sick Newborn:forms', service: 'Small & Sick Newborn', label: 'National neonatal guidelines forms', path: '/protocols-guidelines?div=Small+%26+Sick+Newborn&sec=forms' },
 ];
 export const interactiveTargetsFor = (service) => INTERACTIVE_TARGETS.filter((x) => x.service === service);

@@ -31,8 +31,8 @@ describe('get-the-app banner', () => {
 
 describe('open-in-app link', () => {
     it('opens the same page of the same site in the app, else downloads it', () => {
-        expect(appIntentUrl('https://emonc-sudan.web.app/public/survey/abc?state=Kassala', 'https://x/app.apk?alt=media'))
-            .toBe('intent://emonc-sudan.web.app/public/survey/abc?state=Kassala#Intent;scheme=https;package=com.nchp.monitoring.app;S.browser_fallback_url=https%3A%2F%2Fx%2Fapp.apk%3Falt%3Dmedia;end');
+        expect(appIntentUrl('https://rh-sudan.web.app/public/survey/abc?state=Kassala', 'https://x/app.apk?alt=media'))
+            .toBe('intent://rh-sudan.web.app/public/survey/abc?state=Kassala#Intent;scheme=https;package=com.nchp.monitoring.app;S.browser_fallback_url=https%3A%2F%2Fx%2Fapp.apk%3Falt%3Dmedia;end');
     });
     it('gives no link off the live sites', () => {
         expect(appIntentUrl('http://localhost:5173/public/survey/abc', '')).toBe('');

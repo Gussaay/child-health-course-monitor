@@ -545,6 +545,34 @@ export async function saveFacilitySnapshot(payload, externalBatch = null) {
     return facilityId;
 }
 
+// Facility edits made from the mentorship forms (adding or updating a health
+// worker, or the facility data form opened during a visit) are saved straight
+// to the facility, with a history snapshot, instead of waiting in
+// facilitySubmissions for approval. firestore.rules lets anyone who may use
+// the mentorship link create and update healthFacilities / facilitySnapshots;
+// if the rules still refuse, the edit falls back to the approval queue.
+export async function saveFacilityFromMentorship(payload, editorIdentifier = 'SkillsMentorshipForm') {
+    const { submissionId, status, submittedAt, originalFacilityId, ...clean } = payload || {};
+    const data = {
+        ...clean,
+        id: clean.id || originalFacilityId || undefined,
+        date_of_visit: clean.date_of_visit || new Date().toISOString().split('T')[0],
+        updated_by: clean.updated_by || editorIdentifier,
+        'اخر تحديث': new Date().toISOString(),
+    };
+    Object.keys(data).forEach((k) => data[k] === undefined && delete data[k]);
+    try {
+        return await saveFacilitySnapshot(data);
+    } catch (error) {
+        // An account the rules do not let write facilities (or rules not yet
+        // deployed) must not lose the edit: queue it for approval as before.
+        if (error?.code !== 'permission-denied') throw error;
+        console.warn('Direct facility save refused; sending it for approval instead.', error);
+        await submitFacilityDataForApproval(data, editorIdentifier);
+        return data.id || null;
+    }
+}
+
 export async function upsertHealthFacility(payload) {
     if (!payload.date_of_visit) {
         payload.date_of_visit = new Date().toISOString().split('T')[0];

@@ -20,8 +20,8 @@ const SITES = {
   "imnci-courses-monitor.firebaseapp.com": { name: "National Child Health Program", image: "https://imnci-courses-monitor.web.app/og-main.png" },
   "ch-sudan.web.app": { name: "Sudan Child Health Online Training and Guidelines", image: "https://ch-sudan.web.app/og-ch.png" },
   "ch-sudan.firebaseapp.com": { name: "Sudan Child Health Online Training and Guidelines", image: "https://ch-sudan.web.app/og-ch.png" },
-  "emonc-sudan.web.app": { name: "Emergency Obstetrics and Newborn Care (EmONC)", image: "https://emonc-sudan.web.app/emonc-logo.png" },
-  "emonc-sudan.firebaseapp.com": { name: "Emergency Obstetrics and Newborn Care (EmONC)", image: "https://emonc-sudan.web.app/emonc-logo.png" },
+  "rh-sudan.web.app": { name: "National Reproductive Health Program", image: "https://rh-sudan.web.app/emonc-logo.png" },
+  "rh-sudan.firebaseapp.com": { name: "National Reproductive Health Program", image: "https://rh-sudan.web.app/emonc-logo.png" },
 };
 
 exports.libraryLinkPage = onRequest({ region: "us-central1", memory: "256MiB", timeoutSeconds: 20 }, async (req, res) => {

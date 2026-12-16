@@ -21,7 +21,7 @@ env:
   # Each one runs its site's web build (VITE_SITE=<name>) and is built only
   # once google-services.json has its package (Firebase console, Add app >
   # Android); until then it is skipped and the NCHP app ships as before.
-  SITE_APPS: "emonc:com.nchp.monitoring.emonc:EmONC_APP_v ch:com.nchp.monitoring.ch:CH_Sudan_APP_v"
+  SITE_APPS: "emonc:com.nchp.monitoring.emonc:RH_Program_APP_v ch:com.nchp.monitoring.ch:CH_Sudan_APP_v"
 
 # =============================================================================
 # The pipeline is split so one broken thing stops only what depends on it.
@@ -354,8 +354,8 @@ jobs:
           cp -rp dist/assets previous-assets
 
       # No `target`, so this publishes every site listed in firebase.json from
-      # the same dist/: imnci-courses-monitor, ch-sudan and emonc-sudan. The
-      # EmONC site picks its Courses-only mode from its address (src/siteMode.js).
+      # the same dist/: imnci-courses-monitor, ch-sudan and rh-sudan.
+      # The RH site picks its Courses-only mode from its address (src/siteMode.js).
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
@@ -384,7 +384,7 @@ jobs:
           KEEP_VERSIONS: 5
         run: |
           TOKEN=$(gcloud auth print-access-token)
-          for SITE in imnci-courses-monitor ch-sudan emonc-sudan; do
+          for SITE in imnci-courses-monitor ch-sudan rh-sudan; do
             if curl -fsS -X PATCH \
                 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
                 -d "{\"maxVersions\": $KEEP_VERSIONS}" \
@@ -423,7 +423,7 @@ jobs:
       # main site is already live at this point and must not be held back.
       - name: Check the extra sites
         run: |
-          for SITE in ch-sudan emonc-sudan; do
+          for SITE in ch-sudan rh-sudan; do
             if curl -fsSL "https://${SITE}.web.app/latest/update.json?t=$(date +%s)" | grep -q "${{ needs.build.outputs.build_version }}"; then
               echo "${SITE} is live."
             else
@@ -628,6 +628,13 @@ jobs:
               android/app/build/outputs/apk/$NAME/release/app-$NAME-release-aligned.apk \
               gs://imnci-courses-monitor.firebasestorage.app/apks/${PREFIX}${BUILD_VERSION}.apk \
               --cache-control="public, max-age=31536000, immutable"
+            # RH apps installed before the rename look for the old file name.
+            if [ "$NAME" = emonc ]; then
+              gcloud storage cp \
+                android/app/build/outputs/apk/$NAME/release/app-$NAME-release-aligned.apk \
+                gs://imnci-courses-monitor.firebasestorage.app/apks/EmONC_APP_v${BUILD_VERSION}.apk \
+                --cache-control="public, max-age=31536000, immutable"
+            fi
           done
 
   # ---------------------------------------------------------------------------

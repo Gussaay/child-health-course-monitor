@@ -11,7 +11,7 @@ import {
 import { getAuth } from "firebase/auth";
 
 import { GenericFacilityForm, IMNCIFormFields, SaveStatusModal } from '../FacilityForms.jsx'; 
-import { submitFacilityDataForApproval } from '../../data';
+import { saveFacilityFromMentorship } from '../../data';
 
 import FormPdfButton from '../FormPdfButton';
 import { PrintModeProvider, usePrintMode } from '../pdfPrint';
@@ -966,7 +966,7 @@ const SkillsAssessmentForm = forwardRef((props, ref) => {
                             initialData={facility}
                             onSave={async (formData) => {
                                 try {
-                                    await submitFacilityDataForApproval(formData);
+                                    await saveFacilityFromMentorship(formData, auth.currentUser?.email || 'SkillsMentorshipForm');
                                     setToast({ show: true, message: "تم تحديث المنشأة بنجاح", type: 'success' });
                                     setIsFacilityModalOpen(false);
                                 } catch (error) {
@@ -978,7 +978,7 @@ const SkillsAssessmentForm = forwardRef((props, ref) => {
                             title="بيانات خدمة IMNCI"
                             subtitle={`تحديث البيانات للمنشأة: ${facility['اسم_المؤسسة'] || '...'}`}
                             isPublicForm={false}
-                            saveButtonText={t('mentorship_extra.skills_assessment.submit_for_approval', 'Submit for Approval')}
+                            saveButtonText={t('mentorship_extra.skills_assessment.save_facility', 'Save facility data')}
                             cancelButtonText={t('mentorship_extra.skills_assessment.close', 'Close')}
                         >
                             {(props) => <IMNCIFormFields {...props} />}

@@ -1,6 +1,6 @@
 // src/components/GetAppBanner.jsx
 //
-// Every site has its own Android app (main: NCHP, emonc-sudan: EmONC,
+// Every site has its own Android app (main: NCHP, rh-sudan: National Reproductive Health Program,
 // ch-sudan: Child Health Sudan). A phone that opens a site in its browser
 // most likely does not have that site's app, so this bar offers it:
 //   Open in the app   (shared links only) opens this same page in the app if

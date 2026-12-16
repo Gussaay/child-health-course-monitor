@@ -12,8 +12,8 @@ describe('EmONC start page', () => {
     const html = makeEmoncHtml(source);
 
     it('uses the EmONC title, description, logo and manifest', () => {
-        expect(html).toContain('<title>Emergency Obstetrics and Newborn Care (EmONC)</title>');
-        expect(html).toMatch(/<meta name="description" content="Emergency Obstetrics and Newborn Care \(EmONC\)/);
+        expect(html).toContain('<title>National Reproductive Health Program</title>');
+        expect(html).toMatch(/<meta name="description" content="National Reproductive Health Program/);
         expect(html).toMatch(/<link rel="icon"[^>]*href="\/emonc-logo.png"/);
         expect(html).toMatch(/<link rel="apple-touch-icon" href="\/emonc-logo.png"/);
         expect(html).toContain('href="/emonc.webmanifest"');

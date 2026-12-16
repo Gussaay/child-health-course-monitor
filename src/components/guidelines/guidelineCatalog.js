@@ -13,7 +13,11 @@ export const AGE_GROUPS = [
     { key: 'childhood', label: 'Childhood', hint: '1 month to 9 years: IMNCI, iCCM, ETAT', tone: 'sky' },
     { key: 'adolescent', label: 'Adolescent', hint: '10 to 19 years', tone: 'violet' },
 ];
-export const isAgeGroup = (key) => AGE_GROUPS.some((a) => a.key === key);
+// Reproductive health: not an age group, and shown only on the RH site
+// (rh-sudan.web.app, the National Reproductive Health Program), first on the
+// first page. Its guidelines carry `rhOnly`.
+export const RH_GROUP = { key: 'rh', label: 'Reproductive Health', hint: 'Maternal and reproductive health protocols', tone: 'rose' };
+export const isAgeGroup = (key) => AGE_GROUPS.some((a) => a.key === key) || key === RH_GROUP.key;
 
 // The programme divisions (of the Child Health Library) under each age group.
 // Divisions in none of them are not listed, except those in SHARED_DIVISIONS
@@ -23,6 +27,7 @@ export const AGE_DIVISIONS = {
     newborn: [],
     childhood: [],
     adolescent: [],
+    rh: [],
 };
 export const SHARED_DIVISIONS = ['Program Management'];
 export const ageOfDivision = (div) => Object.keys(AGE_DIVISIONS).find((a) => AGE_DIVISIONS[a].includes(div))
@@ -54,6 +59,21 @@ export const BUILTIN_GUIDELINES = [
         cover: '',
         status: 'published',
         short: 'IMNCI',
+    },
+    {
+        // Built from the PDF (scripts/rh-guideline); a draft until its
+        // editors check it against the book and publish it in Settings.
+        id: 'rh-maternal-death',
+        ageGroup: 'rh',
+        div: 'EmONC',
+        rhOnly: true,
+        title: 'Management Protocols of Main Causes of Maternal Death',
+        years: '2025',
+        description: 'The national protocols of the Reproductive Health Program for the main direct and indirect causes of maternal death: post partum hemorrhage, sepsis, hypertension in pregnancy, venous thromboembolism and jaundice in pregnancy, with their flow charts, forms and calculators.',
+        editors: [],
+        cover: '',
+        status: 'draft',
+        short: 'RH guideline: maternal death protocols',
     },
 ];
 

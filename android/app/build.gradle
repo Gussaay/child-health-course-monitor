@@ -21,7 +21,8 @@ android {
     // One app per site, from one project, all signed with the same key:
     //   nchp   the National Child Health Program app (com.nchp.monitoring.app),
     //          imnci-courses-monitor.web.app
-    //   emonc  the EmONC app (com.nchp.monitoring.emonc), emonc-sudan.web.app:
+    //   emonc  the National Reproductive Health Program app (com.nchp.monitoring.emonc),
+    //          rh-sudan.web.app:
     //          its own name, MCH icon and splash (src/emonc/res)
     //   ch     the ch-sudan app (com.nchp.monitoring.ch), ch-sudan.web.app:
     //          the full app with the NCHP icon, named "Child Health Sudan"
