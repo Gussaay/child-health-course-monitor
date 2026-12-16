@@ -86,9 +86,9 @@ function ReviewReader({ base, reviewKey, user }) {
     const tabs = neonatal ? [
         ['protocol', t('guidelines.sections.guideline', 'Interactive guideline')],
         ['forms', t('guidelines.sections.forms', 'Forms')],
-        ['charts', t('guidelines.sections.decision', 'Flowchart decision support system')],
+        ['charts', t('guidelines.sections.decision', 'Clinical decision support (flowcharts)')],
         ['calc', t('guidelines.sections.calc', 'Calculators')],
-        ['plots', t('guidelines.sections.plots', 'Growth & bilirubin charts')],
+        ['plots', t('guidelines.sections.plots', 'Growth charts')],
     ] : [
         ['protocol', t('guidelines.sections.protocol', 'Interactive protocol')],
         ['forms', t('guidelines.sections.forms', 'Forms')],

@@ -222,8 +222,27 @@ export const QUICK_CHARTS = [
     ['fig-244-1', 'Feeding volumes'], ['fig-192-1', 'Shock'], ['desaturation-ventilated', 'Desaturation on the ventilator'], ['fig-71-1', 'CPAP weaning'],
 ].map(([id, name]) => ({ id, name }));
 
+/**
+ * Emergencies, by what the baby presents with: each opens the book's own
+ * flowchart (chart id) or, where the book has no flowchart for it, its section.
+ */
+export const EMERGENCIES = [
+    ['Baby not breathing', { chart: 'sudan-resuscitation-flowchart' }],
+    ['Cyanosis', { chart: 'fig-178-1' }],
+    ['Apnoea', { chart: 'apnoea-flowchart' }],
+    ['Desaturation on the ventilator', { chart: 'desaturation-ventilated' }],
+    ['Shock', { chart: 'fig-192-1' }],
+    ['Hypoglycaemia', { chart: 'hypoglycaemia-management' }],
+    ['Seizures', { section: '7.1' }],
+    ['Jaundice', { chart: 'fig-306-1' }],
+    ['Bilious vomiting / obstruction', { chart: 'fig-594-1' }],
+    ['Suspected sepsis', { chart: 'fig-489-1' }],
+    ['Suspected NEC', { section: '5.1' }],
+    ['SVT / arrhythmia', { chart: 'fig-200-1' }],
+].map(([name, to]) => ({ name, ...to }));
+
 /** The flowcharts that guide a decision (algorithms, management and screening
- *  flowcharts), shown under "Flowchart decision support system". Pictures,
+ *  flowcharts), shown under "Clinical decision support". Pictures,
  *  tables and lists are not among them; they stay in place in the sections. */
 export const DECISION_CHARTS = [
     'sudan-resuscitation-flowchart', 'resuscitation-effectiveness',

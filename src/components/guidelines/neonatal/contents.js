@@ -119,7 +119,7 @@ export const CHAPTERS = [
         { id: '10.2', title: 'Retinopathy of prematurity (ROP) screening', page: 556 },
         { id: '10.3', title: 'Point-of-Care Ultrasound', page: 567 },
     ] },
-    { label: 'CHAPTER (12)', title: 'SURGICAL PROBLEMS', name: 'Surgical Problems', page: 571, sections: [
+    { label: 'CHAPTER (11)', title: 'SURGICAL PROBLEMS', name: 'Surgical Problems', page: 571, sections: [
         { id: '11.1', title: 'Cleft Lip and Palate in Neonates', page: 572 },
         { id: '11.2', title: 'Esophageal Atresia', page: 575 },
         { id: '11.3', title: 'Tracheo-Oesophageal Fistula (TOF)', page: 580 },
@@ -133,7 +133,7 @@ export const CHAPTERS = [
         { id: '11.11', title: 'Urological Problems with Perinatal Presentation', page: 612 },
         { id: '11.12', title: 'Developmental Dysplasia of the Hip', page: 619 },
     ] },
-    { label: 'CHAPTER 12', title: 'MISCELLANEOUS ISSUES', name: 'Miscellaneous Issues', page: 629, sections: [
+    { label: 'CHAPTER (12)', title: 'MISCELLANEOUS ISSUES', name: 'Miscellaneous Issues', page: 629, sections: [
         { id: '12.1', title: 'Professional Ethics in NICU', page: 630 },
         { id: '12.2', title: 'Approach to Dysmorphic Child with Congenital Anomalies', page: 633 },
         { id: '12.3', title: 'Initial Management of Down syndrome', page: 653 },

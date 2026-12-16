@@ -25,7 +25,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from
 import { useTranslation } from 'react-i18next';
 import {
     Activity, Baby, BookOpen, ChevronRight, ClipboardList, FileText, HeartPulse, Home, Library, Settings2,
-    Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart, Calculator, TrendingUp,
+    Shield, Siren, Stethoscope, Users, ScrollText, ExternalLink, ClipboardCheck, LineChart, Calculator, TrendingUp, Sun,
     BarChart3, Lock, Smile, UserRound, SlidersHorizontal,
 } from 'lucide-react';
 import { BackArrow, IS_NATIVE, MenuGrid, MenuTile, Spinner, useInPageBack } from '../CommonComponents';
@@ -122,9 +122,9 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     const secName = (s) => ({
         protocol: division && isGuidelineBook(division.key) ? t('guidelines.sections.guideline', 'Interactive guideline') : t('guidelines.sections.protocol', 'Interactive protocol'),
         forms: t('guidelines.sections.forms', 'Forms'),
-        charts: t('guidelines.sections.decision', 'Flowchart decision support system'),
+        charts: t('guidelines.sections.decision', 'Clinical decision support (flowcharts)'),
         calc: t('guidelines.sections.calc', 'Calculators'),
-        plots: t('guidelines.sections.plots', 'Growth & bilirubin charts'),
+        plots: t('guidelines.sections.plots', 'Growth charts'),
         records: t('guidelines.records.title', 'Patient records & reports'),
         manage: t('guidelines.sections.manage', 'Manage'),
         settings: t('guidelines.sections.settings', 'Settings'),
@@ -349,11 +349,13 @@ function DivisionHome({ division, canManage, records = true, onOpen, go }) {
                 {book && (
                     <>
                         <SectionCard icon={LineChart} tone="bg-indigo-100 text-indigo-700" testId="pg-sec-charts" onClick={() => onOpen('charts')}
-                            title={t('guidelines.sections.decision', 'Flowchart decision support system')} />
+                            title={t('guidelines.sections.decision', 'Clinical decision support (flowcharts)')} />
                         <SectionCard icon={Calculator} tone="bg-sky-100 text-sky-700" testId="pg-sec-calc" onClick={() => onOpen('calc')}
                             title={t('guidelines.sections.calc', 'Calculators')} />
-                        <SectionCard icon={TrendingUp} tone="bg-rose-100 text-rose-700" testId="pg-sec-plots" onClick={() => onOpen('plots')}
-                            title={t('guidelines.sections.plots', 'Growth & bilirubin charts')} />
+                        <SectionCard icon={TrendingUp} tone="bg-rose-100 text-rose-700" testId="pg-sec-plots" onClick={() => go({ div: division.key, sec: 'plots', part: 'fenton-boys' })}
+                            title={t('guidelines.sections.plots', 'Growth charts')} />
+                        <SectionCard icon={Sun} tone="bg-yellow-100 text-yellow-700" testId="pg-sec-jaundice" onClick={() => go({ div: division.key, sec: 'plots', part: 'bilirubin' })}
+                            title={t('guidelines.sections.jaundice', 'Jaundice (bilirubin chart)')} />
                     </>
                 )}
             </div>

@@ -44,6 +44,7 @@ import { BlockView, GuideContext } from './BlockView';
 import { ChartView } from './ChartView';
 import { FormView, FormValuesProvider } from './FormView';
 import { TEXT_SIZES, pushFront, readPrefs, toggleIn, usePrefs } from './ngPrefs';
+import { EmergencyRow } from './QuickLinks';
 
 // Every built section, loaded once (they are small) for the search, the
 // contents, the charts and the forms. `preloaded` lets tests pass them in.
@@ -212,7 +213,7 @@ export default function NeonatalGuideline({ place, go, preloaded = null }) {
     let body;
     if (query.trim()) body = <SearchResults results={results} toc={tocHits} pageHit={pageHit} onOpen={openResult} onOpenPlace={openPlace} />;
     else if (mode === 'forms') body = <FormsPage forms={forms} onOpen={open} openItem={place.part} />;
-    else if (mode === 'charts') body = <ChartsPage charts={charts} onOpen={open} openItem={place.part} />;
+    else if (mode === 'charts') body = <ChartsPage charts={charts} onOpen={open} openItem={place.part} go={go} />;
     else if (section) body = <SectionReader section={section} sectionId={sectionId} onOpen={open} onContents={toContents} onSearch={openSearch} prefs={prefs} setPrefs={setPrefs} />;
     else body = <Start sections={sections} onOpen={open} prefs={prefs} />;
 
@@ -943,12 +944,17 @@ function ByChapter({ items, lookup = items, kind, onOpen, openItem = '' }) {
     );
 }
 
-function ChartsPage({ charts, onOpen, openItem }) {
+function ChartsPage({ charts, onOpen, openItem, go }) {
     const { t } = useTranslation();
     if (!charts.length) return <p className="text-sm text-slate-500 p-4">{t('guidelines.neonatal.no_charts', 'No charts in the sections added so far.')}</p>;
     // Only the flowcharts that guide a decision; any chart of the book still opens here by its id (the quick charts).
     const decision = charts.filter(isDecisionChart);
-    return <ByChapter items={decision} lookup={charts} kind="chart" onOpen={onOpen} openItem={openItem} />;
+    return (
+        <div className="space-y-3">
+            {go && <EmergencyRow go={go} />}
+            <ByChapter items={decision} lookup={charts} kind="chart" onOpen={onOpen} openItem={openItem} />
+        </div>
+    );
 }
 
 function FormsPage({ forms, onOpen, openItem }) {

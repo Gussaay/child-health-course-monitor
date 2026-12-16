@@ -22,8 +22,8 @@ const FENTON_AXES = {
 };
 
 export const PLOTS = {
-    'fenton-boys': { id: 'fenton-boys', title: 'Fenton Growth Chart for premature Boys', chart: 'fig-253-1', sec: '4.5', image: 'neonatal-guideline/book/fig-253-1.webp', kind: 'fenton', ...FENTON_AXES },
-    'fenton-girls': { id: 'fenton-girls', title: 'Fenton Growth Chart for premature Girls', chart: 'fig-254-1', sec: '4.5', image: 'neonatal-guideline/book/fig-254-1.webp', kind: 'fenton', ...FENTON_AXES },
+    'fenton-boys': { id: 'fenton-boys', title: 'Fenton Growth Chart for premature Boys', edition: 'Fenton third-generation preterm growth chart (F 2025), as printed in the annex of section 4.5', chart: 'fig-253-1', sec: '4.5', image: 'neonatal-guideline/book/fig-253-1.webp', kind: 'fenton', ...FENTON_AXES },
+    'fenton-girls': { id: 'fenton-girls', title: 'Fenton Growth Chart for premature Girls', edition: 'Fenton third-generation preterm growth chart (F 2025), as printed in the annex of section 4.5', chart: 'fig-254-1', sec: '4.5', image: 'neonatal-guideline/book/fig-254-1.webp', kind: 'fenton', ...FENTON_AXES },
     bilirubin: {
         id: 'bilirubin', title: 'Hour-specific Bilirubin Nomogram (Bhutani-style)', chart: 'fig-308-1', sec: '5.5', image: 'neonatal-guideline/book/fig-308-1.webp', kind: 'bili',
         w: 968, h: 848,
@@ -92,3 +92,60 @@ export const gaText = (ga) => {
     const days = Math.round(ga * 7);
     return `${Math.floor(days / 7)}+${days % 7}`;
 };
+
+// ---- Red flags of section 5.5, in the book's words --------------------------
+const MG_PER_UMOL = 1 / 17.1;
+/**
+ * The book's red flags for a bilirubin (mg/dL) at an age (hours); `prev` is
+ * the latest earlier value ({ h, mg }) to see how fast it rises.
+ * Each flag: { level: 'urgent' | 'warn', title, lines: [printed words] }.
+ */
+export function biliFlags(hours, mg, prev = null) {
+    const flags = [];
+    if (!Number.isFinite(hours) || !Number.isFinite(mg) || hours < 0) return { flags, rate: NaN };
+    if (hours < 24) {
+        flags.push({
+            level: 'urgent', title: 'URGENT — jaundice within the first 24 hours',
+            lines: [
+                '<24 hrs onset OR Sick Baby → URGENT REFERRAL (Secondary/Tertiary Care) (flowchart, 5.5)',
+                'Pathological Jaundice: Jaundice that appears within 24 hours (5.5.2)',
+                'Referral Criteria: Jaundice within first 24 hours (5.5)',
+            ],
+        });
+    }
+    if (hours <= 48 && mg > 15) {
+        flags.push({ level: 'urgent', title: 'Red flag for pathological jaundice (5.5.3)', lines: ['Total serum bilirubin > 15 mg/dL (255 µmol/L) in the first 48 hours.'] });
+    } else if (mg > 17) {
+        flags.push({ level: 'urgent', title: 'Red flag for pathological jaundice (5.5.3)', lines: ['Total serum bilirubin > 17 mg/dL (290 µmol/L) in a term infant.'] });
+    }
+    let rate = NaN;
+    if (prev && Number.isFinite(prev.h) && Number.isFinite(prev.mg) && hours > prev.h) {
+        rate = (mg - prev.mg) / (hours - prev.h); // mg/dL per hour
+        if (rate > 0.5) {
+            flags.push({ level: 'urgent', title: 'Rising fast (5.5)', lines: ['If bilirubin near exchange threshold / rising fast (>0.5 mg/dL/hr) → Refer to tertiary', 'Rising rapidly (>8.5 µmol/L/hr or >0.5 mg/dL/hr)'] });
+        } else if (rate * 24 > 5) {
+            flags.push({ level: 'urgent', title: 'Red flag for pathological jaundice (5.5.3)', lines: ['Bilirubin rises >5 mg/dL (85 µmol/L) per day.'] });
+        }
+    }
+    return { flags, rate };
+}
+/** The value in the other unit when the unit is changed ('mg' <-> 'umol'). */
+export function convertBili(value, from, to) {
+    const n = Number(String(value).replace(',', '.'));
+    if (String(value).trim() === '' || !Number.isFinite(n) || from === to) return value;
+    const r = to === 'umol' ? n / MG_PER_UMOL : n * MG_PER_UMOL;
+    return String(Math.round(r * (to === 'umol' ? 1 : 10)) / (to === 'umol' ? 1 : 10));
+}
+
+// ---- Growth: postmenstrual age and weight gain ------------------------------
+/** Postmenstrual age (weeks) = gestational age at birth + age since birth. */
+export const pmaOf = (gaWeeks, ageDays) => (Number.isFinite(gaWeeks) ? gaWeeks + (Number.isFinite(ageDays) ? ageDays / 7 : 0) : NaN);
+/** The possible ranges of a growth value (after a weight in grams is read as kg). */
+export const GROWTH_RANGE = { wt: [0.3, 7], len: [25, 65], hc: [15, 50] };
+/** Weight gain (g/kg/day) from one plotted weight to the next. */
+export function gainBetween(a, b) {
+    if (!a || !b || !Number.isFinite(a.wt) || !Number.isFinite(b.wt)) return NaN;
+    const days = (b.ga - a.ga) * 7;
+    if (!(days >= 1)) return NaN;
+    return ((b.wt - a.wt) * 1000) / a.wt / days;
+}

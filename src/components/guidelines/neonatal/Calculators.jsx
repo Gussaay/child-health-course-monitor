@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import {
     Activity, Baby, BookOpen, ChevronDown, Droplet, Droplets, FlaskConical, HeartPulse, LayoutGrid, Pill, Search, Syringe, Wind,
 } from 'lucide-react';
-import { CALCS, DRUGS, DRUG_GROUPS, INFUSIONS, dosesForAge, fmt, infusionDose, infusionRate, num, valuesOf, workDose } from './calculators';
+import { CALCS, DRUGS, DRUG_GROUPS, INFUSIONS, dosesForAge, fieldError, fmt, infusionDose, infusionRate, num, valuesOf, weightCheck, workDose } from './calculators';
 import { SSN_DIVISION } from './neonatalModel';
 import { fold } from '../searchText';
 
@@ -20,13 +20,61 @@ const input = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text
 const SHARED = new Set(['wt', 'age']);
 
 function Field({ f, value, onChange }) {
+    const err = fieldError(f, value);
     return (
         <label className="block text-sm">
             <span className="mb-1 block font-semibold text-slate-700">{f.label}{f.unit ? <span className="font-normal text-slate-500"> ({f.unit})</span> : null}{f.optional ? <span className="font-normal text-slate-400"> — optional</span> : null}</span>
             {f.kind === 'select'
                 ? <select value={value} onChange={(e) => onChange(e.target.value)} className={input}>{f.options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-                : <input type="text" inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} className={input} placeholder={f.def != null ? String(f.def) : ''} data-field={f.k} />}
+                : <input type="text" inputMode="decimal" value={value} onChange={(e) => onChange(arabicDigits(e.target.value))} className={`${input} ${err ? 'border-red-500 ring-2 ring-red-200' : ''}`} placeholder={f.def != null ? String(f.def) : ''} data-field={f.k} aria-invalid={err ? 'true' : undefined} />}
+            {err && <span className="mt-1 block text-xs font-semibold text-red-700" role="alert" data-testid="ng-field-error">{err}</span>}
         </label>
+    );
+}
+
+/** Arabic-Indic digits (٠-٩, ۰-۹) and the Arabic decimal comma typed as Western digits. */
+export const arabicDigits = (v) => String(v ?? '')
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/\u066B/g, '.');
+const AGE_FIELD = { k: 'age', label: 'Age', unit: 'days', min: 0, max: 365 };
+
+// The baby's weight, in kg or g; a weight no newborn can have stops every dose.
+function WeightBox({ baby, label, top = false }) {
+    const bad = baby.check.state === 'invalid';
+    return (
+        <div className="block text-sm">
+            <span className={`mb-1 flex items-center gap-1 font-bold ${top ? 'text-[#13294b]' : 'text-slate-700'}`}>{top && <Activity size={14} />}{label}</span>
+            <div className="flex gap-1.5">
+                <input type="text" inputMode="decimal" value={baby.raw} onChange={(e) => baby.setWt(arabicDigits(e.target.value))} aria-invalid={bad ? 'true' : undefined}
+                    className={`${input} min-w-0 ${bad ? 'border-red-500 ring-2 ring-red-200' : ''}`} data-field="wt" placeholder={baby.unit === 'g' ? 'e.g. 2500' : 'e.g. 2.5'} />
+                <select value={baby.unit} onChange={(e) => baby.setUnit(e.target.value)} aria-label="Weight unit" data-field="wt-unit"
+                    className="shrink-0 rounded-lg border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-800"><option value="kg">kg</option><option value="g">g</option></select>
+            </div>
+        </div>
+    );
+}
+function WeightStatus({ baby }) {
+    const c = baby.check;
+    if (c.state === 'empty') return null;
+    if (c.state === 'ok') return <p className="col-span-2 text-xs font-semibold text-emerald-800" data-testid="ng-weight-status" data-state="ok">Weight used: {c.text}</p>;
+    if (c.state === 'unusual') {
+        return (
+            <div className="col-span-2 flex flex-wrap items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900" data-testid="ng-weight-status" data-state={baby.confirmed ? 'confirmed' : 'unusual'}>
+                <span className="min-w-0 flex-1">{baby.confirmed ? `Weight used (confirmed): ${fmt(c.kg * 1000, 0)} g (${fmt(c.kg, 3)} kg)` : c.text}</span>
+                {!baby.confirmed && <button type="button" onClick={baby.confirm} className="rounded-md bg-amber-600 px-2.5 py-1 text-white hover:bg-amber-700" data-testid="ng-weight-confirm">Confirm weight</button>}
+            </div>
+        );
+    }
+    return (
+        <div className="col-span-2 space-y-1.5 rounded-lg border-2 border-red-400 bg-red-50 px-3 py-2 text-xs text-red-900" role="alert" data-testid="ng-weight-status" data-state="invalid">
+            <p className="font-bold">{c.text}</p>
+            {c.suggest && (
+                <button type="button" onClick={() => baby.setUnit(c.suggest.unit)} className="rounded-md bg-red-700 px-2.5 py-1 font-semibold text-white hover:bg-red-800" data-testid="ng-weight-fix">
+                    Use {fmt(num(c.suggest.value), 3)} {c.suggest.unit} ({fmt(c.suggest.kg, 3)} kg)
+                </button>
+            )}
+        </div>
     );
 }
 
@@ -74,7 +122,9 @@ function CalcCard({ calc, baby, go }) {
             )}
             {own.length > 0 && (
                 <div className="grid gap-3 sm:grid-cols-2">
-                    {own.map((f) => <Field key={f.k} f={f} value={f.k === 'wt' ? baby.wt : (typed[f.k] ?? (f.kind === 'select' ? String(f.def) : ''))} onChange={(v) => (f.k === 'wt' ? baby.setWt(v) : setTyped((x) => ({ ...x, [f.k]: v })))} />)}
+                    {own.map((f) => (f.k === 'wt'
+                        ? <WeightBox key={f.k} baby={baby} label={f.label} />
+                        : <Field key={f.k} f={f} value={typed[f.k] ?? (f.kind === 'select' ? String(f.def) : '')} onChange={(v) => setTyped((x) => ({ ...x, [f.k]: v }))} />))}
                 </div>
             )}
             <Results rows={rows} />
@@ -82,7 +132,7 @@ function CalcCard({ calc, baby, go }) {
         </section>
     );
 }
-const t_uses = (fields, baby) => `Uses ${fields.map((f) => (f.k === 'wt' ? `the weight${baby.wt ? ` (${baby.wt} kg)` : ''}` : `the age${baby.age ? ` (${baby.age} days)` : ''}`)).join(' and ')} typed at the top.`;
+const t_uses = (fields, baby) => `Uses ${fields.map((f) => (f.k === 'wt' ? `the weight${baby.wt ? ` (${fmt(num(baby.wt) * 1000, 0)} g = ${fmt(num(baby.wt), 3)} kg)` : ''}` : `the age${baby.age ? ` (${baby.age} days)` : ''}`)).join(' and ')} typed at the top.`;
 
 // ---- Medicines -------------------------------------------------------------
 function DrugCard({ drug, baby, go }) {
@@ -135,6 +185,7 @@ function Doses({ baby, go }) {
                             className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${group === g ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}`}>{g || t('guidelines.neonatal.calc_all', 'All')}</button>
                     ))}
                 </div>
+                {!baby.wt && baby.check.state !== 'empty' && <p className="text-xs font-semibold text-red-700" data-testid="ng-dose-blocked">{t('guidelines.neonatal.calc_wt_blocked', 'No dose is shown until the weight at the top is valid (and confirmed if unusual).')}</p>}
                 {!baby.age && <p className="text-xs text-amber-800">{t('guidelines.neonatal.calc_age_hint', 'Type the age at the top to see only the doses for the first week of life or after it.')}</p>}
             </div>
             <ul className="grid gap-2 lg:grid-cols-2" data-testid="ng-doses">
@@ -158,7 +209,7 @@ function Infusions({ baby, go }) {
     const outside = (x) => Number.isFinite(x) && (x < d[3] || x > d[4]);
     return (
         <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4" data-testid="ng-calc" data-calc="infusions">
-            <h2 className="text-lg font-bold text-[#13294b]">{t('guidelines.neonatal.calc_infusions', 'Infusions (mcg/kg/min ↔ ml/h)')}</h2>
+            <h2 className="text-lg font-bold text-[#13294b]">{t('guidelines.neonatal.calc_infusions', 'Infusions (mcg/kg/min ↔ mL/hour)')}</h2>
             <div className="flex flex-wrap gap-1.5">
                 {INFUSIONS.map((x, i) => (
                     <button key={x[0]} type="button" onClick={() => setDrug(i)} aria-pressed={drug === i}
@@ -166,15 +217,15 @@ function Infusions({ baby, go }) {
                 ))}
             </div>
             <div className="grid grid-cols-2 gap-3">
-                <Field f={{ k: 'mg', label: 'Medicine in the syringe', unit: 'mg' }} value={v.mg} onChange={set('mg')} />
-                <Field f={{ k: 'ml', label: 'Made up to', unit: 'ml' }} value={v.ml} onChange={set('ml')} />
-                <Field f={{ k: 'dose', label: 'Dose', unit: 'mcg/kg/min' }} value={v.dose} onChange={set('dose')} />
-                <Field f={{ k: 'rate', label: 'or rate', unit: 'ml/h' }} value={v.rate} onChange={set('rate')} />
+                <Field f={{ k: 'mg', label: 'Medicine in the syringe', unit: 'mg', min: 0, max: 1000 }} value={v.mg} onChange={set('mg')} />
+                <Field f={{ k: 'ml', label: 'Made up to', unit: 'mL', min: 1, max: 100 }} value={v.ml} onChange={set('ml')} />
+                <Field f={{ k: 'dose', label: 'Dose', unit: 'mcg/kg/min', min: 0, max: 500 }} value={v.dose} onChange={set('dose')} />
+                <Field f={{ k: 'rate', label: 'or rate', unit: 'mL/hour', min: 0, max: 100 }} value={v.rate} onChange={set('rate')} />
             </div>
             <Results rows={[
-                ...(Number.isFinite(num(v.mg)) && Number.isFinite(num(v.ml)) && num(v.ml) > 0 ? [{ label: 'Concentration', value: fmt((num(v.mg) * 1000) / num(v.ml), 1), unit: 'mcg/ml' }] : []),
-                ...(Number.isFinite(rate) ? [{ label: `${fmt(num(v.dose), 3)} mcg/kg/min`, value: fmt(rate, 2), unit: 'ml/h' }] : []),
-                ...(Number.isFinite(dose) ? [{ label: `${fmt(num(v.rate), 2)} ml/h`, value: fmt(dose, 3), unit: 'mcg/kg/min' }] : []),
+                ...(Number.isFinite(num(v.mg)) && Number.isFinite(num(v.ml)) && num(v.ml) > 0 ? [{ label: 'Concentration', value: fmt((num(v.mg) * 1000) / num(v.ml), 1), unit: 'mcg/mL' }] : []),
+                ...(Number.isFinite(rate) ? [{ label: `${fmt(num(v.dose), 3)} mcg/kg/min`, value: fmt(rate, 2), unit: 'mL/hour' }] : []),
+                ...(Number.isFinite(dose) ? [{ label: `${fmt(num(v.rate), 2)} mL/hour`, value: fmt(dose, 3), unit: 'mcg/kg/min' }] : []),
                 ...(outside(num(v.dose)) || outside(dose) ? [{ label: 'Outside the printed range', value: `${d[3]} – ${d[4]} mcg/kg/min`, tone: 'warn' }] : []),
             ]} />
             <Printed lines={[`${d[0]}: ${d[1]}`]} sec={d[2]} go={go} />
@@ -218,9 +269,21 @@ function Menu({ pick, onPick }) {
 
 export default function Calculators({ place, go }) {
     const { t } = useTranslation();
-    const [wt, setW] = useState(() => store.get('ngCalcWeight'));
+    const [raw, setRaw] = useState(() => store.get('ngCalcWeight'));
+    const [unit, setUnitState] = useState(() => (store.get('ngCalcWeightUnit') === 'g' ? 'g' : 'kg'));
+    const [confirmed, setConfirmed] = useState('');
     const [age, setA] = useState(() => store.get('ngCalcAge'));
-    const baby = { wt, age, setWt: (v) => { setW(v); store.set('ngCalcWeight', v); } };
+    const check = weightCheck(raw, unit);
+    const usable = check.state === 'ok' || (check.state === 'unusual' && confirmed === `${raw}${unit}`);
+    const ageOk = !fieldError(AGE_FIELD, age);
+    const baby = {
+        raw, unit, check, age: ageOk ? age : '',
+        wt: usable ? String(check.kg) : '',
+        setWt: (v) => { setRaw(v); store.set('ngCalcWeight', v); },
+        setUnit: (u) => { setUnitState(u); store.set('ngCalcWeightUnit', u); },
+        confirm: () => setConfirmed(`${raw}${unit}`),
+        confirmed: usable,
+    };
     const pick = CALC_TABS.some((x) => x.id === place.part) ? place.part : '';
     const [menu, setMenu] = useState(!pick);
     const choose = (id) => { setMenu(false); go({ div: SSN_DIVISION, sec: 'calc', part: id }, { replace: true }); };
@@ -230,10 +293,11 @@ export default function Calculators({ place, go }) {
     return (
         <div className="space-y-3" data-testid="ng-calculators" dir="ltr">
             <div className="sticky top-0 z-10 -mx-1 grid grid-cols-2 gap-2 rounded-2xl border border-sky-200 bg-sky-50/95 p-2.5 backdrop-blur" data-testid="ng-calc-baby">
-                <label className="block text-sm"><span className="mb-1 flex items-center gap-1 font-bold text-[#13294b]"><Activity size={14} />{t('guidelines.neonatal.calc_weight', 'Weight')} <span className="font-normal text-slate-500">(kg)</span></span>
-                    <input type="text" inputMode="decimal" value={wt} onChange={(e) => baby.setWt(e.target.value)} className={input} data-field="wt" placeholder="e.g. 2.5" /></label>
+                <WeightBox baby={baby} label={t('guidelines.neonatal.calc_weight', 'Weight')} top />
                 <label className="block text-sm"><span className="mb-1 flex items-center gap-1 font-bold text-[#13294b]"><HeartPulse size={14} />{t('guidelines.neonatal.calc_age', 'Age')} <span className="font-normal text-slate-500">({t('guidelines.neonatal.calc_days', 'days')})</span></span>
-                    <input type="text" inputMode="numeric" value={age} onChange={(e) => { setA(e.target.value); store.set('ngCalcAge', e.target.value); }} className={input} data-field="age" placeholder="e.g. 3" /></label>
+                    <input type="text" inputMode="numeric" value={age} onChange={(e) => { const x = arabicDigits(e.target.value); setA(x); store.set('ngCalcAge', x); }} className={`${input} ${fieldError(AGE_FIELD, age) ? 'border-red-500 ring-2 ring-red-200' : ''}`} data-field="age" placeholder="e.g. 3" />
+                    {fieldError(AGE_FIELD, age) && <span className="mt-1 block text-xs font-semibold text-red-700" role="alert">{fieldError(AGE_FIELD, age)}</span>}</label>
+                <WeightStatus baby={baby} />
             </div>
             {current && (
                 <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} data-testid="ng-calc-picker"

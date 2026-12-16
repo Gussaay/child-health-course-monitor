@@ -876,3 +876,85 @@ describe('Growth & bilirubin charts', async () => {
         expect(renderToStaticMarkup(<Plotters place={{ part: '' }} go={() => {}} />)).toContain('fig-253-1.webp');
     });
 });
+
+describe('Neonatal guidelines: safety of the interactive tools (clinical review, December 2026)', async () => {
+    const calc = await import('../src/components/guidelines/neonatal/calculators');
+    const plot = await import('../src/components/guidelines/neonatal/plotCharts');
+    const { EMERGENCIES, DECISION_CHARTS, allSections } = await import('../src/components/guidelines/neonatal/neonatalModel');
+
+    it('never works out a dose for a weight no newborn has, and offers grams for 1500 "kg"', () => {
+        const w = calc.weightCheck('1500', 'kg');
+        expect(w.state).toBe('invalid');
+        expect(w.kg).toBeNaN();
+        expect(w.text).toContain('Did you mean 1500 g (1.5 kg)?');
+        expect(w.suggest).toMatchObject({ unit: 'g', kg: 1.5 });
+        expect(calc.weightCheck('1500', 'g')).toMatchObject({ state: 'ok', kg: 1.5 });
+        expect(calc.weightCheck('1.5', 'kg')).toMatchObject({ state: 'ok', kg: 1.5, text: '1500 g (1.5 kg)' });
+        expect(calc.weightCheck('0.4', 'kg').state).toBe('unusual');
+        expect(calc.weightCheck('6', 'kg').state).toBe('unusual');
+        expect(calc.weightCheck('0.1', 'kg').state).toBe('invalid');
+        expect(calc.weightCheck('', 'kg').state).toBe('empty');
+        // A calculator given a weight out of range shows nothing.
+        const resus = calc.CALCS.find((c) => c.id === 'resus');
+        expect(resus.run(calc.valuesOf(resus, { wt: '1500' }))).toEqual([]);
+        expect(resus.run(calc.valuesOf(resus, { wt: '1.5' }))[0].value).toContain('0.3');
+    });
+
+    it('refuses impossible FiO2 and shows the FiO2 it used', () => {
+        expect(calc.fio2Fraction(80, 'pct')).toBe(0.8);
+        expect(calc.fio2Fraction(0.8, 'frac')).toBe(0.8);
+        expect(calc.fio2Fraction(800, 'pct')).toBeNaN();
+        expect(calc.fio2Fraction(15, 'pct')).toBeNaN();
+        const oi = calc.CALCS.find((c) => c.id === 'oi');
+        const run = (typed) => oi.run(calc.valuesOf(oi, typed));
+        expect(run({ map: '15', fio2: '80', pao2: '40' }).find((r) => r.label.startsWith('OI ='))?.value).toBe('30');
+        expect(run({ map: '15', fio2: '0.8', pao2: '40', fu: 'frac' }).find((r) => r.label.startsWith('OI ='))?.value).toBe('30');
+        expect(run({ map: '15', fio2: '800', pao2: '40' }).some((r) => r.label.startsWith('OI ='))).toBe(false);
+        expect(run({ map: '15', fio2: '80', pao2: '0' }).some((r) => r.label.startsWith('OI ='))).toBe(false);
+        expect(calc.fieldError({ label: 'FiO2', min: 0.21, max: 100 }, '800')).toContain('Not possible');
+    });
+
+    it('works out fluid overload in mL, urine output and weight gain as the book prints them', () => {
+        const k = calc.CALCS.find((c) => c.id === 'kidney');
+        const rows = k.run(calc.valuesOf(k, { wt: '3', in: '500', out: '200', urine: '36', hours: '24' }));
+        expect(rows.find((r) => r.label.startsWith('% fluid overload')).value).toBe('10');
+        expect(rows.find((r) => r.label === 'Urine output').value).toBe('0.5');
+        expect(rows.some((r) => r.tone === 'warn' && String(r.value).includes('Oliguria'))).toBe(true);
+        const g = k.run(calc.valuesOf(k, { wt: '2', cm: '45', scr: '44.2', su: 'umol' })).find((r) => r.label.startsWith('GFR'));
+        expect(g.value).toBe('29.7');
+        expect(calc.weightGain(1.5, 1.71, 7)).toBeCloseTo(20, 1);
+        expect(calc.urineOutput(36, 24, 3)).toBeCloseTo(0.5, 5);
+    });
+
+    it('converts the bilirubin when its unit is changed, never re-reading the number', () => {
+        expect(plot.convertBili('15', 'mg', 'umol')).toBe('257');
+        expect(plot.convertBili('257', 'umol', 'mg')).toBe('15');
+        expect(plot.convertBili('', 'mg', 'umol')).toBe('');
+    });
+
+    it('raises the book’s red flags for early or fast-rising jaundice', () => {
+        const early = plot.biliFlags(12, 16);
+        expect(early.flags.map((f) => f.title)).toEqual(expect.arrayContaining(['URGENT — jaundice within the first 24 hours', 'Red flag for pathological jaundice (5.5.3)']));
+        expect(early.flags[0].lines[0]).toContain('URGENT REFERRAL');
+        expect(plot.biliFlags(60, 10).flags).toEqual([]);
+        const fast = plot.biliFlags(36, 12, { h: 30, mg: 8 });
+        expect(fast.rate).toBeCloseTo(0.667, 2);
+        expect(fast.flags.some((f) => f.title === 'Rising fast (5.5)')).toBe(true);
+        expect(plot.biliFlags(72, 18).flags.some((f) => f.lines[0].includes('> 17 mg/dL'))).toBe(true);
+    });
+
+    it('plots growth at the postmenstrual age and gives the weight gain between points', () => {
+        expect(plot.pmaOf(28, 42)).toBe(34);
+        expect(plot.gainBetween({ ga: 30, wt: 1.2 }, { ga: 31, wt: 1.326 })).toBeCloseTo(15, 1);
+        expect(plot.PLOTS['fenton-boys'].edition).toContain('third-generation');
+    });
+
+    it('opens every emergency at a flowchart or section of the book, and numbers the chapters 1 to 13', () => {
+        const ids = new Set(allSections().map((x) => x.id));
+        EMERGENCIES.forEach((e) => {
+            if (e.chart) expect(DECISION_CHARTS, e.name).toContain(e.chart);
+            else expect(ids.has(e.section), e.name).toBe(true);
+        });
+        expect(CHAPTERS.map((c) => c.label)).toEqual(CHAPTERS.map((_, i) => `CHAPTER (${i + 1})`));
+    });
+});
