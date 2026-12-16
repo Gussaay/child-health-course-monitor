@@ -977,11 +977,16 @@ describe('spelling corrections to the printed book', () => {
         expect(shown(s33)).toContain('Give Hydrocortisone 1 mg/kg IV repeat every & hours');   // the missing number stays for the committee
         expect(FRONT_MATTER.sections.map((x) => x.title)).toEqual(expect.arrayContaining(['Cover and Disclaimer', 'Foreword']));
     });
-    it('values the book leaves unclear stay as printed', () => {
+    it('clinical values the book leaves unclear stay as printed', () => {
         const s13 = shown(all.find((x) => x.id === '1.3'));
         expect(s13).toContain('85%-85%');
         expect(s13).toContain('50ses');
         expect(s13).toContain('3 ml flush NS');
-        expect(shown(all.find((x) => x.id === '4.5'))).toContain('Section 4.5.20');
+        // wording and cross-references the book itself answers are corrected
+        expect(shown(all.find((x) => x.id === '4.5'))).toContain('See Sections 4.5.12–4.5.13 for');
+        expect(shown(all.find((x) => x.id === '4.5'))).not.toContain('4.5.20');
+        expect(shown(all.find((x) => x.id === '3.3'))).toContain('identify infection.');
+        const ivs = all.find((x) => x.id === '11.6').charts.flatMap((c) => c.text || []).filter((l) => l === '- IV fluids + TPN');
+        expect(ivs).toHaveLength(1);
     });
 });

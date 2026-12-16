@@ -1188,7 +1188,7 @@
      "style": "disc"
     },
     {
-     "text": "When any of these clinical signs are evident, check gastric residuals before the next bolus feed is given. Large gastric residuals together with the above red flag signs may indicate feeding intolerance or NEC. See Section 4.5.20 for more on diagnosing and managing feeding intolerance and Section 4.5.21 for signs of NEC.",
+     "text": "When any of these clinical signs are evident, check gastric residuals before the next bolus feed is given. Large gastric residuals together with the above red flag signs may indicate feeding intolerance or NEC. See Sections 4.5.12–4.5.13 for more on diagnosing and managing feeding intolerance and Section 5.1 for signs of NEC.",
      "style": "disc"
     }
    ],
@@ -2382,6 +2382,16 @@
    "page": 241,
    "printed": "22, 24, 26 C 30 kcal/oz",
    "corrected": "22, 24, 26 & 30 kcal/oz"
+  },
+  {
+   "page": 252,
+   "printed": "See Section 4.5.20 for",
+   "corrected": "See Sections 4.5.12–4.5.13 for"
+  },
+  {
+   "page": 252,
+   "printed": "Section 4.5.21 for signs of NEC",
+   "corrected": "Section 5.1 for signs of NEC"
   }
  ]
 }

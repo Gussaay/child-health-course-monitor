@@ -560,7 +560,6 @@
     "- Monitor vitals, NG output, urine output",
     "- Pain management",
     "- IV fluids + TPN",
-    "- IV fluids + TPN",
     "- Gradual enteral feeding",
     "- Watch for complications"
    ],
@@ -582,6 +581,11 @@
    "page": 594,
    "printed": "Hirschsprung’s s Disease",
    "corrected": "Hirschsprung’s Disease"
+  },
+  {
+   "page": 594,
+   "printed": "“IV fluids + TPN” printed twice",
+   "corrected": "“IV fluids + TPN” once"
   }
  ]
 }

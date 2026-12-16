@@ -18,6 +18,8 @@ before comparing, so it still reports ALL MATCH.
 """
 import glob, json, os
 
+DUP = 'printed twice: '   # a list line printed twice in a row: shown once
+
 ERRATA = [
     # ---- front matter
     ('cover', 'ii', 'Declaimer', 'Disclaimer'),
@@ -57,6 +59,7 @@ ERRATA = [
     ('3.3', 192, 'intorepe (e.g). clopamine', 'inotrope (e.g. dopamine'),
     ('3.3', 192, 'cardlac', 'cardiac'),
     ('3.3', 192, 'Givc Hydrocortisone 1 mg/kg 1V', 'Give Hydrocortisone 1 mg/kg IV'),
+    ('3.3', 192, 'identify infec.', 'identify infection.'),
     ('3.4', 200, 'TACHYARRHYTHIIA', 'TACHYARRHYTHMIA'),
     # ---- Chapter 4
     ('4.1', 205, '½NS = Quarter', '¼NS = Quarter'),
@@ -69,6 +72,9 @@ ERRATA = [
     ('4.3', 219, 'breasfeeding', 'breastfeeding'),
     ('4.5', 240, 'refere to', 'refer to'),
     ('4.5', 241, 'labeled C kept', 'labeled & kept'),
+    # the sections the book has for these (4.5.12 Feeding Intolerance, 4.5.13 its management, 5.1 NEC)
+    ('4.5', 252, 'See Section 4.5.20 for', 'See Sections 4.5.12–4.5.13 for'),
+    ('4.5', 252, 'Section 4.5.21 for signs of NEC', 'Section 5.1 for signs of NEC'),
     ('4.5', 241, '22, 24, 26 C 30 kcal/oz', '22, 24, 26 & 30 kcal/oz'),
     ('4.9', 267, '30mintues asses urine', '30 minutes, assess urine'),
     ('4.9', 271, 'GFR= Hight (cm)', 'GFR= Height (cm)'),
@@ -104,6 +110,7 @@ ERRATA = [
     ('10.2', 566, 'american acsdemy', 'american academy'),
     # ---- Chapter 11
     ('11.6', 594, 'Hirschsprung’s s Disease', 'Hirschsprung’s Disease'),
+    ('11.6', 594, DUP + '- IV fluids + TPN', '- IV fluids + TPN'),   # the same line printed twice in a row
     ('11.8', 601, 'GASTROSCHESIS', 'GASTROSCHISIS'),
     # ---- Chapter 12
     ('12.2', 635, 'hypotoniaa', 'hypotonia'),
@@ -147,6 +154,24 @@ def apply(sec):
     out = sec
     for sid, page, was, now in ERRATA:
         if sid != sec['id']:
+            continue
+        if was.startswith(DUP):
+            line = was[len(DUP):]
+            n = [0]
+            def dedup(x, line=line, n=n):
+                if isinstance(x, list):
+                    out2 = []
+                    for y in x:
+                        if y == line and out2 and out2[-1] == line: n[0] += 1; continue
+                        out2.append(dedup(y))
+                    return out2
+                if isinstance(x, dict):
+                    return {k: (v if k in SKIP or k == 'corrections' else dedup(v)) for k, v in x.items()}
+                return x
+            out = dedup(out)
+            if n[0]:
+                t = line.lstrip('- ')
+                done.append({'page': page, 'printed': f'“{t}” printed twice', 'corrected': f'“{t}” once'})
             continue
         if was.startswith('"') and was.endswith('"'):   # a whole value only
             a, b = _raw(was), _raw(now)
@@ -198,7 +223,8 @@ if __name__ == '__main__':
         sec = json.load(open(f, encoding='utf-8'))
         for d in sec.get('corrections', []):
             for s, _, w, n in ERRATA:
-                if s == sec['id'] and _raw(w).strip() == d['printed'] and _raw(n).strip() == d['corrected']:
+                if s == sec['id'] and ((w.startswith(DUP) and d['printed'].endswith('printed twice') and w[len(DUP):].lstrip('- ') in d['printed'])
+                                       or (_raw(w).strip() == d['printed'] and _raw(n).strip() == d['corrected'])):
                     found.add((s, w))
     for s, w in sorted(wanted - found):
         print('NOT FOUND', s, repr(w))

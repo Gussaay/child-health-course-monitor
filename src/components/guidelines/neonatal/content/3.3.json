@@ -651,7 +651,7 @@
     "# Cardlogenic",
     "- Oxygen cautious fluids. monitor closely",
     "# Septic",
-    "- Continue antibiotics. fluid resuscitation, start vasopressors if needed, identify infec.",
+    "- Continue antibiotics. fluid resuscitation, start vasopressors if needed, identify infection.",
     "# Adrenal / Cortisol Deficiency",
     "- Give Hydrocortisone 1 mg/kg IV repeat every & hours if responsive",
     "> **Ongoing Monitoring**",
@@ -785,6 +785,11 @@
    "page": 192,
    "printed": "Givc Hydrocortisone 1 mg/kg 1V",
    "corrected": "Give Hydrocortisone 1 mg/kg IV"
+  },
+  {
+   "page": 192,
+   "printed": "identify infec.",
+   "corrected": "identify infection."
   }
  ]
 }

@@ -121,7 +121,7 @@ export const DECISION_FLOWS = {
             e5: { t: ['**Meconium Ileus** → Contrast enema / Surgery'], o: [['', 'f']] },
             e6: { t: ['**Hirschsprung’s Disease** → Decompression → Pull-through'], o: [['', 'f']] },
             e7: { t: ['**Anorectal Malformation** → Colostomy → Primary repair'], o: [['', 'f']] },
-            f: { t: ['⑤ **Postoperative & Supportive Care**', '- Monitor vitals, NG output, urine output', '- Pain management', '- IV fluids + TPN', '- IV fluids + TPN', '- Gradual enteral feeding', '- Watch for complications'] },
+            f: { t: ['⑤ **Postoperative & Supportive Care**', '- Monitor vitals, NG output, urine output', '- Pain management', '- IV fluids + TPN', '- Gradual enteral feeding', '- Watch for complications'] },
         },
     },
     // 11.9 CDH prenatal
@@ -253,7 +253,7 @@ export const DECISION_FLOWS = {
             poor: { t: ['**If poor response:**', '- Give 2nd bolus (10–20 mL/kg)', '- If still no improvement + start vasopressor/ inotrope (e.g. dopamine, epinephrine)', '- Evaluate for cause of shock (cardiac, septic, adrenal, or other)'] },
             tm: { t: ['**Targeted Management** (Based on Type of Shock)'], o: [['Cardlogenic', 't1'], ['Septic', 't2'], ['Adrenal / Cortisol Deficiency', 't3']] },
             t1: { t: ['- Oxygen cautious fluids. monitor closely'], o: [['', 'mon']] },
-            t2: { t: ['- Continue antibiotics. fluid resuscitation, start vasopressors if needed, identify infec.'], o: [['', 'mon']] },
+            t2: { t: ['- Continue antibiotics. fluid resuscitation, start vasopressors if needed, identify infection.'], o: [['', 'mon']] },
             t3: { t: ['- Give Hydrocortisone 1 mg/kg IV repeat every & hours if responsive'], o: [['', 'mon']] },
             mon: { t: ['**Ongoing Monitoring**', '- Reassess vitals, perfusion, lactate, urine output. +, glucose.', '- Adjust fluids and inotropes based on response', '- Repeat ECHO/labs if shock persists to improve neonatal survival.'] },
         },
