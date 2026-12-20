@@ -108,12 +108,19 @@ async function saveCredential(access, args) {
   return { saved: true, systemName: info.systemName || "DHIS2", version: info.version || null };
 }
 
-// invoker "public" lets the app reach the function at all; who may read DHIS2
-// is still decided inside, by the signed-in caller's role. Set explicitly
-// because the first deploy of this function was cancelled before Firebase
-// could grant it, and a later update does not grant it by itself, so every
-// call failed with "internal".
-exports.dhis2Live = onCall({ timeoutSeconds: 120, invoker: "public" }, async (request) => {
+// Reaching it at all needs Cloud Run's public invoker, which the Firebase CLI
+// grants to a callable only when it first creates it. This function's first
+// create was cancelled halfway, so .github/workflows/deploy.yml grants it after
+// each deploy ("Keep the DHIS2 Live function reachable"). Who may read DHIS2 is
+// still decided inside, by the signed-in caller's role.
+//
+// cpu "gcf_gen1" (a sixth of a vCPU at 256 MiB): the function only waits on
+// DHIS2, and the project's deploys of all functions at once have been hitting
+// Google Cloud's regional CPU quota ("Quota exceeded for total allowable CPU
+// per project per region").
+exports.dhis2Live = onCall({
+  timeoutSeconds: 120, cpu: "gcf_gen1", memory: "256MiB",
+}, async (request) => {
   const { action, args } = request.data || {};
   const run = ACTIONS[action];
   if (!run && action !== "connection" && action !== "saveCredential") {
