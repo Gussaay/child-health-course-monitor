@@ -162,3 +162,13 @@ describe('saving the DHIS2 token from the app', () => {
         expect(NEVER.has('serverSecrets')).toBe(true);
     });
 });
+
+describe('DHIS2 token shape', () => {
+    it('accepts the old and new DHIS2 token prefixes, and nothing else', async () => {
+        const { isTokenShape } = await import('../functions/dhis2Live.js');
+        expect(isTokenShape('d2pat_' + 'a'.repeat(30) + '123')).toBe(true);
+        expect(isTokenShape('d2p_' + 'A1b2'.repeat(10))).toBe(true);
+        ['', 'abc', 'd2p_short', 'Bearer d2p_' + 'a'.repeat(30), 'd2p_' + 'a'.repeat(15) + ' ' + 'b'.repeat(10)]
+            .forEach((s) => expect(isTokenShape(s), s).toBe(false));
+    });
+});

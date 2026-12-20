@@ -76,6 +76,9 @@ async function connection(access) {
   return { ...status, canSave: maySaveCredential(access) };
 }
 
+/** A DHIS2 personal access token's shape: d2p_ or d2pat_, then 20+ characters with no spaces. */
+const isTokenShape = (s) => /^d2p(at)?_[A-Za-z0-9_-]{20,}$/.test(String(s || ""));
+
 async function saveCredential(access, args) {
   if (!maySaveCredential(access)) {
     throw Object.assign(new Error("Only a super user can change the DHIS2 connection."), { code: "permission-denied" });
@@ -85,8 +88,10 @@ async function saveCredential(access, args) {
   const password = String(args.password || "");
   let cred;
   if (pat) {
-    if (!/^d2pat_[A-Za-z0-9]{20,}$/.test(pat)) {
-      throw Object.assign(new Error("That does not look like a DHIS2 token. It starts with d2pat_."), { code: "invalid-argument" });
+    // Only a loose shape check: DHIS2 tokens start "d2pat_" (2.37 to 2.40) or
+    // "d2p_" (newer). The real test is the call to eSurv just below.
+    if (!isTokenShape(pat)) {
+      throw Object.assign(new Error("That does not look like a DHIS2 token. It starts with d2p_ or d2pat_."), { code: "invalid-argument" });
     }
     cred = { pat };
   } else if (username && password) {
@@ -140,3 +145,4 @@ exports.dhis2Live = onCall({
 });
 
 module.exports.ACTIONS = ACTIONS;
+module.exports.isTokenShape = isTokenShape;

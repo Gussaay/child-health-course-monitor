@@ -45,7 +45,7 @@ Until a DHIS2 credential is saved, the page says the connection is not set up.
 1. In eSurv, sign in as a read-only DHIS2 user, open **Edit profile > Personal
    access tokens > Generate new token**, choose **Server/script context**, tick
    **GET** only, leave IP addresses and referrers empty, and copy the token
-   (`d2pat_…`, shown once). On DHIS2 older than 2.37, use that user's username and
+   (`d2p_…` on newer DHIS2, `d2pat_…` on 2.37 to 2.40; shown once). On DHIS2 older than 2.37, use that user's username and
    password instead.
 2. In the app, a **super user** opens **DHIS2 Live** and pastes it in the
    **DHIS2 connection** box, then **Check and save**. The function checks it with
