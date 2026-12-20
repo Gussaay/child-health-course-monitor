@@ -505,6 +505,30 @@ jobs:
             --non-interactive \
             --force
 
+      # Callable functions are made reachable (Cloud Run "allUsers" invoker) by
+      # the Firebase CLI only when it CREATES them. dhis2Live's first create was
+      # cancelled halfway (a second push cancelled the run), so it never got it,
+      # and every later deploy only updates it: the DHIS2 Live page showed
+      # "internal" for everyone. Granting it here is idempotent and safe, since
+      # the function itself checks who is signed in and what they may read.
+      # The check after it reads the answer: 401 means the function answers and
+      # wants a signed-in user (good); 403 means Cloud Run still refuses.
+      # Never fails the deploy.
+      - name: Keep the DHIS2 Live function reachable
+        if: always()
+        continue-on-error: true
+        run: |
+          gcloud run services add-iam-policy-binding dhis2live \
+            --region=us-central1 --project=imnci-courses-monitor \
+            --member=allUsers --role=roles/run.invoker --quiet > /dev/null \
+            && echo "dhis2live: public invoker set." \
+            || echo "::warning::Could not set the public invoker on dhis2live. The DHIS2 Live page will show 'internal' until it is set (Cloud Run > dhis2live > Security > Allow unauthenticated)."
+          sleep 10
+          CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
+            -d '{"data":{"action":"status"}}' --max-time 60 \
+            https://us-central1-imnci-courses-monitor.cloudfunctions.net/dhis2Live || echo 000)
+          echo "dhis2Live without sign-in: HTTP $CODE (401 = reachable, 403 = blocked)"
+
       # The public mentorship dashboard is served from a copy the server builds
       # on its first request (functions/publicMentorshipCopy.js). Building it
       # here, right after the deploy, means no visitor waits for that first
