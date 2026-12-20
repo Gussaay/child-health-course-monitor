@@ -9574,5 +9574,20 @@
       "load_failed": "Could not load the library activity.",
       "empty": "No library activity in this period yet."
     }
+  },
+  "view_as": {
+    "title": "View the app as another role",
+    "help": "See the menus, data and actions a role gets, then return to Super User. Saving still uses your own super user account.",
+    "role": "Role",
+    "state": "State",
+    "locality": "Locality",
+    "none": "— None —",
+    "apply": "View as this role",
+    "return": "Return to Super User",
+    "need_locality": "Choose a state and a locality for this role.",
+    "need_state": "Choose a state for this role.",
+    "viewing": "Viewing as {{role}}",
+    "change": "Change",
+    "menu": "View as role"
   }
 }

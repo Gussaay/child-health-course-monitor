@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 
 import {
-    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library
+    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library, Eye
 } from 'lucide-react';
 
 import { Capacitor } from '@capacitor/core';
@@ -157,6 +157,7 @@ import {
     isPlainAccount
 } from './components/permissions.js';
 import { MODULES, applyModuleAccess, limitPlainAccountViews } from './components/moduleRegistry.js';
+import { ViewAsRolePanel, ViewAsBanner, readViewAs, saveViewAs } from './components/ViewAsRole.jsx';
 import { isTrainingMode } from './training/trainingSession.js';
 import { recordTrainingView } from './training/trainingProgress.js';
 import TrainingInvite from './training/TrainingInvite.jsx';
@@ -1041,8 +1042,8 @@ export default function App() {
     const allFacilitators = useMemo(() => (rawFacilitators || []).filter(f => f.isDeleted !== true && f.isDeleted !== "true"), [rawFacilitators]);
 
     const { user, authLoading } = useAuth();
-    const [userStates, setUserStates] = useState([]);
-    const [userLocalities, setUserLocalities] = useState([]);
+    const [actualUserStates, setUserStates] = useState([]);
+    const [actualUserLocalities, setUserLocalities] = useState([]);
 
     const isProfileIncomplete = useMemo(() => {
         if (!authLoading && user && (!user.displayName || user.displayName.trim().length === 0)) return true;
@@ -1090,9 +1091,37 @@ export default function App() {
     const [editingCaseFromReport, setEditingCaseFromReport] = useState(null);
     const [loading, setLoading] = useState(false);
     const [previousView, setPreviousView] = useState("landing");
-    const [userRole, setUserRole] = useState(null);
-    const [userRoles, setUserRoles] = useState([]); 
-    const [userPermissions, setUserPermissions] = useState({});
+    const [actualUserRole, setUserRole] = useState(null);
+    const [actualUserRoles, setUserRoles] = useState([]); 
+    const [actualUserPermissions, setUserPermissions] = useState({});
+
+    // --- View as role (super users only; components/ViewAsRole.jsx) ---
+    // A super user can preview the app as another role, with a state and
+    // locality, and return to Super User. Everything below reads userRole,
+    // userRoles, userPermissions, userStates and userLocalities, so swapping
+    // them here is enough; the real values stay in the actual* state.
+    const isRealSuperUser = actualUserRole === 'super_user' || (actualUserRoles || []).includes('super_user');
+    const [viewAs, setViewAsState] = useState(null);
+    const [isViewAsOpen, setIsViewAsOpen] = useState(false);
+    const [previewBlueprint, setPreviewBlueprint] = useState(null);
+    useEffect(() => { setViewAsState(user ? readViewAs(user.uid) : null); }, [user]);
+    const activeViewAs = isRealSuperUser && viewAs ? viewAs : null;
+    useEffect(() => {
+        if (!activeViewAs || previewBlueprint) return;
+        // The role settings an administrator saved (Admin > Manage Role Permissions).
+        getDoc(doc(db, 'meta', 'roles'))
+            .then((snap) => setPreviewBlueprint(snap.exists() ? snap.data() : {}))
+            .catch(() => setPreviewBlueprint({}));
+    }, [activeViewAs, previewBlueprint]);
+    const viewAsPermissions = useMemo(
+        () => (activeViewAs ? resolveProfilePermissions([activeViewAs.role], null, previewBlueprint || {}) : null),
+        [activeViewAs, previewBlueprint]
+    );
+    const userRole = activeViewAs ? activeViewAs.role : actualUserRole;
+    const userRoles = useMemo(() => (activeViewAs ? [activeViewAs.role] : actualUserRoles), [activeViewAs, actualUserRoles]);
+    const userPermissions = activeViewAs ? viewAsPermissions : actualUserPermissions;
+    const userStates = useMemo(() => (activeViewAs ? (activeViewAs.state ? [activeViewAs.state] : []) : actualUserStates), [activeViewAs, actualUserStates]);
+    const userLocalities = useMemo(() => (activeViewAs ? (activeViewAs.locality ? [activeViewAs.locality] : []) : actualUserLocalities), [activeViewAs, actualUserLocalities]);
     const [permissionsLoading, setPermissionsLoading] = useState(true);
     // Whose permissions are loaded (uid). `permissionsLoading` is already
     // false from the signed-out pass when the account arrives, so the page
@@ -2744,6 +2773,7 @@ export default function App() {
                     localStorage.removeItem(`backup_perms_${user.uid}`);
                     localStorage.removeItem(`backup_states_${user.uid}`);
                     localStorage.removeItem(`backup_localities_${user.uid}`);
+                    saveViewAs(user.uid, null);
                 }
                 clearRememberedFilters();
                 // Marks this as a real log-out, so it is not reported as a lost session.
@@ -2946,6 +2976,18 @@ case 'meetings':
     // the consent card is pushed below the fold of a 600px popup and the window
     // looks empty, which is exactly how it was reported.
     const isPublicGuidelineView = isGuidelineLink && !user && !authLoading;
+    // View as role: start, change or end a preview, then open the home page,
+    // since the page on screen may not exist for the previewed role.
+    const applyViewAs = useCallback((value) => {
+        if (!user) return;
+        saveViewAs(user.uid, value);
+        setViewAsState(value);
+        setIsViewAsOpen(false);
+        setIsUserProfileModalOpen(false);
+        navigate('landing');
+    }, [user, navigate]);
+    const returnToSuperUser = useCallback(() => applyViewAs(null), [applyViewAs]);
+
     const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || isPublicLibraryView || !!publicGuidelineReview || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId || isPublicGuidelineView;
 
     let mainContent;
@@ -3394,6 +3436,15 @@ case 'meetings':
         <div className="min-h-screen bg-surface flex flex-col pt-0 relative">
             {/* A shared link opened in a phone browser: offer the Android app. */}
             <GetAppBanner />
+            {/* Super user previewing another role: say so on every screen, with the way back. */}
+            {user && activeViewAs && <ViewAsBanner viewAs={activeViewAs} onReturn={returnToSuperUser} onChange={() => setIsViewAsOpen(true)} />}
+            {user && isRealSuperUser && isViewAsOpen && (
+                <Modal isOpen onClose={() => setIsViewAsOpen(false)} title={t('view_as.title', 'View the app as another role')}>
+                    <div className="p-4">
+                        <ViewAsRolePanel current={activeViewAs} onApply={applyViewAs} onReturn={returnToSuperUser} />
+                    </div>
+                </Modal>
+            )}
             {selectedCourseId && user && <Suspense fallback={null}><LiveCourseSync courseId={selectedCourseId} details={courseDetailsCache[selectedCourseId]} user={user} setCourseDetailsCache={setCourseDetailsCache} /></Suspense>}
             
             <style>{`
@@ -3553,6 +3604,17 @@ case 'meetings':
 
                     <div className="flex items-center justify-end gap-1.5 shrink-0">
                         {headerActions}
+
+                        {isRealSuperUser && (
+                            <button
+                                onClick={() => setIsViewAsOpen(true)}
+                                className={`p-1 sm:px-2 sm:py-1 text-sm font-semibold rounded-md flex items-center justify-center gap-1 transition-colors min-w-[32px] ${activeViewAs ? 'bg-amber-500 text-slate-900 hover:bg-amber-400' : 'bg-slate-600 text-white hover:bg-slate-500'}`}
+                                title={t('view_as.title', 'View the app as another role')}
+                            >
+                                <Eye size={18} />
+                                <span className="hidden lg:inline">{t('view_as.menu', 'View as role')}</span>
+                            </button>
+                        )}
                         
                         <button
                             onClick={handleLogout}
@@ -3729,6 +3791,10 @@ case 'meetings':
                                             </div>
                                         </div>
                                         
+                                        {isRealSuperUser && (
+                                            <ViewAsRolePanel current={activeViewAs} onApply={applyViewAs} onReturn={returnToSuperUser} />
+                                        )}
+
                                         {userHRProfile && userHRProfile.role && (
                                             <div className="flex justify-between items-center bg-gray-50 p-2.5 rounded border border-gray-200">
                                                 <span className="text-sm font-medium text-gray-600">{t('app_extra.profile.team_role', 'Program Team Role')}</span>
