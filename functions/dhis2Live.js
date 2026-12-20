@@ -12,6 +12,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { accessFor } = require("./claudeAccess");
 const {
   clientFor, mayUseDhis2, maySaveCredential, clientForCredential, credentialStatus, saveAppCredential,
+  isTokenShape,
 } = require("./dhis2Connector");
 const { handlersFor } = require("./dhis2Core");
 const { visibleFields, redactRow, hiddenIdsFromEnv } = require("./dhis2Privacy");
@@ -75,9 +76,6 @@ async function connection(access) {
   const status = await credentialStatus();
   return { ...status, canSave: maySaveCredential(access) };
 }
-
-/** A DHIS2 personal access token's shape: d2p_ or d2pat_, then 20+ characters with no spaces. */
-const isTokenShape = (s) => /^d2p(at)?_[A-Za-z0-9_-]{20,}$/.test(String(s || ""));
 
 async function saveCredential(access, args) {
   if (!maySaveCredential(access)) {
@@ -145,4 +143,3 @@ exports.dhis2Live = onCall({
 });
 
 module.exports.ACTIONS = ACTIONS;
-module.exports.isTokenShape = isTokenShape;
