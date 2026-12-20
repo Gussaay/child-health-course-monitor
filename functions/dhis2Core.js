@@ -483,4 +483,5 @@ module.exports = {
   gridToRows,
   toText,
   runDhis2Tool,
+  handlersFor,
 };

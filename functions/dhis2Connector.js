@@ -68,11 +68,16 @@ async function credential() {
   return found;
 }
 
-/** Whether this caller may use the shared DHIS2 account. */
+/**
+ * Whether this caller may use the shared DHIS2 account: for now super users
+ * only (canUseSuperUserAdvancedFeatures in meta/roles), or any role an admin
+ * gives canUseDhis2. Federal managers, state, locality and course-level roles
+ * are left out until the programme decides to widen it.
+ */
 function mayUseDhis2(access) {
   if (!access) return false;
-  if (access.permissions && access.permissions.canUseDhis2 === true) return true;
-  return access.manageScope === "all";
+  const p = access.permissions || {};
+  return p.canUseDhis2 === true || p.canUseSuperUserAdvancedFeatures === true;
 }
 
 const isDhis2Tool = (name) => DHIS2_TOOL_NAMES.has(name);
@@ -80,8 +85,8 @@ const isDhis2Tool = (name) => DHIS2_TOOL_NAMES.has(name);
 /** The dhis2_ tools this caller should see. */
 const dhis2ToolsFor = (access) => (mayUseDhis2(access) ? DHIS2_TOOLS : []);
 
-/** Runs a dhis2_ tool for an identified caller. Returns MCP text. */
-async function callDhis2Tool(access, name, args) {
+/** A DHIS2 client for an identified caller, after the gate and the credential check. */
+async function clientFor(access) {
   if (!mayUseDhis2(access)) {
     const err = new Error("Your account does not have access to the Sudan DHIS2 tools.");
     err.code = "permission-denied";
@@ -94,13 +99,20 @@ async function callDhis2Tool(access, name, args) {
     throw err;
   }
   const client = createClient({ baseUrl: DHIS2_BASE_URL, credential: cred });
-  try {
-    return await runDhis2Tool(client, name, args);
-  } catch (e) {
-    // A rejected credential may have just been rotated: read it again next time.
-    if (/credential is not accepted/.test(e.message)) cached = null;
-    throw e;
-  }
+  // A rejected credential may have just been rotated: read it again next time.
+  const get = client.get;
+  client.get = async (...a) => {
+    try { return await get(...a); } catch (e) {
+      if (/credential is not accepted/.test(e.message)) cached = null;
+      throw e;
+    }
+  };
+  return client;
 }
 
-module.exports = { isDhis2Tool, dhis2ToolsFor, callDhis2Tool, mayUseDhis2 };
+/** Runs a dhis2_ tool for an identified caller. Returns MCP text. */
+async function callDhis2Tool(access, name, args) {
+  return runDhis2Tool(await clientFor(access), name, args);
+}
+
+module.exports = { isDhis2Tool, dhis2ToolsFor, callDhis2Tool, clientFor, mayUseDhis2, DHIS2_BASE_URL };

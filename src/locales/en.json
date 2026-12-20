@@ -1488,7 +1488,8 @@
       "online_courses_manage": "Courses, enrolment, groups and progress",
       "protocol_manager": "Protocols, facilitator guides and online courses by service",
       "mentorship_dashboard": "Mentorship results at a glance",
-      "library": "Training, guidelines, protocols and SOPs"
+      "library": "Training, guidelines, protocols and SOPs",
+      "dhis2_live": "eSurv data, read live"
     },
     "welcome": "Welcome",
     "subtitle": "Select a module to get started",
@@ -1522,7 +1523,8 @@
       "online_courses_manage": "Course Manager",
       "protocol_manager": "Protocol & Course Management",
       "mentorship_dashboard": "Mentorship Dashboard",
-      "library": "Child Health Library"
+      "library": "Child Health Library",
+      "dhis2_live": "DHIS2 Live"
     }
   },
   "auth": {
@@ -9574,5 +9576,32 @@
       "load_failed": "Could not load the library activity.",
       "empty": "No library activity in this period yet."
     }
+  },
+  "dhis2_live": {
+    "subtitle": "Sudan eSurv data, read directly from DHIS2 each time you load. Nothing is copied into the app.",
+    "not_set_up": "The DHIS2 connection is not set up yet. An administrator needs to add the DHIS2 token (see the setup note).",
+    "no_access": "Your account does not have access to DHIS2 data.",
+    "failed": "DHIS2 could not be read.",
+    "unavailable": "DHIS2 is not available",
+    "status": "Connected to {{name}} (DHIS2 {{version}}).",
+    "program": "Program",
+    "pick_program": "Choose a program",
+    "stage": "Stage",
+    "all_stages": "All stages",
+    "state": "State",
+    "all_sudan": "All of {{name}}",
+    "from": "From",
+    "to": "To",
+    "load": "Load live data",
+    "summary": "{{shown}} of {{total}} records, read from DHIS2 at {{time}}.",
+    "download": "Download CSV",
+    "empty": "No records for this program, place and dates.",
+    "count_by": "Count by",
+    "blank": "(blank)",
+    "more": "Load more",
+    "col_date": "Date",
+    "col_org_unit": "Facility",
+    "col_stage": "Stage",
+    "col_status": "Status"
   }
 }

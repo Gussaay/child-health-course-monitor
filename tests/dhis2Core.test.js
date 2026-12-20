@@ -102,15 +102,19 @@ describe('answers', () => {
 });
 
 describe('who sees the DHIS2 tools', () => {
-    it('national-scope users and roles given canUseDhis2', () => {
-        expect(mayUseDhis2({ manageScope: 'all', permissions: {} })).toBe(true);
+    it('super users, and roles an admin gives canUseDhis2', () => {
+        expect(mayUseDhis2({ manageScope: 'federal', permissions: { canUseSuperUserAdvancedFeatures: true } })).toBe(true);
         expect(mayUseDhis2({ manageScope: 'state', permissions: { canUseDhis2: true } })).toBe(true);
     });
 
-    it('nobody else, not even the tool list', () => {
+    it('nobody else for now, not even the tool list', () => {
+        // A federal manager has the federal scope and advanced features, but not super user.
+        const federalManager = { manageScope: 'federal', permissions: { canUseFederalManagerAdvancedFeatures: true } };
         const stateUser = { manageScope: 'state', manageLocation: 'Kassala', permissions: { canViewCourse: true } };
-        expect(mayUseDhis2(stateUser)).toBe(false);
-        expect(dhis2ToolsFor(stateUser)).toEqual([]);
+        [federalManager, stateUser, { manageScope: 'all', permissions: {} }].forEach((a) => {
+            expect(mayUseDhis2(a)).toBe(false);
+            expect(dhis2ToolsFor(a)).toEqual([]);
+        });
         expect(mayUseDhis2(null)).toBe(false);
     });
 

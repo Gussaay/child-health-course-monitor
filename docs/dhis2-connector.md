@@ -17,6 +17,11 @@ also offers ten **read-only** tools for the Sudan DHIS2 instance at
 | `dhis2_data_values` | Raw values of a data set, e.g. the monthly NCU report |
 | `dhis2_api_get` | Any other GET under `/api` on that server |
 
+The app also has a **DHIS2 Live** page (module tile, super users only): pick a
+program, a state and dates, and it shows the case list, counts by any column and a
+CSV download, read from eSurv when you press Load (`functions/dhis2Live.js`,
+`src/components/Dhis2LiveView.jsx`). Nothing is copied into Firestore.
+
 Code: `functions/dhis2Core.js` (the tools, no Firebase), `functions/dhis2Connector.js`
 (credential and who may use them), tests in `tests/dhis2Core.test.js`.
 
@@ -24,9 +29,10 @@ Code: `functions/dhis2Core.js` (the tools, no Firebase), `functions/dhis2Connect
 
 - Only HTTP **GET** is sent, and only to the DHIS2 server: full URLs, `..` and
   encoded slashes are refused.
-- DHIS2 is read with **one shared DHIS2 account**. So only people whose role covers
-  the whole country (`manageScope: "all"`), or a role given `canUseDhis2: true` in
-  `meta/roles`, see or can call these tools. Others get the programme tools only.
+- DHIS2 is read with **one shared DHIS2 account**. So for now only **super users**
+  (`canUseSuperUserAdvancedFeatures`), or a role given `canUseDhis2: true` in
+  `meta/roles`, see or can call these tools or open the DHIS2 Live page. Others get
+  the programme tools only.
 - Event data can hold personal details. Give the DHIS2 account the least access
   that does the job, ideally a dedicated read-only user.
 
@@ -45,7 +51,7 @@ connector works as before. Deploying needs nothing else.
 3. Open the new secret > **Permissions > Grant access**, principal
    `<PROJECT_NUMBER>-compute@developer.gserviceaccount.com` (the functions' account),
    role **Secret Manager Secret Accessor**.
-4. In claude.ai, open the connector and ask a question about DHIS2. If the tools do
+4. Open DHIS2 Live in the app to check it connects. In claude.ai, open the connector and ask a question about DHIS2. If the tools do
    not show, disconnect and connect the connector again so claude.ai reloads its list.
 
 The value is read at run time and cached for ten minutes, so a changed token is

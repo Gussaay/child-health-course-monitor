@@ -356,6 +356,9 @@ exports.notificationDigest = require("./notificationDigest").notificationDigest;
 const claudeEndpoints = require("./claudeEndpoints");
 exports.claudeQuery = claudeEndpoints.claudeQuery;
 exports.claudeMcp = claudeEndpoints.claudeMcp;
+// The app's "DHIS2 Live" page: reads Sudan DHIS2 (eSurv) live, read-only, for
+// super users for now (see dhis2Connector.js and docs/dhis2-connector.md).
+exports.dhis2Live = require("./dhis2Live").dhis2Live;
 
 // The chat panel in the app — NOT DEPLOYED.
 //
