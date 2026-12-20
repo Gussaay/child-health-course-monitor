@@ -334,15 +334,41 @@ function handlersFor(client) {
 
   async function programNames(program) {
     const p = await client.get(`programs/${encodeURIComponent(program)}`, {
-      fields: "id,name,programStages[id,name,programStageDataElements[dataElement[id,name]]]",
+      fields: "id,name,programStages[id,name,programStageDataElements[dataElement[id,name,optionSet[options[code,name]]]]]",
     });
     const names = {};
     const stages = {};
+    const options = {};
     (p.programStages || []).forEach((s) => {
       stages[s.id] = s.name;
-      (s.programStageDataElements || []).forEach((x) => { names[x.dataElement.id] = x.dataElement.name; });
+      (s.programStageDataElements || []).forEach((x) => {
+        names[x.dataElement.id] = x.dataElement.name;
+        const opts = x.dataElement.optionSet?.options;
+        if (opts?.length) options[x.dataElement.id] = Object.fromEntries(opts.map((o) => [o.code, o.name]));
+      });
     });
-    return { names, stages };
+    return { names, stages, options };
+  }
+
+  // Facility name, locality and state for each org unit ID. /api/tracker/events
+  // (2.41+) gives only the ID, so names are looked up once per batch.
+  const placeCache = new Map();
+  async function placeNames(ids) {
+    const missing = [...new Set(ids)].filter((id) => id && !placeCache.has(id));
+    for (let i = 0; i < missing.length; i += 100) {
+      const batch = missing.slice(i, i + 100);
+      const res = await client.get("organisationUnits", {
+        fields: "id,name,level,ancestors[id,name,level]",
+        filter: [`id:in:[${batch.join(",")}]`],
+        paging: false,
+      });
+      (res.organisationUnits || []).forEach((ou) => {
+        const at = (lvl) => (ou.level === lvl ? ou.name : (ou.ancestors || []).find((a) => a.level === lvl)?.name);
+        placeCache.set(ou.id, { name: ou.name, state: at(2), locality: at(3) });
+      });
+      batch.forEach((id) => { if (!placeCache.has(id)) placeCache.set(id, null); });
+    }
+    return placeCache;
   }
 
   return {
@@ -423,17 +449,25 @@ function handlersFor(client) {
         res = await client.get("events", { program, programStage, orgUnit, ouMode, startDate, endDate, status, page, pageSize: size, totalPages: true });
       }
       const list = res.events || res.instances || [];
-      const { names, stages } = await programNames(program).catch(() => ({ names: {}, stages: {} }));
+      const { names, stages, options } = await programNames(program).catch(() => ({ names: {}, stages: {}, options: {} }));
+      const places = await placeNames(list.map((e) => e.orgUnit)).catch(() => new Map());
       const rows = list.map((e) => {
+        const place = places.get(e.orgUnit);
         const row = {
           event: e.event,
           stage: stages[e.programStage] || e.programStage,
-          orgUnit: e.orgUnitName || e.orgUnit,
+          orgUnit: place?.name || e.orgUnitName || e.orgUnit,
           orgUnitId: e.orgUnit,
+          state: place?.state,
+          locality: place?.locality,
           date: e.occurredAt || e.eventDate,
           status: e.status,
         };
-        (e.dataValues || []).forEach((dv) => { row[names[dv.dataElement] || dv.dataElement] = dv.value; });
+        (e.dataValues || []).forEach((dv) => {
+          const label = options[dv.dataElement]?.[dv.value];
+          row[names[dv.dataElement] || dv.dataElement] = label !== undefined ? label : dv.value;
+        });
+        Object.keys(row).forEach((k) => { if (row[k] === undefined) delete row[k]; });
         return row;
       });
       const pager = res.pager || (res.page !== undefined

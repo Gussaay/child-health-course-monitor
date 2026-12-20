@@ -5,7 +5,7 @@
 
 /** Columns for a set of event rows: the fixed ones first, then data elements in program order. */
 export function eventColumns(rows, dataElementOrder = []) {
-    const fixed = ['date', 'orgUnit', 'stage', 'status'];
+    const fixed = ['date', 'orgUnit', 'locality', 'state', 'stage', 'status'];
     const seen = new Set();
     rows.forEach((r) => Object.keys(r).forEach((k) => seen.add(k)));
     const hidden = new Set(['event', 'orgUnitId', ...fixed]);
@@ -54,6 +54,23 @@ export function isoDay(d) {
 export function dataElementNames(program, stageId) {
     const stages = (program?.programStages || []).filter((s) => !stageId || s.id === stageId);
     return stages.flatMap((s) => (s.programStageDataElements || []).map((x) => x.dataElement?.name).filter(Boolean));
+}
+
+/** The program's fields with their DHIS2 value type and option names, once each, in stage order. */
+export function programFields(program, stageId) {
+    const seen = new Set();
+    const stages = (program?.programStages || []).filter((s) => !stageId || s.id === stageId);
+    return stages.flatMap((s) => (s.programStageDataElements || []).map((x) => x.dataElement).filter((d) => {
+        if (!d?.name || seen.has(d.name)) return false;
+        seen.add(d.name);
+        return true;
+    })).map((d) => ({ name: d.name, valueType: d.valueType, options: d.options || [] }));
+}
+
+/** Registers to show as tabs: the ones chosen in Settings that still exist, or all of them. */
+export function registerTabs(programs, chosen = []) {
+    const picked = chosen.map((id) => programs.find((p) => p.id === id)).filter(Boolean);
+    return picked.length ? picked : programs;
 }
 
 // Dashboard periods. Each runs from the start of the period to today.

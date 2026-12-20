@@ -191,3 +191,84 @@ export function computeKpis(rows, columns, { byWeek = false } = {}) {
         completeness,
     };
 }
+
+// ---------------------------------------------------------------------------
+// Analysis of every field in a register, whatever the program. Each field is
+// read by its DHIS2 value type: numbers get mean, median and range; options,
+// yes/no and short text get a distribution; dates get their range; other text
+// gets how many records filled it.
+
+const NUMERIC = new Set(['NUMBER', 'INTEGER', 'INTEGER_POSITIVE', 'INTEGER_NEGATIVE', 'INTEGER_ZERO_OR_POSITIVE', 'PERCENTAGE', 'UNIT_INTERVAL']);
+const DATES = new Set(['DATE', 'DATETIME', 'AGE']);
+const YES_NO = new Set(['BOOLEAN', 'TRUE_ONLY']);
+
+const filledValue = (v) => v !== undefined && v !== null && String(v).trim() !== '';
+const round1 = (n) => Math.round(n * 10) / 10;
+
+export function fieldKind(field, values) {
+    if (field.options?.length) return 'options';
+    if (YES_NO.has(field.valueType)) return 'yesno';
+    if (NUMERIC.has(field.valueType)) return 'number';
+    if (DATES.has(field.valueType)) return 'date';
+    const distinct = new Set(values).size;
+    if (values.length && values.every((v) => Number.isFinite(Number(v)))) return 'number';
+    return distinct <= 15 ? 'options' : 'text';
+}
+
+/** One summary per field, in the program's order. `yes`/`no` name the yes/no labels. */
+export function analyseFields(rows, fields, { yes = 'Yes', no = 'No' } = {}) {
+    const total = rows.length;
+    return fields.map((field) => {
+        const values = rows.map((r) => r[field.name]).filter(filledValue).map((v) => String(v).trim());
+        const kind = fieldKind(field, values);
+        const out = { name: field.name, kind, filled: values.length, completeness: total ? Math.round((values.length / total) * 100) : 0 };
+        if (kind === 'number') {
+            const nums = values.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+            if (nums.length) {
+                const sum = nums.reduce((a, b) => a + b, 0);
+                Object.assign(out, { mean: round1(sum / nums.length), median: round1(median(nums)), min: nums[0], max: nums[nums.length - 1], sum: round1(sum) });
+            }
+        } else if (kind === 'date') {
+            const days = values.map((v) => v.slice(0, 10)).sort();
+            if (days.length) Object.assign(out, { first: days[0], last: days[days.length - 1] });
+        } else if (kind === 'text') {
+            out.distinct = new Set(values).size;
+        } else {
+            const label = (v) => (kind === 'yesno' ? (v === 'true' ? yes : v === 'false' ? no : v) : v);
+            const counts = new Map();
+            values.forEach((v) => counts.set(label(v), (counts.get(label(v)) || 0) + 1));
+            out.values = [...counts.entries()]
+                .map(([value, count]) => ({ value, count, share: Math.round((count / values.length) * 100) }))
+                .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+        }
+        return out;
+    });
+}
+
+/** Headline numbers for any register. */
+export function overview(rows, startDate, endDate) {
+    const distinct = (k) => new Set(rows.map((r) => r[k]).filter(filledValue)).size;
+    const days = Math.max(1, Math.round((new Date(endDate) - new Date(startDate)) / 86400000) + 1);
+    const completed = rows.filter((r) => r.status === 'COMPLETED').length;
+    return {
+        records: rows.length,
+        facilities: distinct('orgUnitId') || distinct('orgUnit'),
+        localities: distinct('locality'),
+        states: distinct('state'),
+        perDay: round1(rows.length / days),
+        completed: rows.length ? Math.round((completed / rows.length) * 100) : 0,
+    };
+}
+
+/** Records by state, locality or facility, largest first, with each one's share. */
+export function byPlace(rows, level, unknown = '(unknown)') {
+    const key = { state: 'state', locality: 'locality', facility: 'orgUnit' }[level] || 'orgUnit';
+    const counts = new Map();
+    rows.forEach((r) => {
+        const v = filledValue(r[key]) ? String(r[key]) : unknown;
+        counts.set(v, (counts.get(v) || 0) + 1);
+    });
+    return [...counts.entries()]
+        .map(([place, count]) => ({ place, count, share: rows.length ? Math.round((count / rows.length) * 100) : 0 }))
+        .sort((a, b) => b.count - a.count || a.place.localeCompare(b.place));
+}
