@@ -216,7 +216,7 @@ const COLLECTIONS = {
 // Never reachable, whatever the caller's role. Credentials, delivery queues and
 // the permission blueprint itself: reading these through an assistant has no
 // analytical purpose and each one is a way to escalate.
-const NEVER = new Set(["users", "meta", "mail", "onlineProgress"]);
+const NEVER = new Set(["users", "meta", "mail", "onlineProgress", "serverSecrets"]);
 
 const MAX_ROWS = 500;
 

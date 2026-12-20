@@ -12,6 +12,8 @@ import { db } from '../firebase';
 import { Card, CardBody, Button, PageHeader, Select, Spinner, EmptyState } from './CommonComponents';
 import { eventColumns, countBy, groupableColumns, toCsv, isoDay, dataElementNames } from './dhis2Live';
 import Dhis2KpiPanel from './Dhis2KpiPanel';
+import Dhis2ConnectionPanel from './Dhis2ConnectionPanel';
+import './dhis2LiveArabic';
 
 const PAGE_SIZE = 500;
 // "Load all" stops here, so one press cannot pull a whole year of a big program.
@@ -26,7 +28,7 @@ function useDhis2() {
 }
 
 function errorText(t, e) {
-    if (e?.code === 'functions/failed-precondition') return t('dhis2_live.not_set_up', 'The DHIS2 connection is not set up yet. An administrator needs to add the DHIS2 token (see the setup note).');
+    if (e?.code === 'functions/failed-precondition') return t('dhis2_live.not_set_up', 'The DHIS2 connection is not set up yet. A super user can add the DHIS2 token on this page.');
     if (e?.code === 'functions/permission-denied') return t('dhis2_live.no_access', 'Your account does not have access to DHIS2 data.');
     return e?.message || t('dhis2_live.failed', 'DHIS2 could not be read.');
 }
@@ -59,29 +61,41 @@ export default function Dhis2LiveView() {
     const [groupBy, setGroupBy] = useState('orgUnit');
     const [hidden, setHidden] = useState([]);
 
-    // First look: is DHIS2 reachable, which programs and states are there.
-    useEffect(() => {
-        let alive = true;
-        (async () => {
-            try {
-                const [s, p, l2, l1] = await Promise.all([
-                    dhis2('status'), dhis2('programs'), dhis2('orgUnits', { level: 2 }), dhis2('orgUnits', { level: 1 }),
-                ]);
-                if (!alive) return;
-                setStatus(s);
-                setPrograms(p.rows || []);
-                setStates(l2.rows || []);
-                const r = (l1.rows || [])[0] || null;
-                setRoot(r);
-                setOrgUnit(r?.id || (l2.rows || [])[0]?.id || '');
-            } catch (e) {
-                if (alive) setSetupError(errorText(t, e));
-            } finally {
-                if (alive) setBooting(false);
-            }
-        })();
-        return () => { alive = false; };
+    const [connection, setConnection] = useState(null);
+
+    // First look: how DHIS2 is connected, then whether it answers, which programs and states are there.
+    const boot = useCallback(async () => {
+        setBooting(true); setSetupError('');
+        try {
+            const c = await dhis2('connection');
+            setConnection(c);
+            if (!c.configured) return;
+            const [s, p, l2, l1] = await Promise.all([
+                dhis2('status'), dhis2('programs'), dhis2('orgUnits', { level: 2 }), dhis2('orgUnits', { level: 1 }),
+            ]);
+            setStatus(s);
+            setPrograms(p.rows || []);
+            setStates(l2.rows || []);
+            const r = (l1.rows || [])[0] || null;
+            setRoot(r);
+            setOrgUnit((prev) => prev || r?.id || (l2.rows || [])[0]?.id || '');
+        } catch (e) {
+            setSetupError(errorText(t, e));
+        } finally {
+            setBooting(false);
+        }
     }, [dhis2, t]);
+
+    useEffect(() => { boot(); }, [boot]);
+
+    const saveCredential = async (cred) => {
+        try {
+            await dhis2('saveCredential', cred);
+        } catch (e) {
+            throw new Error(errorText(t, e));
+        }
+        await boot();
+    };
 
     // The chosen program's stages and data elements, for the stage list and column order.
     useEffect(() => {
@@ -167,7 +181,11 @@ export default function Dhis2LiveView() {
                 subtitle={t('dhis2_live.subtitle', 'Sudan eSurv data, read directly from DHIS2 each time you load. Nothing is copied into the app.')}
             />
 
-            {setupError ? (
+            {connection && (
+                <Dhis2ConnectionPanel status={connection} onSave={saveCredential} />
+            )}
+
+            {connection && !connection.configured ? null : setupError ? (
                 <Card><CardBody><EmptyState icon={<Database className="w-8 h-8" />} title={t('dhis2_live.unavailable', 'DHIS2 is not available')} message={setupError} /></CardBody></Card>
             ) : (
                 <>

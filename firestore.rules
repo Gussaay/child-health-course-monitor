@@ -1256,6 +1256,13 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Credentials the Cloud Functions use (serverSecrets/dhis2: the DHIS2
+    // token a super user saves from the DHIS2 Live page, functions/dhis2Live.js).
+    // Only the functions read or write them; no client, whatever its role.
+    match /serverSecrets/{docId} {
+      allow read, write: if false;
+    }
+
     match /userUsageStats/{userId} {
       allow write: if request.auth != null && request.auth.uid == userId;
       allow read: if request.auth != null && (request.auth.uid == userId || isManager());
