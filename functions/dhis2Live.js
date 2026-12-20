@@ -16,6 +16,7 @@ const {
 } = require("./dhis2Connector");
 const { handlersFor } = require("./dhis2Core");
 const { visibleFields, redactRow, hiddenIdsFromEnv } = require("./dhis2Privacy");
+const { readDefaults, saveDefaults } = require("./dhis2Settings");
 
 const ACTIONS = {
   status: (h) => h.dhis2_system_info({}),
@@ -28,6 +29,20 @@ const ACTIONS = {
     filters: [`level:eq:${Math.max(1, Math.min(Number(a.level) || 2, 3))}`],
     pageSize: 500,
   }),
+  // One level down from a place: Sudan to its states, a state to its
+  // localities, a locality to its facilities.
+  children: (h, a) => {
+    const parent = String(a.parent || "");
+    if (!/^[A-Za-z][A-Za-z0-9]{10}$/.test(parent)) {
+      throw Object.assign(new Error("That is not a DHIS2 org unit ID."), { code: "invalid-argument" });
+    }
+    return h.dhis2_search_metadata({
+      type: "organisationUnits",
+      fields: "id,name,level",
+      filters: [`parent.id:eq:${parent}`],
+      pageSize: 500,
+    });
+  },
   program: async (h, a) => {
     const program = await h.dhis2_get_program_structure({ program: a.program });
     const { hidden } = visibleFields(program, hiddenIdsFromEnv());
@@ -73,8 +88,19 @@ const CODES = {
 // (serverSecrets/dhis2), and never returned, not even to the person who saved it.
 async function connection(access) {
   if (!mayUseDhis2(access)) throw Object.assign(new Error("Your account does not have access to Sudan DHIS2 data."), { code: "permission-denied" });
-  const status = await credentialStatus();
-  return { ...status, canSave: maySaveCredential(access) };
+  const [status, defaults] = await Promise.all([
+    credentialStatus(),
+    readDefaults().catch((e) => { console.warn("dhis2: defaults", e.message); return null; }),
+  ]);
+  return { ...status, canSave: maySaveCredential(access), defaults };
+}
+
+// The dashboard's defaults for everyone: super users only, like the token.
+async function saveDashboardDefaults(access, args) {
+  if (!maySaveCredential(access)) {
+    throw Object.assign(new Error("Only a super user can change the dashboard defaults."), { code: "permission-denied" });
+  }
+  return { saved: true, defaults: await saveDefaults(args, { uid: access.uid, email: access.email }) };
 }
 
 async function saveCredential(access, args) {
@@ -126,13 +152,14 @@ exports.dhis2Live = onCall({
 }, async (request) => {
   const { action, args } = request.data || {};
   const run = ACTIONS[action];
-  if (!run && action !== "connection" && action !== "saveCredential") {
+  if (!run && !["connection", "saveCredential", "saveDefaults"].includes(action)) {
     throw new HttpsError("invalid-argument", `Unknown action "${action}".`);
   }
   try {
     const access = await accessFor(request.auth);
     if (action === "connection") return await connection(access);
     if (action === "saveCredential") return await saveCredential(access, args || {});
+    if (action === "saveDefaults") return await saveDashboardDefaults(access, args || {});
     const client = await clientFor(access);
     return await run(handlersFor(client), args || {});
   } catch (e) {

@@ -16,7 +16,7 @@ import { isHiddenName, visibleFields, redactRow } from '../functions/dhis2Privac
 const BASE = 'https://dhis.example/esurv';
 
 /** A fake DHIS2 that records every request. */
-function fakeDhis2(version = '2.40.3') {
+function fakeDhis2(version = '2.40.3', eventsOrgUnitParam = 'orgUnit') {
     const log = [];
     const reply = (body, status = 200) => ({
         status, ok: status < 300,
@@ -36,7 +36,11 @@ function fakeDhis2(version = '2.40.3') {
         if (p === '/api/programs/Prg1') return reply({ programStages: [{ id: 'St1', name: 'Case', programStageDataElements: [{ dataElement: { id: 'De1', name: 'Outcome' } }] }] });
         const ev = { event: 'E1', programStage: 'St1', orgUnit: 'Ou1', orgUnitName: 'القضارف', dataValues: [{ dataElement: 'De1', value: 'Died' }] };
         if (p === '/api/events') return reply({ events: [{ ...ev, eventDate: '2025-11-03' }] });
-        if (p === '/api/tracker/events') return reply({ page: 1, events: [{ ...ev, occurredAt: '2025-11-03' }] });
+        if (p === '/api/tracker/events') {
+            // Like eSurv on 2.42: an org unit under any other parameter name is ignored.
+            if (!u.searchParams.get(eventsOrgUnitParam)) return reply({ httpStatusCode: 400, message: 'At least one org unit is required for orgUnitMode: DESCENDANTS. Please add one org unit or use a different orgUnitMode.' }, 400);
+            return reply({ page: 1, events: [{ ...ev, occurredAt: '2025-11-03' }] });
+        }
         return reply({ message: 'not found' }, 404);
     };
     return { log, client: createClient({ baseUrl: BASE, credential: { pat: 'd2pat_x' }, fetchImpl }) };
@@ -87,6 +91,17 @@ describe('answers', () => {
             const out = JSON.parse(await runDhis2Tool(client, 'dhis2_get_events', { program: 'Prg1', orgUnit: 'Ou1' }));
             expect(log.some((r) => r.path === path)).toBe(true);
             expect(out.rows[0]).toMatchObject({ Outcome: 'Died', stage: 'Case', orgUnit: 'القضارف', date: '2025-11-03' });
+        }
+    });
+
+    it('names the org unit the way DHIS2 2.42 events want it, and falls back once', async () => {
+        for (const param of ['orgUnit', 'orgUnits']) {
+            const { log, client } = fakeDhis2('2.42.5.1', param);
+            const out = JSON.parse(await runDhis2Tool(client, 'dhis2_get_events', { program: 'Prg1', orgUnit: 'Ou1', ouMode: 'DESCENDANTS' }));
+            expect(out.rows).toHaveLength(1);
+            const ok = log.filter((r) => r.path === '/esurv/api/tracker/events').at(-1);
+            expect(ok.params.get(param)).toBe('Ou1');
+            expect(ok.params.get('orgUnitMode')).toBe('DESCENDANTS');
         }
     });
 

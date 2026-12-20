@@ -55,3 +55,48 @@ export function dataElementNames(program, stageId) {
     const stages = (program?.programStages || []).filter((s) => !stageId || s.id === stageId);
     return stages.flatMap((s) => (s.programStageDataElements || []).map((x) => x.dataElement?.name).filter(Boolean));
 }
+
+// Dashboard periods. Each runs from the start of the period to today.
+// Weeks start on Sunday, the first working day in Sudan.
+export const DASHBOARD_PERIODS = ['today', 'week', 'month', 'quarter', 'year'];
+export const PERIODS = [...DASHBOARD_PERIODS, 'custom'];
+export const DEFAULT_PERIOD = 'month';
+
+export function periodRange(period, now = new Date()) {
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let start;
+    switch (period) {
+        case 'today': start = end; break;
+        case 'week': start = new Date(end.getFullYear(), end.getMonth(), end.getDate() - end.getDay()); break;
+        case 'quarter': start = new Date(end.getFullYear(), Math.floor(end.getMonth() / 3) * 3, 1); break;
+        case 'year': start = new Date(end.getFullYear(), 0, 1); break;
+        case 'month': start = new Date(end.getFullYear(), end.getMonth(), 1); break;
+        default: return null;
+    }
+    return { startDate: isoDay(start), endDate: isoDay(end) };
+}
+
+// The page's last choices, kept on this device only (no patient data).
+const SAVED_KEY = 'dhis2Live.lastChoices';
+
+export function loadSavedChoices(storage = globalThis.localStorage) {
+    try {
+        const v = JSON.parse(storage?.getItem(SAVED_KEY) || 'null');
+        if (!v || typeof v !== 'object') return {};
+        const id = (x) => (typeof x === 'string' && /^[A-Za-z][A-Za-z0-9]{10}$/.test(x) ? x : '');
+        return {
+            programId: id(v.programId),
+            stageId: id(v.stageId),
+            path: Array.isArray(v.path) ? v.path.map(id).filter(Boolean).slice(0, 6) : [],
+            period: PERIODS.includes(v.period) ? v.period : undefined,
+            startDate: /^\d{4}-\d{2}-\d{2}$/.test(v.startDate || '') ? v.startDate : undefined,
+            endDate: /^\d{4}-\d{2}-\d{2}$/.test(v.endDate || '') ? v.endDate : undefined,
+        };
+    } catch {
+        return {};
+    }
+}
+
+export function saveChoices(choices, storage = globalThis.localStorage) {
+    try { storage?.setItem(SAVED_KEY, JSON.stringify(choices)); } catch { /* private mode or full: not kept */ }
+}

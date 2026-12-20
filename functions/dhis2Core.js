@@ -406,10 +406,22 @@ function handlersFor(client) {
       const size = Math.min(pageSize, 500);
       const v = await getVersion().catch(() => undefined);
       const cmp = compareVersion(v, 2, 41);
-      // /api/events was removed in 2.41; /api/tracker/events took over with new parameter names.
-      const res = cmp !== null && cmp >= 0
-        ? await client.get("tracker/events", { program, programStage, orgUnits: orgUnit, orgUnitMode: ouMode, occurredAfter: startDate, occurredBefore: endDate, status, page, pageSize: size, totalPages: true })
-        : await client.get("events", { program, programStage, orgUnit, ouMode, startDate, endDate, status, page, pageSize: size, totalPages: true });
+      // /api/events was removed in 2.41; /api/tracker/events took over with new
+      // parameter names. Events take one org unit as "orgUnit" (eSurv on 2.42
+      // ignores "orgUnits" there and answers 400 "At least one org unit is
+      // required"); "orgUnits" is tried once in case a later version renames it.
+      let res;
+      if (cmp !== null && cmp >= 0) {
+        const common = { program, programStage, orgUnitMode: ouMode, occurredAfter: startDate, occurredBefore: endDate, status, page, pageSize: size, totalPages: true };
+        try {
+          res = await client.get("tracker/events", { ...common, orgUnit });
+        } catch (e) {
+          if (!/returned 400/.test(e.message) || !/org ?unit/i.test(e.message)) throw e;
+          res = await client.get("tracker/events", { ...common, orgUnits: orgUnit });
+        }
+      } else {
+        res = await client.get("events", { program, programStage, orgUnit, ouMode, startDate, endDate, status, page, pageSize: size, totalPages: true });
+      }
       const list = res.events || res.instances || [];
       const { names, stages } = await programNames(program).catch(() => ({ names: {}, stages: {} }));
       const rows = list.map((e) => {
