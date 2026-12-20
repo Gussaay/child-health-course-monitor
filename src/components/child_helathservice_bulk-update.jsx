@@ -5,7 +5,6 @@ import autoTable from 'jspdf-autotable';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { FileOpener } from '@capacitor-community/file-opener';
-import { getAuth } from "firebase/auth";
 
 // --- ICONS ---
 import { Plus, Trash2, Edit } from 'lucide-react';
@@ -26,7 +25,7 @@ import {
 import { useStandardNames } from '../hooks/useNameRegistry';
 import { canonicalOptions } from '../utils/nameRegistry';
 import { IMNCI_FIELD, IMNCI_UNKNOWN } from '../utils/coverageEligibility';
-import { readOwnProfile, useActivePreview } from '../utils/viewAsRole';
+import { useCurrentProfile } from '../hooks/useCurrentProfile';
 // --- CONSTANTS ---
 const LOCALITY_EN_TO_AR_MAP = Object.values(STATE_LOCALITIES).flatMap(s => s.localities).reduce((acc, loc) => {
     acc[loc.en] = loc.ar;
@@ -283,8 +282,12 @@ const LocalityBulkUpdateView = ({ stateParam, localityParam, filters, setToast }
     
     // States
     const [updates, setUpdates] = useState({}); 
-    const [canApprove, setCanApprove] = useState(false); 
-    const preview = useActivePreview();
+    // Saves directly (rather than submitting for approval) for super users,
+    // federal managers and approvers: from the app's resolved profile
+    // (hooks/useCurrentProfile.js).
+    const profile = useCurrentProfile();
+    const canApprove = !!profile.permissions?.canApproveSubmissions
+        || (profile.roles || []).some((r) => r === 'super_user' || r === 'federal_manager');
     const [isSaving, setIsSaving] = useState(false); 
     
     // Pagination & Display States
@@ -327,18 +330,6 @@ const LocalityBulkUpdateView = ({ stateParam, localityParam, filters, setToast }
     const [selectedFacilityName, setSelectedFacilityName] = useState('');
     const [currentStaffList, setCurrentStaffList] = useState([]);
 
-    // --- CHECK USER PERMISSIONS FOR DIRECT SAVE ---
-    useEffect(() => {
-        const checkPerms = async () => {
-            const auth = getAuth();
-            if (auth.currentUser) {
-                // readOwnProfile: the previewed role while "View as role" is on.
-                const data = await readOwnProfile(auth.currentUser.uid);
-                setCanApprove(!!data && (data.role === 'super_user' || data.role === 'federal_manager' || !!data.permissions?.canApproveSubmissions));
-            }
-        };
-        checkPerms();
-    }, [preview]);
 
     // --- SYNCHRONOUSLY DERIVE PROJECTS FROM CACHE ---
     // Offered by their standard names (utils/nameRegistry.js); a record still

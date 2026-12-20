@@ -158,7 +158,7 @@ import {
 } from './components/permissions.js';
 import { MODULES, applyModuleAccess, limitPlainAccountViews } from './components/moduleRegistry.js';
 import { ViewAsRolePanel, ViewAsBanner, readViewAs, saveViewAs } from './components/ViewAsRole.jsx';
-import { setActivePreview, notifyActivePreview } from './utils/viewAsRole.js';
+import { CurrentProfileProvider } from './hooks/useCurrentProfile.js';
 import { isTrainingMode } from './training/trainingSession.js';
 import { recordTrainingView } from './training/trainingProgress.js';
 import TrainingInvite from './training/TrainingInvite.jsx';
@@ -1123,19 +1123,6 @@ export default function App() {
     const userPermissions = activeViewAs ? viewAsPermissions : actualUserPermissions;
     const userStates = useMemo(() => (activeViewAs ? (activeViewAs.state ? [activeViewAs.state] : []) : actualUserStates), [activeViewAs, actualUserStates]);
     const userLocalities = useMemo(() => (activeViewAs ? (activeViewAs.locality ? [activeViewAs.locality] : []) : actualUserLocalities), [activeViewAs, actualUserLocalities]);
-    // Screens that read the account's own profile (utils/viewAsRole.js
-    // readOwnProfile) get the previewed one. Set during render, so their
-    // first effects already see it; subscribers are told after.
-    const previewProfile = useMemo(() => (activeViewAs ? {
-        role: activeViewAs.role,
-        roles: [activeViewAs.role],
-        permissions: { ...(viewAsPermissions || {}), role: activeViewAs.role },
-        assignedState: activeViewAs.state || '',
-        assignedLocality: activeViewAs.locality || '',
-        isPreview: true,
-    } : null), [activeViewAs, viewAsPermissions]);
-    setActivePreview(previewProfile);
-    useEffect(() => { notifyActivePreview(); }, [previewProfile]);
     const [permissionsLoading, setPermissionsLoading] = useState(true);
     // Whose permissions are loaded (uid). `permissionsLoading` is already
     // false from the signed-out pass when the account arrives, so the page
@@ -1717,6 +1704,20 @@ export default function App() {
         // applyModuleAccess then applies the module switches (moduleRegistry.js).
         return applyModuleAccess({ ...ALL_PERMISSIONS_MINIMAL, ...derivedPermissions, canViewOnlineCourses: true, role: userRole });
     }, [userRole, userRoles, userPermissions]);
+
+    // The one profile every screen reads (hooks/useCurrentProfile.js): the
+    // same role, permissions and places this component uses, the previewed
+    // ones while a super user is viewing the app as another role.
+    const currentProfile = useMemo(() => ({
+        role: userRole,
+        roles: userRoles.length ? userRoles : (userRole ? [userRole] : []),
+        permissions,
+        states: userStates,
+        localities: userLocalities,
+        loading: !!user && (permissionsLoading || permissionsFor !== user.uid),
+        isPreview: !!activeViewAs,
+        actualRoles: actualUserRoles.length ? actualUserRoles : (actualUserRole ? [actualUserRole] : []),
+    }), [user, userRole, userRoles, permissions, userStates, userLocalities, permissionsLoading, permissionsFor, activeViewAs, actualUserRoles, actualUserRole]);
 
     useEffect(() => {
         const path = window.location.pathname;
@@ -3447,6 +3448,7 @@ case 'meetings':
     if (showSplash) return <SplashScreen />;
 
     return (
+        <CurrentProfileProvider value={currentProfile}>
         <div className="min-h-screen bg-surface flex flex-col pt-0 relative">
             {/* A shared link opened in a phone browser: offer the Android app. */}
             <GetAppBanner />
@@ -4061,5 +4063,6 @@ case 'meetings':
             )}
 
         </div>
+        </CurrentProfileProvider>
     );
 }

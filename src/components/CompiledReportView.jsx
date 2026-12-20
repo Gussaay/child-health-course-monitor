@@ -17,7 +17,7 @@ import { notify } from './dialogs';
 import { useTranslation } from 'react-i18next';
 import { countsForCoverage } from '../utils/coverageEligibility';
 import { courseStateText, courseLocalityText } from './constants';
-import { readOwnProfile, useActivePreview } from '../utils/viewAsRole';
+import { useCurrentProfile } from '../hooks/useCurrentProfile';
 
 // --- Helper Components ---
 const Select = (props) => <select {...props} className={`border border-gray-300 rounded-md p-2 text-sm w-full focus:ring-2 focus:ring-sky-500 focus:border-sky-500 ${props.className || ''}`}>{props.children}</select>;
@@ -57,17 +57,9 @@ export default function CompiledReportView({ allCourses, allParticipants, allHea
     const { user } = useAuth();
     const dataCache = useDataCache();
     const fetchCourses = dataCache?.fetchCourses;
-    const [isSuperUser, setIsSuperUser] = useState(false);
-    const preview = useActivePreview();
-
-    useEffect(() => {
-        if (user) {
-            // readOwnProfile: the previewed role while "View as role" is on.
-            readOwnProfile(user.uid).then(data => {
-                setIsSuperUser(!!data?.permissions?.canUseSuperUserAdvancedFeatures);
-            }).catch(e => console.error(e));
-        }
-    }, [user, preview]);
+    // The app's resolved profile (hooks/useCurrentProfile.js).
+    const profile = useCurrentProfile();
+    const isSuperUser = !!user && !!profile.permissions?.canUseSuperUserAdvancedFeatures;
 
     // --- Coverage Auto Fetch State ---
     const [isCoverageModalOpen, setIsCoverageModalOpen] = useState(false);

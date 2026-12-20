@@ -31,15 +31,19 @@ describe('view as role', () => {
     });
 });
 
-describe('readOwnProfile while previewing', () => {
-    it('returns the previewed profile instead of reading the real one', async () => {
-        const { setActivePreview, readOwnProfile, getActivePreview } = await import('../src/utils/viewAsRole.js');
-        setActivePreview({ role: 'states_manager', roles: ['states_manager'], permissions: { canUseSuperUserAdvancedFeatures: false }, assignedState: 'Gezira', assignedLocality: '' });
-        const data = await readOwnProfile('any-uid');
-        expect(data.role).toBe('states_manager');
-        expect(data.permissions.canUseSuperUserAdvancedFeatures).toBe(false);
-        expect(data.assignedState).toBe('Gezira');
-        setActivePreview(null);
-        expect(getActivePreview()).toBeNull();
+describe('useCurrentProfile', () => {
+    it('gives every screen the profile App provides', async () => {
+        const React = await import('react');
+        const { renderToString } = await import('react-dom/server');
+        const { CurrentProfileProvider, useCurrentProfile } = await import('../src/hooks/useCurrentProfile.js');
+        const Probe = () => {
+            const p = useCurrentProfile();
+            return React.createElement('span', null, `${p.role}|${p.states.join(',')}|${p.isPreview}`);
+        };
+        const html = renderToString(React.createElement(CurrentProfileProvider, {
+            value: { role: 'states_manager', roles: ['states_manager'], permissions: {}, states: ['Gezira'], localities: [], loading: false, isPreview: true, actualRoles: ['super_user'] },
+        }, React.createElement(Probe)));
+        expect(html).toContain('states_manager|Gezira|true');
+        expect(renderToString(React.createElement(Probe))).toContain('null||false');
     });
 });

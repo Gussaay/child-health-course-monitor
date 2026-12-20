@@ -35,7 +35,7 @@ import { useTranslation } from 'react-i18next';
 import { publicBaseUrl } from '../utils/publicLink';
 import { countsForCoverage } from '../utils/coverageEligibility';
 import { courseStateText, courseLocalityText } from './constants';
-import { readOwnProfile, useActivePreview } from '../utils/viewAsRole';
+import { useCurrentProfile } from '../hooks/useCurrentProfile';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, PointElement, LineElement, ChartDataLabels);
 
@@ -1233,21 +1233,11 @@ function CourseReportBody({
     const { user } = useAuth();
     const dataCache = useDataCache();
     const fetchCourses = dataCache?.fetchCourses;
-    const [isSuperUser, setIsSuperUser] = useState(false);
-    const [isFederalManager, setIsFederalManager] = useState(false);
+    // The app's resolved profile (hooks/useCurrentProfile.js); never on a shared link.
+    const profile = useCurrentProfile();
+    const isSuperUser = !!user && !isSharedView && !!profile.permissions?.canUseSuperUserAdvancedFeatures;
+    const isFederalManager = !!user && !isSharedView && !!profile.permissions?.canUseFederalManagerAdvancedFeatures;
 
-    const preview = useActivePreview();
-
-    useEffect(() => {
-        if (user && !isSharedView) {
-            // readOwnProfile: the previewed role while "View as role" is on.
-            readOwnProfile(user.uid).then(data => {
-                const permissions = data?.permissions;
-                setIsSuperUser(!!permissions?.canUseSuperUserAdvancedFeatures);
-                setIsFederalManager(!!permissions?.canUseFederalManagerAdvancedFeatures);
-            }).catch(e => console.error(e));
-        }
-    }, [user, isSharedView, preview]);
 
     const [isEditCoverageModalOpen, setIsEditCoverageModalOpen] = useState(false);
     const [editableCoverageData, setEditableCoverageData] = useState(null);
