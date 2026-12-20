@@ -48,3 +48,39 @@ describe('DHIS2 Live module', () => {
         expect(applyModuleAccess({ canViewCourse: true, manageScope: 'state' }).modules.dhis2Live).toBe(false);
     });
 });
+
+import { periodRange, loadSavedChoices, saveChoices, PERIODS } from '../src/components/dhis2Live.js';
+import { cleanDefaults } from '../functions/dhis2Settings.js';
+
+describe('DHIS2 Live dashboard periods', () => {
+    const now = new Date(2026, 11, 20, 18, 51); // Sunday 20 December 2026
+    it('runs each period from its start to today, this month by default', () => {
+        expect(periodRange('today', now)).toEqual({ startDate: '2026-12-20', endDate: '2026-12-20' });
+        expect(periodRange('week', now)).toEqual({ startDate: '2026-12-20', endDate: '2026-12-20' });
+        expect(periodRange('week', new Date(2026, 11, 24))).toEqual({ startDate: '2026-12-20', endDate: '2026-12-24' });
+        expect(periodRange('month', now)).toEqual({ startDate: '2026-12-01', endDate: '2026-12-20' });
+        expect(periodRange('quarter', now)).toEqual({ startDate: '2026-10-01', endDate: '2026-12-20' });
+        expect(periodRange('year', now)).toEqual({ startDate: '2026-01-01', endDate: '2026-12-20' });
+        expect(periodRange('custom', now)).toBeNull();
+        expect(PERIODS[0]).toBe('today');
+    });
+
+    it('remembers choices on the device, and ignores anything malformed', () => {
+        const store = new Map();
+        const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+        saveChoices({ programId: 'AbCdEfGhIj1', path: ['StateAbc123', 'bad id'], period: 'quarter' }, storage);
+        expect(loadSavedChoices(storage)).toMatchObject({ programId: 'AbCdEfGhIj1', path: ['StateAbc123'], period: 'quarter' });
+        saveChoices(null, storage);
+        expect(loadSavedChoices(storage)).toEqual({});
+        store.set('dhis2Live.lastChoices', '{not json');
+        expect(loadSavedChoices(storage)).toEqual({});
+    });
+});
+
+describe('DHIS2 Live shared defaults', () => {
+    it('keeps only well-formed IDs and a known period', () => {
+        expect(cleanDefaults({ programId: 'AbCdEfGhIj1', stageId: 'StAgEaBcDe1', path: ['StateAbc123', '../x', 'LocalAbc123'], period: 'year', extra: 1 }))
+            .toEqual({ programId: 'AbCdEfGhIj1', stageId: 'StAgEaBcDe1', path: ['StateAbc123'], period: 'year' });
+        expect(cleanDefaults({ stageId: 'StAgEaBcDe1', period: 'custom' })).toEqual({ programId: '', stageId: '', path: [], period: 'month' });
+    });
+});
