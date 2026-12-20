@@ -1,0 +1,121 @@
+import { describe, it, expect } from 'vitest';
+import {
+    DHIS2_TOOLS, createClient, normalizeApiPath, gridToRows, toText, runDhis2Tool,
+} from '../functions/dhis2Core.js';
+import { mayUseDhis2, dhis2ToolsFor, isDhis2Tool } from '../functions/dhis2Connector.js';
+
+// =============================================================================
+// Read-only Sudan DHIS2 (eSurv) tools on the claude.ai connector.
+//
+// What is pinned: only GET leaves, only to the configured server, with the
+// stored credential, and only callers allowed to borrow the shared DHIS2
+// account see the tools at all.
+// =============================================================================
+
+const BASE = 'https://dhis.example/esurv';
+
+/** A fake DHIS2 that records every request. */
+function fakeDhis2(version = '2.40.3') {
+    const log = [];
+    const reply = (body, status = 200) => ({
+        status, ok: status < 300,
+        headers: { get: () => 'application/json' },
+        text: async () => JSON.stringify(body),
+    });
+    const fetchImpl = async (url, init) => {
+        const u = new URL(url);
+        log.push({ method: init.method, path: u.pathname, params: u.searchParams, auth: init.headers.Authorization });
+        const p = u.pathname.replace('/esurv', '');
+        if (p === '/api/system/info') return reply({ version, lastAnalyticsTableGeneration: '2026-12-20T02:00' });
+        if (p === '/api/analytics') return reply({
+            headers: [{ name: 'dx', column: 'Data', meta: true }, { name: 'ou', column: 'Organisation unit', meta: true }, { name: 'value', column: 'Value' }],
+            metaData: { items: { In1: { name: 'Neonatal mortality rate' }, Ou1: { name: 'القضارف' } } },
+            rows: [['In1', 'Ou1', '18.2']], height: 1,
+        });
+        if (p === '/api/programs/Prg1') return reply({ programStages: [{ id: 'St1', name: 'Case', programStageDataElements: [{ dataElement: { id: 'De1', name: 'Outcome' } }] }] });
+        const ev = { event: 'E1', programStage: 'St1', orgUnit: 'Ou1', orgUnitName: 'القضارف', dataValues: [{ dataElement: 'De1', value: 'Died' }] };
+        if (p === '/api/events') return reply({ events: [{ ...ev, eventDate: '2025-11-03' }] });
+        if (p === '/api/tracker/events') return reply({ page: 1, events: [{ ...ev, occurredAt: '2025-11-03' }] });
+        return reply({ message: 'not found' }, 404);
+    };
+    return { log, client: createClient({ baseUrl: BASE, credential: { pat: 'd2pat_x' }, fetchImpl }) };
+}
+
+describe('where a request may go', () => {
+    it('keeps every path under /api on the configured server', () => {
+        expect(normalizeApiPath('dataElements')).toBe('/api/dataElements');
+        expect(normalizeApiPath('/api/analytics')).toBe('/api/analytics');
+        ['../x', 'api/%2e%2e/x', '//evil.example/api', 'https://evil.example/api/x', 'api/x?y=1']
+            .forEach((bad) => expect(() => normalizeApiPath(bad)).toThrow());
+    });
+
+    it('sends only GET, with the token, whatever the tool', async () => {
+        const { log, client } = fakeDhis2();
+        await runDhis2Tool(client, 'dhis2_system_info', {});
+        await runDhis2Tool(client, 'dhis2_analytics', { dx: ['In1'], pe: ['LAST_12_MONTHS'], ou: ['LEVEL-2', 'Root'] });
+        await runDhis2Tool(client, 'dhis2_get_events', { program: 'Prg1', orgUnit: 'Ou1' });
+        expect(log.length).toBeGreaterThan(3);
+        log.forEach((r) => {
+            expect(r.method).toBe('GET');
+            expect(r.auth).toBe('ApiToken d2pat_x');
+        });
+    });
+
+    it('refuses an unknown tool', async () => {
+        const { client } = fakeDhis2();
+        await expect(runDhis2Tool(client, 'dhis2_delete_everything', {})).rejects.toThrow(/Unknown tool/);
+    });
+
+    it('marks every tool read-only', () => {
+        expect(DHIS2_TOOLS.length).toBe(10);
+        DHIS2_TOOLS.forEach((t) => expect(t.annotations.readOnlyHint).toBe(true));
+    });
+});
+
+describe('answers', () => {
+    it('builds analytics dimensions and puts names next to ids', async () => {
+        const { log, client } = fakeDhis2();
+        const out = JSON.parse(await runDhis2Tool(client, 'dhis2_analytics', { dx: ['In1'], pe: ['2025'], ou: ['Ou1'] }));
+        expect(log[0].params.getAll('dimension')).toEqual(['dx:In1', 'pe:2025', 'ou:Ou1']);
+        expect(out.rows[0]).toMatchObject({ Data: 'Neonatal mortality rate', 'Organisation unit': 'القضارف', Value: '18.2' });
+    });
+
+    it('uses /api/events before 2.41 and /api/tracker/events from 2.41', async () => {
+        for (const [version, path] of [['2.40.3', '/esurv/api/events'], ['2.41.2', '/esurv/api/tracker/events']]) {
+            const { log, client } = fakeDhis2(version);
+            const out = JSON.parse(await runDhis2Tool(client, 'dhis2_get_events', { program: 'Prg1', orgUnit: 'Ou1' }));
+            expect(log.some((r) => r.path === path)).toBe(true);
+            expect(out.rows[0]).toMatchObject({ Outcome: 'Died', stage: 'Case', orgUnit: 'القضارف', date: '2025-11-03' });
+        }
+    });
+
+    it('trims a long row list instead of sending it all', () => {
+        const rows = Array.from({ length: 5000 }, (_, i) => ({ i, text: 'x'.repeat(50) }));
+        const out = JSON.parse(toText({ rows }, 20000));
+        expect(out.rows.length).toBeLessThan(5000);
+        expect(out.truncated).toMatch(/of 5000 rows/);
+    });
+
+    it('says so when a selection has no data', () => {
+        expect(gridToRows({ headers: [], rows: [] }).note).toMatch(/No data/);
+    });
+});
+
+describe('who sees the DHIS2 tools', () => {
+    it('national-scope users and roles given canUseDhis2', () => {
+        expect(mayUseDhis2({ manageScope: 'all', permissions: {} })).toBe(true);
+        expect(mayUseDhis2({ manageScope: 'state', permissions: { canUseDhis2: true } })).toBe(true);
+    });
+
+    it('nobody else, not even the tool list', () => {
+        const stateUser = { manageScope: 'state', manageLocation: 'Kassala', permissions: { canViewCourse: true } };
+        expect(mayUseDhis2(stateUser)).toBe(false);
+        expect(dhis2ToolsFor(stateUser)).toEqual([]);
+        expect(mayUseDhis2(null)).toBe(false);
+    });
+
+    it('recognises only its own tool names', () => {
+        expect(isDhis2Tool('dhis2_analytics')).toBe(true);
+        expect(isDhis2Tool('query_data')).toBe(false);
+    });
+});
