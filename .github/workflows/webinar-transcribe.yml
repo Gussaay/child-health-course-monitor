@@ -1,0 +1,60 @@
+name: One-off - transcribe webinar recordings
+# Transcribes the Drive recordings listed in
+# scripts/webinar-transcripts/whisper/files.txt with free, open-source
+# faster-whisper, in parallel pieces, and commits the joined transcript to
+# scripts/webinar-transcripts/whisper/out/ on this branch.
+on:
+  push:
+    branches: [claude/webinars-module]
+    paths: ['scripts/webinar-transcripts/whisper/files.txt', 'scripts/webinar-transcripts/whisper/run.py']
+permissions:
+  contents: write
+jobs:
+  piece:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        # Two model settings side by side, to see which handles the mix of
+        # English and Sudanese Arabic better.
+        variant:
+          - { name: large-v3-en, model: large-v3, language: en, task: transcribe }
+          - { name: large-v2-translate, model: large-v2, language: ar, task: translate }
+        piece: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q faster-whisper==1.1.1 requests
+      - name: Transcribe
+        working-directory: scripts/webinar-transcripts/whisper
+        env:
+          WHISPER_MODEL: ${{ matrix.variant.model }}
+          WHISPER_LANGUAGE: ${{ matrix.variant.language }}
+          WHISPER_TASK: ${{ matrix.variant.task }}
+          WHISPER_VARIANT: ${{ matrix.variant.name }}
+        run: python3 run.py files.txt "$RUNNER_TEMP/pieces" ${{ matrix.piece }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piece-${{ matrix.variant.name }}-${{ matrix.piece }}
+          path: ${{ runner.temp }}/pieces
+          retention-days: 3
+  join:
+    needs: piece
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: piece-*
+          merge-multiple: true
+          path: scripts/webinar-transcripts/whisper/out
+      - run: |
+          cd scripts/webinar-transcripts/whisper
+          python3 run.py merge out
+          cd ../../..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/webinar-transcripts/whisper/out
+          git commit -m "Webinar transcripts (Whisper, run ${{ github.run_id }})" && git push

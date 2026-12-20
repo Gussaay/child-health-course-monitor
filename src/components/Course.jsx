@@ -78,6 +78,7 @@ import { IS_EMONC_SITE, EMONC_COURSE_TYPES } from '../siteMode';
 import { sendScopedNotification } from '../utils/scopedNotify';
 import { usePageAddButton } from '../utils/pageChrome';
 import { courseStateText, courseLocationText } from './constants';
+import { courseStatesOf, courseLocalitiesOf, courseInStates, courseInLocalities, courseVisibleToUser } from '../utils/courseStateScope.js';
 
 const CourseTypeReportView = React.lazy(() => import('./CourseTypeReportView.jsx'));
 const DeletedItemsPanel = React.lazy(() => import('./DeletedItemsPanel.jsx'));
@@ -1059,8 +1060,8 @@ export function CoursesTable({
 
     const filteredCourses = useMemo(() => {
         let filtered = courses;
-        if (userStates && userStates.length > 0) filtered = filtered.filter(c => userStates.includes(c.state));
-        if (userLocalities && userLocalities.length > 0) filtered = filtered.filter(c => userLocalities.includes(c.locality));
+        if (userStates && userStates.length > 0) filtered = filtered.filter(c => courseInStates(c, userStates));
+        if (userLocalities && userLocalities.length > 0) filtered = filtered.filter(c => courseInLocalities(c, userLocalities));
         return filtered;
     }, [courses, userStates, userLocalities]);
 
@@ -1884,10 +1885,11 @@ const [emoncModule, setEmoncModule] = useState('maternal');
 
     const filterStateOptions = useMemo(() => {
         const states = new Set();
+        // A course in several states lists each of them.
         coursesForActiveType.forEach(c => {
-             if (!userStates || userStates.length === 0 || userStates.includes(c.state)) {
-                 states.add(c.state);
-             }
+            courseStatesOf(c).forEach(s => {
+                if (!userStates || userStates.length === 0 || userStates.includes(s)) states.add(s);
+            });
         });
         return ['All', ...Array.from(states).sort()];
     }, [coursesForActiveType, userStates]);
@@ -1895,10 +1897,10 @@ const [emoncModule, setEmoncModule] = useState('maternal');
     const filterLocalityOptions = useMemo(() => {
         const localities = new Set();
         coursesForActiveType.forEach(c => {
-            if (filterState === 'All' || c.state === filterState) {
-                if (!userLocalities || userLocalities.length === 0 || userLocalities.includes(c.locality)) {
-                    localities.add(c.locality);
-                }
+            if (filterState === 'All' || courseStatesOf(c).includes(filterState)) {
+                courseLocalitiesOf(c).forEach(l => {
+                    if (!userLocalities || userLocalities.length === 0 || userLocalities.includes(l)) localities.add(l);
+                });
             }
         });
         return ['All', ...Array.from(localities).sort()];
@@ -1952,15 +1954,10 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         return coursesForActiveType.filter(c => {
             if (c.inRecycleBin) return false;
             
-            if (manageLocation === 'user_state' || manageLocation === 'user_locality') {
-                if (!userStates || userStates.length === 0 || !userStates.includes(c.state)) return false;
-            }
-            if (manageLocation === 'user_locality') {
-                if (!userLocalities || userLocalities.length === 0 || !userLocalities.includes(c.locality)) return false;
-            }
+            if (!courseVisibleToUser(c, { manageLocation, userStates, userLocalities })) return false;
 
-            const stateMatch = filterState === 'All' || c.state === filterState;
-            const localityMatch = filterLocality === 'All' || c.locality === filterLocality;
+            const stateMatch = filterState === 'All' || courseStatesOf(c).includes(filterState);
+            const localityMatch = filterLocality === 'All' || courseLocalitiesOf(c).includes(filterLocality);
             const subCourseMatch = filterSubCourse === 'All' || 
                 (c.facilitatorAssignments && c.facilitatorAssignments.some(a => a.imci_sub_type === filterSubCourse));
             const projectMatch = filterProject === 'All' || canonicalProject(c.course_project) === filterProject;
@@ -1974,12 +1971,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
     const typeReportCourses = useMemo(() => {
         return coursesForActiveType.filter(c => {
             if (c.inRecycleBin || c.isDeleted === true || c.isDeleted === "true") return false;
-            if (manageLocation === 'user_state' || manageLocation === 'user_locality') {
-                if (!userStates || userStates.length === 0 || !userStates.includes(c.state)) return false;
-            }
-            if (manageLocation === 'user_locality') {
-                if (!userLocalities || userLocalities.length === 0 || !userLocalities.includes(c.locality)) return false;
-            }
+            if (!courseVisibleToUser(c, { manageLocation, userStates, userLocalities })) return false;
             return true;
         });
     }, [coursesForActiveType, userStates, userLocalities, manageLocation]);
@@ -1988,12 +1980,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         return (allCourses || []).filter(c => {
             if (c.inRecycleBin || c.isDeleted === true || c.isDeleted === "true") return false;
             
-            if (manageLocation === 'user_state' || manageLocation === 'user_locality') {
-                if (!userStates || userStates.length === 0 || !userStates.includes(c.state)) return false;
-            }
-            if (manageLocation === 'user_locality') {
-                if (!userLocalities || userLocalities.length === 0 || !userLocalities.includes(c.locality)) return false;
-            }
+            if (!courseVisibleToUser(c, { manageLocation, userStates, userLocalities })) return false;
             return true;
         });
     }, [allCourses, userStates, userLocalities, manageLocation]);

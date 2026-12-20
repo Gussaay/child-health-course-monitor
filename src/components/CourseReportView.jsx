@@ -25,8 +25,6 @@ import {
 } from './CourseTestForm';
 import { useAuth } from '../hooks/useAuth';
 import { useDataCache } from '../DataContext';
-import { db } from '../firebase';
-import { doc, getDoc } from 'firebase/firestore';
 import { ReportsView } from './ReportsView'; 
 import { isOperationalGuideCourse } from './ExerciseMonitoring.jsx';
 import { DailyEvaluationDashboard, ExerciseKpiCard } from './OperationalGuideReports.jsx';
@@ -37,6 +35,7 @@ import { useTranslation } from 'react-i18next';
 import { publicBaseUrl } from '../utils/publicLink';
 import { countsForCoverage } from '../utils/coverageEligibility';
 import { courseStateText, courseLocalityText } from './constants';
+import { useCurrentProfile } from '../hooks/useCurrentProfile';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, PointElement, LineElement, ChartDataLabels);
 
@@ -1234,24 +1233,11 @@ function CourseReportBody({
     const { user } = useAuth();
     const dataCache = useDataCache();
     const fetchCourses = dataCache?.fetchCourses;
-    const [isSuperUser, setIsSuperUser] = useState(false);
-    const [isFederalManager, setIsFederalManager] = useState(false);
+    // The app's resolved profile (hooks/useCurrentProfile.js); never on a shared link.
+    const profile = useCurrentProfile();
+    const isSuperUser = !!user && !isSharedView && !!profile.permissions?.canUseSuperUserAdvancedFeatures;
+    const isFederalManager = !!user && !isSharedView && !!profile.permissions?.canUseFederalManagerAdvancedFeatures;
 
-    useEffect(() => {
-        if (user && !isSharedView) {
-            getDoc(doc(db, 'users', user.uid)).then(snap => {
-                if (snap.exists()) {
-                    const permissions = snap.data().permissions;
-                    if (permissions?.canUseSuperUserAdvancedFeatures) {
-                        setIsSuperUser(true);
-                    }
-                    if (permissions?.canUseFederalManagerAdvancedFeatures) {
-                        setIsFederalManager(true);
-                    }
-                }
-            }).catch(e => console.error(e));
-        }
-    }, [user, isSharedView]);
 
     const [isEditCoverageModalOpen, setIsEditCoverageModalOpen] = useState(false);
     const [editableCoverageData, setEditableCoverageData] = useState(null);

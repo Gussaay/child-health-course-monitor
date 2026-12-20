@@ -1,5 +1,5 @@
 // src/components/AdminDashboard.jsx
-import React, { useState, useEffect, useMemo, useRef, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { Card, PageHeader, Button, Table, Spinner, Select, Checkbox, Toast, Input, FormGroup, Modal, CardBody, CardFooter, PageTabs, FilterPanel } from './CommonComponents';
 import { db, auth } from '../firebase';
 import { collection, query, getDocs, doc, updateDoc, getDoc, setDoc, writeBatch, deleteDoc, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -43,6 +43,7 @@ import { MODULES, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDe
 import { confirmDialog } from './dialogs';
 import { useRememberedState } from '../utils/rememberedState';
 import { useTranslation } from 'react-i18next';
+import { useCurrentProfile } from '../hooks/useCurrentProfile';
 
 // -----------------------------------------------------------------------------
 // LOCAL CONSTANTS
@@ -318,14 +319,15 @@ export function AdminDashboard({ appRoles = [] }) {
     const [currentUser, setCurrentUser] = useState(null);
     const [toast, setToast] = useState({ show: false, message: '', type: '' });
     
-    const [currentUserRole, setCurrentUserRole] = useState(null);
-    const [currentUserRoles, setCurrentUserRoles] = useState([]); 
-    const [currentUserPermissions, setCurrentUserPermissions] = useState({}); 
-    // The roles App already resolved. Used when this page's own read comes back
-    // without a role (a partial local copy, or the read failed), so the Admin
-    // page never treats a super user as a standard user.
-    const appRolesRef = useRef(appRoles);
-    appRolesRef.current = appRoles;
+    // Who is using this page: the app's resolved profile
+    // (hooks/useCurrentProfile.js), the previewed role while a super user is
+    // viewing the app as another role. App's own roles are the fallback.
+    const profile = useCurrentProfile();
+    const currentUserRoles = useMemo(
+        () => (profile.roles?.length ? profile.roles : (appRoles || [])),
+        [profile.roles, appRoles]
+    );
+    const currentUserRole = currentUserRoles[0] || null;
     
     const [activeTab, setActiveTab] = useState('roles');
     const [notificationTargetId, setNotificationTargetId] = useState('all');
@@ -371,58 +373,29 @@ export function AdminDashboard({ appRoles = [] }) {
     });
 
     useEffect(() => {
-        setLoading(true);
-        const unsubscribe = onAuthStateChanged(auth, user => {
-            setCurrentUser(user);
-            if (user) {
-                const userRef = doc(db, 'users', user.uid);
-                getDoc(userRef).then(docSnap => {
-                    let role = 'user';
-                    let roles = ['user'];
-                    let perms = {};
-                    
-                    const data = docSnap.exists() ? docSnap.data() : null;
-                    if (data && (data.role || (Array.isArray(data.roles) && data.roles.length > 0))) {
-                        role = data.role || data.roles[0];
-                        roles = data.roles || [role];
-                        perms = data.permissions || {};
-                    } else if (appRolesRef.current.length > 0) {
-                        roles = appRolesRef.current;
-                        role = roles[0];
-                        perms = data?.permissions || {};
-                    }
-                    
-                    setCurrentUserRole(role);
-                    setCurrentUserRoles(roles);
-                    setCurrentUserPermissions(perms);
-                    
-                    const effectiveRole = roles.includes('super_user') ? 'super_user' : role;
-                    loadData(effectiveRole);
-                }).catch(error => {
-                    console.error("Error fetching current user's role:", error);
-                    const fallback = appRolesRef.current;
-                    if (fallback.length > 0) {
-                        setCurrentUserRole(fallback[0]);
-                        setCurrentUserRoles(fallback);
-                        loadData(fallback.includes('super_user') ? 'super_user' : fallback[0]);
-                        return;
-                    }
-                    setCurrentUserRole(null);
-                    setCurrentUserRoles([]);
-                    setLoading(false);
-                });
-            } else {
-                setCurrentUserRole(null);
-                setCurrentUserRoles([]);
-                setUsers([]);
-                setRolesAndPermissions({});
-                setUsageStats([]);
-                setUpdateHistory([]);
-                setLoading(false);
-            }
-        });
+        const unsubscribe = onAuthStateChanged(auth, user => setCurrentUser(user));
         return () => unsubscribe();
     }, []);
+
+    // Load the page's data once the profile is known, and again if the role
+    // changes (an administrator edit, or "View as role").
+    const loadRole = currentUserRoles.includes('super_user') ? 'super_user' : currentUserRole;
+    useEffect(() => {
+        if (!currentUser || profile.loading) return;
+        if (!loadRole) { setLoading(false); return; }
+        setLoading(true);
+        loadData(loadRole);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [currentUser, profile.loading, loadRole]);
+
+    useEffect(() => {
+        if (currentUser) return;
+        setUsers([]);
+        setRolesAndPermissions({});
+        setUsageStats([]);
+        setUpdateHistory([]);
+        setLoading(false);
+    }, [currentUser]);
 
     const loadData = async (role) => {
         try {

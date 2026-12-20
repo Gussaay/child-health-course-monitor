@@ -16,7 +16,7 @@
 // time and the seek bar count within the clip.
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, RotateCcw, Maximize, Minimize, Captions, LoaderCircle, VolumeX, Download, CheckCircle2, Trash2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, RotateCw, Maximize, Minimize, Captions, LoaderCircle, VolumeX, Volume2, Download, CheckCircle2, Trash2 } from 'lucide-react';
 import { getVideoIndex, isVideoSaved, savedVideoUrl, saveVideo, removeVideo, onSavedVideosChange, formatMB } from './offlineVideos';
 
 export const youtubeId = (src) => (String(src || '').match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{6,})/) || [])[1] || null;
@@ -39,11 +39,13 @@ export function youtubeEmbed(id, { start = null, end = null, autoplay = false, c
 const WARM_UP_MS = 3200;
 // How long the controls stay up after a tap while the video plays.
 const CONTROLS_MS = 3000;
-const RATES = [1, 1.25, 1.5, 0.75];
+const RATES = [1, 1.25, 1.5, 1.75, 2, 0.75];
 
 const clock = (sec) => {
     const s = Math.max(0, Math.floor(Number(sec) || 0));
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${m}:${String(s % 60).padStart(2, '0')}`;
 };
 const loadPref = (k, fallback) => {
     try { const v = window.localStorage.getItem(`oc-video-${k}`); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
@@ -52,7 +54,16 @@ const savePref = (k, v) => { try { window.localStorage.setItem(`oc-video-${k}`, 
 
 const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
 
-function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = null, clipEnd = null, pauseAt = null, onPauseAt = null }) {
+// Optional, for long recordings (Webinars): `resumeAt` starts the first play
+// there (the cover says so), `onDuration` and `onPlaying(bool)` report the
+// length and play/pause, and `keyboard` turns on the shortcuts (space or k
+// play/pause, arrows 10 s, f full screen, m sound) while no field has focus.
+function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = null, clipEnd = null, pauseAt = null, onPauseAt = null,
+    resumeAt = null, onDuration = null, onPlaying = null, keyboard = false }) {
+    const onDurationRef = useRef(onDuration);
+    onDurationRef.current = onDuration;
+    const onPlayingRef = useRef(onPlaying);
+    onPlayingRef.current = onPlaying;
     const onTimeRef = useRef(onTime);
     onTimeRef.current = onTime;
     // A skill button ("jump to the skill") plays to the end of that skill and
@@ -126,7 +137,7 @@ function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = 
                     send('pauseVideo'); setPhase('paused'); setControls(true);
                     onPauseAtRef.current?.();
                 }
-                if (typeof info.duration === 'number' && info.duration > 0) setDuration(info.duration);
+                if (typeof info.duration === 'number' && info.duration > 0) { setDuration(info.duration); onDurationRef.current?.(info.duration); }
                 if (typeof info.muted === 'boolean' && phaseRef.current !== 'loading') setMuted(info.muted);
                 if (to != null && typeof info.currentTime === 'number' && info.currentTime >= to - 0.15
                     && (phaseRef.current === 'playing')) { finish(); return; }
@@ -152,6 +163,8 @@ function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = 
     }, [to, rate, finish, send]);
 
     useEffect(() => () => { clearTimeout(warm.current); clearTimeout(hideTimer.current); }, []);
+
+    useEffect(() => { onPlayingRef.current?.(phase === 'playing'); }, [phase]);
 
     // A chapter link jumps to a moment.
     useEffect(() => {
@@ -191,7 +204,7 @@ function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = 
         hideTimer.current = setTimeout(() => { if (phaseRef.current === 'playing') setControls(false); }, CONTROLS_MS);
     };
 
-    const start = () => { firstStart.current = from; setPhase('loading'); };
+    const start = () => { firstStart.current = resumeAt != null && resumeAt > from ? Number(resumeAt) : from; setPhase('loading'); };
     const play = () => {
         if (phase === 'ended') {
             send('seekTo', [from, true]);
@@ -212,6 +225,11 @@ function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = 
         if (phaseRef.current === 'playing') showControls();
     };
     const back10 = () => seekTo(timeRef.current - 10);
+    const fwd10 = () => seekTo(timeRef.current + 10);
+    const toggleMute = () => {
+        if (muted) unmute(); else { send('mute'); setMuted(true); }
+        showControls();
+    };
     const cycleRate = () => {
         const next = RATES[(RATES.indexOf(rate) + 1) % RATES.length] || 1;
         setRate(next);
@@ -246,6 +264,29 @@ function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = 
         setPseudo(true);
     };
 
+    const keys = useRef({});
+    keys.current = { phase, play, pause, back10, fwd10, toggleFull, toggleMute, start };
+    useEffect(() => {
+        if (!keyboard) return undefined;
+        const onKey = (e) => {
+            const tag = (e.target?.tagName || '').toLowerCase();
+            if (['input', 'textarea', 'select', 'button'].includes(tag) || e.target?.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
+            const k = keys.current;
+            const key = e.key.toLowerCase();
+            if (key === ' ' || key === 'k') {
+                e.preventDefault();
+                if (k.phase === 'cover') k.start(); else if (k.phase === 'playing') k.pause(); else if (k.phase !== 'loading') k.play();
+            } else if (k.phase === 'cover' || k.phase === 'loading') {
+                /* nothing to move yet */
+            } else if (key === 'arrowleft' || key === 'j') { e.preventDefault(); k.back10(); }
+            else if (key === 'arrowright' || key === 'l') { e.preventDefault(); k.fwd10(); }
+            else if (key === 'f') k.toggleFull();
+            else if (key === 'm') k.toggleMute();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [keyboard]);
+
     const clipLen = to != null ? to - from : (duration != null ? duration - from : null);
     const shownTime = (seekDrag ?? time) - from;
     const pct = clipLen ? Math.min(100, Math.max(0, (shownTime / clipLen) * 100)) : 0;
@@ -273,6 +314,11 @@ function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = 
                         <Play size={30} className="ms-1" fill="currentColor" />
                     </span>
                 </span>
+                {resumeAt != null && resumeAt > from && (
+                    <span className="absolute top-3 start-3 rounded-full bg-sky-600 px-3 py-1 text-xs font-bold text-white shadow" data-testid="video-resume">
+                        {t('imnci_ui.courses.video.resume_from', 'Resume from {{time}}', { time: clock(resumeAt - from) })}
+                    </span>
+                )}
                 {title && <span className="absolute bottom-0 inset-x-0 p-3 text-start text-white text-sm font-semibold bg-black/50">{title}</span>}
             </button>
         );
@@ -356,6 +402,15 @@ function StreamPlayer({ id, title, startAt, onEnded, onTime = null, clipStart = 
                             aria-label={t('imnci_ui.courses.video.back10', 'Back 10 seconds')}>
                             <RotateCcw size={iconSize} />
                             <span className="absolute text-[8px] font-bold">10</span>
+                        </button>
+                        <button type="button" onClick={fwd10} className={`${btn} w-9 h-9 relative`}
+                            aria-label={t('imnci_ui.courses.video.fwd10', 'Forward 10 seconds')}>
+                            <RotateCw size={iconSize} />
+                            <span className="absolute text-[8px] font-bold">10</span>
+                        </button>
+                        <button type="button" onClick={toggleMute} className={`${btn} w-9 h-9`} aria-pressed={muted}
+                            aria-label={muted ? t('imnci_ui.courses.video.unmute', 'Tap for sound') : t('imnci_ui.courses.video.mute', 'Mute')}>
+                            {muted ? <VolumeX size={iconSize} /> : <Volume2 size={iconSize} />}
                         </button>
                         <span className="text-xs tabular-nums ms-1">
                             {clock(shownTime)}{clipLen ? ` / ${clock(clipLen)}` : ''}

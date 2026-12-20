@@ -1242,6 +1242,106 @@ describe('libraryItems — public library, federal authors', () => {
     });
 });
 
+describe('webinarSeries — signed-in readers, federal editors', () => {
+    const series = { title: 'Neonatal Guidelines in Action', sessions: [{ id: 's1', date: '2026-08-14', topic: 'Perinatal care' }] };
+
+    beforeEach(async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'webinarSeries', 'w1'), series);
+        });
+    });
+
+    it('lets any signed-in user read, but not an anonymous visitor', async () => {
+        await assertSucceeds(getDocs(collection(as('plainUser'), 'webinarSeries')));
+        await assertSucceeds(getDoc(doc(as('facilitator'), 'webinarSeries', 'w1')));
+        await assertFails(getDocs(collection(anonymous(), 'webinarSeries')));
+    });
+
+    it('lets a federal manager and a super user save series', async () => {
+        await assertSucceeds(setDoc(doc(as('federalManager'), 'webinarSeries', 'w2'), series));
+        await assertSucceeds(updateDoc(doc(as('superUser'), 'webinarSeries', 'w1'), { title: 'New title' }));
+    });
+
+    it('does NOT let anyone else write', async () => {
+        await assertFails(setDoc(doc(anonymous(), 'webinarSeries', 'w3'), series));
+        await assertFails(setDoc(doc(as('plainUser'), 'webinarSeries', 'w3'), series));
+        await assertFails(setDoc(doc(as('statesManager'), 'webinarSeries', 'w3'), series));
+        await assertFails(deleteDoc(doc(as('facilitator'), 'webinarSeries', 'w1')));
+    });
+});
+
+describe('webinarViews — each person their own, editors read all', () => {
+    const view = (uid, extra = {}) => ({
+        seriesId: 'ngia', sessionId: 's1', uid, name: 'Person', email: `${uid}@example.org`, position: 120, duration: 7000,
+        watchedSec: 110, seen: 'f', visits: 1, finished: false, firstAtMs: 1, lastAtMs: 2, updatedAt: serverTimestamp(), ...extra,
+    });
+
+    it('lets a person save and read their own viewing record', async () => {
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__plainUser'), view('plainUser')));
+        await assertSucceeds(setDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__plainUser'), view('plainUser', { position: 500 })));
+        await assertSucceeds(getDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__plainUser')));
+        await assertSucceeds(getDocs(query(collection(as('plainUser'), 'webinarViews'), where('uid', '==', 'plainUser'))));
+    });
+
+    it('does NOT let anyone write someone else\'s record, under the wrong id, or with extra fields', async () => {
+        await assertFails(setDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__facilitator'), view('facilitator')));
+        await assertFails(setDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__facilitator'), view('plainUser')));
+        await assertFails(setDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__plainUser'), view('plainUser', { role: 'x' })));
+        await assertFails(setDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__plainUser'), view('plainUser', { position: -1 })));
+        await assertFails(setDoc(doc(anonymous(), 'webinarViews', 'ngia__s1__x'), view('x')));
+    });
+
+    it('lets editors read everyone\'s records for the dashboard, and nobody else', async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'webinarViews', 'ngia__s1__facilitator'), { ...view('facilitator'), updatedAt: 1 });
+        });
+        await assertSucceeds(getDocs(query(collection(as('federalManager'), 'webinarViews'), where('seriesId', '==', 'ngia'))));
+        await assertSucceeds(getDocs(collection(as('superUser'), 'webinarViews')));
+        await assertFails(getDocs(collection(as('plainUser'), 'webinarViews')));
+        await assertFails(getDoc(doc(as('plainUser'), 'webinarViews', 'ngia__s1__facilitator')));
+        await assertFails(getDocs(query(collection(as('statesManager'), 'webinarViews'), where('seriesId', '==', 'ngia'))));
+        await assertFails(deleteDoc(doc(as('facilitator'), 'webinarViews', 'ngia__s1__facilitator')));
+    });
+});
+
+describe('webinarComments — signed-in people post in their own name', () => {
+    const comment = (uid, extra = {}) => ({
+        seriesId: 'ngia', sessionId: 's1', key: 'ngia/s1', uid, name: 'Person', text: 'Useful case', at: 95, parentId: '',
+        createdAt: serverTimestamp(), ...extra,
+    });
+
+    beforeEach(async () => {
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'webinarComments', 'c1'), { ...comment('facilitator'), createdAt: 1 });
+        });
+    });
+
+    it('lets anyone signed in read and post, not an anonymous visitor', async () => {
+        await assertSucceeds(getDocs(query(collection(as('plainUser'), 'webinarComments'), where('key', '==', 'ngia/s1'))));
+        await assertSucceeds(addDoc(collection(as('plainUser'), 'webinarComments'), comment('plainUser')));
+        await assertSucceeds(addDoc(collection(as('plainUser'), 'webinarComments'), comment('plainUser', { parentId: 'c1', at: -1 })));
+        await assertFails(getDocs(collection(anonymous(), 'webinarComments')));
+        await assertFails(addDoc(collection(anonymous(), 'webinarComments'), comment('x')));
+    });
+
+    it('does NOT accept a comment in someone else\'s name, empty, or with a wrong key', async () => {
+        await assertFails(addDoc(collection(as('plainUser'), 'webinarComments'), comment('facilitator')));
+        await assertFails(addDoc(collection(as('plainUser'), 'webinarComments'), comment('plainUser', { text: '' })));
+        await assertFails(addDoc(collection(as('plainUser'), 'webinarComments'), comment('plainUser', { key: 'other/s1' })));
+        await assertFails(addDoc(collection(as('plainUser'), 'webinarComments'), comment('plainUser', { text: 'x'.repeat(2001) })));
+    });
+
+    it('lets the author or an editor delete, nobody edit', async () => {
+        await assertFails(deleteDoc(doc(as('plainUser'), 'webinarComments', 'c1')));
+        await assertFails(updateDoc(doc(as('facilitator'), 'webinarComments', 'c1'), { text: 'changed' }));
+        await assertSucceeds(deleteDoc(doc(as('facilitator'), 'webinarComments', 'c1')));
+        await testEnv.withSecurityRulesDisabled(async (context) => {
+            await setDoc(doc(context.firestore(), 'webinarComments', 'c2'), { ...comment('plainUser'), createdAt: 1 });
+        });
+        await assertSucceeds(deleteDoc(doc(as('federalManager'), 'webinarComments', 'c2')));
+    });
+});
+
 describe('libraryEvents — anyone records library use, federal reads it', () => {
     const anon = () => ({
         type: 'open', itemId: 'l1', itemName: 'Chart booklet', service: 'IMNCI', category: 'training',

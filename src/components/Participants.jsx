@@ -1879,33 +1879,18 @@ export function ParticipantsView({
     const { user } = useAuth();
     const currentUserIdentifier = user?.displayName || user?.email || 'Unknown';
     
-    // --- PERMISSION STATES ---
-    const [finalAdvancedPerm, setFinalAdvancedPerm] = useState(!!canUseSuperUserAdvancedFeatures);
-    const [finalCertPerm, setFinalCertPerm] = useState(!!canManageCertificates);
+    // --- PERMISSIONS ---
+    // The props, or else the app's resolved profile (hooks/useCurrentProfile.js).
+    const profilePerms = useCurrentProfile().permissions || {};
+    const finalAdvancedPerm = !!(canUseSuperUserAdvancedFeatures || profilePerms.canUseSuperUserAdvancedFeatures);
+    const finalCertPerm = !!(canManageCertificates || profilePerms.canManageCertificates);
     // Federal managers (and super users) review deleted participants and
     // approve re-add requests.
-    const [finalFederalPerm, setFinalFederalPerm] = useState(!!(canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures));
+    const finalFederalPerm = !!(finalAdvancedPerm || canUseFederalManagerAdvancedFeatures || profilePerms.canUseFederalManagerAdvancedFeatures);
 
     // --- ONLINE EXERCISES ---
     const [exerciseModalParticipant, setExerciseModalParticipant] = useState(null);
     
-    useEffect(() => {
-        setFinalAdvancedPerm(!!canUseSuperUserAdvancedFeatures);
-        setFinalCertPerm(!!canManageCertificates);
-        setFinalFederalPerm(!!(canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures));
-
-        if (user && user.uid) {
-            getDoc(doc(db, 'users', user.uid)).then(snap => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    const userPerms = data.permissions || {};
-                    setFinalAdvancedPerm(prev => prev || !!userPerms.canUseSuperUserAdvancedFeatures);
-                    setFinalCertPerm(prev => prev || !!userPerms.canManageCertificates);
-                    setFinalFederalPerm(prev => prev || !!userPerms.canUseFederalManagerAdvancedFeatures || !!userPerms.canUseSuperUserAdvancedFeatures);
-                }
-            }).catch(err => console.error(err));
-        }
-    }, [user, canUseSuperUserAdvancedFeatures, canManageCertificates, canUseFederalManagerAdvancedFeatures]);
 
     const { mergeIntoCache, removeFromCache, fetchParticipants, federalCoordinators, fetchFederalCoordinators, facilitators, fetchFacilitators, isLoading, healthFacilities, fetchHealthFacilities } = useDataCache();
     const isCacheLoading = isLoading?.federalCoordinators === true || isLoading?.courses === true || isLoading?.facilitators === true;
@@ -3148,6 +3133,7 @@ const parseBool = (val) => val === 'yes' ? true : (val === 'no' ? false : null);
 const parseStr = (val) => val === 'yes' ? 'Yes' : (val === 'no' ? 'No' : '');
 
 import { NameLanguageFields } from './NameLanguageFields';
+import { useCurrentProfile } from '../hooks/useCurrentProfile';
 export { NameLanguageFields };
 
 export function ParticipantForm({ course, initialData, onCancel, onSave, carryOver = null, existingParticipants = [] }) {

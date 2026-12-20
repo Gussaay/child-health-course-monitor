@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 
 import {
-    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library
+    Home, Book, Users, User, Hospital, Database, ClipboardCheck, FolderKanban, TrendingUp, X, RefreshCw, Activity, Layers, LogOut, Info, HardDrive, Bell, Trash2, Cloud, CloudOff, Package, BookOpen, Sparkles, ArrowLeft, CalendarDays, Menu, Languages, Sun, Moon, Monitor, MapPin, Share2, Library, Presentation, Eye
 } from 'lucide-react';
 
 import { Capacitor } from '@capacitor/core';
@@ -106,6 +106,7 @@ const SurveyView = lazy(() => import('./components/SurveyView'));
 const PublicSurveyForm = lazy(() => import('./components/SurveyView').then(module => ({ default: module.PublicSurveyForm })));
 const PublicSupervisionForm = lazy(() => import('./components/SupervisionView').then(module => ({ default: module.PublicSupervisionForm })));
 const OnlineCoursesView = lazy(() => import('./components/imnci').then(m => ({ default: m.OnlineCoursesView })));
+const WebinarsView = lazy(() => import('./components/webinars/WebinarsView.jsx'));
 // The IMNCI screens share one load of the exercise definitions. Wrapping them
 // in the provider is what stops the course, the exercises and the patient form
 // each fetching their own copy, and what makes a case corrected in one of them
@@ -158,10 +159,14 @@ import {
     isPlainAccount
 } from './components/permissions.js';
 import { MODULES, applyModuleAccess, limitPlainAccountViews } from './components/moduleRegistry.js';
+import { ViewAsRolePanel, ViewAsBanner, readViewAs, saveViewAs } from './components/ViewAsRole.jsx';
+import { CurrentProfileProvider } from './hooks/useCurrentProfile.js';
 import { isTrainingMode } from './training/trainingSession.js';
 import { recordTrainingView } from './training/trainingProgress.js';
 import TrainingInvite from './training/TrainingInvite.jsx';
 import { courseDetailsWithoutPractice } from './utils/practiceParticipants.js';
+import { courseVisibleToUser, scopeCourseDetailsToUserStates } from './utils/courseStateScope.js';
+
 
 import {
     listAllDataForCourse, deleteFacilitator,
@@ -218,6 +223,9 @@ import { focusedCourseId } from './utils/courseLink';
 // The EmONC site shows its own logo, never the Child Health Program one.
 const logoUrl = IS_EMONC_SITE ? EMONC_LOGO_URL : mainLogoUrl;
 import { ASK_DATA_EVENT } from './utils/askDataAssistant';
+
+// Course details before they load.
+const EMPTY_COURSE_DETAILS = { participants: null, allObs: null, allCases: null, finalReport: null, participantTests: null };
 
 const ShareIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12s-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.368a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" /></svg>;
 const LinkIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>;
@@ -438,7 +446,7 @@ function pageTitles(t) {
     projects: t('landing.modules.projects', 'Project Tracker'), meetings: t('landing.modules.meetings', 'Meeting Tracker'), dhis2Live: t('landing.modules.dhis2_live', 'DHIS2 Live'),
     planning: t('landing.modules.planning', 'Master Plan'), localityPlan: t('landing.modules.locality_plan', 'Bottom-up Planning'),
     supplyManagement: t('landing.modules.supply', 'Supply Management'), supervision: t('landing.modules.supervision', 'Supervision'), survey: t('landing.modules.survey', 'Surveys'),
-    onlineCourses: t('landing.modules.online_courses', 'Online Courses'), onlineCoursesManage: t('landing.modules.online_courses_manage', 'Course Manager'), protocolManager: t('landing.modules.protocol_manager', 'Protocol & Course Management'), downloads: t('landing.modules.downloads', 'App Files & Downloads'),
+    onlineCourses: t('landing.modules.online_courses', 'Online Courses'), webinars: t('landing.modules.webinars', 'Webinars'), onlineCoursesManage: t('landing.modules.online_courses_manage', 'Course Manager'), protocolManager: t('landing.modules.protocol_manager', 'Protocol & Course Management'), downloads: t('landing.modules.downloads', 'App Files & Downloads'),
     admin: t('landing.modules.admin', 'Admin'), about: t('landing.modules.about', 'About Team'),
     library: t('landing.modules.library', 'Child Health Library'),
     courseReport: t('landing.modules.course_report', 'Course Report'), participantReport: t('landing.modules.participant_report', 'Participant Report'),
@@ -458,7 +466,7 @@ function buildModules(t, permissions, hiddenViews) {
 const MODULE_ICONS = {
     dashboard: Home, mentorshipDashboard: TrendingUp, courses: Book, humanResources: Users,
     childHealthServices: Hospital, skillsMentorship: ClipboardCheck, imciForm: Activity, library: Library,
-    onlineCourses: BookOpen, supervision: ClipboardCheck, survey: MapPin, supplyManagement: Package,
+    onlineCourses: BookOpen, webinars: Presentation, supervision: ClipboardCheck, survey: MapPin, supplyManagement: Package,
     projects: FolderKanban, meetings: CalendarDays, dhis2Live: Database, planning: TrendingUp, localityPlan: Layers,
     downloads: HardDrive, about: Info,
 };
@@ -1042,8 +1050,8 @@ export default function App() {
     const allFacilitators = useMemo(() => (rawFacilitators || []).filter(f => f.isDeleted !== true && f.isDeleted !== "true"), [rawFacilitators]);
 
     const { user, authLoading } = useAuth();
-    const [userStates, setUserStates] = useState([]);
-    const [userLocalities, setUserLocalities] = useState([]);
+    const [actualUserStates, setUserStates] = useState([]);
+    const [actualUserLocalities, setUserLocalities] = useState([]);
 
     const isProfileIncomplete = useMemo(() => {
         if (!authLoading && user && (!user.displayName || user.displayName.trim().length === 0)) return true;
@@ -1091,9 +1099,37 @@ export default function App() {
     const [editingCaseFromReport, setEditingCaseFromReport] = useState(null);
     const [loading, setLoading] = useState(false);
     const [previousView, setPreviousView] = useState("landing");
-    const [userRole, setUserRole] = useState(null);
-    const [userRoles, setUserRoles] = useState([]); 
-    const [userPermissions, setUserPermissions] = useState({});
+    const [actualUserRole, setUserRole] = useState(null);
+    const [actualUserRoles, setUserRoles] = useState([]); 
+    const [actualUserPermissions, setUserPermissions] = useState({});
+
+    // --- View as role (super users only; components/ViewAsRole.jsx) ---
+    // A super user can preview the app as another role, with a state and
+    // locality, and return to Super User. Everything below reads userRole,
+    // userRoles, userPermissions, userStates and userLocalities, so swapping
+    // them here is enough; the real values stay in the actual* state.
+    const isRealSuperUser = actualUserRole === 'super_user' || (actualUserRoles || []).includes('super_user');
+    const [viewAs, setViewAsState] = useState(null);
+    const [isViewAsOpen, setIsViewAsOpen] = useState(false);
+    const [previewBlueprint, setPreviewBlueprint] = useState(null);
+    useEffect(() => { setViewAsState(user ? readViewAs(user.uid) : null); }, [user]);
+    const activeViewAs = isRealSuperUser && viewAs ? viewAs : null;
+    useEffect(() => {
+        if (!activeViewAs || previewBlueprint) return;
+        // The role settings an administrator saved (Admin > Manage Role Permissions).
+        getDoc(doc(db, 'meta', 'roles'))
+            .then((snap) => setPreviewBlueprint(snap.exists() ? snap.data() : {}))
+            .catch(() => setPreviewBlueprint({}));
+    }, [activeViewAs, previewBlueprint]);
+    const viewAsPermissions = useMemo(
+        () => (activeViewAs ? resolveProfilePermissions([activeViewAs.role], null, previewBlueprint || {}) : null),
+        [activeViewAs, previewBlueprint]
+    );
+    const userRole = activeViewAs ? activeViewAs.role : actualUserRole;
+    const userRoles = useMemo(() => (activeViewAs ? [activeViewAs.role] : actualUserRoles), [activeViewAs, actualUserRoles]);
+    const userPermissions = activeViewAs ? viewAsPermissions : actualUserPermissions;
+    const userStates = useMemo(() => (activeViewAs ? (activeViewAs.state ? [activeViewAs.state] : []) : actualUserStates), [activeViewAs, actualUserStates]);
+    const userLocalities = useMemo(() => (activeViewAs ? (activeViewAs.locality ? [activeViewAs.locality] : []) : actualUserLocalities), [activeViewAs, actualUserLocalities]);
     const [permissionsLoading, setPermissionsLoading] = useState(true);
     // Whose permissions are loaded (uid). `permissionsLoading` is already
     // false from the signed-out pass when the account arrives, so the page
@@ -1154,10 +1190,7 @@ export default function App() {
     const [activeHRTab, setActiveHRTab] = useState('facilitators');
 
     const [courseDetailsCache, setCourseDetailsCache] = useState({});
-    const courseDetails = courseDetailsCache[selectedCourseId] || { participants: null, allObs: null, allCases: null, finalReport: null, participantTests: null };
-    // The course screens show facilitators' practice entries (so they can try
-    // every form); the course report and final report never count them.
-    const reportDetails = useMemo(() => courseDetailsWithoutPractice(courseDetails), [courseDetails]);
+    const rawCourseDetails = courseDetailsCache[selectedCourseId] || EMPTY_COURSE_DETAILS;
     
     const [courseDetailsLoading, setCourseDetailsLoading] = useState(false);
     
@@ -1676,6 +1709,20 @@ export default function App() {
         return applyModuleAccess({ ...ALL_PERMISSIONS_MINIMAL, ...derivedPermissions, canViewOnlineCourses: true, role: userRole });
     }, [userRole, userRoles, userPermissions]);
 
+    // The one profile every screen reads (hooks/useCurrentProfile.js): the
+    // same role, permissions and places this component uses, the previewed
+    // ones while a super user is viewing the app as another role.
+    const currentProfile = useMemo(() => ({
+        role: userRole,
+        roles: userRoles.length ? userRoles : (userRole ? [userRole] : []),
+        permissions,
+        states: userStates,
+        localities: userLocalities,
+        loading: !!user && (permissionsLoading || permissionsFor !== user.uid),
+        isPreview: !!activeViewAs,
+        actualRoles: actualUserRoles.length ? actualUserRoles : (actualUserRole ? [actualUserRole] : []),
+    }), [user, userRole, userRoles, permissions, userStates, userLocalities, permissionsLoading, permissionsFor, activeViewAs, actualUserRoles, actualUserRole]);
+
     useEffect(() => {
         const path = window.location.pathname;
         const isSpecialPath = path.startsWith('/submit/') || 
@@ -2143,17 +2190,8 @@ export default function App() {
 
         if (locPerm === 'user_state' || locPerm === 'user_locality') {
             let filtered = allCourses;
-            if (userStates && userStates.length > 0) {
-                const userStateSet = new Set(userStates);
-                filtered = filtered.filter(c => userStateSet.has(c.state));
-            } else { return []; }
-
-            if (locPerm === 'user_locality') {
-                if (userLocalities && userLocalities.length > 0) {
-                    filtered = filtered.filter(c => userLocalities.includes(c.locality));
-                } else { return []; }
-            }
-            return filtered;
+            // A course in several states shows to each of its states' managers.
+            return allCourses.filter(c => courseVisibleToUser(c, { manageLocation: locPerm, userStates, userLocalities }));
         }
         return allCourses;
     }, [allCourses, userStates, userLocalities, permissions.manageLocation]);
@@ -2194,6 +2232,16 @@ export default function App() {
     useEffect(() => { if (view === 'humanResources' && activeHRTab === 'facilitators' && permissions.canApproveSubmissions) fetchPendingSubmissions(); }, [view, activeHRTab, permissions.canApproveSubmissions, fetchPendingSubmissions]);
 
     const selectedCourse = useMemo(() => (IS_EMONC_SITE ? filteredCourses : (allCourses || [])).find(c => c.id === selectedCourseId) || null, [allCourses, filteredCourses, selectedCourseId]);
+    // A state or locality manager opening a course that runs in several states
+    // sees only their own state's participants (and their tests, cases and
+    // observations); federal users see everyone.
+    const courseDetails = useMemo(
+        () => scopeCourseDetailsToUserStates(rawCourseDetails, selectedCourse, { manageLocation: permissions.manageLocation, userStates }),
+        [rawCourseDetails, selectedCourse, permissions.manageLocation, userStates]
+    );
+    // The course screens show facilitators' practice entries (so they can try
+    // every form); the course report and final report never count them.
+    const reportDetails = useMemo(() => courseDetailsWithoutPractice(courseDetails), [courseDetails]);
 
     // Facilitators' practice entries: the course's director, clinical
     // instructor and facilitators are added to its participant list the first
@@ -2298,6 +2346,7 @@ export default function App() {
             'supervision': permissions.canViewSupervision,
             'survey': !!permissions.modules?.survey,
             'onlineCourses': permissions.canViewOnlineCourses,
+            'webinars': !!permissions.modules?.webinars,
             'onlineCoursesManage': permissions.canManageOnlineLearners,
             'protocolManager': permissions.canManageOnlineLearners,
             'downloads': Capacitor.isNativePlatform() && !!permissions.modules?.downloads, 'about': !!permissions.modules?.about,
@@ -2330,9 +2379,9 @@ export default function App() {
         if (state.openParticipantReport) { setSelectedParticipantId(state.openParticipantReport); setSelectedCourseId(state.openCourseReport); }
         if (state.caseToEdit) setEditingCaseFromReport(state.caseToEdit);
 
-        if (['courses', 'humanResources', 'dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) {
+        if (['courses', 'humanResources', 'dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'webinars', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) {
             setSelectedCourseId(null); setSelectedParticipantId(null); setFinalReportCourse(null);
-            if (['dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) setActiveCourseType(null);
+            if (['dashboard', 'admin', 'landing', 'skillsMentorship', 'mentorshipDashboard', 'projects', 'planning', 'localityPlan', 'supplyManagement', 'supervision', 'survey', 'onlineCourses', 'webinars', 'onlineCoursesManage', 'protocolManager', 'downloads', 'about'].includes(newView)) setActiveCourseType(null);
         }
         if ((view === 'observe' || view === 'participantReport') && !['observe', 'participantReport'].includes(newView)) setSelectedParticipantId(null);
         return true;
@@ -2746,6 +2795,7 @@ export default function App() {
                     localStorage.removeItem(`backup_perms_${user.uid}`);
                     localStorage.removeItem(`backup_states_${user.uid}`);
                     localStorage.removeItem(`backup_localities_${user.uid}`);
+                    saveViewAs(user.uid, null);
                 }
                 clearRememberedFilters();
                 // Marks this as a real log-out, so it is not reported as a lost session.
@@ -2823,6 +2873,10 @@ export default function App() {
                         canCheckFacilityLocations={permissions.canUseSuperUserAdvancedFeatures}
                     />
                 ) : null;
+
+            case 'webinars':
+                if (!permissions.modules?.webinars) return null;
+                return <WebinarsView permissions={permissions} user={user} onBack={goBack} />;
 
             case 'library':
                 if (!permissions.modules?.library) return null;
@@ -2951,6 +3005,18 @@ case 'meetings':
     // the consent card is pushed below the fold of a 600px popup and the window
     // looks empty, which is exactly how it was reported.
     const isPublicGuidelineView = isGuidelineLink && !user && !authLoading;
+    // View as role: start, change or end a preview, then open the home page,
+    // since the page on screen may not exist for the previewed role.
+    const applyViewAs = useCallback((value) => {
+        if (!user) return;
+        saveViewAs(user.uid, value);
+        setViewAsState(value);
+        setIsViewAsOpen(false);
+        setIsUserProfileModalOpen(false);
+        navigate('landing');
+    }, [user, navigate]);
+    const returnToSuperUser = useCallback(() => applyViewAs(null), [applyViewAs]);
+
     const isMinimalUILayout = isApplicationPublicView || isMentorshipPublicView || isPublicMonitoringView || isPublicReportView || isPublicTestView || isVerificationPath || isCertDownloadPath || isCourseCertPagePath || publicViewType === 'certificateDownload' || publicViewType === 'courseCertificatesPage' || publicViewType === 'certificateNames' || isBulkUpdateView || publicViewType === 'attendance' || publicViewType === 'dailyEvaluation' || publicViewType === 'onlineExercises' || isPublicRegistrationView || isPublicMeetingView || isPublicProjectsView || isPublicLibraryView || !!publicGuidelineReview || !!publicSupervisionFormId || !!publicSurveyId || !!connectClaudeId || isPublicGuidelineView;
 
     let mainContent;
@@ -3396,9 +3462,19 @@ case 'meetings':
     if (showSplash) return <SplashScreen />;
 
     return (
+        <CurrentProfileProvider value={currentProfile}>
         <div className="min-h-screen bg-surface flex flex-col pt-0 relative">
             {/* A shared link opened in a phone browser: offer the Android app. */}
             <GetAppBanner />
+            {/* Super user previewing another role: say so on every screen, with the way back. */}
+            {user && activeViewAs && <ViewAsBanner viewAs={activeViewAs} onReturn={returnToSuperUser} onChange={() => setIsViewAsOpen(true)} />}
+            {user && isRealSuperUser && isViewAsOpen && (
+                <Modal isOpen onClose={() => setIsViewAsOpen(false)} title={t('view_as.title', 'View the app as another role')}>
+                    <div className="p-4">
+                        <ViewAsRolePanel current={activeViewAs} onApply={applyViewAs} onReturn={returnToSuperUser} />
+                    </div>
+                </Modal>
+            )}
             {selectedCourseId && user && <Suspense fallback={null}><LiveCourseSync courseId={selectedCourseId} details={courseDetailsCache[selectedCourseId]} user={user} setCourseDetailsCache={setCourseDetailsCache} /></Suspense>}
             
             <style>{`
@@ -3558,6 +3634,17 @@ case 'meetings':
 
                     <div className="flex items-center justify-end gap-1.5 shrink-0">
                         {headerActions}
+
+                        {isRealSuperUser && (
+                            <button
+                                onClick={() => setIsViewAsOpen(true)}
+                                className={`p-1 sm:px-2 sm:py-1 text-sm font-semibold rounded-md flex items-center justify-center gap-1 transition-colors min-w-[32px] ${activeViewAs ? 'bg-amber-500 text-slate-900 hover:bg-amber-400' : 'bg-slate-600 text-white hover:bg-slate-500'}`}
+                                title={t('view_as.title', 'View the app as another role')}
+                            >
+                                <Eye size={18} />
+                                <span className="hidden lg:inline">{t('view_as.menu', 'View as role')}</span>
+                            </button>
+                        )}
                         
                         <button
                             onClick={handleLogout}
@@ -3734,6 +3821,10 @@ case 'meetings':
                                             </div>
                                         </div>
                                         
+                                        {isRealSuperUser && (
+                                            <ViewAsRolePanel current={activeViewAs} onApply={applyViewAs} onReturn={returnToSuperUser} />
+                                        )}
+
                                         {userHRProfile && userHRProfile.role && (
                                             <div className="flex justify-between items-center bg-gray-50 p-2.5 rounded border border-gray-200">
                                                 <span className="text-sm font-medium text-gray-600">{t('app_extra.profile.team_role', 'Program Team Role')}</span>
@@ -3986,5 +4077,6 @@ case 'meetings':
             )}
 
         </div>
+        </CurrentProfileProvider>
     );
 }

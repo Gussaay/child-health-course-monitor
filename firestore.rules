@@ -284,6 +284,70 @@ service cloud.firestore {
       allow write: if request.auth != null && (isSubCourseEditor() || canEditModule('library', 'canUseFederalManagerAdvancedFeatures'));
     }
 
+    // =========================================================================
+    // --- WEBINARS ---
+    // Online webinar series and their sessions (src/components/webinars).
+    // Anyone signed in reads; editors of the Webinars module write (federal
+    // managers and super users unless an administrator decides otherwise).
+    // =========================================================================
+    match /webinarSeries/{seriesId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && (isSubCourseEditor() || canEditModule('webinars', 'canUseFederalManagerAdvancedFeatures'));
+    }
+
+    function isWebinarEditor() {
+      return request.auth != null && (isSubCourseEditor() || canEditModule('webinars', 'canUseFederalManagerAdvancedFeatures'));
+    }
+
+    // One person's viewing of one recording (src/components/webinars/webinarData.js):
+    // where they stopped, how long they watched and which parts they saw. The
+    // person writes and reads their own (to pick up where they left off);
+    // editors of the Webinars module read everyone's for the Webinars
+    // dashboard (who watched what, and how much). The id is
+    // <series>__<session>__<uid>, so nobody writes a record for someone else.
+    function validWebinarView(d, viewId) {
+      return d.keys().hasOnly(['seriesId', 'sessionId', 'uid', 'name', 'email', 'position', 'duration', 'watchedSec',
+          'seen', 'visits', 'finished', 'firstAtMs', 'lastAtMs', 'updatedAt'])
+        && d.uid == request.auth.uid
+        && d.seriesId is string && d.seriesId.size() > 0 && d.seriesId.size() <= 100
+        && d.sessionId is string && d.sessionId.size() > 0 && d.sessionId.size() <= 100
+        && viewId == d.seriesId + '__' + d.sessionId + '__' + request.auth.uid
+        && d.name is string && d.name.size() <= 200
+        && d.email is string && d.email.size() <= 200
+        && d.position is number && d.position >= 0
+        && d.duration is number && d.duration >= 0
+        && d.watchedSec is number && d.watchedSec >= 0
+        && d.seen is string && d.seen.size() <= 1000
+        && d.visits is number && d.visits >= 0
+        && d.finished is bool
+        && d.firstAtMs is number && d.lastAtMs is number
+        && d.updatedAt == request.time;
+    }
+    match /webinarViews/{viewId} {
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isWebinarEditor());
+      allow create, update: if request.auth != null && validWebinarView(request.resource.data, viewId);
+      allow delete: if false;
+    }
+
+    // Comments under a webinar recording. Anyone signed in reads and posts in
+    // their own name; the author or an editor of the module deletes. Not edited.
+    match /webinarComments/{commentId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['seriesId', 'sessionId', 'key', 'uid', 'name', 'text', 'at', 'parentId', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.seriesId is string && request.resource.data.seriesId.size() > 0 && request.resource.data.seriesId.size() <= 100
+        && request.resource.data.sessionId is string && request.resource.data.sessionId.size() > 0 && request.resource.data.sessionId.size() <= 100
+        && request.resource.data.key == request.resource.data.seriesId + '/' + request.resource.data.sessionId
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
+        && request.resource.data.at is number
+        && request.resource.data.parentId is string && request.resource.data.parentId.size() <= 100
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isWebinarEditor());
+    }
+
     // Library usage (downloads, views, visits, shares) for the library
     // dashboard. The library is public, so anyone may ADD an event, in the
     // exact shape src/components/library/libraryTracking.js writes, stamped
