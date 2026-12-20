@@ -30,6 +30,7 @@ const VIEW_SLUGS = {
     protocolManager: 'protocol-manager',
     projects: 'projects',
     meetings: 'meetings',
+    dhis2Live: 'dhis2-live',
     planning: 'planning',
     localityPlan: 'locality-plan',
     downloads: 'downloads',

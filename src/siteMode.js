@@ -130,6 +130,7 @@ export const SITE_MODULES = [
     { id: 'supplyManagement', label: 'Supply Management', views: ['supplyManagement'] },
     { id: 'projects', label: 'Project Tracker', views: ['projects'] },
     { id: 'meetings', label: 'Meeting Tracker', views: ['meetings'] },
+    { id: 'dhis2Live', label: 'DHIS2 Live (federal managers and super users)', views: ['dhis2Live'] },
     { id: 'planning', label: 'Master Plan', views: ['planning'] },
     { id: 'localityPlan', label: 'Bottom-up Planning', views: ['localityPlan'] },
     { id: 'downloads', label: 'App Files & Downloads (Android app only)', views: ['downloads'] },
