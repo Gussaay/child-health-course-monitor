@@ -140,6 +140,7 @@ const QR_SCAN_ENABLED = Capacitor.isNativePlatform();
 // Reporting a problem from wherever it happened.
 const ReportProblemButton = lazy(() => import('./components/ProblemReports').then(m => ({ default: m.ReportProblemButton })));
 const MeetingTrackerView = lazy(() => import('./components/MeetingTrackerView'));
+const Dhis2LiveView = lazy(() => import('./components/Dhis2LiveView'));
 
 const PublicMeetingAttendanceView = lazy(() => import('./components/ProjectTrackerView').then(module => ({ default: module.PublicMeetingAttendanceView })));
 const PlanningView = lazy(() => import('./components/PlanningView'));
@@ -442,7 +443,7 @@ function pageTitles(t) {
     dashboard: t('landing.modules.dashboard', 'Dashboard'), courses: t('landing.modules.courses', 'Courses'),
     humanResources: t('landing.modules.human_resources', 'Human Resources'), childHealthServices: t('landing.modules.facilities', 'Child Health Services'),
     skillsMentorship: t('landing.modules.mentorship', 'Skills Mentorship'), mentorshipDashboard: t('landing.modules.mentorship_dashboard', 'Mentorship Dashboard'), imciForm: t('landing.modules.imci', 'Protocols and Guidelines'),
-    projects: t('landing.modules.projects', 'Project Tracker'), meetings: t('landing.modules.meetings', 'Meeting Tracker'),
+    projects: t('landing.modules.projects', 'Project Tracker'), meetings: t('landing.modules.meetings', 'Meeting Tracker'), dhis2Live: t('landing.modules.dhis2_live', 'DHIS2 Live'),
     planning: t('landing.modules.planning', 'Master Plan'), localityPlan: t('landing.modules.locality_plan', 'Bottom-up Planning'),
     supplyManagement: t('landing.modules.supply', 'Supply Management'), supervision: t('landing.modules.supervision', 'Supervision'), survey: t('landing.modules.survey', 'Surveys'),
     onlineCourses: t('landing.modules.online_courses', 'Online Courses'), webinars: t('landing.modules.webinars', 'Webinars'), onlineCoursesManage: t('landing.modules.online_courses_manage', 'Course Manager'), protocolManager: t('landing.modules.protocol_manager', 'Protocol & Course Management'), downloads: t('landing.modules.downloads', 'App Files & Downloads'),
@@ -466,7 +467,7 @@ const MODULE_ICONS = {
     dashboard: Home, mentorshipDashboard: TrendingUp, courses: Book, humanResources: Users,
     childHealthServices: Hospital, skillsMentorship: ClipboardCheck, imciForm: Activity, library: Library,
     onlineCourses: BookOpen, webinars: Presentation, supervision: ClipboardCheck, survey: MapPin, supplyManagement: Package,
-    projects: FolderKanban, meetings: CalendarDays, planning: TrendingUp, localityPlan: Layers,
+    projects: FolderKanban, meetings: CalendarDays, dhis2Live: Database, planning: TrendingUp, localityPlan: Layers,
     downloads: HardDrive, about: Info,
 };
 
@@ -2339,6 +2340,7 @@ export default function App() {
             'partnersPage': permissions.canViewHumanResource, 'attendanceManager': permissions.canManageCourse, 
             'projects': !!permissions.modules?.projects,
             'meetings': !!permissions.modules?.meetings,
+            'dhis2Live': !!permissions.modules?.dhis2Live,
             'planning': !!permissions.modules?.planning, 'localityPlan': permissions.canViewLocalityPlan,
             'supplyManagement': permissions.canViewSupplyChain,
             'supervision': permissions.canViewSupervision,
@@ -2922,6 +2924,9 @@ export default function App() {
 
 case 'meetings':
     return permissions.modules?.meetings ? ( <Suspense fallback={<PageSkeleton />}><MeetingTrackerView permissions={permissions} /></Suspense> ) : null;
+
+            case 'dhis2Live':
+    return permissions.modules?.dhis2Live ? ( <Suspense fallback={<PageSkeleton />}><Dhis2LiveView /></Suspense> ) : null;
 
             case 'planning':
                 return permissions.modules?.planning ? ( <Suspense fallback={<PageSkeleton />}><PlanningView permissions={permissions} userStates={userStates} /></Suspense> ) : null;
