@@ -20,6 +20,8 @@ function cleanDefaults(input = {}) {
     stageId: id(input.programId) ? id(input.stageId) : "",
     path: (cut >= 0 ? path.slice(0, cut) : path).slice(0, 6),
     period: PERIODS.includes(input.period) ? input.period : "month",
+    // Registers shown as tabs on the dashboard, in this order.
+    tabs: Array.isArray(input.tabs) ? [...new Set(input.tabs.map(id).filter(Boolean))].slice(0, 30) : [],
   };
 }
 

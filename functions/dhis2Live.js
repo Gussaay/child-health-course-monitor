@@ -53,7 +53,12 @@ const ACTIONS = {
         id: s.id, name: s.name,
         programStageDataElements: (s.programStageDataElements || [])
           .filter((x) => x.dataElement && !hidden.includes(x.dataElement.name))
-          .map((x) => ({ dataElement: { id: x.dataElement.id, name: x.dataElement.name } })),
+          .map((x) => ({ dataElement: {
+            id: x.dataElement.id,
+            name: x.dataElement.name,
+            valueType: x.dataElement.valueType,
+            options: (x.dataElement.optionSet?.options || []).map((o) => o.name),
+          } })),
       })),
     };
   },

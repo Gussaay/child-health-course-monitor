@@ -18,6 +18,8 @@ export default function Dhis2SettingsPanel({ dhis2, connection, programs, root, 
     const [stageId, setStageId] = useState(start.stageId || '');
     const [path, setPath] = useState(start.path || []);
     const [period, setPeriod] = useState(start.period || 'month');
+    const [tabs, setTabs] = useState(start.tabs || []);
+    const toggleTab = (id) => setTabs((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
     const [busy, setBusy] = useState(false);
     const [note, setNote] = useState('');
     const [error, setError] = useState('');
@@ -35,7 +37,7 @@ export default function Dhis2SettingsPanel({ dhis2, connection, programs, root, 
     const save = async () => {
         setBusy(true); setError(''); setNote('');
         try {
-            await dhis2('saveDefaults', { programId, stageId, path, period });
+            await dhis2('saveDefaults', { programId, stageId, path, period, tabs });
             setNote(t('dhis2_live.defaults_saved', 'Saved. Dashboards open with these choices until a person picks others on their device.'));
             onSaved?.();
         } catch (e) {
@@ -78,6 +80,19 @@ export default function Dhis2SettingsPanel({ dhis2, connection, programs, root, 
                             </Select>
                             <Dhis2PlacePicker dhis2={dhis2} root={root} path={path} onChange={setPath} namePrefix="dhis2-default-place" />
                         </div>
+                        <fieldset className="space-y-1">
+                            <legend className="text-sm font-medium text-gray-700">{t('dhis2_live.tabs_pick', 'Registers shown as tabs')}</legend>
+                            <p className="text-xs text-slate-500">{t('dhis2_live.tabs_hint', 'Tick the registers to show as tabs, in the order you tick them. With none ticked, every register gets a tab. The rest stay under "Other registers".')}</p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 max-h-64 overflow-y-auto border border-gray-200 rounded-md p-2">
+                                {programs.map((p) => (
+                                    <label key={p.id} className="flex items-center gap-2 text-sm">
+                                        <input type="checkbox" checked={tabs.includes(p.id)} onChange={() => toggleTab(p.id)} />
+                                        <span className="truncate" title={p.name}>{p.name}</span>
+                                        {tabs.includes(p.id) && <span className="text-xs text-slate-500">#{tabs.indexOf(p.id) + 1}</span>}
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
                         {error && <p className="text-sm text-red-700">{error}</p>}
                         {note && <p className="text-sm text-emerald-700">{note}</p>}
                         <Button onClick={save} disabled={busy}>{busy && <Spinner size="sm" />}{t('dhis2_live.save_defaults', 'Save defaults')}</Button>

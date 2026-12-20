@@ -12,7 +12,7 @@
 // plus any UIDs listed in DHIS2_HIDDEN_DATA_ELEMENTS (comma-separated) for a
 // field the patterns miss. The page lists what was hidden, so a miss shows.
 
-const FIXED = ["event", "stage", "orgUnit", "orgUnitId", "date", "status"];
+const FIXED = ["event", "stage", "orgUnit", "orgUnitId", "state", "locality", "date", "status"];
 
 // A person's name. Clinical "names" (an organism, a drug, a facility) stay.
 const NAME = /\bnames?\b|اسم|الاسم/i;

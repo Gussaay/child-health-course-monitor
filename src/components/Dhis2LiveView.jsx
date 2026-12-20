@@ -11,10 +11,11 @@ import { Database, Download, RefreshCw } from 'lucide-react';
 import { db } from '../firebase';
 import { Card, CardBody, Button, PageHeader, Select, Spinner, EmptyState } from './CommonComponents';
 import {
-    eventColumns, countBy, groupableColumns, toCsv, dataElementNames,
+    eventColumns, toCsv, dataElementNames, programFields, registerTabs,
     PERIODS, DEFAULT_PERIOD, periodRange, loadSavedChoices, saveChoices,
 } from './dhis2Live';
 import Dhis2KpiPanel from './Dhis2KpiPanel';
+import Dhis2FieldAnalysis from './Dhis2FieldAnalysis';
 import Dhis2SettingsPanel from './Dhis2SettingsPanel';
 import Dhis2PlacePicker from './Dhis2PlacePicker';
 import './dhis2LiveArabic';
@@ -82,7 +83,6 @@ export default function Dhis2LiveView() {
     const [loadedAt, setLoadedAt] = useState(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
-    const [groupBy, setGroupBy] = useState('orgUnit');
     const [hidden, setHidden] = useState([]);
 
     const [connection, setConnection] = useState(null);
@@ -105,7 +105,9 @@ export default function Dhis2LiveView() {
                 applied.current = true;
                 const mine = loadSavedChoices();
                 const start = mine.programId || mine.path?.length || mine.period ? mine : (c.defaults || {});
-                applyChoices({ ...start, programId: list.some((x) => x.id === start.programId) ? start.programId : '' });
+                // With no program chosen yet, the first register tab opens.
+                const first = registerTabs(list, c.defaults?.tabs || [])[0]?.id || '';
+                applyChoices({ ...start, programId: list.some((x) => x.id === start.programId) ? start.programId : first });
                 setReady(true);
             }
         } catch (e) {
@@ -196,8 +198,9 @@ export default function Dhis2LiveView() {
     }, [program, orgUnit, period, loadAll]);
 
     const columns = useMemo(() => eventColumns(rows, dataElementNames(program, stageId)), [rows, program, stageId]);
-    const groupable = useMemo(() => groupableColumns(rows, columns), [rows, columns]);
-    const counts = useMemo(() => (groupBy && rows.length ? countBy(rows, groupBy, t('dhis2_live.blank', '(blank)')) : []), [rows, groupBy, t]);
+    const fields = useMemo(() => programFields(program, stageId), [program, stageId]);
+    const tabs = useMemo(() => registerTabs(programs, connection?.defaults?.tabs || []), [programs, connection]);
+    const otherPrograms = programs.filter((p) => !tabs.includes(p));
     const total = pager?.total ?? null;
     const capped = rows.length >= MAX_ROWS && (total === null || total > rows.length);
     const periodLabel = {
@@ -218,6 +221,7 @@ export default function Dhis2LiveView() {
 
     const colLabel = (c) => ({
         date: t('dhis2_live.col_date', 'Date'), orgUnit: t('dhis2_live.col_org_unit', 'Facility'),
+        locality: t('dhis2_live.locality', 'Locality'), state: t('dhis2_live.state', 'State'),
         stage: t('dhis2_live.col_stage', 'Stage'), status: t('dhis2_live.col_status', 'Status'),
     }[c] || c);
 
@@ -273,6 +277,21 @@ export default function Dhis2LiveView() {
                         </p>
                     )}
 
+                    <div className="flex gap-1 overflow-x-auto pb-1 -mx-1 px-1" role="tablist" aria-label={t('dhis2_live.registers', 'Registers')}>
+                        {tabs.map((p) => (
+                            <button
+                                key={p.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={programId === p.id}
+                                onClick={() => changeProgram(p.id)}
+                                className={`shrink-0 px-4 py-2 rounded-t-md text-sm font-medium border-b-2 whitespace-nowrap ${programId === p.id ? 'border-sky-700 bg-sky-50 text-sky-900' : 'border-transparent bg-white text-slate-600 hover:text-slate-800'}`}
+                            >
+                                {p.name}
+                            </button>
+                        ))}
+                    </div>
+
                     <Card>
                         <CardBody className="space-y-3">
                             <div className="flex flex-wrap gap-2" role="group" aria-label={t('dhis2_live.period', 'Period')}>
@@ -289,10 +308,12 @@ export default function Dhis2LiveView() {
                                 ))}
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 items-end">
-                                <Select label={t('dhis2_live.program', 'Program')} name="dhis2-program" value={programId} onChange={(e) => changeProgram(e.target.value)}>
-                                    <option value="">{t('dhis2_live.pick_program', 'Choose a program')}</option>
-                                    {programs.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                                </Select>
+                                {otherPrograms.length > 0 && (
+                                    <Select label={t('dhis2_live.other_registers', 'Other registers')} name="dhis2-program" value={otherPrograms.some((p) => p.id === programId) ? programId : ''} onChange={(e) => e.target.value && changeProgram(e.target.value)}>
+                                        <option value="">{t('dhis2_live.pick_program', 'Choose a program')}</option>
+                                        {otherPrograms.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                                    </Select>
+                                )}
                                 {(program?.programStages?.length || 0) > 1 && (
                                     <Select label={t('dhis2_live.stage', 'Stage')} name="dhis2-stage" value={stageId} onChange={(e) => pick(setStageId)(e.target.value)}>
                                         <option value="">{t('dhis2_live.all_stages', 'All stages')}</option>
@@ -321,7 +342,7 @@ export default function Dhis2LiveView() {
                                 </Button>
                             </div>
                             {!programId && (
-                                <p className="text-sm text-slate-500">{t('dhis2_live.pick_to_start', 'Choose a program to see its dashboard.')}</p>
+                                <p className="text-sm text-slate-500">{t('dhis2_live.pick_to_start', 'Choose a register above to see its dashboard.')}</p>
                             )}
                         </CardBody>
                     </Card>
@@ -358,26 +379,7 @@ export default function Dhis2LiveView() {
                                 <>
                                     <Dhis2KpiPanel rows={rows} columns={columns} startDate={startDate} endDate={endDate} total={total} />
 
-                                    <Card>
-                                        <CardBody>
-                                            <div className="flex flex-wrap items-end gap-3 mb-3">
-                                                <Select label={t('dhis2_live.count_by', 'Count by')} name="dhis2-group" value={groupBy} onChange={(e) => setGroupBy(e.target.value)}>
-                                                    {groupable.map((c) => <option key={c} value={c}>{colLabel(c)}</option>)}
-                                                </Select>
-                                            </div>
-                                            <ul className="space-y-1">
-                                                {counts.slice(0, 15).map(({ value, count }) => (
-                                                    <li key={value} className="flex items-center gap-3 text-sm">
-                                                        <span className="w-48 truncate" title={value}>{value}</span>
-                                                        <span className="flex-1 bg-slate-100 rounded h-3">
-                                                            <span className="block bg-sky-600 h-3 rounded" style={{ width: `${Math.max(2, (count / counts[0].count) * 100)}%` }} />
-                                                        </span>
-                                                        <span className="w-12 text-end tabular-nums">{count}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </CardBody>
-                                    </Card>
+                                    <Dhis2FieldAnalysis rows={rows} fields={fields} startDate={startDate} endDate={endDate} />
 
                                     <div className="overflow-x-auto border border-gray-200 rounded-lg bg-white">
                                         <table className="min-w-full text-sm divide-y divide-gray-200">

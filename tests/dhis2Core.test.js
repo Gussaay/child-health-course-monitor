@@ -16,7 +16,7 @@ import { isHiddenName, visibleFields, redactRow } from '../functions/dhis2Privac
 const BASE = 'https://dhis.example/esurv';
 
 /** A fake DHIS2 that records every request. */
-function fakeDhis2(version = '2.40.3', eventsOrgUnitParam = 'orgUnit') {
+function fakeDhis2(version = '2.40.3', eventsOrgUnitParam = 'orgUnit', trackerEvents = null) {
     const log = [];
     const reply = (body, status = 200) => ({
         status, ok: status < 300,
@@ -33,13 +33,19 @@ function fakeDhis2(version = '2.40.3', eventsOrgUnitParam = 'orgUnit') {
             metaData: { items: { In1: { name: 'Neonatal mortality rate' }, Ou1: { name: 'القضارف' } } },
             rows: [['In1', 'Ou1', '18.2']], height: 1,
         });
-        if (p === '/api/programs/Prg1') return reply({ programStages: [{ id: 'St1', name: 'Case', programStageDataElements: [{ dataElement: { id: 'De1', name: 'Outcome' } }] }] });
+        if (p === '/api/programs/Prg1') return reply({ programStages: [{ id: 'St1', name: 'Case', programStageDataElements: [
+            { dataElement: { id: 'De1', name: 'Outcome' } },
+            { dataElement: { id: 'De2', name: 'Warmer used', optionSet: { options: [{ code: 'Y', name: 'Yes' }, { code: 'N', name: 'No' }] } } },
+        ] }] });
+        if (p === '/api/organisationUnits' && u.searchParams.get('filter') === 'id:in:[Ou2]') return reply({ organisationUnits: [
+            { id: 'Ou2', name: 'مستشفى ود مدني للأطفال', level: 4, ancestors: [{ id: 'R', name: 'Sudan', level: 1 }, { id: 'S', name: 'الجزيرة', level: 2 }, { id: 'L', name: 'مدني الكبرى', level: 3 }] },
+        ] });
         const ev = { event: 'E1', programStage: 'St1', orgUnit: 'Ou1', orgUnitName: 'القضارف', dataValues: [{ dataElement: 'De1', value: 'Died' }] };
         if (p === '/api/events') return reply({ events: [{ ...ev, eventDate: '2025-11-03' }] });
         if (p === '/api/tracker/events') {
             // Like eSurv on 2.42: an org unit under any other parameter name is ignored.
             if (!u.searchParams.get(eventsOrgUnitParam)) return reply({ httpStatusCode: 400, message: 'At least one org unit is required for orgUnitMode: DESCENDANTS. Please add one org unit or use a different orgUnitMode.' }, 400);
-            return reply({ page: 1, events: [{ ...ev, occurredAt: '2025-11-03' }] });
+            return reply({ page: 1, events: trackerEvents || [{ ...ev, occurredAt: '2025-11-03' }] });
         }
         return reply({ message: 'not found' }, 404);
     };
@@ -103,6 +109,12 @@ describe('answers', () => {
             expect(ok.params.get(param)).toBe('Ou1');
             expect(ok.params.get('orgUnitMode')).toBe('DESCENDANTS');
         }
+    });
+
+    it('names the facility, its locality and state, and option values, where 2.42 gives only codes', async () => {
+        const { client } = fakeDhis2('2.42.5.1', 'orgUnit', [{ event: 'E9', programStage: 'St1', orgUnit: 'Ou2', occurredAt: '2026-12-19', dataValues: [{ dataElement: 'De2', value: 'Y' }] }]);
+        const out = JSON.parse(await runDhis2Tool(client, 'dhis2_get_events', { program: 'Prg1', orgUnit: 'S' }));
+        expect(out.rows[0]).toMatchObject({ orgUnit: 'مستشفى ود مدني للأطفال', locality: 'مدني الكبرى', state: 'الجزيرة', 'Warmer used': 'Yes', orgUnitId: 'Ou2' });
     });
 
     it('trims a long row list instead of sending it all', () => {
