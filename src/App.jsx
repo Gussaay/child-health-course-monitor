@@ -164,6 +164,8 @@ import { isTrainingMode } from './training/trainingSession.js';
 import { recordTrainingView } from './training/trainingProgress.js';
 import TrainingInvite from './training/TrainingInvite.jsx';
 import { courseDetailsWithoutPractice } from './utils/practiceParticipants.js';
+import { courseVisibleToUser, scopeCourseDetailsToUserStates } from './utils/courseStateScope.js';
+
 
 import {
     listAllDataForCourse, deleteFacilitator,
@@ -220,6 +222,9 @@ import { focusedCourseId } from './utils/courseLink';
 // The EmONC site shows its own logo, never the Child Health Program one.
 const logoUrl = IS_EMONC_SITE ? EMONC_LOGO_URL : mainLogoUrl;
 import { ASK_DATA_EVENT } from './utils/askDataAssistant';
+
+// Course details before they load.
+const EMPTY_COURSE_DETAILS = { participants: null, allObs: null, allCases: null, finalReport: null, participantTests: null };
 
 const ShareIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12s-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.368a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" /></svg>;
 const LinkIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>;
@@ -1184,10 +1189,7 @@ export default function App() {
     const [activeHRTab, setActiveHRTab] = useState('facilitators');
 
     const [courseDetailsCache, setCourseDetailsCache] = useState({});
-    const courseDetails = courseDetailsCache[selectedCourseId] || { participants: null, allObs: null, allCases: null, finalReport: null, participantTests: null };
-    // The course screens show facilitators' practice entries (so they can try
-    // every form); the course report and final report never count them.
-    const reportDetails = useMemo(() => courseDetailsWithoutPractice(courseDetails), [courseDetails]);
+    const rawCourseDetails = courseDetailsCache[selectedCourseId] || EMPTY_COURSE_DETAILS;
     
     const [courseDetailsLoading, setCourseDetailsLoading] = useState(false);
     
@@ -2187,17 +2189,8 @@ export default function App() {
 
         if (locPerm === 'user_state' || locPerm === 'user_locality') {
             let filtered = allCourses;
-            if (userStates && userStates.length > 0) {
-                const userStateSet = new Set(userStates);
-                filtered = filtered.filter(c => userStateSet.has(c.state));
-            } else { return []; }
-
-            if (locPerm === 'user_locality') {
-                if (userLocalities && userLocalities.length > 0) {
-                    filtered = filtered.filter(c => userLocalities.includes(c.locality));
-                } else { return []; }
-            }
-            return filtered;
+            // A course in several states shows to each of its states' managers.
+            return allCourses.filter(c => courseVisibleToUser(c, { manageLocation: locPerm, userStates, userLocalities }));
         }
         return allCourses;
     }, [allCourses, userStates, userLocalities, permissions.manageLocation]);
@@ -2238,6 +2231,16 @@ export default function App() {
     useEffect(() => { if (view === 'humanResources' && activeHRTab === 'facilitators' && permissions.canApproveSubmissions) fetchPendingSubmissions(); }, [view, activeHRTab, permissions.canApproveSubmissions, fetchPendingSubmissions]);
 
     const selectedCourse = useMemo(() => (IS_EMONC_SITE ? filteredCourses : (allCourses || [])).find(c => c.id === selectedCourseId) || null, [allCourses, filteredCourses, selectedCourseId]);
+    // A state or locality manager opening a course that runs in several states
+    // sees only their own state's participants (and their tests, cases and
+    // observations); federal users see everyone.
+    const courseDetails = useMemo(
+        () => scopeCourseDetailsToUserStates(rawCourseDetails, selectedCourse, { manageLocation: permissions.manageLocation, userStates }),
+        [rawCourseDetails, selectedCourse, permissions.manageLocation, userStates]
+    );
+    // The course screens show facilitators' practice entries (so they can try
+    // every form); the course report and final report never count them.
+    const reportDetails = useMemo(() => courseDetailsWithoutPractice(courseDetails), [courseDetails]);
 
     // Facilitators' practice entries: the course's director, clinical
     // instructor and facilitators are added to its participant list the first
