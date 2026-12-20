@@ -30,3 +30,16 @@ describe('view as role', () => {
         expect(perms.canUseSuperUserAdvancedFeatures).toBe(false);
     });
 });
+
+describe('readOwnProfile while previewing', () => {
+    it('returns the previewed profile instead of reading the real one', async () => {
+        const { setActivePreview, readOwnProfile, getActivePreview } = await import('../src/utils/viewAsRole.js');
+        setActivePreview({ role: 'states_manager', roles: ['states_manager'], permissions: { canUseSuperUserAdvancedFeatures: false }, assignedState: 'Gezira', assignedLocality: '' });
+        const data = await readOwnProfile('any-uid');
+        expect(data.role).toBe('states_manager');
+        expect(data.permissions.canUseSuperUserAdvancedFeatures).toBe(false);
+        expect(data.assignedState).toBe('Gezira');
+        setActivePreview(null);
+        expect(getActivePreview()).toBeNull();
+    });
+});

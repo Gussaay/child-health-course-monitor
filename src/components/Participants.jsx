@@ -1885,6 +1885,7 @@ export function ParticipantsView({
     // Federal managers (and super users) review deleted participants and
     // approve re-add requests.
     const [finalFederalPerm, setFinalFederalPerm] = useState(!!(canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures));
+    const preview = useActivePreview();
 
     // --- ONLINE EXERCISES ---
     const [exerciseModalParticipant, setExerciseModalParticipant] = useState(null);
@@ -1895,9 +1896,9 @@ export function ParticipantsView({
         setFinalFederalPerm(!!(canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures));
 
         if (user && user.uid) {
-            getDoc(doc(db, 'users', user.uid)).then(snap => {
-                if (snap.exists()) {
-                    const data = snap.data();
+            // readOwnProfile: the previewed role while "View as role" is on.
+            readOwnProfile(user.uid).then(data => {
+                if (data) {
                     const userPerms = data.permissions || {};
                     setFinalAdvancedPerm(prev => prev || !!userPerms.canUseSuperUserAdvancedFeatures);
                     setFinalCertPerm(prev => prev || !!userPerms.canManageCertificates);
@@ -1905,7 +1906,7 @@ export function ParticipantsView({
                 }
             }).catch(err => console.error(err));
         }
-    }, [user, canUseSuperUserAdvancedFeatures, canManageCertificates, canUseFederalManagerAdvancedFeatures]);
+    }, [user, canUseSuperUserAdvancedFeatures, canManageCertificates, canUseFederalManagerAdvancedFeatures, preview]);
 
     const { mergeIntoCache, removeFromCache, fetchParticipants, federalCoordinators, fetchFederalCoordinators, facilitators, fetchFacilitators, isLoading, healthFacilities, fetchHealthFacilities } = useDataCache();
     const isCacheLoading = isLoading?.federalCoordinators === true || isLoading?.courses === true || isLoading?.facilitators === true;
@@ -3148,6 +3149,7 @@ const parseBool = (val) => val === 'yes' ? true : (val === 'no' ? false : null);
 const parseStr = (val) => val === 'yes' ? 'Yes' : (val === 'no' ? 'No' : '');
 
 import { NameLanguageFields } from './NameLanguageFields';
+import { readOwnProfile, useActivePreview } from '../utils/viewAsRole';
 export { NameLanguageFields };
 
 export function ParticipantForm({ course, initialData, onCancel, onSave, carryOver = null, existingParticipants = [] }) {

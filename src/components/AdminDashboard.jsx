@@ -43,6 +43,7 @@ import { MODULES, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDe
 import { confirmDialog } from './dialogs';
 import { useRememberedState } from '../utils/rememberedState';
 import { useTranslation } from 'react-i18next';
+import { readOwnProfile } from '../utils/viewAsRole';
 
 // -----------------------------------------------------------------------------
 // LOCAL CONSTANTS
@@ -375,13 +376,12 @@ export function AdminDashboard({ appRoles = [] }) {
         const unsubscribe = onAuthStateChanged(auth, user => {
             setCurrentUser(user);
             if (user) {
-                const userRef = doc(db, 'users', user.uid);
-                getDoc(userRef).then(docSnap => {
+                // readOwnProfile: the previewed role while "View as role" is on.
+                readOwnProfile(user.uid).then(data => {
                     let role = 'user';
                     let roles = ['user'];
                     let perms = {};
-                    
-                    const data = docSnap.exists() ? docSnap.data() : null;
+
                     if (data && (data.role || (Array.isArray(data.roles) && data.roles.length > 0))) {
                         role = data.role || data.roles[0];
                         roles = data.roles || [role];

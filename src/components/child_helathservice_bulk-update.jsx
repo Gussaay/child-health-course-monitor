@@ -6,14 +6,12 @@ import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { FileOpener } from '@capacitor-community/file-opener';
 import { getAuth } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
 
 // --- ICONS ---
 import { Plus, Trash2, Edit } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 // --- DATA & CONFIG ---
-import { db } from "../firebase";
 import { submitFacilityDataForApproval, saveFacilitySnapshot } from "../data.js"; 
 import { useDataCache } from '../DataContext'; 
 import { STATE_LOCALITIES } from "./constants.js";
@@ -28,6 +26,7 @@ import {
 import { useStandardNames } from '../hooks/useNameRegistry';
 import { canonicalOptions } from '../utils/nameRegistry';
 import { IMNCI_FIELD, IMNCI_UNKNOWN } from '../utils/coverageEligibility';
+import { readOwnProfile, useActivePreview } from '../utils/viewAsRole';
 // --- CONSTANTS ---
 const LOCALITY_EN_TO_AR_MAP = Object.values(STATE_LOCALITIES).flatMap(s => s.localities).reduce((acc, loc) => {
     acc[loc.en] = loc.ar;
@@ -285,6 +284,7 @@ const LocalityBulkUpdateView = ({ stateParam, localityParam, filters, setToast }
     // States
     const [updates, setUpdates] = useState({}); 
     const [canApprove, setCanApprove] = useState(false); 
+    const preview = useActivePreview();
     const [isSaving, setIsSaving] = useState(false); 
     
     // Pagination & Display States
@@ -332,18 +332,13 @@ const LocalityBulkUpdateView = ({ stateParam, localityParam, filters, setToast }
         const checkPerms = async () => {
             const auth = getAuth();
             if (auth.currentUser) {
-                const userRef = doc(db, 'users', auth.currentUser.uid);
-                const snap = await getDoc(userRef);
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (data.role === 'super_user' || data.role === 'federal_manager' || data.permissions?.canApproveSubmissions) {
-                        setCanApprove(true);
-                    }
-                }
+                // readOwnProfile: the previewed role while "View as role" is on.
+                const data = await readOwnProfile(auth.currentUser.uid);
+                setCanApprove(!!data && (data.role === 'super_user' || data.role === 'federal_manager' || !!data.permissions?.canApproveSubmissions));
             }
         };
         checkPerms();
-    }, []);
+    }, [preview]);
 
     // --- SYNCHRONOUSLY DERIVE PROJECTS FROM CACHE ---
     // Offered by their standard names (utils/nameRegistry.js); a record still
