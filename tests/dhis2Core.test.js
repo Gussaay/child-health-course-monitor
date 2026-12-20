@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
     DHIS2_TOOLS, createClient, normalizeApiPath, gridToRows, toText, runDhis2Tool,
 } from '../functions/dhis2Core.js';
-import { mayUseDhis2, dhis2ToolsFor, isDhis2Tool } from '../functions/dhis2Connector.js';
+import { mayUseDhis2, mayOpenDhis2Page, dhis2ToolsFor, isDhis2Tool, STAFF_ROLES } from '../functions/dhis2Connector.js';
+import { STAFF_ROLES as APP_STAFF_ROLES } from '../src/components/permissions.js';
 
 // =============================================================================
 // Read-only Sudan DHIS2 (eSurv) tools on the claude.ai connector.
@@ -101,21 +102,33 @@ describe('answers', () => {
     });
 });
 
-describe('who sees the DHIS2 tools', () => {
-    it('super users, and roles an admin gives canUseDhis2', () => {
-        expect(mayUseDhis2({ manageScope: 'federal', permissions: { canUseSuperUserAdvancedFeatures: true } })).toBe(true);
-        expect(mayUseDhis2({ manageScope: 'state', permissions: { canUseDhis2: true } })).toBe(true);
+describe('who may use DHIS2', () => {
+    const plain = { roles: ['user'], manageScope: 'none', permissions: {} };
+    const facilitator = { roles: ['facilitator'], manageScope: 'course', permissions: {} };
+    const federalManager = { roles: ['federal_manager'], manageScope: 'federal', permissions: { canUseFederalManagerAdvancedFeatures: true } };
+    const superUser = { roles: ['super_user'], manageScope: 'federal', permissions: { canUseSuperUserAdvancedFeatures: true } };
+
+    it('Claude tools: every staff account', () => {
+        [facilitator, federalManager, superUser].forEach((a) => {
+            expect(mayUseDhis2(a)).toBe(true);
+            expect(dhis2ToolsFor(a).length).toBe(10);
+        });
     });
 
-    it('nobody else for now, not even the tool list', () => {
-        // A federal manager has the federal scope and advanced features, but not super user.
-        const federalManager = { manageScope: 'federal', permissions: { canUseFederalManagerAdvancedFeatures: true } };
-        const stateUser = { manageScope: 'state', manageLocation: 'Kassala', permissions: { canViewCourse: true } };
-        [federalManager, stateUser, { manageScope: 'all', permissions: {} }].forEach((a) => {
-            expect(mayUseDhis2(a)).toBe(false);
-            expect(dhis2ToolsFor(a)).toEqual([]);
-        });
+    it('Claude tools: not plain sign-up accounts, not even the tool list', () => {
+        expect(mayUseDhis2(plain)).toBe(false);
+        expect(dhis2ToolsFor(plain)).toEqual([]);
         expect(mayUseDhis2(null)).toBe(false);
+    });
+
+    it('DHIS2 Live page: super users, or a role given canUseDhis2', () => {
+        expect(mayOpenDhis2Page(superUser)).toBe(true);
+        expect(mayOpenDhis2Page({ roles: ['states_manager'], permissions: { canUseDhis2: true } })).toBe(true);
+        [plain, facilitator, federalManager, null].forEach((a) => expect(mayOpenDhis2Page(a)).toBe(false));
+    });
+
+    it('uses the same staff roles as the app', () => {
+        expect([...STAFF_ROLES].sort()).toEqual([...APP_STAFF_ROLES].sort());
     });
 
     it('recognises only its own tool names', () => {

@@ -5,7 +5,7 @@
 // then: nothing is copied into Firestore.
 //
 // Same rules as the claude.ai tools (dhis2Connector.js): the caller must be
-// signed in and allowed to use the shared DHIS2 account (super users for now), and only GET reaches
+// signed in and allowed to open the page (super users for now), and only GET reaches
 // DHIS2. Only the few reads the page needs are offered, not the whole API.
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
@@ -50,7 +50,7 @@ exports.dhis2Live = onCall({ timeoutSeconds: 120 }, async (request) => {
   if (!run) throw new HttpsError("invalid-argument", `Unknown action "${action}".`);
   try {
     const access = await accessFor(request.auth);
-    const client = await clientFor(access);
+    const client = await clientFor(access, { page: true });
     return await run(handlersFor(client), args || {});
   } catch (e) {
     // DHIS2's own message (a 404 for a bad UID, a rejected credential) is what

@@ -68,17 +68,30 @@ async function credential() {
   return found;
 }
 
+// The roles that administer data: the same list as STAFF_ROLES in
+// src/components/permissions.js and staffRoles() in firestore.rules. An account
+// with none of them is what anyone gets by signing up.
+const STAFF_ROLES = ["super_user", "federal_manager", "states_manager", "locality_manager",
+  "federal_coordinator", "facilitator", "state_coordinator", "course_coordinator", "mentor"];
+
+const isSuperUser = (access) => {
+  const p = (access && access.permissions) || {};
+  return p.canUseDhis2 === true || p.canUseSuperUserAdvancedFeatures === true;
+};
+
 /**
- * Whether this caller may use the shared DHIS2 account: for now super users
- * only (canUseSuperUserAdvancedFeatures in meta/roles), or any role an admin
- * gives canUseDhis2. Federal managers, state, locality and course-level roles
- * are left out until the programme decides to widen it.
+ * Whether this caller may use the DHIS2 tools in Claude: every staff account
+ * (any role in STAFF_ROLES), plus super users and roles given canUseDhis2.
+ * Plain sign-up accounts are left out, because anyone can sign up.
  */
 function mayUseDhis2(access) {
   if (!access) return false;
-  const p = access.permissions || {};
-  return p.canUseDhis2 === true || p.canUseSuperUserAdvancedFeatures === true;
+  if (isSuperUser(access)) return true;
+  return (access.roles || []).some((r) => STAFF_ROLES.includes(String(r).toLowerCase()));
 }
+
+/** Whether this caller may open the app's DHIS2 Live page: super users only for now. */
+const mayOpenDhis2Page = (access) => !!access && isSuperUser(access);
 
 const isDhis2Tool = (name) => DHIS2_TOOL_NAMES.has(name);
 
@@ -86,8 +99,8 @@ const isDhis2Tool = (name) => DHIS2_TOOL_NAMES.has(name);
 const dhis2ToolsFor = (access) => (mayUseDhis2(access) ? DHIS2_TOOLS : []);
 
 /** A DHIS2 client for an identified caller, after the gate and the credential check. */
-async function clientFor(access) {
-  if (!mayUseDhis2(access)) {
+async function clientFor(access, { page = false } = {}) {
+  if (!(page ? mayOpenDhis2Page(access) : mayUseDhis2(access))) {
     const err = new Error("Your account does not have access to the Sudan DHIS2 tools.");
     err.code = "permission-denied";
     throw err;
@@ -115,4 +128,4 @@ async function callDhis2Tool(access, name, args) {
   return runDhis2Tool(await clientFor(access), name, args);
 }
 
-module.exports = { isDhis2Tool, dhis2ToolsFor, callDhis2Tool, clientFor, mayUseDhis2, DHIS2_BASE_URL };
+module.exports = { isDhis2Tool, dhis2ToolsFor, callDhis2Tool, clientFor, mayUseDhis2, mayOpenDhis2Page, STAFF_ROLES, DHIS2_BASE_URL };
