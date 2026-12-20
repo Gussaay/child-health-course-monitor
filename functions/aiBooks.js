@@ -54,6 +54,7 @@ const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 // the Cloud Functions runtime installed.
 const { pageRange, rankPages, hybridRankPages, bestPages } = require("./aiBooksText");
 const { meaningOf } = require("./aiBooksVectors");
+const { loadTranscript, piecesAsPages } = require("./webinarText");
 
 // Declared only when Cerebras is on: the deploy asks for every declared
 // secret, even one no function lists.
@@ -552,6 +553,58 @@ async function answer(db, data) {
   };
 }
 
+// =============================================================================
+// Webinars: questions about one recorded session
+// =============================================================================
+
+const WEBINAR_SYSTEM =
+  "You help health workers in Sudan review a recorded teaching session (a webinar) of the National " +
+  "Child Health Programme. You are given the speaker's words from the session's automatic transcript, " +
+  "in pieces marked with the time they were said, like [12:05]. The transcript was made by a machine, " +
+  "so some words are wrong or garbled. Use only what the speaker clearly said. When the transcript " +
+  "does not cover the question, or the words are too garbled to be sure, say so plainly and suggest " +
+  "watching that part of the recording; never fill the gap from general knowledge. Never guess a dose, " +
+  "number or threshold that is not clearly in the transcript. Give the time after each point as (12:05). " +
+  "Use plain text with simple markdown only: **bold** and \"- \" bullets. Never use tables or LaTeX.";
+
+async function webinarAnswer(data) {
+  const question = clip(data.question, 2000).trim();
+  if (!question) throw new HttpsError("invalid-argument", "Ask a question.");
+  const transcript = loadTranscript(data.sessionId);
+  if (!transcript) throw new HttpsError("failed-precondition", "This session has no transcript to answer from yet.");
+  const lang = data.lang === "ar" ? "ar" : "en";
+  const pages = piecesAsPages(transcript);
+  if (!pages.length) throw new HttpsError("failed-precondition", "This session has no transcript to answer from yet.");
+  const topic = clip(data.topic, 200) || "this session";
+
+  const history = (Array.isArray(data.messages) ? data.messages : [])
+    .slice(-6)
+    .filter((m) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"))
+    .map((m) => `${m.role === "user" ? "Question" : "Answer"}: ${clip(m.content, 1500)}`)
+    .join("\n\n");
+  const query = [history.split("\n").filter((l) => l.startsWith("Question:")).slice(-1)[0] || "", question].join(" ");
+  const total = sizeOf(pages);
+  const ranked = rankPages(pages, query);
+  if (!ranked.length && total > GROQ_CHARS) {
+    return {
+      text: lang === "ar" ? "لم أجد ما يخص هذا السؤال في نص هذه الجلسة." : "I could not find anything about this in the session's transcript.",
+      provider: "", model: "", timesUsed: [],
+    };
+  }
+  let used = [];
+  const make = (limit) => {
+    const room = Math.min(limit, ASK_CHARS);
+    // In time order, so the answer can follow the session.
+    used = total <= room ? pages : bestPages(ranked, room).sort((a, b) => a.t - b.t);
+    if (!used.length) return null;
+    return `Session: ${topic}.\n${LANG[lang]}\n` +
+      (history ? `\nEarlier in this conversation:\n${history}\n` : "") +
+      `\nQuestion: ${question}\n\nAnswer from the transcript below. If it does not answer the question, say so.\n\n--- TRANSCRIPT ---\n${render(used)}`;
+  };
+  const out = await complete({ system: WEBINAR_SYSTEM, size: Math.min(total, ASK_CHARS), maxTokens: 2048, make });
+  return { text: out.text, provider: out.provider, model: out.model, timesUsed: used.map((p) => p.t) };
+}
+
 /**
  * A summary, key points, teaching notes or quiz for one course section. The
  * result is kept per section, style and language, and handed to the next
@@ -619,7 +672,7 @@ async function tidySection(db, data, who) {
 
 /** One line on what was asked, for the AI activity log. */
 function whatAsked(data) {
-  if (data.task === "ask") return data.question;
+  if (data.task === "ask" || data.task === "webinarAsk") return data.question;
   if (data.task === "sectionSummary") return `${data.style || "summary"} of ${data.sectionTitle || "a course section"}`;
   if (data.task === "tidySection") return `AI book import: ${`${data.number || ""} ${data.title || ""}`.trim()}`;
   if (data.task === "summary") return `Summary of pages ${data.from || "?"}-${data.to || "?"}`;
@@ -638,14 +691,15 @@ exports.aiBooks = onCall(
       name: who.profile.name || who.profile.displayName || request.auth.token?.name,
       feature: `library:${clip(data.task, 20)}`,
       what: whatAsked(data),
-      where: data.sectionId ? `section ${data.sectionId}` : data.bookId ? `book ${data.bookId}` : data.courseId ? `course ${data.courseId}` : data.service || "",
+      where: data.task === "webinarAsk" ? `webinar ${clip(data.sessionId, 40)}` : data.sectionId ? `section ${data.sectionId}` : data.bookId ? `book ${data.bookId}` : data.courseId ? `course ${data.courseId}` : data.service || "",
     };
     return withAiLog(db, base, async (use) => {
       who.use = use;
       if (data.task === "sectionSummary") return summariseSection(db, data, who);
       if (data.task === "tidySection") return tidySection(db, data, who);
-      if (!["summary", "ask"].includes(data.task)) throw new HttpsError("invalid-argument", "Unknown task.");
+      if (!["summary", "ask", "webinarAsk"].includes(data.task)) throw new HttpsError("invalid-argument", "Unknown task.");
       await countUse(db, who);
+      if (data.task === "webinarAsk") return webinarAnswer(data);
       return data.task === "summary" ? summarise(db, data, who) : answer(db, data);
     });
   },
