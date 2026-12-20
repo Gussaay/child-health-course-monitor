@@ -40,18 +40,22 @@ and access), `functions/dhis2Privacy.js`, `functions/dhis2Core.js` (DHIS2 reads)
 
 ## Turning it on (once)
 
-Until the credential exists the page says the connection is not set up. Deploying
-needs nothing else.
+Until a DHIS2 credential is saved, the page says the connection is not set up.
 
-1. In DHIS2, use a read-only user for this and, on DHIS2 2.37 or later, create a
-   **personal access token** for it (Profile > Personal access tokens).
-2. Google Cloud console, project `imnci-courses-monitor` > **Security > Secret
-   Manager > Create secret**: name `DHIS2_PAT`, value the token. (Or, without a token,
-   two secrets `DHIS2_USERNAME` and `DHIS2_PASSWORD`.)
-3. Open the secret > **Permissions > Grant access**: principal
-   `<PROJECT_NUMBER>-compute@developer.gserviceaccount.com`, role **Secret Manager
-   Secret Accessor**.
-4. Open DHIS2 Live in the app. A changed token is picked up within ten minutes.
+1. In eSurv, sign in as a read-only DHIS2 user, open **Edit profile > Personal
+   access tokens > Generate new token**, choose **Server/script context**, tick
+   **GET** only, leave IP addresses and referrers empty, and copy the token
+   (`d2pat_…`, shown once). On DHIS2 older than 2.37, use that user's username and
+   password instead.
+2. In the app, a **super user** opens **DHIS2 Live** and pastes it in the
+   **DHIS2 connection** box, then **Check and save**. The function checks it with
+   eSurv first, so a wrong one never replaces a working one, then keeps it in
+   `serverSecrets/dhis2`, which `firestore.rules` closes to every client and the AI
+   tools never list. It is never shown again; **Replace token** swaps it.
+
+Google Secret Manager (`DHIS2_PAT`, or `DHIS2_USERNAME` and `DHIS2_PASSWORD`,
+with "Secret Manager Secret Accessor" for the functions' service account) still
+works as a fallback when nothing is saved from the app.
 
 ## Not tested yet
 

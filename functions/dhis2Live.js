@@ -10,7 +10,9 @@
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { accessFor } = require("./claudeAccess");
-const { clientFor } = require("./dhis2Connector");
+const {
+  clientFor, mayUseDhis2, maySaveCredential, clientForCredential, credentialStatus, saveAppCredential,
+} = require("./dhis2Connector");
 const { handlersFor } = require("./dhis2Core");
 const { visibleFields, redactRow, hiddenIdsFromEnv } = require("./dhis2Privacy");
 
@@ -65,12 +67,62 @@ const CODES = {
   "invalid-argument": "invalid-argument",
 };
 
-exports.dhis2Live = onCall({ timeoutSeconds: 120 }, async (request) => {
+// Connection settings, for super users only. The credential goes one way:
+// it is checked against DHIS2, saved where no client can read it
+// (serverSecrets/dhis2), and never returned, not even to the person who saved it.
+async function connection(access) {
+  if (!mayUseDhis2(access)) throw Object.assign(new Error("Your account does not have access to Sudan DHIS2 data."), { code: "permission-denied" });
+  const status = await credentialStatus();
+  return { ...status, canSave: maySaveCredential(access) };
+}
+
+async function saveCredential(access, args) {
+  if (!maySaveCredential(access)) {
+    throw Object.assign(new Error("Only a super user can change the DHIS2 connection."), { code: "permission-denied" });
+  }
+  const pat = String(args.pat || "").trim();
+  const username = String(args.username || "").trim();
+  const password = String(args.password || "");
+  let cred;
+  if (pat) {
+    if (!/^d2pat_[A-Za-z0-9]{20,}$/.test(pat)) {
+      throw Object.assign(new Error("That does not look like a DHIS2 token. It starts with d2pat_."), { code: "invalid-argument" });
+    }
+    cred = { pat };
+  } else if (username && password) {
+    cred = { username, password };
+  } else {
+    throw Object.assign(new Error("Paste a token, or give a username and password."), { code: "invalid-argument" });
+  }
+  // Checked before it is saved, so a wrong token never replaces a working one.
+  let info;
+  try {
+    info = await clientForCredential(cred).get("system/info", { fields: "version,systemName" });
+  } catch (e) {
+    const rejected = /credential is not accepted|returned 401|returned 403/.test(e.message);
+    throw Object.assign(new Error(rejected
+      ? "eSurv did not accept that token or password, so nothing was saved."
+      : `eSurv could not be reached to check it, so nothing was saved. ${e.message}`), { code: rejected ? "invalid-argument" : "unavailable" });
+  }
+  await saveAppCredential(cred, { uid: access.uid, email: access.email });
+  return { saved: true, systemName: info.systemName || "DHIS2", version: info.version || null };
+}
+
+// invoker "public" lets the app reach the function at all; who may read DHIS2
+// is still decided inside, by the signed-in caller's role. Set explicitly
+// because the first deploy of this function was cancelled before Firebase
+// could grant it, and a later update does not grant it by itself, so every
+// call failed with "internal".
+exports.dhis2Live = onCall({ timeoutSeconds: 120, invoker: "public" }, async (request) => {
   const { action, args } = request.data || {};
   const run = ACTIONS[action];
-  if (!run) throw new HttpsError("invalid-argument", `Unknown action "${action}".`);
+  if (!run && action !== "connection" && action !== "saveCredential") {
+    throw new HttpsError("invalid-argument", `Unknown action "${action}".`);
+  }
   try {
     const access = await accessFor(request.auth);
+    if (action === "connection") return await connection(access);
+    if (action === "saveCredential") return await saveCredential(access, args || {});
     const client = await clientFor(access);
     return await run(handlersFor(client), args || {});
   } catch (e) {

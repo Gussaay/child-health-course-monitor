@@ -144,3 +144,21 @@ describe('patient name and file number never reach the page', () => {
         expect(row).toEqual({ event: 'E', date: 'd', orgUnit: 'H', Outcome: 'Died' });
     });
 });
+
+describe('saving the DHIS2 token from the app', () => {
+    it('only super users may save or replace it', async () => {
+        const { maySaveCredential } = await import('../functions/dhis2Connector.js');
+        expect(maySaveCredential({ roles: ['super_user'], permissions: {} })).toBe(true);
+        expect(maySaveCredential({ roles: ['x'], permissions: { canUseSuperUserAdvancedFeatures: true } })).toBe(true);
+        expect(maySaveCredential({ roles: ['federal_manager'], permissions: { canUseFederalManagerAdvancedFeatures: true } })).toBe(false);
+        expect(maySaveCredential(null)).toBe(false);
+    });
+
+    it('is never readable by any client or by the AI tools', async () => {
+        const fs = await import('node:fs');
+        const rules = fs.readFileSync('firestore.rules', 'utf8');
+        expect(rules).toMatch(/match \/serverSecrets\/\{docId\} \{\s*allow read, write: if false;/);
+        const { NEVER } = await import('../functions/claudePolicy.js');
+        expect(NEVER.has('serverSecrets')).toBe(true);
+    });
+});
