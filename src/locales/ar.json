@@ -2171,7 +2171,7 @@
       "n_participants": "{{count}} مشارك",
       "legacy_data": "بيانات قديمة",
       "location_start": "الموقع وتاريخ البداية",
-      "location_subcourses": "الموقع والدورات الفرعية",
+      "location_subcourses": "الدورات الفرعية والموقع",
       "no_courses": "لا توجد دورات مطابقة للتصفية المحددة.",
       "started": "البداية: {{date}}",
       "status": "الحالة",
