@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
     DHIS2_TOOLS, createClient, normalizeApiPath, gridToRows, toText, runDhis2Tool,
 } from '../functions/dhis2Core.js';
-import { mayUseDhis2, mayOpenDhis2Page, dhis2ToolsFor, isDhis2Tool, STAFF_ROLES } from '../functions/dhis2Connector.js';
-import { STAFF_ROLES as APP_STAFF_ROLES } from '../src/components/permissions.js';
+import { mayUseDhis2 } from '../functions/dhis2Connector.js';
+import { isHiddenName, visibleFields, redactRow } from '../functions/dhis2Privacy.js';
 
 // =============================================================================
 // Read-only Sudan DHIS2 (eSurv) tools on the claude.ai connector.
@@ -103,36 +103,44 @@ describe('answers', () => {
 });
 
 describe('who may use DHIS2', () => {
-    const plain = { roles: ['user'], manageScope: 'none', permissions: {} };
-    const facilitator = { roles: ['facilitator'], manageScope: 'course', permissions: {} };
-    const federalManager = { roles: ['federal_manager'], manageScope: 'federal', permissions: { canUseFederalManagerAdvancedFeatures: true } };
-    const superUser = { roles: ['super_user'], manageScope: 'federal', permissions: { canUseSuperUserAdvancedFeatures: true } };
-
-    it('Claude tools: every staff account', () => {
-        [facilitator, federalManager, superUser].forEach((a) => {
-            expect(mayUseDhis2(a)).toBe(true);
-            expect(dhis2ToolsFor(a).length).toBe(10);
-        });
+    it('federal managers and super users, by role or permission, or a role given canUseDhis2', () => {
+        expect(mayUseDhis2({ roles: ['super_user'], permissions: {} })).toBe(true);
+        expect(mayUseDhis2({ roles: ['federal_manager'], permissions: {} })).toBe(true);
+        expect(mayUseDhis2({ roles: ['x'], permissions: { canUseFederalManagerAdvancedFeatures: true } })).toBe(true);
+        expect(mayUseDhis2({ roles: ['states_manager'], permissions: { canUseDhis2: true } })).toBe(true);
     });
 
-    it('Claude tools: not plain sign-up accounts, not even the tool list', () => {
-        expect(mayUseDhis2(plain)).toBe(false);
-        expect(dhis2ToolsFor(plain)).toEqual([]);
-        expect(mayUseDhis2(null)).toBe(false);
+    it('nobody else', () => {
+        [
+            { roles: ['user'], permissions: {} },
+            { roles: ['federal_coordinator'], manageScope: 'course', manageLocation: 'federal_level', permissions: {} },
+            { roles: ['states_manager'], manageScope: 'state', permissions: {} },
+            { roles: ['facilitator'], permissions: {} },
+            null,
+        ].forEach((a) => expect(mayUseDhis2(a)).toBe(false));
+    });
+});
+
+describe('patient name and file number never reach the page', () => {
+    it('hides person names and file numbers, in English and Arabic', () => {
+        ['Patient name', 'Baby Name', "Mother's name", 'اسم الطفل', 'الاسم', 'File number', 'File No.', 'MRN',
+            'Record number', 'Hospital No', 'Patient ID', 'رقم الملف', 'رقم السجل'].forEach((n) => expect(isHiddenName(n), n).toBe(true));
     });
 
-    it('DHIS2 Live page: super users, or a role given canUseDhis2', () => {
-        expect(mayOpenDhis2Page(superUser)).toBe(true);
-        expect(mayOpenDhis2Page({ roles: ['states_manager'], permissions: { canUseDhis2: true } })).toBe(true);
-        [plain, facilitator, federalManager, null].forEach((a) => expect(mayOpenDhis2Page(a)).toBe(false));
+    it('keeps clinical names and other fields', () => {
+        ['Name of organism', 'Antibiotic name', 'Facility name', 'اسم المستشفى', 'Outcome', 'Birth weight', 'Culture result']
+            .forEach((n) => expect(isHiddenName(n), n).toBe(false));
     });
 
-    it('uses the same staff roles as the app', () => {
-        expect([...STAFF_ROLES].sort()).toEqual([...APP_STAFF_ROLES].sort());
-    });
-
-    it('recognises only its own tool names', () => {
-        expect(isDhis2Tool('dhis2_analytics')).toBe(true);
-        expect(isDhis2Tool('query_data')).toBe(false);
+    it('keeps only allowed fields, so an unnamed UID cannot slip through', () => {
+        const program = { programStages: [{ programStageDataElements: [
+            { dataElement: { id: 'A', name: 'Patient name' } },
+            { dataElement: { id: 'B', name: 'Outcome' } },
+            { dataElement: { id: 'C', name: 'Ward code' } },
+        ] }] };
+        const { allowed, hidden } = visibleFields(program, new Set(['C']));
+        expect(hidden.sort()).toEqual(['Patient name', 'Ward code']);
+        const row = redactRow({ event: 'E', date: 'd', orgUnit: 'H', 'Patient name': 'Amna', Outcome: 'Died', 'Ward code': 'W', XyZuid00001: 'leak' }, allowed);
+        expect(row).toEqual({ event: 'E', date: 'd', orgUnit: 'H', Outcome: 'Died' });
     });
 });

@@ -1,8 +1,8 @@
 // src/components/Dhis2LiveView.jsx
 //
 // DHIS2 Live: reads Sudan DHIS2 (eSurv) when the page asks, through the
-// dhis2Live function. Nothing is stored in the app. Read-only, and for now only
-// for super users (the function checks; the module tile just follows it).
+// dhis2Live function. Nothing is stored in the app. Read-only, and only for
+// federal managers and super users (the function checks; the tile follows it).
 
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,8 +11,11 @@ import { Database, Download, RefreshCw } from 'lucide-react';
 import { db } from '../firebase';
 import { Card, CardBody, Button, PageHeader, Select, Spinner, EmptyState } from './CommonComponents';
 import { eventColumns, countBy, groupableColumns, toCsv, isoDay, dataElementNames } from './dhis2Live';
+import Dhis2KpiPanel from './Dhis2KpiPanel';
 
-const PAGE_SIZE = 200;
+const PAGE_SIZE = 500;
+// "Load all" stops here, so one press cannot pull a whole year of a big program.
+const MAX_ROWS = 5000;
 
 function useDhis2() {
     return useCallback(async (action, args = {}) => {
@@ -54,6 +57,7 @@ export default function Dhis2LiveView() {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const [groupBy, setGroupBy] = useState('orgUnit');
+    const [hidden, setHidden] = useState([]);
 
     // First look: is DHIS2 reachable, which programs and states are there.
     useEffect(() => {
@@ -90,13 +94,41 @@ export default function Dhis2LiveView() {
         return () => { alive = false; };
     }, [programId, dhis2, t]);
 
+    const fetchPage = (page) => dhis2('events', { program: programId, programStage: stageId, orgUnit, startDate, endDate, page, pageSize: PAGE_SIZE });
+
     const load = async (page = 1) => {
         if (!programId || !orgUnit) return;
         setBusy(true); setError('');
         try {
-            const res = await dhis2('events', { program: programId, programStage: stageId, orgUnit, startDate, endDate, page, pageSize: PAGE_SIZE });
+            const res = await fetchPage(page);
             setRows((prev) => (page === 1 ? res.rows || [] : [...prev, ...(res.rows || [])]));
             setPager(res.pager || null);
+            setHidden(res.hidden || []);
+            setLoadedAt(new Date());
+        } catch (e) {
+            setError(errorText(t, e));
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    // Every page in turn, up to MAX_ROWS, so the indicators cover the whole selection.
+    const loadAll = async () => {
+        setBusy(true); setError('');
+        try {
+            let page = (pager?.page || 1) + 1;
+            let all = rows;
+            let last = pager;
+            while (all.length < MAX_ROWS) {
+                const res = await fetchPage(page);
+                const got = res.rows || [];
+                all = [...all, ...got];
+                last = res.pager || last;
+                if (!got.length || got.length < PAGE_SIZE || (last?.pageCount && page >= last.pageCount)) break;
+                page += 1;
+            }
+            setRows(all.slice(0, MAX_ROWS));
+            setPager(last ? { ...last, page } : last);
             setLoadedAt(new Date());
         } catch (e) {
             setError(errorText(t, e));
@@ -188,6 +220,16 @@ export default function Dhis2LiveView() {
                                         shown: rows.length, total: total ?? rows.length, time: loadedAt.toLocaleTimeString(),
                                     })}
                                 </p>
+                                {hidden.length > 0 && (
+                                    <p className="w-full text-xs text-slate-500 order-last">
+                                        {t('dhis2_live.hidden', 'Hidden for patient privacy: {{fields}}.', { fields: hidden.join(', ') })}
+                                    </p>
+                                )}
+                                {moreToLoad && rows.length < MAX_ROWS && (
+                                    <Button variant="secondary" disabled={busy} onClick={loadAll}>
+                                        {busy && <Spinner size="sm" />}{t('dhis2_live.load_all', 'Load all (up to {{max}})', { max: MAX_ROWS.toLocaleString() })}
+                                    </Button>
+                                )}
                                 {rows.length > 0 && (
                                     <Button variant="ghost" onClick={downloadCsv}><Download className="w-4 h-4" />{t('dhis2_live.download', 'Download CSV')}</Button>
                                 )}
@@ -197,6 +239,8 @@ export default function Dhis2LiveView() {
                                 <Card><CardBody><EmptyState message={t('dhis2_live.empty', 'No records for this program, place and dates.')} /></CardBody></Card>
                             ) : (
                                 <>
+                                    <Dhis2KpiPanel rows={rows} columns={columns} startDate={startDate} endDate={endDate} total={total} />
+
                                     <Card>
                                         <CardBody>
                                             <div className="flex flex-wrap items-end gap-3 mb-3">
@@ -233,10 +277,13 @@ export default function Dhis2LiveView() {
                                         </table>
                                     </div>
 
-                                    {moreToLoad && (
-                                        <div className="flex justify-center">
+                                    {moreToLoad && rows.length < MAX_ROWS && (
+                                        <div className="flex justify-center gap-2">
                                             <Button variant="secondary" disabled={busy} onClick={() => load((pager.page || 1) + 1)}>
                                                 {busy && <Spinner size="sm" />}{t('dhis2_live.more', 'Load more')}
+                                            </Button>
+                                            <Button variant="primary" disabled={busy} onClick={loadAll}>
+                                                {t('dhis2_live.load_all', 'Load all (up to {{max}})', { max: MAX_ROWS.toLocaleString() })}
                                             </Button>
                                         </div>
                                     )}

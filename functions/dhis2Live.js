@@ -4,14 +4,15 @@
 // Sudan DHIS2 (eSurv) through this callable. Each call goes to eSurv there and
 // then: nothing is copied into Firestore.
 //
-// Same rules as the claude.ai tools (dhis2Connector.js): the caller must be
-// signed in and allowed to open the page (super users for now), and only GET reaches
+// The caller must be signed in and allowed to use DHIS2 (federal managers and
+// super users, see dhis2Connector.js), and only GET reaches
 // DHIS2. Only the few reads the page needs are offered, not the whole API.
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { accessFor } = require("./claudeAccess");
 const { clientFor } = require("./dhis2Connector");
 const { handlersFor } = require("./dhis2Core");
+const { visibleFields, redactRow, hiddenIdsFromEnv } = require("./dhis2Privacy");
 
 const ACTIONS = {
   status: (h) => h.dhis2_system_info({}),
@@ -24,17 +25,37 @@ const ACTIONS = {
     filters: [`level:eq:${Math.max(1, Math.min(Number(a.level) || 2, 3))}`],
     pageSize: 500,
   }),
-  program: (h, a) => h.dhis2_get_program_structure({ program: a.program }),
-  events: (h, a) => h.dhis2_get_events({
-    program: a.program,
-    programStage: a.programStage || undefined,
-    orgUnit: a.orgUnit,
-    ouMode: "DESCENDANTS",
-    startDate: a.startDate,
-    endDate: a.endDate,
-    page: Math.max(1, Number(a.page) || 1),
-    pageSize: Math.min(Math.max(1, Number(a.pageSize) || 200), 500),
-  }),
+  program: async (h, a) => {
+    const program = await h.dhis2_get_program_structure({ program: a.program });
+    const { hidden } = visibleFields(program, hiddenIdsFromEnv());
+    // The page only needs stage names and column order; hidden fields are dropped here too.
+    return {
+      id: program.id, name: program.name, hidden,
+      programStages: (program.programStages || []).map((s) => ({
+        id: s.id, name: s.name,
+        programStageDataElements: (s.programStageDataElements || [])
+          .filter((x) => x.dataElement && !hidden.includes(x.dataElement.name))
+          .map((x) => ({ dataElement: { id: x.dataElement.id, name: x.dataElement.name } })),
+      })),
+    };
+  },
+  // Patient name and file number never leave here (dhis2Privacy.js): rows keep
+  // only the program's known, allowed data elements.
+  events: async (h, a) => {
+    const program = await h.dhis2_get_program_structure({ program: a.program });
+    const { allowed, hidden } = visibleFields(program, hiddenIdsFromEnv());
+    const res = await h.dhis2_get_events({
+      program: a.program,
+      programStage: a.programStage || undefined,
+      orgUnit: a.orgUnit,
+      ouMode: "DESCENDANTS",
+      startDate: a.startDate,
+      endDate: a.endDate,
+      page: Math.max(1, Number(a.page) || 1),
+      pageSize: Math.min(Math.max(1, Number(a.pageSize) || 200), 500),
+    });
+    return { ...res, rows: (res.rows || []).map((r) => redactRow(r, allowed)), hidden };
+  },
 };
 
 const CODES = {
@@ -50,7 +71,7 @@ exports.dhis2Live = onCall({ timeoutSeconds: 120 }, async (request) => {
   if (!run) throw new HttpsError("invalid-argument", `Unknown action "${action}".`);
   try {
     const access = await accessFor(request.auth);
-    const client = await clientFor(access, { page: true });
+    const client = await clientFor(access);
     return await run(handlersFor(client), args || {});
   } catch (e) {
     // DHIS2's own message (a 404 for a bad UID, a rejected credential) is what

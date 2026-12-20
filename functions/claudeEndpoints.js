@@ -18,9 +18,6 @@ const { uidForAccessToken } = require("./claudeOAuth");
 const {
   accessFor, catalogueFor, runQuery, runSummary, MAX_ROWS,
 } = require("./claudeAccess");
-// Read-only Sudan DHIS2 (eSurv) tools, offered only through claudeMcp and only
-// to callers allowed to use the shared DHIS2 account (see dhis2Connector.js).
-const { isDhis2Tool, dhis2ToolsFor, callDhis2Tool } = require("./dhis2Connector");
 
 // ============================================================================
 // The tools, described once
@@ -189,26 +186,10 @@ exports.claudeMcp = onRequest({ cors: false }, async (req, res) => {
 
     if (method === "notifications/initialized") { res.status(204).send(""); return; }
 
-    if (method === "tools/list") {
-      const access = await accessFor(caller);
-      res.json(rpcResult(id, { tools: [...TOOLS, ...dhis2ToolsFor(access)] }));
-      return;
-    }
+    if (method === "tools/list") { res.json(rpcResult(id, { tools: TOOLS })); return; }
 
     if (method === "tools/call") {
       const access = await accessFor(caller);
-      if (isDhis2Tool(params.name)) {
-        // A DHIS2 failure (not set up, rejected credential, a bad UID) is the
-        // tool's answer, not a protocol error, so Claude can read it and adjust.
-        try {
-          const text = await callDhis2Tool(access, params.name, params.arguments || {});
-          res.json(rpcResult(id, { content: [{ type: "text", text }] }));
-        } catch (e) {
-          if (e.code === "permission-denied") throw e;
-          res.json(rpcResult(id, { isError: true, content: [{ type: "text", text: e.message }] }));
-        }
-        return;
-      }
       const out = await runTool(access, params.name, params.arguments || {});
       res.json(rpcResult(id, {
         content: [{ type: "text", text: JSON.stringify(out, null, 2) }],

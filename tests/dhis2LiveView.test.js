@@ -41,10 +41,10 @@ describe('DHIS2 Live page helpers', () => {
 });
 
 describe('DHIS2 Live module', () => {
-    it('shows for super users only while no administrator has decided', () => {
+    it('shows for federal managers and super users only while no administrator has decided', () => {
         expect(getModule('dhis2Live').viewOnly).toBe(true);
         expect(applyModuleAccess({ canUseSuperUserAdvancedFeatures: true }).modules.dhis2Live).toBe(true);
-        expect(applyModuleAccess({ canUseFederalManagerAdvancedFeatures: true, manageScope: 'federal' }).modules.dhis2Live).toBe(false);
-        expect(applyModuleAccess({ canViewCourse: true }).modules.dhis2Live).toBe(false);
+        expect(applyModuleAccess({ canUseFederalManagerAdvancedFeatures: true, manageScope: 'federal' }).modules.dhis2Live).toBe(true);
+        expect(applyModuleAccess({ canViewCourse: true, manageScope: 'state' }).modules.dhis2Live).toBe(false);
     });
 });
