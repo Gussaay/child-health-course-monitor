@@ -73,7 +73,7 @@ export default function Dhis2ConnectionPanel({ status, onSave, open: startOpen =
                             <label className="flex items-center gap-2"><input type="radio" checked={mode === 'password'} onChange={() => setMode('password')} />{t('dhis2_live.mode_password', 'Username and password')}</label>
                         </div>
                         {mode === 'token' ? (
-                            <input type="password" autoComplete="off" spellCheck={false} placeholder="d2pat_…" value={pat} onChange={(e) => setPat(e.target.value)}
+                            <input type="password" autoComplete="off" spellCheck={false} placeholder="d2p_… / d2pat_…" value={pat} onChange={(e) => setPat(e.target.value)}
                                 className="border border-gray-300 rounded-md p-2 w-full font-mono" aria-label={t('dhis2_live.mode_token', 'Personal access token')} />
                         ) : (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

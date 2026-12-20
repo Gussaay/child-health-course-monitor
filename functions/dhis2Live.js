@@ -12,6 +12,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { accessFor } = require("./claudeAccess");
 const {
   clientFor, mayUseDhis2, maySaveCredential, clientForCredential, credentialStatus, saveAppCredential,
+  isTokenShape,
 } = require("./dhis2Connector");
 const { handlersFor } = require("./dhis2Core");
 const { visibleFields, redactRow, hiddenIdsFromEnv } = require("./dhis2Privacy");
@@ -85,8 +86,10 @@ async function saveCredential(access, args) {
   const password = String(args.password || "");
   let cred;
   if (pat) {
-    if (!/^d2pat_[A-Za-z0-9]{20,}$/.test(pat)) {
-      throw Object.assign(new Error("That does not look like a DHIS2 token. It starts with d2pat_."), { code: "invalid-argument" });
+    // Only a loose shape check: DHIS2 tokens start "d2pat_" (2.37 to 2.40) or
+    // "d2p_" (newer). The real test is the call to eSurv just below.
+    if (!isTokenShape(pat)) {
+      throw Object.assign(new Error("That does not look like a DHIS2 token. It starts with d2p_ or d2pat_."), { code: "invalid-argument" });
     }
     cred = { pat };
   } else if (username && password) {

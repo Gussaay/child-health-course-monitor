@@ -127,6 +127,13 @@ function mayUseDhis2(access) {
   return (access.roles || []).some((r) => ROLES.includes(String(r).toLowerCase()));
 }
 
+/**
+ * A DHIS2 personal access token's shape: "d2pat_" (DHIS2 2.37 to 2.40) or "d2p_"
+ * (newer), then 20+ characters with no spaces. Only a first check: the call to
+ * DHIS2 before saving is the real test.
+ */
+const isTokenShape = (s) => /^d2p(at)?_[A-Za-z0-9_-]{20,}$/.test(String(s || ""));
+
 /** Whether this caller may save or replace the DHIS2 credential: super users only. */
 function maySaveCredential(access) {
   if (!access) return false;
@@ -165,5 +172,5 @@ async function clientFor(access) {
 
 module.exports = {
   clientFor, mayUseDhis2, maySaveCredential, clientForCredential,
-  credentialStatus, saveAppCredential, forgetCredential, DHIS2_BASE_URL,
+  credentialStatus, saveAppCredential, forgetCredential, isTokenShape, DHIS2_BASE_URL,
 };
