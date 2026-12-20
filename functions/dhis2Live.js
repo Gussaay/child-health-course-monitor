@@ -65,7 +65,12 @@ const CODES = {
   "invalid-argument": "invalid-argument",
 };
 
-exports.dhis2Live = onCall({ timeoutSeconds: 120 }, async (request) => {
+// invoker "public" lets the app reach the function at all; who may read DHIS2
+// is still decided inside, by the signed-in caller's role. Set explicitly
+// because the first deploy of this function was cancelled before Firebase
+// could grant it, and a later update does not grant it by itself, so every
+// call failed with "internal".
+exports.dhis2Live = onCall({ timeoutSeconds: 120, invoker: "public" }, async (request) => {
   const { action, args } = request.data || {};
   const run = ACTIONS[action];
   if (!run) throw new HttpsError("invalid-argument", `Unknown action "${action}".`);
