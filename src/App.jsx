@@ -2829,7 +2829,7 @@ export default function App() {
         switch (viewToRender) {
             case 'landing': return <Landing navigate={navigate} permissions={permissions} user={user} roles={userRoles} userStates={userStates} userLocalities={userLocalities} stats={IS_SITE_APP ? null : homeStats} onAskData={IS_SITE_APP ? null : openDataAssistant} showSummary={!IS_SITE_APP} onScanQr={QR_SCAN_ENABLED ? openQrScanner : null} />;
             case 'admin': return <AdminDashboard appRoles={userRoles} />;
-            case 'about': return permissions.modules?.about && <AboutDeveloperPage permissions={permissions} userRoles={userRoles} />;
+            case 'about': return permissions.modules?.about && <AboutDeveloperPage permissions={permissions} />;
             case 'imciForm': 
                 return (permissions.modules?.imciForm || isGuidelineLink) ? ( <Suspense fallback={<PageSkeleton />}><ImnciProvider><ProtocolsGuidelines permissions={permissions} userRoles={userRoles} viewer={guidelineViewer} /></ImnciProvider></Suspense> ) : null;
 
@@ -2858,6 +2858,9 @@ export default function App() {
                 canAddCourse={permissions.canAddCourse}
                 canUseSuperUserAdvancedFeatures={permissions.canUseSuperUserAdvancedFeatures}
                 canUseFederalManagerAdvancedFeatures={permissions.canUseFederalManagerAdvancedFeatures} canEditDeleteActiveCourse={permissions.canManageCourse} 
+                canManageCertificates={permissions.canManageCertificates}
+                canApproveCertificates={permissions.canApproveCertificates}
+                canApproveCourses={permissions.canApproveCourses}
                 canEditDeleteInactiveCourse={permissions.canUseFederalManagerAdvancedFeatures || (permissions.canManageCourse && permissions.manageTimePeriod === 'anytime')}
                 manageLocation={permissions.manageLocation}
                 facilitatorsList={allFacilitators || []} 

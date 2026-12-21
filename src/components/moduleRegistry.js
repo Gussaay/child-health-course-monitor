@@ -31,7 +31,7 @@ const always = () => true;
 export const MODULES = [
     { view: 'dashboard', labelKey: 'landing.modules.dashboard', label: 'Dashboard', taglineKey: 'dashboard', tagline: 'Key indicators at a glance', group: 'services', defaultAccess: always, viewOnly: true },
     { view: 'mentorshipDashboard', labelKey: 'landing.modules.mentorship_dashboard', label: 'Mentorship Dashboard', taglineKey: 'mentorship_dashboard', tagline: 'Mentorship results at a glance', group: 'services', defaultAccess: always, viewOnly: true },
-    { view: 'courses', labelKey: 'landing.modules.courses', label: 'Courses', taglineKey: 'courses', tagline: 'Courses, participants and reports', group: 'training', viewKey: 'canViewCourse', editKey: 'canManageCourse', extraKeys: ['canAddCourse', 'canManageCertificates'] },
+    { view: 'courses', labelKey: 'landing.modules.courses', label: 'Courses', taglineKey: 'courses', tagline: 'Courses, participants and reports', group: 'training', viewKey: 'canViewCourse', editKey: 'canManageCourse', extraKeys: ['canAddCourse', 'canManageCertificates', 'canApproveCertificates', 'canApproveCourses'] },
     { view: 'humanResources', labelKey: 'landing.modules.human_resources', label: 'Human Resources', taglineKey: 'human_resources', tagline: 'Facilitators, teams and partners', group: 'training', viewKey: 'canViewHumanResource', editKey: 'canManageHumanResource' },
     { view: 'childHealthServices', labelKey: 'landing.modules.facilities', label: 'Child Health Services', taglineKey: 'facilities', tagline: 'Facilities and service coverage', group: 'services', viewKey: 'canViewFacilities', editKey: 'canManageFacilities' },
     { view: 'skillsMentorship', labelKey: 'landing.modules.mentorship', label: 'Skills Mentorship', taglineKey: 'mentorship', tagline: 'Mentorship visits and skills', group: 'services', viewKey: 'canViewSkillsMentorship', editKey: 'canManageSkillsMentorship', extraKeys: ['canAddMentorshipVisit'], sensitive: true },
@@ -185,7 +185,7 @@ export const mergeModuleAccess = (rolePermsList) => {
 // permissions). firestore.rules applies the same limits (trustedPermissions).
 
 // Every permission that lets someone change data or act as a manager.
-const ADVANCED_KEYS = ['canUseFederalManagerAdvancedFeatures', 'canUseSuperUserAdvancedFeatures', 'canViewAdmin', 'canApproveSubmissions'];
+const ADVANCED_KEYS = ['canUseFederalManagerAdvancedFeatures', 'canUseSuperUserAdvancedFeatures', 'canViewAdmin', 'canApproveSubmissions', 'canManageOnlineLearners'];
 
 // What the Standard User role may grant: everything above removed. Returns a NEW object.
 export const limitToRoleWideGrants = (perms) => {

@@ -37,6 +37,11 @@ import {
     DEFAULT_ROLE_PERMISSIONS,
     ROLES,
     PERMISSION_DESCRIPTIONS,
+    IMPLIED_PERMISSIONS,
+    isImpliedPermission,
+    setPermission,
+    resolveProfilePermissions,
+    SYSTEM_PERMISSION_KEYS,
     isPlainAccount
 } from './permissions';
 import { MODULES, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDefault, setModuleAccess, setModuleEdit, setModuleExtra, limitToRoleWideGrants, keepPersonalGrants } from './moduleRegistry.js';
@@ -196,8 +201,9 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
     // Each module's view, edit and other permissions are in the Modules section
     // above; what is left here applies across modules.
     const PERMISSION_CATEGORIES = useMemo(() => [
-        { title: t('admin_pages.admin_dashboard.categories.system', 'System / Advanced / Scope'), keys: ['canUseSuperUserAdvancedFeatures', 'canUseFederalManagerAdvancedFeatures', 'manageLocation', 'manageTimePeriod', 'canViewAdmin', 'canViewDashboard'] }
+        { title: t('admin_pages.admin_dashboard.categories.system', 'System / Advanced / Scope'), keys: SYSTEM_PERMISSION_KEYS }
     ], [t]);
+    const permTitle = (key) => t(`admin_pages.admin_dashboard.perm_titles.${key}`, key.replace(/([A-Z])/g, ' $1').trim());
     
     const handlePermissionChangeInternal = (key, value) => {
         onPermissionChange(role, key, value);
@@ -221,31 +227,19 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
 
                         <div className="divide-y divide-gray-100">
                             {category.keys.map(permission => {
-                                if (!currentPermissions.hasOwnProperty(permission)) return null;
-                                const value = currentPermissions[permission];
+                                const value = currentPermissions[permission] ?? allPermissions[permission];
                                 const isBoolean = typeof allPermissions[permission] === 'boolean';
                                 const formattedTitle = t(`admin_pages.admin_dashboard.perm_titles.${permission}`, permission.replace(/([A-Z])/g, ' $1').trim());
                                 const description = PERMISSION_DESCRIPTIONS[permission] ? t(`admin_pages.admin_dashboard.perm_desc.${permission}`, PERMISSION_DESCRIPTIONS[permission]) : PERMISSION_DESCRIPTIONS[permission];
                                 
-                                if (['canViewDashboard', 'canApproveSubmissions'].includes(permission)) {
-                                    return (
-                                        <div key={permission} className="px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-50/40">
-                                            <div className="flex-1 pr-4">
-                                                <div className="text-lg font-bold capitalize text-gray-700 flex items-center gap-3">
-                                                    {formattedTitle}
-                                                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600 border border-gray-300 shadow-sm">{t('admin_pages.admin_dashboard.derived', 'Derived')}</span>
-                                                </div>
-                                                <div className="text-sm mt-1 text-gray-500">{description || t('admin_pages.admin_dashboard.derived_permission', 'Derived permission.')}</div>
-                                            </div>
-                                            <div className="shrink-0">
-                                                <span className={`text-xs font-bold tracking-wide px-3 py-1.5 rounded-full border shadow-sm ${value ? 'bg-green-50 text-green-700 border-green-200': 'bg-red-50 text-red-700 border-red-200'}`}>
-                                                    {t('admin_pages.admin_dashboard.effective', 'Effective:')} {value ? t('admin_pages.admin_dashboard.yes', 'Yes') : t('admin_pages.admin_dashboard.no', 'No')}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    );
-                                }
-                                
+                                // On because another setting includes it: shown as
+                                // included, and it can be given on its own once that
+                                // setting is off.
+                                const implied = isImpliedPermission(permission, currentPermissions);
+                                const includedBy = implied
+                                    ? IMPLIED_PERMISSIONS[permission].by.filter((k) => k === 'manageScope' ? (currentPermissions.manageScope && currentPermissions.manageScope !== 'none') : !!currentPermissions[k]).map(permTitle).join(', ')
+                                    : '';
+
                                 return (
                                     <div key={permission} className="px-6 py-4 hover:bg-sky-50/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 group">
                                         <div className="flex-1 pr-4">
@@ -255,14 +249,19 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
                                             <div className="text-sm text-gray-500 mt-1">
                                                 {description}
                                             </div>
+                                            {implied && (
+                                                <div className="text-xs font-bold text-sky-700 mt-1">
+                                                    {t('admin_pages.admin_dashboard.included_with', 'Included with: {{list}}', { list: includedBy })}
+                                                </div>
+                                            )}
                                         </div>
                                         <div className="shrink-0 md:min-w-[200px]">
                                             {isBoolean ? (
                                                 <label className="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:shadow-sm border border-transparent hover:border-gray-200 transition-all">
                                                     <Checkbox 
-                                                        checked={!!value} 
+                                                        checked={!!value || implied} 
                                                         onChange={(e) => handlePermissionChangeInternal(permission, e.target.checked)} 
-                                                        disabled={disabled || isStandardUser} 
+                                                        disabled={disabled || isStandardUser || implied} 
                                                     />
                                                     <span className={`ms-3 font-bold text-sm ${value ? 'text-green-700' : 'text-gray-600'}`}>
                                                         {value ? t('admin_pages.admin_dashboard.allowed', 'Allowed') : t('admin_pages.admin_dashboard.denied', 'Denied')}
@@ -277,7 +276,7 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
                                                 >
                                                     {permission === 'manageScope' && (<><option value="none">{t('admin_pages.admin_dashboard.scope.none', 'None (Standard)')}</option><option value="federal">{t('admin_pages.admin_dashboard.scope.federal', 'Federal Level')}</option><option value="state">{t('admin_pages.admin_dashboard.scope.state', 'State Manager')}</option><option value="locality">{t('admin_pages.admin_dashboard.scope.locality', 'Locality Manager')}</option><option value="course">{t('admin_pages.admin_dashboard.scope.course', 'Course Coordinator')}</option></>)}
                                                     {permission === 'manageTimePeriod' && (<><option value="anytime">{t('admin_pages.admin_dashboard.time.anytime', 'Anytime')}</option><option value="course_period_only">{t('admin_pages.admin_dashboard.time.course_period_only', 'Course Period Only')}</option><option value="course_period_plus_3_days">{t('admin_pages.admin_dashboard.time.course_period_plus_3_days', 'Course Period + 3 Days')}</option></>)}
-                                                    {permission === 'manageLocation' && (<><option value="">{t('admin_pages.admin_dashboard.location.na', 'N/A (Federal/Course)')}</option><option value="user_state">{t('admin_pages.admin_dashboard.location.user_state', 'User\'s State')}</option><option value="user_locality">{t('admin_pages.admin_dashboard.location.user_locality', 'User\'s Locality')}</option></>)}
+                                                    {permission === 'manageLocation' && (<><option value="">{t('admin_pages.admin_dashboard.location.na', 'N/A (Federal/Course)')}</option><option value="federal_level">{t('admin_pages.admin_dashboard.location.federal_level', 'Federal Level')}</option><option value="user_state">{t('admin_pages.admin_dashboard.location.user_state', 'User\'s State')}</option><option value="user_locality">{t('admin_pages.admin_dashboard.location.user_locality', 'User\'s Locality')}</option></>)}
                                                 </Select>
                                             )}
                                         </div>
@@ -784,36 +783,10 @@ export function AdminDashboard({ appRoles = [] }) {
     };
 
     const handlePermissionChange = (role, permission, value) => {
-        setRolesAndPermissions(prev => {
-            let baseRole = { ...ALL_PERMISSIONS, ...prev[role] };
-            baseRole[permission] = value;
-            
-            baseRole.canApproveSubmissions = ALL_PERMISSIONS.canApproveSubmissions;
-            baseRole.canViewDashboard = ALL_PERMISSIONS.canViewDashboard; 
-            
-            if (permission !== 'canViewHumanResource') {
-                baseRole.canViewHumanResource = prev[role].canViewHumanResource;
-            }
-            if (permission !== 'canViewFacilities') {
-                baseRole.canViewFacilities = prev[role].canViewFacilities;
-            } 
-            if (permission !== 'canViewSkillsMentorship') {
-                baseRole.canViewSkillsMentorship = prev[role].canViewSkillsMentorship;
-            }
-            if (permission !== 'canViewCourse') {
-                 baseRole.canViewCourse = prev[role].canViewCourse;
-            }
-
-            if (baseRole.canManageFacilities) {
-                 baseRole.canViewFacilities = true;
-            }
-            if (baseRole.canAddCourse || baseRole.canManageCourse) {
-                 baseRole.canViewCourse = true;
-            }
-            
-            const updatedRole = applyDerivedPermissions(baseRole);
-            return { ...prev, [role]: updatedRole };
-        });
+        setRolesAndPermissions(prev => ({
+            ...prev,
+            [role]: setPermission({ ...ALL_PERMISSIONS, ...prev[role] }, permission, value),
+        }));
     };
 
     const handleModuleChange = (role, kind, view, allowed, key) => {
@@ -825,10 +798,7 @@ export function AdminDashboard({ appRoles = [] }) {
     };
 
     const handleIndividualPermissionChange = (userId, permission, value) => {
-        setTempUserPermissions(prev => {
-            let updated = { ...prev, [permission]: value };
-            return applyDerivedPermissions(updated);
-        });
+        setTempUserPermissions(prev => setPermission(prev, permission, value));
     };
 
     const handleSaveIndividualPermissions = async () => {
@@ -1336,7 +1306,7 @@ export function AdminDashboard({ appRoles = [] }) {
                                                     variant="secondary" 
                                                     onClick={() => { 
                                                         setEditingUserPermissions(user); 
-                                                        setTempUserPermissions(user.permissions || mergeRolePermissions(userRoles, rolesAndPermissions)); 
+                                                        setTempUserPermissions(resolveProfilePermissions(userRoles, user.permissions, rolesAndPermissions)); 
                                                     }}
                                                     className="text-xs py-1 px-3 bg-white border-gray-300 shadow-sm hover:bg-gray-50 hover:text-purple-600 w-full justify-start"
                                                 >

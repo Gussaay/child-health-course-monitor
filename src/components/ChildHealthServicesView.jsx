@@ -1099,7 +1099,8 @@ const ChildHealthServicesView = ({
     
     const [statusData, setStatusData] = useState(null);
 
-    const isSuperUserOrFed = permissions?.canUseSuperUserAdvancedFeatures || permissions?.role === 'super_user' || permissions?.manageScope === 'federal' || permissions?.isAdmin;
+    // From the person's permissions (Admin > Manage Role Permissions), not their role name.
+    const isSuperUserOrFed = !!(permissions?.canUseSuperUserAdvancedFeatures || permissions?.manageScope === 'federal');
 
     const getBaseUrl = () => publicBaseUrl();
 

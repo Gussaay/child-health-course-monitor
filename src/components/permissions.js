@@ -1,11 +1,17 @@
 // src/components/permissions.js
-import { mergeModuleAccess, limitToRoleWideGrants } from './moduleRegistry.js';
+import { MODULES, mergeModuleAccess, limitToRoleWideGrants } from './moduleRegistry.js';
 
 export const ALL_PERMISSIONS = {
     canViewCourse: false,
     canAddCourse: false, // NEW PERMISSION
     canManageCourse: false,
     canManageCertificates: false,
+    // Approve and revoke course certificates, sign as programme manager, upload
+    // the programme stamp and edit the shared certificate templates.
+    canApproveCertificates: false,
+    // Approve or reject courses submitted by others; a holder's own new
+    // courses need no approval.
+    canApproveCourses: false,
     canViewFacilities: false,
     canManageFacilities: false,
     canViewHumanResource: false,
@@ -38,6 +44,18 @@ export const ALL_PERMISSIONS = {
 
 export const ALL_PERMISSION_KEYS = Object.keys(ALL_PERMISSIONS);
 
+// Admin > Manage Role Permissions shows each module's permissions under the
+// module (moduleRegistry.js: viewKey, editKey, extraKeys) and every other
+// permission in its System / Advanced / Scope list, which is built from this.
+// Together they cover ALL_PERMISSIONS, so a permission added above can always
+// be assigned there and never exists only in code.
+const SYSTEM_PERMISSION_ORDER = ['canUseSuperUserAdvancedFeatures', 'canUseFederalManagerAdvancedFeatures', 'canApproveSubmissions', 'canManageOnlineLearners', 'manageScope', 'manageLocation', 'manageTimePeriod', 'canViewAdmin', 'canViewDashboard'];
+export const MODULE_PERMISSION_KEYS = MODULES.flatMap((m) => [m.viewKey, m.editKey, ...(m.extraKeys || [])].filter(Boolean));
+export const SYSTEM_PERMISSION_KEYS = [
+    ...SYSTEM_PERMISSION_ORDER,
+    ...ALL_PERMISSION_KEYS.filter((k) => !SYSTEM_PERMISSION_ORDER.includes(k)),
+].filter((k) => k in ALL_PERMISSIONS && !MODULE_PERMISSION_KEYS.includes(k));
+
 // Returns a NEW object. The previous version mutated its argument and returned
 // the same reference, so calling it on a shared constant — e.g.
 // applyDerivedPermissions(DEFAULT_ROLE_PERMISSIONS.user) in App.jsx — rewrote the
@@ -66,10 +84,11 @@ export const applyDerivedPermissions = (permissions) => {
     if (basePermissions.canManageOnlineCourses) {
         basePermissions.canViewOnlineCourses = true;
     }
-    // Course Manager and Protocol Manager: main site only (siteMode.js), for
-    // federal managers and super users.
-    basePermissions.canManageOnlineLearners = !!basePermissions.canUseFederalManagerAdvancedFeatures;
+    // Course Manager and Protocol Manager (main site only, siteMode.js) and
+    // approving submissions come with the federal manager features, and can
+    // also be given on their own in Admin > Manage Role Permissions.
     if (basePermissions.canUseFederalManagerAdvancedFeatures) {
+        basePermissions.canManageOnlineLearners = true;
         basePermissions.canApproveSubmissions = true;
     }
     // NEW RULE: If a user can add or manage courses, they must inherently be able to view them
@@ -77,6 +96,32 @@ export const applyDerivedPermissions = (permissions) => {
         basePermissions.canViewCourse = true;
     }
     return basePermissions;
+};
+
+// Permissions that another setting switches on with it (applyDerivedPermissions).
+// The admin page shows each one as included while its source is on, and can
+// still give it on its own. Keys are the implied permission; `by` the settings
+// that include it.
+export const IMPLIED_PERMISSIONS = {
+    canApproveSubmissions: { by: ['canUseFederalManagerAdvancedFeatures'], holds: (p) => !!p.canUseFederalManagerAdvancedFeatures },
+    canManageOnlineLearners: { by: ['canUseFederalManagerAdvancedFeatures'], holds: (p) => !!p.canUseFederalManagerAdvancedFeatures },
+    canViewDashboard: { by: ['manageScope', 'canViewCourse', 'canAddCourse', 'canManageCourse'], holds: (p) => (p.manageScope && p.manageScope !== 'none') || !!(p.canViewCourse || p.canAddCourse || p.canManageCourse) },
+};
+
+// Whether a permission is on only because another setting includes it.
+export const isImpliedPermission = (key, perms) => !!IMPLIED_PERMISSIONS[key]?.holds(perms || {});
+
+// Sets one permission as an administrator chose it. When a setting that
+// includes others is changed, the ones it included are cleared first so that
+// switching it off does not leave them behind; anything still implied is
+// switched back on by applyDerivedPermissions. Returns a NEW object.
+export const setPermission = (perms, key, value) => {
+    const out = { ...(perms || {}), [key]: value };
+    const before = perms || {};
+    for (const [implied, rule] of Object.entries(IMPLIED_PERMISSIONS)) {
+        if (rule.by.includes(key) && rule.holds(before) && !rule.holds(out)) out[implied] = false;
+    }
+    return applyDerivedPermissions(out);
 };
 
 export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
@@ -169,6 +214,8 @@ const SUPER_USER_PERMS = {
     canUseSuperUserAdvancedFeatures: true,          
     canUseFederalManagerAdvancedFeatures: true, 
     canManageCertificates: true, 
+    canApproveCertificates: true,
+    canApproveCourses: true,
     canViewLocalityPlan: true,
     canViewSupplyChain: true,
     canManageSupplyChain: true,
@@ -192,6 +239,8 @@ const FEDERAL_MANAGER_PERMS = {
     ...ADVANCED_PERMS_NONE, 
     canUseFederalManagerAdvancedFeatures: true, 
     canManageCertificates: true, 
+    canApproveCertificates: true,
+    canApproveCourses: true,
     canViewSupplyChain: true,
     canManageSupplyChain: true,
     canManagePopulation: true,
@@ -209,7 +258,8 @@ const LOCALITY_MANAGER_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...COUR
 
 // Lower-level roles do NOT get COURSE_ADD_STANDARD by default (they can only manage assigned courses)
 // UPDATED: Federal Coordinator now has COURSE_ADD_STANDARD so they can create courses.
-const FEDERAL_COORDINATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...COURSE_ADD_STANDARD, ...FACILITY_MGMT_VIEW_ONLY, ...HR_MGMT_VIEW_ONLY, ...MENTORSHIP_MGMT_VIEW_ONLY, ...ADVANCED_PERMS_NONE, manageScope: 'course', manageLocation: 'federal_level', manageTimePeriod: 'course_period_plus_3_days' };
+// Their own new courses go straight to approved (canApproveCourses), as before.
+const FEDERAL_COORDINATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...COURSE_ADD_STANDARD, ...FACILITY_MGMT_VIEW_ONLY, ...HR_MGMT_VIEW_ONLY, ...MENTORSHIP_MGMT_VIEW_ONLY, ...ADVANCED_PERMS_NONE, canApproveCourses: true, manageScope: 'course', manageLocation: 'federal_level', manageTimePeriod: 'course_period_plus_3_days' };
 
 // UPDATED: Re-declared explicitly instead of spreading FEDERAL_COORDINATOR_PERMS so facilitators don't get the add course permission.
 const FACILITATOR_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...FACILITY_MGMT_VIEW_ONLY, ...HR_MGMT_VIEW_ONLY, ...MENTORSHIP_MGMT_VIEW_ONLY, ...ADVANCED_PERMS_NONE, manageScope: 'course', manageLocation: 'federal_level', manageTimePeriod: 'course_period_plus_3_days' };
@@ -230,12 +280,17 @@ const USER_PERMS = { ...BASE_PERMS, canViewCourse: false, canViewFacilities: fal
 // viewing; see limitToRoleWideGrants in moduleRegistry.js.
 export const resolveProfilePermissions = (roles, storedPerms, blueprint) => {
     const allFalse = ALL_PERMISSION_KEYS.reduce((acc, key) => ({ ...acc, [key]: false }), {});
-    if (storedPerms && typeof storedPerms === 'object' && Object.keys(storedPerms).length > 0) {
-        return applyDerivedPermissions({ ...allFalse, ...storedPerms });
-    }
     const roleList = Array.isArray(roles) && roles.length > 0 ? roles : ['user'];
     const fromRoles = mergeRolePermissions(roleList, blueprint || {});
     const resolved = isPlainAccount(roleList) ? limitToRoleWideGrants(fromRoles) : fromRoles;
+    if (storedPerms && typeof storedPerms === 'object' && Object.keys(storedPerms).length > 0) {
+        // A permission added after this person's map was saved (it has no
+        // entry for it) follows their roles until an administrator sets it,
+        // so introducing one never silently takes a right away.
+        const missing = ALL_PERMISSION_KEYS.filter((key) => !(key in storedPerms))
+            .reduce((acc, key) => ({ ...acc, [key]: resolved[key] }), {});
+        return applyDerivedPermissions({ ...allFalse, ...missing, ...storedPerms });
+    }
     return applyDerivedPermissions({ ...allFalse, ...resolved });
 };
 
@@ -278,7 +333,9 @@ export const PERMISSION_DESCRIPTIONS = {
     canViewCourse: "Allow user to view course list, details, and reports.",
     canAddCourse: "Allow user to create and add new courses to the system.", // NEW DESC
     canManageCourse: "Allow user to edit/delete active courses, participants, and monitoring observations.",
-    canManageCertificates: "Allow generating, downloading, and sharing certificates.",
+    canManageCertificates: "Open the Certificates tabs (in a course and Certificate Approvals), customise a course's certificate, and download, email and share certificates.",
+    canApproveCertificates: "Approve and revoke certificates, sign as Programme Manager, upload the programme stamp, and edit the shared certificate templates.",
+    canApproveCourses: "See Course Approvals and approve or reject courses submitted by others. The holder's own new courses need no approval.",
     canViewFacilities: "View the Child Health Services facilities list.",
     canManageFacilities: "Add, Edit, and Delete facility records within assigned scope.",
     canViewHumanResource: "Allow viewing lists for Facilitators, Program Teams, and Partners.",
@@ -286,13 +343,12 @@ export const PERMISSION_DESCRIPTIONS = {
     canViewSkillsMentorship: "Allow user to view the Skills Mentorship module, dashboard, and history.",
     canManageSkillsMentorship: "Allow user to manage skills mentorship data.",
     canAddMentorshipVisit: "Allow user to add new skills mentorship visits.", 
-    canApproveSubmissions: "Approve/Reject submissions for Facilitators and Health Facilities.",
+    canApproveSubmissions: "Approve/Reject submissions for Facilitators, Program Teams and Health Facilities. Included with Federal Manager Advanced Features.",
     canUseSuperUserAdvancedFeatures: "ADVANCED: Allows bulk operations (import, clean, migrate, check).", 
     canUseFederalManagerAdvancedFeatures: "ADVANCED: Allows managing inactive items, Final Reports, enables all HR Management, and grants approval rights.", 
     manageScope: "Defines the scope (Federal, State, Locality, or Course level) for management actions.",
     manageLocation: "The specific location filter for management actions.",
     manageTimePeriod: "Limits course/monitoring management actions.",
-    canViewDashboard: "Derived: Allow navigating to the dashboard.",
     canViewAdmin: "Access the Admin Dashboard.",
     canViewLocalityPlan: "View the bottom-up Locality Plan.",
     canEditLocalityPlan: "Edit the bottom-up Locality Plan.",
@@ -303,5 +359,7 @@ export const PERMISSION_DESCRIPTIONS = {
     canManageSupervision: "Carry out and edit supervision assessments.",
     canManageProtocols: "Edit the IMNCI clinical protocol: classification rules, treatments and dose tables.",
     canViewOnlineCourses: "Take the self-paced online training courses.",
-    canManageOnlineCourses: "Create and edit online courses, modules and content."
+    canManageOnlineCourses: "Create and edit online courses, modules and content.",
+    canManageOnlineLearners: "Open the online Course Manager and Protocol Manager (learners' progress and guides). Included with Federal Manager Advanced Features.",
+    canViewDashboard: "Open the dashboard. Also on for anyone who can view courses or has a management scope."
 };

@@ -114,8 +114,9 @@ export default function ProtocolsGuidelines({ permissions = {}, userRoles = [], 
     // here; their tools are in Online Courses.
     const canManage = !!permissions.canManageProtocols || !!permissions.canManageOnlineCourses;
     // A guideline's settings, review links and dashboard: its editors
-    // (firestore.rules: canManageProtocols, federal managers, super users).
-    const canEditGuideline = !!permissions.canManageProtocols || (userRoles || []).some((r) => ['super_user', 'federal_manager'].includes(r));
+    // Set by an administrator (Admin > Manage Role Permissions >
+    // Protocols and Guidelines > Edit), not by role name.
+    const canEditGuideline = !!permissions.canManageProtocols;
 
     // The guideline of this division (a national guidelines book), with its saved settings.
     const book = division ? guidelineOfDivision(division.key) : null;

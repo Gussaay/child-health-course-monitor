@@ -64,9 +64,11 @@ describe('Protocols and Guidelines pages', () => {
         ['pg-share', 'pg-guideline-header', 'pg-cover', '<h2', 'pg-admin-tabs', 'pg-tab-settings'].forEach((x) => expect(user).not.toContain(x));
         const editor = renderToStaticMarkup(<ProtocolsGuidelines permissions={{ canManageProtocols: true }} />);
         ['pg-admin-tabs', 'pg-tab-guideline', 'pg-tab-settings', 'pg-tab-dashboard', 'pg-tab-manage'].forEach((x) => expect(editor).toContain(x));
+        // The role name alone opens nothing: an administrator who denies
+        // Protocols and Guidelines > Edit to federal managers is followed.
         const fedManager = renderToStaticMarkup(<ProtocolsGuidelines permissions={{}} userRoles={['federal_manager']} />);
-        expect(fedManager).toContain('pg-tab-dashboard');
-        expect(fedManager).not.toContain('pg-tab-manage');
+        expect(fedManager).not.toContain('pg-tab-dashboard');
+        expect(fedManager).not.toContain('pg-tab-settings');
     });
 
     it('keeps a draft guideline closed to users but open to its editors', () => {

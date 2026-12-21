@@ -6,6 +6,10 @@ import {
     mergeRolePermissions,
     DEFAULT_ROLE_PERMISSIONS,
     resolveProfilePermissions,
+    setPermission,
+    isImpliedPermission,
+    MODULE_PERMISSION_KEYS,
+    SYSTEM_PERMISSION_KEYS,
 } from '../src/components/permissions.js';
 
 // This module decides what every user in the system can see and do, it is pure,
@@ -152,5 +156,67 @@ describe('resolveProfilePermissions', () => {
     it('keeps a profile’s own saved permissions over the blueprint', () => {
         const perms = resolveProfilePermissions(['user'], { canViewCourse: true }, { user: { canViewCourse: false } });
         expect(perms.canViewCourse).toBe(true);
+    });
+});
+
+describe('certificate and course approval permissions', () => {
+    it('lets federal managers and super users open, customise and approve certificates by default', () => {
+        for (const role of ['federal_manager', 'super_user']) {
+            const perms = mergeRolePermissions([role], {});
+            expect(perms.canManageCertificates, role).toBe(true);
+            expect(perms.canApproveCertificates, role).toBe(true);
+            expect(perms.canApproveCourses, role).toBe(true);
+        }
+    });
+
+    it('keeps certificate approval away from other roles by default', () => {
+        for (const role of ['states_manager', 'locality_manager', 'facilitator', 'course_coordinator', 'user']) {
+            expect(mergeRolePermissions([role], {}).canApproveCertificates, role).toBe(false);
+        }
+    });
+
+    it('follows the administrator when the role blueprint turns certificates off for federal managers', () => {
+        const perms = mergeRolePermissions(['federal_manager'], { federal_manager: { canManageCertificates: false, canApproveCertificates: false } });
+        expect(perms.canManageCertificates).toBe(false);
+        expect(perms.canApproveCertificates).toBe(false);
+    });
+
+    it('gives a stored permissions map the role value for a permission it has no entry for', () => {
+        const stored = { ...DEFAULT_ROLE_PERMISSIONS.federal_manager };
+        delete stored.canApproveCertificates;
+        const perms = resolveProfilePermissions(['federal_manager'], stored, {});
+        expect(perms.canApproveCertificates).toBe(true);
+    });
+
+    it('keeps a stored choice over the role value', () => {
+        const stored = { ...DEFAULT_ROLE_PERMISSIONS.federal_manager, canApproveCertificates: false };
+        expect(resolveProfilePermissions(['federal_manager'], stored, {}).canApproveCertificates).toBe(false);
+    });
+});
+
+describe('admin page lists every permission', () => {
+    it('shows each permission either under a module or in the system list', () => {
+        const shown = new Set([...MODULE_PERMISSION_KEYS, ...SYSTEM_PERMISSION_KEYS]);
+        for (const key of ALL_PERMISSION_KEYS) expect(shown.has(key), key).toBe(true);
+    });
+
+    it('lists the scope, approval and online learner permissions', () => {
+        expect(SYSTEM_PERMISSION_KEYS).toEqual(expect.arrayContaining(['manageScope', 'canApproveSubmissions', 'canManageOnlineLearners']));
+    });
+
+    it('lets an administrator give approval rights without federal manager features', () => {
+        const perms = setPermission({ ...ALL_PERMISSIONS }, 'canApproveSubmissions', true);
+        expect(perms.canApproveSubmissions).toBe(true);
+        expect(perms.canUseFederalManagerAdvancedFeatures).toBe(false);
+        expect(setPermission({ ...ALL_PERMISSIONS }, 'canManageOnlineLearners', true).canManageOnlineLearners).toBe(true);
+    });
+
+    it('clears what federal manager features included when they are switched off', () => {
+        const on = setPermission({ ...ALL_PERMISSIONS }, 'canUseFederalManagerAdvancedFeatures', true);
+        expect(on.canApproveSubmissions).toBe(true);
+        expect(isImpliedPermission('canApproveSubmissions', on)).toBe(true);
+        const off = setPermission(on, 'canUseFederalManagerAdvancedFeatures', false);
+        expect(off.canApproveSubmissions).toBe(false);
+        expect(off.canManageOnlineLearners).toBe(false);
     });
 });

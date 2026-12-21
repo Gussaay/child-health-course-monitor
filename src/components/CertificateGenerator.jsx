@@ -5592,7 +5592,14 @@ const CertificateChangesModal = ({ course, managerName, onClose, onDone, setToas
     );
 };
 
-export const CertificateApprovalsView = ({ allCourses: everyCourse, setToast, currentUserRole, canUseFederalManagerAdvancedFeatures, singleCourseMode = false, courseType = null }) => {
+// Who may do what here comes from the person's permissions (Admin > Manage
+// Role Permissions), never from their role name:
+//   canApproveCertificates  approve and revoke, sign as programme manager,
+//                           upload the programme stamp, and edit the shared
+//                           templates (General / course type / sub-course).
+// Seeing the page and customising a course's own certificate is
+// canManageCertificates, checked by the page that opens this view.
+export const CertificateApprovalsView = ({ allCourses: everyCourse, setToast, canApproveCertificates = false, singleCourseMode = false, courseType = null }) => {
     const { t } = useTranslation();
     // Inside a course package, only that package's courses are listed.
     const allCourses = React.useMemo(
@@ -5714,7 +5721,7 @@ export const CertificateApprovalsView = ({ allCourses: everyCourse, setToast, cu
     const [filterCourseType, setFilterCourseType] = React.useState('All');
     const [filterStatus, setFilterStatus] = React.useState('All');
 
-    const isFederalProgramManager = currentUserRole === 'federal_manager' || currentUserRole === 'super_user';
+    const isFederalProgramManager = !!canApproveCertificates;
 
     const states = React.useMemo(() => ['All', ...new Set(allCourses.map(c => c.state).filter(Boolean))].sort(), [allCourses]);
     const localities = React.useMemo(() => {
@@ -5771,7 +5778,7 @@ export const CertificateApprovalsView = ({ allCourses: everyCourse, setToast, cu
     React.useEffect(() => { loadData(); }, []);
 
     const executeApprove = async () => {
-        if (!courseToApprove) return;
+        if (!courseToApprove || !isFederalProgramManager) return;
         const subsToApprove = approveAllSubs ? [ALL_SUB_COURSES] : approveSubs;
         if (!approveLangs.length || !subsToApprove.length) {
             setToast({ show: true, type: 'error', message: t('certificates.approvals.pick_scope', 'Choose at least one language and one sub-course to approve.') });
@@ -5860,6 +5867,7 @@ export const CertificateApprovalsView = ({ allCourses: everyCourse, setToast, cu
     };
 
     const handleUnapprove = async (course) => {
+        if (!isFederalProgramManager) return;
         if (await confirmDialog(
             t('certificates.approvals.confirm_revoke', "Revoke approval for {{type}}?\n\nThis also ERASES every stored signature and stamp image for this course. They will have to be uploaded again before certificates can be re-approved.", { type: course.course_type })
         )) {
@@ -6046,12 +6054,12 @@ export const CertificateApprovalsView = ({ allCourses: everyCourse, setToast, cu
                 </Button>
 
                 {!row.isFullyApproved && (
-                    <Button onClick={() => openApprove(c)} disabled={isProcessing} variant="success" className={`${btn} font-bold bg-green-600 text-white hover:bg-green-700 border-transparent`}>
+                    <Button onClick={() => openApprove(c)} disabled={!isFederalProgramManager || isProcessing} variant="success" className={`${btn} font-bold bg-green-600 text-white hover:bg-green-700 border-transparent`}>
                         {row.isApproved ? t('certificates.approvals.approve_more', 'Approve more') : t('certificates.approvals.approve', 'Approve')}
                     </Button>
                 )}
                 {row.isApproved && (
-                    <Button onClick={() => handleUnapprove(c)} disabled={!row.canModify || isProcessing} variant="danger" className={btn}>{t('certificates.approvals.revoke', 'Revoke')}</Button>
+                    <Button onClick={() => handleUnapprove(c)} disabled={!isFederalProgramManager || !row.canModify || isProcessing} variant="danger" className={btn}>{t('certificates.approvals.revoke', 'Revoke')}</Button>
                 )}
 
                 {/* Only meaningful once something has been signed. */}
@@ -6104,12 +6112,12 @@ export const CertificateApprovalsView = ({ allCourses: everyCourse, setToast, cu
                 {(!row.isCustomized || c.approvedProgramStampUrl) && (
                     <Pair>
                         {!row.isCustomized && (
-                            <Button onClick={() => triggerUpload(c, 'stamp')} disabled={!canUseFederalManagerAdvancedFeatures || isProcessing} variant={c.approvedProgramStampUrl ? "success" : "secondary"} className={`${btn} ${uploaded(c.approvedProgramStampUrl)} ${block ? 'flex-1' : ''}`}>
+                            <Button onClick={() => triggerUpload(c, 'stamp')} disabled={!isFederalProgramManager || isProcessing} variant={c.approvedProgramStampUrl ? "success" : "secondary"} className={`${btn} ${uploaded(c.approvedProgramStampUrl)} ${block ? 'flex-1' : ''}`}>
                                 {c.approvedProgramStampUrl ? <CheckCircle size={12} /> : <Stamp size={12} />} {t('certificates.approvals.stamp', 'Stamp')}
                             </Button>
                         )}
                         {c.approvedProgramStampUrl && (
-                            <button type="button" title={t('certificates.approvals.remove_stamp', 'Remove stamp image')} onClick={() => removeAsset(c, 'stamp')} disabled={!canUseFederalManagerAdvancedFeatures || isProcessing} className={kill}>&times;</button>
+                            <button type="button" title={t('certificates.approvals.remove_stamp', 'Remove stamp image')} onClick={() => removeAsset(c, 'stamp')} disabled={!isFederalProgramManager || isProcessing} className={kill}>&times;</button>
                         )}
                     </Pair>
                 )}

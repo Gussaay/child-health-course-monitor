@@ -691,8 +691,7 @@ const ActionMenu = ({ onAction, activeService, draftCount, reportCount, onBack, 
     const canViewSubmissions = 
         permissions?.canViewSkillsMentorship ||
         permissions?.canUseFederalManagerAdvancedFeatures ||
-        permissions?.canUseSuperUserAdvancedFeatures ||
-        ['super_user', 'federal_manager', 'states_manager', 'locality_manager'].includes(permissions?.role);
+        permissions?.canUseSuperUserAdvancedFeatures;
 
     const addItems = [
         { 
@@ -2094,10 +2093,10 @@ const SkillsMentorshipView = ({
         return 'service_selection';
     });
     
-    const canManageMentorship = publicSubmissionMode || permissions?.canManageSkillsMentorship || permissions?.canUseSuperUserAdvancedFeatures || permissions?.role === 'super_user' || false;
+    const canManageMentorship = publicSubmissionMode || permissions?.canManageSkillsMentorship || permissions?.canUseSuperUserAdvancedFeatures || false;
     
     // UPDATED: Strictly check canAddMentorshipVisit instead of falling back to canManageMentorship
-    const canAddMentorshipData = publicSubmissionMode || permissions?.canAddMentorshipVisit || permissions?.canUseSuperUserAdvancedFeatures || permissions?.role === 'super_user' || false;
+    const canAddMentorshipData = publicSubmissionMode || permissions?.canAddMentorshipVisit || permissions?.canUseSuperUserAdvancedFeatures || false;
 
     const [activeService, setActiveService] = useState(defaultService);
     
@@ -2465,9 +2464,7 @@ const SkillsMentorshipView = ({
         if (publicSubmissionMode || publicDashboardMode) return false;
         return permissions?.canUseFederalManagerAdvancedFeatures || 
                permissions?.canUseSuperUserAdvancedFeatures ||
-               permissions?.manageScope === 'federal' || 
-               permissions?.role === 'super_user' || 
-               permissions?.role === 'federal_manager';
+               permissions?.manageScope === 'federal';
     }, [permissions, publicSubmissionMode, publicDashboardMode]);
 
     const dashboardStateLocalities = useMemo(() => {
@@ -3010,7 +3007,6 @@ const SkillsMentorshipView = ({
     // on its visit date, from the facility's history, once and for all.
     const canAssignVisitProjects = !publicDashboardMode && !publicSubmissionMode && (
         permissions?.canUseSuperUserAdvancedFeatures || permissions?.canUseFederalManagerAdvancedFeatures
-        || ['super_user', 'federal_manager'].includes(permissions?.role)
     );
     const visitsWithoutProject = useMemo(() => {
         if (!canAssignVisitProjects) return [];
@@ -4458,7 +4454,7 @@ const SkillsMentorshipView = ({
                                             </Button>
                                         )}
 
-                                        {activeTab === 'visit_reports' && permissions?.role === 'super_user' && (
+                                        {activeTab === 'visit_reports' && permissions?.canUseSuperUserAdvancedFeatures && (
                                             <Button variant="info" onClick={handlePrepareMigration} className="bg-teal-600 hover:bg-teal-700 text-white">
                                                 {t('mentorship_page.buttons.migrate_facility_data', 'Migrate Facility Data')}
                                             </Button>

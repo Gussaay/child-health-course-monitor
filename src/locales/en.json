@@ -7061,7 +7061,8 @@
       "location": {
         "na": "N/A (Federal/Course)",
         "user_state": "User's State",
-        "user_locality": "User's Locality"
+        "user_locality": "User's Locality",
+        "federal_level": "Federal Level"
       },
       "duration": {
         "zero": "0 minutes",
@@ -7354,7 +7355,7 @@
         "canViewCourse": "Allow user to view course list, details, and reports.",
         "canAddCourse": "Allow user to create and add new courses to the system.",
         "canManageCourse": "Allow user to edit/delete active courses, participants, and monitoring observations.",
-        "canManageCertificates": "Allow generating, downloading, and sharing certificates.",
+        "canManageCertificates": "Open the Certificates tabs (in a course and Certificate Approvals), customise a course's certificate, and download, email and share certificates.",
         "canViewFacilities": "View the Child Health Services facilities list.",
         "canManageFacilities": "Add, Edit, and Delete facility records within assigned scope.",
         "canViewHumanResource": "Allow viewing lists for Facilitators, Program Teams, and Partners.",
@@ -7366,8 +7367,13 @@
         "canUseFederalManagerAdvancedFeatures": "ADVANCED: Allows managing inactive items, Final Reports, enables all HR Management, and grants approval rights.",
         "manageLocation": "The specific location filter for management actions.",
         "manageTimePeriod": "Limits course/monitoring management actions.",
-        "canViewDashboard": "Derived: Allow navigating to the dashboard.",
-        "canViewAdmin": "Access the Admin Dashboard."
+        "canViewDashboard": "Open the dashboard. Also on for anyone who can view courses or has a management scope.",
+        "canViewAdmin": "Access the Admin Dashboard.",
+        "canApproveCertificates": "Approve and revoke certificates, sign as Programme Manager, upload the programme stamp, and edit the shared certificate templates.",
+        "canApproveCourses": "See Course Approvals and approve or reject courses submitted by others. The holder's own new courses need no approval.",
+        "canApproveSubmissions": "Approve/Reject submissions for Facilitators, Program Teams and Health Facilities. Included with Federal Manager Advanced Features.",
+        "canManageOnlineLearners": "Open the online Course Manager and Protocol Manager (learners' progress and guides). Included with Federal Manager Advanced Features.",
+        "manageScope": "Defines the scope (Federal, State, Locality, or Course level) for management actions."
       },
       "perm_titles": {
         "canViewCourse": "can View Course",
@@ -7386,7 +7392,12 @@
         "manageLocation": "manage Location",
         "manageTimePeriod": "manage Time Period",
         "canViewAdmin": "can View Admin",
-        "canViewDashboard": "can View Dashboard"
+        "canViewDashboard": "can View Dashboard",
+        "canApproveCertificates": "can Approve Certificates",
+        "canApproveCourses": "can Approve Courses",
+        "canApproveSubmissions": "can Approve Submissions",
+        "canManageOnlineLearners": "can Manage Online Learners",
+        "manageScope": "manage Scope"
       },
       "modules_hint": "For each module choose who can open it (View) and who can change its data (Edit). New modules are added to this list automatically.",
       "module_default": "Default",
@@ -7394,7 +7405,8 @@
       "module_edit": "Edit",
       "module_view_only": "View only",
       "module_per_person": "Per person only",
-      "plain_role_note": "Anyone can sign up and becomes a Standard User, so this role can only open modules for viewing. Give edit rights, and access to Skills Mentorship, Supervision and Surveys, to a specific person in Users > Custom permissions."
+      "plain_role_note": "Anyone can sign up and becomes a Standard User, so this role can only open modules for viewing. Give edit rights, and access to Skills Mentorship, Supervision and Surveys, to a specific person in Users > Custom permissions.",
+      "included_with": "Included with: {{list}}"
     },
     "notification_sender": {
       "required": "Title and message are required",

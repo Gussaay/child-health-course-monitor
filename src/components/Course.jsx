@@ -1783,6 +1783,9 @@ export function CourseManagementView({
     canAddCourse, 
     canUseSuperUserAdvancedFeatures,
     canUseFederalManagerAdvancedFeatures,
+    canManageCertificates = false,
+    canApproveCertificates = false,
+    canApproveCourses = false,
     manageLocation,
     activeCourseType,
     setActiveCourseType,
@@ -2054,14 +2057,11 @@ const [emoncModule, setEmoncModule] = useState('maternal');
     const canAccessAdminTab = canUseFederalManagerAdvancedFeatures || canManageCourse;
     const canAccessRecycleBin = canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures;
 
-    // Certificate management inside a course is restricted to super users, and to
-    // federal managers only when they ALSO hold super-user rights. Note this is
-    // deliberately stricter than `canManageCertificates` elsewhere in the app,
-    // which lets any federal manager through: approving certificates and editing
-    // the printed template is a signing authority, not a reporting convenience.
-    const canManageCourseCertificates =
-        canUseSuperUserAdvancedFeatures ||
-        (canUseFederalManagerAdvancedFeatures && currentUserRole === 'super_user');
+    // The Certificates tabs (in a course, and Certificate Approvals across
+    // courses) follow the Manage Certificates permission; approving, signing
+    // and the shared templates follow Approve Certificates. Both are set in
+    // Admin > Manage Role Permissions (Courses module), not by role name.
+    const canManageCourseCertificates = !!(canManageCertificates || canApproveCertificates);
 
     // Final reports, for the course list's status labels and the Final Reports
     // dashboard. Federal managers and super users only. They come from the
@@ -2114,8 +2114,8 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                 if (currentUserRole) {
                     payload.creatorRole = currentUserRole;
                 }
-                const roleToCheck = currentUserRole || '';
-                if (['super_user', 'federal_manager', 'federal_coordinator'].includes(roleToCheck)) {
+                // People who approve courses do not need their own approved.
+                if (canApproveCourses) {
                     payload.approvalStatus = 'approved';
                 }
             }
@@ -2359,8 +2359,8 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         (isGlobalView || !IS_NATIVE) && { id: 'courses', label: isGlobalView ? t('course_page.tabs.courses', 'Courses') : t('course_page.tabs.back_to_courses', '← Back to Courses'), short: isGlobalView ? t('course_page.tabs.courses', 'Courses') : t('ui.short.back', 'Back'), go: openTab('courses') },
         isGlobalView && { id: 'dashboard', label: activeCourseType ? t('course_page.tabs.type_dashboard', '{{type}} Dashboard', { type: activeCourseType }) : t('course_page.tabs.courses_dashboard', 'Courses Dashboard'), short: t('ui.short.dashboard', 'Dashboard'), go: openTab('dashboard') },
         isGlobalView && canSeeFinalReports && { id: 'final-reports', label: t('course_page.tabs.final_reports', 'Final Reports'), short: t('ui.short.reports', 'Reports'), go: openTab('final-reports') },
-        isGlobalView && canUseFederalManagerAdvancedFeatures && { id: 'course-approvals', label: t('course_page.approvals.title', 'Course Approvals'), short: t('ui.short.approvals', 'Approvals'), count: pendingApprovalCount, go: openTab('course-approvals') },
-        isGlobalView && canUseSuperUserAdvancedFeatures && { id: 'certificate-approvals', label: t('course_page.tabs.certificate_approvals', 'Certificate Approvals'), short: t('ui.short.certificates', 'Certificates'), go: openTab('certificate-approvals') },
+        isGlobalView && canApproveCourses && { id: 'course-approvals', label: t('course_page.approvals.title', 'Course Approvals'), short: t('ui.short.approvals', 'Approvals'), count: pendingApprovalCount, go: openTab('course-approvals') },
+        isGlobalView && canManageCourseCertificates && { id: 'certificate-approvals', label: t('course_page.tabs.certificate_approvals', 'Certificate Approvals'), short: t('ui.short.certificates', 'Certificates'), go: openTab('certificate-approvals') },
         isGlobalView && canAccessRecycleBin && { id: 'deleted-courses', label: t('course_page.tabs.deleted_items', 'Deleted Items'), short: t('ui.short.deleted', 'Deleted'), count: deletedCount, go: openTab('deleted-courses') },
         !isGlobalView && selectedCourse && { id: 'participants', label: t('course_page.tabs.participants', 'Participants'), short: t('ui.short.participants', 'Participants'), go: openTab('participants') },
         ...(!isGlobalView && selectedCourse ? (selectedCourse.course_type === 'EmONC' ? [
@@ -2488,7 +2488,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                     </div>
                 )}
 
-                {activeCoursesTab === 'course-approvals' && (
+                {activeCoursesTab === 'course-approvals' && canApproveCourses && (
                     <CourseApprovalsView 
                         courses={allCourses} 
                         onApproveCourse={handleApproveCourse}
@@ -2497,13 +2497,12 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                     />
                 )}
 
-                {activeCoursesTab === 'certificate-approvals' && (
+                {activeCoursesTab === 'certificate-approvals' && canManageCourseCertificates && (
                     <CertificateApprovalsView 
                         allCourses={allCourses} 
                         courseType={activeCourseType || null}
                         setToast={setToast} 
-                        currentUserRole={currentUserRole}
-                        canUseFederalManagerAdvancedFeatures={canUseFederalManagerAdvancedFeatures}
+                        canApproveCertificates={canApproveCertificates}
                     />
                 )}
 
@@ -2523,8 +2522,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                         <CertificateApprovalsView
                             allCourses={[selectedCourse]}
                             setToast={setToast}
-                            currentUserRole={currentUserRole}
-                            canUseFederalManagerAdvancedFeatures={canUseFederalManagerAdvancedFeatures}
+                            canApproveCertificates={canApproveCertificates}
                             singleCourseMode
                         />
                     ) : (
@@ -2589,7 +2587,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         canAddMonitoring={(canManageCourse && isCourseActive) || canUseFederalManagerAdvancedFeatures || canEditDeleteInactiveCourse}
         canEditDeleteParticipantActiveCourse={canManageCourse} 
         canEditDeleteParticipantInactiveCourse={canEditDeleteInactiveCourse}
-        canManageCertificates={canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures}
+        canManageCertificates={canManageCourseCertificates}
         canUseSuperUserAdvancedFeatures={canUseSuperUserAdvancedFeatures}
         canUseFederalManagerAdvancedFeatures={canUseFederalManagerAdvancedFeatures}
     />

@@ -286,8 +286,7 @@ const LocalityBulkUpdateView = ({ stateParam, localityParam, filters, setToast }
     // federal managers and approvers: from the app's resolved profile
     // (hooks/useCurrentProfile.js).
     const profile = useCurrentProfile();
-    const canApprove = !!profile.permissions?.canApproveSubmissions
-        || (profile.roles || []).some((r) => r === 'super_user' || r === 'federal_manager');
+    const canApprove = !!profile.permissions?.canApproveSubmissions;
     const [isSaving, setIsSaving] = useState(false); 
     
     // Pagination & Display States

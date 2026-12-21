@@ -44,7 +44,7 @@ function ProfilePicture({ member, size = 'w-32 h-32', iconSize = 'w-16 h-16', bu
     );
 }
 
-export default function AboutDeveloperPage({ permissions, userRoles = [] }) {
+export default function AboutDeveloperPage({ permissions }) {
     const { t } = useTranslation();
     const { aboutTeamImages, fetchAboutTeamImages } = useDataCache();
     const [storedMembers, setStoredMembers] = useState(null); // null = not saved yet / loading
@@ -52,7 +52,8 @@ export default function AboutDeveloperPage({ permissions, userRoles = [] }) {
     const [activeTab, setActiveTab] = useState('team');
     const [toast, setToast] = useState({ show: false, message: '', type: '' });
 
-    const isSuperUser = permissions?.role === 'super_user' || (userRoles || []).includes('super_user');
+    // The usage dashboard: Super User Advanced Features (Admin > Manage Role Permissions).
+    const isSuperUser = !!permissions?.canUseSuperUserAdvancedFeatures;
 
     const loadMembers = useCallback(async () => {
         try {
