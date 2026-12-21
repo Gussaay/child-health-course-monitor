@@ -1180,7 +1180,7 @@ export function CoursesTable({
                 <table className="w-full text-start border-collapse text-sm">
                     <thead>
                         <tr className="bg-slate-100 text-xs text-slate-600 whitespace-nowrap">
-                            <th className="p-3 font-semibold border-b border-slate-300 w-1/3">{t('course_page.table.location_subcourses', 'Location & Subcourses')}</th>
+                            <th className="p-3 font-semibold border-b border-slate-300 w-1/3">{t('course_page.table.location_subcourses', 'Subcourses & Location')}</th>
                             <th className="p-3 font-semibold border-b border-slate-300 w-1/6">{t('course_page.table.status', 'Status')}</th>
                             <th className="p-3 font-semibold border-b border-slate-300 hidden lg:table-cell w-1/4">{t('course_page.table.activity', 'Activity')}</th>
                             <th className="p-3 font-semibold border-b border-slate-300 text-right">{t('course_page.table.actions', 'Actions')}</th>
@@ -1193,8 +1193,8 @@ export function CoursesTable({
                             const canEdit = active ? canEditDeleteActiveCourse : canEditDeleteInactiveCourse;
                             const canDelete = active ? canEditDeleteActiveCourse : canEditDeleteInactiveCourse;
                             
-                            const subcourses = c.facilitatorAssignments && c.facilitatorAssignments.length > 0
-                                ? [...new Set(c.facilitatorAssignments.map(a => a.imci_sub_type))].join(', ')
+                            const subcourses = c.facilitatorAssignments && c.facilitatorAssignments.some(a => a.imci_sub_type)
+                                ? [...new Set(c.facilitatorAssignments.map(a => a.imci_sub_type).filter(Boolean))].join(', ')
                                 : t('course_page.na', 'N/A');
 
                             const createdDate = c.createdAt?.toDate 
@@ -1206,13 +1206,13 @@ export function CoursesTable({
                                     <td className="p-3 align-middle border-b border-slate-200">
                                         <div className="flex flex-col gap-0.5">
                                             <div className="flex items-center gap-2">
-                                                <span className="font-bold text-gray-900 text-[13px] whitespace-nowrap">
-                                                    {courseLocationText(c) || 'N/A'}
+                                                <span className="font-bold text-gray-900 text-[13px] truncate max-w-[250px]" title={subcourses}>
+                                                    {subcourses}
                                                 </span>
                                                 {isPendingDeletion && <span className="text-xs text-red-600 font-bold whitespace-nowrap">{t('course_page.table.deleting', '(Deleting)')}</span>}
                                             </div>
-                                            <span className="text-xs font-medium text-slate-500 truncate max-w-[250px]" title={subcourses}>
-                                                {subcourses}
+                                            <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
+                                                {courseLocationText(c) || 'N/A'}
                                             </span>
                                             <div className="flex flex-wrap gap-1 mt-1">
                                                 <CertBadge c={c} />
@@ -1303,13 +1303,17 @@ export function CoursesTable({
                                 className="w-full flex items-center gap-2 p-3.5 text-start active:bg-slate-50"
                             >
                                 <div className="min-w-0 flex-1">
-                                    <div className="truncate text-base font-bold text-slate-900">
+                                    {subcourses && (
+                                        <div className="truncate text-base font-bold text-slate-900">
+                                            {subcourses}
+                                        </div>
+                                    )}
+                                    <div className={subcourses ? 'truncate text-sm font-medium text-slate-600' : 'truncate text-base font-bold text-slate-900'}>
                                         {courseLocationText(c) || 'N/A'}
                                     </div>
                                     <div className="mt-1 flex items-center gap-3 text-sm text-slate-500 whitespace-nowrap overflow-hidden">
                                         {hasDates && <span className="flex items-center gap-1 shrink-0"><CalendarDays size={14} className="text-slate-400" />{formatDateRange(startDate, endDate)}</span>}
                                         {c.participants_count > 0 && <span className="flex items-center gap-1 shrink-0"><Users size={14} className="text-slate-400" />{c.participants_count}</span>}
-                                        {subcourses && <span className="truncate">{subcourses}</span>}
                                     </div>
                                     <div className="mt-1.5 flex flex-wrap gap-1">
                                         <CertBadge c={c} />
@@ -1773,8 +1777,8 @@ export function CourseManagementView({
     onOpenTestForm,
     canEditDeleteActiveCourse, canEditDeleteInactiveCourse, userStates, userLocalities,
     activeCoursesTab, setActiveCoursesTab, selectedCourse,
-    participants,
-    participantTests,
+    participants: participantsWithPractice,
+    participantTests: participantTestsWithPractice,
     allObs: liveAllObs, allCases: liveAllCases,
     onOpenParticipantReport, onAddFinalReport, onEditFinalReport,
     selectedParticipantId, onSetSelectedParticipantId, onBatchUpdate,
@@ -1856,6 +1860,12 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         }
     }, [activeCoursesTab, showTypeReport, healthFacilities, fetchHealthFacilities]);
 
+    // Facilitators' practice entries are for trying the PUBLIC forms (test,
+    // monitoring, attendance links) only: keep them out of every screen inside
+    // the course (participant list, monitoring switcher, test results, OSCE,
+    // exercises).
+    const participants = useMemo(() => withoutPractice(participantsWithPractice || []), [participantsWithPractice]);
+    const participantTests = useMemo(() => withoutPractice(participantTestsWithPractice || []), [participantTestsWithPractice]);
     const currentParticipant = participants.find(p => p.id === selectedParticipantId);
     const [courseToEdit, setCourseToEdit] = useState(null);
 

@@ -2175,7 +2175,7 @@
       "n_participants": "{{count}} participants",
       "legacy_data": "Legacy Data",
       "location_start": "Location & Start Date",
-      "location_subcourses": "Location & Subcourses",
+      "location_subcourses": "Subcourses & Location",
       "no_courses": "No courses found matching the selected filters.",
       "started": "Started: {{date}}",
       "status": "Status",
