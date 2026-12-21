@@ -9,7 +9,7 @@ import { getStorage, ref, deleteObject } from 'firebase/storage';
 import { STATE_LOCALITIES } from './constants';
 
 // --- Icons & Data Imports ---
-import { CheckCircle, XCircle, RefreshCw, Lock, Users, Shield, Activity, Filter, Database, Edit3, Clock, Settings, Smartphone, CloudDownload, History, Bell, Trash2, Download, MessageSquareWarning, AlertTriangle, Sparkles, UserPlus, Globe } from 'lucide-react';
+import { CheckCircle, XCircle, RefreshCw, Lock, Users, Shield, Activity, Filter, Database, Edit3, Clock, Settings, Smartphone, CloudDownload, History, Bell, Trash2, Download, MessageSquareWarning, AlertTriangle, Sparkles, UserPlus, Globe, Info } from 'lucide-react';
 
 // Lazy: the reports carry screenshots, and nobody opening Manage User Roles
 // should pay to download a screen they are not looking at.
@@ -103,6 +103,31 @@ const AdminTabs = ({ activeTab, setActiveTab, currentUserRoles = [] }) => {
     );
 };
 
+// A permission's name, with its explanation behind an info button so the
+// table stays short; tapping the button shows or hides it.
+const PermissionName = ({ title, desc, className = 'text-gray-700', children }) => {
+    const { t } = useTranslation();
+    const [open, setOpen] = useState(false);
+    return (
+        <>
+            <span className={`text-[13px] font-semibold leading-snug ${className}`}>{title}</span>
+            {desc && (
+                <button
+                    type="button"
+                    onClick={() => setOpen((v) => !v)}
+                    aria-expanded={open}
+                    aria-label={t('admin_pages.admin_dashboard.perm_info', 'About this permission')}
+                    className={`ms-1 inline-flex align-middle p-0.5 rounded-full ${open ? 'text-sky-600' : 'text-gray-400 hover:text-sky-600'}`}
+                >
+                    <Info size={14} aria-hidden="true" />
+                </button>
+            )}
+            {open && desc && <span className="block text-[11px] text-gray-500 leading-snug mt-0.5">{desc}</span>}
+            {children}
+        </>
+    );
+};
+
 // One row per module in components/moduleRegistry.js, so a new module shows up
 // here without editing this page: View, Edit, and any further permissions the
 // module has (Add Course, ...). "Default" means no administrator has decided
@@ -113,20 +138,26 @@ const AdminTabs = ({ activeTab, setActiveTab, currentUserRoles = [] }) => {
 // for viewing. Edit rights and sensitive modules are given per person.
 const ModuleAccessSection = ({ currentPermissions, onModuleChange, disabled, plainRole = false }) => {
     const { t } = useTranslation();
-    const perPerson = <span className="text-sm text-gray-400">{t('admin_pages.admin_dashboard.module_per_person', 'Per person only')}</span>;
     const perms = currentPermissions || {};
-    const yesNo = (on) => (
-        <span className={`ms-2 font-bold text-sm ${on ? 'text-green-700' : 'text-gray-600'}`}>
-            {on ? t('admin_pages.admin_dashboard.allowed', 'Allowed') : t('admin_pages.admin_dashboard.denied', 'Denied')}
-        </span>
+    const perPerson = <span className="text-[11px] text-gray-400 leading-tight">{t('admin_pages.admin_dashboard.module_per_person', 'Per person only')}</span>;
+    const dash = <span className="text-gray-300" aria-hidden="true">—</span>;
+    // "Default": no administrator has decided yet; the module's built-in rule applies.
+    const defaultDot = (
+        <span className="block text-[10px] font-bold text-gray-400 leading-none mt-0.5">{t('admin_pages.admin_dashboard.module_default', 'Default')}</span>
     );
-    const defaultTag = <span className="ms-2 text-[11px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">{t('admin_pages.admin_dashboard.module_default', 'Default')}</span>;
-    const cell = 'flex items-center min-w-[9rem]';
+    const box = (checked, onChange, label) => (
+        <label className="inline-flex flex-col items-center cursor-pointer p-1">
+            <Checkbox checked={checked} onChange={onChange} disabled={disabled} aria-label={label} />
+        </label>
+    );
+    const viewLabel = t('admin_pages.admin_dashboard.module_view', 'View');
+    const editLabel = t('admin_pages.admin_dashboard.module_edit', 'Edit');
     return (
         <div>
-            <div className="px-6 py-3 bg-gray-100 border-b border-gray-200 shadow-sm rounded-t-xl">
-                <h5 className="text-gray-800 font-black text-sm">{t('admin_pages.admin_dashboard.categories.modules', 'Modules')}</h5>
-                <p className="text-xs text-gray-500 mt-1">{t('admin_pages.admin_dashboard.modules_hint', 'Choose which modules appear on the main menu. New modules are added to this list automatically.')}</p>
+            <div className="px-3 sm:px-4 py-2.5 bg-gray-100 border-b border-gray-200">
+                <h5 className="text-sm">
+                    <PermissionName title={t('admin_pages.admin_dashboard.categories.modules', 'Modules')} desc={t('admin_pages.admin_dashboard.modules_hint', 'Choose which modules appear on the main menu. New modules are added to this list automatically.')} className="text-gray-800 font-black" />
+                </h5>
                 {plainRole && (
                     <p className="text-xs text-amber-700 mt-2 font-medium flex items-start gap-1.5">
                         <AlertTriangle size={14} className="shrink-0 mt-0.5" aria-hidden="true" />
@@ -134,60 +165,60 @@ const ModuleAccessSection = ({ currentPermissions, onModuleChange, disabled, pla
                     </p>
                 )}
             </div>
-            <div className="divide-y divide-gray-100">
+            <table className="w-full text-sm border-collapse" data-testid="module-permissions-table">
+                <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_#e5e7eb]">
+                    <tr className="text-[11px] uppercase tracking-wide text-gray-500">
+                        <th className="text-start font-bold px-3 sm:px-4 py-2">{t('admin_pages.admin_dashboard.permission_col', 'Permission')}</th>
+                        <th className="w-16 sm:w-20 text-center font-bold py-2">{viewLabel}</th>
+                        <th className="w-16 sm:w-20 text-center font-bold py-2">{editLabel}</th>
+                    </tr>
+                </thead>
                 {MODULES.map((m) => {
                     const canView = moduleAllowed(m, perms);
                     const canEdit = moduleEditAllowed(m, perms);
                     const viewLocked = plainRole && m.sensitive;
+                    const name = t(m.labelKey, m.label);
+                    const extras = !plainRole ? (m.extraKeys || []) : [];
                     return (
-                        <div key={m.view} className="px-6 py-4 hover:bg-sky-50/40">
-                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                                <div className="text-lg font-bold text-gray-900 min-w-0">{t(m.labelKey, m.label)}</div>
-                                <div className="flex flex-wrap gap-x-6 gap-y-2">
-                                    <label className={cell}>
-                                        <span className="text-xs font-bold text-gray-500 me-2 w-10">{t('admin_pages.admin_dashboard.module_view', 'View')}</span>
-                                        {viewLocked ? perPerson : (
-                                            <>
-                                                <Checkbox checked={canView} onChange={(e) => onModuleChange('view', m.view, e.target.checked)} disabled={disabled} />
-                                                {yesNo(canView)}
-                                                {moduleChoice(perms, m.view) === undefined && defaultTag}
-                                            </>
-                                        )}
-                                    </label>
-                                    <label className={cell}>
-                                        <span className="text-xs font-bold text-gray-500 me-2 w-10">{t('admin_pages.admin_dashboard.module_edit', 'Edit')}</span>
-                                        {m.viewOnly ? (
-                                            <span className="text-sm text-gray-400">{t('admin_pages.admin_dashboard.module_view_only', 'View only')}</span>
-                                        ) : plainRole ? perPerson : (
-                                            <>
-                                                <Checkbox checked={canEdit} onChange={(e) => onModuleChange('edit', m.view, e.target.checked)} disabled={disabled} />
-                                                {yesNo(canEdit)}
-                                                {moduleEditIsDefault(m, perms) && defaultTag}
-                                            </>
-                                        )}
-                                    </label>
-                                </div>
-                            </div>
-                            {!plainRole && (m.extraKeys || []).length > 0 && (
-                                <div className="mt-2 ps-4 border-s-2 border-gray-100 space-y-1">
-                                    {m.extraKeys.map((key) => (
-                                        <label key={key} className="flex items-center justify-between gap-3">
-                                            <span className="min-w-0">
-                                                <span className="block text-sm font-bold text-gray-700">{t(`admin_pages.admin_dashboard.perm_titles.${key}`, PERMISSION_TITLES[key] || key.replace(/([A-Z])/g, ' $1').trim())}</span>
-                                                {PERMISSION_DESCRIPTIONS[key] && <span className="block text-xs text-gray-500">{t(`admin_pages.admin_dashboard.perm_desc.${key}`, PERMISSION_DESCRIPTIONS[key])}</span>}
-                                            </span>
-                                            <span className="flex items-center shrink-0">
-                                                <Checkbox checked={canView && !!perms[key]} onChange={(e) => onModuleChange('extra', m.view, e.target.checked, key)} disabled={disabled} />
-                                                {yesNo(canView && !!perms[key])}
-                                            </span>
-                                        </label>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                        <tbody key={m.view} className="border-t border-gray-200">
+                            <tr className="bg-sky-50/60">
+                                <th scope="row" className="text-start px-3 sm:px-4 py-2 font-bold text-gray-900">{name}</th>
+                                <td className="text-center py-1 align-middle">
+                                    {viewLocked ? perPerson : (
+                                        <>
+                                            {box(canView, (e) => onModuleChange('view', m.view, e.target.checked), `${name}: ${viewLabel}`)}
+                                            {moduleChoice(perms, m.view) === undefined && defaultDot}
+                                        </>
+                                    )}
+                                </td>
+                                <td className="text-center py-1 align-middle">
+                                    {m.viewOnly ? dash : plainRole ? perPerson : (
+                                        <>
+                                            {box(canEdit, (e) => onModuleChange('edit', m.view, e.target.checked), `${name}: ${editLabel}`)}
+                                            {moduleEditIsDefault(m, perms) && defaultDot}
+                                        </>
+                                    )}
+                                </td>
+                            </tr>
+                            {extras.map((key) => {
+                                const title = t(`admin_pages.admin_dashboard.perm_titles.${key}`, PERMISSION_TITLES[key] || key.replace(/([A-Z])/g, ' $1').trim());
+                                const desc = PERMISSION_DESCRIPTIONS[key] ? t(`admin_pages.admin_dashboard.perm_desc.${key}`, PERMISSION_DESCRIPTIONS[key]) : '';
+                                const on = canView && !!perms[key];
+                                return (
+                                    <tr key={key} className="border-t border-gray-100 hover:bg-gray-50">
+                                        <td className="ps-6 sm:ps-8 pe-2 py-1.5">
+                                            <PermissionName title={title} desc={desc} />
+                                        </td>
+                                        <td colSpan={2} className="text-center py-1 align-middle">
+                                            {box(on, (e) => onModuleChange('extra', m.view, e.target.checked, key), title)}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
                     );
                 })}
-            </div>
+            </table>
         </div>
     );
 };
@@ -215,26 +246,22 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
     const isStandardUser = role === 'user';
     
     return (
-        <div className="w-full flex flex-col bg-white rounded-xl shadow-sm border border-gray-200 relative">
-            <div className="bg-white rounded-xl">
-                {/* Module switches are open for the Standard User role too: deciding
-                    what standard users see is the administrator's call. */}
-                {onModuleChange && <ModuleAccessSection currentPermissions={currentPermissions} onModuleChange={onModuleChange} disabled={disabled} plainRole={isStandardUser} />}
-                {PERMISSION_CATEGORIES.map((category, catIndex) => (
-                    <div key={category.title} className={catIndex > 0 || onModuleChange ? 'border-t-4 border-gray-100' : ''}>
-                        <div className={`px-6 py-3 bg-gray-100 border-b border-gray-200 shadow-sm ${catIndex === 0 && !onModuleChange ? 'rounded-t-xl' : ''}`}>
-                            <h5 className="text-gray-800 font-black text-sm ">
-                                {category.title}
-                            </h5>
-                        </div>
-
-                        <div className="divide-y divide-gray-100">
+        <div className="w-full bg-white sm:rounded-xl sm:border border-y border-gray-200">
+            {/* Module switches are open for the Standard User role too: deciding
+                what standard users see is the administrator's call. */}
+            {onModuleChange && <ModuleAccessSection currentPermissions={currentPermissions} onModuleChange={onModuleChange} disabled={disabled} plainRole={isStandardUser} />}
+            {PERMISSION_CATEGORIES.map((category) => (
+                <div key={category.title} className={onModuleChange ? 'border-t-4 border-gray-100' : ''}>
+                    <div className="px-3 sm:px-4 py-2.5 bg-gray-100 border-b border-gray-200">
+                        <h5 className="text-gray-800 font-black text-sm">{category.title}</h5>
+                    </div>
+                    <table className="w-full text-sm border-collapse" data-testid="system-permissions-table">
+                        <tbody>
                             {category.keys.map(permission => {
                                 const value = currentPermissions[permission] ?? allPermissions[permission];
                                 const isBoolean = typeof allPermissions[permission] === 'boolean';
-                                const formattedTitle = t(`admin_pages.admin_dashboard.perm_titles.${permission}`, permission.replace(/([A-Z])/g, ' $1').trim());
-                                const description = PERMISSION_DESCRIPTIONS[permission] ? t(`admin_pages.admin_dashboard.perm_desc.${permission}`, PERMISSION_DESCRIPTIONS[permission]) : PERMISSION_DESCRIPTIONS[permission];
-                                
+                                const formattedTitle = t(`admin_pages.admin_dashboard.perm_titles.${permission}`, PERMISSION_TITLES[permission] || permission.replace(/([A-Z])/g, ' $1').trim());
+                                const description = PERMISSION_DESCRIPTIONS[permission] ? t(`admin_pages.admin_dashboard.perm_desc.${permission}`, PERMISSION_DESCRIPTIONS[permission]) : '';
                                 // On because another setting includes it: shown as
                                 // included, and it can be given on its own once that
                                 // setting is off.
@@ -242,54 +269,48 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
                                 const includedBy = implied
                                     ? IMPLIED_PERMISSIONS[permission].by.filter((k) => k === 'manageScope' ? (currentPermissions.manageScope && currentPermissions.manageScope !== 'none') : !!currentPermissions[k]).map(permTitle).join(', ')
                                     : '';
-
                                 return (
-                                    <div key={permission} className="px-6 py-4 hover:bg-sky-50/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 group">
-                                        <div className="flex-1 pr-4">
-                                            <div className="text-lg font-bold text-gray-900 group-hover:text-sky-800 transition-colors capitalize">
-                                                {formattedTitle}
-                                            </div>
-                                            <div className="text-sm text-gray-500 mt-1">
-                                                {description}
-                                            </div>
-                                            {implied && (
-                                                <div className="text-xs font-bold text-sky-700 mt-1">
-                                                    {t('admin_pages.admin_dashboard.included_with', 'Included with: {{list}}', { list: includedBy })}
-                                                </div>
-                                            )}
-                                        </div>
-                                        <div className="shrink-0 md:min-w-[200px]">
-                                            {isBoolean ? (
-                                                <label className="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:shadow-sm border border-transparent hover:border-gray-200 transition-all">
-                                                    <Checkbox 
-                                                        checked={!!value || implied} 
-                                                        onChange={(e) => handlePermissionChangeInternal(permission, e.target.checked)} 
-                                                        disabled={disabled || isStandardUser || implied} 
-                                                    />
-                                                    <span className={`ms-3 font-bold text-sm ${value ? 'text-green-700' : 'text-gray-600'}`}>
-                                                        {value ? t('admin_pages.admin_dashboard.allowed', 'Allowed') : t('admin_pages.admin_dashboard.denied', 'Denied')}
+                                    <tr key={permission} className="border-t border-gray-100 first:border-t-0 hover:bg-gray-50">
+                                        <td className="px-3 sm:px-4 py-1.5">
+                                            <PermissionName title={formattedTitle} desc={description} className="text-gray-800">
+                                                {implied && (
+                                                    <span className="block text-[11px] font-bold text-sky-700">
+                                                        {t('admin_pages.admin_dashboard.included_with', 'Included with: {{list}}', { list: includedBy })}
                                                     </span>
+                                                )}
+                                            </PermissionName>
+                                        </td>
+                                        <td className={`${isBoolean ? 'w-32 sm:w-40 text-center' : 'w-40 sm:w-48 pe-3'} py-1 align-middle`}>
+                                            {isBoolean ? (
+                                                <label className="inline-flex items-center cursor-pointer p-1">
+                                                    <Checkbox
+                                                        checked={!!value || implied}
+                                                        onChange={(e) => handlePermissionChangeInternal(permission, e.target.checked)}
+                                                        disabled={disabled || isStandardUser || implied}
+                                                        aria-label={formattedTitle}
+                                                    />
                                                 </label>
                                             ) : (
-                                                <Select 
-                                                    value={value || ''} 
-                                                    onChange={(e) => handlePermissionChangeInternal(permission, e.target.value)} 
-                                                    disabled={disabled || isStandardUser} 
-                                                    className="w-full text-sm font-bold bg-white border-gray-300 shadow-sm rounded-lg py-2"
+                                                <Select
+                                                    value={value || ''}
+                                                    onChange={(e) => handlePermissionChangeInternal(permission, e.target.value)}
+                                                    disabled={disabled || isStandardUser}
+                                                    aria-label={formattedTitle}
+                                                    className="w-full text-xs font-bold bg-white border-gray-300 rounded-md py-1.5"
                                                 >
                                                     {permission === 'manageScope' && (<><option value="none">{t('admin_pages.admin_dashboard.scope.none', 'None (Standard)')}</option><option value="federal">{t('admin_pages.admin_dashboard.scope.federal', 'Federal Level')}</option><option value="state">{t('admin_pages.admin_dashboard.scope.state', 'State Manager')}</option><option value="locality">{t('admin_pages.admin_dashboard.scope.locality', 'Locality Manager')}</option><option value="course">{t('admin_pages.admin_dashboard.scope.course', 'Course Coordinator')}</option></>)}
                                                     {permission === 'manageTimePeriod' && (<><option value="anytime">{t('admin_pages.admin_dashboard.time.anytime', 'Anytime')}</option><option value="course_period_only">{t('admin_pages.admin_dashboard.time.course_period_only', 'Course Period Only')}</option><option value="course_period_plus_3_days">{t('admin_pages.admin_dashboard.time.course_period_plus_3_days', 'Course Period + 3 Days')}</option></>)}
                                                     {permission === 'manageLocation' && (<><option value="">{t('admin_pages.admin_dashboard.location.na', 'N/A (Federal/Course)')}</option><option value="federal_level">{t('admin_pages.admin_dashboard.location.federal_level', 'Federal Level')}</option><option value="user_state">{t('admin_pages.admin_dashboard.location.user_state', 'User\'s State')}</option><option value="user_locality">{t('admin_pages.admin_dashboard.location.user_locality', 'User\'s Locality')}</option></>)}
                                                 </Select>
                                             )}
-                                        </div>
-                                    </div>
+                                        </td>
+                                    </tr>
                                 );
                             })}
-                        </div>
-                    </div>
-                ))}
-            </div>
+                        </tbody>
+                    </table>
+                </div>
+            ))}
         </div>
     );
 };
@@ -1674,16 +1695,16 @@ export function AdminDashboard({ appRoles = [] }) {
             </Modal>
 
             {/* CONFIGURE ROLE PERMISSIONS MODAL */}
-            <Modal isOpen={!!editingPermissionRole} onClose={discardBlueprint} title={t('admin_pages.admin_dashboard.blueprint_modal.title', 'Configure Blueprint Permissions')}>
-                <CardBody className="p-0 bg-gray-50/50">
-                    <div className="p-6 border-b border-gray-200 bg-white">
-                        <p className="text-xs text-gray-500 font-bold mb-2">{t('admin_pages.admin_dashboard.blueprint_modal.editing', 'Editing Permissions Blueprint for:')}</p>
-                        <div className="font-black text-sky-900 flex items-center text-3xl">
-                            <Shield className="w-8 h-8 me-3 text-sky-500"/> {editingPermissionRole && roleLabel(editingPermissionRole)}
+            <Modal wide isOpen={!!editingPermissionRole} onClose={discardBlueprint} title={t('admin_pages.admin_dashboard.blueprint_modal.title', 'Configure Blueprint Permissions')}>
+                <CardBody className="!p-0 bg-gray-50/50">
+                    <div className="px-3 sm:px-4 py-3 border-b border-gray-200 bg-white">
+                        <p className="text-xs text-gray-500 font-bold mb-1">{t('admin_pages.admin_dashboard.blueprint_modal.editing', 'Editing Permissions Blueprint for:')}</p>
+                        <div className="font-black text-sky-900 flex items-center text-xl">
+                            <Shield className="w-5 h-5 me-2 text-sky-500"/> {editingPermissionRole && roleLabel(editingPermissionRole)}
                         </div>
                     </div>
                     {editingPermissionRole && (
-                        <div className="p-4 md:p-6">
+                        <div className="sm:p-4">
                             <PermissionsEditor 
                                 role={editingPermissionRole} 
                                 currentPermissions={rolesAndPermissions[editingPermissionRole]} 
@@ -1706,12 +1727,12 @@ export function AdminDashboard({ appRoles = [] }) {
             </Modal>
 
             {/* CONFIGURE INDIVIDUAL USER PERMISSIONS MODAL */}
-            <Modal isOpen={!!editingUserPermissions} onClose={() => setEditingUserPermissions(null)} title={t('admin_pages.admin_dashboard.custom_modal.title', 'Configure Custom User Permissions')}>
-                <CardBody className="p-0 bg-gray-50/50">
-                    <div className="p-6 border-b border-gray-200 bg-white">
-                        <p className="text-xs text-gray-500 font-bold mb-2">{t('admin_pages.admin_dashboard.custom_modal.editing', 'Editing Custom Permissions For:')}</p>
-                        <div className="font-black text-purple-900 flex items-center text-2xl">
-                            <Shield className="w-6 h-6 me-3 text-purple-500"/> {editingUserPermissions?.displayName || editingUserPermissions?.email}
+            <Modal wide isOpen={!!editingUserPermissions} onClose={() => setEditingUserPermissions(null)} title={t('admin_pages.admin_dashboard.custom_modal.title', 'Configure Custom User Permissions')}>
+                <CardBody className="!p-0 bg-gray-50/50">
+                    <div className="px-3 sm:px-4 py-3 border-b border-gray-200 bg-white">
+                        <p className="text-xs text-gray-500 font-bold mb-1">{t('admin_pages.admin_dashboard.custom_modal.editing', 'Editing Custom Permissions For:')}</p>
+                        <div className="font-black text-purple-900 flex items-center text-lg">
+                            <Shield className="w-5 h-5 me-2 text-purple-500"/> {editingUserPermissions?.displayName || editingUserPermissions?.email}
                         </div>
                         <p className="text-xs text-amber-600 mt-2 font-medium flex items-center gap-1.5">
                             <AlertTriangle size={14} className="shrink-0" aria-hidden="true" />
@@ -1719,7 +1740,7 @@ export function AdminDashboard({ appRoles = [] }) {
                         </p>
                     </div>
                     {editingUserPermissions && (
-                        <div className="p-4 md:p-6 max-h-[60vh] overflow-y-auto">
+                        <div className="sm:p-4">
                             <PermissionsEditor 
                                 role={editingUserPermissions.id} 
                                 currentPermissions={tempUserPermissions} 
