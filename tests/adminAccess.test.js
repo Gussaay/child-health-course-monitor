@@ -3,7 +3,7 @@ import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const { scopeOf } = require('../functions/onlineProgressReport.js');
-const { needsStamp } = require('../functions/adminListStamp.js');
+const { needsStamp } = require('../functions/adminListStampCore.js');
 
 // Online learner progress follows Admin > Manage Role Permissions, not role names.
 describe('online learner progress scope', () => {

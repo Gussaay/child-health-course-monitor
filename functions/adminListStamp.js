@@ -12,22 +12,7 @@
 const { onDocumentWritten } = require("firebase-functions/v2/firestore");
 const { FieldValue } = require("firebase-admin/firestore");
 
-const millis = (v) => {
-  if (!v) return 0;
-  if (typeof v.toMillis === "function") return v.toMillis();
-  if (typeof v.seconds === "number") return v.seconds * 1000 + Math.floor((v.nanoseconds || 0) / 1e6);
-  if (typeof v._seconds === "number") return v._seconds * 1000 + Math.floor((v._nanoseconds || 0) / 1e6);
-  return 0;
-};
-
-/** Whether a write (before -> after, plain objects; null when absent) needs a stamp. */
-const needsStamp = (before, after) => {
-  if (!after) return false; // deleted
-  const stamp = millis(after.lastUpdatedAt);
-  if (!stamp) return true; // created or written without one
-  if (!before) return false; // created with one
-  return stamp === millis(before.lastUpdatedAt);
-};
+const { needsStamp } = require("./adminListStampCore");
 
 const stamper = (path) => onDocumentWritten({ document: path }, async (event) => {
   const before = event.data?.before?.exists ? event.data.before.data() : null;
