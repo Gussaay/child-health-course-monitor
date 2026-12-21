@@ -23,7 +23,7 @@ import {
 } from '../data';
 import { COURSE_TYPES_FACILITATOR, STATE_LOCALITIES, IMNCI_SUBCOURSE_TYPES } from './constants.js';
 import { auth, db } from '../firebase';
-import { collection, query, where, getDocs, updateDoc, doc } from 'firebase/firestore';
+import { collection, query, where, getDocs, updateDoc, doc, serverTimestamp } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useDataCache } from '../DataContext'; 
 import { DEFAULT_ROLE_PERMISSIONS, ALL_PERMISSIONS } from './permissions';
@@ -722,7 +722,8 @@ export function FacilitatorsView({ onAdd, onEdit, onDelete, onOpenReport, onImpo
                         if (!userData.role || userData.role === 'user') {
                             await updateDoc(doc(db, "users", userDoc.id), { 
                                 role: facilitatorRole, 
-                                permissions: { ...ALL_PERMISSIONS, ...newPermissions } 
+                                permissions: { ...ALL_PERMISSIONS, ...newPermissions },
+                                lastUpdatedAt: serverTimestamp()
                             });
                         }
                     }

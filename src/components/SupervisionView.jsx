@@ -1385,7 +1385,7 @@ function AssessmentsTable({ rows, checklist, canEdit, selectedIds, onSelectionCh
 export default function SupervisionView({ permissions = {} }) {
     const { t, i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
-    const canEdit = !!(permissions.canManageSupervision ?? permissions.canUseFederalManagerAdvancedFeatures);
+    const canEdit = !!permissions.canManageSupervision;
 
     const { supervisionAssessments, fetchSupervisionAssessments, isLoading } = useDataCache();
 
@@ -1398,7 +1398,7 @@ export default function SupervisionView({ permissions = {} }) {
     const [filters, setFilters] = useState(EMPTY_FILTERS);
     const [selectedIds, setSelectedIds] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
-    const canEmptyBin = !!permissions.canUseFederalManagerAdvancedFeatures;
+    const canEmptyBin = !!permissions.canManageSupervisionBin;
     const topRef = useRef(null);
 
     useEffect(() => {

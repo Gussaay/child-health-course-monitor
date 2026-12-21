@@ -39,7 +39,7 @@ export const setPreferredLanguage = async (lang) => {
     try {
         await setDoc(
             doc(db, 'users', uid),
-            { preferredLanguage: code, preferredLanguageUpdatedAt: serverTimestamp() },
+            { preferredLanguage: code, preferredLanguageUpdatedAt: serverTimestamp(), lastUpdatedAt: serverTimestamp() },
             { merge: true }
         );
     } catch (error) {

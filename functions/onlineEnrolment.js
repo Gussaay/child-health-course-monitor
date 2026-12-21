@@ -100,7 +100,10 @@ async function handle(db, uid, data) {
   const action = data?.action;
   const meSnap = await db.collection("users").doc(uid).get();
   const me = meSnap.exists ? meSnap.data() : {};
-  const scope = scopeOf(me);
+  // Own permissions, else the roles' saved settings (onlineProgressReport.js scopeOf).
+  const hasOwn = me.permissions && Object.keys(me.permissions).length > 0;
+  const blueprint = hasOwn ? {} : ((await db.collection("meta").doc("roles").get()).data() || {});
+  const scope = scopeOf(me, blueprint);
   const groupsCol = db.collection("onlineGroups");
   const enrolCol = db.collection("onlineEnrolments");
 

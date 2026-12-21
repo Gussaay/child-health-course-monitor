@@ -1235,8 +1235,9 @@ function CourseReportBody({
     const fetchCourses = dataCache?.fetchCourses;
     // The app's resolved profile (hooks/useCurrentProfile.js); never on a shared link.
     const profile = useCurrentProfile();
-    const isSuperUser = !!user && !isSharedView && !!profile.permissions?.canUseSuperUserAdvancedFeatures;
-    const isFederalManager = !!user && !isSharedView && !!profile.permissions?.canUseFederalManagerAdvancedFeatures;
+    // Coverage baseline and Final reports (Admin > Manage Role Permissions > Courses).
+    const isSuperUser = !!user && !isSharedView && !!profile.permissions?.canManageCoverageBaseline;
+    const isFederalManager = !!user && !isSharedView && !!profile.permissions?.canManageFinalReports;
 
 
     const [isEditCoverageModalOpen, setIsEditCoverageModalOpen] = useState(false);
@@ -1935,7 +1936,7 @@ function CourseReportBody({
                             }
                         }} 
                         initialData={activeFinalReport} 
-                        canUseFederalManagerAdvancedFeatures={isFederalManager}
+                        canEditFinalReport={isFederalManager}
                     />
                 </div>
             )}

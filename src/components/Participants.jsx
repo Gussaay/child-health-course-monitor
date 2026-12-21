@@ -1872,8 +1872,8 @@ export function ParticipantsView({
     course, participants, onOpen, onOpenReport, onBatchUpdate, onOpenTestFormForParticipant, 
     isCourseActive, canAddParticipant, canAddMonitoring,
     canEditDeleteParticipantActiveCourse, canEditDeleteParticipantInactiveCourse,
-    canImportParticipants, canCleanParticipantData, canBulkChangeParticipants, canBulkMigrateParticipants,
-    canManageCertificates, canUseSuperUserAdvancedFeatures, canUseFederalManagerAdvancedFeatures
+    canImportParticipants, canCleanParticipantData, canBulkEditParticipants, canManageCourseBin,
+    canManageCertificates
 }) {
     const { t } = useTranslation();
     const { user } = useAuth();
@@ -1882,11 +1882,14 @@ export function ParticipantsView({
     // --- PERMISSIONS ---
     // The props, or else the app's resolved profile (hooks/useCurrentProfile.js).
     const profilePerms = useCurrentProfile().permissions || {};
-    const finalAdvancedPerm = !!(canUseSuperUserAdvancedFeatures || profilePerms.canUseSuperUserAdvancedFeatures);
+    // Each advanced tool is its own permission (Admin > Manage Role Permissions > Courses).
+    const canImport = !!(canImportParticipants || profilePerms.canImportParticipants);
+    const canClean = !!(canCleanParticipantData || profilePerms.canCleanParticipantData);
+    const canBulkEdit = !!(canBulkEditParticipants || profilePerms.canBulkEditParticipants);
+    const finalAdvancedPerm = canImport || canClean || canBulkEdit;
     const finalCertPerm = !!(canManageCertificates || profilePerms.canManageCertificates);
-    // Federal managers (and super users) review deleted participants and
-    // approve re-add requests.
-    const finalFederalPerm = !!(finalAdvancedPerm || canUseFederalManagerAdvancedFeatures || profilePerms.canUseFederalManagerAdvancedFeatures);
+    // Deleted participants and re-add approvals: Deleted courses and participants.
+    const finalFederalPerm = !!(canManageCourseBin || profilePerms.canManageCourseBin);
 
     // --- ONLINE EXERCISES ---
     const [exerciseModalParticipant, setExerciseModalParticipant] = useState(null);
@@ -2597,7 +2600,7 @@ export function ParticipantsView({
         );
     }
 
-    if (activeScreen === 'migration' && finalAdvancedPerm) {
+    if (activeScreen === 'migration' && canBulkEdit) {
         return (
             <ParticipantMigrationMappingView 
                 course={course} 
@@ -2771,12 +2774,13 @@ export function ParticipantsView({
                     <p className="text-sm text-gray-600 mb-2">{t('participants_page.advanced.intro', "Select an advanced action to perform on this course's data.")}</p>
                     {finalAdvancedPerm && (
                         <>
-                            <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setImportModalOpen(true); }} disabled={isProcessing}>
+                            {canImport && <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setImportModalOpen(true); }} disabled={isProcessing}>
                                 {t('participants_page.advanced.import_excel', 'Import from Excel')}
-                            </Button>
-                            <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setIsCleanupModalOpen(true); }} disabled={isProcessing}>
+                            </Button>}
+                            {canClean && <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setIsCleanupModalOpen(true); }} disabled={isProcessing}>
                                 {t('participants_page.advanced.clean', 'Clean Data')}
-                            </Button>
+                            </Button>}
+                            {canBulkEdit && (<>
                             <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setIsBulkChangeModalOpen(true); }} disabled={isProcessing}>
                                 {t('participants_page.advanced.bulk_change', 'Bulk Change')}
                             </Button>
@@ -2790,6 +2794,7 @@ export function ParticipantsView({
                                 <RefreshCw className="w-4 h-4 me-2" /> 
                                 {t('participants_page.advanced.sync_all', 'Sync All Participants to Facilities')}
                             </Button>
+                            </>)}
                         </>
                     )}
                 </div>

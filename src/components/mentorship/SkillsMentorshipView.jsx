@@ -689,10 +689,7 @@ const ActionMenu = ({ onAction, activeService, draftCount, reportCount, onBack, 
     useInPageBack(() => (menuSection ? onSelectSection(null) : onBack()));
 
     const canViewSubmissions = 
-        permissions?.canViewSkillsMentorship ||
-        permissions?.canUseFederalManagerAdvancedFeatures ||
-        permissions?.canUseSuperUserAdvancedFeatures ||
-        ['super_user', 'federal_manager', 'states_manager', 'locality_manager'].includes(permissions?.role);
+        permissions?.canViewSkillsMentorship;
 
     const addItems = [
         { 
@@ -2094,10 +2091,10 @@ const SkillsMentorshipView = ({
         return 'service_selection';
     });
     
-    const canManageMentorship = publicSubmissionMode || permissions?.canManageSkillsMentorship || permissions?.canUseSuperUserAdvancedFeatures || permissions?.role === 'super_user' || false;
+    const canManageMentorship = publicSubmissionMode || permissions?.canManageSkillsMentorship || false;
     
     // UPDATED: Strictly check canAddMentorshipVisit instead of falling back to canManageMentorship
-    const canAddMentorshipData = publicSubmissionMode || permissions?.canAddMentorshipVisit || permissions?.canUseSuperUserAdvancedFeatures || permissions?.role === 'super_user' || false;
+    const canAddMentorshipData = publicSubmissionMode || permissions?.canAddMentorshipVisit || false;
 
     const [activeService, setActiveService] = useState(defaultService);
     
@@ -2248,8 +2245,8 @@ const SkillsMentorshipView = ({
 
     const canSeeAllMentorshipData = useMemo(() => {
         if (publicDashboardMode || publicSubmissionMode) return true;
-        if (permissions?.canUseSuperUserAdvancedFeatures || permissions?.canUseFederalManagerAdvancedFeatures) return true;
-        if (hasRole('super_user', 'federal_manager')) return true;
+        // "See all mentorship data" (Admin > Manage Role Permissions > Skills Mentorship).
+        if (permissions?.canViewAllMentorshipData) return true;
         if (assignedFederal && !(roleList.length === 1 && roleList[0] === 'facilitator')) return true;
         if (permissions?.manageLocation === 'federal_level' && !(roleList.length === 1 && roleList[0] === 'facilitator')) return true;
 
@@ -2463,11 +2460,8 @@ const SkillsMentorshipView = ({
 
     const canEditVisitNumber = useMemo(() => {
         if (publicSubmissionMode || publicDashboardMode) return false;
-        return permissions?.canUseFederalManagerAdvancedFeatures || 
-               permissions?.canUseSuperUserAdvancedFeatures ||
-               permissions?.manageScope === 'federal' || 
-               permissions?.role === 'super_user' || 
-               permissions?.role === 'federal_manager';
+        return !!permissions?.canEditVisitDetails ||
+               permissions?.manageScope === 'federal';
     }, [permissions, publicSubmissionMode, publicDashboardMode]);
 
     const dashboardStateLocalities = useMemo(() => {
@@ -3009,8 +3003,7 @@ const SkillsMentorshipView = ({
     // project. This gives each of them the project that covered the facility
     // on its visit date, from the facility's history, once and for all.
     const canAssignVisitProjects = !publicDashboardMode && !publicSubmissionMode && (
-        permissions?.canUseSuperUserAdvancedFeatures || permissions?.canUseFederalManagerAdvancedFeatures
-        || ['super_user', 'federal_manager'].includes(permissions?.role)
+        !!permissions?.canAssignVisitProjects
     );
     const visitsWithoutProject = useMemo(() => {
         if (!canAssignVisitProjects) return [];
@@ -4316,7 +4309,7 @@ const SkillsMentorshipView = ({
                                             { id: 'mothers_list', label: t('mentorship_page.tabs.mothers_surveys', 'Mothers Surveys'), short: t('ui.short.mothers', 'Mothers') },
                                             { id: 'visit_reports', label: t('mentorship_page.tabs.visit_reports', 'Visit Reports'), short: t('ui.short.visits', 'Visits') },
                                         ]),
-                                    permissions?.canUseFederalManagerAdvancedFeatures && { id: 'deleted', label: t('mentorship_page.tabs.deleted_items', 'Deleted Items'), short: t('ui.short.deleted', 'Deleted') },
+                                    permissions?.canManageMentorshipBin && { id: 'deleted', label: t('mentorship_page.tabs.deleted_items', 'Deleted Items'), short: t('ui.short.deleted', 'Deleted') },
                                 ]}
                             />
                         )}
@@ -4458,7 +4451,7 @@ const SkillsMentorshipView = ({
                                             </Button>
                                         )}
 
-                                        {activeTab === 'visit_reports' && permissions?.role === 'super_user' && (
+                                        {activeTab === 'visit_reports' && permissions?.canMigrateMentorshipData && (
                                             <Button variant="info" onClick={handlePrepareMigration} className="bg-teal-600 hover:bg-teal-700 text-white">
                                                 {t('mentorship_page.buttons.migrate_facility_data', 'Migrate Facility Data')}
                                             </Button>
@@ -4480,7 +4473,7 @@ const SkillsMentorshipView = ({
                         )}
 
                         <div>
-                            {activeTab === 'deleted' && !publicDashboardMode && permissions?.canUseFederalManagerAdvancedFeatures && (
+                            {activeTab === 'deleted' && !publicDashboardMode && permissions?.canManageMentorshipBin && (
                                 <Suspense fallback={<PageSkeleton />}>
                                     <DeletedItemsPanel types={['skillMentorship', 'imnciVisitReports', 'eencVisitReports', 'imnciPatientRecords']} />
                                 </Suspense>
@@ -4563,7 +4556,7 @@ const SkillsMentorshipView = ({
                                         STATE_LOCALITIES={dashboardStateLocalities}
                                         activeService={activeService}
                                         isLoading={!publicDashboardMode && (isDataCacheLoading.skillMentorshipSubmissions && skillMentorshipSubmissions === null)}
-                                        canEditStatus={permissions?.manageScope === 'federal' || permissions?.canUseFederalManagerAdvancedFeatures}
+                                        canEditStatus={permissions?.manageScope === 'federal' || !!permissions?.canEditVisitDetails}
                                         onUpdateStatus={handleChallengeStatusUpdate}
 
                                         activeState={activeDashboardState}
@@ -4874,7 +4867,7 @@ const SkillsMentorshipView = ({
                                     STATE_LOCALITIES={dashboardStateLocalities}
                                     activeService={activeService}
                                     isLoading={isDataCacheLoading.skillMentorshipSubmissions && skillMentorshipSubmissions === null}
-                                    canEditStatus={permissions?.manageScope === 'federal' || permissions?.canUseFederalManagerAdvancedFeatures}
+                                    canEditStatus={permissions?.manageScope === 'federal' || !!permissions?.canEditVisitDetails}
                                     onUpdateStatus={handleChallengeStatusUpdate}
 
                                     activeState={activeDashboardState}
@@ -5615,7 +5608,7 @@ const SkillsMentorshipView = ({
                                 STATE_LOCALITIES={dashboardStateLocalities}
                                 activeService={activeService}
                                 isLoading={isDataCacheLoading.skillMentorshipSubmissions && skillMentorshipSubmissions === null}
-                                canEditStatus={permissions?.manageScope === 'federal' || permissions?.canUseFederalManagerAdvancedFeatures}
+                                canEditStatus={permissions?.manageScope === 'federal' || !!permissions?.canEditVisitDetails}
                                 onUpdateStatus={handleChallengeStatusUpdate}
 
                                 activeState={activeDashboardState}

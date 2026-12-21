@@ -1,8 +1,8 @@
 // src/components/AdminDashboard.jsx
-import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useMemo, useRef, Suspense, lazy } from 'react';
 import { Card, PageHeader, Button, Table, Spinner, Select, Checkbox, Toast, Input, FormGroup, Modal, CardBody, CardFooter, PageTabs, FilterPanel } from './CommonComponents';
 import { db, auth } from '../firebase';
-import { collection, query, getDocs, doc, updateDoc, getDoc, setDoc, writeBatch, deleteDoc, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, doc, updateDoc, getDoc, setDoc, writeBatch, deleteDoc, addDoc, serverTimestamp } from 'firebase/firestore';
 import { getFunctions, httpsCallable } from 'firebase/functions'; 
 import { onAuthStateChanged, sendPasswordResetEmail } from 'firebase/auth';
 import { getStorage, ref, deleteObject } from 'firebase/storage'; 
@@ -37,13 +37,21 @@ import {
     DEFAULT_ROLE_PERMISSIONS,
     ROLES,
     PERMISSION_DESCRIPTIONS,
+    PERMISSION_TITLES,
+    seedAdvancedFeatures,
+    IMPLIED_PERMISSIONS,
+    isImpliedPermission,
+    setPermission,
+    resolveProfilePermissions,
+    SYSTEM_PERMISSION_KEYS,
     isPlainAccount
 } from './permissions';
-import { MODULES, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDefault, setModuleAccess, setModuleEdit, setModuleExtra, limitToRoleWideGrants, keepPersonalGrants } from './moduleRegistry.js';
+import { MODULES, materializeModuleChoices, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDefault, setModuleAccess, setModuleEdit, setModuleExtra, limitToRoleWideGrants, keepPersonalGrants } from './moduleRegistry.js';
 import { confirmDialog } from './dialogs';
 import { useRememberedState } from '../utils/rememberedState';
 import { useTranslation } from 'react-i18next';
 import { useCurrentProfile } from '../hooks/useCurrentProfile';
+import { useDataCache } from '../DataContext';
 
 // -----------------------------------------------------------------------------
 // LOCAL CONSTANTS
@@ -165,7 +173,7 @@ const ModuleAccessSection = ({ currentPermissions, onModuleChange, disabled, pla
                                     {m.extraKeys.map((key) => (
                                         <label key={key} className="flex items-center justify-between gap-3">
                                             <span className="min-w-0">
-                                                <span className="block text-sm font-bold text-gray-700">{t(`admin_pages.admin_dashboard.perm_titles.${key}`, key.replace(/([A-Z])/g, ' $1').trim())}</span>
+                                                <span className="block text-sm font-bold text-gray-700">{t(`admin_pages.admin_dashboard.perm_titles.${key}`, PERMISSION_TITLES[key] || key.replace(/([A-Z])/g, ' $1').trim())}</span>
                                                 {PERMISSION_DESCRIPTIONS[key] && <span className="block text-xs text-gray-500">{t(`admin_pages.admin_dashboard.perm_desc.${key}`, PERMISSION_DESCRIPTIONS[key])}</span>}
                                             </span>
                                             <span className="flex items-center shrink-0">
@@ -196,8 +204,9 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
     // Each module's view, edit and other permissions are in the Modules section
     // above; what is left here applies across modules.
     const PERMISSION_CATEGORIES = useMemo(() => [
-        { title: t('admin_pages.admin_dashboard.categories.system', 'System / Advanced / Scope'), keys: ['canUseSuperUserAdvancedFeatures', 'canUseFederalManagerAdvancedFeatures', 'manageLocation', 'manageTimePeriod', 'canViewAdmin', 'canViewDashboard'] }
+        { title: t('admin_pages.admin_dashboard.categories.system', 'System / Advanced / Scope'), keys: SYSTEM_PERMISSION_KEYS }
     ], [t]);
+    const permTitle = (key) => t(`admin_pages.admin_dashboard.perm_titles.${key}`, key.replace(/([A-Z])/g, ' $1').trim());
     
     const handlePermissionChangeInternal = (key, value) => {
         onPermissionChange(role, key, value);
@@ -221,31 +230,19 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
 
                         <div className="divide-y divide-gray-100">
                             {category.keys.map(permission => {
-                                if (!currentPermissions.hasOwnProperty(permission)) return null;
-                                const value = currentPermissions[permission];
+                                const value = currentPermissions[permission] ?? allPermissions[permission];
                                 const isBoolean = typeof allPermissions[permission] === 'boolean';
                                 const formattedTitle = t(`admin_pages.admin_dashboard.perm_titles.${permission}`, permission.replace(/([A-Z])/g, ' $1').trim());
                                 const description = PERMISSION_DESCRIPTIONS[permission] ? t(`admin_pages.admin_dashboard.perm_desc.${permission}`, PERMISSION_DESCRIPTIONS[permission]) : PERMISSION_DESCRIPTIONS[permission];
                                 
-                                if (['canViewDashboard', 'canApproveSubmissions'].includes(permission)) {
-                                    return (
-                                        <div key={permission} className="px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-50/40">
-                                            <div className="flex-1 pr-4">
-                                                <div className="text-lg font-bold capitalize text-gray-700 flex items-center gap-3">
-                                                    {formattedTitle}
-                                                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600 border border-gray-300 shadow-sm">{t('admin_pages.admin_dashboard.derived', 'Derived')}</span>
-                                                </div>
-                                                <div className="text-sm mt-1 text-gray-500">{description || t('admin_pages.admin_dashboard.derived_permission', 'Derived permission.')}</div>
-                                            </div>
-                                            <div className="shrink-0">
-                                                <span className={`text-xs font-bold tracking-wide px-3 py-1.5 rounded-full border shadow-sm ${value ? 'bg-green-50 text-green-700 border-green-200': 'bg-red-50 text-red-700 border-red-200'}`}>
-                                                    {t('admin_pages.admin_dashboard.effective', 'Effective:')} {value ? t('admin_pages.admin_dashboard.yes', 'Yes') : t('admin_pages.admin_dashboard.no', 'No')}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    );
-                                }
-                                
+                                // On because another setting includes it: shown as
+                                // included, and it can be given on its own once that
+                                // setting is off.
+                                const implied = isImpliedPermission(permission, currentPermissions);
+                                const includedBy = implied
+                                    ? IMPLIED_PERMISSIONS[permission].by.filter((k) => k === 'manageScope' ? (currentPermissions.manageScope && currentPermissions.manageScope !== 'none') : !!currentPermissions[k]).map(permTitle).join(', ')
+                                    : '';
+
                                 return (
                                     <div key={permission} className="px-6 py-4 hover:bg-sky-50/40 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4 group">
                                         <div className="flex-1 pr-4">
@@ -255,14 +252,19 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
                                             <div className="text-sm text-gray-500 mt-1">
                                                 {description}
                                             </div>
+                                            {implied && (
+                                                <div className="text-xs font-bold text-sky-700 mt-1">
+                                                    {t('admin_pages.admin_dashboard.included_with', 'Included with: {{list}}', { list: includedBy })}
+                                                </div>
+                                            )}
                                         </div>
                                         <div className="shrink-0 md:min-w-[200px]">
                                             {isBoolean ? (
                                                 <label className="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:shadow-sm border border-transparent hover:border-gray-200 transition-all">
                                                     <Checkbox 
-                                                        checked={!!value} 
+                                                        checked={!!value || implied} 
                                                         onChange={(e) => handlePermissionChangeInternal(permission, e.target.checked)} 
-                                                        disabled={disabled || isStandardUser} 
+                                                        disabled={disabled || isStandardUser || implied} 
                                                     />
                                                     <span className={`ms-3 font-bold text-sm ${value ? 'text-green-700' : 'text-gray-600'}`}>
                                                         {value ? t('admin_pages.admin_dashboard.allowed', 'Allowed') : t('admin_pages.admin_dashboard.denied', 'Denied')}
@@ -277,7 +279,7 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
                                                 >
                                                     {permission === 'manageScope' && (<><option value="none">{t('admin_pages.admin_dashboard.scope.none', 'None (Standard)')}</option><option value="federal">{t('admin_pages.admin_dashboard.scope.federal', 'Federal Level')}</option><option value="state">{t('admin_pages.admin_dashboard.scope.state', 'State Manager')}</option><option value="locality">{t('admin_pages.admin_dashboard.scope.locality', 'Locality Manager')}</option><option value="course">{t('admin_pages.admin_dashboard.scope.course', 'Course Coordinator')}</option></>)}
                                                     {permission === 'manageTimePeriod' && (<><option value="anytime">{t('admin_pages.admin_dashboard.time.anytime', 'Anytime')}</option><option value="course_period_only">{t('admin_pages.admin_dashboard.time.course_period_only', 'Course Period Only')}</option><option value="course_period_plus_3_days">{t('admin_pages.admin_dashboard.time.course_period_plus_3_days', 'Course Period + 3 Days')}</option></>)}
-                                                    {permission === 'manageLocation' && (<><option value="">{t('admin_pages.admin_dashboard.location.na', 'N/A (Federal/Course)')}</option><option value="user_state">{t('admin_pages.admin_dashboard.location.user_state', 'User\'s State')}</option><option value="user_locality">{t('admin_pages.admin_dashboard.location.user_locality', 'User\'s Locality')}</option></>)}
+                                                    {permission === 'manageLocation' && (<><option value="">{t('admin_pages.admin_dashboard.location.na', 'N/A (Federal/Course)')}</option><option value="federal_level">{t('admin_pages.admin_dashboard.location.federal_level', 'Federal Level')}</option><option value="user_state">{t('admin_pages.admin_dashboard.location.user_state', 'User\'s State')}</option><option value="user_locality">{t('admin_pages.admin_dashboard.location.user_locality', 'User\'s Locality')}</option></>)}
                                                 </Select>
                                             )}
                                         </div>
@@ -290,6 +292,23 @@ const PermissionsEditor = ({ role, currentPermissions, allPermissions, onPermiss
             </div>
         </div>
     );
+};
+
+const USER_PAGE_SIZE = 25;
+
+// Firestore Timestamp, {seconds}, ISO string, Date or millis -> millis (0 if none).
+const stampMillis = (v) => {
+    if (!v) return 0;
+    if (typeof v.toMillis === 'function') return v.toMillis();
+    if (typeof v.seconds === 'number') return v.seconds * 1000;
+    if (v instanceof Date) return v.getTime();
+    if (typeof v === 'number') return v;
+    const n = Date.parse(v);
+    return Number.isFinite(n) ? n : 0;
+};
+const formatStamp = (v) => {
+    const ms = stampMillis(v);
+    return ms ? new Date(ms).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
 };
 
 const formatDuration = (milliseconds, t) => {
@@ -311,10 +330,29 @@ const formatDuration = (milliseconds, t) => {
 export function AdminDashboard({ appRoles = [] }) {
     const { t } = useTranslation();
     const roleLabel = (r) => (ROLES[r] ? t(`admin_pages.admin_dashboard.roles.${r}`, ROLES[r]) : r);
-    const [users, setUsers] = useState([]);
+    // People, their usage and published versions come from the shared cache
+    // (DataContext): shown at once from this device, then only what changed
+    // on the server since the last sync is downloaded.
+    const {
+        adminUsers, userUsageStats, updateHistory: cachedUpdateHistory,
+        fetchAdminUsers, fetchUserUsageStats, fetchUpdateHistory,
+        mergeIntoCache, removeFromCache,
+    } = useDataCache();
+    const unknownName = t('admin_pages.admin_dashboard.unknown', 'Unknown');
+    const users = useMemo(() => (adminUsers || []).map(data => ({
+        ...data,
+        displayName: data.displayName || data.name || (data.email ? data.email.split('@')[0] : unknownName),
+        assignedLocality: data.assignedLocality || '',
+    })), [adminUsers, unknownName]);
+    const usageStats = useMemo(() => userUsageStats || [], [userUsageStats]);
+    const updateHistory = useMemo(
+        () => [...(cachedUpdateHistory || [])].sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0)),
+        [cachedUpdateHistory]
+    );
+    // A change made here goes into the cache at once; the next delta brings
+    // the server's copy (with its lastUpdatedAt) and overwrites it.
+    const patchUser = (id, patch) => mergeIntoCache('adminUsers', [{ id, ...patch }]);
     const [rolesAndPermissions, setRolesAndPermissions] = useState({});
-    const [usageStats, setUsageStats] = useState([]);
-    const [updateHistory, setUpdateHistory] = useState([]);
     const [loading, setLoading] = useState(true);
     const [currentUser, setCurrentUser] = useState(null);
     const [toast, setToast] = useState({ show: false, message: '', type: '' });
@@ -390,53 +428,42 @@ export function AdminDashboard({ appRoles = [] }) {
 
     useEffect(() => {
         if (currentUser) return;
-        setUsers([]);
         setRolesAndPermissions({});
-        setUsageStats([]);
-        setUpdateHistory([]);
         setLoading(false);
     }, [currentUser]);
 
-    const loadData = async (role) => {
-        try {
-            const usersQuery = query(collection(db, "users"));
-            const usersSnapshot = await getDocs(usersQuery);
-            const userList = usersSnapshot.docs.map(doc => {
-                const data = doc.data();
-                return {
-                    id: doc.id,
-                    ...data,
-                    displayName: data.displayName || data.name || (data.email ? data.email.split('@')[0] : t('admin_pages.admin_dashboard.unknown', 'Unknown')), 
-                    assignedLocality: data.assignedLocality || '',
-                };
-            });
+    // Once a week the lists are downloaded whole, which also drops people
+    // deleted on another device (a delta cannot see a deletion). In between,
+    // only changed records come down. Refresh asks the server now, for changes only.
+    const FULL_RELOAD_EVERY_MS = 7 * 24 * 60 * 60 * 1000;
+    const loadAdminLists = async (role, mode) => {
+        const fullKey = 'adminLists_lastFull';
+        const lastFull = parseInt(localStorage.getItem(fullKey) || '0', 10);
+        const full = mode === 'full' || Date.now() - lastFull > FULL_RELOAD_EVERY_MS;
+        const how = full ? 'full' : mode;
+        const jobs = [fetchAdminUsers(how), fetchUserUsageStats(how).catch(e => console.warn('Could not load usage stats:', e))];
+        if (role === 'super_user') jobs.push(fetchUpdateHistory(how).catch(e => console.warn('Could not load update history:', e)));
+        await Promise.all(jobs);
+        if (full) { try { localStorage.setItem(fullKey, String(Date.now())); } catch { /* storage blocked */ } }
+    };
 
+    const loadData = async (role) => {
+        // The lists come from the device copy at once; they do not hold up the
+        // rest of the page while the server is asked for changes.
+        const listsDone = loadAdminLists(role).catch((e) => console.warn('Could not load the admin lists:', e));
+        try {
             const rolesDocRef = doc(db, "meta", "roles");
             const rolesDocSnap = await getDoc(rolesDocRef);
             const permissionsData = rolesDocSnap.exists() ? rolesDocSnap.data() : {};
             const updatedPermissions = Object.keys(ROLES).reduce((acc, r) => {
                 const defaultPerms = DEFAULT_ROLE_PERMISSIONS[r] || DEFAULT_ROLE_PERMISSIONS['user'];
                 const savedPerms = permissionsData[r]; 
-                let mergedPerms = { ...ALL_PERMISSIONS, ...defaultPerms, ...(savedPerms || {}) };
+                let mergedPerms = { ...ALL_PERMISSIONS, ...defaultPerms, ...(savedPerms ? seedAdvancedFeatures(savedPerms) : {}) };
                 acc[r] = applyDerivedPermissions(mergedPerms);
                 return acc;
             }, {});
 
-            setUsers(userList);
             setRolesAndPermissions(updatedPermissions);
-
-            try {
-                const usageQuery = query(collection(db, "userUsageStats"));
-                const usageSnapshot = await getDocs(usageQuery);
-                const usageList = usageSnapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }));
-                setUsageStats(usageList);
-            } catch (e) {
-                console.warn("Could not load usage stats:", e);
-                setUsageStats([]);
-            }
 
             if (role === 'super_user') {
                 const updateRef = doc(db, "meta", "update_config");
@@ -445,16 +472,6 @@ export function AdminDashboard({ appRoles = [] }) {
                     const data = updateSnap.data();
                     setUpdateConfig(data);
                     if (data.latestNativeBuild > 1) setIsUpdateActive(true);
-                }
-
-                try {
-                    const historyQuery = query(collection(db, "update_history"));
-                    const historySnap = await getDocs(historyQuery);
-                    const historyList = historySnap.docs.map(d => ({id: d.id, ...d.data()}))
-                        .sort((a,b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
-                    setUpdateHistory(historyList);
-                } catch(e) {
-                    console.warn("Could not load update history:", e);
                 }
 
                 try {
@@ -482,7 +499,14 @@ export function AdminDashboard({ appRoles = [] }) {
         } catch (error) {
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.load_error', 'Error loading data. Please try again.'), type: "error" });
         }
+        await listsDone;
         setLoading(false);
+    };
+
+    const [refreshingLists, setRefreshingLists] = useState(false);
+    const refreshLists = async (mode = 'sync') => {
+        setRefreshingLists(true);
+        try { await loadAdminLists(loadRole, mode); } finally { setRefreshingLists(false); }
     };
 
     // =========================================================================
@@ -496,7 +520,8 @@ export function AdminDashboard({ appRoles = [] }) {
         try {
             const userRef = doc(db, 'users', userId);
             await updateDoc(userRef, {
-                forceCacheReset: serverTimestamp() 
+                forceCacheReset: serverTimestamp(),
+                lastUpdatedAt: serverTimestamp()
             });
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.cache_reset_sent', 'Cache reset command sent to {{email}}.', { email: userEmail }), type: 'success' });
         } catch (error) {
@@ -509,10 +534,11 @@ export function AdminDashboard({ appRoles = [] }) {
         if (!await confirmDialog(t('admin_pages.admin_dashboard.confirm.wipe_all', 'WARNING: Are you sure you want to wipe the local storage for ALL users?'))) return;
         
         try {
-            const usersSnap = await getDocs(collection(db, 'users'));
+            // Everyone the cache knows, after asking the server for anyone new.
+            const everyone = (await fetchAdminUsers('sync')) || adminUsers || [];
             const batch = writeBatch(db);
-            usersSnap.forEach((userDoc) => {
-                batch.update(userDoc.ref, { forceCacheReset: serverTimestamp() });
+            everyone.forEach((u) => {
+                batch.update(doc(db, 'users', u.id), { forceCacheReset: serverTimestamp(), lastUpdatedAt: serverTimestamp() });
             });
             await batch.commit();
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.cache_reset_all', 'Cache reset command sent to all users.'), type: 'success' });
@@ -681,14 +707,14 @@ export function AdminDashboard({ appRoles = [] }) {
     
             await deleteDoc(doc(db, "update_history", stat.id));
     
-            setUpdateHistory(updateHistory.filter(item => item.id !== stat.id));
+            removeFromCache('updateHistory', [stat.id]);
             setToast({show: true, message: t('admin_pages.admin_dashboard.toast.file_deleted', 'File and history record permanently deleted.'), type: 'success'});
             
         } catch (e) {
             console.error("Failed to delete file/history:", e);
             if (e.code === 'storage/object-not-found') {
                  await deleteDoc(doc(db, "update_history", stat.id));
-                 setUpdateHistory(updateHistory.filter(item => item.id !== stat.id));
+                 removeFromCache('updateHistory', [stat.id]);
                  setToast({show: true, message: t('admin_pages.admin_dashboard.toast.storage_missing', 'Storage file was missing, but history record removed.'), type: 'success'});
             } else {
                  setToast({show: true, message: t('admin_pages.admin_dashboard.toast.delete_file_failed', 'Failed to delete file. Check console for details.'), type: 'error'});
@@ -737,8 +763,8 @@ export function AdminDashboard({ appRoles = [] }) {
 
         try {
             const userRef = doc(db, "users", userId);
-            await updateDoc(userRef, updatePayload);
-            setUsers(users.map(user => user.id === userId ? { ...user, ...updatePayload } : user));
+            await updateDoc(userRef, { ...updatePayload, lastUpdatedAt: serverTimestamp() });
+            patchUser(userId, updatePayload);
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.roles_updated', 'Successfully updated user roles and boundaries.'), type: "success" });
         } catch (error) {
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.roles_failed', 'Failed to update user roles.'), type: "error" });
@@ -754,8 +780,8 @@ export function AdminDashboard({ appRoles = [] }) {
         }
         const userRef = doc(db, "users", userId);
         try {
-            await updateDoc(userRef, { assignedState: newState, assignedLocality: '' }); 
-            setUsers(users.map(user => user.id === userId ? { ...user, assignedState: newState, assignedLocality: '' } : user));
+            await updateDoc(userRef, { assignedState: newState, assignedLocality: '', lastUpdatedAt: serverTimestamp() }); 
+            patchUser(userId, { assignedState: newState, assignedLocality: '' });
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.state_updated', 'User\'s state updated successfully.'), type: "success" });
         } catch (error) {
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.state_failed', 'Failed to update user state. Please try again.'), type: "error" });
@@ -775,8 +801,8 @@ export function AdminDashboard({ appRoles = [] }) {
         }
         const userRef = doc(db, "users", userId);
         try {
-            await updateDoc(userRef, { assignedState: newState, assignedLocality: newLocality });
-            setUsers(users.map(user => user.id === userId ? { ...user, assignedState: newState, assignedLocality: newLocality } : user));
+            await updateDoc(userRef, { assignedState: newState, assignedLocality: newLocality, lastUpdatedAt: serverTimestamp() });
+            patchUser(userId, { assignedState: newState, assignedLocality: newLocality });
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.locality_updated', 'User\'s locality updated successfully.'), type: "success" });
         } catch (error) {
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.locality_failed', 'Failed to update user locality. Please try again.'), type: "error" });
@@ -784,36 +810,10 @@ export function AdminDashboard({ appRoles = [] }) {
     };
 
     const handlePermissionChange = (role, permission, value) => {
-        setRolesAndPermissions(prev => {
-            let baseRole = { ...ALL_PERMISSIONS, ...prev[role] };
-            baseRole[permission] = value;
-            
-            baseRole.canApproveSubmissions = ALL_PERMISSIONS.canApproveSubmissions;
-            baseRole.canViewDashboard = ALL_PERMISSIONS.canViewDashboard; 
-            
-            if (permission !== 'canViewHumanResource') {
-                baseRole.canViewHumanResource = prev[role].canViewHumanResource;
-            }
-            if (permission !== 'canViewFacilities') {
-                baseRole.canViewFacilities = prev[role].canViewFacilities;
-            } 
-            if (permission !== 'canViewSkillsMentorship') {
-                baseRole.canViewSkillsMentorship = prev[role].canViewSkillsMentorship;
-            }
-            if (permission !== 'canViewCourse') {
-                 baseRole.canViewCourse = prev[role].canViewCourse;
-            }
-
-            if (baseRole.canManageFacilities) {
-                 baseRole.canViewFacilities = true;
-            }
-            if (baseRole.canAddCourse || baseRole.canManageCourse) {
-                 baseRole.canViewCourse = true;
-            }
-            
-            const updatedRole = applyDerivedPermissions(baseRole);
-            return { ...prev, [role]: updatedRole };
-        });
+        setRolesAndPermissions(prev => ({
+            ...prev,
+            [role]: setPermission({ ...ALL_PERMISSIONS, ...prev[role] }, permission, value),
+        }));
     };
 
     const handleModuleChange = (role, kind, view, allowed, key) => {
@@ -825,10 +825,7 @@ export function AdminDashboard({ appRoles = [] }) {
     };
 
     const handleIndividualPermissionChange = (userId, permission, value) => {
-        setTempUserPermissions(prev => {
-            let updated = { ...prev, [permission]: value };
-            return applyDerivedPermissions(updated);
-        });
+        setTempUserPermissions(prev => setPermission(prev, permission, value));
     };
 
     const handleSaveIndividualPermissions = async () => {
@@ -836,10 +833,9 @@ export function AdminDashboard({ appRoles = [] }) {
         setLoading(true);
         try {
             const userRef = doc(db, "users", editingUserPermissions.id);
-            await updateDoc(userRef, { permissions: tempUserPermissions });
-            setUsers(users.map(u => 
-                u.id === editingUserPermissions.id ? { ...u, permissions: tempUserPermissions } : u
-            ));
+            const toSave = materializeModuleChoices(tempUserPermissions);
+            await updateDoc(userRef, { permissions: toSave, lastUpdatedAt: serverTimestamp() });
+            patchUser(editingUserPermissions.id, { permissions: toSave });
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.custom_updated', 'Custom permissions updated for {{name}}.', { name: editingUserPermissions.displayName }), type: "success" });
             setEditingUserPermissions(null);
         } catch (error) {
@@ -850,6 +846,20 @@ export function AdminDashboard({ appRoles = [] }) {
         }
     };
 
+    // The role as it was when its pop-up opened, so closing with X or Cancel
+    // throws away what was changed instead of leaving it half-applied.
+    const blueprintSnapshotRef = useRef(null);
+    const openBlueprint = (role) => {
+        blueprintSnapshotRef.current = { role, perms: rolesAndPermissions[role] };
+        setEditingPermissionRole(role);
+    };
+    const discardBlueprint = () => {
+        const snap = blueprintSnapshotRef.current;
+        if (snap) setRolesAndPermissions(prev => ({ ...prev, [snap.role]: snap.perms }));
+        blueprintSnapshotRef.current = null;
+        setEditingPermissionRole(null);
+    };
+
     const handleCloseAndSyncBlueprint = async () => {
         if (!editingPermissionRole) return;
         const roleToSync = editingPermissionRole;
@@ -857,7 +867,7 @@ export function AdminDashboard({ appRoles = [] }) {
         setLoading(true);
         try {
             const rolesAndPermissionsWithDerived = Object.keys(rolesAndPermissions).reduce((acc, role) => {
-                const currentRolePerms = { ...ALL_PERMISSIONS, ...(rolesAndPermissions[role] || {}) };
+                const currentRolePerms = materializeModuleChoices({ ...ALL_PERMISSIONS, ...(rolesAndPermissions[role] || {}) });
                 // Standard User: only what may safely reach everyone who signs up.
                 acc[role] = applyDerivedPermissions(role === 'user' ? limitToRoleWideGrants(currentRolePerms) : currentRolePerms);
                 return acc;
@@ -869,7 +879,8 @@ export function AdminDashboard({ appRoles = [] }) {
             const batch = writeBatch(db);
             let updateCount = 0;
 
-            const updatedUsers = users.map(user => {
+            const changedUsers = [];
+            users.forEach(user => {
                 const userRoles = user.roles || [user.role || 'user'];
                 
                 if (userRoles.includes(roleToSync)) {
@@ -880,12 +891,10 @@ export function AdminDashboard({ appRoles = [] }) {
                         ? keepPersonalGrants(limitToRoleWideGrants(fromRoles), user.permissions)
                         : fromRoles;
                     const userRef = doc(db, "users", user.id);
-                    batch.update(userRef, { permissions: { ...ALL_PERMISSIONS, ...mergedPermissions } });
+                    batch.update(userRef, { permissions: { ...ALL_PERMISSIONS, ...mergedPermissions }, lastUpdatedAt: serverTimestamp() });
                     updateCount++;
-                    
-                    return { ...user, permissions: { ...ALL_PERMISSIONS, ...mergedPermissions } };
+                    changedUsers.push({ id: user.id, permissions: { ...ALL_PERMISSIONS, ...mergedPermissions } });
                 }
-                return user;
             });
             
             if (updateCount > 0) {
@@ -893,7 +902,7 @@ export function AdminDashboard({ appRoles = [] }) {
             }
             
             setRolesAndPermissions(rolesAndPermissionsWithDerived);
-            setUsers(updatedUsers); 
+            if (changedUsers.length) mergeIntoCache('adminUsers', changedUsers);
             
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.synced', 'Permissions saved and incrementally synced to {{count}} users!', { count: updateCount }), type: "success" });
         } catch (error) {
@@ -927,7 +936,7 @@ export function AdminDashboard({ appRoles = [] }) {
             setLoading(true);
             try {
                 await deleteDoc(doc(db, "users", userId));
-                setUsers(users.filter(u => u.id !== userId));
+                removeFromCache('adminUsers', [userId]);
                 setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.profile_deleted', 'User profile for {{email}} deleted successfully.', { email: userEmail }), type: 'success' });
                 if (viewingUser && viewingUser.id === userId) {
                     setViewingUser(null);
@@ -959,6 +968,30 @@ export function AdminDashboard({ appRoles = [] }) {
         });
         return filtered;
     }, [users, filterRole, filterState, filterLocality, searchQuery]);
+
+    // The person whose pop-up is open, as the list holds them now, so a change
+    // made from the pop-up (state, roles) shows in it straight away.
+    const viewedUser = viewingUser ? (users.find(u => u.id === viewingUser.id) || viewingUser) : null;
+
+    // The directory shows a page of people at a time.
+    const [userListLimit, setUserListLimit] = useState(USER_PAGE_SIZE);
+    useEffect(() => { setUserListLimit(USER_PAGE_SIZE); }, [filterRole, filterState, filterLocality, searchQuery]);
+    const usageById = useMemo(() => new Map(usageStats.map(s => [s.id, s])), [usageStats]);
+    const userRolesOf = (user) => user.roles || [user.role || 'user'];
+    const appStatusOf = (user) => {
+        const stats = usageById.get(user.id) || {};
+        return {
+            appVersion: user.appVersion || stats.appVersion,
+            lastAppAccess: user.lastAppAccess || stats.lastAppAccess,
+            webVersion: user.webVersion || stats.webVersion,
+            lastWebAccess: user.lastWebAccess || stats.lastWebAccess,
+        };
+    };
+    const lastSeenOf = (user) => {
+        const st = appStatusOf(user);
+        const best = [user.lastLogin, st.lastAppAccess, st.lastWebAccess].map(stampMillis).reduce((a, b) => Math.max(a, b), 0);
+        return best || null;
+    };
 
     const aggregates = useMemo(() => {
         const totalUsersWithDuration = usageStats.filter(u => (u.totalActiveDurationMs || 0) > 0).length;
@@ -1253,142 +1286,63 @@ export function AdminDashboard({ appRoles = [] }) {
             <Card className="overflow-hidden shadow-sm border border-gray-100">
                 <div className="flex justify-between items-center mb-4">
                     <h3 className="text-lg font-bold text-gray-800">{t('admin_pages.admin_dashboard.roles_tab.user_directory', 'User Directory')} <span className="text-sm font-normal text-gray-500 ms-2">{t('admin_pages.admin_dashboard.roles_tab.n_users', '({{count}} users)', { count: filteredUsers.length })}</span></h3>
+                    {/* Refresh: only what changed. Reload all: everything again
+                        (also drops people deleted on another device). */}
+                    <div className="flex gap-2">
+                        <Button size="sm" variant="secondary" onClick={() => refreshLists('sync')} disabled={refreshingLists} title={t('admin_pages.admin_dashboard.roles_tab.refresh_hint', 'Download only what changed since the last sync')}>
+                            <RefreshCw className={`w-3.5 h-3.5 me-1.5 ${refreshingLists ? 'animate-spin' : ''}`} /> {t('admin_pages.admin_dashboard.roles_tab.refresh', 'Refresh')}
+                        </Button>
+                        <Button size="sm" variant="secondary" onClick={() => refreshLists('full')} disabled={refreshingLists} title={t('admin_pages.admin_dashboard.roles_tab.reload_all_hint', 'Download the whole list again')}>
+                            {t('admin_pages.admin_dashboard.roles_tab.reload_all', 'Reload all')}
+                        </Button>
+                    </div>
                 </div>
                 {filteredUsers.length > 0 ? (
-                    <div className="overflow-x-auto rounded-lg border border-gray-200">
-                        <Table headers={[t('admin_pages.admin_dashboard.roles_tab.col.name', 'Name & Email'), t('admin_pages.admin_dashboard.roles_tab.col.roles', 'Current Roles'), t('admin_pages.admin_dashboard.roles_tab.col.manage', 'Manage Roles'), t('admin_pages.admin_dashboard.roles_tab.col.area', 'Assigned Area'), t('admin_pages.admin_dashboard.roles_tab.col.app', 'App Status'), t('admin_pages.admin_dashboard.roles_tab.col.web', 'Web Status')]} cardsOnPhone>
-                            {filteredUsers.map((user) => {
-                                const userRoles = user.roles || [user.role || 'user'];
-                                const isStateAssignable = userRoles.some(r => ['states_manager', 'state_coordinator', 'locality_manager'].includes(r));
-                                const isLocalityAssignable = userRoles.includes('locality_manager');
-                                const currentLocalities = user.assignedState ? (STATE_LOCALITIES[user.assignedState]?.localities || []) : [];
-                                
-                                const userStats = usageStats.find(s => s.id === user.id) || {};
-                                
-                                const appVersion = user.appVersion || userStats.appVersion;
-                                const lastAppAccess = user.lastAppAccess || userStats.lastAppAccess;
-                                
-                                const webVersion = user.webVersion || userStats.webVersion;
-                                const lastWebAccess = user.lastWebAccess || userStats.lastWebAccess;
-
-                                const renderVersionInfo = (version, timestamp) => {
-                                    if (!version && !timestamp) return <span className="text-gray-400 text-xs italic">{t('admin_pages.admin_dashboard.roles_tab.no_record', 'No record')}</span>;
-                                    
-                                    let dateStr = t('admin_pages.admin_dashboard.roles_tab.unknown_date', 'Unknown date');
-                                    if (timestamp?.seconds) {
-                                        dateStr = new Date(timestamp.seconds * 1000).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-                                    } else if (timestamp && typeof timestamp === 'string') {
-                                        dateStr = new Date(timestamp).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-                                    } else if (timestamp instanceof Date) {
-                                        dateStr = timestamp.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-                                    }
-
-                                    return (
-                                        <div className="flex flex-col gap-1 items-start min-w-[90px]">
-                                            <div className="font-mono text-xs font-bold text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-100 shadow-sm">
-                                                {version ? `v${version}` : t('admin_pages.admin_dashboard.roles_tab.unknown_version', 'Unknown v')}
-                                            </div>
-                                            <div className="text-xs text-gray-500 flex items-center font-medium whitespace-nowrap">
-                                                <Clock className="w-2.5 h-2.5 me-1" /> {dateStr}
-                                            </div>
-                                        </div>
-                                    );
-                                };
-
+                    <>
+                        {/* A list: one line per person. Everything else about them
+                            (roles, permissions, area, app and web status) is in
+                            their pop-up, opened by tapping the line. */}
+                        <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200" data-testid="admin-user-list">
+                            {filteredUsers.slice(0, userListLimit).map((user) => {
+                                const userRoles = userRolesOf(user);
+                                const lastSeen = lastSeenOf(user);
                                 return (
-                                    <tr key={user.id} className="hover:bg-sky-50/50 transition-colors group">
-                                        <td className="py-3">
-                                            <div 
-                                                className="font-bold text-sky-700 cursor-pointer group-hover:text-sky-600 transition-colors"
-                                                onClick={() => setViewingUser(user)}
-                                                title={t('admin_pages.admin_dashboard.roles_tab.view_profile', 'View Profile Details')}
-                                            >
-                                                {user.displayName}
-                                            </div>
-                                            <div className="text-xs text-gray-500 mt-0.5">{user.email}</div>
-                                        </td>
-                                        <td className="py-3">
-                                            <div className="flex flex-wrap gap-1.5 max-w-[200px]">
+                                    <li key={user.id}>
+                                        <button
+                                            type="button"
+                                            onClick={() => setViewingUser(user)}
+                                            className="w-full text-start px-4 py-3 hover:bg-sky-50/60 transition-colors flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
+                                            title={t('admin_pages.admin_dashboard.roles_tab.view_profile', 'View Profile Details')}
+                                        >
+                                            <span className="min-w-0 flex-1">
+                                                <span className="block font-bold text-sky-700 truncate">{user.displayName}</span>
+                                                <span className="block text-xs text-gray-500 truncate">{user.email}</span>
+                                            </span>
+                                            <span className="flex flex-wrap gap-1.5 sm:max-w-[40%]">
                                                 {userRoles.map(r => (
-                                                    <span key={r} className={`border text-xs font-bold px-2 py-0.5 rounded shadow-sm whitespace-nowrap ${getRoleBadgeStyle(r)}`}>
-                                                        {roleLabel(r)}
-                                                    </span>
+                                                    <span key={r} className={`border text-xs font-bold px-2 py-0.5 rounded whitespace-nowrap ${getRoleBadgeStyle(r)}`}>{roleLabel(r)}</span>
                                                 ))}
-                                            </div>
-                                        </td>
-                                        <td className="py-3">
-                                            <div className="flex flex-col gap-2 items-start max-w-[130px]">
-                                                <Button 
-                                                    size="sm" 
-                                                    variant="secondary" 
-                                                    onClick={() => { 
-                                                        setEditingRolesUser(user); 
-                                                        setTempSelectedRoles(userRoles); 
-                                                        setTempSelectedState(user.assignedState || '');
-                                                        setTempSelectedLocality(user.assignedLocality || '');
-                                                    }}
-                                                    className="text-xs py-1 px-3 bg-white border-gray-300 shadow-sm hover:bg-gray-50 hover:text-sky-600 w-full justify-start"
-                                                >
-                                                    <Edit3 className="w-3 h-3 me-2" /> {t('admin_pages.admin_dashboard.roles_tab.edit_roles', 'Edit Roles')}
-                                                </Button>
-                                                <Button 
-                                                    size="sm" 
-                                                    variant="secondary" 
-                                                    onClick={() => { 
-                                                        setEditingUserPermissions(user); 
-                                                        setTempUserPermissions(user.permissions || mergeRolePermissions(userRoles, rolesAndPermissions)); 
-                                                    }}
-                                                    className="text-xs py-1 px-3 bg-white border-gray-300 shadow-sm hover:bg-gray-50 hover:text-purple-600 w-full justify-start"
-                                                >
-                                                    <Shield className="w-3 h-3 me-2" /> {t('admin_pages.admin_dashboard.roles_tab.custom_perms', 'Custom Perms')}
-                                                </Button>
-                                                <Button 
-                                                    size="sm" 
-                                                    variant="secondary" 
-                                                    onClick={() => { 
-                                                        setNotificationTargetId(user.id);
-                                                        setActiveTab('notifications');
-                                                    }}
-                                                    className="text-xs py-1 px-3 bg-white border-gray-300 shadow-sm hover:bg-gray-50 hover:text-emerald-600 w-full justify-start"
-                                                >
-                                                    <Bell className="w-3 h-3 me-2" /> {t('admin_pages.admin_dashboard.roles_tab.message', 'Message')}
-                                                </Button>
-                                            </div>
-                                        </td>
-                                        <td className="py-3">
-                                            <div className="flex flex-col gap-2 max-w-[180px]">
-                                                {isStateAssignable ? (
-                                                    <Select value={user.assignedState || ''} onChange={(e) => handleUserStateChange(user.id, e.target.value)} className="text-xs py-1">
-                                                        <option value="">{t('admin_pages.admin_dashboard.roles_tab.state_option', '-- State --')}</option>
-                                                        {STATES.map(state => (<option key={state} value={state}>{state}</option>))}
-                                                    </Select>
-                                                ) : (<span className="text-xs text-gray-400 font-medium">{user.assignedState || t('admin_pages.admin_dashboard.roles_tab.global_no_state', 'Global (No State)')}</span>)}
-                                                
-                                                {isLocalityAssignable && (
-                                                    <Select value={user.assignedLocality || ''} onChange={(e) => handleLocalityChange(user.id, user.assignedState, e.target.value)} disabled={!user.assignedState} className="text-xs py-1 disabled:opacity-50 bg-gray-50">
-                                                        <option value="">{t('admin_pages.admin_dashboard.roles_tab.locality_option', '-- Locality --')}</option>
-                                                        {currentLocalities.map(loc => (<option key={loc.en} value={loc.en}>{loc.ar}</option>))}
-                                                    </Select>
-                                                )}
-                                                {!isLocalityAssignable && isStateAssignable && <span className="text-xs text-gray-400">{t('admin_pages.admin_dashboard.all_localities', 'All Localities')}</span>}
-                                            </div>
-                                        </td>
-                                        <td className="py-3">
-                                            {renderVersionInfo(appVersion, lastAppAccess)}
-                                            {user.fcmToken && (
-                                                <div className="mt-1 flex items-center text-xs font-bold text-green-700 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded shadow-sm max-w-fit">
-                                                    <Bell className="w-2.5 h-2.5 me-1" /> {t('admin_pages.admin_dashboard.roles_tab.push_ready', 'Push Ready')}
-                                                </div>
-                                            )}
-                                        </td>
-                                        <td className="py-3">
-                                            {renderVersionInfo(webVersion, lastWebAccess)}
-                                        </td>
-                                    </tr>
+                                            </span>
+                                            <span className="text-xs text-gray-500 sm:w-40 shrink-0 truncate">
+                                                {[user.assignedState, user.assignedLocality].filter(Boolean).join(' / ') || t('admin_pages.admin_dashboard.roles_tab.global_no_state', 'Global (No State)')}
+                                            </span>
+                                            <span className="text-xs text-gray-400 sm:w-32 shrink-0 flex items-center">
+                                                <Clock className="w-3 h-3 me-1" />
+                                                {lastSeen ? formatStamp(lastSeen) : t('admin_pages.admin_dashboard.roles_tab.no_record', 'No record')}
+                                            </span>
+                                        </button>
+                                    </li>
                                 );
                             })}
-                        </Table>
-                    </div>
+                        </ul>
+                        {filteredUsers.length > userListLimit && (
+                            <div className="mt-4 text-center">
+                                <Button variant="secondary" size="sm" onClick={() => setUserListLimit(n => n + USER_PAGE_SIZE)}>
+                                    {t('admin_pages.admin_dashboard.roles_tab.show_more', 'Show more ({{shown}} of {{count}})', { shown: userListLimit, count: filteredUsers.length })}
+                                </Button>
+                            </div>
+                        )}
+                    </>
                 ) : (
                     <div className="text-center py-16 bg-gray-50 rounded-xl border border-dashed border-gray-300">
                         <Users className="w-10 h-10 text-gray-300 mx-auto mb-3" />
@@ -1424,7 +1378,7 @@ export function AdminDashboard({ appRoles = [] }) {
                             </span>
                         </div>
                         <Button 
-                            onClick={() => setEditingPermissionRole(role)}
+                            onClick={() => openBlueprint(role)}
                             variant="secondary"
                             size="sm"
                             className="mt-6 w-full justify-center bg-gray-50 border-gray-200 hover:bg-sky-50 hover:text-sky-700 hover:border-sky-200 shadow-sm"
@@ -1529,7 +1483,7 @@ export function AdminDashboard({ appRoles = [] }) {
                         <RegistrationsTab
                             users={users}
                             approverEmail={currentUser?.email}
-                            onUserUpdated={(id, patch) => setUsers(list => list.map(u => (u.id === id ? { ...u, ...patch } : u)))}
+                            onUserUpdated={(id, patch) => patchUser(id, patch)}
                         />
                     </Suspense>
                 )}
@@ -1720,7 +1674,7 @@ export function AdminDashboard({ appRoles = [] }) {
             </Modal>
 
             {/* CONFIGURE ROLE PERMISSIONS MODAL */}
-            <Modal isOpen={!!editingPermissionRole} onClose={() => {}} title={t('admin_pages.admin_dashboard.blueprint_modal.title', 'Configure Blueprint Permissions')}>
+            <Modal isOpen={!!editingPermissionRole} onClose={discardBlueprint} title={t('admin_pages.admin_dashboard.blueprint_modal.title', 'Configure Blueprint Permissions')}>
                 <CardBody className="p-0 bg-gray-50/50">
                     <div className="p-6 border-b border-gray-200 bg-white">
                         <p className="text-xs text-gray-500 font-bold mb-2">{t('admin_pages.admin_dashboard.blueprint_modal.editing', 'Editing Permissions Blueprint for:')}</p>
@@ -1743,6 +1697,7 @@ export function AdminDashboard({ appRoles = [] }) {
                 </CardBody>
                 <CardFooter className="bg-white border-t border-gray-100">
                     <div className="flex justify-end gap-3 w-full pt-1">
+                        <Button variant="secondary" onClick={discardBlueprint} disabled={loading} className="px-5">{t('admin_pages.admin_dashboard.cancel', 'Cancel')}</Button>
                         <Button variant="primary" onClick={handleCloseAndSyncBlueprint} disabled={loading} className="px-8 shadow-sm">
                             {loading ? <><Spinner size="sm" className="me-2" /> {t('admin_pages.admin_dashboard.saving', 'Saving...')}</> : t('admin_pages.admin_dashboard.blueprint_modal.done', 'Done & Sync')}
                         </Button>
@@ -1787,17 +1742,17 @@ export function AdminDashboard({ appRoles = [] }) {
             </Modal>
 
             {/* USER PROFILE MODAL */}
-            <Modal isOpen={!!viewingUser} onClose={() => setViewingUser(null)} title={t('admin_pages.admin_dashboard.profile.title', 'Full User Profile')}>
-                {viewingUser && (
+            <Modal isOpen={!!viewedUser} onClose={() => setViewingUser(null)} title={t('admin_pages.admin_dashboard.profile.title', 'Full User Profile')}>
+                {viewedUser && (
                     <div className="p-6 space-y-6">
                         <div className="flex items-start space-x-5 border-b border-gray-100 pb-6">
                             <div className="h-16 w-16 bg-gradient-to-br from-sky-400 to-blue-500 rounded-2xl flex items-center justify-center text-white text-3xl font-bold shadow-md shrink-0">
-                                {(viewingUser.displayName || viewingUser.email || 'U')[0].toUpperCase()}
+                                {(viewedUser.displayName || viewedUser.email || 'U')[0].toUpperCase()}
                             </div>
                             <div className="flex-1 pt-1">
-                                <h3 className="text-xl font-bold text-gray-900 mb-2">{viewingUser.displayName || t('admin_pages.admin_dashboard.profile.no_name', 'No Name Set')}</h3>
+                                <h3 className="text-xl font-bold text-gray-900 mb-2">{viewedUser.displayName || t('admin_pages.admin_dashboard.profile.no_name', 'No Name Set')}</h3>
                                 <div className="flex flex-wrap gap-1.5">
-                                    {(viewingUser.roles || [viewingUser.role]).map(r => (
+                                    {(viewedUser.roles || [viewedUser.role]).map(r => (
                                         <span key={r} className={`text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm border ${getRoleBadgeStyle(r)}`}>
                                             {roleLabel(r)}
                                         </span>
@@ -1809,45 +1764,117 @@ export function AdminDashboard({ appRoles = [] }) {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="bg-gray-50 border border-gray-100 p-4 rounded-xl">
                                 <span className="block text-xs text-gray-500 font-bold tracking-wide mb-1">{t('admin_pages.admin_dashboard.profile.email', 'Email Identity')}</span>
-                                <span className="text-gray-800 font-medium">{viewingUser.email}</span>
+                                <span className="text-gray-800 font-medium">{viewedUser.email}</span>
                             </div>
 
                             <div className="bg-gray-50 border border-gray-100 p-4 rounded-xl">
                                 <span className="block text-xs text-gray-500 font-bold tracking-wide mb-1">{t('admin_pages.admin_dashboard.profile.last_login', 'Last Active Login')}</span>
                                 <span className="text-gray-800 font-medium flex items-center">
                                     <Clock className="w-3.5 h-3.5 me-1.5 text-gray-400"/>
-                                    {viewingUser.lastLogin ? new Date(viewingUser.lastLogin.seconds * 1000).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : t('admin_pages.admin_dashboard.profile.never', 'Never Logged In')}
+                                    {viewedUser.lastLogin ? new Date(viewedUser.lastLogin.seconds * 1000).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : t('admin_pages.admin_dashboard.profile.never', 'Never Logged In')}
                                 </span>
                             </div>
 
                             <div className="bg-sky-50 border border-sky-100 p-4 rounded-xl md:col-span-2">
                                 <span className="block text-xs text-sky-600 font-bold tracking-wide mb-2">{t('admin_pages.admin_dashboard.profile.access', 'Aggregate System Access')}</span>
                                 <span className="text-sky-900 font-bold capitalize text-base">
-                                    {(viewingUser.roles || [viewingUser.role]).map(r => roleLabel(r)).join(' • ') || t('admin_pages.admin_dashboard.roles.user', 'Standard User')}
+                                    {(viewedUser.roles || [viewedUser.role]).map(r => roleLabel(r)).join(' • ') || t('admin_pages.admin_dashboard.roles.user', 'Standard User')}
                                 </span>
                             </div>
                             
                             <div className="bg-white border border-gray-200 p-4 rounded-xl shadow-sm">
                                 <span className="block text-xs text-gray-500 font-bold tracking-wide mb-1">{t('admin_pages.admin_dashboard.profile.geo_state', 'Geographic State')}</span>
                                 <span className="text-gray-900 font-bold">
-                                    {viewingUser.assignedState || t('admin_pages.admin_dashboard.profile.global', 'Global (No Restrictions)')}
+                                    {viewedUser.assignedState || t('admin_pages.admin_dashboard.profile.global', 'Global (No Restrictions)')}
                                   </span>
                             </div>
                             
                             <div className="bg-white border border-gray-200 p-4 rounded-xl shadow-sm">
                                 <span className="block text-xs text-gray-500 font-bold tracking-wide mb-1">{t('admin_pages.admin_dashboard.profile.geo_locality', 'Geographic Locality')}</span>
                                 <span className="text-gray-900 font-bold">
-                                    {viewingUser.assignedLocality || t('admin_pages.admin_dashboard.profile.all_in_area', 'All Localities in Area')}
+                                    {viewedUser.assignedLocality || t('admin_pages.admin_dashboard.profile.all_in_area', 'All Localities in Area')}
                                 </span>
                             </div>
                         </div>
+
+                        {/* Access: what used to be columns of the directory table. */}
+                        {(() => {
+                            const userRoles = userRolesOf(viewedUser);
+                            const isStateAssignable = userRoles.some(r => ['states_manager', 'state_coordinator', 'locality_manager'].includes(r));
+                            const isLocalityAssignable = userRoles.includes('locality_manager');
+                            const currentLocalities = viewedUser.assignedState ? (STATE_LOCALITIES[viewedUser.assignedState]?.localities || []) : [];
+                            const st = appStatusOf(viewedUser);
+                            const status = (version, stamp) => (version || stamp)
+                                ? <span className="text-gray-800 font-medium"><span className="font-mono text-sky-700">{version ? `v${version}` : t('admin_pages.admin_dashboard.roles_tab.unknown_version', 'Unknown v')}</span> · {formatStamp(stamp) || t('admin_pages.admin_dashboard.roles_tab.unknown_date', 'Unknown date')}</span>
+                                : <span className="text-gray-400 text-sm italic">{t('admin_pages.admin_dashboard.roles_tab.no_record', 'No record')}</span>;
+                            return (
+                                <div className="space-y-4">
+                                    <div className="flex flex-wrap gap-2">
+                                        <Button size="sm" variant="secondary" onClick={() => {
+                                            setEditingRolesUser(viewedUser);
+                                            setTempSelectedRoles(userRoles);
+                                            setTempSelectedState(viewedUser.assignedState || '');
+                                            setTempSelectedLocality(viewedUser.assignedLocality || '');
+                                        }}>
+                                            <Edit3 className="w-3.5 h-3.5 me-2" /> {t('admin_pages.admin_dashboard.roles_tab.edit_roles', 'Edit Roles')}
+                                        </Button>
+                                        <Button size="sm" variant="secondary" onClick={() => {
+                                            setEditingUserPermissions(viewedUser);
+                                            setTempUserPermissions(resolveProfilePermissions(userRoles, viewedUser.permissions, rolesAndPermissions));
+                                        }}>
+                                            <Shield className="w-3.5 h-3.5 me-2" /> {t('admin_pages.admin_dashboard.roles_tab.custom_perms', 'Custom Perms')}
+                                        </Button>
+                                        <Button size="sm" variant="secondary" onClick={() => {
+                                            setNotificationTargetId(viewedUser.id);
+                                            setViewingUser(null);
+                                            setActiveTab('notifications');
+                                        }}>
+                                            <Bell className="w-3.5 h-3.5 me-2" /> {t('admin_pages.admin_dashboard.roles_tab.message', 'Message')}
+                                        </Button>
+                                    </div>
+                                    {(isStateAssignable || isLocalityAssignable) && (
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            {isStateAssignable && (
+                                                <FormGroup label={t('admin_pages.admin_dashboard.profile.geo_state', 'Geographic State')}>
+                                                    <Select value={viewedUser.assignedState || ''} onChange={(e) => handleUserStateChange(viewedUser.id, e.target.value)}>
+                                                        <option value="">{t('admin_pages.admin_dashboard.roles_tab.state_option', '-- State --')}</option>
+                                                        {STATES.map(state => (<option key={state} value={state}>{state}</option>))}
+                                                    </Select>
+                                                </FormGroup>
+                                            )}
+                                            {isLocalityAssignable && (
+                                                <FormGroup label={t('admin_pages.admin_dashboard.profile.geo_locality', 'Geographic Locality')}>
+                                                    <Select value={viewedUser.assignedLocality || ''} onChange={(e) => handleLocalityChange(viewedUser.id, viewedUser.assignedState, e.target.value)} disabled={!viewedUser.assignedState}>
+                                                        <option value="">{t('admin_pages.admin_dashboard.roles_tab.locality_option', '-- Locality --')}</option>
+                                                        {currentLocalities.map(loc => (<option key={loc.en} value={loc.en}>{loc.ar}</option>))}
+                                                    </Select>
+                                                </FormGroup>
+                                            )}
+                                        </div>
+                                    )}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div className="bg-gray-50 border border-gray-100 p-3 rounded-xl">
+                                            <span className="block text-xs text-gray-500 font-bold mb-1">{t('admin_pages.admin_dashboard.roles_tab.col.app', 'App Status')}</span>
+                                            {status(st.appVersion, st.lastAppAccess)}
+                                            {viewedUser.fcmToken && (
+                                                <span className="mt-1 flex items-center text-xs font-bold text-green-700"><Bell className="w-3 h-3 me-1" /> {t('admin_pages.admin_dashboard.roles_tab.push_ready', 'Push Ready')}</span>
+                                            )}
+                                        </div>
+                                        <div className="bg-gray-50 border border-gray-100 p-3 rounded-xl">
+                                            <span className="block text-xs text-gray-500 font-bold mb-1">{t('admin_pages.admin_dashboard.roles_tab.col.web', 'Web Status')}</span>
+                                            {status(st.webVersion, st.lastWebAccess)}
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })()}
 
                         {/* ACTION BUTTONS INSIDE USER PROFILE MODAL */}
                         <div className="mt-8 flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-gray-100 gap-4">
                             <div className="flex gap-2 w-full sm:w-auto">
                                 {/* NEW WIPE CACHE BUTTON */}
                                 <Button 
-                                    onClick={() => handleForceCacheReset(viewingUser.id, viewingUser.email)} 
+                                    onClick={() => handleForceCacheReset(viewedUser.id, viewedUser.email)} 
                                     variant="outline" 
                                     className="text-xs sm:text-sm px-3 border-orange-200 text-orange-700 hover:bg-orange-50"
                                 >
@@ -1855,7 +1882,7 @@ export function AdminDashboard({ appRoles = [] }) {
                                 </Button>
 
                                 <Button 
-                                    onClick={() => handleSendPasswordReset(viewingUser.email)} 
+                                    onClick={() => handleSendPasswordReset(viewedUser.email)} 
                                     variant="secondary" 
                                     className="text-xs sm:text-sm px-3 bg-white border-sky-200 text-sky-700 hover:bg-sky-50"
                                 >
@@ -1864,7 +1891,7 @@ export function AdminDashboard({ appRoles = [] }) {
                                 
                                 {currentUserRoles.includes('super_user') && (
                                     <Button 
-                                        onClick={() => handleDeleteAccount(viewingUser.id, viewingUser.email)} 
+                                        onClick={() => handleDeleteAccount(viewedUser.id, viewedUser.email)} 
                                         variant="danger" 
                                         className="text-xs sm:text-sm px-3 bg-red-50 text-red-700 border-red-200 hover:bg-red-100 hover:text-red-800"
                                     >

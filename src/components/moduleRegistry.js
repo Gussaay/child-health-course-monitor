@@ -31,13 +31,13 @@ const always = () => true;
 export const MODULES = [
     { view: 'dashboard', labelKey: 'landing.modules.dashboard', label: 'Dashboard', taglineKey: 'dashboard', tagline: 'Key indicators at a glance', group: 'services', defaultAccess: always, viewOnly: true },
     { view: 'mentorshipDashboard', labelKey: 'landing.modules.mentorship_dashboard', label: 'Mentorship Dashboard', taglineKey: 'mentorship_dashboard', tagline: 'Mentorship results at a glance', group: 'services', defaultAccess: always, viewOnly: true },
-    { view: 'courses', labelKey: 'landing.modules.courses', label: 'Courses', taglineKey: 'courses', tagline: 'Courses, participants and reports', group: 'training', viewKey: 'canViewCourse', editKey: 'canManageCourse', extraKeys: ['canAddCourse', 'canManageCertificates'] },
+    { view: 'courses', labelKey: 'landing.modules.courses', label: 'Courses', taglineKey: 'courses', tagline: 'Courses, participants and reports', group: 'training', viewKey: 'canViewCourse', editKey: 'canManageCourse', extraKeys: ['canAddCourse', 'canManageCertificates', 'canApproveCertificates', 'canApproveCourses'] },
     { view: 'humanResources', labelKey: 'landing.modules.human_resources', label: 'Human Resources', taglineKey: 'human_resources', tagline: 'Facilitators, teams and partners', group: 'training', viewKey: 'canViewHumanResource', editKey: 'canManageHumanResource' },
     { view: 'childHealthServices', labelKey: 'landing.modules.facilities', label: 'Child Health Services', taglineKey: 'facilities', tagline: 'Facilities and service coverage', group: 'services', viewKey: 'canViewFacilities', editKey: 'canManageFacilities' },
     { view: 'skillsMentorship', labelKey: 'landing.modules.mentorship', label: 'Skills Mentorship', taglineKey: 'mentorship', tagline: 'Mentorship visits and skills', group: 'services', viewKey: 'canViewSkillsMentorship', editKey: 'canManageSkillsMentorship', extraKeys: ['canAddMentorshipVisit'], sensitive: true },
     { view: 'imciForm', labelKey: 'landing.modules.imci', label: 'Protocols and Guidelines', taglineKey: 'imci', tagline: 'Interactive protocols, decision support and forms', group: 'training', defaultAccess: (p) => !!p.canViewCourse, editKey: 'canManageProtocols' },
     { view: 'library', labelKey: 'landing.modules.library', label: 'Child Health Library', taglineKey: 'library', tagline: 'Training, guidelines, protocols and SOPs', group: 'training', defaultAccess: always, editDefault: (p) => !!p.canUseFederalManagerAdvancedFeatures },
-    { view: 'onlineCourses', labelKey: 'landing.modules.online_courses', label: 'Online Courses', taglineKey: 'online_courses', tagline: 'Learn and practise online', group: 'training', viewKey: 'canViewOnlineCourses', editKey: 'canManageOnlineCourses' },
+    { view: 'onlineCourses', labelKey: 'landing.modules.online_courses', label: 'Online Courses', taglineKey: 'online_courses', tagline: 'Learn and practise online', group: 'training', viewKey: 'canViewOnlineCourses', editKey: 'canManageOnlineCourses', extraKeys: ['canViewOnlineLearnerProgress'] },
     // Webinars: online webinar series (Neonatal Guidelines in Action first).
     // Everyone signed in reads; federal managers and super users edit unless
     // an administrator decides otherwise.
@@ -56,6 +56,62 @@ export const MODULES = [
     { view: 'downloads', labelKey: 'landing.modules.downloads', label: 'App Files & Downloads', taglineKey: 'downloads', tagline: 'Files saved on this device', group: 'general', defaultAccess: always, viewOnly: true },
     { view: 'about', labelKey: 'landing.modules.about', label: 'About Team', taglineKey: 'about', tagline: 'The programme team', group: 'general', defaultAccess: always, editDefault: (p) => !!p.canUseSuperUserAdvancedFeatures },
 ];
+
+// --- Advanced features, one permission each, in the module they belong to ---
+//
+// These used to be two all-or-nothing switches, "Super User Advanced
+// Features" and "Federal Manager Advanced Features", each opening dozens of
+// tools across the app. Each tool is now its own permission, shown under its
+// module in Admin > Manage Role Permissions like the module's other
+// permissions (extraKeys).
+//
+// tier   which old switch it came from: 'su' (super users) or 'fm' (federal
+//        managers and super users). A role or person saved before the split,
+//        with no entry for the feature yet, takes it from that switch
+//        (permissions.js seedAdvancedFeatures), so nobody gains or loses a tool.
+export const ADVANCED_FEATURES = [
+    // Courses
+    { key: 'canManageInactiveCourses', module: 'courses', tier: 'fm', label: 'Manage courses outside their dates', description: 'Edit and delete courses, participants, monitoring and test scores before or after the course period.' },
+    { key: 'canManageFinalReports', module: 'courses', tier: 'fm', label: 'Final reports', description: 'See the Final Reports dashboard and add or edit a course\'s final report.' },
+    { key: 'canManageCourseBin', module: 'courses', tier: 'fm', label: 'Deleted courses and participants', description: 'Deleted Items for courses and participants: restore or delete for good, and approve adding a deleted participant again.' },
+    { key: 'canImportParticipants', module: 'courses', tier: 'su', label: 'Import participants', description: 'Import participants from Excel.' },
+    { key: 'canCleanParticipantData', module: 'courses', tier: 'su', label: 'Clean participant data', description: 'Clean and standardise a course\'s participant data.' },
+    { key: 'canBulkEditParticipants', module: 'courses', tier: 'su', label: 'Bulk edit participants', description: 'Bulk change, bulk edit table, migrate participants to facilities and sync them.' },
+    { key: 'canUseCourseSyncTool', module: 'courses', tier: 'su', label: 'Total sync tool', description: 'The course list\'s Total Sync tool.' },
+    { key: 'canSaveIncompleteCourse', module: 'courses', tier: 'su', label: 'Save incomplete courses', description: 'Save a course with required fields missing.' },
+    { key: 'canManageCoverageBaseline', module: 'courses', tier: 'su', label: 'Coverage baseline', description: 'Fetch, refetch and edit a course\'s coverage baseline in its reports.' },
+    // Child Health Services
+    { key: 'canViewCoverageHistory', module: 'childHealthServices', tier: 'fm', label: 'Coverage KPIs history', description: 'Open the historical coverage indicators (KPI) page.' },
+    { key: 'canBulkUploadFacilities', module: 'childHealthServices', tier: 'su', label: 'Bulk upload facilities', description: 'Import and bulk update facilities.' },
+    { key: 'canCleanFacilityData', module: 'childHealthServices', tier: 'su', label: 'Clean facility data', description: 'Clean and standardise facility data.' },
+    { key: 'canFindFacilityDuplicates', module: 'childHealthServices', tier: 'su', label: 'Find duplicate facilities', description: 'Find and merge duplicate facilities.' },
+    { key: 'canCheckFacilityLocations', module: 'childHealthServices', tier: 'su', label: 'Check facility locations', description: 'Check facilities\' map locations.' },
+    // Human Resources
+    { key: 'canBulkImportProgramTeam', module: 'humanResources', tier: 'fm', label: 'Bulk import program teams', description: 'Bulk import and update program team members.' },
+    { key: 'canManageHRBin', module: 'humanResources', tier: 'fm', label: 'Deleted HR records', description: 'Deleted Items for facilitators, program teams and partners: restore or delete for good.' },
+    // Skills Mentorship
+    { key: 'canViewAllMentorshipData', module: 'skillsMentorship', tier: 'fm', label: 'All states\' mentorship data', description: 'See mentorship visits and dashboards for every state, not only one\'s own.' },
+    { key: 'canEditVisitDetails', module: 'skillsMentorship', tier: 'fm', label: 'Edit visit numbers and status', description: 'Change a visit\'s number and its review status.' },
+    { key: 'canAssignVisitProjects', module: 'skillsMentorship', tier: 'fm', label: 'Assign visits to projects', description: 'Link mentorship visits to projects.' },
+    { key: 'canBulkUploadMentorships', module: 'skillsMentorship', tier: 'su', label: 'Bulk upload visits', description: 'Import mentorship visits in bulk.' },
+    { key: 'canMigrateMentorshipData', module: 'skillsMentorship', tier: 'su', label: 'Migrate facility data', description: 'Migrate facility data from visit reports.' },
+    { key: 'canManageMentorshipBin', module: 'skillsMentorship', tier: 'fm', label: 'Deleted mentorship records', description: 'Deleted Items for mentorship: restore or delete for good.' },
+    // Supervision, Surveys, Supply
+    { key: 'canManageSupervisionBin', module: 'supervision', tier: 'fm', label: 'Deleted supervision records', description: 'Empty the supervision recycle bin.' },
+    { key: 'canManageSurveyBin', module: 'survey', tier: 'fm', label: 'Deleted survey records', description: 'Empty the survey recycle bin.' },
+    { key: 'canManageSupplyBin', module: 'supplyManagement', tier: 'fm', label: 'Deleted supply items', description: 'Deleted Items for supply: restore or delete for good.' },
+    // Bottom-up Planning
+    { key: 'canEditAnyLocalityPlan', module: 'localityPlan', tier: 'su', label: 'Edit any locality\'s plan', description: 'Edit the bottom-up plan of any locality, not only one\'s own.' },
+    // About Team
+    { key: 'canViewAboutUsage', module: 'about', tier: 'su', label: 'Usage dashboard', description: 'The About page\'s usage dashboard.' },
+];
+export const ADVANCED_FEATURE_KEYS = ADVANCED_FEATURES.map((f) => f.key);
+
+// Each feature shows under its module, after the module's own extras.
+for (const f of ADVANCED_FEATURES) {
+    const m = MODULES.find((x) => x.view === f.module);
+    if (m && !(m.extraKeys || []).includes(f.key)) m.extraKeys = [...(m.extraKeys || []), f.key];
+}
 
 export const MODULE_VIEWS = MODULES.map((m) => m.view);
 
@@ -156,6 +212,21 @@ export const setModuleExtra = (perms, view, key, allowed) => {
     return out;
 };
 
+// Writes every module's View and Edit choice out explicitly, as they are now
+// in effect. Used when an administrator saves a role or a person, so what
+// they saw on the admin page is exactly what is stored, and no module keeps
+// following a default the page does not show. Returns a NEW object.
+export const materializeModuleChoices = (perms) => {
+    const p = perms || {};
+    const moduleAccess = { ...(p.moduleAccess || {}) };
+    const moduleEditAccess = { ...(p.moduleEditAccess || {}) };
+    for (const m of MODULES) {
+        moduleAccess[m.view] = moduleAllowed(m, p);
+        if (!m.editKey && !m.viewOnly) moduleEditAccess[m.view] = moduleEditAllowed(m, p);
+    }
+    return { ...p, moduleAccess, moduleEditAccess };
+};
+
 // Combines several roles' module choices: a module is open (or editable) if any
 // of the roles opens (or edits) it. Only modules some role has an explicit
 // choice for are recorded, so a module added later keeps following its default
@@ -185,7 +256,7 @@ export const mergeModuleAccess = (rolePermsList) => {
 // permissions). firestore.rules applies the same limits (trustedPermissions).
 
 // Every permission that lets someone change data or act as a manager.
-const ADVANCED_KEYS = ['canUseFederalManagerAdvancedFeatures', 'canUseSuperUserAdvancedFeatures', 'canViewAdmin', 'canApproveSubmissions'];
+const ADVANCED_KEYS = ['canUseFederalManagerAdvancedFeatures', 'canUseSuperUserAdvancedFeatures', 'canViewAdmin', 'canApproveSubmissions', 'canManageOnlineLearners'];
 
 // What the Standard User role may grant: everything above removed. Returns a NEW object.
 export const limitToRoleWideGrants = (perms) => {

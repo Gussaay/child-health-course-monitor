@@ -16,12 +16,51 @@ const notDeleted = (x) => x && x.isDeleted !== true && x.isDeleted !== "true";
 const millis = (v) => (v && typeof v.toMillis === "function" ? v.toMillis() : v && v._seconds ? v._seconds * 1000 : typeof v === "number" ? v : 0);
 const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 
+// Who may see learners' progress, and how far, comes from the person's
+// permissions (Admin > Manage Role Permissions): canViewOnlineLearnerProgress,
+// limited by manageScope (or manageLocation). The same map the app and
+// firestore.rules (trustedPermissions) read: the person's own, else their
+// roles' entries in meta/roles (`blueprint`).
+//
+// Only when an administrator has never set them do the old defaults apply
+// (src/components/permissions.js has the same defaults): super users and
+// federal managers everyone, state managers their state, locality managers
+// their locality. Super users always see everyone, as everywhere in the app.
+const DEFAULT_LEVEL = { super_user: "all", federal_manager: "all", states_manager: "state", locality_manager: "locality" };
+const LEVEL_RANK = { all: 3, state: 2, locality: 1 };
+const LEVEL_OF_SCOPE = { federal: "all", state: "state", locality: "locality" };
+const LEVEL_OF_LOCATION = { federal_level: "all", user_state: "state", user_locality: "locality" };
+
+function effectivePermissions(caller, blueprint = {}) {
+  const own = caller?.permissions;
+  if (own && typeof own === "object" && Object.keys(own).length > 0) return own;
+  const merged = {};
+  rolesOf(caller).forEach((r) => {
+    const p = blueprint?.[r];
+    if (!p || typeof p !== "object") return;
+    if (p.canViewOnlineLearnerProgress === true) merged.canViewOnlineLearnerProgress = true;
+    else if (p.canViewOnlineLearnerProgress === false && merged.canViewOnlineLearnerProgress === undefined) merged.canViewOnlineLearnerProgress = false;
+    [["manageScope", LEVEL_OF_SCOPE], ["manageLocation", LEVEL_OF_LOCATION]].forEach(([key, map]) => {
+      const cur = LEVEL_RANK[map[merged[key]]] || 0;
+      if ((LEVEL_RANK[map[p[key]]] || 0) > cur) merged[key] = p[key];
+    });
+  });
+  return merged;
+}
+
 /** Which people this caller may see: everyone, one state, one locality, or nobody. */
-function scopeOf(caller) {
+function scopeOf(caller, blueprint = {}) {
   const roles = rolesOf(caller);
-  if (roles.includes("super_user") || roles.includes("federal_manager")) return { level: "all" };
-  if (roles.includes("states_manager") && caller.assignedState) return { level: "state", state: caller.assignedState };
-  if (roles.includes("locality_manager") && caller.assignedLocality) {
+  if (roles.includes("super_user")) return { level: "all" };
+  const p = effectivePermissions(caller, blueprint);
+  const roleLevel = roles.map((r) => DEFAULT_LEVEL[r]).filter(Boolean)
+    .sort((a, b) => LEVEL_RANK[b] - LEVEL_RANK[a])[0] || null;
+  const allowed = typeof p.canViewOnlineLearnerProgress === "boolean" ? p.canViewOnlineLearnerProgress : !!roleLevel;
+  if (!allowed) return null;
+  const level = LEVEL_OF_SCOPE[p.manageScope] || LEVEL_OF_LOCATION[p.manageLocation] || roleLevel;
+  if (level === "all") return { level: "all" };
+  if (level === "state" && caller.assignedState) return { level: "state", state: caller.assignedState };
+  if (level === "locality" && caller.assignedLocality) {
     return { level: "locality", state: caller.assignedState || "", locality: caller.assignedLocality };
   }
   return null;
@@ -45,8 +84,8 @@ const inScope = (scope, u) => scope.level === "all"
  * finished per course and per module, how many they have started but not
  * finished, and the lesson they are on.
  */
-function buildReport({ caller, courses, items, progress, users }) {
-  const scope = scopeOf(caller);
+function buildReport({ caller, courses, items, progress, users, blueprint = {} }) {
+  const scope = scopeOf(caller, blueprint);
   if (!scope) return null;
   const live = courses.filter((c) => notDeleted(c) && c.isPublished !== false);
   const kept = items.filter(notDeleted);
@@ -205,4 +244,4 @@ function progressForModel(report, args = {}, budget = 4000) {
   return out;
 }
 
-module.exports = { MANAGER_ROLES, rolesOf, scopeOf, buildReport, courseTotals, placeTotals, progressForModel };
+module.exports = { MANAGER_ROLES, rolesOf, scopeOf, effectivePermissions, buildReport, courseTotals, placeTotals, progressForModel };
