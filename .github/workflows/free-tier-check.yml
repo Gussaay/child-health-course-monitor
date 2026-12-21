@@ -1,0 +1,29 @@
+name: One-off - Free tier check (read only)
+on:
+  push:
+    branches: [claude/firebase-free-tier-check]
+    paths: ['scripts/free-tier-check/**', '.github/workflows/free-tier-check.yml']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}'
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Google's own counts
+        continue-on-error: true
+        run: bash scripts/free-tier-check/google.sh
+      - run: npm install --no-save --ignore-scripts firebase-admin@13
+        working-directory: scripts/free-tier-check
+      - name: What the app counted
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}
+        working-directory: scripts/free-tier-check
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/key.json"
+          KEY_FILE="$RUNNER_TEMP/key.json" node firestore.cjs
+          rm -f "$RUNNER_TEMP/key.json"
