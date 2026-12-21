@@ -1369,6 +1369,7 @@ const ChildHealthServicesView = ({
         'picu_has_service': { label: t('facilities_page.services.cleanup_fields.picu_service', 'PICU Service Availability'), standardValues: ['Yes', 'No'], isStaffField: false },
     }), [projectNames, t]);
 
+    const liveFacilityQueueRef = useRef(false);
     const refreshSubmissions = useCallback(async (force = false) => {
         if (!permissions?.canManageFacilities) return;
         if (!force && hasFetchedPendingRef.current) return;
@@ -1380,7 +1381,13 @@ const ChildHealthServicesView = ({
                 fetchPendingFederalSubmissions(force),
                 fetchPendingStateSubmissions(force),
                 fetchPendingLocalitySubmissions(force),
+                // The live listener below already reads the pending facility
+                // requests; reading them here as well read the whole queue
+                // twice on every visit. Only a manual refresh, or a listener
+                // that could not start, reads them here.
                 (async () => { 
+                    await null; // let the listener effect below start first
+                    if (!force && liveFacilityQueueRef.current) return;
                     const subs = await listPendingFacilitySubmissions(); 
                     setPendingSubmissions(subs); 
                     hasFetchedPendingRef.current = true;
@@ -1405,9 +1412,14 @@ const ChildHealthServicesView = ({
         let unsub = null;
         try {
             unsub = subscribePendingSubmissions('facilitySubmissions', (rows) => { setPendingSubmissions(rows); hasFetchedPendingRef.current = true; },
-                (e) => console.warn('[live] facility requests listener stopped:', e?.code || e?.message || e), 'submissionId');
+                (e) => {
+                    console.warn('[live] facility requests listener stopped:', e?.code || e?.message || e);
+                    liveFacilityQueueRef.current = false;
+                    listPendingFacilitySubmissions().then((subs) => { setPendingSubmissions(subs); hasFetchedPendingRef.current = true; }).catch(() => {});
+                }, 'submissionId');
+            liveFacilityQueueRef.current = true;
         } catch { /* falls back to the loads above */ }
-        return () => { try { unsub?.(); } catch { /* closed */ } };
+        return () => { liveFacilityQueueRef.current = false; try { unsub?.(); } catch { /* closed */ } };
     }, [permissions?.canManageFacilities]);
 
     const dropPendingSubmissions = useCallback((ids) => {

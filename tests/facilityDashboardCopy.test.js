@@ -156,8 +156,48 @@ describe('dashboard copy', () => {
         const meta = db.stored.get('_dashboardCopies/facilities');
         expect(meta.parts).toBeGreaterThan(1);
         for (let i = 0; i < meta.parts; i += 1) {
-            const text = db.stored.get(`_dashboardCopies/facilities/parts/${i}`).text;
+            const text = db.stored.get(`_dashboardCopies/facilities/parts/${meta.gen}-${i}`).text;
             expect(Buffer.byteLength(text, 'utf8')).toBeLessThan(1_000_000);
         }
+    });
+});
+
+describe('saving a large copy', () => {
+    it('never puts more than a few parts in one write, and restores without reading the collection', async () => {
+        const many = {};
+        for (let i = 0; i < 1500; i += 1) many[`f${i}`] = facility(`مستشفى ${'أ'.repeat(200)} ${i}`, 900_000 + i);
+        const db = fakeDb(many);
+        const sizes = [];
+        const plain = db.batch;
+        db.batch = () => { const b = plain(); let n = 0; return { set: (r, d) => { n += 1; b.set(r, d); }, delete: (r) => { n += 1; b.delete(r); }, commit: async () => { sizes.push(n); return b.commit(); } }; };
+        await makeCore({ db, Timestamp, now: () => 1_000_000 }).answer(null);
+        expect(Math.max(...sizes)).toBeLessThanOrEqual(6);
+        const restored = await makeCore({ db, Timestamp, now: () => 1_001_000 }).answer(null);
+        expect(db.reads.full).toBe(1);
+        expect(restored.count).toBe(1500);
+    });
+
+    it('a second save replaces the parts of the first and leaves none behind', async () => {
+        const db = fakeDb({ a: facility('A', 900_000) });
+        let t = 1_000_000;
+        const core = makeCore({ db, Timestamp, now: () => t });
+        await core.answer(null);
+        const firstGen = db.stored.get('_dashboardCopies/facilities').gen;
+        db.facilities.set('b', facility('B', 1_500_000));
+        t += 60_000;
+        await core.answer(null);
+        const meta = db.stored.get('_dashboardCopies/facilities');
+        expect(meta.gen).not.toBe(firstGen);
+        const partKeys = [...db.stored.keys()].filter((k) => k.includes('/parts/'));
+        expect(partKeys).toEqual(Array.from({ length: meta.parts }, (_, i) => `_dashboardCopies/facilities/parts/${meta.gen}-${i}`));
+    });
+
+    it('still restores a copy saved before parts had a generation', async () => {
+        const db = fakeDb({ a: facility('A', 900_000) });
+        db.stored.set('_dashboardCopies/facilities', { parts: 1, mark: 900_000, fullAt: 999_000, changes: 0 });
+        db.stored.set('_dashboardCopies/facilities/parts/0', { text: JSON.stringify([slimFacility('a', facility('A', 900_000))]) });
+        const r = await makeCore({ db, Timestamp, now: () => 1_000_000 }).answer(null);
+        expect(db.reads.full).toBe(0);
+        expect(r.count).toBe(1);
     });
 });
