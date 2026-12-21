@@ -242,7 +242,7 @@ export function usePushNotifications() {
         // brand-new users. Offline, this is queued and uploaded automatically.
         await setDoc(
           doc(db, 'users', uid),
-          { fcmToken: token, fcmTokenSite: CURRENT_SITE, fcmTokenUpdatedAt: serverTimestamp() },
+          { fcmToken: token, fcmTokenSite: CURRENT_SITE, fcmTokenUpdatedAt: serverTimestamp(), lastUpdatedAt: serverTimestamp() },
           { merge: true }
         );
         localStorage.setItem(cacheKey, token);

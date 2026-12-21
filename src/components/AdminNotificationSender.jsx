@@ -1,5 +1,6 @@
 // src/components/AdminNotificationSender.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useDataCache } from '../DataContext';
 import { db } from '../firebase';
 import { collection, getDocs, addDoc, serverTimestamp, query, orderBy, onSnapshot, doc, deleteDoc } from 'firebase/firestore';
 import { getFunctions, httpsCallable } from 'firebase/functions';
@@ -10,8 +11,11 @@ import { useTranslation } from 'react-i18next';
 
 export default function AdminNotificationSender({ preselectedUserId = 'all' }) {
     const { t } = useTranslation();
-    const [users, setUsers] = useState([]);
-    const [usersMap, setUsersMap] = useState({});
+    // The people come from the Admin page's cached list (DataContext), so
+    // opening this tab downloads nothing new unless someone changed.
+    const { adminUsers, fetchAdminUsers } = useDataCache();
+    const users = useMemo(() => adminUsers || [], [adminUsers]);
+    const usersMap = useMemo(() => Object.fromEntries(users.map(u => [u.id, u.displayName || u.email || u.id])), [users]);
     
     // Send form state
     const [targetUser, setTargetUser] = useState(preselectedUserId);
@@ -36,24 +40,8 @@ export default function AdminNotificationSender({ preselectedUserId = 'all' }) {
     }, [preselectedUserId]);
 
     useEffect(() => {
-        // Fetch users for the dropdown and for mapping read/delivered receipts
-        const fetchUsers = async () => {
-            try {
-                const usersSnap = await getDocs(collection(db, 'users'));
-                const usersList = usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                setUsers(usersList);
-                
-                const map = {};
-                usersList.forEach(u => {
-                    map[u.id] = u.displayName || u.email || u.id;
-                });
-                setUsersMap(map);
-            } catch (error) {
-                console.error("Error fetching users:", error);
-            }
-        };
-        fetchUsers();
-    }, []);
+        fetchAdminUsers().catch(error => console.error("Error fetching users:", error));
+    }, [fetchAdminUsers]);
 
     // Listen to all notifications for the manager
     useEffect(() => {

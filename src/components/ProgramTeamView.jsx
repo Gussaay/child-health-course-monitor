@@ -35,7 +35,7 @@ import { STATE_LOCALITIES } from './constants';
 import { auth, db } from '../firebase'; 
 import { onAuthStateChanged } from 'firebase/auth';
 import { useDataCache } from '../DataContext'; 
-import { doc, updateDoc, getDocs, collection, query, where } from 'firebase/firestore';
+import { doc, updateDoc, getDocs, collection, query, where, serverTimestamp } from 'firebase/firestore';
 import { 
     DEFAULT_ROLE_PERMISSIONS, 
     applyDerivedPermissions, 
@@ -1667,7 +1667,7 @@ const updateUserRoleByEmail = async (email, newRole, state, locality) => {
             updatePayload.assignedLocality = locality || '';
         }
 
-        await updateDoc(userRef, updatePayload);
+        await updateDoc(userRef, { ...updatePayload, lastUpdatedAt: serverTimestamp() });
         console.log(`Successfully updated role for ${email} to ${newRole}.`);
 
     } catch (error) {

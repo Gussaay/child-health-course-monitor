@@ -47,6 +47,9 @@ import {
     listOnlineCourses,
     listOnlineCourseItems,
     listFinalReport,
+    listAdminUsers,
+    listUserUsageStats,
+    listUpdateHistory,
     fetchFacilitiesHistoryMultiDate, 
     listSnapshotsForFacility,
     getAboutTeamImages,
@@ -308,6 +311,10 @@ export const DataProvider = ({ children }) => {
         onlineCourseItems: null,
         aboutTeamImages: null, 
         finalReports: null,
+        // Admin page (super users and managers only).
+        adminUsers: null,
+        userUsageStats: null,
+        updateHistory: null,
     });
 
     const [isLoading, setIsLoading] = useState({
@@ -339,6 +346,9 @@ export const DataProvider = ({ children }) => {
         onlineCourseItems: true,
         aboutTeamImages: true, 
         finalReports: true,
+        adminUsers: true,
+        userUsageStats: true,
+        updateHistory: true,
     });
     
     const [lastFacilitiesFetchTime, setLastFacilitiesFetchTime] = useState({}); 
@@ -1047,6 +1057,11 @@ export const DataProvider = ({ children }) => {
         fetchAboutTeamImages: createFetcher('aboutTeamImages', (opts) => getAboutTeamImages(opts)),
         // Light copies (no roster snapshots), delta-synced like the rest.
         fetchFinalReports: createFetcher('finalReports', (opts, lastSync) => listFinalReport(opts, lastSync)),
+        // Admin page: people, their usage and the published versions. Kept on
+        // the device and delta-synced like the lists above.
+        fetchAdminUsers: createFetcher('adminUsers', (opts, lastSync) => listAdminUsers(opts, lastSync)),
+        fetchUserUsageStats: createFetcher('userUsageStats', (opts, lastSync) => listUserUsageStats(opts, lastSync)),
+        fetchUpdateHistory: createFetcher('updateHistory', (opts, lastSync) => listUpdateHistory(opts, lastSync)),
     }), [createFetcher, scopeFor]);
 
     // Put documents the app has just saved straight into the cache (memory and

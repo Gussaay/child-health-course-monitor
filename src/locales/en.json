@@ -7199,7 +7199,12 @@
         "locality_option": "-- Locality --",
         "push_ready": "Push Ready",
         "no_users": "No users found matching your filters.",
-        "clear_filters": "Clear Filters"
+        "clear_filters": "Clear Filters",
+        "show_more": "Show more ({{shown}} of {{count}})",
+        "refresh": "Refresh",
+        "refresh_hint": "Download only what changed since the last sync",
+        "reload_all": "Reload all",
+        "reload_all_hint": "Download the whole list again"
       },
       "all_localities": "All Localities",
       "perm_tab": {
@@ -7373,7 +7378,8 @@
         "canApproveCourses": "See Course Approvals and approve or reject courses submitted by others. The holder's own new courses need no approval.",
         "canApproveSubmissions": "Approve/Reject submissions for Facilitators, Program Teams and Health Facilities. Included with Federal Manager Advanced Features.",
         "canManageOnlineLearners": "Open the online Course Manager and Protocol Manager (learners' progress and guides). Included with Federal Manager Advanced Features.",
-        "manageScope": "Defines the scope (Federal, State, Locality, or Course level) for management actions."
+        "manageScope": "Defines the scope (Federal, State, Locality, or Course level) for management actions.",
+        "canViewOnlineLearnerProgress": "See learners' progress in the online courses, for the people in the holder's management scope (federal: everyone, state: their state, locality: their locality)."
       },
       "perm_titles": {
         "canViewCourse": "can View Course",
@@ -7397,7 +7403,8 @@
         "canApproveCourses": "can Approve Courses",
         "canApproveSubmissions": "can Approve Submissions",
         "canManageOnlineLearners": "can Manage Online Learners",
-        "manageScope": "manage Scope"
+        "manageScope": "manage Scope",
+        "canViewOnlineLearnerProgress": "can View Online Learner Progress"
       },
       "modules_hint": "For each module choose who can open it (View) and who can change its data (Edit). New modules are added to this list automatically.",
       "module_default": "Default",

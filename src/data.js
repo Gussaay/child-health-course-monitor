@@ -90,7 +90,8 @@ const syncDurationToDb = (durationMs, userId) => {
     
     const payload = {
         totalActiveDurationMs: increment(durationMs),
-        lastUpdated: serverTimestamp() 
+        lastUpdated: serverTimestamp(),
+        lastUpdatedAt: serverTimestamp()
     };
 
     if (isNative) {
@@ -148,7 +149,8 @@ const updateUsageStatsInDb = () => {
         totalReads: increment(readsToUpdate),
         totalWrites: increment(writesToUpdate),
         email: userEmail,
-        lastUpdated: serverTimestamp()
+        lastUpdated: serverTimestamp(),
+        lastUpdatedAt: serverTimestamp()
     };
 
     if (isNative) {
@@ -244,7 +246,7 @@ export const initializeUsageTracking = () => {
         currentUser = { uid: user.uid, email: user.email };
         
         const { isNative, currentVersion } = getPlatformAndVersion();
-        const stampPayload = { lastUpdated: serverTimestamp(), email: user.email };
+        const stampPayload = { lastUpdated: serverTimestamp(), lastUpdatedAt: serverTimestamp(), email: user.email };
         if (isNative) {
             stampPayload.appVersion = currentVersion;
             stampPayload.lastAppAccess = serverTimestamp();
@@ -937,11 +939,43 @@ export async function listUsers(sourceOptions = {}) {
         throw error;
     }
 }
+// --- Admin lists (Admin page), cached and delta-synced in DataContext ---
+// With lastSync > 0 only documents whose lastUpdatedAt is newer come back.
+// Every write to users/ and userUsageStats/ stamps lastUpdatedAt (the app,
+// the Cloud Functions, and the stampAdminLists trigger for older app
+// versions), so a delta misses nothing but hard deletes, which the Admin page
+// removes from the cache itself.
+const deltaQuery = (name, lastSync, field = 'lastUpdatedAt') => {
+    const ref = collection(db, name);
+    return lastSync > 0 ? query(ref, where(field, '>', Timestamp.fromMillis(lastSync))) : ref;
+};
+
+export async function listAdminUsers(sourceOptions = {}, lastSync = 0) {
+    const snap = await getData(deltaQuery('users', lastSync), sourceOptions);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+export async function listUserUsageStats(sourceOptions = {}, lastSync = 0) {
+    const snap = await getData(deltaQuery('userUsageStats', lastSync), sourceOptions);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+// Published versions are only ever added (or deleted from the Admin page), so
+// their own `timestamp` serves as the sync stamp.
+export async function listUpdateHistory(sourceOptions = {}, lastSync = 0) {
+    const snap = await getData(deltaQuery('update_history', lastSync, 'timestamp'), sourceOptions);
+    return snap.docs.map(d => {
+        const data = d.data();
+        return { id: d.id, ...data, lastUpdatedAt: data.lastUpdatedAt || data.timestamp || null };
+    });
+}
+
 export async function updateUserAccess(userId, module, newAccess) {
     try {
         const userRef = doc(db, "users", userId);
         await setDoc(userRef, {
-            access: { [module]: newAccess }
+            access: { [module]: newAccess },
+            lastUpdatedAt: serverTimestamp()
         }, { merge: true });
         return true;
     } catch (error) {
@@ -1151,7 +1185,7 @@ export async function approveCoordinatorSubmission(submission, approverEmail) {
     batch.update(submissionRef, { status: 'approved', approvedBy: approverEmail, approvedAt: serverTimestamp() });
     if (!userSnapshot.empty) {
         const userDoc = userSnapshot.docs[0];
-        batch.update(userDoc.ref, { role: 'states_manager', assignedState: submission.state });
+        batch.update(userDoc.ref, { role: 'states_manager', assignedState: submission.state, lastUpdatedAt: serverTimestamp() });
     }
     await batch.commit();
 }
@@ -1180,7 +1214,7 @@ export async function approveFederalSubmission(submission, approverEmail) {
     batch.update(submissionRef, { status: 'approved', approvedBy: approverEmail, approvedAt: serverTimestamp() });
     if (!userSnapshot.empty) {
         const userDoc = userSnapshot.docs[0];
-        batch.update(userDoc.ref, { role: 'federal_manager' }); 
+        batch.update(userDoc.ref, { role: 'federal_manager', lastUpdatedAt: serverTimestamp() }); 
     }
     await batch.commit();
 }
@@ -1214,7 +1248,8 @@ export async function approveLocalitySubmission(submission, approverEmail) {
         batch.update(userDoc.ref, {
             role: 'locality_manager', 
             assignedState: submission.state, 
-            assignedLocalities: [submission.locality] 
+            assignedLocalities: [submission.locality],
+            lastUpdatedAt: serverTimestamp()
         });
     }
     await batch.commit();

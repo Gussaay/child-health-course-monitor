@@ -59,9 +59,6 @@ export { LEGACY_DB, mapLegacyCourse, mapLegacyModule, buildMigration } from './o
 // Main screen
 // =============================================================================
 
-// Roles that manage people, and so see the learners' progress (the server
-// checks the same in functions/onlineProgressReport.js).
-const MANAGER_ROLES = ['super_user', 'federal_manager', 'states_manager', 'locality_manager'];
 
 // `area`: "learn" is the Online Courses page every learner sees; "manage" is
 // the separate Manage online courses page (authoring, enrolment, groups and
@@ -81,7 +78,9 @@ export default function OnlineCoursesView({ permissions = {}, userRoles = [], ar
     const mode = inManageArea && canManage ? 'manage' : 'learn';
     const setMode = () => {};
     const isAdmin = canManage && mode === 'manage';
-    const canSeeProgress = (userRoles || []).some((r) => MANAGER_ROLES.includes(String(r).toLowerCase()));
+    // Admin > Manage Role Permissions > Online Courses; the server applies the
+    // same permission and the person's scope (functions/onlineProgressReport.js).
+    const canSeeProgress = !!permissions.canViewOnlineLearnerProgress;
     const isFacilitator = isFacilitatorRole(userRoles);
 
     // Reading size, remembered per device. The books are dense and are read on

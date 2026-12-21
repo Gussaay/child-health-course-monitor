@@ -50,7 +50,8 @@ export function getApkInfo() {
 async function writeOwnStats(fields) {
   try {
     const user = await signedInUser();
-    await setDoc(doc(db, 'userUsageStats', user.uid), fields, { merge: true });
+    // lastUpdatedAt: the Admin page downloads only changed usage records.
+    await setDoc(doc(db, 'userUsageStats', user.uid), { ...fields, lastUpdatedAt: serverTimestamp() }, { merge: true });
   } catch (e) {
     console.warn('[Update telemetry] Could not save:', e?.code || e?.message);
   }

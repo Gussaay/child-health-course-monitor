@@ -786,9 +786,50 @@ export const CourseIcon = ({ course }) => {
 // trapping, focus restore and the backdrop for free — none of which the old
 // div-based modal had. showModal() also makes the rest of the page inert, so
 // background content can no longer be tabbed into or scrolled behind it.
+// While any pop-up is open the page behind it must not scroll. A native
+// <dialog> blocks clicks on the page but not scrolling (wheel, touch and
+// keyboard scroll chain through to the page), so the page is frozen here.
+// Counted, so a pop-up opened from another one does not unlock the page
+// when it closes.
+let modalLocks = 0;
+let savedScroll = null;
+const lockPageScroll = () => {
+    if (typeof document === 'undefined') return;
+    if (modalLocks++ > 0) return;
+    const body = document.body;
+    const y = window.scrollY || 0;
+    savedScroll = { y, overflow: body.style.overflow, position: body.style.position, top: body.style.top, width: body.style.width, overscroll: document.documentElement.style.overscrollBehavior };
+    // position: fixed is what stops iOS Safari scrolling the page; overflow
+    // alone is ignored there.
+    body.style.overflow = 'hidden';
+    body.style.position = 'fixed';
+    body.style.top = `-${y}px`;
+    body.style.width = '100%';
+    document.documentElement.style.overscrollBehavior = 'none';
+};
+const unlockPageScroll = () => {
+    if (typeof document === 'undefined' || modalLocks === 0) return;
+    if (--modalLocks > 0) return;
+    const body = document.body;
+    const s = savedScroll || { y: 0 };
+    body.style.overflow = s.overflow || '';
+    body.style.position = s.position || '';
+    body.style.top = s.top || '';
+    body.style.width = s.width || '';
+    document.documentElement.style.overscrollBehavior = s.overscroll || '';
+    window.scrollTo(0, s.y || 0);
+    savedScroll = null;
+};
+
 export function Modal({ isOpen, onClose, title, children }) {
     const { t } = useTranslation();
     const dialogRef = useRef(null);
+
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        lockPageScroll();
+        return unlockPageScroll;
+    }, [isOpen]);
 
     useEffect(() => {
         const node = dialogRef.current;
@@ -845,7 +886,7 @@ export function Modal({ isOpen, onClose, title, children }) {
         <dialog
             ref={dialogRef}
             aria-labelledby="modal-title"
-            className="max-w-2xl w-[calc(100vw-2rem)] max-h-[90vh] overflow-y-auto rounded-lg bg-white p-0 shadow-xl backdrop:bg-black/50"
+            className="max-w-2xl w-[calc(100vw-2rem)] max-h-[90vh] overflow-y-auto overscroll-contain rounded-lg bg-white p-0 shadow-xl backdrop:bg-black/50"
         >
             <div className="flex items-center justify-between p-4 border-b">
                 <h3 id="modal-title" className="text-lg font-semibold">{title}</h3>

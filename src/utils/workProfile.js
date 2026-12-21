@@ -158,7 +158,7 @@ export async function saveWorkProfile(uid, profile, requestGroup, previousReques
     } else if (previousRequest?.status === 'pending') {
         update.hrRequest = { ...previousRequest, status: 'cancelled', decidedAt: serverTimestamp() };
     }
-    await updateDoc(doc(db, 'users', uid), update);
+    await updateDoc(doc(db, 'users', uid), { ...update, lastUpdatedAt: serverTimestamp() });
     return clean;
 }
 
@@ -212,6 +212,7 @@ export async function approveHrRequest(user, approverEmail) {
     }
     batch.update(doc(db, 'users', user.id), {
         hrRequest: { ...user.hrRequest, status: 'approved', decidedBy: approverEmail || '', decidedAt: serverTimestamp(), hrRecordId: recordId, alreadyListed: !!existing },
+        lastUpdatedAt: serverTimestamp(),
     });
     await batch.commit();
     return { recordId, alreadyListed: !!existing };
@@ -220,6 +221,7 @@ export async function approveHrRequest(user, approverEmail) {
 export async function rejectHrRequest(user, approverEmail) {
     await updateDoc(doc(db, 'users', user.id), {
         hrRequest: { ...user.hrRequest, status: 'rejected', decidedBy: approverEmail || '', decidedAt: serverTimestamp() },
+        lastUpdatedAt: serverTimestamp(),
     });
 }
 

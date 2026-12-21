@@ -37,6 +37,9 @@ export const ALL_PERMISSIONS = {
     canManageProtocols: false,
     canViewOnlineCourses: false,
     canManageOnlineCourses: false,
+    // See learners' progress in the online courses, for the people within the
+    // holder's management scope (functions/onlineProgressReport.js scopeOf).
+    canViewOnlineLearnerProgress: false,
     // Course Manager and Protocol Manager modules; derived from
     // canUseFederalManagerAdvancedFeatures (federal managers and super users).
     canManageOnlineLearners: false,
@@ -225,6 +228,7 @@ const SUPER_USER_PERMS = {
     canManageProtocols: true,
     canViewOnlineCourses: true,
     canManageOnlineCourses: true,
+    canViewOnlineLearnerProgress: true,
     manageScope: 'federal', 
     manageTimePeriod: 'anytime' 
 };
@@ -249,12 +253,13 @@ const FEDERAL_MANAGER_PERMS = {
     canManageProtocols: true,
     canViewOnlineCourses: true,
     canManageOnlineCourses: true,
+    canViewOnlineLearnerProgress: true,
     manageScope: 'federal', 
     manageTimePeriod: 'anytime' 
 };
 
-const STATES_MANAGER_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...COURSE_ADD_STANDARD, ...FACILITY_MGMT_STANDARD, ...HR_MGMT_STANDARD, ...MENTORSHIP_MGMT_STANDARD, ...ADVANCED_PERMS_NONE, manageScope: 'state', manageLocation: 'user_state', manageTimePeriod: 'course_period_only', canViewSupervision: true, canManageSupervision: true };
-const LOCALITY_MANAGER_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...COURSE_ADD_STANDARD, ...FACILITY_MGMT_STANDARD, ...HR_MGMT_STANDARD, ...MENTORSHIP_MGMT_STANDARD, ...ADVANCED_PERMS_NONE, manageScope: 'locality', manageLocation: 'user_locality', manageTimePeriod: 'course_period_only', canViewLocalityPlan: true, canEditLocalityPlan: true, canViewSupervision: true, canManageSupervision: true };
+const STATES_MANAGER_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...COURSE_ADD_STANDARD, ...FACILITY_MGMT_STANDARD, ...HR_MGMT_STANDARD, ...MENTORSHIP_MGMT_STANDARD, ...ADVANCED_PERMS_NONE, manageScope: 'state', manageLocation: 'user_state', manageTimePeriod: 'course_period_only', canViewSupervision: true, canManageSupervision: true, canViewOnlineLearnerProgress: true };
+const LOCALITY_MANAGER_PERMS = { ...BASE_PERMS, ...COURSE_MGMT_STANDARD, ...COURSE_ADD_STANDARD, ...FACILITY_MGMT_STANDARD, ...HR_MGMT_STANDARD, ...MENTORSHIP_MGMT_STANDARD, ...ADVANCED_PERMS_NONE, manageScope: 'locality', manageLocation: 'user_locality', manageTimePeriod: 'course_period_only', canViewLocalityPlan: true, canEditLocalityPlan: true, canViewSupervision: true, canManageSupervision: true, canViewOnlineLearnerProgress: true };
 
 // Lower-level roles do NOT get COURSE_ADD_STANDARD by default (they can only manage assigned courses)
 // UPDATED: Federal Coordinator now has COURSE_ADD_STANDARD so they can create courses.
@@ -360,6 +365,7 @@ export const PERMISSION_DESCRIPTIONS = {
     canManageProtocols: "Edit the IMNCI clinical protocol: classification rules, treatments and dose tables.",
     canViewOnlineCourses: "Take the self-paced online training courses.",
     canManageOnlineCourses: "Create and edit online courses, modules and content.",
+    canViewOnlineLearnerProgress: "See learners' progress in the online courses, for the people in the holder's management scope (federal: everyone, state: their state, locality: their locality).",
     canManageOnlineLearners: "Open the online Course Manager and Protocol Manager (learners' progress and guides). Included with Federal Manager Advanced Features.",
     canViewDashboard: "Open the dashboard. Also on for anyone who can view courses or has a management scope."
 };

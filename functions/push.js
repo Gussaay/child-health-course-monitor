@@ -25,7 +25,7 @@ async function sendPush(db, { title, body, tokens, data }) {
       try {
         const snap = await db.collection("users").where("fcmToken", "in", dead.slice(j, j + 30)).get();
         tally("sendPush", "users", queryReads(snap));
-        await Promise.all(snap.docs.map((d) => d.ref.update({ fcmToken: FieldValue.delete() })));
+        await Promise.all(snap.docs.map((d) => d.ref.update({ fcmToken: FieldValue.delete(), lastUpdatedAt: FieldValue.serverTimestamp() })));
       } catch (e) {
         console.warn("Could not remove expired push tokens:", e.message);
       }

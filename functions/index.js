@@ -294,7 +294,7 @@ exports.createUserProfile = functionsV1.auth.user().onCreate(async (user) => {
   const existing = await ref.get();
   if (existing.exists) {
     await ref.set(
-      { email: user.email || existing.data().email || "", lastLogin: FieldValue.serverTimestamp() },
+      { email: user.email || existing.data().email || "", lastLogin: FieldValue.serverTimestamp(), lastUpdatedAt: FieldValue.serverTimestamp() },
       { merge: true }
     );
     return;
@@ -306,6 +306,7 @@ exports.createUserProfile = functionsV1.auth.user().onCreate(async (user) => {
     displayName: user.displayName || "",
     createdAt: FieldValue.serverTimestamp(),
     lastLogin: FieldValue.serverTimestamp(),
+    lastUpdatedAt: FieldValue.serverTimestamp(),
   });
 });
 
@@ -330,6 +331,7 @@ exports.setUserRoles = onCall(async (request) => {
     roles,
     role: String(roles[0]).toLowerCase(),
     updatedAt: FieldValue.serverTimestamp(),
+    lastUpdatedAt: FieldValue.serverTimestamp(),
     updatedBy: auth.token?.email || auth.uid,
   };
   if (permissions && typeof permissions === "object") update.permissions = permissions;
@@ -349,6 +351,9 @@ exports.setUserRoles = onCall(async (request) => {
 // Certificate emails, sent directly instead of through the Trigger Email extension.
 exports.sendCertificateEmails = require("./certificateEmail").sendCertificateEmails;
 exports.libraryNotifyOnPublish = require("./libraryNotify").libraryNotifyOnPublish;
+// lastUpdatedAt on users/ and userUsageStats/ for the Admin page's delta sync.
+exports.stampUserOnWrite = require("./adminListStamp").stampUserOnWrite;
+exports.stampUsageOnWrite = require("./adminListStamp").stampUsageOnWrite;
 // Daily summary of facility, mentorship and course notifications for
 // federal managers and super users.
 exports.notificationDigest = require("./notificationDigest").notificationDigest;

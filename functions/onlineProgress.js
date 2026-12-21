@@ -15,6 +15,14 @@ const docs = (snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 async function loadProgressReport(db, uid) {
   const me = await db.collection("users").doc(uid).get();
   if (!me.exists) return null;
+  // The role settings an administrator saved, for a person whose own
+  // permissions map is empty (onlineProgressReport.js scopeOf).
+  const own = me.data().permissions;
+  let blueprint = {};
+  if (!own || Object.keys(own).length === 0) {
+    blueprint = (await db.collection("meta").doc("roles").get()).data() || {};
+    tally("onlineProgress", "meta", 1);
+  }
   const [courses, items, progress, users] = await Promise.all([
     db.collection("onlineCourses").select("title", "isPublished", "isDeleted").get(),
     db.collection("onlineCourseItems").where("kind", "in", ["section", "module"]).select("courseId", "kind", "isDeleted", "moduleId", "title", "order").get(),
@@ -25,7 +33,7 @@ async function loadProgressReport(db, uid) {
   tally("onlineProgress", "onlineCourses", queryReads(courses));
   tally("onlineProgress", "onlineCourseItems", queryReads(items));
   tally("onlineProgress", "onlineProgress", queryReads(progress));
-  const report = buildReport({ caller: me.data(), courses: docs(courses), items: docs(items), progress: docs(progress), users: docs(users) });
+  const report = buildReport({ caller: me.data(), blueprint, courses: docs(courses), items: docs(items), progress: docs(progress), users: docs(users) });
   if (report) {
     // Each learner's group in each course they are enrolled in, so the
     // dashboard can be read one group (a batch) at a time.
