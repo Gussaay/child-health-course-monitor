@@ -1422,6 +1422,13 @@ describe('module View/Edit permissions match the app', () => {
         await assertFails(updateDoc(doc(as('plainUser'), 'projects', 'pr1'), { title: 'Changed' }));
     });
 
+    it('shows a task inbox to its owner only, and lets no client write it', async () => {
+        await testEnv.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), 'taskInbox', 'newUser'), { projects: {} }));
+        await assertSucceeds(getDoc(doc(as('newUser'), 'taskInbox', 'newUser')));
+        await assertFails(getDoc(doc(as('federalManager'), 'taskInbox', 'newUser')));
+        await assertFails(setDoc(doc(as('newUser'), 'taskInbox', 'newUser'), { projects: {} }));
+    });
+
     it('lets an explicit Edit choice override the default permission', async () => {
         await assertFails(updateDoc(doc(as('fedNoProjects'), 'projects', 'pr1'), { title: 'Changed' }));
     });

@@ -1,18 +1,19 @@
 // src/components/ProjectTrackerView.jsx
 import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { Card, CardBody, Button, Modal, Input, FormGroup, Select, PageHeader, Table, EmptyState, Spinner, PageTabs, PhoneCards, PageSkeleton } from './CommonComponents';
-import { upsertProject, deleteProject } from '../data';
+import { upsertProject, changeProjectTasks } from '../data';
 import { useDataCache } from '../DataContext';
-import { db } from '../firebase'; 
-import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
-import { getFunctions, httpsCallable } from 'firebase/functions';
+import { auth } from '../firebase';
 import { QRCodeCanvas } from 'qrcode.react'; 
 import { 
     Plus, Edit, Trash2, CheckCircle, Clock, PlayCircle, FolderKanban, 
     Baby, Stethoscope, Users, Activity, Package, HeartPulse, 
     BarChart2, Target, Search, Share2, Link as LinkIcon, AlertTriangle, Calendar
 } from 'lucide-react';
-import { confirmDialog } from './dialogs';
+import { confirmDialog, notify } from './dialogs';
+import TaskApprovals from './TaskApprovals.jsx';
+import { useCurrentProfile } from '../hooks/useCurrentProfile';
+import { TASK_APPROVER_ROLES, isTaskLocked, isTaskOverdue, mergeTaskEdit } from '../utils/taskRules';
 import { useTranslation } from 'react-i18next';
 import { publicBaseUrl } from '../utils/publicLink';
 
@@ -123,12 +124,24 @@ export default function ProjectTrackerView({ permissions }) {
     const [currentSubtask, setCurrentSubtask] = useState(null);
     const [isSavingTask, setIsSavingTask] = useState(false);
     
+    // The saved task the form was opened with (null for a new task). An overdue
+    // task's date, status and owner change only through a manager.
+    const [editedTask, setEditedTask] = useState(null);
+
     const [shareModalInfo, setShareModalInfo] = useState({ isOpen: false, link: '', title: '' });
 
     // Guaranteed to only pull from the federal team pool
     const allTeamMembers = useMemo(() => {
         return (federalCoordinators || []).filter(c => c.isDeleted !== true && c.isDeleted !== "true").map(c => ({ ...c, _level: 'federal' }));
     }, [federalCoordinators]);
+
+    // Who may approve, and which tasks this person may not close themselves.
+    const { roles } = useCurrentProfile();
+    const isApprover = roles.some(r => TASK_APPROVER_ROLES.includes(r));
+    const myEmail = (auth.currentUser?.email || '').trim().toLowerCase();
+    const isMyTask = (task) => !!myEmail && allTeamMembers.some(m => m.id === task.responsibleId && String(m.email || '').trim().toLowerCase() === myEmail);
+    const isLocked = (task) => isTaskLocked(task, { roles, isMine: isMyTask(task) });
+    const taskLocked = !!editedTask && isLocked(editedTask);
 
     const allActiveProjects = useMemo(() => {
         return (rawProjects || []).filter(p => p.isDeleted !== true && p.isDeleted !== "true");
@@ -217,7 +230,7 @@ export default function ProjectTrackerView({ permissions }) {
                         if (task.dueDate) {
                             const dueDateObj = new Date(task.dueDate);
                             dueDateObj.setHours(0, 0, 0, 0);
-                            if (dueDateObj < now) {
+                            if (isTaskOverdue(task)) {
                                 overdueTasks++;
                                 userPerformance[respId].overdue++;
                             } else if (dueDateObj <= nextWeek) {
@@ -298,105 +311,43 @@ export default function ProjectTrackerView({ permissions }) {
     };
 
     const handleSaveSubtask = async (e) => {
-        if (!canEdit) { e?.preventDefault?.(); return; }
         e.preventDefault();
+        if (!canEdit) return;
         const targetProjectId = activeProject?.id || currentSubtask?.projectId;
         if (!targetProjectId) return;
-        
+
         setIsSavingTask(true);
-        const projectToUpdate = allActiveProjects.find(p => p.id === targetProjectId);
-        if (!projectToUpdate) {
+        const now = new Date().toISOString();
+        const edit = { now, uid: auth.currentUser?.uid || '' };
+        try {
+            // The person assigned is told by the server (functions/taskManager.js).
+            await changeProjectTasks(targetProjectId, (tasks) => {
+                if (!currentSubtask.id) {
+                    return [...tasks, mergeTaskEdit({ id: Date.now().toString(), createdAt: now }, currentSubtask, edit)];
+                }
+                if (!tasks.some(st => st.id === currentSubtask.id)) throw new Error(t('trackers.projects.task_gone', 'This task was deleted on another device.'));
+                return tasks.map(st => (st.id === currentSubtask.id ? mergeTaskEdit(st, currentSubtask, { ...edit, original: editedTask || {} }) : st));
+            });
+            await fetchProjects(true);
+            setIsSubtaskModalOpen(false);
+        } catch (err) {
+            notify(err.message, 'error');
+        } finally {
             setIsSavingTask(false);
-            return;
         }
-
-        let updatedSubtasks = [...(projectToUpdate.subtasks || [])];
-        const now = new Date().toISOString(); 
-        
-        let isNewAssignment = false;
-
-        if (currentSubtask.id) {
-            const originalSubtask = updatedSubtasks.find(st => st.id === currentSubtask.id);
-            if (originalSubtask && originalSubtask.responsibleId !== currentSubtask.responsibleId) {
-                isNewAssignment = true;
-            }
-
-            updatedSubtasks = updatedSubtasks.map(st => {
-                if (st.id === currentSubtask.id) {
-                    const updated = { ...currentSubtask };
-                    if (st.status !== currentSubtask.status) {
-                        updated.statusUpdatedAt = now;
-                        if (currentSubtask.status === 'Completed') updated.completedAt = now;
-                    }
-                    return updated;
-                }
-                return st;
-            });
-        } else {
-            isNewAssignment = true;
-            updatedSubtasks.push({ 
-                ...currentSubtask, 
-                id: Date.now().toString(), 
-                createdAt: now, 
-                statusUpdatedAt: now,
-                ...(currentSubtask.status === 'Completed' ? { completedAt: now } : {})
-            });
-        }
-
-        await upsertProject({ ...projectToUpdate, subtasks: updatedSubtasks });
-
-        if (isNewAssignment && currentSubtask.responsibleId) {
-            try {
-                const assignedMember = allTeamMembers.find(m => m.id === currentSubtask.responsibleId);
-                
-                if (assignedMember && assignedMember.email) {
-                    const q = query(collection(db, 'users'), where("email", "==", assignedMember.email));
-                    const querySnapshot = await getDocs(q);
-                    
-                    if (!querySnapshot.empty) {
-                        const specificTargetUserId = querySnapshot.docs[0].id;
-                        const notifTitle = "New Task Assigned";
-                        const notifMessage = `You've been assigned: "${currentSubtask.description}" in "${projectToUpdate.title}"`;
-                        
-                        await addDoc(collection(db, 'notifications'), {
-                            title: notifTitle,
-                            message: notifMessage,
-                            targetUser: specificTargetUserId, 
-                            createdAt: serverTimestamp(),
-                            deliveredTo: [], 
-                            readBy: [],      
-                            status: 'active'
-                        });
-
-                        const functions = getFunctions(db.app); 
-                        const sendFCMNotification = httpsCallable(functions, 'sendFCMNotification');
-                        await sendFCMNotification({
-                            targetUserId: specificTargetUserId, 
-                            title: notifTitle,
-                            body: notifMessage
-                        });
-                    }
-                }
-            } catch (err) {
-                console.error("Failed to send targeted assignment notification:", err);
-            }
-        }
-
-        await fetchProjects(true);
-        setIsSavingTask(false);
-        setIsSubtaskModalOpen(false);
     };
 
     const handleDeleteSubtask = async (subtaskId, projectId) => {
         if (!canEdit) return;
         if (await confirmDialog(t('trackers.projects.confirm_delete_task', 'Delete this task?'))) {
             const targetProjectId = projectId || activeProject?.id;
-            const targetProject = allActiveProjects.find(p => p.id === targetProjectId);
-            
-            if (!targetProject) return;
-            const updatedSubtasks = targetProject.subtasks.filter(st => st.id !== subtaskId);
-            await upsertProject({ ...targetProject, subtasks: updatedSubtasks });
-            fetchProjects(true);
+            if (!targetProjectId) return;
+            try {
+                await changeProjectTasks(targetProjectId, (tasks) => tasks.filter(st => st.id !== subtaskId));
+                fetchProjects(true);
+            } catch (err) {
+                notify(err.message, 'error');
+            }
         }
     };
 
@@ -434,6 +385,12 @@ export default function ProjectTrackerView({ permissions }) {
         if (status === 'Completed') return <CheckCircle className="w-4 h-4 text-green-500" />;
         if (status === 'In Progress') return <PlayCircle className="w-4 h-4 text-blue-500" />;
         return <Clock className="w-4 h-4 text-orange-500" />;
+    };
+
+    const renderLastProgress = (task) => {
+        const last = (task.progressLog || []).filter(entry => entry.kind === 'update').at(-1);
+        if (!last) return null;
+        return <p className="mt-1 text-xs text-gray-600"><b>{t('task_alarm.last_progress', 'Last progress:')}</b> {last.note} ({last.byName}, {formatDate(last.at)})</p>;
     };
 
     const renderSubActivitiesProgress = (task) => {
@@ -484,6 +441,14 @@ export default function ProjectTrackerView({ permissions }) {
 
                     {dashboardTab === 'overview' && (
                         <div className="space-y-6">
+                            {isApprover && (
+                                <TaskApprovals
+                                    tasks={allActiveTasks.filter(task => task.pendingReview)}
+                                    canDecide={task => roles.includes('super_user') || !isMyTask(task)}
+                                    statusLabel={statusLabel}
+                                    onDone={() => fetchProjects(true)}
+                                />
+                            )}
                             {/* General KPI Row */}
                             <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm animate-in fade-in">
                                 <div className="flex justify-between items-center mb-4 border-b pb-2">
@@ -649,7 +614,7 @@ export default function ProjectTrackerView({ permissions }) {
                                 <div className="overflow-x-auto">
                                     <Table headers={[t('trackers.projects.table.unit', 'Program Unit'), t('trackers.projects.table.project', 'Project'), t('trackers.projects.table.task', 'Task Description'), t('trackers.projects.table.responsible', 'Responsible'), t('trackers.projects.table.due', 'Due Date'), t('trackers.projects.table.status', 'Status'), t('trackers.projects.table.actions', 'Actions')]} cardsOnPhone>
                                         {(dashboardTab === 'active' ? filteredActiveTasks : filteredCompletedTasks).map(task => {
-                                            const isOverdue = dashboardTab === 'active' && task.dueDate && new Date(task.dueDate) < new Date();
+                                            const isOverdue = dashboardTab === 'active' && isTaskOverdue(task);
                                             return (
                                                 <tr key={`${task.projectId}-${task.id}`} className="hover:bg-gray-50 border-b">
                                                     <td className="p-3 text-xs text-gray-500 font-medium">{unitLabel(task.unitKey, task.unitName)}</td>
@@ -657,6 +622,7 @@ export default function ProjectTrackerView({ permissions }) {
                                                     <td className="p-3 text-sm text-gray-900">
                                                         {task.description}
                                                         {renderSubActivitiesProgress(task)}
+                                                        {renderLastProgress(task)}
                                                     </td>
                                                     <td className="p-3 text-sm text-gray-600">{task.responsible || t('trackers.projects.unassigned', 'Unassigned')}</td>
                                                     <td className="p-3 text-sm">
@@ -677,9 +643,10 @@ export default function ProjectTrackerView({ permissions }) {
                                                             {canEdit && (<>
                                                             <Button size="sm" variant="secondary" onClick={() => { 
                                                                 setCurrentSubtask(task); 
+                                                                setEditedTask(task);
                                                                 setIsSubtaskModalOpen(true); 
                                                             }}>{t('trackers.projects.edit', 'Edit')}</Button>
-                                                            <Button size="sm" variant="danger" onClick={() => handleDeleteSubtask(task.id, task.projectId)}>{t('trackers.projects.delete', 'Delete')}</Button>
+                                                            <Button size="sm" variant="danger" disabled={isLocked(task)} onClick={() => handleDeleteSubtask(task.id, task.projectId)}>{t('trackers.projects.delete', 'Delete')}</Button>
                                                             </>)}
                                                         </div>
                                                     </td>
@@ -737,6 +704,7 @@ export default function ProjectTrackerView({ permissions }) {
                                         <FolderKanban className="text-sky-600 w-5 h-5"/> {t('trackers.projects.project_tasks', '{{title}} Tasks', { title: activeProject.title })}
                                     </h3>
                                     {canEdit && <Button size="sm" onClick={() => {
+                                        setEditedTask(null);
                                         setCurrentSubtask({ 
                                             description: '', 
                                             responsible: '', 
@@ -759,6 +727,7 @@ export default function ProjectTrackerView({ permissions }) {
                                                 <td className="p-3 text-sm font-medium">
                                                     {task.description}
                                                     {renderSubActivitiesProgress(task)}
+                                                    {renderLastProgress(task)}
                                                 </td>
                                                 <td className="p-3 text-sm text-gray-600">{task.responsible || t('trackers.projects.unassigned', 'Unassigned')}</td>
                                                 <td className="p-3 text-sm">{formatDate(task.dueDate)}</td>
@@ -775,9 +744,10 @@ export default function ProjectTrackerView({ permissions }) {
                                                         {canEdit && (<>
                                                         <Button size="sm" variant="secondary" onClick={() => { 
                                                             setCurrentSubtask({...task, projectId: activeProject.id}); 
+                                                            setEditedTask(task);
                                                             setIsSubtaskModalOpen(true); 
                                                         }}>{t('trackers.projects.edit', 'Edit')}</Button>
-                                                        <Button size="sm" variant="danger" onClick={() => handleDeleteSubtask(task.id, activeProject.id)}>{t('trackers.projects.delete', 'Delete')}</Button>
+                                                        <Button size="sm" variant="danger" disabled={isLocked(task)} onClick={() => handleDeleteSubtask(task.id, activeProject.id)}>{t('trackers.projects.delete', 'Delete')}</Button>
                                                         </>)}
                                                     </div>
                                                 </td>
@@ -796,11 +766,13 @@ export default function ProjectTrackerView({ permissions }) {
             <Modal isOpen={isSubtaskModalOpen} onClose={() => setIsSubtaskModalOpen(false)} title={currentSubtask?.id ? t('trackers.projects.modal.edit_task', 'Edit Task') : t('trackers.projects.add_task', 'Add Task')}>
                 <form onSubmit={handleSaveSubtask}>
                     <CardBody className="space-y-4">
+                        {taskLocked && <p className="rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800">{t('task_alarm.locked', 'This task is overdue. Its date, status and responsible member change only after a federal manager approves an update.')}</p>}
                         <FormGroup label={t('trackers.projects.table.task', 'Task Description')}>
                             <Input value={currentSubtask?.description || ''} onChange={(e) => setCurrentSubtask({...currentSubtask, description: e.target.value})} required placeholder={t('trackers.projects.modal.describe', 'Describe main task...')}/>
                         </FormGroup>
                         <FormGroup label={t('trackers.projects.modal.responsible', 'Responsible Member (Federal Team)')}>
                             <Select 
+                                disabled={taskLocked}
                                 value={currentSubtask?.responsibleId || ''} 
                                 onChange={(e) => {
                                     const selectedMember = allTeamMembers.find(tm => tm.id === e.target.value);
@@ -818,10 +790,10 @@ export default function ProjectTrackerView({ permissions }) {
                         </FormGroup>
                         <div className="grid grid-cols-2 gap-4">
                             <FormGroup label={t('trackers.projects.table.due', 'Due Date')}>
-                                <Input type="date" value={currentSubtask?.dueDate || ''} onChange={(e) => setCurrentSubtask({...currentSubtask, dueDate: e.target.value})} required />
+                                <Input type="date" disabled={taskLocked} value={currentSubtask?.dueDate || ''} onChange={(e) => setCurrentSubtask({...currentSubtask, dueDate: e.target.value})} required />
                             </FormGroup>
                             <FormGroup label={t('trackers.projects.table.status', 'Status')}>
-                                <Select value={currentSubtask?.status || 'Pending'} onChange={(e) => setCurrentSubtask({...currentSubtask, status: e.target.value})}>
+                                <Select disabled={taskLocked} value={currentSubtask?.status || 'Pending'} onChange={(e) => setCurrentSubtask({...currentSubtask, status: e.target.value})}>
                                     {STATUS_OPTIONS.map(opt => <option key={opt} value={opt}>{statusLabel(opt)}</option>)}
                                 </Select>
                             </FormGroup>

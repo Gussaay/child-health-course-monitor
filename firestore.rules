@@ -673,6 +673,13 @@ service cloud.firestore {
       allow write: if request.auth != null && (isManager() || canEditModule('projects', 'canUseFederalManagerAdvancedFeatures'));
     }
 
+    // Each person's own open tasks, copied from the projects by
+    // functions/taskManager.js for the task alarm. Theirs alone to read.
+    match /taskInbox/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+
     // Every read Claude makes on somebody's behalf is recorded here. Written
     // only by the Cloud Function, which uses the admin SDK and bypasses these
     // rules, so nothing needs write access: a client that could write to its
