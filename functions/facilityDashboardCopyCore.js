@@ -26,6 +26,10 @@ const DELTA_OVERLAP_MS = 10 * 60 * 1000;
 // Firestore documents are limited to 1 MiB. Arabic text is 2 bytes a
 // character in UTF-8, so 350k characters is at most ~700 KB.
 const PART_CHARS = 350000;
+// Parts written per batch: 6 x 350k characters stays under ~4.2 MB, well
+// inside Firestore's 10 MiB limit for one request.
+const PARTS_PER_BATCH = 6;
+const DELETES_PER_BATCH = 400;
 // Above this the answer is not sent and the app reads the full list instead.
 const MAX_ANSWER_CHARS = 9 * 1024 * 1024;
 
@@ -104,7 +108,7 @@ function makeCore({
       if (!meta.exists) return null;
       const m = meta.data() || {};
       if (!(m.parts > 0)) return null;
-      const parts = await Promise.all(Array.from({ length: m.parts }, (_, i) => store().collection("parts").doc(String(i)).get()));
+      const parts = await Promise.all(Array.from({ length: m.parts }, (_, i) => partRef(m.gen, i).get()));
       tally(STORE, parts.length);
       if (parts.some((p) => !p.exists)) return null;
       const items = JSON.parse(parts.map((p) => p.data().text || "").join(""));
@@ -116,6 +120,17 @@ function makeCore({
     }
   }
 
+  // Parts of one save carry its generation in their id ("<gen>-<i>"); copies
+  // saved before generations existed use the bare index.
+  const partRef = (gen, i) => store().collection("parts").doc(gen ? `${gen}-${i}` : String(i));
+
+  // Saved in several small batches, never one: a whole mentorship copy is
+  // tens of MB, and one batch that size was refused ("transaction or write
+  // too big") or ran past the 60 s deadline, so the copy was never saved and
+  // every cold start read all ~6,600 mentorship records again. The new
+  // parts are written under a new generation first and the main document is
+  // switched to them last, so a cold start in the middle still restores the
+  // previous complete copy; the old parts are deleted afterwards.
   async function persist(s) {
     try {
       const text = JSON.stringify(Array.from(s.items.values()));
@@ -123,13 +138,26 @@ function makeCore({
       for (let i = 0; i < text.length; i += PART_CHARS) parts.push(text.slice(i, i + PART_CHARS));
       const old = await store().get();
       tally(STORE, 1);
-      const oldParts = old.exists ? (old.data().parts || 0) : 0;
-      const batch = db.batch();
-      parts.forEach((p, i) => batch.set(store().collection("parts").doc(String(i)), { text: p }));
-      for (let i = parts.length; i < oldParts; i += 1) batch.delete(store().collection("parts").doc(String(i)));
-      batch.set(store(), { parts: parts.length, mark: s.mark, fullAt: s.fullAt, changes: s.changes || 0, count: s.items.size, savedAt: now() });
-      await batch.commit();
-      tally(STORE, 0, 1 + parts.length + Math.max(0, oldParts - parts.length));
+      const prev = old.exists ? old.data() || {} : {};
+      const gen = String(now());
+      let writes = 0;
+      for (let i = 0; i < parts.length; i += PARTS_PER_BATCH) {
+        const batch = db.batch();
+        parts.slice(i, i + PARTS_PER_BATCH).forEach((p, j) => batch.set(partRef(gen, i + j), { text: p }));
+        await batch.commit();
+        writes += Math.min(PARTS_PER_BATCH, parts.length - i);
+      }
+      const head = db.batch();
+      head.set(store(), { parts: parts.length, gen, mark: s.mark, fullAt: s.fullAt, changes: s.changes || 0, count: s.items.size, savedAt: now() });
+      await head.commit();
+      writes += 1;
+      const oldParts = prev.parts || 0;
+      for (let i = 0; i < oldParts; i += DELETES_PER_BATCH) {
+        const batch = db.batch();
+        for (let k = i; k < Math.min(oldParts, i + DELETES_PER_BATCH); k += 1) batch.delete(partRef(prev.gen, k));
+        await batch.commit();
+      }
+      tally(STORE, 0, writes + oldParts);
     } catch (e) {
       // Not fatal: the copy in memory is still right; the next cold start rebuilds.
       log("persist failed", e && e.message);
