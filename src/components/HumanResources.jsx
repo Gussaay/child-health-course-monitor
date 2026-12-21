@@ -62,7 +62,7 @@ export function HumanResourcesPage({
         <Card>
             <CardBody>
                 {currentTab === 'menu' ? (
-                    <HumanResourcesMenu onAction={setActiveTab} canEmptyBin={!!permissions?.canUseFederalManagerAdvancedFeatures} />
+                    <HumanResourcesMenu onAction={setActiveTab} canEmptyBin={!!permissions?.canManageHRBin} />
                 ) : (
                     <div>
                         {/* BACK BUTTON TO RETURN TO MAIN NAV */}
@@ -100,7 +100,7 @@ export function HumanResourcesPage({
                             <PartnersPage permissions={permissions} userStates={userStates} />
                         )}
 
-                        {currentTab === 'deletedItems' && permissions?.canUseFederalManagerAdvancedFeatures && (
+                        {currentTab === 'deletedItems' && permissions?.canManageHRBin && (
                             <Suspense fallback={<Spinner />}>
                                 <DeletedItemsPanel types={HR_DELETED_TYPES} />
                             </Suspense>

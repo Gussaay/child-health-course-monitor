@@ -10,7 +10,10 @@ import {
     isImpliedPermission,
     MODULE_PERMISSION_KEYS,
     SYSTEM_PERMISSION_KEYS,
+    HIDDEN_PERMISSION_KEYS,
+    seedAdvancedFeatures,
 } from '../src/components/permissions.js';
+import { ADVANCED_FEATURES, MODULES } from '../src/components/moduleRegistry.js';
 
 // This module decides what every user in the system can see and do, it is pure,
 // and it has a history of subtle bugs (a mutated shared constant, an empty
@@ -196,8 +199,11 @@ describe('certificate and course approval permissions', () => {
 
 describe('admin page lists every permission', () => {
     it('shows each permission either under a module or in the system list', () => {
-        const shown = new Set([...MODULE_PERMISSION_KEYS, ...SYSTEM_PERMISSION_KEYS]);
+        const shown = new Set([...MODULE_PERMISSION_KEYS, ...SYSTEM_PERMISSION_KEYS, ...HIDDEN_PERMISSION_KEYS]);
         for (const key of ALL_PERMISSION_KEYS) expect(shown.has(key), key).toBe(true);
+        // The two old all-in-one switches are not offered any more.
+        expect(SYSTEM_PERMISSION_KEYS).not.toContain('canUseSuperUserAdvancedFeatures');
+        expect(SYSTEM_PERMISSION_KEYS).not.toContain('canUseFederalManagerAdvancedFeatures');
     });
 
     it('lists the scope, approval and online learner permissions', () => {
@@ -211,12 +217,44 @@ describe('admin page lists every permission', () => {
         expect(setPermission({ ...ALL_PERMISSIONS }, 'canManageOnlineLearners', true).canManageOnlineLearners).toBe(true);
     });
 
-    it('clears what federal manager features included when they are switched off', () => {
-        const on = setPermission({ ...ALL_PERMISSIONS }, 'canUseFederalManagerAdvancedFeatures', true);
-        expect(on.canApproveSubmissions).toBe(true);
-        expect(isImpliedPermission('canApproveSubmissions', on)).toBe(true);
-        const off = setPermission(on, 'canUseFederalManagerAdvancedFeatures', false);
-        expect(off.canApproveSubmissions).toBe(false);
-        expect(off.canManageOnlineLearners).toBe(false);
+    it('clears the dashboard when nothing includes it any more', () => {
+        const on = setPermission({ ...ALL_PERMISSIONS }, 'canViewCourse', true);
+        expect(isImpliedPermission('canViewDashboard', on)).toBe(true);
+        expect(setPermission(on, 'canViewCourse', false).canViewDashboard).toBe(false);
+    });
+});
+
+describe('advanced features, one permission each', () => {
+    it('puts every feature under its module', () => {
+        for (const f of ADVANCED_FEATURES) {
+            const m = MODULES.find((x) => x.view === f.module);
+            expect(m, f.key).toBeTruthy();
+            expect(m.extraKeys, f.key).toContain(f.key);
+        }
+    });
+
+    it('gives the built-in roles exactly the tools their old switch gave', () => {
+        const su = DEFAULT_ROLE_PERMISSIONS.super_user;
+        const fm = DEFAULT_ROLE_PERMISSIONS.federal_manager;
+        const sm = DEFAULT_ROLE_PERMISSIONS.states_manager;
+        for (const f of ADVANCED_FEATURES) {
+            expect(su[f.key], f.key).toBe(true);
+            expect(fm[f.key], f.key).toBe(f.tier === 'fm');
+            expect(sm[f.key], f.key).toBe(false);
+        }
+    });
+
+    it('carries an old switch over to a map saved before the split, once', () => {
+        const old = { canUseFederalManagerAdvancedFeatures: true };
+        expect(seedAdvancedFeatures(old).canManageFinalReports).toBe(true);
+        expect(seedAdvancedFeatures(old).canImportParticipants).toBe(false);
+        // An administrator's choice is kept.
+        expect(seedAdvancedFeatures({ ...old, canManageFinalReports: false }).canManageFinalReports).toBe(false);
+    });
+
+    it('lets an administrator give one tool on its own', () => {
+        const perms = resolveProfilePermissions(['states_manager'], { ...DEFAULT_ROLE_PERMISSIONS.states_manager, canImportParticipants: true }, {});
+        expect(perms.canImportParticipants).toBe(true);
+        expect(perms.canCleanParticipantData).toBe(false);
     });
 });

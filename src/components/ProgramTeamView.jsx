@@ -1905,7 +1905,7 @@ export function ProgramTeamView({ permissions, userStates }) {
     // Default Tab
     const [activeTab, setActiveTab] = useState('members'); 
     
-    const isFederal = permissions.manageScope === 'federal' || permissions.canUseSuperUserAdvancedFeatures;
+    const isFederal = permissions.manageScope === 'federal';
 
     const [rememberedFilters, setFilters] = useRememberedState('programTeam.filters', () => {
         const initialState = {
@@ -2426,10 +2426,10 @@ export function ProgramTeamView({ permissions, userStates }) {
             />
 
             {/* ACTION BUTTONS */}
-            {((activeTab === 'members' && (permissions.canManageHumanResource || permissions.canUseFederalManagerAdvancedFeatures)) || permissions?.canApproveSubmissions) && (
+            {((activeTab === 'members' && (permissions.canManageHumanResource || permissions.canBulkImportProgramTeam)) || permissions?.canApproveSubmissions) && (
                 <PageActions className="mb-4">
                     {activeTab === 'members' && permissions.canManageHumanResource && <Button variant="secondary" onClick={handleOpenAutoNormalize}>{t('program_teams.members.auto_normalize', 'Auto-Normalize Jobs')}</Button>}
-                    {activeTab === 'members' && permissions.canUseFederalManagerAdvancedFeatures && (
+                    {activeTab === 'members' && permissions.canBulkImportProgramTeam && (
                         <Button variant="secondary" onClick={() => setIsBulkImportOpen(true)}>{t('program_teams.members.bulk_import', 'Bulk Import/Update')}</Button>
                     )}
                     {permissions?.canApproveSubmissions && (

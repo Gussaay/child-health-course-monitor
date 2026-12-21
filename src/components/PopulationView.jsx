@@ -1057,7 +1057,7 @@ export default function PopulationManagementView({ permissions = {} }) {
     // written before it existed have no value for it. Those maps are not
     // migrated, so falling back to the federal flag keeps the people who
     // already reach this screen — Planning is gated on it — able to use it.
-    const canEdit = !!(permissions.canManagePopulation ?? permissions.canUseFederalManagerAdvancedFeatures);
+    const canEdit = !!permissions.canManagePopulation;
 
     const [year, setYear] = useState(null);
     const population = usePopulation(year);

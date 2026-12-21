@@ -1781,8 +1781,8 @@ export function CourseManagementView({
     loadingDetails,
     canManageCourse,
     canAddCourse, 
-    canUseSuperUserAdvancedFeatures,
-    canUseFederalManagerAdvancedFeatures,
+    // Each advanced tool is its own permission (moduleRegistry.js ADVANCED_FEATURES).
+    permissions = {},
     canManageCertificates = false,
     canApproveCertificates = false,
     canApproveCourses = false,
@@ -2054,8 +2054,10 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         return today >= startDate && today < endDate;
     }, [selectedCourse]);
 
-    const canAccessAdminTab = canUseFederalManagerAdvancedFeatures || canManageCourse;
-    const canAccessRecycleBin = canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures;
+    const can = (key) => !!permissions[key];
+    const canAccessRecycleBin = can('canManageCourseBin');
+    const canManageInactive = can('canManageInactiveCourses');
+    const canManageFinalReports = can('canManageFinalReports');
 
     // The Certificates tabs (in a course, and Certificate Approvals across
     // courses) follow the Manage Certificates permission; approving, signing
@@ -2067,7 +2069,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
     // dashboard. Federal managers and super users only. They come from the
     // shared cache: memory, then the device, then only the reports changed
     // since the last sync. Changes made in the app are merged in as they happen.
-    const canSeeFinalReports = !!(canUseFederalManagerAdvancedFeatures || canUseSuperUserAdvancedFeatures);
+    const canSeeFinalReports = canManageFinalReports;
     useEffect(() => { if (canSeeFinalReports) fetchFinalReports(); }, [canSeeFinalReports, fetchFinalReports]);
     const finalReportsByCourse = useMemo(() => {
         if (!canSeeFinalReports || !finalReports) return null;
@@ -2441,7 +2443,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                                                     { label: t('course_page.buttons.comprehensive_report', 'Comprehensive {{type}} Report', { type: activeCourseType }), icon: ClipboardList, onClick: () => setShowTypeReport(true) },
                                                     { label: t('course_page.buttons.change_package', 'Change Course Package'), icon: Archive, onClick: () => setActiveCourseType(null) },
                                                     { label: isRefreshing ? t('course_page.buttons.refreshing', 'Refreshing…') : t('course_page.buttons.refresh', 'Refresh Data'), icon: RefreshCw, onClick: handleRefresh, disabled: isRefreshing },
-                                                    canUseSuperUserAdvancedFeatures && { label: t('course_page.buttons.total_sync', 'Total Sync Tool'), icon: AlertTriangle, onClick: () => setShowMigrationModal(true), danger: true },
+                                                    can('canUseCourseSyncTool') && { label: t('course_page.buttons.total_sync', 'Total Sync Tool'), icon: AlertTriangle, onClick: () => setShowMigrationModal(true), danger: true },
                                                 ].filter(Boolean)}
                                             />
                                         </>
@@ -2449,7 +2451,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                                     courses={courses} onOpen={handleOpenCourse} onEdit={handleOpenEditForm} onDelete={handleCourseDeleteAction} 
                                     onOpenReport={onOpenReport} onOpenTestForm={handleOpenTestForm} onOpenAttendanceManager={onOpenAttendanceManager} 
                                     canEditDeleteActiveCourse={canEditDeleteActiveCourse} canEditDeleteInactiveCourse={canEditDeleteInactiveCourse}
-                                    userStates={userStates} userLocalities={userLocalities} onAddFinalReport={onAddFinalReport} canManageFinalReport={canUseFederalManagerAdvancedFeatures}
+                                    userStates={userStates} userLocalities={userLocalities} onAddFinalReport={onAddFinalReport} canManageFinalReport={canManageFinalReports}
                                     canManageFinalReportDocument={canSeeFinalReports}
                                     finalReportsByCourse={finalReportsByCourse}
                                     isProcessing={isProcessing}
@@ -2482,7 +2484,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                                 courses={finalReportCourses}
                                 reportsByCourse={finalReportsByCourse || {}}
                                 loading={!finalReports}
-                                onOpenFullReport={canUseFederalManagerAdvancedFeatures ? onAddFinalReport : undefined}
+                                onOpenFullReport={canManageFinalReports ? onAddFinalReport : undefined}
                             />
                         </Suspense>
                     </div>
@@ -2557,8 +2559,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                         localityCoordinatorsList={localityCoordinators || []} 
                         userStates={userStates} 
                         userLocalities={userLocalities} 
-                        canUseFederalManagerAdvancedFeatures={canUseFederalManagerAdvancedFeatures}
-                        canUseSuperUserAdvancedFeatures={canUseSuperUserAdvancedFeatures}
+                        canSaveIncompleteCourse={can('canSaveIncompleteCourse')}
                     />
                 )}
                 
@@ -2580,16 +2581,14 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         onOpenTestFormForParticipant={handleOpenTestFormForParticipant}
         isCourseActive={isCourseActive} 
         canAddParticipant={canManageCourse} 
-        canImportParticipants={canUseSuperUserAdvancedFeatures}
-        canCleanParticipantData={canUseSuperUserAdvancedFeatures} 
-        canBulkChangeParticipants={canUseSuperUserAdvancedFeatures}
-        canBulkMigrateParticipants={canUseSuperUserAdvancedFeatures} 
-        canAddMonitoring={(canManageCourse && isCourseActive) || canUseFederalManagerAdvancedFeatures || canEditDeleteInactiveCourse}
+        canImportParticipants={can('canImportParticipants')}
+        canCleanParticipantData={can('canCleanParticipantData')} 
+        canBulkEditParticipants={can('canBulkEditParticipants')}
+        canManageCourseBin={canAccessRecycleBin}
+        canAddMonitoring={(canManageCourse && isCourseActive) || canManageInactive || canEditDeleteInactiveCourse}
         canEditDeleteParticipantActiveCourse={canManageCourse} 
         canEditDeleteParticipantInactiveCourse={canEditDeleteInactiveCourse}
         canManageCertificates={canManageCourseCertificates}
-        canUseSuperUserAdvancedFeatures={canUseSuperUserAdvancedFeatures}
-        canUseFederalManagerAdvancedFeatures={canUseFederalManagerAdvancedFeatures}
     />
 )}
 
@@ -2647,7 +2646,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                 onSaveTest={handleSaveParticipantTest} 
                 onCancel={() => setActiveCoursesTab(selectedParticipantId ? 'participants' : 'courses')}
                 onSave={() => { setActiveCoursesTab('participants'); onBatchUpdate(); }} 
-                canManageTests={canManageCourse || canUseFederalManagerAdvancedFeatures} 
+                canManageTests={canManageCourse || canManageInactive} 
                 onSaveParticipant={async (participantData, facilityUpdateData) => {
                     const savedParticipant = await saveParticipantAndSubmitFacilityUpdate(participantData, facilityUpdateData, currentUserIdentifier);
                     if (facilityUpdateData) setToast({ show: true, message: t('course_page.toast.facility_update_submitted', 'Facility update submitted for approval.'), type: 'info' });
@@ -2661,7 +2660,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                 <CpcmOsceView
                     participants={participants}
                     selectedParticipantId={selectedParticipantId}
-                    canEdit={canManageCourse || canUseFederalManagerAdvancedFeatures}
+                    canEdit={canManageCourse || canManageInactive}
                     assessorName={currentUserIdentifier}
                     onSaved={onBatchUpdate}
                 />
@@ -2838,7 +2837,7 @@ const SearchableSelect = ({ label, options, value, onChange, onOpenNewForm, plac
 export function CourseForm({ 
     courseType, initialData, facilitatorsList, fundersList, onCancel, onSave, 
     federalCoordinatorsList = [], stateCoordinatorsList = [], localityCoordinatorsList = [],
-    userStates, userLocalities, canUseFederalManagerAdvancedFeatures, canUseSuperUserAdvancedFeatures
+    userStates, userLocalities, canSaveIncompleteCourse = false
 }) {
     // --- BINDING LATEST NAMES ---
     const getFacName = (id, oldName) => {
@@ -3223,8 +3222,8 @@ export function CourseForm({
             facilitators: L('تعيين ميسر واحد على الأقل', 'At least one facilitator'),
         };
         const missingFields = Object.keys(missing).filter(k => missing[k]);
-        // A super user may save with required fields still empty.
-        if (missingFields.length > 0 && !canUseSuperUserAdvancedFeatures) {
+        // Save incomplete courses (Admin > Courses) may save with required fields still empty.
+        if (missingFields.length > 0 && !canSaveIncompleteCourse) {
             setShowErrors(true);
             const firstMissing = Object.keys(SECTION_FIELDS).find(sec => STEP_IDS.includes(sec) && missingIn(sec) > 0);
             if (firstMissing) setStepId(firstMissing);
@@ -3603,9 +3602,9 @@ export function CourseForm({
                 {stepId === 'review' && (
                     <section className="mb-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                         <h3 className="mb-3 text-base font-bold text-slate-900">{L('راجع الدورة قبل الحفظ', 'Check the course before saving')}</h3>
-                        {canUseSuperUserAdvancedFeatures && Object.values(missing).some(Boolean) && (
+                        {canSaveIncompleteCourse && Object.values(missing).some(Boolean) && (
                             <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
-                                {L('بعض الحقول الإلزامية فارغة. يمكنك الحفظ لأنك مستخدم خارق.', 'Some required fields are empty. You can still save because you are a super user.')}
+                                {L('بعض الحقول الإلزامية فارغة. يمكنك الحفظ لأن لديك صلاحية حفظ الدورات غير المكتملة.', 'Some required fields are empty. You can still save because you may save incomplete courses.')}
                             </p>
                         )}
                     <div dir={isAr ? 'rtl' : 'ltr'} className="space-y-2">

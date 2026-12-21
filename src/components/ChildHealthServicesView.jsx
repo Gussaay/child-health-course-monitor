@@ -1100,7 +1100,8 @@ const ChildHealthServicesView = ({
     const [statusData, setStatusData] = useState(null);
 
     // From the person's permissions (Admin > Manage Role Permissions), not their role name.
-    const isSuperUserOrFed = !!(permissions?.canUseSuperUserAdvancedFeatures || permissions?.manageScope === 'federal');
+    // Coverage KPIs history (Admin > Manage Role Permissions > Child Health Services).
+    const isSuperUserOrFed = !!permissions?.canViewCoverageHistory;
 
     const getBaseUrl = () => publicBaseUrl();
 

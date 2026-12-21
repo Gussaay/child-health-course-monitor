@@ -746,8 +746,8 @@ export default function SurveyView({ permissions = {} }) {
     const isArabic = i18n.language === 'ar';
     // Edit switch for Surveys (Admin > permissions > Modules); before it existed,
     // the Supervision manage permission decided.
-    const canEdit = !!(permissions.modulesEdit?.survey ?? permissions.canManageSupervision ?? permissions.canUseFederalManagerAdvancedFeatures);
-    const canEmptyBin = !!permissions.canUseFederalManagerAdvancedFeatures;
+    const canEdit = !!(permissions.modulesEdit?.survey ?? permissions.canManageSupervision);
+    const canEmptyBin = !!permissions.canManageSurveyBin;
     const { surveyResponses, fetchSurveyResponses, isLoading } = useDataCache();
 
     const [surveyId, setSurveyId] = useState(null);

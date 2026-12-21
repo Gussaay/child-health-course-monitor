@@ -122,6 +122,9 @@ const ROLES = ["super_user", "federal_manager"];
 function mayUseDhis2(access) {
   if (!access) return false;
   const p = access.permissions || {};
+  // The DHIS2 Live switch in Admin > Manage Role Permissions decides when set.
+  const sw = p.moduleAccess && p.moduleAccess.dhis2Live;
+  if (typeof sw === "boolean") return sw;
   if (p.canUseDhis2 === true || p.canUseSuperUserAdvancedFeatures === true
     || p.canUseFederalManagerAdvancedFeatures === true) return true;
   return (access.roles || []).some((r) => ROLES.includes(String(r).toLowerCase()));

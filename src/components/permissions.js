@@ -1,5 +1,5 @@
 // src/components/permissions.js
-import { MODULES, mergeModuleAccess, limitToRoleWideGrants } from './moduleRegistry.js';
+import { MODULES, ADVANCED_FEATURES, mergeModuleAccess, limitToRoleWideGrants } from './moduleRegistry.js';
 
 export const ALL_PERMISSIONS = {
     canViewCourse: false,
@@ -20,6 +20,11 @@ export const ALL_PERMISSIONS = {
     canManageSkillsMentorship: false,
     canAddMentorshipVisit: false, 
     canApproveSubmissions: false,
+    // The two old all-in-one switches. No longer shown or used to open tools:
+    // each tool is now its own permission (moduleRegistry.js ADVANCED_FEATURES).
+    // Still stored, because a role or person saved before the split takes its
+    // tools from them once (seedAdvancedFeatures), and modules nobody has set
+    // yet use them as their default (moduleRegistry.js defaultAccess/editDefault).
     canUseSuperUserAdvancedFeatures: false,
     canUseFederalManagerAdvancedFeatures: false,
     manageScope: 'none',
@@ -27,6 +32,7 @@ export const ALL_PERMISSIONS = {
     manageTimePeriod: 'course_period_only',
     canViewDashboard: false,
     canViewAdmin: false,
+    canViewResourceMonitor: false,
     canViewLocalityPlan: false,
     canEditLocalityPlan: false,
     canViewSupplyChain: false,
@@ -40,10 +46,35 @@ export const ALL_PERMISSIONS = {
     // See learners' progress in the online courses, for the people within the
     // holder's management scope (functions/onlineProgressReport.js scopeOf).
     canViewOnlineLearnerProgress: false,
-    // Course Manager and Protocol Manager modules; derived from
-    // canUseFederalManagerAdvancedFeatures (federal managers and super users).
+    // Course Manager and Protocol Manager modules (federal managers and super
+    // users by default).
     canManageOnlineLearners: false,
+    // Each former advanced tool (moduleRegistry.js ADVANCED_FEATURES).
+    ...Object.fromEntries(ADVANCED_FEATURES.map((f) => [f.key, false])),
 };
+
+// The old switch a feature came from.
+const tierOn = (perms, tier) => (tier === 'su'
+    ? !!perms.canUseSuperUserAdvancedFeatures
+    : !!(perms.canUseFederalManagerAdvancedFeatures || perms.canUseSuperUserAdvancedFeatures));
+
+// Fills in each advanced feature a permission map has no entry for, from the
+// old switch it came from, so a role or person saved before the split keeps
+// exactly the tools they had. A map with an entry is left as the
+// administrator set it. Returns a NEW object.
+export const seedAdvancedFeatures = (perms) => {
+    const out = { ...(perms || {}) };
+    // A map that never held the old switches says nothing about the tools:
+    // leave them missing, so the role's defaults fill them in.
+    if (typeof out.canUseSuperUserAdvancedFeatures !== 'boolean' && typeof out.canUseFederalManagerAdvancedFeatures !== 'boolean') return out;
+    for (const f of ADVANCED_FEATURES) {
+        if (typeof out[f.key] !== 'boolean') out[f.key] = tierOn(out, f.tier);
+    }
+    return out;
+};
+
+// The keys the admin page does not show: the two old switches.
+export const HIDDEN_PERMISSION_KEYS = ['canUseSuperUserAdvancedFeatures', 'canUseFederalManagerAdvancedFeatures'];
 
 export const ALL_PERMISSION_KEYS = Object.keys(ALL_PERMISSIONS);
 
@@ -52,12 +83,12 @@ export const ALL_PERMISSION_KEYS = Object.keys(ALL_PERMISSIONS);
 // permission in its System / Advanced / Scope list, which is built from this.
 // Together they cover ALL_PERMISSIONS, so a permission added above can always
 // be assigned there and never exists only in code.
-const SYSTEM_PERMISSION_ORDER = ['canUseSuperUserAdvancedFeatures', 'canUseFederalManagerAdvancedFeatures', 'canApproveSubmissions', 'canManageOnlineLearners', 'manageScope', 'manageLocation', 'manageTimePeriod', 'canViewAdmin', 'canViewDashboard'];
+const SYSTEM_PERMISSION_ORDER = ['canApproveSubmissions', 'canManageOnlineLearners', 'manageScope', 'manageLocation', 'manageTimePeriod', 'canViewAdmin', 'canViewDashboard'];
 export const MODULE_PERMISSION_KEYS = MODULES.flatMap((m) => [m.viewKey, m.editKey, ...(m.extraKeys || [])].filter(Boolean));
 export const SYSTEM_PERMISSION_KEYS = [
     ...SYSTEM_PERMISSION_ORDER,
     ...ALL_PERMISSION_KEYS.filter((k) => !SYSTEM_PERMISSION_ORDER.includes(k)),
-].filter((k) => k in ALL_PERMISSIONS && !MODULE_PERMISSION_KEYS.includes(k));
+].filter((k) => k in ALL_PERMISSIONS && !MODULE_PERMISSION_KEYS.includes(k) && !HIDDEN_PERMISSION_KEYS.includes(k));
 
 // Returns a NEW object. The previous version mutated its argument and returned
 // the same reference, so calling it on a shared constant — e.g.
@@ -87,13 +118,6 @@ export const applyDerivedPermissions = (permissions) => {
     if (basePermissions.canManageOnlineCourses) {
         basePermissions.canViewOnlineCourses = true;
     }
-    // Course Manager and Protocol Manager (main site only, siteMode.js) and
-    // approving submissions come with the federal manager features, and can
-    // also be given on their own in Admin > Manage Role Permissions.
-    if (basePermissions.canUseFederalManagerAdvancedFeatures) {
-        basePermissions.canManageOnlineLearners = true;
-        basePermissions.canApproveSubmissions = true;
-    }
     // NEW RULE: If a user can add or manage courses, they must inherently be able to view them
     if (basePermissions.canAddCourse || basePermissions.canManageCourse) {
         basePermissions.canViewCourse = true;
@@ -106,8 +130,6 @@ export const applyDerivedPermissions = (permissions) => {
 // still give it on its own. Keys are the implied permission; `by` the settings
 // that include it.
 export const IMPLIED_PERMISSIONS = {
-    canApproveSubmissions: { by: ['canUseFederalManagerAdvancedFeatures'], holds: (p) => !!p.canUseFederalManagerAdvancedFeatures },
-    canManageOnlineLearners: { by: ['canUseFederalManagerAdvancedFeatures'], holds: (p) => !!p.canUseFederalManagerAdvancedFeatures },
     canViewDashboard: { by: ['manageScope', 'canViewCourse', 'canAddCourse', 'canManageCourse'], holds: (p) => (p.manageScope && p.manageScope !== 'none') || !!(p.canViewCourse || p.canAddCourse || p.canManageCourse) },
 };
 
@@ -154,7 +176,7 @@ export const mergeRolePermissions = (rolesArray, globalPermissionsMap) => {
         const stored = globalPermissionsMap?.[role];
         const fallback = DEFAULT_ROLE_PERMISSIONS[role] || {};
         const hasStored = stored && typeof stored === 'object' && Object.keys(stored).length > 0;
-        const perms = hasStored ? { ...fallback, ...stored } : fallback;
+        const perms = hasStored ? { ...fallback, ...seedAdvancedFeatures(stored) } : fallback;
         rolePermsList.push(applyDerivedPermissions(perms));
         
         Object.keys(perms).forEach(key => {
@@ -214,11 +236,14 @@ const SUPER_USER_PERMS = {
     ...MENTORSHIP_MGMT_STANDARD, 
     ...ADVANCED_PERMS_NONE, 
     canViewAdmin: true, 
+    canViewResourceMonitor: true,
     canUseSuperUserAdvancedFeatures: true,          
     canUseFederalManagerAdvancedFeatures: true, 
     canManageCertificates: true, 
     canApproveCertificates: true,
     canApproveCourses: true,
+    canApproveSubmissions: true,
+    canManageOnlineLearners: true,
     canViewLocalityPlan: true,
     canViewSupplyChain: true,
     canManageSupplyChain: true,
@@ -245,6 +270,8 @@ const FEDERAL_MANAGER_PERMS = {
     canManageCertificates: true, 
     canApproveCertificates: true,
     canApproveCourses: true,
+    canApproveSubmissions: true,
+    canManageOnlineLearners: true,
     canViewSupplyChain: true,
     canManageSupplyChain: true,
     canManagePopulation: true,
@@ -292,9 +319,10 @@ export const resolveProfilePermissions = (roles, storedPerms, blueprint) => {
         // A permission added after this person's map was saved (it has no
         // entry for it) follows their roles until an administrator sets it,
         // so introducing one never silently takes a right away.
-        const missing = ALL_PERMISSION_KEYS.filter((key) => !(key in storedPerms))
+        const seeded = seedAdvancedFeatures(storedPerms);
+        const missing = ALL_PERMISSION_KEYS.filter((key) => !(key in seeded))
             .reduce((acc, key) => ({ ...acc, [key]: resolved[key] }), {});
-        return applyDerivedPermissions({ ...allFalse, ...missing, ...storedPerms });
+        return applyDerivedPermissions({ ...allFalse, ...missing, ...seedAdvancedFeatures(storedPerms) });
     }
     return applyDerivedPermissions({ ...allFalse, ...resolved });
 };
@@ -310,16 +338,23 @@ export const isPlainAccount = (roles) => {
     return !list.some((r) => STAFF_ROLES.includes(r));
 };
 
+// Built-in roles get each advanced feature exactly when they had its old switch.
+const withFeatures = (perms) => {
+    const out = { ...perms };
+    ADVANCED_FEATURES.forEach((f) => { out[f.key] = tierOn(perms, f.tier); });
+    return applyDerivedPermissions(out);
+};
+
 export const DEFAULT_ROLE_PERMISSIONS = {
-    'super_user': applyDerivedPermissions(SUPER_USER_PERMS),
-    'federal_manager': applyDerivedPermissions(FEDERAL_MANAGER_PERMS),
-    'states_manager': applyDerivedPermissions(STATES_MANAGER_PERMS),
-    'locality_manager': applyDerivedPermissions(LOCALITY_MANAGER_PERMS),
-    'federal_coordinator': applyDerivedPermissions(FEDERAL_COORDINATOR_PERMS),
-    'facilitator': applyDerivedPermissions(FACILITATOR_PERMS),
-    'state_coordinator': applyDerivedPermissions(STATE_COORDINATOR_PERMS),
-    'course_coordinator': applyDerivedPermissions(COURSE_COORDINATOR_PERMS),
-    'user': applyDerivedPermissions(USER_PERMS),
+    'super_user': withFeatures(SUPER_USER_PERMS),
+    'federal_manager': withFeatures(FEDERAL_MANAGER_PERMS),
+    'states_manager': withFeatures(STATES_MANAGER_PERMS),
+    'locality_manager': withFeatures(LOCALITY_MANAGER_PERMS),
+    'federal_coordinator': withFeatures(FEDERAL_COORDINATOR_PERMS),
+    'facilitator': withFeatures(FACILITATOR_PERMS),
+    'state_coordinator': withFeatures(STATE_COORDINATOR_PERMS),
+    'course_coordinator': withFeatures(COURSE_COORDINATOR_PERMS),
+    'user': withFeatures(USER_PERMS),
 };
 
 export const ROLES = {
@@ -333,6 +368,9 @@ export const ROLES = {
     'course_coordinator': 'Course Coordinator',
     'user': 'Standard User',
 };
+
+// English titles where the key alone reads badly (the admin page falls back to them).
+export const PERMISSION_TITLES = Object.fromEntries(ADVANCED_FEATURES.map((f) => [f.key, f.label]));
 
 export const PERMISSION_DESCRIPTIONS = {
     canViewCourse: "Allow user to view course list, details, and reports.",
@@ -348,13 +386,14 @@ export const PERMISSION_DESCRIPTIONS = {
     canViewSkillsMentorship: "Allow user to view the Skills Mentorship module, dashboard, and history.",
     canManageSkillsMentorship: "Allow user to manage skills mentorship data.",
     canAddMentorshipVisit: "Allow user to add new skills mentorship visits.", 
-    canApproveSubmissions: "Approve/Reject submissions for Facilitators, Program Teams and Health Facilities. Included with Federal Manager Advanced Features.",
+    canApproveSubmissions: "Approve/Reject submissions for Facilitators, Program Teams and Health Facilities.",
     canUseSuperUserAdvancedFeatures: "ADVANCED: Allows bulk operations (import, clean, migrate, check).", 
     canUseFederalManagerAdvancedFeatures: "ADVANCED: Allows managing inactive items, Final Reports, enables all HR Management, and grants approval rights.", 
     manageScope: "Defines the scope (Federal, State, Locality, or Course level) for management actions.",
     manageLocation: "The specific location filter for management actions.",
     manageTimePeriod: "Limits course/monitoring management actions.",
     canViewAdmin: "Access the Admin Dashboard.",
+    canViewResourceMonitor: "Open the Resource Monitor (database reads and writes).",
     canViewLocalityPlan: "View the bottom-up Locality Plan.",
     canEditLocalityPlan: "Edit the bottom-up Locality Plan.",
     canViewSupplyChain: "View Supply Management: essential lists, forecasting and the supply chain.",
@@ -366,6 +405,7 @@ export const PERMISSION_DESCRIPTIONS = {
     canViewOnlineCourses: "Take the self-paced online training courses.",
     canManageOnlineCourses: "Create and edit online courses, modules and content.",
     canViewOnlineLearnerProgress: "See learners' progress in the online courses, for the people in the holder's management scope (federal: everyone, state: their state, locality: their locality).",
-    canManageOnlineLearners: "Open the online Course Manager and Protocol Manager (learners' progress and guides). Included with Federal Manager Advanced Features.",
-    canViewDashboard: "Open the dashboard. Also on for anyone who can view courses or has a management scope."
+    canManageOnlineLearners: "Open the online Course Manager and Protocol Manager (learners' progress and guides).",
+    canViewDashboard: "Open the dashboard. Also on for anyone who can view courses or has a management scope.",
+    ...Object.fromEntries(ADVANCED_FEATURES.map((f) => [f.key, f.description])),
 };

@@ -133,10 +133,11 @@ export default function LocalityPlanView({ permissions, userStates, userLocaliti
         isLoading 
     } = useDataCache();
     
-    const isLocalityManager = permissions?.role === 'locality_manager' || permissions?.manageScope === 'locality';
-    const isSuperUser = permissions?.canUseSuperUserAdvancedFeatures;
-    const canEditPlan = isLocalityManager || isSuperUser;
-    const isFederalManager = permissions?.canUseFederalManagerAdvancedFeatures || permissions?.manageScope === 'federal';
+    // From the person's permissions (Admin > Manage Role Permissions >
+    // Bottom-up Planning), not their role name.
+    const isLocalityManager = permissions?.manageScope === 'locality';
+    const canEditPlan = !!(permissions?.canEditLocalityPlan || permissions?.canEditAnyLocalityPlan);
+    const isFederalManager = permissions?.manageScope === 'federal';
 
     const [activeTab, setActiveTab] = useState('master'); 
     const [rememberedGlobalFilter, setGlobalFilter] = useRememberedState('localityPlan.filters', () => ({

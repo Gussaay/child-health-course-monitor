@@ -59,7 +59,8 @@ export default function CompiledReportView({ allCourses, allParticipants, allHea
     const fetchCourses = dataCache?.fetchCourses;
     // The app's resolved profile (hooks/useCurrentProfile.js).
     const profile = useCurrentProfile();
-    const isSuperUser = !!user && !!profile.permissions?.canUseSuperUserAdvancedFeatures;
+    // Coverage baseline (Admin > Manage Role Permissions > Courses).
+    const isSuperUser = !!user && !!profile.permissions?.canManageCoverageBaseline;
 
     // --- Coverage Auto Fetch State ---
     const [isCoverageModalOpen, setIsCoverageModalOpen] = useState(false);

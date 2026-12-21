@@ -2182,7 +2182,6 @@ export default function App() {
         }
     }, [selectedCourseId, courseDetailsCache, courseDetailsLoading]); 
 
-    const canSeeAllData = useMemo(() => permissions.canUseSuperUserAdvancedFeatures || permissions.canUseFederalManagerAdvancedFeatures, [permissions]);
 
     const locationCourses = useMemo(() => {
         if (!allCourses) return [];
@@ -2331,11 +2330,11 @@ export default function App() {
         const viewPermissions = {
             'landing': true, 'dashboard': !!permissions.modules?.dashboard, 'admin': permissions.canViewAdmin, 'imciForm': !!permissions.modules?.imciForm, 'humanResources': permissions.canViewHumanResource,
             'courses': permissions.canViewCourse, 'courseDetails': permissions.canViewCourse, 'participants': permissions.canViewCourse, 'reports': permissions.canViewCourse,
-           'observe': (permissions.canManageCourse && isCourseActive) || permissions.canUseFederalManagerAdvancedFeatures || permissions.manageTimePeriod === 'anytime',
-           'monitoring': (permissions.canManageCourse && isCourseActive) || permissions.canUseFederalManagerAdvancedFeatures || permissions.manageTimePeriod === 'anytime',
+           'observe': (permissions.canManageCourse && isCourseActive) || permissions.canManageInactiveCourses || permissions.manageTimePeriod === 'anytime',
+           'monitoring': (permissions.canManageCourse && isCourseActive) || permissions.canManageInactiveCourses || permissions.manageTimePeriod === 'anytime',
             'courseForm': permissions.canManageCourse || permissions.canAddCourse, 'participantForm': permissions.canManageCourse, 'facilitatorForm': permissions.canManageHumanResource,
             'courseReport': permissions.canViewCourse, 'participantReport': permissions.canViewCourse, 'facilitatorReport': permissions.canViewHumanResource,
-            'finalReport': permissions.canViewCourse, 'participantMigration': permissions.canUseSuperUserAdvancedFeatures, 'childHealthServices': permissions.canViewFacilities,
+            'finalReport': permissions.canViewCourse, 'participantMigration': permissions.canBulkEditParticipants, 'childHealthServices': permissions.canViewFacilities,
             'skillsMentorship': permissions.canViewSkillsMentorship, 'mentorshipDashboard': !!permissions.modules?.mentorshipDashboard, 'facilitators': permissions.canViewHumanResource, 'programTeams': permissions.canViewHumanResource,
             'partnersPage': permissions.canViewHumanResource, 'attendanceManager': permissions.canManageCourse, 
             'projects': !!permissions.modules?.projects,
@@ -2697,7 +2696,7 @@ export default function App() {
     }, [permissions.canManageHumanResource, selectedFacilitatorId, navigate, fetchFacilitators, t]);
 
     const handleAddFinalReport = useCallback(async (courseId) => {
-        if (!permissions.canUseFederalManagerAdvancedFeatures) return;
+        if (!permissions.canManageFinalReports) return;
         const courseToReport = (allCourses || []).find(c => c.id === courseId);
         if (!courseToReport) return;
         setFinalReportCourse(courseToReport); setSelectedCourseId(courseId); setLoading(true);
@@ -2731,7 +2730,7 @@ export default function App() {
     // It also carries the signed copy of the report, which this handler had no
     // notion of at all.
     const handleSaveFinalReport = useCallback(async (reportData) => {
-        if (!permissions.canUseFederalManagerAdvancedFeatures) return;
+        if (!permissions.canManageFinalReports) return;
         setLoading(true);
         try {
             const currentUserIdentifier = user?.displayName || user?.email || 'Unknown User';
@@ -2747,7 +2746,7 @@ export default function App() {
     }, [permissions, user, mergeIntoCache, t]);
 
     const handleEditFinalReport = useCallback(async (courseId) => {
-        if (!permissions.canUseFederalManagerAdvancedFeatures) return;
+        if (!permissions.canManageFinalReports) return;
         const courseToEditReport = (allCourses || []).find(c => c.id === courseId);
         if (!courseToEditReport) { setToast({ show: true, message: t('app_extra.toast.course_not_found', 'Course not found.'), type: 'error' }); return; }
         setFinalReportCourse(courseToEditReport); setSelectedCourseId(courseId); setLoading(true);
@@ -2856,12 +2855,11 @@ export default function App() {
                 loadingDetails={loading || (selectedCourseId && courseDetailsLoading)} 
                 canManageCourse={permissions.canManageCourse} 
                 canAddCourse={permissions.canAddCourse}
-                canUseSuperUserAdvancedFeatures={permissions.canUseSuperUserAdvancedFeatures}
-                canUseFederalManagerAdvancedFeatures={permissions.canUseFederalManagerAdvancedFeatures} canEditDeleteActiveCourse={permissions.canManageCourse} 
+                permissions={permissions} canEditDeleteActiveCourse={permissions.canManageCourse} 
                 canManageCertificates={permissions.canManageCertificates}
                 canApproveCertificates={permissions.canApproveCertificates}
                 canApproveCourses={permissions.canApproveCourses}
-                canEditDeleteInactiveCourse={permissions.canUseFederalManagerAdvancedFeatures || (permissions.canManageCourse && permissions.manageTimePeriod === 'anytime')}
+                canEditDeleteInactiveCourse={permissions.canManageInactiveCourses || (permissions.canManageCourse && permissions.manageTimePeriod === 'anytime')}
                 manageLocation={permissions.manageLocation}
                 facilitatorsList={allFacilitators || []} 
                 currentUserRole={userRole}
@@ -2871,9 +2869,9 @@ export default function App() {
                 return permissions.canViewFacilities ? (
                     <ChildHealthServicesView
                         permissions={permissions} setToast={setToast} userStates={userStates} userLocalities={userLocalities}
-                        canManageFacilities={permissions.canManageFacilities} canBulkUploadFacilities={permissions.canUseSuperUserAdvancedFeatures}
-                        canCleanFacilityData={permissions.canUseSuperUserAdvancedFeatures} canFindFacilityDuplicates={permissions.canUseSuperUserAdvancedFeatures}
-                        canCheckFacilityLocations={permissions.canUseSuperUserAdvancedFeatures}
+                        canManageFacilities={permissions.canManageFacilities} canBulkUploadFacilities={permissions.canBulkUploadFacilities}
+                        canCleanFacilityData={permissions.canCleanFacilityData} canFindFacilityDuplicates={permissions.canFindFacilityDuplicates}
+                        canCheckFacilityLocations={permissions.canCheckFacilityLocations}
                     />
                 ) : null;
 
@@ -2895,14 +2893,14 @@ export default function App() {
                 // filters, and the Admin tab for those allowed); everyone else the
                 // public one, from anonymous data (functions/publicMentorshipCopy.js).
                 return permissions.canViewSkillsMentorship ? (
-                    <SkillsMentorshipView key="mentorshipDashboard" openDashboard onExitToMain={() => navigate('landing')} setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} canBulkUploadMentorships={permissions.canUseSuperUserAdvancedFeatures} />
+                    <SkillsMentorshipView key="mentorshipDashboard" openDashboard onExitToMain={() => navigate('landing')} setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} canBulkUploadMentorships={permissions.canBulkUploadMentorships} />
                 ) : (
                     <SkillsMentorshipView key="mentorshipDashboardPublic" setToast={setToast} permissions={{ canViewSkillsMentorship: true, manageScope: 'none' }} userStates={[]} userLocalities={[]} publicDashboardMode publicDashboardParams={{}} />
                 );
 
             case 'skillsMentorship':
                 return permissions.canViewSkillsMentorship ? (
-                    <SkillsMentorshipView key="skillsMentorship" setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} canBulkUploadMentorships={permissions.canUseSuperUserAdvancedFeatures} />
+                    <SkillsMentorshipView key="skillsMentorship" setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} canBulkUploadMentorships={permissions.canBulkUploadMentorships} />
                 ) : null;
 
            case 'supplyManagement':
@@ -2941,7 +2939,7 @@ case 'meetings':
                 return ( <Suspense fallback={<PageSkeleton />}><DownloadedFilesView onBack={goBack} setToast={setToast} /></Suspense> );
 
             case 'monitoring': case 'observe':
-                const canMonitor = (permissions.canManageCourse && isCourseActive) || permissions.canUseFederalManagerAdvancedFeatures || permissions.manageTimePeriod === 'anytime';
+                const canMonitor = (permissions.canManageCourse && isCourseActive) || permissions.canManageInactiveCourses || permissions.manageTimePeriod === 'anytime';
                 return canMonitor ? (selectedCourse && currentParticipant && <ObservationView course={selectedCourse} participant={currentParticipant} participants={courseDetails.participants} onChangeParticipant={(id) => setSelectedParticipantId(id)} initialCaseToEdit={editingCaseFromReport} />) : null;
 
             case 'participantReport': return permissions.canViewCourse ? (
@@ -2955,7 +2953,7 @@ case 'meetings':
                 />
             ) : null;
 
-            case 'courseReport': return permissions.canViewCourse ? (selectedCourse && <CourseReportView course={selectedCourse} onSaveFinalReport={permissions.canUseFederalManagerAdvancedFeatures ? handleSaveFinalReport : undefined} onFinalReportChanged={(saved) => setCourseDetailsCache(prev => ({ ...prev, [selectedCourse.id]: { ...prev[selectedCourse.id], finalReport: saved } }))} isLoadingData={courseDetails.participants === null || courseDetails.allObs === null} loadFailed={!!courseDetails.loadFailed} onRetry={() => { setCourseDetailsCache(prev => { const next = { ...prev }; delete next[selectedCourse.id]; return next; }); handleOpenCourseReport(selectedCourse.id); }} participants={reportDetails.participants} allObs={reportDetails.allObs} allCases={reportDetails.allCases} participantTests={reportDetails.participantTests || undefined} finalReportData={courseDetails.finalReport} onBack={goBack} onEditFinalReport={handleEditFinalReport} onDeletePdf={handleDeletePdf} onViewParticipantReport={(pid) => { setSelectedParticipantId(pid); navigate('participantReport'); }} onShare={(course) => handleShare(course, 'course')} setToast={setToast} allHealthFacilities={healthFacilities} />) : null;
+            case 'courseReport': return permissions.canViewCourse ? (selectedCourse && <CourseReportView course={selectedCourse} onSaveFinalReport={permissions.canManageFinalReports ? handleSaveFinalReport : undefined} onFinalReportChanged={(saved) => setCourseDetailsCache(prev => ({ ...prev, [selectedCourse.id]: { ...prev[selectedCourse.id], finalReport: saved } }))} isLoadingData={courseDetails.participants === null || courseDetails.allObs === null} loadFailed={!!courseDetails.loadFailed} onRetry={() => { setCourseDetailsCache(prev => { const next = { ...prev }; delete next[selectedCourse.id]; return next; }); handleOpenCourseReport(selectedCourse.id); }} participants={reportDetails.participants} allObs={reportDetails.allObs} allCases={reportDetails.allCases} participantTests={reportDetails.participantTests || undefined} finalReportData={courseDetails.finalReport} onBack={goBack} onEditFinalReport={handleEditFinalReport} onDeletePdf={handleDeletePdf} onViewParticipantReport={(pid) => { setSelectedParticipantId(pid); navigate('participantReport'); }} onShare={(course) => handleShare(course, 'course')} setToast={setToast} allHealthFacilities={healthFacilities} />) : null;
 
             case 'facilitatorForm':
                 return permissions.canManageHumanResource ? (<FacilitatorForm 
@@ -2972,7 +2970,7 @@ case 'meetings':
                 return (
                     <FinalReportManager
                         course={finalReportCourse || selectedCourse} participants={reportDetails.participants} initialData={courseDetails.finalReport}
-                        onSave={handleSaveFinalReport} onCancel={goBack} canUseFederalManagerAdvancedFeatures={permissions.canUseFederalManagerAdvancedFeatures}
+                        onSave={handleSaveFinalReport} onCancel={goBack} canEditFinalReport={permissions.canManageFinalReports}
                     />
                 );
             case 'attendanceManager':
@@ -3089,7 +3087,7 @@ case 'meetings':
     else if (isPublicProjectsView) {
         mainContent = (
              <Suspense fallback={<PageSkeleton />}>
-                 <ProjectTrackerView permissions={{ canUseFederalManagerAdvancedFeatures: false }} />
+                 <ProjectTrackerView permissions={{}} />
              </Suspense>
         );
     }
@@ -3285,7 +3283,7 @@ case 'meetings':
             mainContent = (
                 <SkillsMentorshipView
                     setToast={setToast} permissions={permissions} userRoles={userRoles} userStates={userStates} userLocalities={userLocalities} 
-                    publicSubmissionMode={true} publicServiceType={publicMentorshipProps.serviceType} canBulkUploadMentorships={permissions.canUseSuperUserAdvancedFeatures}
+                    publicSubmissionMode={true} publicServiceType={publicMentorshipProps.serviceType} canBulkUploadMentorships={permissions.canBulkUploadMentorships}
                 />
             );
         }
@@ -3329,7 +3327,7 @@ case 'meetings':
                             refetchData();
                         }}
                         initialParticipantId={findLinkedParticipant(publicTestData.participants, publicTestData.course.id, user)?.id || ''}
-                        isPublicView={true} canManageTests={permissions.canUseFederalManagerAdvancedFeatures} testType={publicTestType}
+                        isPublicView={true} canManageTests={permissions.canManageInactiveCourses} testType={publicTestType}
                     />
                 </Suspense>
             );
@@ -4050,7 +4048,7 @@ case 'meetings':
                 }}
             />
 
-            {permissions.canUseSuperUserAdvancedFeatures && isMonitorVisible && (
+            {permissions.canViewResourceMonitor && isMonitorVisible && (
                 <ResourceMonitor counts={operationCounts} onReset={handleResetMonitor} onDismiss={handleDismissMonitor} />
             )}
 

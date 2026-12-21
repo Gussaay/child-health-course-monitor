@@ -137,6 +137,11 @@ describe('who may use DHIS2', () => {
         expect(mayUseDhis2({ roles: ['states_manager'], permissions: { canUseDhis2: true } })).toBe(true);
     });
 
+    it('follows the DHIS2 Live switch from the Admin tab when it is set', () => {
+        expect(mayUseDhis2({ roles: ['federal_manager'], permissions: { moduleAccess: { dhis2Live: false } } })).toBe(false);
+        expect(mayUseDhis2({ roles: ['states_manager'], permissions: { moduleAccess: { dhis2Live: true } } })).toBe(true);
+    });
+
     it('nobody else', () => {
         [
             { roles: ['user'], permissions: {} },

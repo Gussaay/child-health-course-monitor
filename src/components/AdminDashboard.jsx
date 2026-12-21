@@ -37,6 +37,8 @@ import {
     DEFAULT_ROLE_PERMISSIONS,
     ROLES,
     PERMISSION_DESCRIPTIONS,
+    PERMISSION_TITLES,
+    seedAdvancedFeatures,
     IMPLIED_PERMISSIONS,
     isImpliedPermission,
     setPermission,
@@ -44,7 +46,7 @@ import {
     SYSTEM_PERMISSION_KEYS,
     isPlainAccount
 } from './permissions';
-import { MODULES, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDefault, setModuleAccess, setModuleEdit, setModuleExtra, limitToRoleWideGrants, keepPersonalGrants } from './moduleRegistry.js';
+import { MODULES, materializeModuleChoices, moduleAllowed, moduleChoice, moduleEditAllowed, moduleEditIsDefault, setModuleAccess, setModuleEdit, setModuleExtra, limitToRoleWideGrants, keepPersonalGrants } from './moduleRegistry.js';
 import { confirmDialog } from './dialogs';
 import { useRememberedState } from '../utils/rememberedState';
 import { useTranslation } from 'react-i18next';
@@ -171,7 +173,7 @@ const ModuleAccessSection = ({ currentPermissions, onModuleChange, disabled, pla
                                     {m.extraKeys.map((key) => (
                                         <label key={key} className="flex items-center justify-between gap-3">
                                             <span className="min-w-0">
-                                                <span className="block text-sm font-bold text-gray-700">{t(`admin_pages.admin_dashboard.perm_titles.${key}`, key.replace(/([A-Z])/g, ' $1').trim())}</span>
+                                                <span className="block text-sm font-bold text-gray-700">{t(`admin_pages.admin_dashboard.perm_titles.${key}`, PERMISSION_TITLES[key] || key.replace(/([A-Z])/g, ' $1').trim())}</span>
                                                 {PERMISSION_DESCRIPTIONS[key] && <span className="block text-xs text-gray-500">{t(`admin_pages.admin_dashboard.perm_desc.${key}`, PERMISSION_DESCRIPTIONS[key])}</span>}
                                             </span>
                                             <span className="flex items-center shrink-0">
@@ -456,7 +458,7 @@ export function AdminDashboard({ appRoles = [] }) {
             const updatedPermissions = Object.keys(ROLES).reduce((acc, r) => {
                 const defaultPerms = DEFAULT_ROLE_PERMISSIONS[r] || DEFAULT_ROLE_PERMISSIONS['user'];
                 const savedPerms = permissionsData[r]; 
-                let mergedPerms = { ...ALL_PERMISSIONS, ...defaultPerms, ...(savedPerms || {}) };
+                let mergedPerms = { ...ALL_PERMISSIONS, ...defaultPerms, ...(savedPerms ? seedAdvancedFeatures(savedPerms) : {}) };
                 acc[r] = applyDerivedPermissions(mergedPerms);
                 return acc;
             }, {});
@@ -831,8 +833,9 @@ export function AdminDashboard({ appRoles = [] }) {
         setLoading(true);
         try {
             const userRef = doc(db, "users", editingUserPermissions.id);
-            await updateDoc(userRef, { permissions: tempUserPermissions, lastUpdatedAt: serverTimestamp() });
-            patchUser(editingUserPermissions.id, { permissions: tempUserPermissions });
+            const toSave = materializeModuleChoices(tempUserPermissions);
+            await updateDoc(userRef, { permissions: toSave, lastUpdatedAt: serverTimestamp() });
+            patchUser(editingUserPermissions.id, { permissions: toSave });
             setToast({ show: true, message: t('admin_pages.admin_dashboard.toast.custom_updated', 'Custom permissions updated for {{name}}.', { name: editingUserPermissions.displayName }), type: "success" });
             setEditingUserPermissions(null);
         } catch (error) {
@@ -864,7 +867,7 @@ export function AdminDashboard({ appRoles = [] }) {
         setLoading(true);
         try {
             const rolesAndPermissionsWithDerived = Object.keys(rolesAndPermissions).reduce((acc, role) => {
-                const currentRolePerms = { ...ALL_PERMISSIONS, ...(rolesAndPermissions[role] || {}) };
+                const currentRolePerms = materializeModuleChoices({ ...ALL_PERMISSIONS, ...(rolesAndPermissions[role] || {}) });
                 // Standard User: only what may safely reach everyone who signs up.
                 acc[role] = applyDerivedPermissions(role === 'user' ? limitToRoleWideGrants(currentRolePerms) : currentRolePerms);
                 return acc;

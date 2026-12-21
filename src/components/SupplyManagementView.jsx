@@ -930,7 +930,7 @@ export default function SupplyManagementView({ permissions = {} }) {
                         tabs={[
                             { id: 'list', label: isArabic ? 'القائمة الأساسية' : 'Essential list', short: t('ui.short.list', 'List') },
                             { id: 'quantification', label: isArabic ? 'التقدير الكمي' : 'Quantification', short: t('ui.short.quantify', 'Quantify') },
-                            ...(permissions.canUseFederalManagerAdvancedFeatures
+                            ...(permissions.canManageSupplyBin
                                 ? [{ id: 'deleted', label: isArabic ? 'المحذوفات' : 'Deleted Items', short: t('ui.short.deleted', 'Deleted') }]
                                 : []),
                         ]}
@@ -938,7 +938,7 @@ export default function SupplyManagementView({ permissions = {} }) {
                         onTabChange={setSection}
                     />
 
-                    {section === 'deleted' && permissions.canUseFederalManagerAdvancedFeatures ? (
+                    {section === 'deleted' && permissions.canManageSupplyBin ? (
                         <Suspense fallback={<Spinner />}>
                             <DeletedItemsPanel types={['supplyItems']} />
                         </Suspense>

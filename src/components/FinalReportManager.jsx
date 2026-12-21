@@ -1944,7 +1944,8 @@ export function FinalReportsDashboard({ courseType: _courseType, courses, report
 
 export function FinalReportManager({
     course, participants, onCancel, onSave, initialData, 
-    canUseFederalManagerAdvancedFeatures,
+    // Final reports permission (Admin > Manage Role Permissions > Courses).
+    canEditFinalReport,
     // Off where the report document card already sits above this view.
     showDocument = true
 }) {
@@ -2380,7 +2381,7 @@ export function FinalReportManager({
             <PageHeader 
                 title={t('final_report.view.title', 'Final Report for {{type}} - {{state}}', { type: course.course_type, state: courseStateText(course) })} 
                 subtitle={t('final_report.view.subtitle', 'Review the summary, recommendations, and documents for this course.')} 
-                actions={canUseFederalManagerAdvancedFeatures && <Button onClick={() => setIsEditing(true)}>{t('final_report.view.edit_report', 'Edit Report')}</Button>} 
+                actions={canEditFinalReport && <Button onClick={() => setIsEditing(true)}>{t('final_report.view.edit_report', 'Edit Report')}</Button>} 
             />
             <div className="space-y-8 mt-6 p-6">
                 <div><h3 className="text-xl font-bold mb-2 text-gray-800">{t('final_report.course_summary', 'Course Summary')}</h3><p className="text-gray-700 whitespace-pre-wrap">{finalSummary}</p></div>

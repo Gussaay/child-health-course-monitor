@@ -52,8 +52,8 @@ export default function AboutDeveloperPage({ permissions }) {
     const [activeTab, setActiveTab] = useState('team');
     const [toast, setToast] = useState({ show: false, message: '', type: '' });
 
-    // The usage dashboard: Super User Advanced Features (Admin > Manage Role Permissions).
-    const isSuperUser = !!permissions?.canUseSuperUserAdvancedFeatures;
+    // The usage dashboard (Admin > Manage Role Permissions > About Team).
+    const isSuperUser = !!permissions?.canViewAboutUsage;
 
     const loadMembers = useCallback(async () => {
         try {
