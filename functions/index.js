@@ -366,6 +366,13 @@ exports.stampUsageOnWrite = require("./adminListStamp").stampUsageOnWrite;
 // Daily summary of facility, mentorship and course notifications for
 // federal managers and super users.
 exports.notificationDigest = require("./notificationDigest").notificationDigest;
+// Task manager: assignment, daily reminders, progress updates and approval of
+// overdue tasks, by push and email (taskManager.js).
+const taskManager = require("./taskManager");
+exports.taskAssigned = taskManager.taskAssigned;
+exports.updateMyTask = taskManager.updateMyTask;
+exports.reviewTask = taskManager.reviewTask;
+exports.taskDailyReminder = taskManager.taskDailyReminder;
 
 const claudeEndpoints = require("./claudeEndpoints");
 exports.claudeQuery = claudeEndpoints.claudeQuery;

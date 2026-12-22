@@ -203,6 +203,9 @@ import { useAuth } from './hooks/useAuth';
 import { SignInBox } from './auth-ui.jsx';
 import NotificationBell from './components/NotificationBell.jsx';
 import NotificationPermissionPrompt from './components/NotificationPermissionPrompt.jsx';
+import TaskAlarm from './components/TaskAlarm.jsx';
+import TaskDashboardButton from './components/TaskDashboardButton.jsx';
+import { TASK_APPROVER_ROLES } from './utils/taskRules';
 import { notify, confirmDialog, DialogHost } from './components/dialogs';
 import ErrorBoundary, { QuietBoundary } from './components/ErrorBoundary.jsx';
 import { publicBaseUrl } from './utils/publicLink';
@@ -565,7 +568,7 @@ function GreetingCard({ greeting, firstName, level, levelLabel, scope, stats, st
     );
 }
 
-function Landing({ navigate, permissions, user, userStates = [], userLocalities = [], stats = null, onAskData, onScanQr, showSummary = true }) {
+function Landing({ navigate, permissions, user, roles = [], userStates = [], userLocalities = [], stats = null, onAskData, onScanQr, showSummary = true }) {
     const { t, i18n } = useTranslation();
     const hour = new Date().getHours();
     const greeting = hour < 12 ? t('landing.good_morning', 'Good morning') : hour < 18 ? t('landing.good_afternoon', 'Good afternoon') : t('landing.good_evening', 'Good evening');
@@ -587,6 +590,9 @@ function Landing({ navigate, permissions, user, userStates = [], userLocalities 
     return (
         <div className="flex flex-col min-h-full space-y-3 md:space-y-4">
             <GreetingCard greeting={greeting} firstName={firstName} level={level} levelLabel={levelLabel} scope={scope} stats={stats} states={userStates} showSummary={showSummary} />
+            {roles.some(r => TASK_APPROVER_ROLES.includes(r)) && accessibleButtons.some(btn => btn.view === 'projects') && (
+                <TaskDashboardButton onOpen={() => navigate('projects')} />
+            )}
             <Card>
                 <div className="p-3 md:p-6">
                     {onScanQr && <div className={onAskData && accessibleButtons.length > 0 ? 'mb-2' : 'mb-3 md:mb-5'}><ScanQrCard onOpen={onScanQr} /></div>}
@@ -3465,6 +3471,8 @@ case 'meetings':
     return (
         <CurrentProfileProvider value={currentProfile}>
         <div className="min-h-screen bg-surface flex flex-col pt-0 relative">
+            {/* The person's own tasks: alarm, and the red bar while one is overdue. */}
+            {user && !showSplash && !isMinimalUILayout && <QuietBoundary><TaskAlarm user={user} /></QuietBoundary>}
             {/* A shared link opened in a phone browser: offer the Android app. */}
             <GetAppBanner />
             {/* Super user previewing another role: say so on every screen, with the way back. */}

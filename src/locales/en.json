@@ -6522,7 +6522,8 @@
         "neonatal": "Neonatal Health",
         "promotion": "Health Promotion",
         "supply": "Supply & Logistics"
-      }
+      },
+      "task_gone": "This task was deleted on another device."
     },
     "sudan_map": {
       "load_error": "The map could not be loaded. Check your connection and try again.",
@@ -9823,5 +9824,40 @@
     "viewing": "Viewing as {{role}}",
     "change": "Change",
     "menu": "View as role"
+  },
+  "task_alarm": {
+    "title": "Your tasks",
+    "title_overdue": "You have overdue tasks",
+    "must_update": "Update every overdue task to continue. The red alert stays until a manager approves.",
+    "hint": "Choose the status and write the progress of each task.",
+    "was_due": "Overdue since {{date}}",
+    "due": "Due {{date}}",
+    "waiting": "Your update is waiting for the manager’s approval.",
+    "returned": "Returned by the manager:",
+    "last_progress": "Last progress:",
+    "progress": "Progress",
+    "progress_ph": "Write the progress made on this task...",
+    "saved": "Saved.",
+    "failed": "Could not send the update. Try again.",
+    "sending": "Sending...",
+    "send_approval": "Send for approval",
+    "save": "Save update",
+    "bar_update": "{{n}} overdue tasks need your update",
+    "bar_waiting": "{{n}} overdue tasks waiting for the manager’s approval",
+    "open": "Open",
+    "dashboard": "Task dashboard",
+    "count_open": "Open",
+    "count_overdue": "Overdue",
+    "count_waiting": "To approve",
+    "approvals": "Overdue tasks waiting for your approval",
+    "approve": "Approve",
+    "approve_close": "Approve and close",
+    "return": "Return",
+    "new_due": "New due date (needed to approve)",
+    "note": "Note (needed to return)",
+    "own_task": "This is your own task: another federal manager has to approve it.",
+    "approved_toast": "Update approved.",
+    "returned_toast": "Task returned.",
+    "locked": "This task is overdue. Its date, status and responsible member change only after a federal manager approves an update."
   }
 }

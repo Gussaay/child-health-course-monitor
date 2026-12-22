@@ -16,6 +16,8 @@ export const BLOCKED_IN_TRAINING = new Set([
     'sendFCMNotification',
     'sendCertificateEmails',
     'setUserRoles',
+    'updateMyTask',
+    'reviewTask',
     // Its facility summary is built from the real list; the sandbox list is
     // used instead when this returns nothing.
     'facilityDashboardCopy',

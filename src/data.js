@@ -3862,6 +3862,22 @@ export async function upsertProject(payload) {
     }
 }
 
+/**
+ * Changes a project's task list from the server's current copy, so a manager
+ * saving an old screen never wipes the progress someone else just wrote.
+ */
+export async function changeProjectTasks(projectId, change) {
+    if (!isOnline()) throw new Error("Saving a task needs an internet connection.");
+    const ref = doc(db, "projects", projectId);
+    await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        if (!snap.exists()) throw new Error("This project no longer exists.");
+        tx.update(ref, { subtasks: change(snap.data().subtasks || []), lastUpdatedAt: serverTimestamp() });
+    });
+    dispatchOpEvent('read', 1, 'projects');
+    dispatchOpEvent('write', 1, 'projects');
+}
+
 export async function listProjects(sourceOptions = {}, lastSync = 0) {
     try {
         let q = collection(db, "projects");
