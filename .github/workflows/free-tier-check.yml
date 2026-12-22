@@ -20,12 +20,15 @@ jobs:
           gcloud storage buckets describe gs://imnci-courses-monitor.firebasestorage.app --format="yaml(soft_delete_policy,versioning_enabled)"
       - run: npm install --no-save firebase-admin@13 sharp@0.33
         working-directory: scripts/shrink-stored-photos
-      - name: Real run - replace stored photos with smaller versions (user said yes Dec 22)
+      - name: Check the replaced photos still open through their links (read only)
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}
-          MODE: commit
         working-directory: scripts/shrink-stored-photos
         run: |
           printf '%s' "$SA" > "$RUNNER_TEMP/key.json"
-          KEY_FILE="$RUNNER_TEMP/key.json" node shrink.cjs
+          KEY_FILE="$RUNNER_TEMP/key.json" node verify.cjs
           rm -f "$RUNNER_TEMP/key.json"
+      - name: Storage size now
+        run: |
+          gcloud storage du -s gs://imnci-courses-monitor.firebasestorage.app
+          for d in uploads apks course-videos online-courses library; do echo "$d $(gcloud storage du -s gs://imnci-courses-monitor.firebasestorage.app/$d 2>/dev/null | awk '{print $1}')"; done
