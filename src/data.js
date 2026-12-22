@@ -35,6 +35,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { storage } from './firebase';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 import { validateUpload, safeFileName, MAX_UPLOAD_BYTES } from './utils/uploadValidation';
+import { shrinkUploadPhoto } from './utils/shrinkUploadPhoto';
 import { problemSignature } from './utils/problemGroups';
 import { CERT_APPROVAL_FIELD, certificateApprovalSnapshot } from './utils/certificateApproval.js';
 import { projectAtTime, projectOfFacility, visitTimeOf, hasRecordedProject } from './utils/visitProject.js';
@@ -456,6 +457,9 @@ export async function uploadFile(file) {
     if (!isOnline()) {
         throw new Error("Cannot upload files while offline. Please connect to the internet to upload PDFs or images.");
     }
+    // Camera photos go up at a sensible size, not 3-13 MB (utils/shrinkUploadPhoto.js).
+    // Shrunk before the size check, so a large phone photo is accepted.
+    file = await shrinkUploadPhoto(file);
     const problem = validateUpload(file);
     if (problem) throw new Error(problem);
 
