@@ -821,7 +821,9 @@ const unlockPageScroll = () => {
     savedScroll = null;
 };
 
-export function Modal({ isOpen, onClose, title, children }) {
+// `wide`: for tables (e.g. Admin permissions): wider on large screens and
+// nearly full width on phones.
+export function Modal({ isOpen, onClose, title, children, wide = false }) {
     const { t } = useTranslation();
     const dialogRef = useRef(null);
 
@@ -886,7 +888,7 @@ export function Modal({ isOpen, onClose, title, children }) {
         <dialog
             ref={dialogRef}
             aria-labelledby="modal-title"
-            className="max-w-2xl w-[calc(100vw-2rem)] max-h-[90vh] overflow-y-auto overscroll-contain rounded-lg bg-white p-0 shadow-xl backdrop:bg-black/50"
+            className={`${wide ? 'max-w-4xl w-[calc(100vw-1rem)]' : 'max-w-2xl w-[calc(100vw-2rem)]'} max-h-[90vh] overflow-y-auto overscroll-contain rounded-lg bg-white p-0 shadow-xl backdrop:bg-black/50`}
         >
             <div className="flex items-center justify-between p-4 border-b">
                 <h3 id="modal-title" className="text-lg font-semibold">{title}</h3>
@@ -896,7 +898,7 @@ export function Modal({ isOpen, onClose, title, children }) {
                     </svg>
                 </button>
             </div>
-            <div className="p-4">
+            <div className={wide ? '' : 'p-4'}>
                 {children}
             </div>
         </dialog>

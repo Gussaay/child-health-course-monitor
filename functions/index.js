@@ -1,3 +1,12 @@
+// At most 10 copies of any one server function run at once (a function can
+// set its own, lower limit). The default was 100 each, and Google checks the
+// total CPU those limits could use: with about 30 functions that went past
+// the project's regional CPU quota, so deploys were refused for a dozen
+// functions at a time. Real use is a few requests at once, so 10 changes
+// nothing for users and also caps what a runaway loop could cost.
+const { setGlobalOptions } = require("firebase-functions/v2");
+setGlobalOptions({ maxInstances: 10 });
+
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const functionsV1 = require("firebase-functions/v1");
 const { initializeApp } = require("firebase-admin/app");
