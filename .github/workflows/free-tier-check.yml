@@ -20,10 +20,10 @@ jobs:
           gcloud storage buckets describe gs://imnci-courses-monitor.firebasestorage.app --format="yaml(soft_delete_policy,versioning_enabled)"
       - run: npm install --no-save firebase-admin@13 sharp@0.33
         working-directory: scripts/shrink-stored-photos
-      - name: Test run - shrink stored photos in memory, write nothing
+      - name: Real run - replace stored photos with smaller versions (user said yes Dec 22)
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}
-          MODE: dry
+          MODE: commit
         working-directory: scripts/shrink-stored-photos
         run: |
           printf '%s' "$SA" > "$RUNNER_TEMP/key.json"

@@ -17,7 +17,7 @@ const FROM = 600 * 1024;
 (async () => {
   const [files] = await bucket.getFiles({ prefix: 'uploads/' });
   const jpegs = files.filter((f) => /^image\/jpe?g$/i.test(f.metadata.contentType || '') && Number(f.metadata.size) > FROM);
-  let before = 0, after = 0, done = 0, skipped = 0, failed = 0;
+  let before = 0, after = 0, done = 0, skipped = 0, failed = 0, written = 0, tokenLost = 0;
   const bands = {};
   for (const f of jpegs) {
     try {
@@ -27,7 +27,11 @@ const FROM = 600 * 1024;
       before += buf.length; after += out.length; done += 1;
       const r = Math.round((out.length / buf.length) * 10) * 10; bands[r] = (bands[r] || 0) + 1;
       if (MODE === 'commit') {
+        const token = (f.metadata.metadata || {}).firebaseStorageDownloadTokens || '';
         await f.save(out, { resumable: false, contentType: 'image/jpeg', metadata: { cacheControl: f.metadata.cacheControl, metadata: f.metadata.metadata || {} } });
+        const [m] = await f.getMetadata();
+        if (((m.metadata || {}).firebaseStorageDownloadTokens || '') !== token) tokenLost += 1;
+        written += 1;
       }
     } catch (e) { failed += 1; }
   }
@@ -37,4 +41,5 @@ const FROM = 600 * 1024;
   console.log(`those ${done} photos: ${(before / 1e9).toFixed(2)} GB -> ${(after / 1e9).toFixed(2)} GB`);
   console.log(`uploads/ would be about ${((all - before + after) / 1e9).toFixed(2)} GB`);
   console.log('new size as % of old (photos):', JSON.stringify(bands));
+  if (MODE === 'commit') console.log(`replaced ${written}; link key changed on ${tokenLost}`);
 })().then(() => process.exit(0)).catch((e) => { console.error(e.message); process.exit(1); });
