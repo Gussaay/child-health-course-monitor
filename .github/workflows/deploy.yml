@@ -86,7 +86,7 @@ jobs:
           java-version: '17'
 
       - name: Firestore rules tests
-        run: npx --yes firebase-tools@13 emulators:exec --only firestore --project imnci-courses-monitor-test "npx vitest run --config vitest.rules.config.js"
+        run: npx --yes firebase-tools@13 emulators:exec --only firestore,storage --project imnci-courses-monitor-test "npx vitest run --config vitest.rules.config.js"
 
   # ---------------------------------------------------------------------------
   # Compiles the web assets and both manifests once. Everything downstream takes
@@ -129,6 +129,9 @@ jobs:
           npm version "$BUILD_VERSION" --no-git-tag-version --allow-same-version
           # Kept as well, so any code still reading the variable directly agrees.
           echo "VITE_APP_VERSION=${BUILD_VERSION}" > .env
+          # App Check site key (public by design). Empty until the repository
+          # variable APP_CHECK_SITE_KEY is set; src/firebase.js then skips App Check.
+          echo "VITE_APP_CHECK_SITE_KEY=${{ vars.APP_CHECK_SITE_KEY }}" >> .env
           echo "Building version $BUILD_VERSION, native build ${{ env.NATIVE_BUILD_ID }}"
 
       # A commit message containing [force-update] makes the new APK required.

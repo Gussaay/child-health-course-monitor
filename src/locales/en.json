@@ -8809,7 +8809,8 @@
       "visit_followup": "Follow-up",
       "visit_initial": "First visit",
       "weight": "Weight",
-      "protocol_subtitle_facilitator": "Facilitator guides, photograph booklet and the protocol"
+      "protocol_subtitle_facilitator": "Facilitator guides, photograph booklet and the protocol",
+      "records_staff_only": "Patient records and reports are open to programme staff only. Ask an administrator for a staff role if you need them."
     },
     "form_title": "IMNCI Recording Form",
     "infant_title": "Management of the sick young infant up to 2 months",

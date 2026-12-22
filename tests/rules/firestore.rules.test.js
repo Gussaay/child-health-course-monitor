@@ -639,6 +639,16 @@ describe('imnciPatientRecords — clinical data is not public', () => {
         await assertFails(setDoc(doc(as('plainUser'), 'imnciPatientRecords', 'r3'), { childName: 'X', age: 1 }));
     });
 
+    // Sign-up is open (email and Google), so a signed-in account is not
+    // enough: before this, anyone could make an account and read every child.
+    it('does NOT let a brand-new account read a patient record', async () => {
+        await assertFails(getDoc(doc(as('plainUser'), 'imnciPatientRecords', 'r1')));
+    });
+
+    it('does NOT let a brand-new account list the collection', async () => {
+        await assertFails(getDocs(collection(as('plainUser'), 'imnciPatientRecords')));
+    });
+
     it('lets clinical staff read and write records', async () => {
         await assertSucceeds(getDoc(doc(as('facilitator'), 'imnciPatientRecords', 'r1')));
         await assertSucceeds(setDoc(doc(as('facilitator'), 'imnciPatientRecords', 'r4'), { childName: 'Y', age: 2 }));
