@@ -529,6 +529,27 @@ jobs:
             https://us-central1-imnci-courses-monitor.cloudfunctions.net/dhis2Live || echo 000)
           echo "dhis2Live without sign-in: HTTP $CODE (401 = reachable, 403 = blocked)"
 
+      # The same for the task manager: reviewTask's first create failed on the
+      # CPU quota, and the retry only updated it. Both functions check the
+      # caller themselves.
+      - name: Keep the task functions reachable
+        if: always()
+        continue-on-error: true
+        run: |
+          for s in reviewtask updatemytask; do
+            gcloud run services add-iam-policy-binding "$s" \
+              --region=us-central1 --project=imnci-courses-monitor \
+              --member=allUsers --role=roles/run.invoker --quiet > /dev/null \
+              && echo "$s: public invoker set." \
+              || echo "::warning::Could not set the public invoker on $s. Task updates or approvals will fail until it is set (Cloud Run > $s > Security > Allow unauthenticated)."
+          done
+          sleep 10
+          for f in reviewTask updateMyTask; do
+            CODE=$(curl -sS -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json" \
+              -d '{"data":{}}' --max-time 60 "https://us-central1-imnci-courses-monitor.cloudfunctions.net/$f" || echo 000)
+            echo "$f without sign-in: HTTP $CODE (401 = reachable, 403 = blocked)"
+          done
+
       # The public mentorship dashboard is served from a copy the server builds
       # on its first request (functions/publicMentorshipCopy.js). Building it
       # here, right after the deploy, means no visitor waits for that first
