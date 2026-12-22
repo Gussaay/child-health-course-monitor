@@ -30,9 +30,8 @@ jobs:
       - name: Files in uploads/ that no record links to
         continue-on-error: true
         run: |
-          [ -s /tmp/u.tsv ] || bash scripts/free-tier-check/google.sh > /dev/null
-          cut -f1 /tmp/u.tsv | sed -E 's#^gs://[^/]+/##' | sort > /tmp/all.txt
+          cut -f1 /tmp/u.tsv | sed -E 's#^gs://[^/]+/##' | sort -u > /tmp/all.txt
           sort -u /tmp/linked.txt > /tmp/l.txt
           comm -23 /tmp/all.txt /tmp/l.txt > /tmp/orphans.txt
           echo "files with no link found: $(wc -l < /tmp/orphans.txt)"
-          awk -F'\t' 'NR==FNR{o["gs://imnci-courses-monitor.firebasestorage.app/"$1]=1; next} ($1 in o){s+=$2} END{printf "their size: %.2f GB\n", s/1e9}' /tmp/orphans.txt /tmp/u.tsv
+          awk -F'\t' 'NR==FNR{o[$1]=1; next} {n=$1; sub(/^gs:\/\/[^\/]+\//,"",n)} (n in o){s+=$2; split($3,d,"-"); m[d[1]"-"d[2]]+=$2} END{printf "their size: %.2f GB\n", s/1e9; for (k in m) printf "  %s %.0f MB\n", k, m[k]/1e6}' /tmp/orphans.txt /tmp/u.tsv | sort

@@ -5,12 +5,12 @@ const db = admin.firestore();
 const RX = /uploads%2F[^?"]+/g;
 (async () => {
   const cols = (await db.listCollections()).map((c) => c.id);
-  const skip = new Set(['observations', 'cases', 'usageMonthly', 'skillMentorship', 'healthFacilities', 'facilitySnapshots', '_dashboardCopies', 'participantTests', 'onlineProgress', 'guidelineUsage', 'userUsageStats', 'aiLog', 'aiBookChunks']);
+  const skip = new Set(['observations', 'usageMonthly', 'skillMentorship', 'healthFacilities', 'facilitySnapshots', '_dashboardCopies', 'participantTests', 'onlineProgress', 'guidelineUsage', 'userUsageStats', 'aiLog', 'aiBookChunks']);
   let refs = new Set(); const per = {};
   for (const c of cols) {
     if (skip.has(c)) continue;
     const n = (await db.collection(c).count().get()).data().count;
-    if (n > 3000) { console.log(`skipped ${c} (${n} records)`); continue; }
+    if (n > 12000) { console.log(`skipped ${c} (${n} records)`); continue; }
     const s = await db.collection(c).get();
     let k = 0;
     s.docs.forEach((d) => { const m = JSON.stringify(d.data()).match(RX); if (m) { k += m.length; m.forEach((x) => refs.add(decodeURIComponent(x))); } });
