@@ -34,6 +34,10 @@ const SMTP_PASSWORD = defineSecret("SMTP_PASSWORD");
 const FROM_ADDRESS = "child.health.sudan@gmail.com";
 const FROM_NAME = "National Child Health Program";
 const LIVE_SITE = "https://imnci-courses-monitor.web.app";
+// Small on purpose: the project's Cloud Run CPU quota counts every function's
+// CPU times its most instances, and a deploy that passes it fails halfway.
+const SMALL = { cpu: "gcf_gen1", memory: "256MiB", maxInstances: 5, secrets: [SMTP_PASSWORD] };
+
 const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
 
 const lowerEmail = (v) => core.clean(v).toLowerCase();
@@ -162,7 +166,7 @@ async function syncInbox(db, projectId, people) {
 }
 
 exports.taskAssigned = onDocumentWritten(
-  { document: "projects/{projectId}", secrets: [SMTP_PASSWORD], timeoutSeconds: 120 },
+  { ...SMALL, document: "projects/{projectId}", timeoutSeconds: 120 },
   async (event) => {
     const before = event.data?.before?.data();
     const after = event.data?.after?.data();
@@ -215,7 +219,7 @@ function changeTask(db, projectId, taskId, change) {
   });
 }
 
-exports.updateMyTask = onCall({ secrets: [SMTP_PASSWORD], timeoutSeconds: 120 }, async (request) => {
+exports.updateMyTask = onCall({ ...SMALL, timeoutSeconds: 120 }, async (request) => {
   const { projectId, taskId, note } = readCall(request);
   const { status } = request.data;
   const { uid, token } = request.auth;
@@ -263,7 +267,7 @@ exports.updateMyTask = onCall({ secrets: [SMTP_PASSWORD], timeoutSeconds: 120 },
   return { success: true, needsReview: result.needsReview };
 });
 
-exports.reviewTask = onCall({ secrets: [SMTP_PASSWORD], timeoutSeconds: 120 }, async (request) => {
+exports.reviewTask = onCall({ ...SMALL, timeoutSeconds: 120 }, async (request) => {
   const { projectId, taskId, note } = readCall(request);
   const { decision, dueDate } = request.data;
   const { uid } = request.auth;
@@ -332,7 +336,7 @@ function rebuildInboxes(db, people) {
 }
 
 exports.taskDailyReminder = onSchedule(
-  { schedule: "52 7 * * *", timeZone: "Africa/Khartoum", secrets: [SMTP_PASSWORD], timeoutSeconds: 540 },
+  { ...SMALL, maxInstances: 1, schedule: "52 7 * * *", timeZone: "Africa/Khartoum", timeoutSeconds: 540 },
   async () => {
     const db = getFirestore();
     const today = core.todayKey();
