@@ -497,13 +497,12 @@ jobs:
       # out as a separate, deliberate step:
       #
       #     npm run test:rules && npm run deploy:rules
+      #
+      # In small batches, to stay inside the Cloud Run CPU quota. A function
+      # removed from index.js is no longer deleted by itself: delete it with
+      # firebase functions:delete.
       - name: Deploy Cloud Functions
-        run: |
-          npx --yes firebase-tools@13 deploy \
-            --only functions \
-            --project imnci-courses-monitor \
-            --non-interactive \
-            --force
+        run: bash scripts/deploy-functions.sh imnci-courses-monitor
 
       # Callable functions are made reachable (Cloud Run "allUsers" invoker) by
       # the Firebase CLI only when it CREATES them. dhis2Live's first create was
