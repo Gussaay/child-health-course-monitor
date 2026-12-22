@@ -26,7 +26,7 @@ jobs:
           java-version: '17'
       - run: npm ci --ignore-scripts
       - name: Firestore rules tests
-        run: npx --yes firebase-tools@13 emulators:exec --only firestore --project imnci-courses-monitor-test "npx vitest run --config vitest.rules.config.js"
+        run: npx --yes firebase-tools@13 emulators:exec --only firestore,storage --project imnci-courses-monitor-test "npx vitest run --config vitest.rules.config.js"
       - uses: google-github-actions/auth@v2
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}'

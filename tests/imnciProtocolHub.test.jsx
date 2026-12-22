@@ -28,11 +28,22 @@ afterEach(() => { act(() => root.unmount()); host.remove(); cache.protocols = nu
 describe('IMNCI Protocol hub language', () => {
     it('shows English tiles when the app is in English', async () => {
         await act(async () => { await i18n.changeLanguage('en'); });
-        await act(async () => { root.render(<IMNCIRecordingForm permissions={{ canManageProtocols: true }} />); });
+        await act(async () => { root.render(<IMNCIRecordingForm permissions={{ canManageProtocols: true }} userRoles={['federal_manager']} />); });
         expect(host.textContent).toContain('Protocol management');
         expect(host.textContent).toContain('Reports management');
         expect(host.textContent).toContain('Patient management');
         expect(host.textContent).not.toMatch(/[؀-ۿ]/);
+    });
+    // Patient records are staff-only in firestore.rules (sign-up is open), so a
+    // plain account is not offered them and does not try to load them.
+    it('does not offer patient records or reports to a plain account', async () => {
+        await act(async () => { await i18n.changeLanguage('en'); });
+        cache.fetchIMNCIPatientRecords = vi.fn();
+        await act(async () => { root.render(<IMNCIRecordingForm permissions={{}} userRoles={['user']} />); });
+        expect(host.textContent).not.toContain('Reports management');
+        expect(host.textContent).not.toContain('Patient management');
+        expect(host.textContent).toContain('programme staff only');
+        expect(cache.fetchIMNCIPatientRecords).not.toHaveBeenCalled();
     });
     it('shows Arabic tiles when the app is in Arabic', async () => {
         await act(async () => { await i18n.changeLanguage('ar'); });

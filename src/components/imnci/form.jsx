@@ -1,4 +1,5 @@
 import { isFacilitatorRole } from './onlineCourses/audience';
+import { isPlainAccount } from '../permissions';
 import React, { useState, useMemo, useEffect, useRef, Suspense, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTraining, SignCircleStyles, MarkStyles, LockStyles } from './training';
@@ -1273,6 +1274,11 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], e
     // Facilitators open Protocol management to read the facilitator guides
     // (and the protocol and photograph booklet); only editors can change it.
     const canOpenProtocol = !embedded && (!!permissions.canManageProtocols || isFacilitatorRole(userRoles));
+    // Patient records hold children's names and clinical classifications, so
+    // firestore.rules (imnciPatientRecords) lets only staff roles read or write
+    // them. Sign-up is open to anyone, so a plain account must not load them,
+    // and the app does not offer the records or reports to it.
+    const canUseRecords = !isPlainAccount(userRoles);
     const { t, i18n } = useTranslation();
     const dir = i18n.dir();
     const isAr = dir === 'rtl';
@@ -1292,8 +1298,8 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], e
 
     useEffect(() => {
         if (!healthFacilities) fetchHealthFacilities({}, false);
-        if (!imnciPatientRecords) fetchIMNCIPatientRecords(false);
-    }, [healthFacilities, imnciPatientRecords, fetchHealthFacilities, fetchIMNCIPatientRecords]);
+        if (canUseRecords && !imnciPatientRecords) fetchIMNCIPatientRecords(false);
+    }, [canUseRecords, healthFacilities, imnciPatientRecords, fetchHealthFacilities, fetchIMNCIPatientRecords]);
 
     // The infant and child forms classify with the SAVED protocol
     // (protocols.child, protocols.dosages_infant ...). Nothing loaded it, so they
@@ -1324,6 +1330,24 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], e
         }
         setActiveView(view);
     };
+
+    if (!canUseRecords && activeView !== 'hub' && activeView !== 'protocol') {
+        return (
+            <div className="space-y-6 max-w-7xl mx-auto pb-12" dir={dir}>
+                <Card>
+                    <div className="p-6 flex items-start gap-3 text-slate-700">
+                        <AlertCircle size={20} className="text-amber-600 shrink-0 mt-0.5" />
+                        <p className="text-sm">{t('imci.ui.records_staff_only', 'Patient records and reports are open to programme staff only. Ask an administrator for a staff role if you need them.')}</p>
+                    </div>
+                </Card>
+                {activeView !== startView && (
+                    <Button variant="secondary" onClick={() => setActiveView('hub')}>
+                        <BackArrow size={16} className="inline me-1" /> {t('imci.ui.back', 'Back')}
+                    </Button>
+                )}
+            </div>
+        );
+    }
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-12">
@@ -1391,6 +1415,7 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], e
                             onClick={() => setActiveView('protocol')}
                         />
                     )}
+                    {canUseRecords && (<>
                     <HubTile
                         icon={LayoutDashboard} tone={TONES.emerald}
                         title={t('imci.ui.reports_title', 'Reports management')}
@@ -1403,6 +1428,10 @@ export default function IMNCIRecordingForm({ permissions = {}, userRoles = [], e
                         subtitle={t('imci.ui.patients_tile_subtitle', 'Record and review children\'s data')}
                         onClick={() => setActiveView('patients')}
                     />
+                    </>)}
+                    {!canUseRecords && (
+                        <p className="col-span-2 md:col-span-3 text-sm text-slate-500">{t('imci.ui.records_staff_only', 'Patient records and reports are open to programme staff only. Ask an administrator for a staff role if you need them.')}</p>
+                    )}
                 </div>
             )}
 

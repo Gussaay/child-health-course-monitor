@@ -16,6 +16,45 @@ service firebase.storage {
       return request.auth != null;
     }
 
+    // Sign-up is open to anyone (email and Google), so `signedIn()` alone
+    // means "anyone on the internet". Changing or deleting shared files now
+    // needs a programme role, read from the person's users/{uid} document in
+    // Firestore (cross-service rules). The role list is staffRoles() in
+    // firestore.rules and STAFF_ROLES in src/components/permissions.js; keep
+    // the three in step.
+    //
+    // Cross-service rules need the Storage service agent to hold the
+    // "Firebase Rules Firestore Service Agent" role. The first `firebase
+    // deploy --only storage` grants it, or asks to; if a deploy reports that
+    // it is missing, accept it once in the Firebase console (Storage > Rules).
+    //
+    // One document read per request; a missing users document fails closed.
+    function profile() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function staffRoles() {
+      return ['super_user', 'federal_manager', 'states_manager', 'locality_manager',
+              'federal_coordinator', 'facilitator', 'state_coordinator', 'course_coordinator', 'mentor'];
+    }
+
+    function isStaff() {
+      let p = profile();
+      return signedIn() && (p.get('role', '') in staffRoles()
+        || p.get('roles', []).hasAny(staffRoles()));
+    }
+
+    // A plain account an administrator gave this permission on its own
+    // document (Admin > permissions), the same per-person map firestore.rules
+    // trusts for plain accounts.
+    function granted(key) {
+      return signedIn() && profile().get('permissions', {}).get(key, false) == true;
+    }
+
+    function grantedEdit(module) {
+      return signedIn() && profile().get('permissions', {}).get('moduleEditAccess', {}).get(module, false) == true;
+    }
+
     function withinSize(megabytes) {
       return request.resource.size < megabytes * 1024 * 1024;
     }
@@ -26,62 +65,78 @@ service firebase.storage {
     }
 
     // Attachments from the app: signature images, facility photos, report PDFs.
+    //
+    // GET stays public: download links are shared in reports. LIST is closed:
+    // `read` also allowed listing the folder, which handed out every file name
+    // (signatures, report PDFs) to anyone. The app never lists Storage.
+    //
+    // CREATE stays open to any signed-in account, because the mentorship and
+    // report forms that upload here are used by accounts an administrator
+    // gave access. Names are timestamped, so a new upload never replaces an
+    // old one. REPLACING or DELETING an existing file needs a staff role
+    // (deleteFile in src/data.js is called from staff-only report screens).
+    // In Storage rules, uploading over an existing file is a `create` (with
+    // `resource` set), not an `update`, so the check sits on create.
     match /uploads/{fileName} {
-      allow read: if true;   // download URLs are unguessable and shared in reports
-      allow write: if signedIn() && withinSize(5) && isImageOrDocument();
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn() && (resource == null || isStaff())
+        && withinSize(5) && isImageOrDocument();
+      allow update, delete: if isStaff();
     }
 
     // APKs published by the deploy workflow. The in-app "Download update"
     // button fetches these with ?alt=media and no login, so they stay readable.
     match /apks/{fileName} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if false;
       allow write: if false;  // CI writes with a service account, bypassing rules
     }
 
     // Course material for the Online Courses module: module books, exercise
     // booklets, the chart booklet and two videos.
     //
-    // READ is restricted to signed-in users, matching the decision that online
-    // courses are staff-only.
+    // GET needs sign-in, matching the decision that online courses are not
+    // public. LIST is closed (the app never lists Storage).
     //
-    // WRITE is any signed-in user, and that is deliberately WEAKER than the UI,
-    // which only offers the upload screen to federal managers and super users.
-    // Storage rules cannot read Firestore, so they cannot see the `role` field
-    // the rest of this system authorises on, and this app does not set custom
-    // auth claims. Tightening it properly means putting the role into a custom
-    // claim at sign-in; until then the limits below are what constrain it:
-    // nothing but course documents and video, and nothing enormous.
+    // CREATE, UPDATE and DELETE used to be any signed-in account, so anyone
+    // who signed up could wipe or replace every course book. They now need a
+    // staff role, or the Manage online courses permission set on the person's
+    // own document; the UI only offers these tools to federal managers and
+    // super users. Delete keeps no size check: on a delete `request.resource`
+    // is null, and a size check would deny every delete (that is what stopped
+    // the course bin removing a section's pictures).
     match /online-courses/{allPaths=**} {
-      allow read: if request.auth != null;
+      allow get: if signedIn();
+      allow list: if false;
 
-      // Create and update are limited by size and type. Delete is NOT, and
-      // cannot be: on a delete `request.resource` is null, so a rule that asks
-      // about its size denies every delete. That is what stopped the course
-      // bin removing a section's pictures when it was emptied.
-      allow create, update: if request.auth != null
+      allow create, update: if (isStaff() || granted('canManageOnlineCourses'))
         && request.resource.size < 200 * 1024 * 1024
         && (request.resource.contentType == 'application/pdf'
             || request.resource.contentType.matches('video/.*')
             || request.resource.contentType.matches('image/(png|jpe?g|webp)'));
 
-      allow delete: if request.auth != null;
+      allow delete: if isStaff() || granted('canManageOnlineCourses');
     }
 
-    // Child Health Library: photos and content files. Public to read, like
-    // the library itself. As with online-courses/ above, Storage rules cannot
-    // see the Firestore role, so WRITE is any signed-in user while the UI and
-    // the libraryItems rule limit who can publish an item; type and size keep
-    // in step with validateLibraryFile() in src/components/library/libraryModel.js.
+    // Child Health Library: photos and content files. Public to GET, like the
+    // library itself; LIST is closed so unpublished files are not handed out.
+    // Writing and deleting used to be any signed-in account; they now need a
+    // staff role or the Library edit switch set on the person's own document
+    // (the libraryItems rule and the UI still decide who may publish an item).
+    // Type and size keep in step with validateLibraryFile() in
+    // src/components/library/libraryModel.js.
     match /library/{allPaths=**} {
-      allow read: if true;
-      allow create, update: if request.auth != null
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if (isStaff() || grantedEdit('library') || granted('canUseFederalManagerAdvancedFeatures'))
         && request.resource.size < 50 * 1024 * 1024
         && (request.resource.contentType.matches('image/(png|jpe?g|webp|gif)')
             || request.resource.contentType == 'application/pdf'
             || request.resource.contentType == 'video/mp4'
             || request.resource.contentType.matches('application/(msword|vnd[.]ms-excel|vnd[.]ms-powerpoint)')
             || request.resource.contentType.matches('application/vnd[.]openxmlformats-officedocument[.].*'));
-      allow delete: if request.auth != null;
+      allow delete: if isStaff() || grantedEdit('library') || granted('canUseFederalManagerAdvancedFeatures');
     }
 
     match /{allPaths=**} {

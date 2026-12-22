@@ -4,6 +4,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { initializeApp, getApps, getApp } from 'firebase/app';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import {
   getAuth,
   initializeAuth,
@@ -51,6 +52,31 @@ const firebaseConfig = {
 // Exported under both names: auth.js imported `firebaseApp`, which did not exist.
 export const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const app = firebaseApp;
+
+// =========================================================================
+// APP CHECK
+// Lets Firestore, Storage and Functions tell requests from this app apart
+// from scripts that only copied the project id out of the bundle. It does
+// nothing until a reCAPTCHA Enterprise site key is set at build time
+// (VITE_APP_CHECK_SITE_KEY, from the APP_CHECK_SITE_KEY repository variable
+// in deploy.yml). With a key set, requests carry a token; nothing is refused
+// until enforcement is switched on per product in the Firebase console
+// (App Check > APIs), which should only be done once the console shows
+// nearly all traffic as verified. The Android and iOS apps need their own
+// providers (Play Integrity, App Attest) before enforcement, so they are left
+// out here.
+// =========================================================================
+const APP_CHECK_SITE_KEY = import.meta.env?.VITE_APP_CHECK_SITE_KEY;
+if (APP_CHECK_SITE_KEY && typeof window !== 'undefined' && !Capacitor.isNativePlatform()) {
+  try {
+    initializeAppCheck(firebaseApp, {
+      provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch (e) {
+    console.warn('[AppCheck] not started', e?.message || e);
+  }
+}
 
 // =========================================================================
 // AUTH
