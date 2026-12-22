@@ -2,7 +2,7 @@ name: One-off - Free tier check (read only)
 on:
   push:
     branches: [claude/firebase-free-tier-check]
-    paths: ['scripts/free-tier-check/**', '.github/workflows/free-tier-check.yml']
+    paths: ['scripts/free-tier-check/**', 'scripts/shrink-stored-photos/**', '.github/workflows/free-tier-check.yml']
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -14,24 +14,18 @@ jobs:
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}'
       - uses: google-github-actions/setup-gcloud@v2
-      - name: Google's own counts
+      - name: Undo for deleted or replaced files on the bucket
         continue-on-error: true
-        run: bash scripts/free-tier-check/google.sh
-      - run: npm install --no-save --ignore-scripts firebase-admin@13
-        working-directory: scripts/free-tier-check
-      - name: What the app counted
+        run: |
+          gcloud storage buckets describe gs://imnci-courses-monitor.firebasestorage.app --format="yaml(soft_delete_policy,versioning_enabled)"
+      - run: npm install --no-save firebase-admin@13 sharp@0.33
+        working-directory: scripts/shrink-stored-photos
+      - name: Test run - shrink stored photos in memory, write nothing
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}
-        working-directory: scripts/free-tier-check
+          MODE: dry
+        working-directory: scripts/shrink-stored-photos
         run: |
           printf '%s' "$SA" > "$RUNNER_TEMP/key.json"
-          KEY_FILE="$RUNNER_TEMP/key.json" node firestore.cjs
+          KEY_FILE="$RUNNER_TEMP/key.json" node shrink.cjs
           rm -f "$RUNNER_TEMP/key.json"
-      - name: Files in uploads/ that no record links to
-        continue-on-error: true
-        run: |
-          cut -f1 /tmp/u.tsv | sed -E 's#^gs://[^/]+/##' | sort -u > /tmp/all.txt
-          sort -u /tmp/linked.txt > /tmp/l.txt
-          comm -23 /tmp/all.txt /tmp/l.txt > /tmp/orphans.txt
-          echo "files with no link found: $(wc -l < /tmp/orphans.txt)"
-          awk -F'\t' 'NR==FNR{o[$1]=1; next} {n=$1; sub(/^gs:\/\/[^\/]+\//,"",n)} (n in o){s+=$2; split($3,d,"-"); m[d[1]"-"d[2]]+=$2} END{printf "their size: %.2f GB\n", s/1e9; for (k in m) printf "  %s %.0f MB\n", k, m[k]/1e6}' /tmp/orphans.txt /tmp/u.tsv | sort
