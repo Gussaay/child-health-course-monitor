@@ -379,7 +379,8 @@ exports.claudeQuery = claudeEndpoints.claudeQuery;
 exports.claudeMcp = claudeEndpoints.claudeMcp;
 // The app's "DHIS2 Live" page: reads Sudan DHIS2 (eSurv) live, read-only, for
 // federal managers and super users (see dhis2Connector.js and docs/dhis2-connector.md).
-// Not offered to Claude: the claude.ai connector has no DHIS2 tools.
+// The same reads are offered to Claude (in-app chat and the claude.ai
+// connector) for the same people, through dhis2Claude.js.
 exports.dhis2Live = require("./dhis2Live").dhis2Live;
 
 // The chat panel in the app — NOT DEPLOYED.
