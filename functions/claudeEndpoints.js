@@ -18,6 +18,8 @@ const { uidForAccessToken } = require("./claudeOAuth");
 const {
   accessFor, catalogueFor, runQuery, runSummary, MAX_ROWS,
 } = require("./claudeAccess");
+const { DHIS2_CLAUDE_TOOLS, isDhis2Tool, runDhis2ClaudeTool } = require("./dhis2Claude");
+const { mayUseDhis2 } = require("./dhis2Connector");
 
 // ============================================================================
 // The tools, described once
@@ -79,8 +81,14 @@ const TOOLS = [
   },
 ];
 
+/** The tools this caller is offered: Sudan DHIS2 only for those allowed it. */
+function toolsFor(access) {
+  return access && mayUseDhis2(access) ? [...TOOLS, ...DHIS2_CLAUDE_TOOLS] : TOOLS;
+}
+
 /** Runs one named tool for a caller who has already been identified. */
 async function runTool(access, name, args = {}) {
+  if (isDhis2Tool(name)) return runDhis2ClaudeTool(access, name, args);
   switch (name) {
     case "list_data":
       return { collections: catalogueFor(access), yourRoles: access.roles };
@@ -111,7 +119,7 @@ exports.claudeQuery = onCall(async (request) => {
   try {
     const access = await accessFor(request.auth);
     const { tool, args } = request.data || {};
-    if (tool === "__tools__") return { tools: TOOLS };
+    if (tool === "__tools__") return { tools: toolsFor(access) };
     return await runTool(access, tool, args || {});
   } catch (e) {
     throw asHttpsError(e);
@@ -186,7 +194,11 @@ exports.claudeMcp = onRequest({ cors: false }, async (req, res) => {
 
     if (method === "notifications/initialized") { res.status(204).send(""); return; }
 
-    if (method === "tools/list") { res.json(rpcResult(id, { tools: TOOLS })); return; }
+    if (method === "tools/list") {
+      const access = await accessFor(caller);
+      res.json(rpcResult(id, { tools: toolsFor(access) }));
+      return;
+    }
 
     if (method === "tools/call") {
       const access = await accessFor(caller);
@@ -221,4 +233,5 @@ exports.claudeMcp = onRequest({ cors: false }, async (req, res) => {
 });
 
 module.exports.TOOLS = TOOLS;
+module.exports.toolsFor = toolsFor;
 module.exports.runTool = runTool;

@@ -2,8 +2,14 @@
 
 A page in the app (module **DHIS2 Live**, address `/dhis2-live`) that reads Sudan
 DHIS2 at `https://sd.hmis.site/esurv` when you press Load. Nothing is copied into
-Firestore. By the programme's decision it is **in the app only**: the claude.ai
-connector (`claudeMcp`) has no DHIS2 tools.
+Firestore.
+
+Claude can read it too, in the app's chat panel and on the claude.ai connector
+(`claudeMcp`), for the same people (federal managers and super users) and with
+the same reads and the same hidden fields (`functions/dhis2Claude.js`). Its tools:
+`dhis2_registers`, `dhis2_places`, `dhis2_register_fields`, `dhis2_count` (counts by
+state, locality, facility or a field, with no records moved) and `dhis2_records`.
+Other people are not offered these tools at all.
 
 You pick a program, a state and dates. The page shows:
 

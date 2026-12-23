@@ -11,7 +11,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { defineSecret } = require("firebase-functions/params");
 
 const { accessFor, catalogueFor } = require("./claudeAccess");
-const { TOOLS, runTool } = require("./claudeEndpoints");
+const { toolsFor, runTool } = require("./claudeEndpoints");
 
 const ANTHROPIC_API_KEY = defineSecret("ANTHROPIC_API_KEY");
 
@@ -32,6 +32,9 @@ How to work:
   answers them without moving anyone's personal details anywhere.
 - Use query_data when the detail is genuinely needed, with the smallest limit
   that answers the question.
+- For Sudan DHIS2 (eSurv) data, when the dhis2_ tools are offered: start with
+  dhis2_registers and dhis2_places, and prefer dhis2_count to dhis2_records.
+  Patient names and file numbers are hidden there and cannot be asked for.
 
 Some collections hold personal or clinical records of named children. When you
 read those, report patterns and counts. Do not list children individually
@@ -91,7 +94,7 @@ exports.claudeChat = onCall({ secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 120 
       model: MODEL,
       max_tokens: 2048,
       system: SYSTEM,
-      tools: TOOLS.map((t) => ({
+      tools: toolsFor(access).map((t) => ({
         name: t.name, description: t.description, input_schema: t.inputSchema,
       })),
       messages,

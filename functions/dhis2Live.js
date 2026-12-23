@@ -15,71 +15,9 @@ const {
   isTokenShape,
 } = require("./dhis2Connector");
 const { handlersFor } = require("./dhis2Core");
-const { visibleFields, redactRow, hiddenIdsFromEnv } = require("./dhis2Privacy");
 const { readDefaults, saveDefaults } = require("./dhis2Settings");
 
-const ACTIONS = {
-  status: (h) => h.dhis2_system_info({}),
-  programs: (h) => h.dhis2_search_metadata({
-    type: "programs", fields: "id,name,programType", pageSize: 200,
-  }),
-  orgUnits: (h, a) => h.dhis2_search_metadata({
-    type: "organisationUnits",
-    fields: "id,name,level",
-    filters: [`level:eq:${Math.max(1, Math.min(Number(a.level) || 2, 3))}`],
-    pageSize: 500,
-  }),
-  // One level down from a place: Sudan to its states, a state to its
-  // localities, a locality to its facilities.
-  children: (h, a) => {
-    const parent = String(a.parent || "");
-    if (!/^[A-Za-z][A-Za-z0-9]{10}$/.test(parent)) {
-      throw Object.assign(new Error("That is not a DHIS2 org unit ID."), { code: "invalid-argument" });
-    }
-    return h.dhis2_search_metadata({
-      type: "organisationUnits",
-      fields: "id,name,level",
-      filters: [`parent.id:eq:${parent}`],
-      pageSize: 500,
-    });
-  },
-  program: async (h, a) => {
-    const program = await h.dhis2_get_program_structure({ program: a.program });
-    const { hidden } = visibleFields(program, hiddenIdsFromEnv());
-    // The page only needs stage names and column order; hidden fields are dropped here too.
-    return {
-      id: program.id, name: program.name, hidden,
-      programStages: (program.programStages || []).map((s) => ({
-        id: s.id, name: s.name,
-        programStageDataElements: (s.programStageDataElements || [])
-          .filter((x) => x.dataElement && !hidden.includes(x.dataElement.name))
-          .map((x) => ({ dataElement: {
-            id: x.dataElement.id,
-            name: x.dataElement.name,
-            valueType: x.dataElement.valueType,
-            options: (x.dataElement.optionSet?.options || []).map((o) => o.name),
-          } })),
-      })),
-    };
-  },
-  // Patient name and file number never leave here (dhis2Privacy.js): rows keep
-  // only the program's known, allowed data elements.
-  events: async (h, a) => {
-    const program = await h.dhis2_get_program_structure({ program: a.program });
-    const { allowed, hidden } = visibleFields(program, hiddenIdsFromEnv());
-    const res = await h.dhis2_get_events({
-      program: a.program,
-      programStage: a.programStage || undefined,
-      orgUnit: a.orgUnit,
-      ouMode: "DESCENDANTS",
-      startDate: a.startDate,
-      endDate: a.endDate,
-      page: Math.max(1, Number(a.page) || 1),
-      pageSize: Math.min(Math.max(1, Number(a.pageSize) || 200), 500),
-    });
-    return { ...res, rows: (res.rows || []).map((r) => redactRow(r, allowed)), hidden };
-  },
-};
+const { ACTIONS } = require("./dhis2Actions");
 
 const CODES = {
   unauthenticated: "unauthenticated",
