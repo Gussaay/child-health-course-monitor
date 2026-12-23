@@ -78,3 +78,15 @@ describe('Sudan DHIS2 tools for Claude', () => {
         expect(reg).toEqual({ system: 'FMoH - SUDAN', version: '2.42.5.1', registers: [{ id: 'Prg1', name: 'Warmers' }] });
     });
 });
+
+import { rolesFromProfile } from '../functions/claudePolicy.js';
+
+describe('the connector reads roles as the app does', () => {
+    it('counts the main role and the role list together', () => {
+        expect(rolesFromProfile({ role: 'super_user', roles: ['user'] })).toEqual(['super_user', 'user']);
+        expect(rolesFromProfile({ roles: ['Federal_Manager'] })).toEqual(['federal_manager']);
+        expect(rolesFromProfile({ role: 'user' })).toEqual(['user']);
+        expect(rolesFromProfile({})).toEqual([]);
+        expect(dhis2ToolsFor({ roles: rolesFromProfile({ role: 'super_user', roles: ['user'] }) }).length).toBeGreaterThan(0);
+    });
+});

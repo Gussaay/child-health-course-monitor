@@ -90,7 +90,15 @@ async function runTool(access, name, args = {}) {
   if (isDhis2Tool(name)) return runDhis2ClaudeTool(access, name, args);
   switch (name) {
     case "list_data":
-      return { collections: catalogueFor(access), yourRoles: access.roles };
+      return {
+        collections: catalogueFor(access),
+        yourRoles: access.roles,
+        signedInAs: access.email,
+        // Sudan DHIS2 (eSurv) is not a collection: its own dhis2_ tools say so.
+        sudanDhis2: dhis2ToolsFor(access).length > 0
+          ? "Available: use the dhis2_ tools (dhis2_registers first)."
+          : "Not available to this account: federal managers and super users only.",
+      };
     case "query_data":
       return runQuery(access, args);
     case "summarise_data":

@@ -295,7 +295,23 @@ const verifyPkce = (verifier, challenge) => {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 };
 
+/**
+ * The caller's roles, from their own profile. Client input is never trusted.
+ *
+ * Both fields count, as in the app (App.jsx applyProfile): the app treats
+ * `role` as the main role and `roles` as the list, so a profile with
+ * role "super_user" and roles ["user"] is a super user there. Reading only
+ * `roles` here made such a person a plain user on the claude.ai connector.
+ */
+function rolesFromProfile(data = {}) {
+  const list = Array.isArray(data.roles) ? data.roles : [];
+  const all = [data.role, ...list]
+    .filter((r) => typeof r === "string" && r.trim())
+    .map((r) => r.trim().toLowerCase());
+  return [...new Set(all)];
+}
+
 module.exports = {
-  COLLECTIONS, NEVER, MAX_ROWS, catalogueFor, assertReadable,
+  COLLECTIONS, NEVER, MAX_ROWS, catalogueFor, assertReadable, rolesFromProfile,
   isAllowedRedirect, hash, verifyPkce,
 };
