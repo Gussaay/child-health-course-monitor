@@ -18,8 +18,7 @@ const { uidForAccessToken } = require("./claudeOAuth");
 const {
   accessFor, catalogueFor, runQuery, runSummary, MAX_ROWS,
 } = require("./claudeAccess");
-const { DHIS2_CLAUDE_TOOLS, isDhis2Tool, runDhis2ClaudeTool } = require("./dhis2Claude");
-const { mayUseDhis2 } = require("./dhis2Connector");
+const { isDhis2Tool, runDhis2ClaudeTool, dhis2ToolsFor } = require("./dhis2Claude");
 
 // ============================================================================
 // The tools, described once
@@ -83,7 +82,7 @@ const TOOLS = [
 
 /** The tools this caller is offered: Sudan DHIS2 only for those allowed it. */
 function toolsFor(access) {
-  return access && mayUseDhis2(access) ? [...TOOLS, ...DHIS2_CLAUDE_TOOLS] : TOOLS;
+  return [...TOOLS, ...dhis2ToolsFor(access)];
 }
 
 /** Runs one named tool for a caller who has already been identified. */

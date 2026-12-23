@@ -96,4 +96,10 @@ async function runDhis2ClaudeTool(access, name, args = {}, deps = {}) {
   }
 }
 
-module.exports = { DHIS2_CLAUDE_TOOLS, isDhis2Tool, runDhis2ClaudeTool };
+/** The DHIS2 tools this caller is offered: all of them, or none. */
+function dhis2ToolsFor(access, deps = {}) {
+  const { mayUseDhis2 } = deps.connector || require("./dhis2Connector");
+  return access && mayUseDhis2(access) ? DHIS2_CLAUDE_TOOLS : [];
+}
+
+module.exports = { DHIS2_CLAUDE_TOOLS, isDhis2Tool, runDhis2ClaudeTool, dhis2ToolsFor };

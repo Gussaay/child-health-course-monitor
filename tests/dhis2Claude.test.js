@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { runDhis2ClaudeTool, DHIS2_CLAUDE_TOOLS } from '../functions/dhis2Claude.js';
-import { toolsFor } from '../functions/claudeEndpoints.js';
+import { runDhis2ClaudeTool, DHIS2_CLAUDE_TOOLS, dhis2ToolsFor } from '../functions/dhis2Claude.js';
 
 // =============================================================================
 // Sudan DHIS2 for Claude (in-app chat and the claude.ai connector): the same
@@ -41,11 +40,11 @@ const PICK = { program: 'Prg1', orgUnit: 'Sudan123456', startDate: '2026-12-01',
 
 describe('Sudan DHIS2 tools for Claude', () => {
     it('are offered only to federal managers and super users', () => {
-        const names = (a) => toolsFor(a).map((t) => t.name);
+        const names = (a) => dhis2ToolsFor(a).map((t) => t.name);
         expect(names({ roles: ['super_user'] })).toEqual(expect.arrayContaining(DHIS2_CLAUDE_TOOLS.map((t) => t.name)));
         expect(names({ permissions: { canUseFederalManagerAdvancedFeatures: true } })).toContain('dhis2_count');
         expect(names({ roles: ['super_user'], permissions: { moduleAccess: { dhis2Live: false } } })).not.toContain('dhis2_count');
-        expect(names({ roles: ['state_coordinator'], manageScope: 'state' }).some((n) => n.startsWith('dhis2_'))).toBe(false);
+        expect(names({ roles: ['state_coordinator'], manageScope: 'state' })).toEqual([]);
     });
 
     it('refuse anyone else, even when called by name', async () => {
