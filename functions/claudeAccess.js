@@ -20,20 +20,22 @@ const { tally, queryReads, flushUsage } = require("./usageTally");
 // The decisions live apart from the plumbing, so they can be tested without
 // the Cloud Functions runtime installed. See claudePolicy.js.
 const {
-  COLLECTIONS, NEVER, MAX_ROWS, catalogueFor, assertReadable,
+  COLLECTIONS, NEVER, MAX_ROWS, catalogueFor, assertReadable, rolesFromProfile,
 } = require("./claudePolicy");
 
 // ============================================================================
 // Who is asking
 // ============================================================================
 
+async function profileOf(db, uid) {
+  const snap = await db.collection("users").doc(uid).get();
+  return snap.exists ? snap.data() || {} : null;
+}
+
 /** The caller's roles, from their own profile. Client input is never trusted. */
 async function rolesOf(db, uid) {
-  const snap = await db.collection("users").doc(uid).get();
-  if (!snap.exists) return [];
-  const data = snap.data() || {};
-  if (Array.isArray(data.roles) && data.roles.length > 0) return data.roles;
-  return data.role ? [String(data.role).toLowerCase()] : [];
+  const data = await profileOf(db, uid);
+  return data ? rolesFromProfile(data) : [];
 }
 
 /**
@@ -80,9 +82,14 @@ async function accessFor(auth) {
     throw err;
   }
   const db = getFirestore();
-  const roles = await rolesOf(db, auth.uid);
+  const profile = await profileOf(db, auth.uid);
+  const roles = profile ? rolesFromProfile(profile) : [];
   const { permissions, manageScope, manageLocation } = await permissionsOf(db, roles);
-  return { db, uid: auth.uid, email: auth.token?.email || null, roles, permissions, manageScope, manageLocation };
+  // The email comes from the sign-in token where there is one (Firebase ID
+  // token), else from the profile (claude.ai's OAuth token carries none), so
+  // list_data can say which app account the connector is signed in as.
+  const email = auth.token?.email || (profile && typeof profile.email === "string" ? profile.email : null);
+  return { db, uid: auth.uid, email, roles, permissions, manageScope, manageLocation };
 }
 
 // ============================================================================
