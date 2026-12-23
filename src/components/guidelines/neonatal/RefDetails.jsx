@@ -11,6 +11,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, BookOpen, ExternalLink, FileText, Loader2, Search, WifiOff } from 'lucide-react';
 import { Popup } from '../Popup';
+import { safeHref } from '../../../utils/safeHref';
 
 const REF_LABEL = { doi: 'Article', pubmed: 'PubMed', pmc: 'Full text', web: 'Website', openalex: 'Article', search: 'Find' };
 const STORE = 'ngRefDetails';
@@ -263,7 +264,7 @@ export function RefCitation({ link, text = '', children }) {
             <span role="link" tabIndex={0} onClick={show} onKeyDown={(e) => { if (e.key === 'Enter') setOpen(true); }} data-testid="ng-ref-cite"
                 title={link.title || link.url}
                 className="cursor-pointer decoration-sky-400 decoration-dotted underline-offset-4 hover:text-sky-800 hover:underline">{children}</span>
-            <a href={link.url} target="_blank" rel="noreferrer noopener" data-testid="ng-ref-link" data-pdf-hide=""
+            <a href={safeHref(link.url)} target="_blank" rel="noreferrer noopener" data-testid="ng-ref-link" data-pdf-hide=""
                 title={link.title ? `${link.title} (${link.url})` : link.url} onClick={show} className={PILL}>
                 {link.kind === 'search' ? <Search size={11} /> : <ExternalLink size={11} />}{REF_LABEL[link.kind] || 'Open'}
             </a>

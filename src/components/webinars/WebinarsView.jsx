@@ -27,6 +27,7 @@ import {
 import { hideSeries, listMyViews, listSavedSeries, saveSeries } from './webinarData';
 import { placeDepth, useWebinarPlace } from './webinarPlace';
 import { VideoCard } from './webinarUi';
+import { safeHref } from '../../utils/safeHref';
 
 // Loaded only when opened.
 const SessionGuide = lazy(() => import('./SessionGuide'));
@@ -43,7 +44,7 @@ const ERROR_TEXT = {
 
 function ExtLink({ href, children, className = '' }) {
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer"
+        <a href={safeHref(href)} target="_blank" rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold shadow-sm ${className}`}>
             {children}
         </a>
