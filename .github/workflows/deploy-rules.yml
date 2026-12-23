@@ -27,7 +27,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Firestore rules tests
         run: npx --yes firebase-tools@13 emulators:exec --only firestore,storage --project imnci-courses-monitor-test "npx vitest run --config vitest.rules.config.js"
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}'
       # Firestore first, on its own: a Storage failure must not hold it back.

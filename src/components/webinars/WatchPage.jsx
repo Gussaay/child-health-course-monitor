@@ -25,6 +25,7 @@ import {
 import { deleteComment, getMyView, listComments, postComment, saveMyView } from './webinarData';
 import { watchLink } from './webinarPlace';
 import { Thumb } from './webinarUi';
+import { safeHref } from '../../utils/safeHref';
 
 const SessionGuide = lazy(() => import('./SessionGuide'));
 
@@ -399,7 +400,7 @@ export default function WatchPage({ series, session, user, canEdit, myViews, onV
                             <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-sky-900 to-slate-900 p-6 text-center text-white">
                                 <div className="flex flex-col items-center gap-3">
                                     <PlayCircle size={48} className="opacity-80" />
-                                    <a href={session.recordingUrl} target="_blank" rel="noopener noreferrer"
+                                    <a href={safeHref(session.recordingUrl)} target="_blank" rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-sky-800">
                                         <ExternalLink size={16} /> {t('webinars.open_recording', 'Open the recording')}
                                     </a>
@@ -421,7 +422,7 @@ export default function WatchPage({ series, session, user, canEdit, myViews, onV
                                 <Button variant="secondary" onClick={() => setGuideOpen(true)}><ListTree size={16} /> {t('webinars.guide.open', 'Session guide')}</Button>
                             )}
                             {videoId && (
-                                <a href={session.recordingUrl} target="_blank" rel="noopener noreferrer"
+                                <a href={safeHref(session.recordingUrl)} target="_blank" rel="noopener noreferrer"
                                     className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
                                     <ExternalLink size={14} /> YouTube
                                 </a>

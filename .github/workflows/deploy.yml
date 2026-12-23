@@ -360,7 +360,7 @@ jobs:
       # the same dist/: imnci-courses-monitor, ch-sudan and rh-sudan.
       # The RH site picks its Courses-only mode from its address (src/siteMode.js).
       - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0
         with:
           firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}"
           channelId: live
@@ -375,13 +375,12 @@ jobs:
       # deleted); rolling back is still possible to any of those 5.
       # A warning, not a failure: the site is already live.
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}'
 
       - name: Setup Google Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
-
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2
       - name: Keep only the newest Hosting versions
         env:
           KEEP_VERSIONS: 5
@@ -472,13 +471,12 @@ jobs:
           cache: 'npm'
 
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}'
 
       - name: Setup Google Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
-
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2
       # Asks Google which of the permissions a deploy needs the CI account
       # actually holds, and prints the exact grant commands for the ones it does
       # not. Runs in seconds, before anything is built.
@@ -603,13 +601,12 @@ jobs:
           path: dist-apps
 
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IMNCI_COURSES_MONITOR }}'
 
       - name: Setup Google Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
-
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2
       - name: Build and Sign Native APK
         env:
           BUILD_VERSION: ${{ needs.build.outputs.build_version }}
