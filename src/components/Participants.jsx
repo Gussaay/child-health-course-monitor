@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import * as XLSX from 'xlsx'; 
 
 // --- Icons ---
-import { Mail, MessageCircle, Share2, Lock, RefreshCw, Search, Printer, ArrowLeft, Save, X, Building2, Users, CheckCircle, AlertTriangle, UserPlus, Download } from 'lucide-react'; 
+import { Mail, MessageCircle, Share2, Lock, RefreshCw, Search, Printer, ArrowLeft, Save, X, Building2, Users, CheckCircle, AlertTriangle, UserPlus, Download, Settings } from 'lucide-react'; 
 
 // --- Firebase Imports ---
 import { db } from '../firebase';
@@ -39,7 +39,7 @@ import { useDataCache } from '../DataContext';
 import { useAuth } from '../hooks/useAuth'; 
 
 // --- Import Certificate Generators ---
-import { startCertificateDownload, certificatePdfBase64 } from './CertificateGenerator';
+import { startCertificateDownload, certificatePdfBase64, CertificateDesigner } from './CertificateGenerator';
 import { confirmDialog, alertDialog } from './dialogs';
 import { publicBaseUrl } from '../utils/publicLink';
 import { whatsappLink } from '../utils/whatsapp';
@@ -475,7 +475,7 @@ const ShareCertificateModal = ({ isOpen, onClose, participantName, participantId
     );
 };
 
-const ParticipantCertificateActionModal = ({ isOpen, onClose, participant, onDownload, onEmail, onShare }) => {
+const ParticipantCertificateActionModal = ({ isOpen, onClose, participant, onDownload, onEmail, onShare, onCustomize }) => {
     const { t } = useTranslation();
     if (!isOpen || !participant) return null;
     return (
@@ -490,6 +490,9 @@ const ParticipantCertificateActionModal = ({ isOpen, onClose, participant, onDow
                 </Button>
                 <Button variant="secondary" className="w-full justify-start text-gray-700" onClick={() => { onClose(); onShare(); }}>
                     <RefreshCw className="w-4 h-4 me-3" /> {t('participants_page.cert_action.share_link', 'Share Direct Link')}
+                </Button>
+                <Button variant="secondary" className="w-full justify-start text-gray-700" onClick={() => { onClose(); onCustomize(); }}>
+                    <Settings className="w-4 h-4 me-3" /> {t('participants_page.cert_action.customize', 'Customize for this participant')}
                 </Button>
             </div>
         </Modal>
@@ -1993,6 +1996,9 @@ export function ParticipantsView({
     
     const [certLangModal, setCertLangModal] = useState({ isOpen: false, actionType: null, data: null });
     const [certActionModal, setCertActionModal] = useState({ isOpen: false, data: null });
+    // The course is copied when the designer opens: live updates to the course
+    // record would otherwise reset unsaved edits.
+    const [certDesign, setCertDesign] = useState(null);
 
     const [syncPreviewModal, setSyncPreviewModal] = useState({ isOpen: false, facilitiesToUpsert: [], serviceType: '', staffField: '' });
     
@@ -2659,7 +2665,17 @@ export function ParticipantsView({
                 onDownload={() => setCertLangModal({ isOpen: true, actionType: 'single', data: certActionModal.data })}
                 onEmail={() => handleOpenSingleEmail(certActionModal.data?.p)}
                 onShare={() => handleShareClick(certActionModal.data?.p)}
+                onCustomize={() => setCertDesign({ course: localCourseData, participantId: certActionModal.data?.p?.id })}
             />
+
+            {certDesign?.participantId && (
+                <CertificateDesigner
+                    course={certDesign.course}
+                    initialParticipantIds={[certDesign.participantId]}
+                    federalProgramManagerName={federalProgramManagerName}
+                    onBack={() => setCertDesign(null)}
+                />
+            )}
 
             <ParticipantExercisesModal
                 isOpen={!!exerciseModalParticipant}
