@@ -18,7 +18,7 @@ const { tallyFor, flushUsage } = require("./usageTally");
 
 let home = null;
 
-const homeCopy = onCall({ timeoutSeconds: 120, memory: "1GiB" }, async (request) => {
+const homeCopy = onCall({ timeoutSeconds: 120, memory: "1GiB", cpu: 1, maxInstances: 3 }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be logged in.");
   const db = getFirestore();
   if (!home) home = makeHomeCopy({ db, Timestamp, log: (...a) => console.log("[homeCopy]", ...a), tally: tallyFor("homeCopy") });

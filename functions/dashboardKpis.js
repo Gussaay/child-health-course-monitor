@@ -12,7 +12,7 @@ const { tallyFor, flushUsage } = require("./usageTally");
 
 let kpis = null;
 
-const dashboardKpis = onCall({ timeoutSeconds: 300, memory: "1GiB" }, async (request) => {
+const dashboardKpis = onCall({ timeoutSeconds: 300, memory: "1GiB", cpu: 1, maxInstances: 3 }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be logged in.");
   const db = getFirestore();
   if (!kpis) kpis = makeDashboardKpis({ db, Timestamp, log: (...a) => console.log("[dashboardKpis]", ...a), tally: tallyFor("dashboardKpis") });

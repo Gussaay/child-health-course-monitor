@@ -12,7 +12,7 @@ const { tallyFor, flushUsage } = require("./usageTally");
 
 let copy = null;
 
-const publicMentorshipCopy = onCall({ timeoutSeconds: 300, memory: "1GiB" }, async (request) => {
+const publicMentorshipCopy = onCall({ timeoutSeconds: 300, memory: "1GiB", cpu: 1, maxInstances: 3 }, async (request) => {
   const db = getFirestore();
   if (!copy) copy = makePublicMentorshipCopy({ db, Timestamp, log: (...a) => console.log("[publicMentorship]", ...a), tally: tallyFor("publicMentorshipCopy") });
   const data = request.data && typeof request.data === "object" ? request.data : {};

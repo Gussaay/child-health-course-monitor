@@ -10,7 +10,7 @@ const { tallyFor, flushUsage } = require("./usageTally");
 
 let core = null;
 
-const facilityDashboardCopy = onCall({ timeoutSeconds: 120, memory: "1GiB" }, async (request) => {
+const facilityDashboardCopy = onCall({ timeoutSeconds: 120, memory: "1GiB", cpu: 1, maxInstances: 3 }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be logged in.");
   if (!core) core = makeCore({ db: getFirestore(), Timestamp, log: (...a) => console.log("[dashboardCopy]", ...a), tally: tallyFor("facilityDashboardCopy"),
     // Requests within a minute share one refresh; deletes are checked every
