@@ -5,7 +5,16 @@
 // functions at a time. Real use is a few requests at once, so 10 changes
 // nothing for users and also caps what a runaway loop could cost.
 const { setGlobalOptions } = require("firebase-functions/v2");
-setGlobalOptions({ maxInstances: 10 });
+//
+// cpu "gcf_gen1": a share of a CPU that follows the memory (a sixth at 256 MiB)
+// in place of a whole one. The quota is used by the copies that are RUNNING,
+// each new deploy starts one per function, and past the quota Google refuses
+// to start more: the function answers 503. A function with less than one CPU
+// serves one request per copy. So a function that keeps data in memory for
+// everyone (the dashboard copies, the AI ones) sets `cpu: 1` itself: split over
+// many copies it would read Firestore again in each. tests/functionsCpu.test.js
+// lists them.
+setGlobalOptions({ maxInstances: 10, cpu: "gcf_gen1" });
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const functionsV1 = require("firebase-functions/v1");

@@ -413,7 +413,7 @@ async function countUse(db, uid, roles, use = {}) {
 // =============================================================================
 
 exports.aiAssistant = onCall(
-  { secrets: [...(CEREBRAS_MODELS.length ? [CEREBRAS_API_KEY] : []), GROQ_API_KEY, GEMINI_API_KEY], timeoutSeconds: 120, memory: "512MiB" },
+  { secrets: [...(CEREBRAS_MODELS.length ? [CEREBRAS_API_KEY] : []), GROQ_API_KEY, GEMINI_API_KEY], timeoutSeconds: 120, memory: "512MiB", cpu: 1 },
   async (request) => {
     try {
       const page = request.data?.page && typeof request.data.page === "object" ? request.data.page : {};
