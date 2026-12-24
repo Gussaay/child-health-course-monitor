@@ -14,7 +14,7 @@ import {
     Button, Card, EmptyState, PageHeader, 
     Spinner, Table, Modal, CardBody, CardFooter, FormGroup, Select, Input, FilterPanel
 } from './CommonComponents'; 
-import { Award, FileSignature, Stamp, CheckCircle, Settings, Upload, ArrowLeft, Plus, Trash2, Layers, Eye, Download, RefreshCw, X, AlertTriangle, ChevronDown, ChevronRight } from 'lucide-react'; 
+import { Award, FileSignature, Users, Stamp, CheckCircle, Settings, Upload, ArrowLeft, Plus, Trash2, Layers, Eye, Download, RefreshCw, X, AlertTriangle, ChevronDown, ChevronRight } from 'lucide-react'; 
 
 // Data & Firebase
 import {
@@ -45,6 +45,7 @@ import { notify, confirmDialog } from './dialogs';
 import { useTranslation } from 'react-i18next';
 import i18n from 'i18next';
 import { publicBaseUrl } from '../utils/publicLink';
+import { withoutPractice } from '../utils/practiceParticipants';
 import {
     downloadJobs, announceJobs, nextCertificateJobId,
     subscribeCertificateDownloads, cancelCertificateDownload, dismissCertificateDownload,
@@ -640,14 +641,18 @@ const getExtraLogoIds = (cfg) => (Array.isArray(cfg?.extraLogoIds) ? cfg.extraLo
 
 // -----------------------------------------------------------------------------
 // -----------------------------------------------------------------------------
-// TEMPLATE LAYERS: GENERAL → COURSE TYPE → SUB-COURSE → COURSE
+// TEMPLATE LAYERS: GENERAL → COURSE TYPE → SUB-COURSE → COURSE → PARTICIPANT
 //
-// A certificate is built from up to four layers, each overriding the one
+// A certificate is built from up to five layers, each overriding the one
 // before it field by field:
 //   1. the GENERAL template        certificateTemplates/general
 //   2. the COURSE-TYPE template    certificateTemplates/type_<courseType>
 //   3. the SUB-COURSE template     certificateTemplates/sub_<courseType>__<subCourse>
 //   4. the course's own overrides  courses/<id>.customCertificate
+//                                  (and .customCertificateBySub per sub-course)
+//   5. one participant's own       courses/<id>.customCertificateByParticipant
+//      design. Kept on the course, not on the participant: participant records
+//      can be written without signing in, so anyone could reword a certificate.
 // A blank value in a higher layer means "inherit", so a course only has to store
 // what is genuinely different about it.
 //
@@ -775,6 +780,17 @@ export const subCourseOwnConfig = (course, subCourse) => {
 export const subCourseOwnKey = (course, subCourse) => {
     const map = course?.customCertificateBySub || {};
     return Object.keys(map).find(k => sameSubName(k, subCourse)) ?? String(subCourse || '').trim();
+};
+
+/** One participant's own design: course.customCertificateByParticipant = { [participantId]: config }. */
+export const participantOwnConfig = (course, participantId) =>
+    (participantId && course?.customCertificateByParticipant?.[participantId]) || {};
+
+/** Puts a participant's own design on top of an already layered course. */
+export const applyParticipantDesign = (course, participantId) => {
+    const own = participantOwnConfig(course, participantId);
+    if (!Object.keys(own).length) return course;
+    return { ...course, customCertificate: mergeCertificateConfigs(course.customCertificate, own) };
 };
 
 /** Returns the course with customCertificate replaced by the fully layered config. */
@@ -1668,7 +1684,7 @@ export const saveAndOpenPdf = async (doc, fileName) => {
 
 export const generateCertificatePdf = async (inputCourse, participant, federalProgramManagerName, participantSubCourse, language = 'en', cachedFacilitators = null, cachedCoordinators = null) => {
     // Re-read from Firestore so a stale cached course can't drop customCertificate.
-    const course = await loadAuthoritativeCourse(inputCourse, participantSubCourse);
+    const course = applyParticipantDesign(await loadAuthoritativeCourse(inputCourse, participantSubCourse), participant?.id);
     logThirdPartyDiagnostics(course);
 
     const finalManagerName = (course.approvedByManagerName || course.program_manager || federalProgramManagerName || '').trim();
@@ -2659,11 +2675,12 @@ const SAMPLE_PARTICIPANT = {
 // snapshot and the printed certificate cannot drift apart.
 const subCourseFor = (course, participant) => certificateSubCourseOf(course, participant);
 
-export function CertificatePreviewModal({ course, federalProgramManagerName = '', onClose, defaultLanguage = 'en', note = '' }) {
+export function CertificatePreviewModal({ course, federalProgramManagerName = '', onClose, defaultLanguage = 'en', note = '', defaultParticipantId = '' }) {
     const { t } = useTranslation();
     const [language, setLanguage] = useState(defaultLanguage);
     const [participants, setParticipants] = useState([]);
-    const [participantId, setParticipantId] = useState('__sample');
+    const [listLoaded, setListLoaded] = useState(false);
+    const [participantId, setParticipantId] = useState(defaultParticipantId || '__sample');
     const [imageUrl, setImageUrl] = useState(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
@@ -2682,6 +2699,8 @@ export function CertificatePreviewModal({ course, federalProgramManagerName = ''
                 if (alive) setParticipants((list || []).filter(p => !p.isDeleted).sort((a, b) => (a.name || '').localeCompare(b.name || '')));
             } catch (err) {
                 console.warn('[Certificate preview] Could not load participants.', err);
+            } finally {
+                if (alive) setListLoaded(true);
             }
         })();
         return () => { alive = false; };
@@ -2714,8 +2733,10 @@ export function CertificatePreviewModal({ course, federalProgramManagerName = ''
         }
     }, [course, participant, federalProgramManagerName, language, t]);
 
-    // Redraw whenever the language or participant changes.
-    useEffect(() => { render(); }, [language, participantId]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Redraw whenever the language or participant changes. A participant chosen
+    // in advance is drawn once their record has loaded, not as the sample.
+    const waitingFor = participantId !== '__sample' && !participants.some(p => p.id === participantId) && !listLoaded;
+    useEffect(() => { if (!waitingFor) render(); }, [language, participantId, waitingFor]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const buildPdf = () => {
         const canvas = canvasRef.current;
@@ -2833,6 +2854,42 @@ export function CertificatePreviewModal({ course, federalProgramManagerName = ''
 // panel. Everything writes into the same customCertificate keys the PDF reads.
 // -----------------------------------------------------------------------------
 
+/** Chooses which participants a design is for. */
+function DesignParticipantsModal({ people, selected, hasOwnDesign, onClose, onConfirm }) {
+    const { t } = useTranslation();
+    const [ids, setIds] = useState(selected);
+    const [search, setSearch] = useState('');
+    const q = search.trim().toLowerCase();
+    const shown = people.filter(p => !q || [p.name, p.nameEn, p.nameAr, p.group, p.imci_sub_type].some(v => String(v || '').toLowerCase().includes(q)));
+    const toggle = (id) => setIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
+
+    return (
+        <Modal isOpen onClose={onClose} title={t('certificates.designer.people_title', 'Give chosen participants their own certificate design')}>
+            <div className="p-4 space-y-3">
+                <p className="text-sm text-gray-600">{t('certificates.designer.people_intro', 'Choose one or more participants. The design you save will print on their certificates only.')}</p>
+                <Input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('certificates.designer.people_search', 'Search by name, group or sub-course')} />
+                <div className="max-h-[45vh] overflow-y-auto border border-gray-200 rounded divide-y">
+                    {shown.map(p => (
+                        <label key={p.id} className="flex items-center gap-2 px-3 py-2 text-sm cursor-pointer hover:bg-gray-50">
+                            <input type="checkbox" checked={ids.includes(p.id)} onChange={() => toggle(p.id)} />
+                            <span className="flex-1 min-w-0 break-words">{p.name}</span>
+                            {hasOwnDesign(p.id) && <span className="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-violet-100 text-violet-800">{t('certificates.designer.has_own_design', 'Special design')}</span>}
+                        </label>
+                    ))}
+                    {!shown.length && <p className="p-4 text-sm text-gray-500 text-center">{t('certificates.designer.people_none', 'No participants match.')}</p>}
+                </div>
+                {ids.length > 1 && ids.some(hasOwnDesign) && (
+                    <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded p-2">{t('certificates.designer.people_overwrite', 'Saving gives everyone chosen the same design and replaces any special design they already have.')}</p>
+                )}
+                <div className="flex justify-end gap-2">
+                    <Button variant="secondary" onClick={onClose}>{t('certificates.common.cancel', 'Cancel')}</Button>
+                    <Button onClick={() => onConfirm(ids)} disabled={!ids.length}>{t('certificates.designer.people_confirm', 'Design for {{count}} selected', { count: ids.length })}</Button>
+                </div>
+            </div>
+        </Modal>
+    );
+}
+
 export function CertificateDesigner({
     course, onBack, onSaveSuccess, branding = APP_BRANDING,
     // scope.kind: 'course' (this course's own overrides), 'courseType' (the
@@ -2840,6 +2897,8 @@ export function CertificateDesigner({
     scope = { kind: 'course' },
     // For template scopes: the stored template config to start from.
     initialConfig = null,
+    // Course scope: open straight on these participants' own design.
+    initialParticipantIds = [],
     // Only used for the preview, so the manager's name matches a real download.
     federalProgramManagerName = ''
 }) {
@@ -2866,13 +2925,21 @@ export function CertificateDesigner({
 
     // Course scope only: which sub-course this draft is for ('' = all of them).
     const [draftSub, setDraftSub] = useState('');
+    // Course scope only: the participants this draft is for. Empty = everybody.
+    // Takes the place of draftSub while any are chosen.
+    const [draftPeople, setDraftPeople] = useState(() => (isTemplateScope ? [] : initialParticipantIds));
+    const peopleMode = draftPeople.length > 0;
+    const [people, setPeople] = useState([]);
+    const [pickerOpen, setPickerOpen] = useState(false);
     // Drafts saved in this session. The `course` prop is the copy the list
     // handed over and is not refreshed, so switching sub-course after a save
     // would otherwise reload the old draft.
     const savedDraftsRef = useRef({});
-    const startingOwn = (sub = draftSub) => {
+    const startingOwn = (sub = draftSub, ids = draftPeople) => {
         if (isTemplateScope) return initialConfig || {};
         const c = { ...(course || {}), ...savedDraftsRef.current };
+        // Several participants: start from the first one who has a design.
+        if (ids.length) return ids.map(id => participantOwnConfig(c, id)).find(cfg => Object.keys(cfg).length) || {};
         return sub ? subCourseOwnConfig(c, sub) : (c.customCertificate || {});
     };
 
@@ -2966,6 +3033,7 @@ export function CertificateDesigner({
     useEffect(() => {
         setParticipantSubCourse('');
         setCourseSubCourses([]);
+        setPeople([]);
         if (isTemplateScope || !course?.id) return;
         let alive = true;
         (async () => {
@@ -2979,7 +3047,11 @@ export function CertificateDesigner({
                 (course.facilitatorAssignments || []).forEach(a => add(a?.imci_sub_type));
                 add(course.director_imci_sub_type);
                 Object.keys(course.customCertificateBySub || {}).forEach(add);
-                if (alive) { setParticipantSubCourse(found); setCourseSubCourses(subs); }
+                if (alive) {
+                    setParticipantSubCourse(found);
+                    setCourseSubCourses(subs);
+                    setPeople(withoutPractice(live).sort((a, b) => (a.name || '').localeCompare(b.name || '')));
+                }
             } catch (err) {
                 console.warn('[Certificate designer] Could not check participant sub-courses.', err);
             }
@@ -2987,7 +3059,9 @@ export function CertificateDesigner({
         return () => { alive = false; };
     }, [course?.id, isTemplateScope]);
 
-    const autoSubCourse = draftSub
+    const firstPerson = peopleMode ? people.find(p => p.id === draftPeople[0]) : null;
+    const autoSubCourse = (firstPerson && certificateSubCourseOf(course, firstPerson))
+        || draftSub
         || participantSubCourse
         || course?.facilitatorAssignments?.find(a => a.imci_sub_type)?.imci_sub_type
         || course?.director_imci_sub_type
@@ -3002,7 +3076,11 @@ export function CertificateDesigner({
                 const sub = autoSubCourse || course?.director_imci_sub_type || null;
                 cfg = await loadInheritedCertificateConfig(course?.course_type, sub);
                 // A sub-course draft sits on top of the course's all-sub-courses draft.
-                if (draftSub) cfg = mergeCertificateConfigs(cfg, savedDraftsRef.current.customCertificate || course?.customCertificate || {});
+                if (peopleMode) {
+                    // A participant's design sits on top of everything the course prints for them.
+                    const c = { ...(course || {}), ...savedDraftsRef.current };
+                    cfg = mergeCertificateConfigs(cfg, c.customCertificate || {}, subCourseOwnConfig(c, sub));
+                } else if (draftSub) cfg = mergeCertificateConfigs(cfg, savedDraftsRef.current.customCertificate || course?.customCertificate || {});
             } else if (scopeKind === 'subCourse') {
                 cfg = await loadInheritedCertificateConfig(scope.courseType, null); // general + courseType
             } else if (scopeKind === 'courseType') {
@@ -3011,7 +3089,7 @@ export function CertificateDesigner({
             if (alive) setInherited(cfg || {});
         })();
         return () => { alive = false; };
-    }, [scopeKind, course?.course_type, autoSubCourse, draftSub, course?.customCertificate, scope?.courseType, scope?.subCourse]);
+    }, [scopeKind, course?.course_type, autoSubCourse, draftSub, peopleMode, course?.customCertificate, scope?.courseType, scope?.subCourse]);
 
     const subCourseMode = data.subCourseMode || 'auto';
     const typedSubCourse = !!(data.subCourseEn || data.subCourseAr);
@@ -3191,10 +3269,21 @@ export function CertificateDesigner({
     // resolved so the pipeline doesn't re-read the stored copy over them.
     const realPreviewCourse = useMemo(() => ({
         ...liveCourse,
-        customCertificate: data || {},
-        __ownCustomCertificate: ownData,
+        ...savedDraftsRef.current,
+        ...(peopleMode
+            // Only the chosen participants show the draft; anybody else picked
+            // in the preview shows what they really print.
+            ? {
+                customCertificate: inherited,
+                __ownCustomCertificate: savedDraftsRef.current.customCertificate || liveCourse.customCertificate || {},
+                customCertificateByParticipant: {
+                    ...(savedDraftsRef.current.customCertificateByParticipant || liveCourse.customCertificateByParticipant || {}),
+                    ...Object.fromEntries(draftPeople.map(id => [id, ownData]))
+                }
+            }
+            : { customCertificate: data || {}, __ownCustomCertificate: ownData }),
         __certCourseResolved: true
-    }), [liveCourse, data, ownData]);
+    }), [liveCourse, data, ownData, inherited, peopleMode, draftPeople]);
 
     // Where each positioned element sits, in page millimetres. Used by the smart
     // guides and by the “Align” tools. Signature images are left out: they move
@@ -3394,6 +3483,54 @@ export function CertificateDesigner({
         }
     };
 
+    const peopleLabel = draftPeople.length === 1 && firstPerson
+        ? firstPerson.name
+        : t('certificates.designer.n_participants', '{{count}} participant(s)', { count: draftPeople.length });
+    const hasOwnDesign = (id) => Object.keys(participantOwnConfig({ ...(course || {}), ...savedDraftsRef.current }, id)).length > 0;
+
+    /** Stores `config` as these participants' own design (null removes it). False when it does not fit. */
+    const writePeopleDesigns = async (ids, config) => {
+        const base = { ...course, ...savedDraftsRef.current };
+        const map = { ...(base.customCertificateByParticipant || {}) };
+        ids.forEach(id => { if (config) map[id] = config; else delete map[id]; });
+        if (config && approxDocBytes({ ...base, customCertificateByParticipant: map }) > COURSE_DOC_SAFE_BYTES) {
+            notify(t('certificates.approvals.record_full', 'This course record has no room for another image. Remove an image you no longer need, or crop this one closer to the signature, then try again.'));
+            return false;
+        }
+        // One field per participant, so nobody else's design is touched.
+        const fields = ids.flatMap(id => [new FieldPath('customCertificateByParticipant', id), config || deleteField()]);
+        await updateDoc(doc(db, 'courses', course.id), ...fields, 'lastUpdatedAt', serverTimestamp());
+        savedDraftsRef.current = { ...savedDraftsRef.current, customCertificateByParticipant: map };
+        return true;
+    };
+
+    const switchDraftPeople = async (ids) => {
+        if (dirty && !await confirmDialog(t('certificates.designer.confirm_switch_sub', 'You have unsaved changes. Switch without saving them?'))) return;
+        setPickerOpen(false);
+        setDraftSub('');
+        setDraftPeople(ids);
+        setOwnData(startingOwn('', ids));
+        setEditedTexts(new Set());
+        setDirty(false);
+    };
+
+    const removePeopleDesigns = async () => {
+        if (!await confirmDialog(t('certificates.designer.confirm_remove_own_design', 'Remove the special design for {{who}}? Their certificate will follow the course design again.', { who: peopleLabel }))) return;
+        setIsSaving(true);
+        try {
+            await writePeopleDesigns(draftPeople, null);
+            setOwnData({});
+            setEditedTexts(new Set());
+            setDirty(false);
+            if (onSaveSuccess) onSaveSuccess();
+        } catch (err) {
+            console.error(err);
+            notify(t('certificates.designer.save_failed', 'Could not save the template. Please try again.'));
+        } finally {
+            setIsSaving(false);
+        }
+    };
+
     const handleSave = async () => {
         setIsSaving(true);
         try {
@@ -3426,6 +3563,8 @@ export function CertificateDesigner({
                     updatedAt: serverTimestamp()
                 });
                 invalidateCertificateTemplateCache();
+            } else if (peopleMode) {
+                if (!await writePeopleDesigns(draftPeople, Object.keys(cleaned).length ? cleaned : null)) return;
             } else if (draftSub) {
                 // Only this sub-course's draft changes; the others are untouched.
                 const base = { ...course, ...savedDraftsRef.current };
@@ -3451,7 +3590,9 @@ export function CertificateDesigner({
             if (onSaveSuccess) onSaveSuccess();
             notify(isTemplateScope
                 ? t('certificates.designer.template_saved', 'Template saved.')
-                : draftSub
+                : peopleMode
+                    ? t('certificates.designer.draft_saved_people', 'Design saved for {{who}} only.', { who: peopleLabel })
+                    : draftSub
                     ? t('certificates.designer.draft_saved_sub', 'Draft saved for {{sub}} only.', { sub: draftSub })
                     : t('certificates.designer.draft_saved', 'Draft saved for this course.'));
         } catch (err) {
@@ -3466,7 +3607,7 @@ export function CertificateDesigner({
     // other courses pick them up. The course's own overrides can then be cleared
     // (signature images and dates stay on the course either way).
     const promoteToTemplate = async (target) => {
-        if (!course?.id || isTemplateScope) return;
+        if (!course?.id || isTemplateScope || peopleMode) return;
         const kind = target === 'general' ? 'general' : target === 'subCourse' ? 'subCourse' : 'courseType';
         if ((kind === 'courseType' || kind === 'subCourse') && !course.course_type) return;
         const currentSub = autoSubCourse || course.director_imci_sub_type || course.facilitatorAssignments?.find(a => a?.imci_sub_type)?.imci_sub_type;
@@ -3570,6 +3711,11 @@ export function CertificateDesigner({
     const removeSignatureImage = async (block) => {
         const field = IMAGE_FIELDS[block];
         if (!field || !course?.id || isTemplateScope) return;
+        if (peopleMode) {
+            // The course's images belong to everybody: only drop this design's own one.
+            if (field.customKey) set(field.customKey, '');
+            return;
+        }
         if (!await confirmDialog(t('certificates.designer.confirm_remove_sig', 'Remove this signature image? The stored image is deleted immediately and will have to be uploaded again.'))) return;
 
         setRemovingImage(block);
@@ -3721,7 +3867,7 @@ export function CertificateDesigner({
                         {scopeKind === 'general' ? t('certificates.templates.general_template', 'General template') : scopeKind === 'courseType' ? t('certificates.designer.type_template', '{{type}} template', { type: scope.courseType }) : (course?.course_type || t('certificates.designer.course', 'Course'))}
                     </span>
                     <span className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${isTemplateScope ? 'bg-violet-100 text-violet-700' : 'bg-sky-100 text-sky-700'}`}>
-                        <Layers className="inline h-3 w-3 mr-0.5 -mt-0.5" />{scopeLabel}
+                        <Layers className="inline h-3 w-3 mr-0.5 -mt-0.5" />{peopleMode ? t('certificates.designer.scope_people', 'Specific participants') : scopeLabel}
                     </span>
                     {!isTemplateScope && (course?.state || course?.locality) && (
                         <span className="text-gray-400 truncate hidden md:inline">— {courseLocationText(course, ' ')}</span>
@@ -3739,7 +3885,19 @@ export function CertificateDesigner({
                         <Settings className="h-4 w-4" /><span className="hidden sm:inline">{t('certificates.designer.tools', 'Tools')}</span>
                     </button>
                     {dirty && <span className="text-[11px] leading-tight font-semibold text-amber-600 max-w-[5.5rem] lg:max-w-none">{t('certificates.designer.unsaved', 'Unsaved changes')}</span>}
-                    {!isTemplateScope && courseSubCourses.length > 1 && (
+                    {!isTemplateScope && people.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => setPickerOpen(true)}
+                            disabled={isSaving}
+                            className={`h-9 max-w-[11rem] flex items-center gap-1 rounded border px-2 text-xs font-semibold ${peopleMode ? 'border-violet-500 bg-violet-50 text-violet-800' : 'border-gray-300 bg-white text-gray-700'}`}
+                            title={t('certificates.designer.people_title', 'Give chosen participants their own certificate design')}
+                        >
+                            <Users className="h-4 w-4 shrink-0" />
+                            <span className={peopleMode ? 'truncate' : 'hidden sm:inline truncate'}>{peopleMode ? peopleLabel : t('certificates.designer.people_button', 'Specific participants')}</span>
+                        </button>
+                    )}
+                    {!isTemplateScope && !peopleMode && courseSubCourses.length > 1 && (
                         <select
                             value={draftSub}
                             onChange={e => switchDraftSub(e.target.value)}
@@ -3758,7 +3916,7 @@ export function CertificateDesigner({
                     </Button>
                 </div>
 
-                <div className={`${showTools ? 'flex' : 'hidden'} lg:flex order-3 lg:order-2 w-full lg:w-auto lg:ms-auto flex-wrap lg:flex-nowrap items-center gap-2`}>
+                <div className={`${showTools ? 'flex' : 'hidden'} lg:flex order-3 lg:order-2 w-full lg:w-auto lg:min-w-0 lg:ms-auto flex-wrap lg:justify-end items-center gap-2`}>
                     <div className="flex rounded overflow-hidden border border-gray-300">
                         <button type="button" onClick={() => setLanguage('en')} className={`px-2.5 py-1 text-xs font-semibold ${!isArabic ? 'bg-sky-600 text-white' : 'bg-white text-gray-700'}`}>EN</button>
                         <button type="button" onClick={() => setLanguage('ar')} className={`px-2.5 py-1 text-xs font-semibold ${isArabic ? 'bg-sky-600 text-white' : 'bg-white text-gray-700'}`}>عربي</button>
@@ -3807,7 +3965,7 @@ export function CertificateDesigner({
                         </label>
                     </div>
 
-                    {!isTemplateScope && (
+                    {!isTemplateScope && !peopleMode && (
                         <select
                             value=""
                             disabled={isSaving}
@@ -3844,8 +4002,29 @@ export function CertificateDesigner({
                 </div>
             </header>
 
+            {pickerOpen && (
+                <DesignParticipantsModal
+                    people={people}
+                    selected={draftPeople}
+                    hasOwnDesign={hasOwnDesign}
+                    onClose={() => setPickerOpen(false)}
+                    onConfirm={switchDraftPeople}
+                />
+            )}
+
+            {peopleMode && (
+                <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 px-3 lg:px-4 py-1.5 text-xs bg-violet-50 text-violet-900 border-b border-violet-200">
+                    <span className="font-semibold">{t('certificates.designer.people_banner', 'Designing for {{who}} only. All other certificates stay as they are.', { who: peopleLabel })}</span>
+                    <button type="button" onClick={() => switchDraftPeople([])} disabled={isSaving} className="underline font-semibold">{t('certificates.designer.back_to_course', 'Back to the course design')}</button>
+                    {draftPeople.some(hasOwnDesign) && (
+                        <button type="button" onClick={removePeopleDesigns} disabled={isSaving} className="underline font-semibold text-red-700">{t('certificates.designer.remove_own_design', 'Remove this special design')}</button>
+                    )}
+                </div>
+            )}
+
             {showRealPreview && (
                 <CertificatePreviewModal
+                    defaultParticipantId={draftPeople[0] || ''}
                     course={realPreviewCourse}
                     federalProgramManagerName={federalProgramManagerName || liveCourse.approvedByManagerName || ''}
                     defaultLanguage={language}
@@ -3892,7 +4071,8 @@ export function CertificateDesigner({
                     <p className="px-3 py-2 text-[10px] leading-snug text-gray-500 bg-gray-50 border-b">
                         {scopeKind === 'general' && t('certificates.designer.scope_general_help', 'Applies to every course unless a course-type template or the course itself changes it.')}
                         {scopeKind === 'courseType' && t('certificates.designer.scope_type_help', 'Applies to every {{type}} course. Blank boxes follow the general template.', { type: scope.courseType })}
-                        {scopeKind === 'course' && t('certificates.designer.scope_course_help', 'Changes here apply to this course only. Blank boxes follow the course-type and general templates.')}
+                        {peopleMode && t('certificates.designer.scope_people_help', 'Changes here apply to the chosen participants only. Blank boxes follow the course design.')}
+                        {scopeKind === 'course' && !peopleMode && t('certificates.designer.scope_course_help', 'Changes here apply to this course only. Blank boxes follow the course-type and general templates.')}
                     </p>
                     {elements.map(el => (
                         <button
@@ -4132,7 +4312,7 @@ export function CertificateDesigner({
                                 </div>
                             )}
 
-                            {!isTemplateScope && (selected.imageOf || selected.id === 'stamp') && (
+                            {!isTemplateScope && !peopleMode && (selected.imageOf || selected.id === 'stamp') && (
                                 <PropRow label={t('certificates.designer.stored_image', 'Stored image')}>
                                     <div className="flex items-center gap-2 flex-wrap">
                                         {(() => {
@@ -4178,7 +4358,7 @@ export function CertificateDesigner({
                                             <Button size="sm" variant="secondary" className="text-xs" onClick={() => triggerUpload(selected.signatureKey)} disabled={!!uploadingAsset || !!removingImage}>
                                                 {uploadingAsset === selected.signatureKey ? <Spinner size="sm" /> : (src ? t('certificates.designer.replace', 'Replace') : t('certificates.designer.upload', 'Upload'))}
                                             </Button>
-                                            {src && (
+                                            {src && (!peopleMode || ownData[selected.signatureKey]) && (
                                                 // Clears BOTH copies. Clearing only the customCertificate
                                                 // key would leave the approved* fallback in place and the
                                                 // signature would keep printing.

@@ -187,6 +187,19 @@ const stripSignaturesForDisk = (data) => {
             if (ccChanged) { copy.customCertificate = cc; changed = true; }
         }
 
+        // Designs for one sub-course or one participant can carry the same images.
+        ['customCertificateBySub', 'customCertificateByParticipant'].forEach(field => {
+            const map = copy[field];
+            if (!map || typeof map !== 'object') return;
+            if (!Object.values(map).some(cfg => CUSTOM_SIGNATURE_CACHE_KEYS.some(k => cfg?.[k]))) return;
+            copy[field] = Object.fromEntries(Object.entries(map).map(([key, cfg]) => {
+                const cc = { ...cfg };
+                CUSTOM_SIGNATURE_CACHE_KEYS.forEach(k => { if (cc[k]) { cc[`${k}__present`] = true; cc[k] = null; } });
+                return [key, cc];
+            }));
+            changed = true;
+        });
+
         // A final report's signature layout carries the signature and stamp
         // images it was signed with. The layout stays (positions, the
         // "Approved by" text); the images do not go to disk. Editing a
