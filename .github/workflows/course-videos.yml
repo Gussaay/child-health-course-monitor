@@ -30,7 +30,7 @@ jobs:
         run: |
           MODE=$(tr -d '[:space:]' < mode.txt)
           if [ "$MODE" != list ] && [ "$MODE" != undo ]; then python3 cut.py; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: 20 }
       - name: Upload
         working-directory: scripts/course-videos
