@@ -24,7 +24,7 @@
     "@capacitor/push-notifications": "^7.0.6",
     "@capacitor/share": "^7.0.4",
     "@capgo/capacitor-native-biometric": "^7.6.0",
-    "@capgo/capacitor-social-login": "^7.20.0",
+    "@capgo/capacitor-social-login": "^8.7.13",
     "@capgo/capacitor-updater": "^7.42.9",
     "@ionic/cli": "^7.2.0",
     "@turf/boolean-point-in-polygon": "^7.2.0",
