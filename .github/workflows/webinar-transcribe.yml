@@ -23,7 +23,7 @@ jobs:
           - { name: large-v2-translate, model: large-v2, language: ar, task: translate }
         piece: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install -q faster-whisper==1.1.1 requests
@@ -44,7 +44,7 @@ jobs:
     needs: piece
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           pattern: piece-*
