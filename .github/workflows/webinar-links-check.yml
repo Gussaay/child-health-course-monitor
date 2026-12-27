@@ -1,0 +1,13 @@
+name: One-off - check webinar YouTube links
+on:
+  push:
+    branches: [claude/webinars-module]
+    paths: ['scripts/webinar-links/**', 'src/components/webinars/webinarSeed.js', '.github/workflows/webinar-links-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/webinar-links/check.py
