@@ -680,7 +680,7 @@ function whatAsked(data) {
 }
 
 exports.aiBooks = onCall(
-  { secrets: [...(CEREBRAS_MODELS.length ? [CEREBRAS_API_KEY] : []), GROQ_API_KEY, GEMINI_API_KEY], timeoutSeconds: 300, memory: "1GiB", maxInstances: 3 },
+  { secrets: [...(CEREBRAS_MODELS.length ? [CEREBRAS_API_KEY] : []), GROQ_API_KEY, GEMINI_API_KEY], timeoutSeconds: 300, memory: "1GiB", cpu: 1, maxInstances: 3 },
   async (request) => {
     const db = getFirestore();
     const who = await caller(db, request.auth);

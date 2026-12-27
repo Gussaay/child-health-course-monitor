@@ -110,7 +110,7 @@ const tally = tallyFor("guidelineSummary");
 const log = (...a) => console.log("[guidelineSummary]", ...a);
 
 const guidelineNightlySummary = onSchedule(
-  { schedule: "30 3 * * *", timeZone: "Africa/Khartoum", timeoutSeconds: 540, memory: "1GiB", retryCount: 1 },
+  { schedule: "30 3 * * *", timeZone: "Africa/Khartoum", timeoutSeconds: 540, memory: "1GiB", maxInstances: 1, retryCount: 1 },
   async () => {
     const db = getFirestore();
     await runGuidelineSummary(db, { log, tally });

@@ -18,7 +18,7 @@ const STAFF_ROLES = [
 
 let copy = null;
 
-const mentorshipCopy = onCall({ timeoutSeconds: 300, memory: "2GiB" }, async (request) => {
+const mentorshipCopy = onCall({ timeoutSeconds: 300, memory: "2GiB", cpu: 1, maxInstances: 3 }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be logged in.");
   const db = getFirestore();
   const snap = await db.collection("users").doc(request.auth.uid).get();
