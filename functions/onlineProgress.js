@@ -4,6 +4,7 @@
 // tab, and the loader the data assistant's online_progress tool uses. The
 // arithmetic is in onlineProgressReport.js.
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const { getFirestore } = require("firebase-admin/firestore");
 const { buildReport } = require("./onlineProgressReport");
 const { mergeGroups, DEFAULT_GROUP_ID } = require("./onlineEnrolment");
@@ -55,7 +56,7 @@ async function loadProgressReport(db, uid) {
   return report;
 }
 
-exports.onlineProgressReport = onCall({ timeoutSeconds: 60, memory: "512MiB" }, async (request) => {
+exports.onlineProgressReport = onCall({ ...LIGHT, timeoutSeconds: 60, memory: "512MiB" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Sign in first.");
   const report = await loadProgressReport(getFirestore(), request.auth.uid);
   if (!report) throw new HttpsError("permission-denied", "Online course progress is for managers.");

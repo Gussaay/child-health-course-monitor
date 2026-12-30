@@ -14,6 +14,7 @@
 
 const { FieldValue, getFirestore } = require("firebase-admin/firestore");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const { GEMINI_MODELS, CEREBRAS_MODELS, GROQ_MODELS } = require("./aiModels");
 
 // Free-tier requests a day per model. Groq gives GPT-OSS 1,000 requests but
@@ -75,7 +76,7 @@ async function withAiLog(db, base, fn) {
 }
 
 /** 👍 / 👎 on one of the caller's own answers. */
-const aiVote = onCall(async (request) => {
+const aiVote = onCall(LIGHT, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "Sign in first.");
   const id = String(request.data?.logId || "");
   if (!/^[A-Za-z0-9]{10,40}$/.test(id)) throw new HttpsError("invalid-argument", "Nothing to rate.");

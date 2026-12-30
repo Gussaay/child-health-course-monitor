@@ -16,6 +16,7 @@
 // Storage, Hosting, AI) are billed on the Billing page, which no function can
 // read without a BigQuery billing export. Logic: googleUsageCore.js.
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const { getApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
 const { UsageError, loadMonth } = require("./googleUsageCore");
@@ -25,7 +26,7 @@ async function accessToken() {
   return token.access_token;
 }
 
-const googleFirestoreUsage = onCall({ timeoutSeconds: 60 }, async (request) => {
+const googleFirestoreUsage = onCall({ ...LIGHT, timeoutSeconds: 60 }, async (request) => {
   const { auth, data } = request;
   if (!auth) throw new HttpsError("unauthenticated", "You must be logged in.");
   const snap = await getFirestore().collection("users").doc(auth.uid).get();

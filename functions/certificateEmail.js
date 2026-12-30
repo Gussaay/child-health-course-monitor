@@ -14,6 +14,7 @@
 //   3. Deploy functions (a push to main does it).
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const { defineSecret } = require("firebase-functions/params");
 const { getFirestore } = require("firebase-admin/firestore");
 const nodemailer = require("nodemailer");
@@ -90,7 +91,7 @@ function explain(error) {
   return text.slice(0, 200);
 }
 
-exports.sendCertificateEmails = onCall({ secrets: [SMTP_PASSWORD], timeoutSeconds: 300 }, async (request) => {
+exports.sendCertificateEmails = onCall({ ...LIGHT, secrets: [SMTP_PASSWORD], timeoutSeconds: 300 }, async (request) => {
   const { auth, data } = request;
   if (!auth) throw new HttpsError("unauthenticated", "You must be logged in.");
 

@@ -21,6 +21,7 @@
 
 const crypto = require("node:crypto");
 const { onRequest, HttpsError, onCall } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
 
 // Where a code may be sent, how a token is stored, and whether the client
@@ -57,7 +58,7 @@ const json = (res, status, body) => res.status(status).json(body);
 // Discovery
 // ============================================================================
 
-exports.claudeOAuthMetadata = onRequest({ cors: true }, (req, res) => {
+exports.claudeOAuthMetadata = onRequest({ ...LIGHT, cors: true }, (req, res) => {
   const path = req.path || "/";
   if (path.includes("oauth-protected-resource")) {
     json(res, 200, {
@@ -96,7 +97,7 @@ exports.claudeOAuthMetadata = onRequest({ cors: true }, (req, res) => {
 // The OAuth server
 // ============================================================================
 
-exports.claudeOAuth = onRequest({ cors: true }, async (req, res) => {
+exports.claudeOAuth = onRequest({ ...LIGHT, cors: true }, async (req, res) => {
   const db = getFirestore();
   const path = (req.path || "/").replace(/\/+$/, "");
 
@@ -293,7 +294,7 @@ async function uidForAccessToken(token) {
  * function never sees a password and never issues anything to an unverified
  * caller.
  */
-exports.approveClaudeConnection = onCall(async (request) => {
+exports.approveClaudeConnection = onCall(LIGHT, async (request) => {
   if (!request.auth?.uid) throw new HttpsError("unauthenticated", "Sign in first.");
   const db = getFirestore();
 
@@ -327,7 +328,7 @@ exports.approveClaudeConnection = onCall(async (request) => {
 });
 
 /** What the consent screen shows, before anything is granted. */
-exports.describeClaudeConnection = onCall(async (request) => {
+exports.describeClaudeConnection = onCall(LIGHT, async (request) => {
   if (!request.auth?.uid) throw new HttpsError("unauthenticated", "Sign in first.");
   const snap = await getFirestore()
     .collection("claudeOAuthRequests").doc(String(request.data?.requestId || "")).get();

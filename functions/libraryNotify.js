@@ -10,6 +10,7 @@
 // certificateEmail.js (child.health.sudan@gmail.com).
 
 const { onDocumentUpdated } = require("firebase-functions/v2/firestore");
+const { LIGHT } = require("./light");
 const { defineSecret } = require("firebase-functions/params");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const nodemailer = require("nodemailer");
@@ -47,7 +48,7 @@ function buildMessage(person, item, itemId) {
 }
 
 exports.libraryNotifyOnPublish = onDocumentUpdated(
-  { document: "libraryItems/{itemId}", secrets: [SMTP_PASSWORD], timeoutSeconds: 300 },
+  { ...LIGHT, document: "libraryItems/{itemId}", secrets: [SMTP_PASSWORD], timeoutSeconds: 300 },
   async (event) => {
     const before = event.data?.before?.data();
     const after = event.data?.after?.data();

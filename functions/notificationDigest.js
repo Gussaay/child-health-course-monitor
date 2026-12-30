@@ -7,6 +7,7 @@
 // Runs from a Cloud Scheduler job (the deploy account needs Cloud Scheduler Admin).
 
 const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { LIGHT } = require("./light");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
 const { tally, queryReads, flushUsage } = require("./usageTally");
 const scope = require("./notificationScope");
@@ -32,7 +33,7 @@ async function summaryRecipients(db) {
 }
 
 exports.notificationDigest = onSchedule(
-  { schedule: "7 18 * * *", timeZone: "Africa/Khartoum" },
+  { ...LIGHT, schedule: "7 18 * * *", timeZone: "Africa/Khartoum" },
   async () => {
     const db = getFirestore();
     const since = Timestamp.fromMillis(Date.now() - 24 * 60 * 60 * 1000);

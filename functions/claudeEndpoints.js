@@ -12,6 +12,7 @@
 // Neither writes to a data collection.
 
 const { onCall, onRequest, HttpsError } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const { getAuth } = require("firebase-admin/auth");
 const { uidForAccessToken } = require("./claudeOAuth");
 
@@ -122,7 +123,7 @@ const asHttpsError = (e) => new HttpsError(
 // In the app
 // ============================================================================
 
-exports.claudeQuery = onCall(async (request) => {
+exports.claudeQuery = onCall(LIGHT, async (request) => {
   try {
     const access = await accessFor(request.auth);
     const { tool, args } = request.data || {};

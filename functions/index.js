@@ -8,6 +8,7 @@ const { setGlobalOptions } = require("firebase-functions/v2");
 setGlobalOptions({ maxInstances: 10 });
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const functionsV1 = require("firebase-functions/v1");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
@@ -86,7 +87,7 @@ async function enforceSendRateLimit(db, uid, field, limit, message) {
 // ============================================================================
 // 1. PUSH NOTIFICATION FUNCTION (EXCLUDES SENDER)
 // ============================================================================
-exports.sendFCMNotification = onCall(async (request) => {
+exports.sendFCMNotification = onCall(LIGHT, async (request) => {
   const { auth, data } = request;
 
   if (!auth) {
@@ -231,7 +232,7 @@ exports.sendFCMNotification = onCall(async (request) => {
 // ============================================================================
 // 2. LIST USERS FUNCTION
 // ============================================================================
-exports.listUsers = onCall(async (request) => {
+exports.listUsers = onCall(LIGHT, async (request) => {
   const { auth, data } = request;
 
   const db = getFirestore();
@@ -322,7 +323,7 @@ exports.createUserProfile = functionsV1.auth.user().onCreate(async (user) => {
 // ============================================================================
 // 4. ROLE ASSIGNMENT — the only way role/permissions ever change
 // ============================================================================
-exports.setUserRoles = onCall(async (request) => {
+exports.setUserRoles = onCall(LIGHT, async (request) => {
   const { auth, data } = request;
   const db = getFirestore();
 

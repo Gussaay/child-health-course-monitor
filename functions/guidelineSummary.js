@@ -23,6 +23,7 @@
 // summaries changed since its last sync (guidelineUsageSync.js).
 const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { LIGHT } = require("./light");
 const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 const s = require("./generated/guidelineSummary.cjs");
 const { tallyFor, queryReads, flushUsage } = require("./usageTally");
@@ -110,7 +111,7 @@ const tally = tallyFor("guidelineSummary");
 const log = (...a) => console.log("[guidelineSummary]", ...a);
 
 const guidelineNightlySummary = onSchedule(
-  { schedule: "30 3 * * *", timeZone: "Africa/Khartoum", timeoutSeconds: 540, memory: "1GiB", retryCount: 1 },
+  { ...LIGHT, schedule: "30 3 * * *", timeZone: "Africa/Khartoum", timeoutSeconds: 540, memory: "1GiB", retryCount: 1 },
   async () => {
     const db = getFirestore();
     await runGuidelineSummary(db, { log, tally });
@@ -118,7 +119,7 @@ const guidelineNightlySummary = onSchedule(
   },
 );
 
-const guidelineSummaryCatchUp = onCall({ timeoutSeconds: 300, memory: "1GiB" }, async (request) => {
+const guidelineSummaryCatchUp = onCall({ ...LIGHT, timeoutSeconds: 300, memory: "1GiB" }, async (request) => {
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be logged in.");
   const db = getFirestore();
   const result = await runGuidelineSummary(db, { log, tally });

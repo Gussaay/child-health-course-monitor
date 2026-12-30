@@ -10,11 +10,12 @@
 // invocation sees a new stamp and stops: it can never loop.
 
 const { onDocumentWritten } = require("firebase-functions/v2/firestore");
+const { LIGHT } = require("./light");
 const { FieldValue } = require("firebase-admin/firestore");
 
 const { needsStamp } = require("./adminListStampCore");
 
-const stamper = (path) => onDocumentWritten({ document: path }, async (event) => {
+const stamper = (path) => onDocumentWritten({ ...LIGHT, document: path }, async (event) => {
   const before = event.data?.before?.exists ? event.data.before.data() : null;
   const after = event.data?.after?.exists ? event.data.after.data() : null;
   if (!needsStamp(before, after)) return;

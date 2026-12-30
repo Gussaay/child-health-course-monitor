@@ -499,10 +499,15 @@ jobs:
       #
       #     npm run test:rules && npm run deploy:rules
       #
-      # In small batches, to stay inside the Cloud Run CPU quota. A function
-      # removed from index.js is no longer deleted by itself: delete it with
-      # firebase functions:delete.
+      # Only the functions whose own code or settings changed since they last
+      # deployed, in small batches, to stay inside the Cloud Run CPU quota
+      # (scripts/deploy-functions.sh). To deploy every function, for example
+      # after changing a secret's value, put [deploy-all-functions] in the
+      # commit message. A function removed from index.js is not deleted by
+      # itself: delete it with firebase functions:delete.
       - name: Deploy Cloud Functions
+        env:
+          DEPLOY_ALL: ${{ contains(github.event.head_commit.message, '[deploy-all-functions]') }}
         run: bash scripts/deploy-functions.sh imnci-courses-monitor
 
       # Callable functions are made reachable (Cloud Run "allUsers" invoker) by
