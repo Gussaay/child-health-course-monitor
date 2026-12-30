@@ -36,6 +36,7 @@ import {
     submitFacilityDataForApproval
 } from '../data.js';
 import { ReaddRequestModal, DeletedParticipantsPanel } from './ParticipantReadd';
+import CopyParticipantsModal from './CopyParticipantsModal';
 import { useDataCache } from '../DataContext';
 import { useAuth } from '../hooks/useAuth'; 
 import { useSubCourses } from '../hooks/useSubCourses';
@@ -1883,7 +1884,7 @@ export function ParticipantsView({
     isCourseActive, canAddParticipant, canAddMonitoring,
     canEditDeleteParticipantActiveCourse, canEditDeleteParticipantInactiveCourse,
     canImportParticipants, canCleanParticipantData, canBulkEditParticipants, canManageCourseBin,
-    canManageCertificates
+    canManageCertificates, copySourceCourses = []
 }) {
     const { t } = useTranslation();
     const { user } = useAuth();
@@ -2032,6 +2033,7 @@ export function ParticipantsView({
     const [subTypeFilter, setSubTypeFilter] = useRememberedState(`participants.${course?.id}.subType`, []);
 
     const [importModalOpen, setImportModalOpen] = useState(false);
+    const [copyModalOpen, setCopyModalOpen] = useState(false);
     const [isCleanupModalOpen, setIsCleanupModalOpen] = useState(false);
     const [isBulkChangeModalOpen, setIsBulkChangeModalOpen] = useState(false);
     const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -2701,6 +2703,17 @@ export function ParticipantsView({
                 setToast={setToast}
             />
 
+            <CopyParticipantsModal
+                isOpen={copyModalOpen}
+                onClose={() => setCopyModalOpen(false)}
+                course={course}
+                courses={copySourceCourses}
+                onCopy={async (copies) => {
+                    await handleImportParticipants({ participantsToImport: copies }, false);
+                    setToast({ show: true, message: t('participants_page.copy.done', 'Participants copied: {{count}}', { count: copies.length }), type: 'success' });
+                }}
+            />
+
             <ParticipantDataCleanupModal
                 isOpen={isCleanupModalOpen}
                 onClose={() => setIsCleanupModalOpen(false)}
@@ -2799,6 +2812,9 @@ export function ParticipantsView({
                         <>
                             {canImport && <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setImportModalOpen(true); }} disabled={isProcessing}>
                                 {t('participants_page.advanced.import_excel', 'Import from Excel')}
+                            </Button>}
+                            {canImport && <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setCopyModalOpen(true); }} disabled={isProcessing}>
+                                {t('participants_page.copy.title', 'Copy participants from another course')}
                             </Button>}
                             {canClean && <Button variant="secondary" className="w-full justify-start" onClick={() => { setIsAdvancedActionsModalOpen(false); setIsCleanupModalOpen(true); }} disabled={isProcessing}>
                                 {t('participants_page.advanced.clean', 'Clean Data')}

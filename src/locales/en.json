@@ -2274,6 +2274,26 @@
     }
   },
   "participants_page": {
+    "copy": {
+      "title": "Copy participants from another course",
+      "help": "Copies names, phone numbers, jobs and workplaces into this course. Test scores, monitoring and certificates stay in the other course.",
+      "search": "Find a course",
+      "search_hint": "Package, place or date",
+      "choose": "Choose a course",
+      "none_found": "No course found",
+      "group": "Group in this course",
+      "same_group": "Same group as in the other course",
+      "will_copy": "To be copied: {{count}}",
+      "regrouped": "In a group this course does not have: {{count}}. They go to {{group}}.",
+      "already": "Already in this course: {{count}}",
+      "deleted": "Deleted from this course earlier: {{count}}. Add them from Add Participant, which asks for approval.",
+      "no_phone": "No phone number: {{count}}",
+      "confirm": "Copy participants",
+      "done": "Participants copied: {{count}}",
+      "offline": "Connect to the internet to copy participants.",
+      "failed": "Participants were not copied: {{message}}",
+      "from": "Copy from"
+    },
     "common": {
       "cancel": "Cancel",
       "close": "Close",

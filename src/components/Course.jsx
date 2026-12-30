@@ -1985,6 +1985,11 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         });
     }, [coursesForActiveType, filterState, filterLocality, filterSubCourse, filterProject, userStates, userLocalities, manageLocation, canonicalProject]);
 
+    // Every course of any package the user may see: participants can be copied from it.
+    const copySourceCourses = useMemo(() => (courses || []).filter((c) =>
+        !c.inRecycleBin && c.isDeleted !== true && c.isDeleted !== 'true'
+        && courseVisibleToUser(c, { manageLocation, userStates, userLocalities })), [courses, manageLocation, userStates, userLocalities]);
+
     // Every course of the active type the user may see, before the list filters:
     // the comprehensive report applies its own.
     const typeReportCourses = useMemo(() => {
@@ -2605,6 +2610,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         canEditDeleteParticipantActiveCourse={canManageCourse} 
         canEditDeleteParticipantInactiveCourse={canEditDeleteInactiveCourse}
         canManageCertificates={canManageCourseCertificates}
+        copySourceCourses={copySourceCourses}
     />
 )}
 
