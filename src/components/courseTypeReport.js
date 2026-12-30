@@ -10,6 +10,7 @@
 // Kept free of React and Firebase so it can be tested on its own.
 
 export const ALL = 'All';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
 import { courseStateText, courseLocalityText } from './constants';
 
 const isDeleted = (x) => x?.isDeleted === true || x?.isDeleted === 'true';
@@ -42,6 +43,10 @@ export const getParticipantSubType = (participant, course) =>
     participant?.imci_sub_type
     || course?.facilitatorAssignments?.find((a) => a.group === participant?.group)?.imci_sub_type
     || null;
+
+// The names as shown now, for the tables; the filters keep the stored ones.
+const shownSubType = (name, course) => subCourseLabel(name, course?.course_type);
+const shownSubTypes = (course) => getCourseSubTypes(course).map((n) => shownSubType(n, course));
 
 const courseDate = (course) => String(course?.start_date || '').slice(0, 10);
 
@@ -472,7 +477,7 @@ export const buildCourseTypeReport = ({ courses = [], participants = [], observa
     const byPartner = breakdown((c) => [c?.funded_by || '(Not set)']);
     // Sub-course is the participant's own; a course with no participants yet is
     // listed under each sub-course it teaches.
-    const bySubType = breakdown((c, p) => (p ? [getParticipantSubType(p, c) || '(Not set)'] : orNone(getCourseSubTypes(c))));
+    const bySubType = breakdown((c, p) => (p ? [shownSubType(getParticipantSubType(p, c), c) || '(Not set)'] : orNone(shownSubTypes(c))));
     const byYear = breakdown((c) => [courseDate(c).slice(0, 4) || '(No date)']);
 
     const byCourse = courses.map((c) => {
@@ -493,7 +498,7 @@ export const buildCourseTypeReport = ({ courses = [], participants = [], observa
             date: courseDate(c),
             state: courseStateText(c),
             locality: courseLocalityText(c),
-            subTypes: getCourseSubTypes(c).join(', '),
+            subTypes: shownSubTypes(c).join(', '),
             project: c.course_project || '',
             partner: c.funded_by || '',
             director: c.director || '',
@@ -543,7 +548,7 @@ export const buildCourseTypeReport = ({ courses = [], participants = [], observa
         localities: Array.from(new Set(courses.flatMap(getCourseLocalities))).sort(),
         partners: Array.from(new Set(courses.map((c) => c.funded_by).filter(Boolean))).sort(),
         projects: Array.from(new Set(courses.map((c) => c.course_project).filter(Boolean))).sort(),
-        subTypes: Array.from(new Set(courses.flatMap(getCourseSubTypes))).sort(),
+        subTypes: Array.from(new Set(courses.flatMap(shownSubTypes))).sort(),
         firstDate: dates[0] || '',
         lastDate: dates[dates.length - 1] || '',
         facilitiesRepresented: new Set(participants.map((p) => `${p.state}|${p.locality}|${p.center_name}`).filter((k) => !k.endsWith('|undefined'))).size,

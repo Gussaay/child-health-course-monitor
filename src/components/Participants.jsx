@@ -1,5 +1,6 @@
 // src/components/Participants.jsx
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { subCourseKindOf, subCourseLabel, storedSubCourseName } from '../utils/subCourseKinds.js';
 import { useTranslation } from 'react-i18next';
 import * as XLSX from 'xlsx'; 
 
@@ -58,7 +59,7 @@ import { usePageAddButton } from '../utils/pageChrome';
 // ===== 1. CUSTOM UI COMPONENTS ======================================
 // ====================================================================
 
-const MultiSelectDropdown = ({ options, selected, onChange, label, placeholder }) => {
+const MultiSelectDropdown = ({ options, selected, onChange, label, placeholder, getLabel = (o) => o }) => {
     const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const ref = useRef(null);
@@ -113,7 +114,7 @@ const MultiSelectDropdown = ({ options, selected, onChange, label, placeholder }
                                 checked={selected.includes(opt)}
                                 onChange={() => toggleOption(opt)}
                             />
-                            <span className="text-gray-700 select-none truncate" title={opt}>{opt}</span>
+                            <span className="text-gray-700 select-none truncate" title={getLabel(opt)}>{getLabel(opt)}</span>
                         </label>
                     )) : (
                         <div className="p-3 text-sm text-gray-500 text-center">{t('participants_page.multiselect.no_options', 'No options available')}</div>
@@ -687,7 +688,7 @@ const ParticipantDataCleanupModal = ({ isOpen, onClose, participants, facilities
             config['imci_sub_type'] = {
                 label: t('participants_page.fields.course_sub_type', 'Course Sub-type'),
                 standardValues: subCoursesOf(courseType),
-                getOptionLabel: (opt) => opt
+                getOptionLabel: (opt) => subCourseLabel(opt, courseType)
             };
             if (courseType === 'IMNCI') {
                 config['facility_type'] = {
@@ -1219,7 +1220,9 @@ const ExcelImportModal = ({ isOpen, onClose, onImport, course, participants, fac
             Object.entries(validationConfig).forEach(([fieldKey, config]) => {
                 const header = fieldMappings[fieldKey];
                 if (!header) return;
-                const cellValue = row[headers.indexOf(header)];
+                let cellValue = row[headers.indexOf(header)];
+                // A sheet may use a sub-course's new name; records keep the original.
+                if (fieldKey === 'imci_sub_type' && cellValue) cellValue = storedSubCourseName(cellValue, course.course_type);
                 if (cellValue !== null && cellValue !== undefined && cellValue !== '') {
                     const result = findBestMatch(cellValue, config.options);
                     if (!result.isPerfect) {
@@ -1263,6 +1266,7 @@ const ExcelImportModal = ({ isOpen, onClose, onImport, course, participants, fac
                     const cellValue = row[headers.indexOf(excelHeader)];
                     if (cellValue !== undefined && cellValue !== null && cellValue !== '') {
                         participant[field.key] = userCorrections[String(cellValue).trim()] ?? cellValue;
+                        if (field.key === 'imci_sub_type') participant[field.key] = storedSubCourseName(participant[field.key], course.course_type);
                     }
                 }
             });
@@ -2924,7 +2928,7 @@ export function ParticipantsView({
                         <MultiSelectDropdown label={t('participants_page.fields.job_title', 'Job Title')} placeholder={t('participants_page.filters.all_job_titles', 'All Job Titles')} options={uniqueJobTitles} selected={jobTitleFilter} onChange={setJobTitleFilter} />
                         <MultiSelectDropdown label={t('participants_page.fields.locality', 'Locality')} placeholder={t('participants_page.filters.all_localities', 'All Localities')} options={uniqueLocalities} selected={localityFilter} onChange={setLocalityFilter} />
                         <MultiSelectDropdown label={t('participants_page.filters.facility', 'Facility')} placeholder={t('participants_page.filters.all_facilities', 'All Facilities')} options={uniqueFacilities} selected={facilityFilter} onChange={setFacilityFilter} />
-                        {uniqueSubTypes.length > 0 && <MultiSelectDropdown label={t('participants_page.filters.sub_type', 'Course Sub Type')} placeholder={t('participants_page.filters.all_sub_types', 'All Sub Types')} options={uniqueSubTypes} selected={subTypeFilter} onChange={setSubTypeFilter} />}
+                        {uniqueSubTypes.length > 0 && <MultiSelectDropdown label={t('participants_page.filters.sub_type', 'Course Sub Type')} placeholder={t('participants_page.filters.all_sub_types', 'All Sub Types')} options={uniqueSubTypes} getLabel={(o) => subCourseLabel(o, course.course_type)} selected={subTypeFilter} onChange={setSubTypeFilter} />}
                         {(groupFilter.length > 0 || jobTitleFilter.length > 0 || localityFilter.length > 0 || facilityFilter.length > 0 || subTypeFilter.length > 0) && (
                             <div className="col-span-2 md:col-span-1 flex flex-col justify-end pb-0.5">
                                 <Button variant="secondary" onClick={() => { setGroupFilter([]); setJobTitleFilter([]); setLocalityFilter([]); setFacilityFilter([]); setSubTypeFilter([]); }} className="text-xs py-1.5 px-3 hover:bg-red-50 hover:text-red-600 hover:border-red-200" disabled={isProcessing}>
@@ -3005,7 +3009,7 @@ export function ParticipantsView({
                                                 {t('participants_page.actions.report', 'Report')}
                                             </Button>
 
-                                            {participantSubCourse === 'online IMCI course' && (
+                                            {subCourseKindOf(participantSubCourse, course.course_type) === 'online' && (
                                                 <Button variant="secondary" className="px-2.5 py-1 text-xs" onClick={() => setExerciseModalParticipant(p)} disabled={isProcessing}>
                                                     {t('participants_page.actions.exercises', 'Exercises')}
                                                 </Button>
@@ -3098,7 +3102,7 @@ export function ParticipantsView({
                                         <Button variant="primary" className="w-full justify-center" onClick={() => onOpen(p.id)} disabled={!canAddMonitoring || isProcessing}>{t('participants_page.actions.monitor', 'Monitor')}</Button>
                                         <Button variant="secondary" className="w-full justify-center" onClick={() => onOpenReport(p.id)} disabled={isProcessing}>{t('participants_page.actions.report', 'Report')}</Button>
 
-                                        {participantSubCourse === 'online IMCI course' && (
+                                        {subCourseKindOf(participantSubCourse, course.course_type) === 'online' && (
                                             <Button variant="secondary" className="w-full justify-center" onClick={() => setExerciseModalParticipant(p)} disabled={isProcessing}>{t('participants_page.actions.exercises', 'Exercises')}</Button>
                                         )}
                                         
@@ -3887,7 +3891,7 @@ export function ParticipantForm({ course, initialData, onCancel, onSave, carryOv
                                         // Group A instead of Group B is the difference
                                         // between the maternal and the newborn part.
                                         const sub = subCourseOfGroup(course, value);
-                                        return <option key={value} value={value}>{sub ? `${label} — ${sub}` : label}</option>;
+                                        return <option key={value} value={value}>{sub ? `${label} — ${subCourseLabel(sub, course.course_type)}` : label}</option>;
                                     })}
                                 </Select>
                             </FormGroup>

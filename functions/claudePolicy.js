@@ -96,7 +96,7 @@ const COLLECTIONS = {
   },
   course_sub_types: {
     permission: "canViewCourse",
-    description: "Course types and their sub-courses.",
+    description: "Course types and their sub-courses. Courses and participants store `name`; `label`, when set, is the name now shown; `hidden` means no longer offered; `kind` is what it works as.",
   },
   participantReaddRequests: {
     permission: "canManageCourse",

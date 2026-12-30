@@ -1385,13 +1385,16 @@ export async function listSubCourseTypes(sourceOptions = {}) {
     return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 // Everything in one batch: a package's list is never left half copied.
-// firestore.rules accepts exactly these fields.
-export async function writeSubCourseTypes(create, removeIds, author = {}) {
+// firestore.rules accepts exactly these fields; name and package never change.
+export async function writeSubCourseTypes(create, update, author = {}) {
     const batch = writeBatch(db);
-    create.forEach(({ id, course_type, name }) => batch.set(doc(db, COURSE_SUB_TYPES_COLLECTION, id), {
-        course_type, name, createdByUid: author.uid || '', createdByRole: author.role || '', createdAt: serverTimestamp(),
+    create.forEach(({ id, course_type, name, kind, label, hidden }) => batch.set(doc(db, COURSE_SUB_TYPES_COLLECTION, id), {
+        course_type, name, kind, label, hidden,
+        createdByUid: author.uid || '', createdByRole: author.role || '', createdAt: serverTimestamp(),
     }));
-    removeIds.forEach((id) => batch.delete(doc(db, COURSE_SUB_TYPES_COLLECTION, id)));
+    update.forEach(({ id, kind, label, hidden }) => batch.update(doc(db, COURSE_SUB_TYPES_COLLECTION, id), {
+        kind, label, hidden, updatedByUid: author.uid || '', updatedAt: serverTimestamp(),
+    }));
     await batch.commit();
 }
 

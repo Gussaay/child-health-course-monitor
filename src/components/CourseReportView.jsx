@@ -1,5 +1,7 @@
 // CourseReportView.jsx
 import React, { useMemo, useRef, useState, useEffect } from 'react';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
+import { useSubCourseDocs } from '../hooks/useSubCourses';
 import jsPDF from "jspdf";
 import autoTable from 'jspdf-autotable';
 import html2canvas from '../utils/html2canvasLight';
@@ -1124,6 +1126,7 @@ function CourseReportBody({
     onSaveFinalReport, onFinalReportChanged
 }) {
     const { t } = useTranslation();
+    const subCourseDocs = useSubCourseDocs();
     const catLabel = (name) => (CATEGORY_KEYS[name] ? t(`course_report.category.${CATEGORY_KEYS[name]}`, name) : name);
     const headerLabel = (h) => (HEADER_KEYS[h] ? t(`course_report.headers.${HEADER_KEYS[h]}`, h) : h);
     const dayLabel = (day) => t('course_report.daily.day_n', 'Day {{n}}', { n: String(day).replace('Day ', '') });
@@ -1208,7 +1211,7 @@ function CourseReportBody({
 
     const emoncTestSummary = useMemo(
         () => (isEmoncCourse ? buildEmoncModuleTestSummary(course, reportParticipants, emoncTests) : null),
-        [isEmoncCourse, course?.course_type, reportParticipants, emoncTests]
+        [isEmoncCourse, course?.course_type, reportParticipants, emoncTests, subCourseDocs] // eslint-disable-line react-hooks/exhaustive-deps
     );
     // When module-level results exist, they replace the single (module-less) pre/post score blocks.
     const useEmoncModuleTests = !!emoncTestSummary;
@@ -1949,7 +1952,7 @@ function CourseReportBody({
                         <h3 className="text-xl font-bold mb-4">{t('course_report.info.title', 'Course Information')}</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                             <div><strong>{t('course_report.info.state', 'State:')}</strong> {courseStateText(course)}</div> <div><strong>{t('course_report.info.locality', 'Locality:')}</strong> {courseLocalityText(course)}</div>
-                            {course.course_type === 'IMNCI' && course.imci_sub_type && <div><strong>{t('course_report.info.imnci_course_type', 'IMNCI Course Type:')}</strong> {course.imci_sub_type}</div>}
+                            {course.course_type === 'IMNCI' && course.imci_sub_type && <div><strong>{t('course_report.info.imnci_course_type', 'IMNCI Course Type:')}</strong> {subCourseLabel(course.imci_sub_type, course.course_type)}</div>}
                             <div><strong>{t('course_report.info.hall', 'Hall:')}</strong> {course.hall}</div> <div><strong>{t('course_report.info.start_date', 'Start Date:')}</strong> {course.start_date}</div> <div><strong>{t('course_report.info.participants_count', '# Participants:')}</strong> {reportParticipants.length}</div>
                             <div><strong>{t('course_report.info.coordinator', 'Coordinator:')}</strong> {course.coordinator}</div> <div><strong>{t('course_report.info.director', 'Director:')}</strong> {course.director}</div>
                             {course.clinical_instructor && <div><strong>{t('course_report.info.clinical_instructor', 'Clinical Instructor:')}</strong> {course.clinical_instructor}</div>}
@@ -1966,7 +1969,7 @@ function CourseReportBody({
                         <div className="p-4 bg-gray-50 border-b border-gray-100 w-full max-w-full min-w-0">
                             <FormGroup label={t('course_report.info.filter_sub_type', 'Filter Report by Course Sub-Type')}>
                                 <Select value={subTypeFilter} onChange={e => setSubTypeFilter(e.target.value)} className="w-full md:w-1/3">
-                                    {availableSubTypes.map(st => <option key={st} value={st}>{st === 'All' ? t('course_report.category.all', 'All') : st}</option>)}
+                                    {availableSubTypes.map(st => <option key={st} value={st}>{st === 'All' ? t('course_report.category.all', 'All') : subCourseLabel(st, course.course_type)}</option>)}
                                 </Select>
                             </FormGroup>
                         </div>

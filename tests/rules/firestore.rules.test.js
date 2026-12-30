@@ -248,16 +248,32 @@ describe('existing restrictions are preserved', () => {
         await assertFails(setDoc(doc(as('plainUser'), 'course_sub_types', 'new3'), entry));
     });
 
-    it('accepts the batch the app writes for a package list, and refuses overwriting an entry', async () => {
+    it('accepts the batch the app writes for a package list, and refuses creating an entry twice', async () => {
         const db = as('federalManager');
-        const entry = (name) => ({ course_type: 'ICCM', name, createdByUid: 'federalManager', createdByRole: 'federal_manager', createdAt: serverTimestamp() });
+        const entry = (name, extra) => ({ course_type: 'ICCM', name, kind: 'general', label: '', hidden: false, createdByUid: 'federalManager', createdByRole: 'federal_manager', createdAt: serverTimestamp(), ...extra });
         const batch = writeBatch(db);
         batch.set(doc(db, 'course_sub_types', 'sub__ICCM__a%20b'), entry('A B'));
-        batch.set(doc(db, 'course_sub_types', 'sub__ICCM__c'), entry('C'));
+        batch.set(doc(db, 'course_sub_types', 'sub__ICCM__c'), entry('C', { hidden: true }));
         await assertSucceeds(batch.commit());
         await assertFails(setDoc(doc(db, 'course_sub_types', 'sub__ICCM__c'), entry('C')));
-        await assertSucceeds(deleteDoc(doc(db, 'course_sub_types', 'sub__ICCM__c')));
-        await assertFails(deleteDoc(doc(as('statesManager'), 'course_sub_types', 'sub__ICCM__a%20b')));
+        await assertFails(setDoc(doc(db, 'course_sub_types', 'sub__ICCM__d'), entry('D', { kind: 'made_up' })));
+    });
+
+    it('lets a federal manager rename, retype and hide a sub-course, and nothing else', async () => {
+        const change = { kind: 'mentorship', label: 'New wording', hidden: true, updatedByUid: 'x', updatedAt: serverTimestamp() };
+        const at = (uid) => doc(as(uid), 'course_sub_types', 's1');
+        await assertSucceeds(updateDoc(at('federalManager'), change));
+        await assertSucceeds(updateDoc(at('superUser'), { hidden: false }));
+        await assertFails(updateDoc(at('statesManager'), change));
+        await assertFails(updateDoc(at('plainUser'), change));
+        await assertFails(updateDoc(doc(anonymous(), 'course_sub_types', 's1'), change));
+        // The stored name and package are what courses point to.
+        await assertFails(updateDoc(at('federalManager'), { name: 'Other' }));
+        await assertFails(updateDoc(at('federalManager'), { course_type: 'IMNCI' }));
+        await assertFails(updateDoc(at('federalManager'), { kind: 'made_up' }));
+        await assertFails(updateDoc(at('federalManager'), { label: 'x'.repeat(121) }));
+        await assertFails(updateDoc(at('federalManager'), { hidden: 'yes' }));
+        await assertFails(deleteDoc(at('superUser')));
     });
 
     it('rejects a sub-course entry carrying an unexpected field', async () => {

@@ -1,5 +1,6 @@
 // src/components/FinalReportManager.jsx
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
 import { Button, Card, FormGroup, Input, Modal, PageHeader, PdfIcon, Select, Table, Textarea, Spinner, finalReportStatus, FinalReportStatusBadges, FilterPanel } from './CommonComponents';
 import { Copy, Image as ImageIcon, Users, BookOpen, PenLine, Stamp, X, Type, Share2, Trash2, Download, Eye } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
@@ -84,7 +85,7 @@ const ParticipantGroupTable = ({ subCourse, group, participantHeaders }) => {
         ]);
         const tsv = [displayHeaders.join('\t'), ...rows.map(row => row.join('\t'))].join('\n');
         navigator.clipboard.writeText(tsv)
-            .then(() => notify(t('final_report.copy.group_table_copied', 'Table for {{subCourse}} copied as text!', { subCourse })))
+            .then(() => notify(t('final_report.copy.group_table_copied', 'Table for {{subCourse}} copied as text!', { subCourse: subCourseLabel(subCourse) })))
             .catch(err => notify(t('final_report.copy.table_failed', 'Failed to copy table.')));
     };
 
@@ -93,7 +94,7 @@ const ParticipantGroupTable = ({ subCourse, group, participantHeaders }) => {
             <div className="flex justify-between items-center p-4 bg-blue-50 border-b border-blue-200" dir={isArabic ? "rtl" : "ltr"}>
                 <h4 className="text-lg font-bold text-blue-900 flex items-center gap-2">
                     <BookOpen className={`w-5 h-5 text-blue-600 ${isArabic ? 'ms-2 me-0' : 'me-2 ms-0'}`} />
-                    {subCourse === 'Unspecified Sub-course' ? t('final_report.annex.unspecified_subcourse', 'Unspecified Sub-course') : subCourse}
+                    {subCourse === 'Unspecified Sub-course' ? t('final_report.annex.unspecified_subcourse', 'Unspecified Sub-course') : subCourseLabel(subCourse)}
                 </h4>
                 <div className="flex gap-2">
                     <Button variant="secondary" size="sm" onClick={copyAsText} className="bg-white text-blue-700 border-blue-300 hover:bg-blue-100">

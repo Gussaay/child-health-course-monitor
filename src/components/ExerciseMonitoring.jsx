@@ -13,17 +13,17 @@ import { listCasesForCourse, upsertCaseAndObservations } from '../data.js';
 import { Pencil } from 'lucide-react';
 import { useLiveCases } from '../hooks/useLiveCases.js';
 import { confirmDialog } from './dialogs';
+import { courseHasKind } from '../utils/subCourseKinds.js';
 import { Button, EmptyState, Select, SkeletonCard, Spinner } from './CommonComponents';
 
-export const OPERATIONAL_GUIDE_SUBCOURSE = 'IMNCI implementation operational Guide';
 export const isOperationalGuideCourse = (course) => {
     if (!course || course.course_type !== 'Program Management') return false;
-    const subs = [
+    const named = [
         ...(course.facilitatorAssignments || []).map(a => a.imci_sub_type),
         course.director_imci_sub_type, course.clinical_instructor_imci_sub_type,
-    ].filter(Boolean);
+    ].some(Boolean);
     // A Program Management course with no sub-course recorded is treated as the operational guide.
-    return subs.length === 0 || subs.some(s => String(s).includes(OPERATIONAL_GUIDE_SUBCOURSE));
+    return !named || courseHasKind(course, 'operational_guide');
 };
 
 // max = full score from the facilitator guide's answer key; null = Done / Not done only.

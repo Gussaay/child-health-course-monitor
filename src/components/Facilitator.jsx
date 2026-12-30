@@ -1,5 +1,6 @@
 // Facilitator.jsx
 import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { subCourseLabel } from '../utils/subCourseKinds.js';
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { Bar, Pie } from 'react-chartjs-2';
@@ -1429,7 +1430,7 @@ export function FacilitatorReportView({ facilitator, allCourses, onBack, isShare
             });
 
             finalImciSubcourseData = {
-                labels: Object.keys(imciCounts),
+                labels: Object.keys(imciCounts).map((name) => subCourseLabel(name)),
                 datasets: [{ data: Object.values(imciCounts), backgroundColor: backgroundColors }]
             };
         }

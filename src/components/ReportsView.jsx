@@ -1,5 +1,7 @@
 // src/components/ReportsView.jsx
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
+import { useSubCourseDocs } from '../hooks/useSubCourses';
 import { isOperationalGuideCourse } from './ExerciseMonitoring.jsx';
 import { ExerciseParticipantReport } from './OperationalGuideReports.jsx';
 import { isOnline } from '../firebase';
@@ -151,6 +153,7 @@ export function ReportsView({ course, participants, allObs: propAllObs, allCases
     const [allTests, setAllTests] = useState([]); 
     const [loading, setLoading] = useState(true);
     const [reportType, setReportType] = useState('standard'); 
+    useSubCourseDocs();
 
     useEffect(() => {
         // If props are provided, use them directly (inherits App.jsx central cache & soft delete logic)
@@ -1694,7 +1697,7 @@ function MentorshipReports({ course, participants, allObs, allCases }) {
     return (
         <div className="grid gap-4 printable-area">
             <div className="report-header">
-                <h3>{subCourse || t('reports_views.reports.mentor.title', '{{service}} Mentorship', { service })}</h3>
+                <h3>{subCourseLabel(subCourse, course?.course_type) || t('reports_views.reports.mentor.title', '{{service}} Mentorship', { service })}</h3>
                 <h4>{courseLocationText(course, ' / ')}</h4>
             </div>
 

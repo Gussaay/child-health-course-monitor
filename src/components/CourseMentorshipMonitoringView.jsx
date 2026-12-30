@@ -22,6 +22,8 @@
 // see it, which is correct — nobody was mentored at a real facility.
 
 import React, { useState, useEffect, useMemo, useCallback, Suspense, lazy } from 'react';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
+import { useSubCourseDocs } from '../hooks/useSubCourses';
 import {
     Card, PageHeader, Button, FormGroup, Input, Select, EmptyState, Spinner, Modal, SkeletonCard } from './CommonComponents';
 import {
@@ -656,13 +658,14 @@ export function MentorshipMonitoringView({
     course, participant, participants = [], onChangeParticipant, isPublicView = false,
 }) {
     const { t } = useTranslation();
+    const subCourseDocs = useSubCourseDocs();
     const subCourse = useMemo(() => {
         try {
             return getMentorshipSubType(course, participant);
         } catch {
             return null;
         }
-    }, [course, participant]);
+    }, [course, participant, subCourseDocs]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // An ETAT course teaches ETAT, so offering IMNCI, EENC and IPC alongside it
     // is noise and an easy way to file a session under the wrong training. The
@@ -1300,7 +1303,7 @@ export function MentorshipMonitoringView({
                             <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-600 mt-1">
                                 <span><span className="font-semibold">{t('compiled_reports.course_mentorship.form_header.training', 'Training:')}</span> {PRACTICE_SERVICES[service]?.label}</span>
                                 <span><span className="font-semibold">{t('compiled_reports.course_mentorship.form_header.day', 'Day:')}</span> {dayOfCourse}</span>
-                                <span><span className="font-semibold">{t('compiled_reports.course_mentorship.form_header.sub_course', 'Sub-course:')}</span> {subCourse || '—'}</span>
+                                <span><span className="font-semibold">{t('compiled_reports.course_mentorship.form_header.sub_course', 'Sub-course:')}</span> {subCourseLabel(subCourse, course?.course_type) || '—'}</span>
                             </div>
                         </div>
                         <Button

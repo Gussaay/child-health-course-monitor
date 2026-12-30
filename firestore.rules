@@ -928,40 +928,57 @@ service cloud.firestore {
 
     // =========================================================================
     // --- Sub-course Catalogue (runtime additions, e.g. 'ETAT TOT') ---
-    // Built-in sub-courses ship in constants.js and are not stored here; only
-    // entries added from the system by a federal manager or super user live in
-    // this collection.
+    // A package's list is stored here from the first change a federal manager or
+    // super user makes to it; until then the app shows the standard list in
+    // constants.js.
     //
     // Read is public to match /courses and /facilitators — these are reference
     // labels, not sensitive data, and a public course view may need to render a
     // sub-course name.
     //
-    // Update is denied outright: the UI only ever adds or removes an entry, so
-    // renaming in place would silently orphan every course already saved with
-    // the old string.
+    // `name` is what courses and participants store, so it and the package can
+    // never change. Renaming sets `label` (the name shown), removing sets
+    // `hidden`, and `kind` is what the sub-course works as (which tests, tabs
+    // and forms it gets: src/utils/subCourseKinds.js). Delete is denied: older
+    // courses still need the entry to find their features.
     //
     // NOTE: hasOnly() rejects any write carrying an extra field. If this
-    // document ever gains a key (sortOrder, isActive, ...), add it here too or
-    // creates will start failing with a permission error that looks nothing
-    // like a schema problem. The 120-char cap mirrors the client-side check in
-    // addCustomSubCourse — change one, change both.
+    // document ever gains a key, add it here too or writes will start failing
+    // with a permission error that looks nothing like a schema problem. The
+    // 120-char cap mirrors MAX_SUB_COURSE_NAME in src/utils/subCourseCatalogue.js
+    // and the kinds mirror KINDS_BY_PACKAGE: change both.
     // =========================================================================
+    function subCourseKinds() {
+      return ['general', 'full', 'refresher', 'online', 'mentorship',
+              'newborn', 'maternal', 'eenc', 'eenc_orientation', 'eenc_tot',
+              'warmer', 'cpap', 'kmc', 'sepsis', 'operational_guide'];
+    }
+    function validSubCourseSettings(d) {
+      return d.get('kind', 'general') in subCourseKinds()
+        && d.get('label', '') is string
+        && d.get('label', '').size() <= 120
+        && d.get('hidden', false) is bool;
+    }
     match /course_sub_types/{subTypeId} {
       allow read: if true;
 
       allow create: if request.auth != null && isSubCourseEditor()
         && request.resource.data.keys().hasOnly(
-             ['course_type', 'name', 'createdByUid', 'createdByRole', 'createdAt'])
+             ['course_type', 'name', 'kind', 'label', 'hidden', 'createdByUid', 'createdByRole', 'createdAt'])
         && request.resource.data.course_type is string
         && request.resource.data.course_type.size() > 0
         && request.resource.data.course_type.size() <= 100
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 120;
+        && request.resource.data.name.size() <= 120
+        && validSubCourseSettings(request.resource.data);
 
-      allow update: if false;
+      allow update: if request.auth != null && isSubCourseEditor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+             ['kind', 'label', 'hidden', 'updatedByUid', 'updatedAt'])
+        && validSubCourseSettings(request.resource.data);
 
-      allow delete: if request.auth != null && isSubCourseEditor();
+      allow delete: if false;
     }
     // =========================================================================
 

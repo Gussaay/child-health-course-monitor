@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { subCourseKindOf, subCourseLabel, subCourseKey, isRenamedSubCourse, isEencKind } from '../utils/subCourseKinds.js';
 import { createRoot } from 'react-dom/client';
 import html2canvas from '../utils/html2canvasLight';
 import jsPDF from "jspdf";
@@ -18,7 +19,7 @@ import { Award, FileSignature, Users, Stamp, CheckCircle, Settings, Upload, Arro
 
 // Data & Firebase
 import {
-    STATE_LOCALITIES, certificateApprovalState, certificateSubCourseOf,
+    STATE_LOCALITIES, isBuiltinSubCourse, certificateApprovalState, certificateSubCourseOf,
     staleCertificateParticipants,
     certificateDirectorName,
     certificateDirectorSignature,
@@ -50,7 +51,7 @@ import {
     subscribeCertificateDownloads, cancelCertificateDownload, dismissCertificateDownload,
 } from '../utils/certificateDownloads';
 import { courseStateText, courseLocationText } from './constants';
-import { useSubCourses } from '../hooks/useSubCourses';
+import { useSubCourses, loadSubCourses } from '../hooks/useSubCourses';
 export { subscribeCertificateDownloads, cancelCertificateDownload, dismissCertificateDownload };
 
 // -----------------------------------------------------------------------------
@@ -169,12 +170,7 @@ const addDaysISO = (startISO, days) => {
 
 const getCertificateCourseTitle = (courseType, language = 'en', subCourse = '') => {
     const normalizedType = courseType ? courseType.trim() : '';
-    const normalizedSub = subCourse ? subCourse.trim().toLowerCase() : '';
-    
-    const isEencSub = normalizedType === 'EmONC' && 
-                     (normalizedSub === 'eenc orientation' || 
-                      normalizedSub === 'eenc tot' || 
-                      normalizedSub === 'eenc mentorship');
+    const isEencSub = normalizedType === 'EmONC' && isEencKind(subCourse);
 
     if (language === 'ar') {
         if (isEencSub) return 'الرعاية الضرورية المبكرة للاطفال حديثي الولادة';
@@ -207,18 +203,27 @@ const getCertificateCourseTitle = (courseType, language = 'en', subCourse = '') 
     }
 };
 
-const getSmallAndSickSubCourseArabic = (subCourse) => {
-    if (!subCourse) return '';
-    const normalized = subCourse.trim();
-    switch (normalized) {
-        case 'Portable warmer training': return 'التدريب على المدفأة المحمولة';
-        case 'CPAP training': return 'التدريب على جهاز CPAP';
-        case 'Kangaroo Mother Care': return 'رعاية الأم الكنغر (KMC)';
-        case 'Module (1) Emergency and Essential Newborn Care': return 'الوحدة (1) الطوارئ والرعاية الأساسية لحديثي الولادة';
-        case 'Module (2) Special Newborn Care': return 'الوحدة (2) رعاية حديثي الولادة الخاصة';
-        case 'Module (3) Intensive Newborn Care': return 'الوحدة (3) العناية المكثفة لحديثي الولادة';
-        default: return subCourse; 
+// The Arabic line printed for a sub-course with fixed wording. A sub-course the
+// managers added or renamed prints under the name they gave it.
+const FIXED_SUB_COURSE_AR = {
+    'portable warmer training': 'التدريب على المدفأة المحمولة',
+    'cpap training': 'التدريب على جهاز CPAP',
+    'kangaroo mother care': 'رعاية الأم الكنغر (KMC)',
+    'module (1) emergency and essential newborn care': 'الوحدة (1) الطوارئ والرعاية الأساسية لحديثي الولادة',
+    'module (2) special newborn care': 'الوحدة (2) رعاية حديثي الولادة الخاصة',
+    'module (3) intensive newborn care': 'الوحدة (3) العناية المكثفة لحديثي الولادة',
+    'eenc orientation': 'ورشة تنويرية',
+    'eenc mentorship': 'ورشة ارشاد سريري',
+    'eenc tot': 'ورشة تدريب مدربين',
+};
+const subCourseLineAr = (name, courseType) => {
+    const shown = subCourseLabel(name, courseType);
+    if (isRenamedSubCourse(name, courseType)) return shown;
+    if (courseType === 'Program Management') {
+        if (name.includes('IMNCI implementation operational Guide')) return 'دورة تدريب المدريبين على الدليل التشغيلي لتطبيق العلاج المتكامل في مؤسسات الرعاية الصحية الأساسية';
+        if (name.includes('planning, Monitoring and evaluation')) return 'التخطيط والمتابعة والتقييم';
     }
+    return FIXED_SUB_COURSE_AR[subCourseKey(name)] || shown;
 };
 
 const fetchArabicNameHelper = async (cachedList, collectionName, englishName, fieldName, specificId = null) => {
@@ -1115,27 +1120,18 @@ const CertificateTemplate = React.memo(function CertificateTemplate({
     
     let displaySubCourse = participantSubCourse;
     if (participantSubCourse) {
-        const isRefreshment = participantSubCourse.toLowerCase().includes('refreshment');
-        const normalizedSub = participantSubCourse.trim().toLowerCase();
+        const isRefreshment = courseType === 'IMNCI' && subCourseKindOf(participantSubCourse, courseType) === 'refresher';
 
         if (isArabic) {
             if (customConfig.subCourseAr) displaySubCourse = customConfig.subCourseAr;
             else if (courseType === 'ICCM') displaySubCourse = "تدريب العامل الصحي المجتمعي";
             else if (courseType === 'IMNCI') displaySubCourse = isRefreshment ? "ورشة تنشيطية" : "المعالجة القياسية للاطفال اقل من 5 سنوات";
-            else if (courseType === 'Small & Sick Newborn') displaySubCourse = getSmallAndSickSubCourseArabic(participantSubCourse);
-            else if (courseType === 'Program Management') {
-                if (participantSubCourse.includes('IMNCI implementation operational Guide')) displaySubCourse = "دورة تدريب المدريبين على الدليل التشغيلي لتطبيق العلاج المتكامل في مؤسسات الرعاية الصحية الأساسية";
-                else if (participantSubCourse.includes('planning, Monitoring and evaluation')) displaySubCourse = "التخطيط والمتابعة والتقييم";
-            }
             else if (courseType === 'Comprehensive Package For Community Midwives') displaySubCourse = "الرعاية الضرورية للاطفال حديثي الولادة + مساعدة الأطفال حديثي الولادة على التنفس";
-            else if (courseType === 'EmONC') {
-                if (normalizedSub === 'eenc orientation') displaySubCourse = "ورشة تنويرية";
-                else if (normalizedSub === 'eenc mentorship') displaySubCourse = "ورشة ارشاد سريري";
-                else if (normalizedSub === 'eenc tot') displaySubCourse = "ورشة تدريب مدربين";
-            }
+            else displaySubCourse = subCourseLineAr(participantSubCourse, courseType);
         } else {
             if (customConfig.subCourseEn) displaySubCourse = customConfig.subCourseEn;
-            else if (courseType === 'IMNCI' && isRefreshment) displaySubCourse = "IMNCI refreshment course";
+            else if (isRefreshment) displaySubCourse = "IMNCI refreshment course";
+            else displaySubCourse = subCourseLabel(participantSubCourse, courseType);
         }
     } else {
         // No sub-course on the participant record. A line typed in the customizer
@@ -1188,10 +1184,12 @@ const CertificateTemplate = React.memo(function CertificateTemplate({
     let courseDuration = course.course_duration;
     
     if (courseType === 'IMNCI' && participantSubCourse) {
-        const subTypeLower = participantSubCourse.toLowerCase();
-        if (subTypeLower.includes('standard')) courseDuration = 7;
-        else if (subTypeLower.includes('refreshment')) courseDuration = 3;
-        else courseDuration = 4;
+        const kind = subCourseKindOf(participantSubCourse, courseType);
+        if (kind === 'full') courseDuration = 7;
+        else if (kind === 'refresher') courseDuration = 3;
+        // The standard list's other sub-courses print 4 days. One the managers
+        // added runs as long as its course says.
+        else if (isBuiltinSubCourse(courseType, participantSubCourse) || !courseDuration) courseDuration = 4;
     }
     
     if (courseDuration && course.start_date) {
@@ -1683,6 +1681,9 @@ export const saveAndOpenPdf = async (doc, fileName) => {
 };
 
 export const generateCertificatePdf = async (inputCourse, participant, federalProgramManagerName, participantSubCourse, language = 'en', cachedFacilitators = null, cachedCoordinators = null) => {
+    // The sub-course's current name and kind are printed; a slow connection
+    // must not hold the certificate back.
+    await Promise.race([loadSubCourses(), new Promise((resolve) => setTimeout(resolve, 4000))]);
     // Re-read from Firestore so a stale cached course can't drop customCertificate.
     const course = applyParticipantDesign(await loadAuthoritativeCourse(inputCourse, participantSubCourse), participant?.id);
     logThirdPartyDiagnostics(course);
@@ -2333,7 +2334,7 @@ const buildEditorElements = (ctx) => {
             colors: [{ key: 'subCourseColor', label: t('certificates.elements.text_colour', 'Text colour') }],
             fontKey: 'subCourseFontSize', fontDef: CERT_DEFAULTS.subCourseFontSize,
             note: subCourseMode === 'auto' && autoSubCourse
-                ? t('certificates.elements.sub_auto_note', 'Printing automatically from the participant records: “{{value}}”. Choose “Only the text typed below” or “Never print” if you don’t want it.', { value: autoSubCourse })
+                ? t('certificates.elements.sub_auto_note', 'Printing automatically from the participant records: “{{value}}”. Choose “Only the text typed below” or “Never print” if you don’t want it.', { value: subCourseLabel(autoSubCourse) })
                 : t('certificates.elements.sub_note', 'Prints in brackets under the course title. Filling only one language makes that text print in both.')
         },
         {
@@ -2918,7 +2919,7 @@ export function CertificateDesigner({
     const scopeLabel = scopeKind === 'general'
         ? t('certificates.designer.scope_general', 'General template (all courses)')
         : scopeKind === 'subCourse'
-            ? t('certificates.designer.scope_sub', 'Sub-course template: {{sub}} ({{type}})', { sub: scope.subCourse, type: scope.courseType })
+            ? t('certificates.designer.scope_sub', 'Sub-course template: {{sub}} ({{type}})', { sub: subCourseLabel(scope.subCourse, scope.courseType), type: scope.courseType })
             : scopeKind === 'courseType'
                 ? t('certificates.designer.scope_type', 'Course-type template: {{type}} (all sub-courses)', { type: scope.courseType })
                 : t('certificates.designer.scope_course', 'This course only');
@@ -3906,7 +3907,7 @@ export function CertificateDesigner({
                             title={t('certificates.designer.draft_for_title', 'Which sub-course this draft is for')}
                         >
                             <option value="">{t('certificates.designer.draft_for_all', 'All sub-courses')}</option>
-                            {courseSubCourses.map(sub => <option key={sub} value={sub}>{sub}</option>)}
+                            {courseSubCourses.map(sub => <option key={sub} value={sub}>{subCourseLabel(sub, course?.course_type)}</option>)}
                         </select>
                     )}
                     <Button variant="primary" onClick={handleSave} disabled={isSaving || !!uploadingAsset} className="px-3 lg:px-4 whitespace-nowrap">
@@ -3981,7 +3982,7 @@ export function CertificateDesigner({
                             )}
                             {course?.course_type && (autoSubCourse || course?.director_imci_sub_type) && (
                                 <option value="subCourse">
-                                    {t('certificates.designer.for_sub_only', 'For specific sub-course: {{sub}}', { sub: autoSubCourse || course?.director_imci_sub_type })}
+                                    {t('certificates.designer.for_sub_only', 'For specific sub-course: {{sub}}', { sub: subCourseLabel(autoSubCourse || course?.director_imci_sub_type, course?.course_type) })}
                                 </option>
                             )}
                             <option value="general">{t('certificates.designer.as_general', 'As the general template')}</option>
@@ -5540,7 +5541,7 @@ const CertificateTemplatesPanel = ({ templateDocs, courseTypes, activeType = nul
                                                     <td className="px-3 py-2 pl-8">
                                                         <div className="flex items-center gap-1.5 text-xs text-gray-700 font-medium">
                                                             <span className="text-violet-400 font-mono">↳</span>
-                                                            <span>{sub}</span>
+                                                            <span>{subCourseLabel(sub, type)}</span>
                                                             <span className="text-[9px] text-indigo-700 bg-indigo-50 border border-indigo-200 px-1 py-0.5 rounded font-semibold uppercase">
                                                                 {t('certificates.templates.sub_badge', 'Sub-course')}
                                                             </span>
@@ -5572,7 +5573,7 @@ const CertificateTemplatesPanel = ({ templateDocs, courseTypes, activeType = nul
                                                                     variant="danger"
                                                                     className="text-xs"
                                                                     disabled={busy}
-                                                                    onClick={() => onClear(subCourseTemplateId(type, sub), t('certificates.templates.the_sub', 'the {{sub}} template', { sub }))}
+                                                                    onClick={() => onClear(subCourseTemplateId(type, sub), t('certificates.templates.the_sub', 'the {{sub}} template', { sub: subCourseLabel(sub, type) }))}
                                                                 >
                                                                     {t('certificates.common.clear', 'Clear')}
                                                                 </Button>

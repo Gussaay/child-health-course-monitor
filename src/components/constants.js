@@ -1,5 +1,6 @@
 // constants.js
 // ----------------------------- CONSTANTS ------------------------------
+import { subCourseKindOf, subCourseKey, mentorshipServiceOf, isEencKind } from '../utils/subCourseKinds.js';
 import { CERT_APPROVAL_FIELD, certificateSubCourseOf, certificateApprovalSnapshot, participantNameIn, participantNameOnly } from '../utils/certificateApproval.js';
 
 export { CERT_APPROVAL_FIELD, certificateSubCourseOf, certificateApprovalSnapshot, hasArabicScript, participantNameIn, participantNameOnly } from '../utils/certificateApproval.js';
@@ -472,6 +473,10 @@ export const NEONATAL_CHECKLIST_GROUPS = [
 const streamOfSubCourse = (sub) => {
     const t = String(sub || '').toLowerCase();
     if (!t) return null;
+    if (isEencKind(sub)) return 'neonatal';
+    const kind = subCourseKindOf(sub, 'EmONC');
+    if (kind === 'maternal') return 'maternal';
+    if (kind === 'newborn') return 'neonatal';
     if (t.includes('matern') || t.includes('obstetric')) return 'maternal';
     if (t.includes('newborn') || t.includes('neonat') || t.includes('eenc')) return 'neonatal';
     return null;
@@ -775,25 +780,12 @@ export const getLocalityOptionsForState = (stateKey) => {
 
 // --- Mentorship sub-course detection ---------------------------------------
 
-export const isMentorshipSubCourse = (subCourseName) =>
-    typeof subCourseName === 'string' &&
-    subCourseName.toLowerCase().includes('mentorship');
+export const isMentorshipSubCourse = (subCourseName, courseType) =>
+    subCourseKindOf(subCourseName, courseType) === 'mentorship';
 
-// Which mentorship form a sub-course opens. 'ETAT Mentorship' has no assessment
-// form yet — ETAT is the one service still disabled in the mentorship service
-// picker — so it resolves to null and falls back to the ordinary grid.
-export const getMentorshipService = (subCourseName) => {
-    if (!isMentorshipSubCourse(subCourseName)) return null;
-    const name = subCourseName.toUpperCase();
-    if (name.includes('EENC')) return 'EENC';
-    if (name.includes('IMNCI') || name.includes('IMCI')) return 'IMNCI';
-    // ETAT and IPC both have practice forms now — the course practice tab opens
-    // ETATSkillsAssessmentForm, and hand hygiene / IPC facility / AMS for IPC —
-    // so neither falls back to the observation grid any more.
-    if (name.includes('ETAT')) return 'ETAT';
-    if (name.includes('IPC') || name.includes('AMS')) return 'IPC';
-    return null;
-};
+// Which mentorship form a sub-course opens; null falls back to the ordinary
+// observation grid.
+export const getMentorshipService = mentorshipServiceOf;
 
 // Mirrors the detection already used for 'online IMCI course' in Course.jsx: the
 // sub-course lives on the facilitator assignments and on the two coordinator
@@ -814,7 +806,7 @@ export const getMentorshipSubType = (course, participant = null) => {
 
     // A participant assigned to a mentorship group wins, because a single course
     // can run a mentorship group alongside a standard one.
-    if (participant?.imci_sub_type && isMentorshipSubCourse(participant.imci_sub_type)) {
+    if (participant?.imci_sub_type && isMentorshipSubCourse(participant.imci_sub_type, course.course_type)) {
         return participant.imci_sub_type;
     }
 
@@ -827,14 +819,14 @@ export const getMentorshipSubType = (course, participant = null) => {
         return null;
     }
 
-    return courseSubTypes.find(isMentorshipSubCourse) || null;
+    return courseSubTypes.find((name) => isMentorshipSubCourse(name, course.course_type)) || null;
 };
 
 export const isMentorshipCourse = (course, participant = null) =>
     Boolean(getMentorshipSubType(course, participant));
 
 export const getCourseMentorshipService = (course, participant = null) =>
-    getMentorshipService(getMentorshipSubType(course, participant));
+    getMentorshipService(getMentorshipSubType(course, participant), course?.course_type);
 
 // Course.jsx and ReportsView.jsx branch on this rather than isMentorshipCourse:
 // a mentorship sub-course with no form behind it keeps the ordinary observation
@@ -1141,19 +1133,8 @@ export const BUILTIN_SUBCOURSE_TYPES = {
 export const getBuiltinSubCourseTypes = (courseType) =>
     BUILTIN_SUBCOURSE_TYPES[courseType] || [];
 
-// --- TOT detection ----------------------------------------------------------
-// Sits alongside isMentorshipSubCourse. A TOT course trains future facilitators,
-// so reports that break participants down by role need to tell it apart from a
-// standard course. The word-boundary check keeps 'TOTAL' or 'Protocol' from
-// matching.
-export const isTotSubCourse = (subCourseName) =>
-    typeof subCourseName === 'string' && /\bTOT\b/i.test(subCourseName);
-
-export const getSubCourseKind = (subCourseName) => {
-    if (isMentorshipSubCourse(subCourseName)) return 'mentorship';
-    if (isTotSubCourse(subCourseName)) return 'tot';
-    return 'standard';
-};
+export const isBuiltinSubCourse = (courseType, name) =>
+    getBuiltinSubCourseTypes(courseType).some((n) => subCourseKey(n) === subCourseKey(name));
 
 // Reads the sub-course off a course the same way getMentorshipSubType does, but
 // without filtering for mentorship. Used by the copy tool and the filters.

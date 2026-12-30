@@ -1,5 +1,7 @@
 // src/components/CourseTestForm.jsx
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { isEencKind, testModuleOf } from '../utils/subCourseKinds.js';
+import { useSubCourseDocs } from '../hooks/useSubCourses';
 import {
     Card, PageHeader, Button, FormGroup, Select, Spinner, Input, Modal, CardBody, CardFooter, Table, EmptyState, FormActions
 } from "./CommonComponents"; 
@@ -505,27 +507,16 @@ export const isEencOnlyCourse = (course, participants = []) => {
     const taught = (course.facilitatorAssignments || [])
         .map((a) => a.imci_sub_type)
         .filter(Boolean);
-    if (taught.length > 0) return taught.every(isEencOnlySubCourse);
+    if (taught.length > 0) return taught.every((n) => isEencOnlySubCourse(n));
 
     // No groups assigned yet. Then how the participants were registered is the
     // only thing left to go on.
     const registered = (participants || []).map((p) => p.imci_sub_type).filter(Boolean);
-    return registered.length > 0 && registered.every(isEencOnlySubCourse);
+    return registered.length > 0 && registered.every((n) => isEencOnlySubCourse(n));
 };
 
-/**
- * Is this sub-course EENC and nothing else?
- *
- * Matched on the name rather than listed, so a sub-course the programme adds
- * later — 'EENC Refresher' — is covered without anyone remembering to come
- * back here. The two full modules are named for their subject, not for EENC,
- * so they cannot collide with this.
- */
-export const isEencOnlySubCourse = (name) => {
-    const text = String(name || '').trim();
-    if (!text || EMONC_TEST_MODULES_FULL.includes(text)) return false;
-    return /^eenc\b/i.test(text);
-};
+/** Is this sub-course EENC and nothing else? (what it works as, not its wording) */
+export const isEencOnlySubCourse = (name) => isEencKind(name);
 
 export const EMONC_TEST_MODULES = [...EMONC_TEST_MODULES_FULL, EENC_ONLY_MODULE];
 const EMONC_DEFAULT_MODULE = EMONC_TEST_MODULES_FULL[0];
@@ -612,20 +603,31 @@ export const findParticipantTest = (tests, participantId, baseType, module, cour
 
 // Each EmONC participant is in ONE module: the sub-course of their group
 // (Emergency Newborn Care or Emergency Maternal Care). Both modules have Part 1 EENC + Part 2.
+const emoncModuleOf = (name) => {
+    if (isEencOnlySubCourse(name)) return EENC_ONLY_MODULE;
+    const module = testModuleOf(name, 'EmONC');
+    return EMONC_TEST_MODULES.includes(module) ? module : null;
+};
+
 export const getParticipantAssignedModule = (participant, course) => {
     if (!participant) return null;
     // 1. The participant's own sub-course always wins.
-    if (isEencOnlySubCourse(participant.imci_sub_type)) return EENC_ONLY_MODULE;
-    if (EMONC_TEST_MODULES.includes(participant.imci_sub_type)) return participant.imci_sub_type;
+    const own = emoncModuleOf(participant.imci_sub_type);
+    if (own) return own;
     // 2. Their group, but ONLY if the whole group teaches one module. A group whose facilitators
     //    cover both Newborn and Maternal says nothing about which test this participant takes,
     //    so it must not be used (that is what put everyone in the Newborn table).
     const groupModules = [...new Set((course?.facilitatorAssignments || [])
         .filter(a => a.group === participant.group)
-        .map(a => (isEencOnlySubCourse(a.imci_sub_type) ? EENC_ONLY_MODULE : a.imci_sub_type))
-        .filter(m => EMONC_TEST_MODULES.includes(m)))];
+        .map(a => emoncModuleOf(a.imci_sub_type))
+        .filter(Boolean))];
     return groupModules.length === 1 ? groupModules[0] : null;
 };
+
+// The sub-course to record for someone taking this module: the one their group is
+// taught, whatever it is called, else the module's own name.
+export const subCourseNameForModule = (course, group, module) => (course?.facilitatorAssignments || [])
+    .find(a => a?.group === group && a.imci_sub_type && emoncModuleOf(a.imci_sub_type) === module)?.imci_sub_type || module;
 
 // Module used for this participant's tests: their group's module, otherwise the module of
 // the test they already took. null = not known yet.
@@ -1708,6 +1710,7 @@ export function CourseTestForm({
 }) {
     const { t, i18n } = useTranslation();
     const i18nLang = i18n.language;
+    const subCourseDocs = useSubCourseDocs();
     const normalizeTestType = normalizeTestTypeValue;
 
     const courseType = course?.course_type;
@@ -1728,9 +1731,11 @@ export function CourseTestForm({
     const autoSubCourse = useMemo(() => {
         if (!isPublicView || !course?.facilitatorAssignments?.length) return null;
         const subTypes = [...new Set(course.facilitatorAssignments.map(a => a.imci_sub_type).filter(Boolean))];
-        const candidates = selectableModules.length ? subTypes.filter(st => selectableModules.includes(st)) : subTypes;
+        const candidates = selectableModules.length
+            ? [...new Set(subTypes.map(st => testModuleOf(st, courseType)).filter(m => selectableModules.includes(m)))]
+            : subTypes;
         return candidates.length === 1 ? candidates[0] : null;
-    }, [isPublicView, course, selectableModules]);
+    }, [isPublicView, course, courseType, selectableModules, subCourseDocs]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const effectiveLockedModule = lockedModule || (isPublicView ? autoSubCourse : null);
 
@@ -1880,7 +1885,7 @@ export function CourseTestForm({
             const assigned = getParticipantAssignedModule(p, course);
             return !assigned || assigned === setupModule;
         });
-    }, [sortedParticipants, setupModule, courseType, course, participantTests]);
+    }, [sortedParticipants, setupModule, courseType, course, participantTests, subCourseDocs]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const filteredSetupParticipants = useMemo(() => {
         let filtered = moduleEligibleParticipants;
@@ -1897,7 +1902,7 @@ export function CourseTestForm({
         if (!isEmoncCourseType(courseType) || !selectedParticipantId || selectedParticipantId === 'addNew') return null;
         const participant = localParticipants.find(p => p.id === selectedParticipantId);
         return getParticipantTestModule(participant, course, participantTests);
-    }, [courseType, selectedParticipantId, localParticipants, course, participantTests]);
+    }, [courseType, selectedParticipantId, localParticipants, course, participantTests, subCourseDocs]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // Selecting another module must not keep a participant who does not belong to it.
     useEffect(() => {
@@ -1970,8 +1975,9 @@ export function CourseTestForm({
     const handleAssignModule = async (participant, module) => {
         if (!onSaveParticipant || !participant || !EMONC_TEST_MODULES.includes(module)) return;
         try {
-            await onSaveParticipant({ ...participant, imci_sub_type: module }, null);
-            setLocalParticipants(prev => prev.map(p => (p.id === participant.id ? { ...p, imci_sub_type: module } : p)));
+            const name = subCourseNameForModule(course, participant.group, module);
+            await onSaveParticipant({ ...participant, imci_sub_type: name }, null);
+            setLocalParticipants(prev => prev.map(p => (p.id === participant.id ? { ...p, imci_sub_type: name } : p)));
         } catch (e) {
             console.error(e);
             notify(t('course_tests.tests.assign_module_failed', 'Could not save the module for this participant. Please try again.'));
@@ -2120,7 +2126,7 @@ export function CourseTestForm({
                 department: isProgramManagement ? newParticipantDepartment.trim() : null,
                 courseId: course.id,
                 // EmONC: remember which module this participant takes, so they are listed under it.
-                ...(currentModule && isEmoncCourseType(courseType) ? { imci_sub_type: currentModule } : {}),
+                ...(currentModule && isEmoncCourseType(courseType) ? { imci_sub_type: subCourseNameForModule(course, newParticipantGroup, currentModule) } : {}),
                 facilityId: place.facilityId,
                 ...(isIccm && { trained_before: false, last_imci_training: null, nearest_health_facility: null, hours_to_facility: null })
             };

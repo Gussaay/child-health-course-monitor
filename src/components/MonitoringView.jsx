@@ -1,5 +1,6 @@
 // MonitoringView.jsx
 import { useLiveCases } from '../hooks/useLiveCases.js';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import CpcmOsceView from './cpcm/CpcmOsceView';
 import { CPCM_COURSE_TYPE } from './cpcm/osceChecklists.js';
@@ -1352,8 +1353,8 @@ export function LegacyMentorshipMonitoringView({
     course, participant, participants = [], onChangeParticipant, isPublicView = false,
 }) {
     const { t } = useTranslation();
-    const subCourse = useMemo(() => getMentorshipSubType(course, participant), [course, participant]);
-    const service = useMemo(() => getCourseMentorshipService(course, participant), [course, participant]);
+    const subCourse = getMentorshipSubType(course, participant);
+    const service = getCourseMentorshipService(course, participant);
     const isEenc = service === 'EENC';
 
     // Declared before isMothers below, which reads recordType. Keeping these two
@@ -1733,7 +1734,7 @@ export function LegacyMentorshipMonitoringView({
             <Card>
                 <EmptyState
                     title={t('monitoring_page.legacy.no_form_title', 'No mentorship form for this sub-course')}
-                    message={t('monitoring_page.legacy.no_form_message', '{{subCourse}} has no skills assessment form yet. Use the standard monitoring grid instead.', { subCourse: subCourse || t('monitoring_page.legacy.this_sub_course', 'This sub-course') })}
+                    message={t('monitoring_page.legacy.no_form_message', '{{subCourse}} has no skills assessment form yet. Use the standard monitoring grid instead.', { subCourse: subCourseLabel(subCourse, course?.course_type) || t('monitoring_page.legacy.this_sub_course', 'This sub-course') })}
                 />
             </Card>
         );
@@ -1741,7 +1742,7 @@ export function LegacyMentorshipMonitoringView({
 
     return (
         <div className="grid gap-2">
-            <PageHeader title={t('monitoring_page.legacy.title', 'Mentorship Practice')} subtitle={`${subCourse || t('monitoring_page.legacy.mentorship', 'Mentorship')} — ${participant?.name || ''}`} />
+            <PageHeader title={t('monitoring_page.legacy.title', 'Mentorship Practice')} subtitle={`${subCourseLabel(subCourse, course?.course_type) || t('monitoring_page.legacy.mentorship', 'Mentorship')} — ${participant?.name || ''}`} />
 
             {showForm && <MentorshipRunningScore scores={scores} />}
 
@@ -1927,7 +1928,7 @@ export function LegacyMentorshipMonitoringView({
                             <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-600 mt-1">
                                 <span><span className="font-semibold">{t('monitoring_page.common.day_label', 'Day:')}</span> {dayOfCourse}</span>
                                 <span><span className="font-semibold">{t('monitoring_page.common.date_label', 'Date:')}</span> {formData.session_date}</span>
-                                <span><span className="font-semibold">{t('monitoring_page.legacy.sub_course_label', 'Sub-course:')}</span> {subCourse || '—'}</span>
+                                <span><span className="font-semibold">{t('monitoring_page.legacy.sub_course_label', 'Sub-course:')}</span> {subCourseLabel(subCourse, course?.course_type) || '—'}</span>
                             </div>
                         </div>
                         <Button variant="secondary" size="sm" className="w-full sm:w-auto flex-shrink-0" onClick={() => setShowSetupModal(true)}>{t('monitoring_page.legacy.edit_setup', 'Edit setup')}</Button>

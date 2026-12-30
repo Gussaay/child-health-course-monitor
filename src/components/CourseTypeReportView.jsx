@@ -4,6 +4,7 @@
 // sections, aggregated over every course that passes the filters (state,
 // locality, date range, project, sub-course, partner).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { Bar } from 'react-chartjs-2';
@@ -134,7 +135,7 @@ const Section = ({ title, subtitle, children, actions }) => (
     </Card>
 );
 
-const FilterSelect = ({ label, value, onChange, options, disabled }) => {
+const FilterSelect = ({ label, value, onChange, options, disabled, getLabel = (o) => o }) => {
     const { t } = useTranslation();
     return (
     <div className="flex flex-col gap-1">
@@ -145,7 +146,7 @@ const FilterSelect = ({ label, value, onChange, options, disabled }) => {
             disabled={disabled || options.length <= 1}
             className="border border-gray-300 rounded-md p-2 w-full text-sm focus:ring-2 focus:ring-sky-500 disabled:bg-gray-100"
         >
-            {options.map((o) => <option key={o} value={o}>{o === ALL ? t('reports_views.course_type.all', 'All') : o}</option>)}
+            {options.map((o) => <option key={o} value={o}>{o === ALL ? t('reports_views.course_type.all', 'All') : getLabel(o)}</option>)}
         </select>
     </div>
     );
@@ -333,7 +334,7 @@ export default function CourseTypeReportView({
     const filterSummary = [
         filters.state !== ALL && `State: ${filters.state}`,
         filters.locality !== ALL && `Locality: ${filters.locality}`,
-        filters.subType !== ALL && `Sub-course: ${filters.subType}`,
+        filters.subType !== ALL && `Sub-course: ${subCourseLabel(filters.subType, courseType)}`,
         filters.project !== ALL && `Project: ${filters.project}`,
         filters.partner !== ALL && `Funded by: ${filters.partner}`,
         filters.dateFrom && `From: ${formatMonth(filters.dateFrom)}`,
@@ -342,7 +343,7 @@ export default function CourseTypeReportView({
     const filterSummaryText = [
         filters.state !== ALL && t('reports_views.course_type.filter_summary.state', 'State: {{value}}', { value: filters.state }),
         filters.locality !== ALL && t('reports_views.course_type.filter_summary.locality', 'Locality: {{value}}', { value: filters.locality }),
-        filters.subType !== ALL && t('reports_views.course_type.filter_summary.sub_course', 'Sub-course: {{value}}', { value: filters.subType }),
+        filters.subType !== ALL && t('reports_views.course_type.filter_summary.sub_course', 'Sub-course: {{value}}', { value: subCourseLabel(filters.subType, courseType) }),
         filters.project !== ALL && t('reports_views.course_type.filter_summary.project', 'Project: {{value}}', { value: filters.project }),
         filters.partner !== ALL && t('reports_views.course_type.filter_summary.funded_by', 'Funded by: {{value}}', { value: filters.partner }),
         filters.dateFrom && t('reports_views.course_type.filter_summary.from', 'From: {{value}}', { value: formatMonth(filters.dateFrom) }),
@@ -499,7 +500,7 @@ export default function CourseTypeReportView({
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <FilterSelect label={t('reports_views.course_type.dims.state', 'State')} value={filters.state} onChange={(v) => setFilter('state', v)} options={filterOptions.states} />
                         <FilterSelect label={t('reports_views.course_type.dims.locality', 'Locality')} value={filters.locality} onChange={(v) => setFilter('locality', v)} options={filterOptions.localities} />
-                        <FilterSelect label={t('reports_views.course_type.dims.sub_course', 'Sub-course')} value={filters.subType} onChange={(v) => setFilter('subType', v)} options={filterOptions.subTypes} />
+                        <FilterSelect label={t('reports_views.course_type.dims.sub_course', 'Sub-course')} value={filters.subType} onChange={(v) => setFilter('subType', v)} options={filterOptions.subTypes} getLabel={(o) => subCourseLabel(o, courseType)} />
                         <FilterSelect label={t('reports_views.course_type.dims.project', 'Project')} value={filters.project} onChange={(v) => setFilter('project', v)} options={filterOptions.projects} />
                         <FilterSelect label={t('reports_views.course_type.dims.funded_by', 'Funded by')} value={filters.partner} onChange={(v) => setFilter('partner', v)} options={filterOptions.partners} />
                         <MonthSelect label={t('reports_views.course_type.filters.from_month', 'From month')} value={filters.dateFrom} onChange={(v) => setFilter('dateFrom', v)}

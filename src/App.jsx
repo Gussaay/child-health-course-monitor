@@ -222,6 +222,7 @@ import { findLinkedParticipant, rememberLinkedParticipant } from './utils/linked
 import { usePageAddAction, useFormTitleOverride, useFocusPageActive } from './utils/pageChrome';
 import { IS_EMONC_SITE, IS_CH_SITE, CH_SITE_TITLE, EMONC_SITE_TITLE, EMONC_COURSE_TYPES, EMONC_LOGO_URL, EMONC_LOGO_ALT, EMONC_SHORT_TITLE } from './siteMode';
 import { useSiteHiddenViews } from './hooks/useSiteSettings';
+import { useSubCourseDocs } from './hooks/useSubCourses';
 import { focusedCourseId } from './utils/courseLink';
 // The EmONC site shows its own logo, never the Child Health Program one.
 const logoUrl = IS_EMONC_SITE ? EMONC_LOGO_URL : mainLogoUrl;
@@ -849,6 +850,8 @@ export default function App() {
     usePushNotifications(); 
     // Pages this site hides (EmONC and ch-sudan, chosen in Admin > Sites).
     const siteHiddenViews = useSiteHiddenViews();
+    // Sub-course names and kinds, read at start for every screen.
+    useSubCourseDocs();
 
     const [isFileDownloading, setIsFileDownloading] = useState(false);
     const [fileDownloadProgress, setFileDownloadProgress] = useState(0);

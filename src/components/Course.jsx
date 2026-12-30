@@ -1,5 +1,6 @@
 // src/components/Course.jsx
 import React, { useState, useMemo, useRef, useEffect, Suspense } from 'react';
+import { subCourseKindOf, subCourseLabel, courseHasKind } from '../utils/subCourseKinds.js';
 import { QRCodeCanvas } from 'qrcode.react';
 import { 
     Button, Card, EmptyState, FormGroup, Input, PageHeader, 
@@ -432,7 +433,7 @@ export const PublicParticipantRegistrationModal = ({ isOpen, onClose, course, on
         const letters = assigned.length ? assigned : ['Group A', 'Group B', 'Group C', 'Group D'];
         return letters.map((g) => {
             const sub = subCourseOfGroup(course, g);
-            return { value: g, label: sub ? `${g} — ${sub}` : g };
+            return { value: g, label: sub ? `${g} — ${subCourseLabel(sub, course?.course_type)}` : g };
         });
     }, [course]);
 
@@ -1197,7 +1198,7 @@ export function CoursesTable({
                             const canDelete = active ? canEditDeleteActiveCourse : canEditDeleteInactiveCourse;
                             
                             const subcourses = c.facilitatorAssignments && c.facilitatorAssignments.some(a => a.imci_sub_type)
-                                ? [...new Set(c.facilitatorAssignments.map(a => a.imci_sub_type).filter(Boolean))].join(', ')
+                                ? [...new Set(c.facilitatorAssignments.map(a => subCourseLabel(a.imci_sub_type, c.course_type)).filter(Boolean))].join(', ')
                                 : t('course_page.na', 'N/A');
 
                             const createdDate = c.createdAt?.toDate 
@@ -1285,7 +1286,7 @@ export function CoursesTable({
                     const status = statusOf(c);
 
                     const subcourses = c.facilitatorAssignments && c.facilitatorAssignments.length > 0
-                        ? [...new Set(c.facilitatorAssignments.map(a => a.imci_sub_type).filter(Boolean))].join(', ') : '';
+                        ? [...new Set(c.facilitatorAssignments.map(a => subCourseLabel(a.imci_sub_type, c.course_type)).filter(Boolean))].join(', ') : '';
 
                     const startDate = c.start_date ? new Date(c.start_date) : null;
                     const hasDates = startDate && !Number.isNaN(startDate.getTime());
@@ -1437,7 +1438,7 @@ export function CoursesTable({
                                 </div>
 
                                 {shareModalCourse.course_type === 'IMNCI' &&
-                                 shareModalCourse.facilitatorAssignments?.some(a => a.imci_sub_type === 'online IMCI course') && (
+                                 shareModalCourse.facilitatorAssignments?.some(a => subCourseKindOf(a.imci_sub_type, 'IMNCI') === 'online') && (
                                     <div className="bg-gray-50 p-3 rounded border">
                                         <div className="flex justify-between items-center mb-1">
                                             <span className="text-sm font-semibold">{t('course_page.share.online_exercises', 'Online Training Exercises')}</span>
@@ -2364,11 +2365,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
     const deletedCount = allCourses.filter(c => c.inRecycleBin || c.deletionRequested).length;
     const openTab = (id) => () => { setActiveCoursesTab(id); onSetSelectedParticipantId(null); };
     const showTestScores = !isGlobalView && selectedCourse && ['ICCM', 'EENC', 'EmONC', 'Small & Sick Newborn', 'IMNCI', 'ETAT', 'Program Management', 'Comprehensive Package For Community Midwives'].includes(selectedCourse.course_type);
-    const showExercises = !isGlobalView && selectedCourse && selectedCourse.course_type === 'IMNCI' && (
-        selectedCourse.director_imci_sub_type === 'online IMCI course' ||
-        selectedCourse.clinical_instructor_imci_sub_type === 'online IMCI course' ||
-        selectedCourse.facilitatorAssignments?.some(a => a.imci_sub_type === 'online IMCI course')
-    );
+    const showExercises = !isGlobalView && selectedCourse && selectedCourse.course_type === 'IMNCI' && courseHasKind(selectedCourse, 'online');
     const showOsce = !isGlobalView && selectedCourse && selectedCourse.course_type === 'Comprehensive Package For Community Midwives';
     const isMentorship = !isGlobalView && selectedCourse && hasMentorshipForm(selectedCourse, currentParticipant);
     const courseTabs = [
@@ -2447,7 +2444,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                                     <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                                         <FormGroup label={t('course_page.filters.by_state', 'Filter by State')}><Select disabled={isProcessing} value={filterState} onChange={(e) => setFilterState(e.target.value)}>{filterStateOptions.map(s => <option key={s} value={s}>{s === 'All' ? t('course_page.filters.all', 'All') : s}</option>)}</Select></FormGroup>
                                         <FormGroup label={t('course_page.filters.by_locality', 'Filter by Locality')}><Select disabled={isProcessing || filterLocalityOptions.length <= 1} value={filterLocality} onChange={(e) => setFilterLocality(e.target.value)}>{filterLocalityOptions.map(l => <option key={l} value={l}>{l === 'All' ? t('course_page.filters.all', 'All') : l}</option>)}</Select></FormGroup>
-                                        <FormGroup label={t('course_page.filters.by_subcourse', 'Filter by Sub-course')}><Select disabled={isProcessing || filterSubCourseOptions.length <= 1} value={filterSubCourse} onChange={(e) => setFilterSubCourse(e.target.value)}>{filterSubCourseOptions.map(s => <option key={s} value={s}>{s === 'All' ? t('course_page.filters.all', 'All') : s}</option>)}</Select></FormGroup>
+                                        <FormGroup label={t('course_page.filters.by_subcourse', 'Filter by Sub-course')}><Select disabled={isProcessing || filterSubCourseOptions.length <= 1} value={filterSubCourse} onChange={(e) => setFilterSubCourse(e.target.value)}>{filterSubCourseOptions.map(s => <option key={s} value={s}>{s === 'All' ? t('course_page.filters.all', 'All') : subCourseLabel(s, activeCourseType)}</option>)}</Select></FormGroup>
                                         <FormGroup label={t('course_page.filters.by_project', 'Filter by Project')}><Select disabled={isProcessing || filterProjectOptions.length <= 1} value={filterProject} onChange={(e) => setFilterProject(e.target.value)}>{filterProjectOptions.map(p => <option key={p} value={p}>{p === 'All' ? t('course_page.filters.all', 'All') : p}</option>)}</Select></FormGroup>
                                     </div>
                                 </FilterPanel>
@@ -3508,7 +3505,7 @@ export function CourseForm({
                                 {(isImnci || isIccm || isCpcm) && !isSingleSubCourse && (
                                     <FormGroup label={L('اسم الورشة الفرعية', 'Sub-course')}>
                                         <Select disabled={isSaving} value={directorSubCourse} onChange={(e) => setDirectorImciSubType(e.target.value)} className="w-full">
-                                            {withSavedSubCourse(subCourseTypes, directorSubCourse).map(type => <option key={type} value={type}>{type}</option>)}
+                                            {withSavedSubCourse(subCourseTypes, directorSubCourse).map(type => <option key={type} value={type}>{subCourseLabel(type, courseType)}</option>)}
                                         </Select>
                                     </FormGroup>
                                 )}
@@ -3522,7 +3519,7 @@ export function CourseForm({
                                     {!isSingleSubCourse && (
                                         <FormGroup label={L('اسم الورشة الفرعية', 'Sub-course')}>
                                             <Select disabled={isSaving} value={clinicalSubCourse} onChange={(e) => setClinicalImciSubType(e.target.value)} className="w-full">
-                                                {withSavedSubCourse(subCourseTypes, clinicalSubCourse).map(type => <option key={type} value={type}>{type}</option>)}
+                                                {withSavedSubCourse(subCourseTypes, clinicalSubCourse).map(type => <option key={type} value={type}>{subCourseLabel(type, courseType)}</option>)}
                                             </Select>
                                         </FormGroup>
                                     )}
@@ -3573,7 +3570,7 @@ export function CourseForm({
                                                 >
                                                     <option value="">{L('— اختر الورشة الفرعية —', '— Choose sub-course —')}</option>
                                                     {withSavedSubCourse(subCourseTypes, facilitatorSubCourse(assignment)).map(type => (
-                                                        <option key={type} value={type}>{type}</option>
+                                                        <option key={type} value={type}>{subCourseLabel(type, courseType)}</option>
                                                     ))}
                                                 </Select>
                                             </FormGroup>

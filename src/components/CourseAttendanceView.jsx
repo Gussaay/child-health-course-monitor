@@ -1,5 +1,6 @@
 // components/CourseAttendanceView.jsx
 import React, { useState, useMemo, useEffect } from 'react';
+import { subCourseLabel } from '../utils/subCourseKinds.js';
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { 
@@ -70,7 +71,7 @@ const generateAttendanceReportPdf = async (course, participants, columns, onSucc
         let subCourseName = '';
         if (course.facilitatorAssignments && course.facilitatorAssignments.length > 0) {
             // Get unique subcourses from the assignments
-            const subcourses = [...new Set(course.facilitatorAssignments.map(a => a.imci_sub_type).filter(Boolean))];
+            const subcourses = [...new Set(course.facilitatorAssignments.map(a => subCourseLabel(a.imci_sub_type, course.course_type)).filter(Boolean))];
             if (subcourses.length > 0) {
                 subCourseName = subcourses.join(' / ');
             }
@@ -78,7 +79,7 @@ const generateAttendanceReportPdf = async (course, participants, columns, onSucc
         
         // Fallback: Check participants if assignments are empty
         if (!subCourseName && participants.some(p => p.imci_sub_type)) {
-            const pSubcourses = [...new Set(participants.map(p => p.imci_sub_type).filter(Boolean))];
+            const pSubcourses = [...new Set(participants.map(p => subCourseLabel(p.imci_sub_type, course.course_type)).filter(Boolean))];
             subCourseName = pSubcourses.join(' / ');
         }
 
