@@ -98,6 +98,10 @@ const COLLECTIONS = {
     permission: "canViewCourse",
     description: "Course types and their sub-courses. Courses and participants store `name`; `label`, when set, is the name now shown; `hidden` means no longer offered; `kind` is what it works as.",
   },
+  course_forms: {
+    permission: "canViewCourse",
+    description: "Pre/post test questions and monitoring checklists that managers changed, one document per list. `hidden` entries are no longer used; a checklist item's `key` is what observations store as item_recorded.",
+  },
   participantReaddRequests: {
     permission: "canManageCourse",
     description: "Requests to re-add removed participants, with their status.",

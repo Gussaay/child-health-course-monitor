@@ -959,6 +959,26 @@ service cloud.firestore {
         && d.get('label', '').size() <= 120
         && d.get('hidden', false) is bool;
     }
+    match /course_forms/{formId} {
+      // The edited pre/post test questions and monitoring checklists, one
+      // document per list (src/utils/courseForms.js). Read is public because
+      // the test and monitoring links are used without signing in; the
+      // standard lists ship in the public app anyway. `rev` must go up by one,
+      // so a list edited from an old copy is refused instead of overwriting
+      // someone else's work. Never deleted: saved results need the entries.
+      allow read: if true;
+      allow create, update: if request.auth != null && isSubCourseEditor()
+        && request.resource.data.keys().hasOnly(
+             ['type', 'entries', 'rev', 'updatedByUid', 'updatedByRole', 'updatedAt'])
+        && request.resource.data.type in ['test', 'monitoring']
+        && request.resource.data.entries is list
+        && request.resource.data.entries.size() > 0
+        && request.resource.data.entries.size() <= 200
+        && request.resource.data.rev is int
+        && request.resource.data.rev == (resource == null ? 1 : resource.data.rev + 1);
+      allow delete: if false;
+    }
+
     match /course_sub_types/{subTypeId} {
       allow read: if true;
 

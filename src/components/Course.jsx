@@ -1,5 +1,5 @@
 // src/components/Course.jsx
-import React, { useState, useMemo, useRef, useEffect, Suspense } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback, Suspense } from 'react';
 import { subCourseKindOf, subCourseLabel, courseHasKind } from '../utils/subCourseKinds.js';
 import { QRCodeCanvas } from 'qrcode.react';
 import { 
@@ -49,7 +49,7 @@ import {
     FileText, Edit, Trash2, ExternalLink, Link as LinkIcon, Eye, BarChart2,
     AlertTriangle, Shield, Check, X, RefreshCw, Archive, ClipboardList,
     Award, FileSignature, Stamp, Upload, Lock, XCircle, QrCode, Send, Copy, Download,
-    Activity, Siren, HeartPulse, Baby, MoreHorizontal, CalendarDays, ChevronDown, Search, Plus
+    Activity, Siren, HeartPulse, Baby, MoreHorizontal, CalendarDays, ChevronDown, Search, Plus, ListChecks, ListTree, Settings2
 } from 'lucide-react'; 
 import { useDataCache } from '../DataContext'; 
 import { useAuth } from '../hooks/useAuth'; 
@@ -85,6 +85,8 @@ import { courseStateText, courseLocationText } from './constants';
 import { courseStatesOf, courseLocalitiesOf, courseInStates, courseInLocalities, courseVisibleToUser } from '../utils/courseStateScope.js';
 
 const CourseTypeReportView = React.lazy(() => import('./CourseTypeReportView.jsx'));
+const AdvancedCourseActions = React.lazy(() => import('./AdvancedCourseActions.jsx'));
+const CourseFormsEditor = React.lazy(() => import('./CourseFormsEditor.jsx'));
 const DeletedItemsPanel = React.lazy(() => import('./DeletedItemsPanel.jsx'));
 const ReportsView = React.lazy(() => import('./ReportsView').then(module => ({ default: module.ReportsView })));
 const ObservationView = React.lazy(() => import('./MonitoringView').then(module => ({ default: module.ObservationView })));
@@ -821,6 +823,14 @@ export function PublicParticipantRegistrationView({ courseId }) {
 // Course packages, as the same tile the main menu uses: a short name the eye
 // can find at once, with the number of courses under it. The full name is the
 // tile's tooltip.
+const coursePackages = (t) => [
+    ['IMNCI', 'IMNCI'], ['ICCM', 'iCCM'],
+    ['Comprehensive Package For Community Midwives', t('course_page.packages.short.midwives', 'Community Midwives')],
+    ['ETAT', 'ETAT'], ['EmONC', 'EmONC'], ['IPC', 'IPC'],
+    ['Small & Sick Newborn', t('course_page.packages.short.ssnc', 'Small & Sick Newborn')],
+    ['Program Management', t('course_page.packages.program_management', 'Program Management')],
+].map(([key, label]) => ({ key, label })).filter(it => !IS_EMONC_SITE || it.key === 'EmONC');
+
 const Landing = React.memo(function Landing({ active, onPick, counts }) {
     const { t } = useTranslation();
     const items = [
@@ -1825,6 +1835,9 @@ const [emoncModule, setEmoncModule] = useState('maternal');
 
     // State for the new Migration Modal
     const [showMigrationModal, setShowMigrationModal] = useState(false);
+    // Whether the test or checklist editor has changes that are not saved.
+    const listUnsaved = useRef(false);
+    const noteUnsaved = useCallback((unsaved) => { listUnsaved.current = unsaved; }, []);
 
     // The comprehensive report for the active course type, shown in place of the course list.
     const [showTypeReport, setShowTypeReport] = useState(false);
@@ -2351,7 +2364,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         }
     };
 
-    const globalTabs = ['courses', 'add-course', 'edit-course', 'dashboard', 'final-reports', 'deleted-courses', 'course-approvals', 'certificate-approvals'];
+    const globalTabs = ['courses', 'add-course', 'edit-course', 'dashboard', 'final-reports', 'deleted-courses', 'course-approvals', 'certificate-approvals', 'advanced-actions', 'edit-tests', 'edit-monitoring-lists'];
 
     // The dashboards show the course package picked on the Courses tab.
     // Memoised: these feed big dashboards, and new arrays every render would
@@ -2398,12 +2411,39 @@ const [emoncModule, setEmoncModule] = useState('maternal');
         !isGlobalView && selectedCourse?.training && canManageCourse && !isTrainingMode() && { id: 'training-activity', label: t('course_page.tabs.training', 'Training link'), short: t('ui.short.training', 'Training'), go: openTab('training-activity') },
         !isGlobalView && selectedCourse && canManageCourseCertificates && { id: 'course-certificates', label: <>{t('course_page.tabs.certificates', 'Certificates')}{selectedCourse.isCertificateApproved && <span className="ms-2 bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded-full">{t('course_page.status.approved', 'Approved')}</span>}</>, short: t('ui.short.certificates', 'Certificates'), go: openTab('course-certificates') },
     ];
+    // Everything that manages courses, gathered in one tab. Each tool keeps its own permission.
+    const courseTool = isCourseActive ? canEditDeleteActiveCourse : canEditDeleteInactiveCourse;
+    const advancedSections = [
+        { id: 'courses', title: t('course_page.advanced.courses', 'Courses'), actions: [
+            canAddCourse && { id: 'add', needsPackage: true, icon: Plus, label: t('course_page.buttons.add_course', 'Add New Course'), onClick: handleOpenAddForm },
+            canManageSubCourses && { id: 'sub', needsPackage: true, icon: ListTree, label: t('course_page.sub_courses.manage', 'Manage Sub-courses'), onClick: () => setShowSubCourses(true) },
+            canApproveCourses && { id: 'approve', icon: CheckCircle, label: t('course_page.approvals.title', 'Course Approvals'), hint: t('course_page.advanced.waiting', '{{n}} waiting', { n: pendingApprovalCount }), onClick: openTab('course-approvals') },
+            canManageCourseCertificates && { id: 'certificates', icon: Award, label: t('course_page.tabs.certificate_approvals', 'Certificate Approvals'), onClick: openTab('certificate-approvals') },
+            canSeeFinalReports && { id: 'final', icon: FileSignature, label: t('course_page.tabs.final_reports', 'Final Reports'), onClick: openTab('final-reports') },
+            canAccessRecycleBin && { id: 'deleted', icon: Trash2, label: t('course_page.tabs.deleted_items', 'Deleted Items'), hint: String(deletedCount), onClick: openTab('deleted-courses') },
+            can('canUseCourseSyncTool') && { id: 'sync', icon: AlertTriangle, label: t('course_page.buttons.total_sync', 'Total Sync Tool'), onClick: () => setShowMigrationModal(true) },
+        ].filter(Boolean) },
+        { id: 'forms', title: t('course_page.advanced.forms', 'Tests and monitoring'), actions: canManageSubCourses ? [
+            { id: 'tests', icon: FileText, label: t('course_page.forms.tests_title', 'Pre-test and post-test questions'), onClick: openTab('edit-tests') },
+            { id: 'lists', icon: ListChecks, label: t('course_page.forms.lists_title', 'Monitoring lists'), onClick: openTab('edit-monitoring-lists') },
+        ] : [] },
+        { id: 'open', title: t('course_page.advanced.open_course', 'Open course: {{name}}', { name: selectedCourse ? [selectedCourse.course_type, courseLocationText(selectedCourse)].filter(Boolean).join(' · ') : '' }), actions: selectedCourse && canManageCourse ? [
+            { id: 'participants', icon: Users, label: t('course_page.tabs.participants', 'Participants'), hint: t('course_page.advanced.participants_hint', 'Add, import or copy'), onClick: openTab('participants') },
+            courseTool && { id: 'edit', icon: Edit, label: t('course_page.advanced.edit_course', 'Edit course'), onClick: () => handleOpenEditForm(selectedCourse) },
+            onOpenAttendanceManager && { id: 'attendance', icon: CalendarDays, label: t('course_page.advanced.attendance', 'Attendance'), onClick: () => onOpenAttendanceManager(selectedCourse.id) },
+            canManageCourseCertificates && { id: 'course-certificates', icon: Award, label: t('course_page.tabs.certificates', 'Certificates'), onClick: openTab('course-certificates') },
+        ].filter(Boolean) : [] },
+    ];
+    if (advancedSections.some(s => s.actions.length)) {
+        courseTabs.push({ id: 'advanced-actions', label: t('course_page.advanced.title', 'Advanced course actions'), short: t('course_page.advanced.short', 'Advanced'), go: openTab('advanced-actions') });
+    }
     // The app's round "Add" button (bottom corner) adds a course while the course list is open.
     usePageAddButton(t('course_page.buttons.add_course', 'Add New Course'), handleOpenAddForm,
         canAddCourse && activeCoursesTab === 'courses' && !!activeCourseType && !showTypeReport && !isProcessing);
     const activeCourseTabId =
         ['courses', 'add-course', 'edit-course'].includes(activeCoursesTab) ? 'courses'
         : ['participants', 'participant-form', 'participant-migration'].includes(activeCoursesTab) ? 'participants'
+        : ['edit-tests', 'edit-monitoring-lists'].includes(activeCoursesTab) ? 'advanced-actions'
         : activeCoursesTab === 'monitoring' && selectedCourse?.course_type === 'EmONC' ? `monitoring-${emoncModule}`
         : activeCoursesTab === 'monitoring' && showOsce ? 'osce'
         : activeCoursesTab;
@@ -2415,14 +2455,30 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                 className="md:mb-0"
                 tabs={courseTabs}
                 active={activeCourseTabId}
-                onChange={(id) => {
+                onChange={async (id) => {
                     const tab = courseTabs.find(x => x && x.id === id);
                     if (!tab || isProcessing || tab.disabled) return;
+                    if (listUnsaved.current && !await confirmDialog(t('course_page.forms.confirm_discard', 'Discard the changes you have not saved?'))) return;
                     tab.go();
                 }}
             />
             
+            {canManageSubCourses && activeCourseType && (
+                <SubCourseManager key={activeCourseType} isOpen={showSubCourses} onClose={() => setShowSubCourses(false)} courseType={activeCourseType} />
+            )}
+
             <div className="p-4">
+                {activeCoursesTab === 'advanced-actions' && (
+                    <Suspense fallback={<PageSkeleton />}>
+                        <AdvancedCourseActions sections={advancedSections} packages={coursePackages(t)} courseType={activeCourseType} onCourseType={setActiveCourseType} disabled={isProcessing} />
+                    </Suspense>
+                )}
+                {['edit-tests', 'edit-monitoring-lists'].includes(activeCoursesTab) && canManageSubCourses && (
+                    <Suspense fallback={<PageSkeleton />}>
+                        <CourseFormsEditor key={activeCoursesTab} type={activeCoursesTab === 'edit-tests' ? 'test' : 'monitoring'} onBack={openTab('advanced-actions')} onDirty={noteUnsaved} />
+                    </Suspense>
+                )}
+
                 {activeCoursesTab === 'courses' && (
                     <>
                         {!activeCourseType ? (
@@ -2442,9 +2498,6 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                         ) : (
                             <div>
                                 <PullToRefresh onRefresh={handleRefresh} disabled={isRefreshing || isProcessing} />
-                                {canManageSubCourses && (
-                                    <SubCourseManager key={activeCourseType} isOpen={showSubCourses} onClose={() => setShowSubCourses(false)} courseType={activeCourseType} />
-                                )}
                                 <FilterPanel className="mb-4" activeCount={[filterState, filterLocality, filterSubCourse, filterProject].filter(v => v && v !== 'All').length}>
                                     <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                                         <FormGroup label={t('course_page.filters.by_state', 'Filter by State')}><Select disabled={isProcessing} value={filterState} onChange={(e) => setFilterState(e.target.value)}>{filterStateOptions.map(s => <option key={s} value={s}>{s === 'All' ? t('course_page.filters.all', 'All') : s}</option>)}</Select></FormGroup>

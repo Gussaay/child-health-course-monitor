@@ -423,7 +423,7 @@ const percentFromParts = (parts, fallback) => {
 // How many of a part's questions this record actually answers.
 const answeredIn = (test, section) => {
     if (!test || !section || !test.answers) return 0;
-    return section.questions.filter(
+    return (section.allQuestions || section.questions).filter(
         (q) => q.type === 'mc' && test.answers[q.id] !== undefined && test.answers[q.id] !== null
     ).length;
 };

@@ -241,6 +241,21 @@ describe('public flows still work', () => {
 // Restrictions that were already in the live rules and must survive.
 // =============================================================================
 describe('existing restrictions are preserved', () => {
+    it('edited tests and checklists: public read, federal write, one version at a time, never deleted', async () => {
+        const form = (rev, extra) => ({ type: 'test', entries: [{ id: 'q1' }], rev, updatedByUid: 'x', updatedByRole: 'federal_manager', updatedAt: serverTimestamp(), ...extra });
+        const at = (who) => doc(who, 'course_forms', 'test_ETAT');
+        await assertFails(setDoc(at(as('statesManager')), form(1)));
+        await assertFails(setDoc(at(anonymous()), form(1)));
+        await assertFails(setDoc(at(as('federalManager')), form(2)));
+        await assertFails(setDoc(at(as('federalManager')), form(1, { entries: [] })));
+        await assertFails(setDoc(at(as('federalManager')), form(1, { other: true })));
+        await assertSucceeds(setDoc(at(as('federalManager')), form(1)));
+        await assertFails(setDoc(at(as('federalManager')), form(1)));
+        await assertSucceeds(setDoc(at(as('federalManager')), form(2)));
+        await assertSucceeds(getDoc(at(anonymous())));
+        await assertFails(deleteDoc(at(as('federalManager'))));
+    });
+
     it('only a federal manager or super user may add a sub-course', async () => {
         const entry = { course_type: 'ETAT', name: 'New TOT' };
         await assertSucceeds(setDoc(doc(as('federalManager'), 'course_sub_types', 'new1'), entry));

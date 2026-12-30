@@ -1,5 +1,8 @@
 // src/components/ReportsView.jsx
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { askedIn, groupsToReport, questionSet, standardGroups } from '../utils/courseForms.js';
+import { monitoringList } from '../utils/monitoringLists.js';
+import { withCourseForms } from '../hooks/useCourseForms';
 import { subCourseLabel } from '../utils/subCourseKinds.js';
 import { useSubCourseDocs } from '../hooks/useSubCourses';
 import { isOperationalGuideCourse } from './ExerciseMonitoring.jsx';
@@ -14,12 +17,7 @@ import { FileOpener } from '@capacitor-community/file-opener';
 import {
     Card, PageHeader, Button, FormGroup, Select, Table, EmptyState, Spinner, PdfIcon, PageSkeleton } from "./CommonComponents";
 import {
-    SKILLS_EENC_BREATHING, SKILLS_EENC_NOT_BREATHING, EENC_DOMAINS_BREATHING, EENC_DOMAINS_NOT_BREATHING,
-    EENC_DOMAIN_LABEL_BREATHING, EENC_DOMAIN_LABEL_NOT_BREATHING,
-    SKILLS_ETAT, ETAT_DOMAINS, ETAT_DOMAIN_LABEL,
-    DOMAINS_BY_AGE_IMNCI, DOMAIN_LABEL_IMNCI, getClassListImnci,
     pctBgClass, fmtPct, calcPct, formatAsPercentageAndCount, formatAsPercentageAndScore,
-    SKILLS_ICCM, ICCM_DOMAINS, ICCM_DOMAIN_LABEL,
     SKILLS_EMONC_NEONATAL, EMONC_DOMAIN_LABEL_NEONATAL,
     SKILLS_EMONC_MATERNAL, EMONC_DOMAIN_LABEL_MATERNAL,
     hasMentorshipForm, getCourseMentorshipService, getMentorshipSubType
@@ -32,7 +30,7 @@ import {
     listParticipantTestsForCourse 
 } from "../data.js";
 import {
-    ICCM_TEST_QUESTIONS,
+    ICCM_TEST_QUESTIONS, CPCM_TEST_QUESTIONS,
     EMONC_TEST_MODULES, MODULE_SHORT_LABELS,
     getTestSections, computeSectionScores, findParticipantTest, alignSectionScores
 } from './CourseTestForm'; 
@@ -146,7 +144,9 @@ const addCanvasToPdfOnePage = (doc, headerCanvas, groupCanvas, profile, margin, 
     doc.addImage(groupImgData, profile.imageFormat, xOffset, currentY, finalWidth, finalHeight, undefined, profile.compression);
 };
 
-export function ReportsView({ course, participants, allObs: propAllObs, allCases: propAllCases, allTests: propAllTests, hideHeader }) {
+export const ReportsView = withCourseForms(ReportsViewBody);
+
+function ReportsViewBody({ course, participants, allObs: propAllObs, allCases: propAllCases, allTests: propAllTests, hideHeader }) {
     const { t } = useTranslation();
     const [allObs, setAllObs] = useState([]);
     const [allCases, setAllCases] = useState([]);
@@ -309,8 +309,10 @@ function CourseTestReports({ course, participants, allTests }) {
     );
 
     const questions = useMemo(() => {
-        return sections ? sections.flatMap(section => section.questions) : ICCM_TEST_QUESTIONS;
-    }, [sections]);
+        return sections ? sections.flatMap(section => section.allQuestions)
+            : course.course_type === 'ICCM' ? questionSet('test_ICCM', ICCM_TEST_QUESTIONS).all
+            : questionSet('test_CPCM', CPCM_TEST_QUESTIONS).all;
+    }, [sections, course.course_type]);
 
     // Module-aware lookup ('pre-test' vs 'pre-test-maternal', plus older records without a module).
     const getTest = (participantId, type) => findParticipantTest(allTests, participantId, type, activeModule, course.course_type);
@@ -330,7 +332,8 @@ function CourseTestReports({ course, participants, allTests }) {
         let totalPossible = 0;
         const questionCounts = {}; 
         
-        questions.forEach(q => questionCounts[q.id] = 0);
+        const askedCounts = {};
+        questions.forEach(q => { questionCounts[q.id] = 0; askedCounts[q.id] = 0; });
 
         const relevantTests = filteredParticipants
             .map(p => findParticipantTest(allTests, p.id, testTypeFilter, activeModule, course.course_type))
@@ -339,7 +342,8 @@ function CourseTestReports({ course, participants, allTests }) {
         if (relevantTests.length === 0) return null;
 
         relevantTests.forEach(test => {
-            questions.forEach(q => {
+            questions.filter(q => askedIn(q, test.answers)).forEach(q => {
+                askedCounts[q.id]++;
                 if (test.answers && test.answers[q.id] === q.correctAnswer) {
                     questionCounts[q.id]++;
                     totalCorrect++;
@@ -354,13 +358,12 @@ function CourseTestReports({ course, participants, allTests }) {
 
         let bestQ = null;
         let worstQ = null;
-        let maxCount = -1;
-        let minCount = Infinity;
 
-        questions.forEach(q => {
-            const count = questionCounts[q.id];
-            if (count > maxCount) { maxCount = count; bestQ = q; }
-            if (count < minCount) { minCount = count; worstQ = q; }
+        // Compared by share, as a question added later was asked to fewer people.
+        const shareOf = q => questionCounts[q.id] / askedCounts[q.id];
+        questions.filter(q => askedCounts[q.id] > 0).forEach(q => {
+            if (!bestQ || shareOf(q) > shareOf(bestQ)) bestQ = q;
+            if (!worstQ || shareOf(q) < shareOf(worstQ)) worstQ = q;
         });
 
         // Correctness per part (EmONC only)
@@ -368,7 +371,7 @@ function CourseTestReports({ course, participants, allTests }) {
             let correct = 0;
             let possible = 0;
             relevantTests.forEach(test => {
-                section.questions.forEach(q => {
+                section.allQuestions.filter(q => askedIn(q, test.answers)).forEach(q => {
                     if (test.answers && test.answers[q.id] === q.correctAnswer) correct++;
                     possible++;
                 });
@@ -378,8 +381,8 @@ function CourseTestReports({ course, participants, allTests }) {
 
         return {
             overall: overallPct,
-            best: bestQ ? { text: bestQ.text, count: maxCount, pct: (maxCount / relevantTests.length) * 100 } : null,
-            worst: worstQ ? { text: worstQ.text, count: minCount, pct: (minCount / relevantTests.length) * 100 } : null,
+            best: bestQ ? { text: bestQ.text, count: questionCounts[bestQ.id], pct: shareOf(bestQ) * 100 } : null,
+            worst: worstQ ? { text: worstQ.text, count: questionCounts[worstQ.id], pct: shareOf(worstQ) * 100 } : null,
             testCount: relevantTests.length,
             partStats
         };
@@ -639,10 +642,15 @@ function CourseTestReports({ course, participants, allTests }) {
                                         <tbody>
                                             {(sections || [{ key: 'all', questions }]).map(section => {
                                                 const style = sections ? getReportSectionStyle(section.key) : null;
+                                                // What is asked now, plus removed questions these participants were asked.
+                                                const rows = (section.allQuestions || section.questions).filter(q => (
+                                                    !q.hidden || parts.some(p => getTest(p.id, testTypeFilter)?.answers?.[q.id] !== undefined)
+                                                ));
                                                 const renderQuestionRow = (q) => {
                                                     let correctCountForQ = 0;
                                                     const rowCells = parts.map(p => {
-                                                        const test = getTest(p.id, testTypeFilter);
+                                                        const saved = getTest(p.id, testTypeFilter);
+                                                        const test = saved && askedIn(q, saved.answers) ? saved : null;
                                                         const isCorrect = test?.answers?.[q.id] === q.correctAnswer;
                                                         if (isCorrect) correctCountForQ++;
                                                         
@@ -669,7 +677,7 @@ function CourseTestReports({ course, participants, allTests }) {
                                                     );
                                                 };
 
-                                                if (!sections) return <React.Fragment key={section.key}>{section.questions.map(renderQuestionRow)}</React.Fragment>;
+                                                if (!sections) return <React.Fragment key={section.key}>{rows.map(renderQuestionRow)}</React.Fragment>;
 
                                                 return (
                                                     <React.Fragment key={section.key}>
@@ -678,7 +686,7 @@ function CourseTestReports({ course, participants, allTests }) {
                                                                 {t('reports_views.reports.test.part_header', 'PART {{part}} · {{title}} · Questions {{from}}–{{to}}', { part: section.part, title: section.title, from: section.from, to: section.to })}
                                                             </td>
                                                         </tr>
-                                                        {section.questions.map(renderQuestionRow)}
+                                                        {rows.map(renderQuestionRow)}
                                                         <tr className={`${style.subtotal} border-b-2 border-gray-300`}>
                                                             <td className="py-2 px-2 border font-semibold text-right">{t('reports_views.reports.test.part_subtotal', 'Part {{part}} Subtotal ({{title}})', { part: section.part, title: section.shortTitle })}</td>
                                                             {parts.map(p => {
@@ -860,21 +868,21 @@ function ImnciReports({ course, participants, allObs, allCases }) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {DOMAINS_BY_AGE_IMNCI[age].map(domain => (
-                                        <React.Fragment key={domain}>
+                                    {groupsToReport(monitoringList(`obs_IMNCI_${age}`), filteredObs).map(domain => (
+                                        <React.Fragment key={domain.key}>
                                             <tr className="border-b">
-                                                <td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{DOMAIN_LABEL_IMNCI[domain]}</td>
+                                                <td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{domain.label}</td>
                                             </tr>
-                                            {(getClassListImnci(age, domain) || []).map(item => {
+                                            {domain.items.map(item => {
                                                 const participantCells = parts.map(p => {
-                                                    const allObsForSkill = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === item);
+                                                    const allObsForSkill = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === item.key);
                                                     if (allObsForSkill.length === 0) return <td key={p.id} className="py-2 pr-4 text-center">{t('reports_views.reports.na', 'N/A')}</td>;
                                                     const correctCount = allObsForSkill.filter(o => o.item_correct === 1).length;
                                                     const totalCount = allObsForSkill.length;
                                                     const percentage = calcPct(correctCount, totalCount);
                                                     return <td key={p.id} className={`py-2 pr-4 text-center ${pctBgClass(percentage)}`}>{`${correctCount} (${fmtPct(percentage)})`}</td>;
                                                 });
-                                                return <tr key={item} className="border-b"><td className="py-2 pl-4">{item}</td>{participantCells}</tr>;
+                                                return <tr key={item.key} className="border-b"><td className="py-2 pl-4">{item.label}</td>{participantCells}</tr>;
                                             })}
                                         </React.Fragment>
                                     ))}
@@ -1065,21 +1073,21 @@ function EtatReports({ course, participants, allObs, allCases }) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {ETAT_DOMAINS.map(domain => (
-                                        <React.Fragment key={domain}>
+                                    {groupsToReport(monitoringList('obs_ETAT'), filteredObs).map(domain => (
+                                        <React.Fragment key={domain.key}>
                                             <tr className="border-b">
-                                                <td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{ETAT_DOMAIN_LABEL[domain]}</td>
+                                                <td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{domain.label}</td>
                                             </tr>
-                                            {SKILLS_ETAT[domain].map(skill => {
+                                            {domain.items.map(skill => {
                                                 const participantCells = parts.map(p => {
-                                                    const allObsForSkill = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === skill);
+                                                    const allObsForSkill = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === skill.key);
                                                     if (allObsForSkill.length === 0) return <td key={p.id} className="py-2 pr-4 text-center">{t('reports_views.reports.na', 'N/A')}</td>;
                                                     const correctCount = allObsForSkill.filter(o => o.item_correct === 1).length;
                                                     const totalCount = allObsForSkill.length;
                                                     const percentage = calcPct(correctCount, totalCount);
                                                     return <td key={p.id} className={`py-2 pr-4 text-center ${pctBgClass(percentage)}`}>{`${correctCount} (${fmtPct(percentage)})`}</td>;
                                                 });
-                                                return <tr key={skill} className="border-b"><td className="py-2 pl-4">{skill}</td>{participantCells}</tr>;
+                                                return <tr key={skill.key} className="border-b"><td className="py-2 pl-4">{skill.label}</td>{participantCells}</tr>;
                                             })}
                                         </React.Fragment>
                                     ))}
@@ -1271,21 +1279,21 @@ function IccmReports({ course, participants, allObs, allCases }) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {ICCM_DOMAINS.map(domain => (
-                                        <React.Fragment key={domain}>
+                                    {groupsToReport(monitoringList('obs_ICCM'), filteredObs).map(domain => (
+                                        <React.Fragment key={domain.key}>
                                             <tr className="border-b">
-                                                <td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{ICCM_DOMAIN_LABEL[domain] || domain}</td>
+                                                <td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{domain.label}</td>
                                             </tr>
-                                            {(SKILLS_ICCM[domain] || []).map(skill => {
+                                            {domain.items.map(skill => {
                                                 const participantCells = parts.map(p => {
-                                                    const allObsForSkill = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === skill);
+                                                    const allObsForSkill = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === skill.key);
                                                     if (allObsForSkill.length === 0) return <td key={p.id} className="py-2 pr-4 text-center">{t('reports_views.reports.na', 'N/A')}</td>;
                                                     const correctCount = allObsForSkill.filter(o => o.item_correct === 1).length;
                                                     const totalCount = allObsForSkill.length;
                                                     const percentage = calcPct(correctCount, totalCount);
                                                     return <td key={p.id} className={`py-2 pr-4 text-center ${pctBgClass(percentage)}`}>{`${correctCount} (${fmtPct(percentage)})`}</td>;
                                                 });
-                                                return <tr key={skill} className="border-b"><td className="py-2 pl-4">{skill}</td>{participantCells}</tr>;
+                                                return <tr key={skill.key} className="border-b"><td className="py-2 pl-4">{skill.label}</td>{participantCells}</tr>;
                                             })}
                                         </React.Fragment>
                                     ))}
@@ -1412,19 +1420,20 @@ function EencReports({ course, participants, allObs, allCases }) {
     const EencDetailedMatrix = ({ group, scenario }) => {
         const parts = participants.filter(p => p.group === group).sort((a, b) => a.name.localeCompare(b.name));
         
-        let skillsMap, labelsMap, title;
+        let list = [];
+        let title;
 
         if (scenario === 'breathing') {
-            skillsMap = SKILLS_EENC_BREATHING; labelsMap = EENC_DOMAIN_LABEL_BREATHING; title = t('reports_views.reports.eenc.breathing', 'Breathing Baby');
+            list = monitoringList('obs_EENC_breathing'); title = t('reports_views.reports.eenc.breathing', 'Breathing Baby');
         } else if (scenario === 'not_breathing') {
-            skillsMap = SKILLS_EENC_NOT_BREATHING; labelsMap = EENC_DOMAIN_LABEL_NOT_BREATHING; title = t('reports_views.reports.eenc.not_breathing', 'Not Breathing Baby');
+            list = monitoringList('obs_EENC_not_breathing'); title = t('reports_views.reports.eenc.not_breathing', 'Not Breathing Baby');
         } else if (scenario === 'neonatal_emergency') {
-            skillsMap = SKILLS_EMONC_NEONATAL; labelsMap = EMONC_DOMAIN_LABEL_NEONATAL; title = t('reports_views.reports.eenc.neonatal_care', 'Neonatal Emergency Care');
+            list = standardGroups(SKILLS_EMONC_NEONATAL, EMONC_DOMAIN_LABEL_NEONATAL); title = t('reports_views.reports.eenc.neonatal_care', 'Neonatal Emergency Care');
         } else if (scenario === 'maternal_emergency') {
-            skillsMap = SKILLS_EMONC_MATERNAL; labelsMap = EMONC_DOMAIN_LABEL_MATERNAL; title = t('reports_views.reports.eenc.maternal_care', 'Maternal Emergency Care');
+            list = standardGroups(SKILLS_EMONC_MATERNAL, EMONC_DOMAIN_LABEL_MATERNAL); title = t('reports_views.reports.eenc.maternal_care', 'Maternal Emergency Care');
         }
 
-        const domains = Object.keys(skillsMap || {});
+        const domains = groupsToReport(list, filteredObs.filter(o => o.age_group === scenario || o.age_group === `EENC_${scenario}`));
 
         if (parts.length === 0) return null;
         // FIXED: Now checks for both 'breathing' and 'EENC_breathing' formats
@@ -1452,12 +1461,12 @@ function EencReports({ course, participants, allObs, allCases }) {
                         </thead>
                         <tbody>
                             {domains.map(domain => (
-                                <React.Fragment key={domain}>
-                                    <tr className="border-b"><td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{labelsMap[domain]}</td></tr>
-                                    {skillsMap[domain].map((skill) => {
+                                <React.Fragment key={domain.key}>
+                                    <tr className="border-b"><td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">{domain.label}</td></tr>
+                                    {domain.items.map((skill) => {
                                         const participantCells = parts.map(p => {
                                             // FIXED: Now filters correctly using both format possibilities
-                                            const skillObservations = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === skill.text && (o.age_group === scenario || o.age_group === `EENC_${scenario}`));
+                                            const skillObservations = filteredObs.filter(o => o.participant_id === p.id && o.item_recorded === skill.key && (o.age_group === scenario || o.age_group === `EENC_${scenario}`));
                                             if (skillObservations.length === 0) return <td key={p.id} className="py-2 pr-4 text-center">{t('reports_views.reports.na', 'N/A')}</td>;
 
 
@@ -1468,7 +1477,7 @@ function EencReports({ course, participants, allObs, allCases }) {
                                             const avgScore = (totalScore / skillObservations.length).toFixed(1);
                                             return <td key={p.id} className={`py-2 pr-4 text-center ${pctBgClass(percentage)}`}>{`${avgScore} (${fmtPct(percentage)})`}</td>;
                                         });
-                                        return <tr key={skill.text} className="border-b"><td className="py-2 pl-4">{skill.text}</td>{participantCells}</tr>;
+                                        return <tr key={skill.key} className="border-b"><td className="py-2 pl-4">{skill.label}</td>{participantCells}</tr>;
                                     })}
                                 </React.Fragment>
                             ))}
@@ -1809,7 +1818,7 @@ function MentorshipReports({ course, participants, allObs, allCases }) {
                                         if (!hasData) return null;
 
                                         return (
-                                            <React.Fragment key={domain}>
+                                            <React.Fragment key={domain.key}>
                                                 <tr className="border-b">
                                                     <td colSpan={parts.length + 1} className="py-2 px-2 font-semibold bg-gray-100">
                                                         {labels[domain] || domain}

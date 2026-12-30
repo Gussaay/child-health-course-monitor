@@ -1,5 +1,7 @@
 // src/components/CourseTestForm.jsx
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { questionSet, askedIn } from '../utils/courseForms.js';
+import { withCourseForms } from '../hooks/useCourseForms';
 import { isEencKind, testModuleOf } from '../utils/subCourseKinds.js';
 import { useSubCourseDocs } from '../hooks/useSubCourses';
 import {
@@ -139,11 +141,11 @@ export const ICCM_TEST_QUESTIONS = [
     { id: 'q7', text: '7. طريقة إعطاء محلول معالجة الجفاف ملح الارواء) إذا تقiأ الطفل :', type: 'mc', options: [{ id: 'a', text: 'التوقف تماما' }, { id: 'b', text: 'كميات صغيرة متكررة بعد 5-10 دقائق' }, { id: 'c', text: 'جرعات كبيرة' }], correctAnswer: 'b' },
     { id: 'q8', text: '8. يعطى الزنك لكل الأطفال المصابين بالاسهال', type: 'mc', options: [{ id: 'a', text: 'حتى زوال الاسهال' }, { id: 'b', text: 'مدة 3 أيام' }, { id: 'c', text: 'مدة 10 ايام' }], correctAnswer: 'c' },
     { id: 'q9', text: '9. نتيجة اختبار الملاريا السريع إيجابي مع حمى دون علامات خطر تُصنف :', type: 'mc', options: [{ id: 'a', text: 'علاج منزلي باعطاء حبوب الكوارتم' }, { id: 'b', text: 'تحويل فوري' }, { id: 'c', text: 'لا يحتاج علاج' }], correctAnswer: 'a' },
-    { id: 'q10', text: '10. عند تقiؤ جرعة الكوارتم خلال ساعة', type: 'mc', options: [{ id: 'a', text: 'لا يحتاج إعادة الجرعة' }, { id: 'b', text: 'تكرار نفس الجرعة' }, { id: 'c', 'زيادة الجرعة للضعف': 'زيادة الجرعة للضعف' }], correctAnswer: 'b' },
-    { id: 'q11', text: '11. قراءة المواك حمراء تعني :', type: 'mc', options: [{ id: 'a', text: 'سوء تغذية متوسط' }, { id: 'b', text: 'لا توجد سوء تغذية' }, { id: 'c', 'سوء تغذية شديد وتحويل': 'سوء تغذية شديد وتحويل' }], correctAnswer: 'c' },
+    { id: 'q10', text: '10. عند تقيؤ جرعة الكوارتم خلال ساعة', type: 'mc', options: [{ id: 'a', text: 'لا يحتاج إعادة الجرعة' }, { id: 'b', text: 'تكرار نفس الجرعة' }, { id: 'c', text: 'زيادة الجرعة للضعف' }], correctAnswer: 'b' },
+    { id: 'q11', text: '11. قراءة المواك حمراء تعني :', type: 'mc', options: [{ id: 'a', text: 'سوء تغذية متوسط' }, { id: 'b', text: 'لا توجد سوء تغذية' }, { id: 'c', text: 'سوء تغذية شديد وتحويل' }], correctAnswer: 'c' },
     { id: 'q12', text: '12. وذمة (ورم) القدمين الثنائية بعد ضغط الإبهام تشير إلى:', type: 'mc', options: [{ id: 'a', text: 'سوء تغذية شديد يحتاج علاج بالمنزل' }, { id: 'b', text: 'سوء تغذية شديد يحتاج تحويل عاجل الى المستشفى' }], correctAnswer: 'b' },
     { id: 'q13', text: '13. قبل تحويل طفل لديه علامة خطر ويستطيع الشرب', type: 'mc', options: [{ id: 'a', text: 'التجويل العاجل مع إعطاء ادوية ما قبل التحويل' }, { id: 'b', text: 'تحويل عاجل' }], correctAnswer: 'a' },
-    { id: 'q14', text: '14. المتابعة لطفل كحة وتنفس سريع بعد بدء الأموكسيسيلين تكون بعد:', type: 'mc', options: [{ id: 'a', text: 'يومين' }, { id: 'b', text: 'أسبوع' }, { id: 'c', 'لا حاجة': 'لا حاجة' }], correctAnswer: 'a' },
+    { id: 'q14', text: '14. المتابعة لطفل كحة وتنفس سريع بعد بدء الأموكسيسيلين تكون بعد:', type: 'mc', options: [{ id: 'a', text: 'يومين' }, { id: 'b', text: 'أسبوع' }, { id: 'c', text: 'لا حاجة' }], correctAnswer: 'a' },
     { id: 'q15', text: '15. أي من العلامات التالية تعتبر علامة خطورة للطفل حديث الولادة', type: 'mc', options: [{ id: 'a', text: 'درجة حرارة اقل من 35.5' }, { id: 'b', text: 'إسهال' }], correctAnswer: 'a' }
 ];
 
@@ -719,46 +721,47 @@ const getQuestionNumberRange = (questions, fallbackFrom) => {
     return { from: Math.min(...numbers), to: Math.max(...numbers) };
 };
 
+// The module's own questions are numbered on from the EENC ones.
+const emoncModuleQuestions = (isMaternal, eencCount) => (isMaternal
+    ? questionSet('test_EMONC_MATERNAL', EMONC_MATERNAL_QUESTIONS, eencCount + 1)
+    : questionSet('test_EMONC_NEWBORN', EMONC_NEONATAL_QUESTIONS, eencCount + 1));
+
 // Part 1 is the module's own subject (Obstetric or Newborn emergency care);
 // Part 2 is EENC, which both modules share and which is answered last.
 export const getTestSections = (courseType, emoncSubCourse) => {
     if (!isEmoncCourseType(courseType)) return null;
+
+    const eenc = questionSet('test_EENC', EENC_TEST_QUESTIONS);
+    const eencSection = {
+        key: 'eenc',
+        title: 'Early Essential Newborn Care (EENC)',
+        shortTitle: 'EENC',
+        questions: eenc.visible,
+        allQuestions: eenc.all,
+        ...getQuestionNumberRange(eenc.visible, 1)
+    };
 
     // An EENC-only course has no second part. Returning a single section keeps
     // the per-part score cards honest: a breakdown that showed "Part 2:
     // Newborn 0/18" for somebody who was never asked those questions is worse
     // than showing no breakdown at all.
     if (emoncSubCourse === EENC_ONLY_MODULE || isEencOnlySubCourse(emoncSubCourse)) {
-        return [{
-            key: 'eenc',
-            part: 1,
-            title: 'Early Essential Newborn Care (EENC)',
-            shortTitle: 'EENC',
-            questions: EENC_TEST_QUESTIONS,
-            ...getQuestionNumberRange(EENC_TEST_QUESTIONS, 1)
-        }];
+        return [{ ...eencSection, part: 1 }];
     }
 
     const isMaternal = emoncSubCourse === 'Emergency Maternal Care';
-    const moduleQuestions = isMaternal ? EMONC_MATERNAL_QUESTIONS : EMONC_NEONATAL_QUESTIONS;
-    const eencCount = EENC_TEST_QUESTIONS.length;
+    const module = emoncModuleQuestions(isMaternal, eenc.visible.length);
     return [
         {
             key: isMaternal ? 'maternal' : 'newborn',
             part: 1,
             title: isMaternal ? 'Emergency Maternal Care (Obstetric)' : 'Emergency Newborn Care',
             shortTitle: isMaternal ? 'Maternal / Obstetric' : 'Newborn',
-            questions: moduleQuestions,
-            ...getQuestionNumberRange(moduleQuestions, eencCount + 1)
+            questions: module.visible,
+            allQuestions: module.all,
+            ...getQuestionNumberRange(module.visible, eenc.visible.length + 1)
         },
-        {
-            key: 'eenc',
-            part: 2,
-            title: 'Early Essential Newborn Care (EENC)',
-            shortTitle: 'EENC',
-            questions: EENC_TEST_QUESTIONS,
-            ...getQuestionNumberRange(EENC_TEST_QUESTIONS, 1)
-        }
+        { ...eencSection, part: 2 }
     ];
 };
 
@@ -779,7 +782,7 @@ export const computeSectionScores = (sections, answers = {}, manualScores = {}) 
     return sections.map(section => {
         let score = 0;
         let total = 0;
-        section.questions.forEach(q => {
+        (section.allQuestions || section.questions).filter(q => askedIn(q, answers)).forEach(q => {
             if (q.type === 'mc') {
                 total += 1;
                 if (answers?.[q.id] === q.correctAnswer) score += 1;
@@ -820,7 +823,7 @@ export const computeSectionScores = (sections, answers = {}, manualScores = {}) 
 export function scoreEencOnly(answers = {}, manualScores = {}) {
     let score = 0;
     let total = 0;
-    EENC_TEST_QUESTIONS.forEach((q) => {
+    questionSet('test_EENC', EENC_TEST_QUESTIONS).all.filter((q) => askedIn(q, answers)).forEach((q) => {
         if (q.type === 'mc') {
             total += 1;
             if (answers?.[q.id] === q.correctAnswer) score += 1;
@@ -940,61 +943,65 @@ export const isArabicQuestionSet = (questions = []) => {
     return total.ar > 0 && total.ar >= total.lat;
 };
 
+const asked = (id, standard) => {
+    const { all, visible } = questionSet(id, standard);
+    return { testQuestions: visible, allQuestions: all };
+};
+
 const resolveTestConfig = (courseType, emoncSubCourse, ssnbSubCourse) => {
     let titles = [];
 
     if (courseType === 'ETAT') {
         titles = JOB_TITLES_ETAT;
-        return { testQuestions: ETAT_TEST_QUESTIONS, testTitle: 'ETAT Pre/Post Test Entry', jobTitleOptions: titles, isIccm: false };
+        return { ...asked('test_ETAT', ETAT_TEST_QUESTIONS), testTitle: 'ETAT Pre/Post Test Entry', jobTitleOptions: titles, isIccm: false };
     }
 
     if (courseType === 'Comprehensive Package For Community Midwives') {
         titles = ["Community Midwife", "Health Visitor", "Doctor", "Medical Assistant", "Nursing Officer", "Health Assistant", "Support Staff"];
-        return { testQuestions: CPCM_TEST_QUESTIONS, testTitle: 'Comprehensive Package For Community Midwives Test', jobTitleOptions: titles, isIccm: true };
+        return { ...asked('test_CPCM', CPCM_TEST_QUESTIONS), testTitle: 'Comprehensive Package For Community Midwives Test', jobTitleOptions: titles, isIccm: true };
     }
 
     if (courseType === 'Program Management') {
         titles = ["Manager", "Coordinator", "Doctor", "Medical Assistant", "Nursing Officer", "Health Assistant", "Support Staff"];
-        return { testQuestions: PROGRAM_MANAGEMENT_TEST_QUESTIONS, testTitle: 'Program Management (Operational Guide) Test', jobTitleOptions: titles, isIccm: false };
+        return { ...asked('test_PROGRAM_MANAGEMENT', PROGRAM_MANAGEMENT_TEST_QUESTIONS), testTitle: 'Program Management (Operational Guide) Test', jobTitleOptions: titles, isIccm: false };
     }
 
     if (courseType === 'ICCM') {
         titles = ["Doctor", "Medical Assistant", "Nursing Officer", "Health Assistant", "Support Staff"];
-        return { testQuestions: ICCM_TEST_QUESTIONS, testTitle: 'ICCM Pre/Post Test Entry', jobTitleOptions: titles, isIccm: true };
+        return { ...asked('test_ICCM', ICCM_TEST_QUESTIONS), testTitle: 'ICCM Pre/Post Test Entry', jobTitleOptions: titles, isIccm: true };
     }
 
     if (isEmoncCourseType(courseType)) {
         const eencOnly = emoncSubCourse === EENC_ONLY_MODULE || isEencOnlySubCourse(emoncSubCourse);
-        const extraQuestions = eencOnly
-            ? []
-            : emoncSubCourse === 'Emergency Maternal Care'
-                ? EMONC_MATERNAL_QUESTIONS
-                : EMONC_NEONATAL_QUESTIONS;
+        const testSections = getTestSections(courseType, emoncSubCourse);
+        // EENC first, whichever part it is shown as.
+        const parts = [...testSections].reverse();
         return {
-            testQuestions: [...EENC_TEST_QUESTIONS, ...extraQuestions],
+            testQuestions: parts.flatMap(sec => sec.questions),
+            allQuestions: parts.flatMap(sec => sec.allQuestions),
             testTitle: eencOnly
                 ? 'EENC Pre/Post Test'
                 : `EmONC Pre/Post Test - ${emoncSubCourse}`,
             jobTitleOptions: JOB_TITLES_EMONC,
             isIccm: false,
-            testSections: getTestSections(courseType, emoncSubCourse)
+            testSections
         };
     }
 
     if (isSsnbCourseType(courseType)) {
         const questionsToUse = ssnbSubCourse === 'Sepsis surveillance and management'
-            ? SSNB_SEPSIS_TEST_QUESTIONS
+            ? asked('test_SSNB_SEPSIS', SSNB_SEPSIS_TEST_QUESTIONS)
             : ssnbSubCourse === 'CPAP training'
-                ? SSNB_CPAP_TEST_QUESTIONS
-                : SSNB_WARMER_TEST_QUESTIONS;
-        return { testQuestions: questionsToUse, testTitle: `SSNB Test - ${ssnbSubCourse}`, jobTitleOptions: JOB_TITLES_EMONC, isIccm: false };
+                ? asked('test_SSNB_CPAP', SSNB_CPAP_TEST_QUESTIONS)
+                : asked('test_SSNB_WARMER', SSNB_WARMER_TEST_QUESTIONS);
+        return { ...questionsToUse, testTitle: `SSNB Test - ${ssnbSubCourse}`, jobTitleOptions: JOB_TITLES_EMONC, isIccm: false };
     }
 
     if (courseType === 'IMNCI') {
-        return { testQuestions: IMNCI_TEST_QUESTIONS, testTitle: 'IMNCI Pre/Post Test Entry', jobTitleOptions: JOB_TITLES_EMONC, isIccm: false };
+        return { ...asked('test_IMNCI', IMNCI_TEST_QUESTIONS), testTitle: 'IMNCI Pre/Post Test Entry', jobTitleOptions: JOB_TITLES_EMONC, isIccm: false };
     }
 
-    return { testQuestions: [], testTitle: 'Test Entry', jobTitleOptions: [], isIccm: false };
+    return { testQuestions: [], allQuestions: [], testTitle: 'Test Entry', jobTitleOptions: [], isIccm: false };
 };
 
 const TestResultScreen = ({ 
@@ -1695,7 +1702,9 @@ function EencResultCorrection({ course, participants, participantTests, onSaveTe
     );
 }
 
-export function CourseTestForm({ 
+export const CourseTestForm = withCourseForms(CourseTestFormBody);
+
+function CourseTestFormBody({ 
     course, 
     participants, 
     participantTests = [], 
@@ -1774,7 +1783,7 @@ export function CourseTestForm({
     }, [autoSubCourse, isPublicView, courseType, lockedModule]);
 
     // Enforce left-to-right alignment across all test views and course types
-    const { testQuestions, testTitle, jobTitleOptions, isIccm, testSections = null } = useMemo(
+    const { testQuestions: currentQuestions, allQuestions, testTitle, jobTitleOptions, isIccm, testSections = null } = useMemo(
         () => resolveTestConfig(courseType, activeEmoncModule, ssnbSubCourse),
         [courseType, activeEmoncModule, ssnbSubCourse]
     );
@@ -1785,7 +1794,7 @@ export function CourseTestForm({
     const [isTestTypePresetByFlow, setIsTestTypePresetByFlow] = useState(false);
     const isTestTypeLocked = !!presetTestType || isTestTypePresetByFlow;
     
-    const [answers, setAnswers] = useState(() => initializeAnswers(testQuestions));
+    const [answers, setAnswers] = useState(() => initializeAnswers(currentQuestions));
     const [manualScores, setManualScores] = useState({});
     const [error, setError] = useState('');
     const [isSaving, setIsSaving] = useState(false);
@@ -1928,11 +1937,17 @@ export function CourseTestForm({
         return results;
     }, [selectedParticipantId, participantTests, currentModule, courseType]);
 
-    const getQuestionsForModule = (module) => (
-        module && isEmoncCourseType(courseType)
-            ? resolveTestConfig(courseType, module, ssnbSubCourse).testQuestions
-            : testQuestions
+    // Editing a saved test shows the questions it was asked, not today's list.
+    const editedAnswers = isEditing ? existingResults[testType]?.answers : null;
+    const testQuestions = useMemo(
+        () => (editedAnswers ? allQuestions.filter(q => askedIn(q, editedAnswers)) : currentQuestions),
+        [editedAnswers, allQuestions, currentQuestions]
     );
+
+    const getQuestionsForModule = (module, answered = null) => {
+        const config = module && isEmoncCourseType(courseType) ? resolveTestConfig(courseType, module, ssnbSubCourse) : { testQuestions: currentQuestions, allQuestions };
+        return answered ? config.allQuestions.filter(q => askedIn(q, answered)) : config.testQuestions;
+    };
 
     const handleDashboardEdit = (pId, type, module = null) => {
         if (module && isEmoncCourseType(courseType)) setEmoncSubCourse(module);
@@ -1945,7 +1960,7 @@ export function CourseTestForm({
         const result = findParticipantTest(participantTests, pId, type, module, courseType);
         if (result) {
             setAnswers(result.answers || initializeAnswers(questionsForEntry));
-            setManualScores(initializeManualScores(questionsForEntry, result.manualScores));
+            setManualScores(initializeManualScores(getQuestionsForModule(module, result.answers), result.manualScores));
             setIsEditing(true);
             setIsSetupModalOpen(false); 
         }
@@ -2209,7 +2224,7 @@ export function CourseTestForm({
         const resultToEdit = existingResults[testType];
         if (resultToEdit) {
             setAnswers(resultToEdit.answers || initializeAnswers(testQuestions));
-            setManualScores(initializeManualScores(testQuestions, resultToEdit.manualScores));
+            setManualScores(initializeManualScores(getQuestionsForModule(currentModule, resultToEdit.answers), resultToEdit.manualScores));
             setIsEditing(true);
             setSubmissionResult(null); 
         }

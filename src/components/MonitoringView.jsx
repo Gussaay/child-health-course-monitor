@@ -1,5 +1,8 @@
 // MonitoringView.jsx
 import { useLiveCases } from '../hooks/useLiveCases.js';
+import { groupsToFill, savedMarks } from '../utils/courseForms.js';
+import { monitoringList } from '../utils/monitoringLists.js';
+import { withCourseForms } from '../hooks/useCourseForms';
 import { subCourseLabel } from '../utils/subCourseKinds.js';
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import CpcmOsceView from './cpcm/CpcmOsceView';
@@ -9,12 +12,7 @@ import {
     Card, PageHeader, Button, FormGroup, Input, Select, Table, EmptyState, Modal, SkeletonCard } from "./CommonComponents";
 import {
     pctBgClass, fmtPct, calcPct,
-    SKILLS_EENC_BREATHING, SKILLS_EENC_NOT_BREATHING, EENC_DOMAINS_BREATHING, EENC_DOMAINS_NOT_BREATHING,
-    EENC_DOMAIN_LABEL_BREATHING, EENC_DOMAIN_LABEL_NOT_BREATHING,
-    SKILLS_ETAT, ETAT_DOMAINS, ETAT_DOMAIN_LABEL,
     SSNB_CHECKLISTS,
-    DOMAINS_BY_AGE_IMNCI, DOMAIN_LABEL_IMNCI, getClassListImnci,
-    SKILLS_ICCM, ICCM_DOMAINS, ICCM_DOMAIN_LABEL,
     getMentorshipSubType, getCourseMentorshipService,
     IMNCI_CASE_SCENARIOS, getScenarioById, compareMentorToStandard,
 } from './constants.js';
@@ -100,7 +98,9 @@ function ActionToggle({ options, currentValue, onClick }) {
 // link) opens those instead.
 const isSsnbCourse = (course) => course?.course_type === 'Small & Sick Newborn' || course?.course_type === 'SSNC';
 
-export function ObservationView(props) {
+export const ObservationView = withCourseForms(ObservationViewBody);
+
+function ObservationViewBody(props) {
     if (props.course?.course_type === CPCM_COURSE_TYPE) {
         return <CpcmOsceView participants={props.participants || []} selectedParticipantId={props.participant?.id} canEdit lockParticipant />;
     }
@@ -140,6 +140,10 @@ function ClinicalObservationView({ course, participant, participants, onChangePa
     const isIccm = course.course_type === 'ICCM';
     // Small & Sick Newborn: the portable warmer checklists (use; cleaning).
     const isSsnb = isSsnbCourse(course);
+
+    const listId = isImnci ? `obs_IMNCI_${age}` : isEenc ? `obs_EENC_${eencScenario}` : isSsnb ? `obs_SSNB_${ssnbScenario}` : `obs_${course.course_type}`;
+    const originalMarks = useMemo(() => savedMarks(observations, editingCase?.id), [observations, editingCase]);
+    const groups = groupsToFill(monitoringList(listId), originalMarks);
 
     const handleEditCase = (caseToEdit, allObservations) => {
         if (!caseToEdit || !allObservations) return;
@@ -228,13 +232,12 @@ function ClinicalObservationView({ course, participant, participants, onChangePa
         const entries = Object.entries(buffer);
 
         if (isEenc || isSsnb) {
-            let skillsMap;
-            if (isSsnb) skillsMap = SSNB_CHECKLISTS[ssnbScenario]?.skills;
-            else if (eencScenario === 'breathing') skillsMap = SKILLS_EENC_BREATHING;
-            else if (eencScenario === 'not_breathing') skillsMap = SKILLS_EENC_NOT_BREATHING;
-
-            const totalSkills = Object.values(skillsMap || {}).reduce((acc, domain) => acc + domain.length, 0);
-            if (entries.length < totalSkills) {
+            // An older case is not asked for items added to the list since.
+            const complete = groups.every(g => g.items.every(({ key }) => {
+                const k = `${g.key}|${key}`;
+                return buffer[k] !== undefined || (editingCase && originalMarks[k] === undefined);
+            }));
+            if (!complete) {
                 notify(t('monitoring_page.observation.complete_form', 'Please complete the form before submission'));
                 setIsSaving(false);
                 return;
@@ -443,11 +446,7 @@ function ClinicalObservationView({ course, participant, participants, onChangePa
 
                     <p className="text-sm text-gray-600 mb-3">{t('monitoring_page.observation.grid_help', 'Click a domain title to expand/collapse. Select an action for each item.')}</p>
                     <div className="rounded-lg border border-slate-300">
-                        {isImnci && <ImnciMonitoringGrid age={age} buffer={buffer} toggle={toggle} />}
-                        {isEenc && <EencMonitoringGrid scenario={eencScenario} buffer={buffer} toggle={toggle} />}
-                        {isSsnb && <EencMonitoringGrid checklist={SSNB_CHECKLISTS[ssnbScenario]} buffer={buffer} toggle={toggle} />}
-                        {isLegalEtat && <EtatMonitoringGrid buffer={buffer} toggle={toggle} />}
-                        {isIccm && <IccmMonitoringGrid buffer={buffer} toggle={toggle} />}
+                        <ChecklistGrid key={listId} groups={groups} buffer={buffer} toggle={toggle} scored={isEenc || isSsnb} />
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 justify-end mt-4 border-t pt-4">
                         <Button onClick={submitCase} className="w-full sm:w-auto" disabled={isSaving}>
@@ -465,86 +464,11 @@ function ClinicalObservationView({ course, participant, participants, onChangePa
     );
 }
 
-function ImnciMonitoringGrid({ age, buffer, toggle }) {
+// One checklist to fill in. `groups` comes from groupsToFill; `scored` is the
+// Yes / Partial / No scale, otherwise it is Correct / Incorrect.
+function ChecklistGrid({ groups, buffer, toggle, scored = false }) {
     const { t } = useTranslation();
-    const [expandedDomains, setExpandedDomains] = useState(new Set());
-    const allDomains = DOMAINS_BY_AGE_IMNCI[age]; 
-
-    useEffect(() => {
-        const defaultDomains = DOMAINS_BY_AGE_IMNCI[age] || [];
-        setExpandedDomains(new Set(defaultDomains.slice(0, 2)));
-    }, [age]);
-
-    const toggleDomain = (domain) => {
-        setExpandedDomains(prev => {
-            const newSet = new Set(prev);
-            if (newSet.has(domain)) newSet.delete(domain);
-            else newSet.add(domain);
-            return newSet;
-        });
-    };
-
-    const toggleOptions = [
-        [t('monitoring_page.grid.correct', 'Correct'), 1, 'bg-green-600 border-green-600'],
-        [t('monitoring_page.grid.incorrect', 'Incorrect'), 0, 'bg-red-600 border-red-600']
-    ];
-
-    return (
-        <div className="space-y-4">
-            <div className="flex gap-2 p-3 bg-slate-50 border border-slate-200 rounded-lg shadow-sm justify-between items-center">
-                <span className="text-sm font-medium text-slate-600 hidden sm:inline-block">{t('monitoring_page.grid.click_domains', 'Click domains to expand/collapse')}</span>
-                <div className="flex gap-2 w-full sm:w-auto">
-                    <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" onClick={() => setExpandedDomains(new Set(allDomains))}>{t('monitoring_page.grid.expand_all', 'Expand All')}</Button>
-                    <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" onClick={() => setExpandedDomains(new Set())}>{t('monitoring_page.grid.collapse_all', 'Collapse All')}</Button>
-                </div>
-            </div>
-
-            <div className="space-y-3">
-                {allDomains.map(d => {
-                    const isExpanded = expandedDomains.has(d);
-                    const list = getClassListImnci(age, d) || [];
-                    const title = DOMAIN_LABEL_IMNCI[d] || d;
-
-                    return (
-                        <div key={d} className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all duration-200">
-                            <button 
-                                type="button"
-                                onClick={() => toggleDomain(d)} 
-                                className={`w-full flex items-center justify-between gap-3 p-4 text-start transition-colors ${isExpanded ? 'bg-sky-50 border-b border-sky-100' : 'bg-white hover:bg-slate-50'}`}
-                            >
-                                <h4 className="min-w-0 flex-1 text-sm sm:text-base font-bold text-slate-800 text-start break-words">{title}</h4>
-                                <svg className={`w-5 h-5 text-slate-500 transition-transform flex-shrink-0 ${isExpanded ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                            </button>
-                            
-                            {isExpanded && (
-                                <div className="divide-y divide-slate-100 bg-white">
-                                    {(list.length > 0 ? list : ["(no items)"]).map((item, i) => {
-                                        const k = `${d}|${item}`;
-                                        const mark = buffer[k];
-                                        return (
-                                            <div key={`${d}-${i}`} className="flex flex-col sm:flex-row justify-between sm:items-center p-3 sm:px-5 hover:bg-sky-50/50 transition-colors gap-3 group">
-                                                <span className="min-w-0 flex-1 font-medium text-slate-700 break-words group-hover:text-slate-900">{item}</span>
-                                                <ActionToggle
-                                                    options={toggleOptions}
-                                                    currentValue={mark}
-                                                    onClick={(value) => toggle(d, item, value)}
-                                                />
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-}
-
-function EtatMonitoringGrid({ buffer, toggle }) {
-    const { t } = useTranslation();
-    const allDomains = ETAT_DOMAINS; 
+    const allDomains = groups.map(g => g.key);
     const [expandedDomains, setExpandedDomains] = useState(new Set(allDomains.slice(0, 2)));
 
     const toggleDomain = (domain) => {
@@ -556,174 +480,11 @@ function EtatMonitoringGrid({ buffer, toggle }) {
         });
     };
 
-    const toggleOptions = [
-        [t('monitoring_page.grid.correct', 'Correct'), 1, 'bg-green-600 border-green-600'],
-        [t('monitoring_page.grid.incorrect', 'Incorrect'), 0, 'bg-red-600 border-red-600']
-    ];
-
-    return (
-        <div className="space-y-4">
-            <div className="flex gap-2 p-3 bg-slate-50 border border-slate-200 rounded-lg shadow-sm justify-between items-center">
-                <span className="text-sm font-medium text-slate-600 hidden sm:inline-block">{t('monitoring_page.grid.click_domains', 'Click domains to expand/collapse')}</span>
-                <div className="flex gap-2 w-full sm:w-auto">
-                    <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" onClick={() => setExpandedDomains(new Set(allDomains))}>{t('monitoring_page.grid.expand_all', 'Expand All')}</Button>
-                    <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" onClick={() => setExpandedDomains(new Set())}>{t('monitoring_page.grid.collapse_all', 'Collapse All')}</Button>
-                </div>
-            </div>
-
-            <div className="space-y-3">
-                {allDomains.map(d => {
-                    const isExpanded = expandedDomains.has(d);
-                    const skills = SKILLS_ETAT[d];
-                    const title = ETAT_DOMAIN_LABEL[d] || d;
-
-                    return (
-                        <div key={d} className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all duration-200">
-                            <button 
-                                type="button"
-                                onClick={() => toggleDomain(d)} 
-                                className={`w-full flex items-center justify-between gap-3 p-4 text-start transition-colors ${isExpanded ? 'bg-sky-50 border-b border-sky-100' : 'bg-white hover:bg-slate-50'}`}
-                            >
-                                <h4 className="min-w-0 flex-1 text-sm sm:text-base font-bold text-slate-800 text-start break-words">{title}</h4>
-                                <svg className={`w-5 h-5 text-slate-500 transition-transform flex-shrink-0 ${isExpanded ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                            </button>
-                            
-                            {isExpanded && (
-                                <div className="divide-y divide-slate-100 bg-white">
-                                    {skills.map((item, i) => {
-                                        const k = `${d}|${item}`;
-                                        const mark = buffer[k];
-                                        return (
-                                            <div key={`${d}-${i}`} className="flex flex-col sm:flex-row justify-between sm:items-center p-3 sm:px-5 hover:bg-sky-50/50 transition-colors gap-3 group">
-                                                <span className="min-w-0 flex-1 font-medium text-slate-700 break-words group-hover:text-slate-900">{item}</span>
-                                                <ActionToggle
-                                                    options={toggleOptions}
-                                                    currentValue={mark}
-                                                    onClick={(value) => toggle(d, item, value)}
-                                                />
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-}
-
-// Also draws any other Yes / Partial / No checklist passed as `checklist`
-// ({ domains, skills, labels }), e.g. the portable warmer ones.
-function EencMonitoringGrid({ scenario, checklist, buffer, toggle }) {
-    const { t } = useTranslation();
-    let domains, skillsMap, labelsMap;
-
-    if (checklist) {
-        domains = checklist.domains;
-        skillsMap = checklist.skills;
-        labelsMap = checklist.labels;
-    } else if (scenario === 'not_breathing') {
-        domains = EENC_DOMAINS_NOT_BREATHING;
-        skillsMap = SKILLS_EENC_NOT_BREATHING;
-        labelsMap = EENC_DOMAIN_LABEL_NOT_BREATHING;
-    } else {
-        domains = EENC_DOMAINS_BREATHING;
-        skillsMap = SKILLS_EENC_BREATHING;
-        labelsMap = EENC_DOMAIN_LABEL_BREATHING;
-    }
-    
-    const [expandedDomains, setExpandedDomains] = useState(new Set());
-    const allDomains = domains || []; 
-
-    useEffect(() => {
-        setExpandedDomains(new Set(allDomains.slice(0, 2)));
-    }, [allDomains]);
-
-    const toggleDomain = (domain) => {
-        setExpandedDomains(prev => {
-            const newSet = new Set(prev);
-            if (newSet.has(domain)) newSet.delete(domain);
-            else newSet.add(domain);
-            return newSet;
-        });
-    };
-
-    const toggleOptions = [
+    const toggleOptions = scored ? [
         [t('monitoring_page.grid.yes', 'Yes'), 2, 'bg-green-600 border-green-600'],
         [t('monitoring_page.grid.partial', 'Partial'), 1, 'bg-yellow-500 border-yellow-500'],
         [t('monitoring_page.grid.no', 'No'), 0, 'bg-red-600 border-red-600']
-    ];
-
-    return (
-        <div className="space-y-4">
-            <div className="flex gap-2 p-3 bg-slate-50 border border-slate-200 rounded-lg shadow-sm justify-between items-center">
-                <span className="text-sm font-medium text-slate-600 hidden sm:inline-block">{t('monitoring_page.grid.click_domains', 'Click domains to expand/collapse')}</span>
-                <div className="flex gap-2 w-full sm:w-auto">
-                    <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" onClick={() => setExpandedDomains(new Set(allDomains))}>{t('monitoring_page.grid.expand_all', 'Expand All')}</Button>
-                    <Button size="sm" variant="secondary" className="flex-1 sm:flex-none" onClick={() => setExpandedDomains(new Set())}>{t('monitoring_page.grid.collapse_all', 'Collapse All')}</Button>
-                </div>
-            </div>
-
-            <div className="space-y-3">
-                {allDomains.map(d => {
-                    const isExpanded = expandedDomains.has(d);
-                    const skills = skillsMap[d];
-                    const title = labelsMap[d] || d;
-
-                    return (
-                        <div key={d} className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all duration-200">
-                            <button 
-                                type="button"
-                                onClick={() => toggleDomain(d)} 
-                                className={`w-full flex items-center justify-between gap-3 p-4 text-start transition-colors ${isExpanded ? 'bg-sky-50 border-b border-sky-100' : 'bg-white hover:bg-slate-50'}`}
-                            >
-                                <h4 className="min-w-0 flex-1 text-sm sm:text-base font-bold text-slate-800 text-start break-words">{title}</h4>
-                                <svg className={`w-5 h-5 text-slate-500 transition-transform flex-shrink-0 ${isExpanded ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                            </button>
-                            
-                            {isExpanded && (
-                                <div className="divide-y divide-slate-100 bg-white">
-                                    {skills.map((item, i) => {
-                                        const k = `${d}|${item.text}`;
-                                        const mark = buffer[k];
-                                        return (
-                                            <div key={`${d}-${i}`} className="flex flex-col sm:flex-row justify-between sm:items-center p-3 sm:px-5 hover:bg-sky-50/50 transition-colors gap-3 group">
-                                                <span className="min-w-0 flex-1 font-medium text-slate-700 break-words group-hover:text-slate-900">{item.text}</span>
-                                                <ActionToggle
-                                                    options={toggleOptions}
-                                                    currentValue={mark}
-                                                    onClick={(value) => toggle(d, item.text, value)}
-                                                />
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-}
-
-function IccmMonitoringGrid({ buffer, toggle }) {
-    const { t } = useTranslation();
-    const allDomains = ICCM_DOMAINS; 
-    const [expandedDomains, setExpandedDomains] = useState(new Set(allDomains.slice(0, 2)));
-
-    const toggleDomain = (domain) => {
-        setExpandedDomains(prev => {
-            const newSet = new Set(prev);
-            if (newSet.has(domain)) newSet.delete(domain);
-            else newSet.add(domain);
-            return newSet;
-        });
-    };
-
-    const toggleOptions = [
+    ] : [
         [t('monitoring_page.grid.correct', 'Correct'), 1, 'bg-green-600 border-green-600'],
         [t('monitoring_page.grid.incorrect', 'Incorrect'), 0, 'bg-red-600 border-red-600']
     ];
@@ -739,10 +500,8 @@ function IccmMonitoringGrid({ buffer, toggle }) {
             </div>
 
             <div className="space-y-3">
-                {allDomains.map(d => {
+                {groups.map(({ key: d, label: title, items }) => {
                     const isExpanded = expandedDomains.has(d);
-                    const skills = SKILLS_ICCM[d];
-                    const title = ICCM_DOMAIN_LABEL[d] || d;
 
                     return (
                         <div key={d} className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all duration-200">
@@ -757,16 +516,16 @@ function IccmMonitoringGrid({ buffer, toggle }) {
                             
                             {isExpanded && (
                                 <div className="divide-y divide-slate-100 bg-white">
-                                    {skills.map((item, i) => {
-                                        const k = `${d}|${item}`;
+                                    {items.map((item) => {
+                                        const k = `${d}|${item.key}`;
                                         const mark = buffer[k];
                                         return (
-                                            <div key={`${d}-${i}`} className="flex flex-col sm:flex-row justify-between sm:items-center p-3 sm:px-5 hover:bg-sky-50/50 transition-colors gap-3 group">
-                                                <span className="min-w-0 flex-1 font-medium text-slate-700 break-words group-hover:text-slate-900">{item}</span>
+                                            <div key={k} className="flex flex-col sm:flex-row justify-between sm:items-center p-3 sm:px-5 hover:bg-sky-50/50 transition-colors gap-3 group">
+                                                <span className="min-w-0 flex-1 font-medium text-slate-700 break-words group-hover:text-slate-900">{item.label}</span>
                                                 <ActionToggle
                                                     options={toggleOptions}
                                                     currentValue={mark}
-                                                    onClick={(value) => toggle(d, item, value)}
+                                                    onClick={(value) => toggle(d, item.key, value)}
                                                 />
                                             </div>
                                         );

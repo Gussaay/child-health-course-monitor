@@ -1,5 +1,6 @@
 // App.jsx
 import ThemeToggle from './components/ThemeToggle';
+import { loadCourseForms } from './hooks/useCourseForms';
 // The logo is shown at 36 to 80 px. public/child.png is the 2362 px, 479 KB
 // source artwork (still used for the native and desktop app icons); this is a
 // 160 px copy, about 10 KB. Imported, so it gets a hashed name under /assets/
@@ -852,6 +853,7 @@ export default function App() {
     const siteHiddenViews = useSiteHiddenViews();
     // Sub-course names and kinds, read at start for every screen.
     useSubCourseDocs();
+    useEffect(() => { loadCourseForms(); }, []);
 
     const [isFileDownloading, setIsFileDownloading] = useState(false);
     const [fileDownloadProgress, setFileDownloadProgress] = useState(0);

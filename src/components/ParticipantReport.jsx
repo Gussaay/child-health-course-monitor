@@ -1,5 +1,8 @@
 // ParticipantReport.jsx
 import React, { useState, useMemo, useRef } from 'react';
+import { observationLabel } from '../utils/courseForms.js';
+import { monitoringList } from '../utils/monitoringLists.js';
+import { withCourseForms } from '../hooks/useCourseForms';
 import { isOperationalGuideCourse } from './ExerciseMonitoring.jsx';
 import CopyImageButton from './CopyImageButton';
 import { ParticipantExerciseCard } from './OperationalGuideReports.jsx';
@@ -13,8 +16,7 @@ import {
 } from "./CommonComponents";
 import {
     calcPct, fmtPct, pctBgClass,
-    DOMAIN_LABEL_IMNCI, ETAT_DOMAIN_LABEL, EENC_DOMAIN_LABEL_BREATHING, EENC_DOMAIN_LABEL_NOT_BREATHING,
-    ETAT_DOMAINS, DOMAINS_BY_AGE_IMNCI,
+    DOMAINS_BY_AGE_IMNCI,
     EMONC_DOMAIN_LABEL_NEONATAL, EMONC_DOMAIN_LABEL_MATERNAL
 } from './constants.js';
 import { notify } from './dialogs';
@@ -28,7 +30,9 @@ const ShareIcon = () => (
 );
 
 
-export function ParticipantReportView({ 
+export const ParticipantReportView = withCourseForms(ParticipantReportBody);
+
+function ParticipantReportBody({ 
     course, 
     participant, 
     participants, 
@@ -135,11 +139,11 @@ export function ParticipantReportView({
     const detailedPerformance = useMemo(() => {
         if (observations.length === 0) return (course.course_type === 'IMNCI' || course.course_type === 'ICCM') ? { LT2M: [], GE2M_LE5Y: [] } : [];
 
-        const processSkills = (obs, isEenc) => {
+        const processSkills = (obs, isEenc, labelOf) => {
             const skills = {};
             obs.forEach(o => {
                 if (!skills[o.item_recorded]) {
-                    skills[o.item_recorded] = { total: 0, correct: 0, score: 0, maxScore: 0 };
+                    skills[o.item_recorded] = { label: labelOf(o), total: 0, correct: 0, score: 0, maxScore: 0 };
                 }
                 const s = skills[o.item_recorded];
                 s.total++;
@@ -155,38 +159,37 @@ export function ParticipantReportView({
         if (course.course_type === 'IMNCI' || course.course_type === 'ICCM') {
             const performanceByAge = { LT2M: [], GE2M_LE5Y: [] };
             for (const ageGroup in DOMAINS_BY_AGE_IMNCI) {
-                const ageGroupDomains = DOMAINS_BY_AGE_IMNCI[ageGroup];
+                const groups = monitoringList(`obs_IMNCI_${ageGroup}`);
                 const ageGroupObservations = observations.filter(o => o.age_group === ageGroup);
 
-                ageGroupDomains.forEach(domainKey => {
+                groups.forEach(({ key: domainKey, label }) => {
                     const domainObs = ageGroupObservations.filter(o => o.domain === domainKey);
                     if (domainObs.length === 0) return;
 
                     const uniqueCases = new Set(domainObs.map(o => o.caseId));
                     performanceByAge[ageGroup].push({
-                        label: DOMAIN_LABEL_IMNCI[domainKey] || domainKey,
+                        label,
                         total: domainObs.length,
                         correct: domainObs.filter(o => o.item_correct > 0).length,
                         totalCases: uniqueCases.size,
-                        skills: processSkills(domainObs, false)
+                        skills: processSkills(domainObs, false, o => observationLabel(groups, o))
                     });
                 });
             }
             return performanceByAge;
         } else {
-            let orderedDomains = [];
-            let labelMap = {};
             const isEenc = course.course_type === 'EENC' || course.course_type === 'EmONC';
+            // The EENC checklists share some groups: each observation is named
+            // from the checklist it was made with.
+            const listFor = (o) => (!isEenc ? monitoringList('obs_ETAT')
+                : /not_breathing/.test(o.age_group) ? monitoringList('obs_EENC_not_breathing') : monitoringList('obs_EENC_breathing'));
+            const groups = isEenc
+                ? [...monitoringList('obs_EENC_breathing'), ...monitoringList('obs_EENC_not_breathing'),
+                    ...Object.entries({ ...EMONC_DOMAIN_LABEL_NEONATAL, ...EMONC_DOMAIN_LABEL_MATERNAL }).map(([key, label]) => ({ key, label }))]
+                : monitoringList('obs_ETAT');
+            const labelMap = Object.fromEntries(groups.map(g => [g.key, g.label]));
 
-            if (course.course_type === 'ETAT') {
-                orderedDomains = ETAT_DOMAINS;
-                labelMap = ETAT_DOMAIN_LABEL;
-            } else { // EmONC/EENC
-                orderedDomains = Object.keys({ ...EENC_DOMAIN_LABEL_BREATHING, ...EENC_DOMAIN_LABEL_NOT_BREATHING, ...EMONC_DOMAIN_LABEL_NEONATAL, ...EMONC_DOMAIN_LABEL_MATERNAL });
-                labelMap = { ...EENC_DOMAIN_LABEL_BREATHING, ...EENC_DOMAIN_LABEL_NOT_BREATHING, ...EMONC_DOMAIN_LABEL_NEONATAL, ...EMONC_DOMAIN_LABEL_MATERNAL };
-            }
-
-            return orderedDomains.map(domainKey => {
+            return Object.keys(labelMap).map(domainKey => {
                 const domainObs = observations.filter(o => o.domain === domainKey);
                 if (domainObs.length === 0) return null;
 
@@ -199,7 +202,7 @@ export function ParticipantReportView({
                     score: isEenc ? domainObs.reduce((sum, o) => sum + o.item_correct, 0) : 0,
                     maxScore: isEenc ? domainObs.length * 2 : 0,
                     totalCases: uniqueCases.size,
-                    skills: processSkills(domainObs, isEenc)
+                    skills: processSkills(domainObs, isEenc, o => observationLabel(listFor(o), o))
                 };
             }).filter(Boolean);
         }
@@ -509,7 +512,7 @@ export function ParticipantReportView({
                                                         const pct = calcPct(data.correct, data.total);
                                                         return (
                                                             <tr key={skill}>
-                                                                <td className="p-2 border min-w-[200px]">{skill}</td>
+                                                                <td className="p-2 border min-w-[200px]">{data.label}</td>
                                                                 <td className="p-2 border text-center">{`${data.correct}/${data.total}`}</td>
                                                                 <td className={`p-2 border font-mono text-center min-w-[80px] ${pctBgClass(pct)}`}>{fmtPct(pct)}</td>
                                                             </tr>
@@ -539,7 +542,7 @@ export function ParticipantReportView({
                                                 const pct = course.course_type === 'EENC' || course.course_type === 'EmONC' ? calcPct(data.score, data.maxScore) : calcPct(data.correct, data.total);
                                                 return (
                                                     <tr key={skill}>
-                                                        <td className="p-2 border min-w-[200px]">{skill}</td>
+                                                        <td className="p-2 border min-w-[200px]">{data.label}</td>
                                                         <td className="p-2 border text-center">{course.course_type === 'EENC' || course.course_type === 'EmONC' ? `${data.score}/${data.maxScore}` : `${data.correct}/${data.total}`}</td>
                                                         <td className={`p-2 border font-mono text-center min-w-[80px] ${pctBgClass(pct)}`}>{fmtPct(pct)}</td>
                                                     </tr>

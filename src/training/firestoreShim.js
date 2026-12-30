@@ -31,7 +31,7 @@ export const READ_ONLY_REAL = new Set([
     'imnciProtocols', 'exerciseDefinitions',
     'onlineCourses', 'onlineCourseItems',
     'aiBooks', 'aiSectionNotes',
-    'certificateTemplates', 'course_sub_types',
+    'certificateTemplates', 'course_sub_types', 'course_forms',
     'populationTargets',
 ]);
 

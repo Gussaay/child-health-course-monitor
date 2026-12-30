@@ -1,5 +1,8 @@
 // src/components/EmONC/NeonatalEmergencyMonitoring.jsx
 import React, { useState, useEffect } from 'react';
+import { groupsToFill, savedMarks } from '../../utils/courseForms.js';
+import { emoncChecklist } from '../../utils/monitoringLists.js';
+import { withCourseForms } from '../../hooks/useCourseForms';
 import { Card, PageHeader, Button, Select, FormGroup, Input, Modal, Table, SkeletonCard } from "../CommonComponents";
 import { listObservationsForParticipant, listCasesForParticipant, upsertCaseAndObservations, deleteCaseAndObservations } from '../../data.js';
 import { SKILLS_EENC_BREATHING, SKILLS_EENC_NOT_BREATHING, EENC_DOMAIN_LABEL_BREATHING, EENC_DOMAIN_LABEL_NOT_BREATHING, NEONATAL_CHECKLIST_GROUPS, groupChecklists, participantsForModule, calcPct, fmtPct, pctBgClass } from '../constants.js';
@@ -465,7 +468,9 @@ function ActionToggle({ currentValue, onClick }) {
     );
 }
 
-export function NeonatalEmergencyMonitoring({ course, participant, participants, onChangeParticipant, onCancel, switchModule, isPublicView = false }) {
+export const NeonatalEmergencyMonitoring = withCourseForms(NeonatalEmergencyMonitoringBody);
+
+function NeonatalEmergencyMonitoringBody({ course, participant, participants, onChangeParticipant, onCancel, switchModule, isPublicView = false }) {
     const { t } = useTranslation();
     const [observations, setObservations] = useState([]);
     const [cases, setCases] = useState([]);
@@ -600,7 +605,9 @@ export function NeonatalEmergencyMonitoring({ course, participant, participants,
     };
 
     const currentChecklist = NEONATAL_CHECKLISTS[scenario] || NEONATAL_CHECKLISTS['eenc_breathing'];
-    const currentDomains = Object.keys(currentChecklist.domains);
+    const checklistKey = NEONATAL_CHECKLISTS[scenario] ? scenario : 'eenc_breathing';
+    const groups = groupsToFill(emoncChecklist('NEONATAL', checklistKey, currentChecklist), savedMarks(observations, editingCase?.id));
+    const currentDomains = groups.map(g => g.key);
 
     useEffect(() => {
         if (showGrid) setExpandedDomains(new Set(currentDomains.slice(0, 2)));
@@ -726,24 +733,23 @@ export function NeonatalEmergencyMonitoring({ course, participant, participants,
                     </div>
 
                     <div className="space-y-3">
-                        {currentDomains.map(d => {
+                        {groups.map(({ key: d, label: title, items }) => {
                             const isExpanded = expandedDomains.has(d);
-                            const items = currentChecklist.domains[d];
                             return (
                                 <div key={d} className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all duration-200">
                                     <button type="button" onClick={() => toggleDomain(d)} className={`w-full flex items-center justify-between p-4 transition-colors ${isExpanded ? 'bg-sky-50 border-b border-sky-100' : 'bg-white hover:bg-slate-50'}`}>
-                                        <h4 className="text-base font-bold text-slate-800 text-start">{d}</h4>
+                                        <h4 className="text-base font-bold text-slate-800 text-start">{title}</h4>
                                     </button>
                                     {isExpanded && (
                                         <div className="divide-y divide-slate-100 bg-white">
-                                            {items.map((item, i) => {
-                                                const k = `${d}|${item}`;
+                                            {items.map((item) => {
+                                                const k = `${d}|${item.key}`;
                                                 const mark = buffer[k];
                                                 return (
-                                                    <div key={`${d}-${i}`} className="flex flex-col sm:flex-row justify-between sm:items-start p-3 sm:px-5 hover:bg-sky-50/50 gap-3 group">
-                                                        <span className="font-medium text-sm text-slate-700 mt-1">{item}</span>
+                                                    <div key={k} className="flex flex-col sm:flex-row justify-between sm:items-start p-3 sm:px-5 hover:bg-sky-50/50 gap-3 group">
+                                                        <span className="font-medium text-sm text-slate-700 mt-1">{item.label}</span>
                                                         <div className="flex-shrink-0">
-                                                            <ActionToggle currentValue={mark} onClick={(value) => handleToggle(d, item, value)} />
+                                                            <ActionToggle currentValue={mark} onClick={(value) => handleToggle(d, item.key, value)} />
                                                         </div>
                                                     </div>
                                                 );

@@ -18,6 +18,7 @@ import {
     getDoc as fbGetDoc,
     getDocFromCache,
     getDocsFromCache,
+    getDocsFromServer,
     increment, 
     serverTimestamp,
     orderBy,
@@ -1396,6 +1397,21 @@ export async function writeSubCourseTypes(create, update, author = {}) {
         kind, label, hidden, updatedByUid: author.uid || '', updatedAt: serverTimestamp(),
     }));
     await batch.commit();
+}
+
+// --- EDITED TEST QUESTIONS AND MONITORING CHECKLISTS (see utils/courseForms.js) ---
+export async function listCourseForms() {
+    // Straight from the server: offline, a normal read can answer "no documents",
+    // which here would mean "use the standard lists".
+    const snapshot = await getDocsFromServer(collection(db, 'course_forms'));
+    return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+// firestore.rules accepts exactly these fields, and only the next `rev`: two
+// people editing the same list cannot overwrite each other.
+export async function writeCourseForm(id, { type, entries, rev }, author = {}) {
+    await setDoc(doc(db, 'course_forms', id), {
+        type, entries, rev, updatedByUid: author.uid || '', updatedByRole: author.role || '', updatedAt: serverTimestamp(),
+    });
 }
 
 // --- FULLY UPDATED UPSERT COURSE ---
