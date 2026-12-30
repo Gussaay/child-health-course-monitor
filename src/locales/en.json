@@ -2276,7 +2276,7 @@
   "participants_page": {
     "copy": {
       "title": "Copy participants from another course",
-      "help": "Copies names, phone numbers, jobs and workplaces into this course. Test scores, monitoring and certificates stay in the other course.",
+      "help": "Copies all participant information into this course. Tests, monitoring, attendance and certificate approval stay in the other course.",
       "search": "Find a course",
       "search_hint": "Package, place or date",
       "choose": "Choose a course",

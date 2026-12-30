@@ -17,18 +17,19 @@ const target = { id: 't', course_type: 'ETAT', facilitatorAssignments: [{ group:
 const person = (id, phone, extra) => ({ id, name: `P${id}`, phone, group: 'Group B', courseId: 's', ...extra });
 
 describe('planCopyParticipants', () => {
-    it('copies the person and workplace, never what they did on the other course', () => {
+    it('copies all information, never what they did on the other course', () => {
+        const info = { name: 'P1', phone: '0912345678', job_title: 'Nurse', center_name: 'X', hospital_type: 'state', trained_etat_before: true, a_later_field: 'kept' };
         const full = person('1', '0912345678', {
-            job_title: 'Nurse', center_name: 'X', hospital_type: 'state', imci_sub_type: 'Old', pre_test_score: 50, post_test_score: 90,
-            certificateApproval: { by: 'x' }, osce_results: {}, isPublic: true, trained_etat_before: true, createdBy: 'x',
+            ...info, imci_sub_type: 'Old', pre_test_score: 50, post_test_score: 90, post_test_score_maternal: 1, online_exercises: {},
+            certificateApproval: { by: 'x' }, osce_results: {}, attendance: {}, isPublic: true, createdBy: 'x', lastUpdatedAt: 1,
         });
-        const { toCopy } = planCopyParticipants({ source, target, participants: [full], existing: [] });
-        expect(toCopy).toEqual([{
-            name: 'P1', phone: '0912345678', job_title: 'Nurse', center_name: 'X', hospital_type: 'state',
-            courseId: 't', group: 'Group B', imci_sub_type: 'ETAT Orientation',
-        }]);
-        const other = planCopyParticipants({ source: { ...source, course_type: 'IMNCI' }, target, participants: [full], existing: [] });
-        expect(other.toCopy[0]).not.toHaveProperty('hospital_type');
+        const copy = (from, to) => planCopyParticipants({ source: from, target: to, participants: [full], existing: [] }).toCopy[0];
+        const imnci = { ...source, course_type: 'IMNCI' };
+        expect(copy(source, target)).toEqual({ ...info, courseId: 't', group: 'Group B', imci_sub_type: 'ETAT Orientation' });
+        expect(copy(imnci, target)).toMatchObject(info);
+        // This course names no sub-course: the person's own only means something in the same package.
+        expect(copy(source, { id: 't', course_type: 'ETAT' }).imci_sub_type).toBe('Old');
+        expect(copy(imnci, { id: 't', course_type: 'ETAT' })).not.toHaveProperty('imci_sub_type');
     });
 
     it('leaves out people already there, deleted there, repeated, practice, deleted or without a phone', () => {

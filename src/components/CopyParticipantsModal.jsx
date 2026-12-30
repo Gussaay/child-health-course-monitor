@@ -76,7 +76,7 @@ export default function CopyParticipantsModal({ isOpen, onClose, course, courses
     return (
         <Modal isOpen={isOpen} onClose={close} title={t('participants_page.copy.title', 'Copy participants from another course')}>
             <div className="space-y-4 p-4">
-                <p className="text-sm text-slate-600">{t('participants_page.copy.help', 'Copies names, phone numbers, jobs and workplaces into this course. Test scores, monitoring and certificates stay in the other course.')}</p>
+                <p className="text-sm text-slate-600">{t('participants_page.copy.help', 'Copies all participant information into this course. Tests, monitoring, attendance and certificate approval stay in the other course.')}</p>
                 <FormGroup label={t('participants_page.copy.search', 'Find a course')}>
                     <Input value={search} disabled={busy} aria-label={t('participants_page.copy.search', 'Find a course')} onChange={(e) => setSearch(e.target.value)} placeholder={t('participants_page.copy.search_hint', 'Package, place or date')} />
                 </FormGroup>

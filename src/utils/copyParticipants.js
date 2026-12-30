@@ -1,23 +1,22 @@
 // Copying the participants of one course into another, as a pure function.
 //
-// Only who the person is and where they work is copied. What belongs to the
-// other course stays there: scores, monitoring, certificates and their
-// approval, sharing, and the answers about earlier training (attending that
-// course changed them).
+// Everything recorded about the person is copied, including any field added
+// later, except what they did on the other course (NOT_COPIED).
 import { subCourseOfGroup } from '../components/constants.js';
 import { isSoftDeleted, normalizePhone } from './participantDuplicates.js';
 import { withoutPractice } from './practiceParticipants.js';
 
-const PERSON = ['name', 'nameEn', 'nameAr', 'phone', 'email', 'job_title', 'state', 'locality', 'center_name', 'program', 'facilityId', 'department'];
-
-// About the workplace, asked only by some packages: copied within the same one.
-const WORKPLACE = [
-    'facility_type', 'imnci_doctors_total', 'imnci_doctors_trained', 'imnci_medical_assistants_total', 'imnci_medical_assistants_trained',
-    'num_other_providers', 'num_other_providers_imci', 'has_nutrition_service', 'has_immunization_service', 'has_ors_room',
-    'nearest_nutrition_center', 'nearest_immunization_center', 'has_growth_monitoring', 'nearest_health_facility', 'hours_to_facility',
-    'hospital_type', 'has_triage_system', 'has_stabilization_center', 'has_hdu', 'num_staff_in_er', 'num_staff_trained_in_etat',
-    'has_sncu', 'has_iycf_center', 'num_staff_in_delivery', 'num_staff_trained_in_eenc', 'has_kangaroo_room',
-];
+const NOT_COPIED = new Set([
+    // Tests and exercises.
+    'pre_test_score', 'post_test_score', 'pre_test_score_maternal', 'post_test_score_maternal', 'osce_results', 'online_exercises',
+    // Attendance, by that course's dates.
+    'attendance',
+    // The certificate sign-off and link settings given on that course.
+    'certificateApproval', 'isPublic', 'sharedWith', 'trainingLink',
+    // The record itself.
+    'id', 'courseId', 'isDeleted', 'isPractice', 'createdBy', 'createdAt', 'updatedBy', 'lastUpdatedAt',
+    'readdReason', 'readdNote', 'readdRequestId', 'readdApprovedBy',
+]);
 
 const COMMUNITY_SUB_COURSE = {
     ICCM: 'ICCM Community Module',
@@ -55,7 +54,6 @@ export function planCopyParticipants({ source, target, participants, existing, g
         const key = phoneKey(p.phone);
         if (key) (isSoftDeleted(p) ? removed : active).add(key);
     });
-    const fields = source.course_type === target.course_type ? [...PERSON, ...WORKPLACE] : PERSON;
     const plan = { toCopy: [], already: [], deleted: [], noPhone: [], regrouped: 0 };
 
     withoutPractice(participants || []).filter((p) => !isSoftDeleted(p)).forEach((p) => {
@@ -65,15 +63,18 @@ export function planCopyParticipants({ source, target, participants, existing, g
         if (removed.has(key)) { plan.deleted.push(p); return; }
         active.add(key);
 
-        const copy = {};
-        fields.forEach((f) => { if (p[f] !== undefined) copy[f] = p[f]; });
+        const copy = Object.fromEntries(Object.entries(p).filter(([field, value]) => !NOT_COPIED.has(field) && value !== undefined));
         copy.phone = normalizePhone(p.phone);
         copy.courseId = target.id;
         copy.group = group || p.group || '';
         if (!groups.includes(copy.group)) { copy.group = groups[0]; plan.regrouped += 1; }
-        // What the person takes is the new course's business, not the old one's.
-        const subCourse = subCourseOfGroup(target, copy.group) || COMMUNITY_SUB_COURSE[target.course_type];
+        // The sub-course is the one the group takes here. When this course does not
+        // say, the person's own stands, but only within the same package.
+        const subCourse = subCourseOfGroup(target, copy.group)
+            || (source.course_type === target.course_type && copy.imci_sub_type)
+            || COMMUNITY_SUB_COURSE[target.course_type];
         if (subCourse) copy.imci_sub_type = subCourse;
+        else delete copy.imci_sub_type;
         plan.toCopy.push(copy);
     });
     return plan;
