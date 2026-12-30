@@ -39,7 +39,7 @@ const CpcmOsceView = React.lazy(() => import('./cpcm/CpcmOsceView'));
 const FinalReportQuickModal = React.lazy(() => import('./FinalReportManager').then(m => ({ default: m.FinalReportQuickModal })));
 const FinalReportsDashboard = React.lazy(() => import('./FinalReportManager').then(m => ({ default: m.FinalReportsDashboard })));
 import {
-    STATE_LOCALITIES, IMNCI_SUBCOURSE_TYPES, JOB_TITLES_SSNC, JOB_TITLES_ETAT, JOB_TITLES_EMONC,
+    STATE_LOCALITIES, JOB_TITLES_SSNC, JOB_TITLES_ETAT, JOB_TITLES_EMONC,
     COURSE_LEVELS, isFederalCourse, isFederalValue, getAllStateOptions, getLocalityOptionsForState,
     hasMentorshipForm, subCourseOfGroup, participantNameOnly
 } from './constants.js';
@@ -66,6 +66,9 @@ import {
 } from './CertificateGenerator';
 import { notify, confirmDialog, alertDialog } from './dialogs';
 import { useStandardNames } from '../hooks/useNameRegistry';
+import { useSubCourses } from '../hooks/useSubCourses';
+import { withSavedSubCourse } from '../utils/subCourseCatalogue';
+import SubCourseManager, { useCanManageSubCourses } from './SubCourseManager';
 import { canonicalOptions } from '../utils/nameRegistry';
 import { publicBaseUrl } from '../utils/publicLink';
 import { useRememberedState } from '../utils/rememberedState';
@@ -1868,6 +1871,8 @@ const [emoncModule, setEmoncModule] = useState('maternal');
     const participantTests = useMemo(() => withoutPractice(participantTestsWithPractice || []), [participantTestsWithPractice]);
     const currentParticipant = participants.find(p => p.id === selectedParticipantId);
     const [courseToEdit, setCourseToEdit] = useState(null);
+    const canManageSubCourses = useCanManageSubCourses();
+    const [showSubCourses, setShowSubCourses] = useState(false);
 
     const coursesForActiveType = useMemo(() => {
         if (!activeCourseType) return [];
@@ -2435,6 +2440,9 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                         ) : (
                             <div>
                                 <PullToRefresh onRefresh={handleRefresh} disabled={isRefreshing || isProcessing} />
+                                {canManageSubCourses && (
+                                    <SubCourseManager key={activeCourseType} isOpen={showSubCourses} onClose={() => setShowSubCourses(false)} courseType={activeCourseType} />
+                                )}
                                 <FilterPanel className="mb-4" activeCount={[filterState, filterLocality, filterSubCourse, filterProject].filter(v => v && v !== 'All').length}>
                                     <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                                         <FormGroup label={t('course_page.filters.by_state', 'Filter by State')}><Select disabled={isProcessing} value={filterState} onChange={(e) => setFilterState(e.target.value)}>{filterStateOptions.map(s => <option key={s} value={s}>{s === 'All' ? t('course_page.filters.all', 'All') : s}</option>)}</Select></FormGroup>
@@ -2452,6 +2460,7 @@ const [emoncModule, setEmoncModule] = useState('maternal');
                                                 items={[
                                                     { label: t('course_page.buttons.comprehensive_report', 'Comprehensive {{type}} Report', { type: activeCourseType }), icon: ClipboardList, onClick: () => setShowTypeReport(true) },
                                                     { label: t('course_page.buttons.change_package', 'Change Course Package'), icon: Archive, onClick: () => setActiveCourseType(null) },
+                                                    canManageSubCourses && { label: t('course_page.sub_courses.manage', 'Manage Sub-courses'), icon: ClipboardList, onClick: () => setShowSubCourses(true) },
                                                     { label: isRefreshing ? t('course_page.buttons.refreshing', 'Refreshing…') : t('course_page.buttons.refresh', 'Refresh Data'), icon: RefreshCw, onClick: handleRefresh, disabled: isRefreshing },
                                                     can('canUseCourseSyncTool') && { label: t('course_page.buttons.total_sync', 'Total Sync Tool'), icon: AlertTriangle, onClick: () => setShowMigrationModal(true), danger: true },
                                                 ].filter(Boolean)}
@@ -2913,38 +2922,13 @@ export function CourseForm({
     const [director, setDirector] = useState(() => getFacName(initialData?.directorId, initialData?.director));
     const [clinical, setClinical] = useState(() => getFacName(initialData?.clinical_instructorId, initialData?.clinical_instructor));
 
-    const [directorImciSubType, setDirectorImciSubType] = useState(initialData?.director_imci_sub_type || IMNCI_SUBCOURSE_TYPES[0]);
-    const [clinicalImciSubType, setClinicalImciSubType] = useState(initialData?.clinical_instructor_imci_sub_type || IMNCI_SUBCOURSE_TYPES[0]);
+    const [directorImciSubType, setDirectorImciSubType] = useState(initialData?.director_imci_sub_type || '');
+    const [clinicalImciSubType, setClinicalImciSubType] = useState(initialData?.clinical_instructor_imci_sub_type || '');
 
-    const INFECTION_CONTROL_SUBCOURSE_TYPES = [
-        'IPC in Delivery room',
-        'IPC in Neonatal unit',
-        'Neonatal Sepsis Surveillance',
-    ];
-
-    const ICCM_SUBCOURSE_TYPES = ['ICCM Community Module'];
-    const CPCM_SUBCOURSE_TYPES = ['CPCM Community Module'];
-    const SMALL_AND_SICK_SUBCOURSE_TYPES = ['Portable warmer training', 'Sepsis surveillance and management', 'CPAP training', 'Kangaroo mother Care'];
-
-    const EMONC_SUBCOURSE_TYPES = [
-        'Emergency Newborn Care', 
-        'Emergency Maternal Care', 
-        'EENC Orientation', 
-        'EENC TOT', 
-        'EENC Mentorship'
-    ];
-
-    const ETAT_SUBCOURSE_TYPES = [
-        'ETAT Standard', 
-        'ETAT Orientation', 
-        'ETAT Plus', 
-        'ETAT Mentorship'
-    ];
-
-    const PROGRAM_MANAGEMENT_SUBCOURSE_TYPES = [
-        'IMNCI implementation operational Guide (الدليل التشغيلي لتطبيق العلاج المتكامل)',
-        'planning, Monitoring and evaluation (التخطيط والمتابعة والتقييم)'
-    ];
+    // The package's sub-courses, from the database.
+    const subCourseTypes = useSubCourses()(courseType);
+    const canManageSubCourses = useCanManageSubCourses();
+    const [showSubCourses, setShowSubCourses] = useState(false);
 
     const COURSE_GROUPS = ['Group A', 'Group B', 'Group C', 'Group D'];
 
@@ -2957,10 +2941,16 @@ export function CourseForm({
     const isEtat = courseType === 'ETAT';
     const isProgramManagement = courseType === 'Program Management';
 
+    // iCCM and the midwives package usually have a single sub-course: it is
+    // filled in without asking, and the pickers appear once there is a choice.
+    const isSingleSubCourse = (isIccm || isCpcm) && subCourseTypes.length <= 1;
+    const directorSubCourse = directorImciSubType || subCourseTypes[0] || '';
+    const clinicalSubCourse = clinicalImciSubType || subCourseTypes[0] || '';
+    const facilitatorSubCourse = (assignment) => assignment.imci_sub_type || ((isIccm || isCpcm) ? subCourseTypes[0] : '') || '';
+
     const [groups, setGroups] = useState(initialData?.facilitatorAssignments?.length > 0 ? [...new Set(initialData.facilitatorAssignments.map(a => a.group))] : ['Group A', 'Group B']);
 
     const [facilitatorGroups, setFacilitatorGroups] = useState(() => {
-        const defaultSubcourse = isIccm ? ICCM_SUBCOURSE_TYPES[0] : isCpcm ? CPCM_SUBCOURSE_TYPES[0] : '';
         if (initialData?.facilitatorAssignments?.length > 0) {
             const groupsMap = {};
             initialData.facilitatorAssignments.forEach(assignment => {
@@ -2982,8 +2972,8 @@ export function CourseForm({
             return groupsMap;
         }
         return {
-            'Group A': [{ imci_sub_type: defaultSubcourse, name: '' }, { imci_sub_type: defaultSubcourse, name: '' }],
-            'Group B': [{ imci_sub_type: defaultSubcourse, name: '' }, { imci_sub_type: defaultSubcourse, name: '' }]
+            'Group A': [{ imci_sub_type: '', name: '' }, { imci_sub_type: '', name: '' }],
+            'Group B': [{ imci_sub_type: '', name: '' }, { imci_sub_type: '', name: '' }]
         };
     });
 
@@ -3062,10 +3052,9 @@ export function CourseForm({
     }, [fundersList]);
 
     const addFacilitatorToGroup = (groupName) => {
-        const defaultSubcourse = isIccm ? ICCM_SUBCOURSE_TYPES[0] : isCpcm ? CPCM_SUBCOURSE_TYPES[0] : '';
         setFacilitatorGroups(prev => ({
             ...prev,
-            [groupName]: [...prev[groupName], { imci_sub_type: defaultSubcourse, name: '' }]
+            [groupName]: [...prev[groupName], { imci_sub_type: '', name: '' }]
         }));
     };
 
@@ -3086,12 +3075,11 @@ export function CourseForm({
     const addGroup = () => {
         const nextGroupIndex = groups.length;
         if (nextGroupIndex < COURSE_GROUPS.length) {
-            const defaultSubcourse = isIccm ? ICCM_SUBCOURSE_TYPES[0] : isCpcm ? CPCM_SUBCOURSE_TYPES[0] : '';
             const newGroup = COURSE_GROUPS[nextGroupIndex];
             setGroups(prev => [...prev, newGroup]);
             setFacilitatorGroups(prev => ({
                 ...prev,
-                [newGroup]: [{ imci_sub_type: defaultSubcourse, name: '' }]
+                [newGroup]: [{ imci_sub_type: '', name: '' }]
             }));
         }
     };
@@ -3214,10 +3202,8 @@ export function CourseForm({
             // be dropped silently on save.
             })).filter(assignment => assignment.name);
             
-            if (isIccm) {
-                groupAssignments.forEach(a => a.imci_sub_type = ICCM_SUBCOURSE_TYPES[0]);
-            } else if (isCpcm) {
-                groupAssignments.forEach(a => a.imci_sub_type = CPCM_SUBCOURSE_TYPES[0]);
+            if (isIccm || isCpcm) {
+                groupAssignments.forEach(a => { a.imci_sub_type = facilitatorSubCourse(a); });
             }
             
             return [...acc, ...groupAssignments];
@@ -3313,8 +3299,8 @@ export function CourseForm({
         if (isImnci || isIccm || isCpcm) {
             payload.clinical_instructor = clinical;
             payload.clinical_instructorId = clinicalId;
-            payload.director_imci_sub_type = isIccm ? ICCM_SUBCOURSE_TYPES[0] : isCpcm ? CPCM_SUBCOURSE_TYPES[0] : directorImciSubType;
-            payload.clinical_instructor_imci_sub_type = isIccm ? ICCM_SUBCOURSE_TYPES[0] : isCpcm ? CPCM_SUBCOURSE_TYPES[0] : clinicalImciSubType;
+            payload.director_imci_sub_type = directorSubCourse;
+            payload.clinical_instructor_imci_sub_type = clinicalSubCourse;
         }
 
         setIsSaving(true);
@@ -3519,10 +3505,10 @@ export function CourseForm({
                                         <FieldError show={err('director')}>{req}</FieldError>
                                     </FormGroup>
                                 </div>
-                                {isImnci && (
+                                {(isImnci || isIccm || isCpcm) && !isSingleSubCourse && (
                                     <FormGroup label={L('اسم الورشة الفرعية', 'Sub-course')}>
-                                        <Select disabled={isSaving} value={directorImciSubType} onChange={(e) => setDirectorImciSubType(e.target.value)} className="w-full">
-                                            {IMNCI_SUBCOURSE_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
+                                        <Select disabled={isSaving} value={directorSubCourse} onChange={(e) => setDirectorImciSubType(e.target.value)} className="w-full">
+                                            {withSavedSubCourse(subCourseTypes, directorSubCourse).map(type => <option key={type} value={type}>{type}</option>)}
                                         </Select>
                                     </FormGroup>
                                 )}
@@ -3533,10 +3519,10 @@ export function CourseForm({
                                     <FormGroup label={L('المدرب السريري - اختياري', 'Clinical instructor (optional)')}>
                                         <SearchableSelect disabled={isSaving} value={clinical} onChange={setClinical} options={clinicalInstructorOptions} placeholder={searchPh} label={L('المدرب السريري - اختياري', 'Clinical instructor (optional)')} />
                                     </FormGroup>
-                                    {isImnci && (
+                                    {!isSingleSubCourse && (
                                         <FormGroup label={L('اسم الورشة الفرعية', 'Sub-course')}>
-                                            <Select disabled={isSaving} value={clinicalImciSubType} onChange={(e) => setClinicalImciSubType(e.target.value)} className="w-full">
-                                                {IMNCI_SUBCOURSE_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
+                                            <Select disabled={isSaving} value={clinicalSubCourse} onChange={(e) => setClinicalImciSubType(e.target.value)} className="w-full">
+                                                {withSavedSubCourse(subCourseTypes, clinicalSubCourse).map(type => <option key={type} value={type}>{type}</option>)}
                                             </Select>
                                         </FormGroup>
                                     )}
@@ -3547,6 +3533,14 @@ export function CourseForm({
                 )}
 
                 <FormSection tone="purple" title={L('مهام الميسرين / المدربين', 'Facilitators')} {...sectionProps('facilitators')}>
+                    {canManageSubCourses && (
+                        <div className="mb-3 flex justify-end">
+                            <Button type="button" variant="secondary" disabled={isSaving} onClick={() => setShowSubCourses(true)}>
+                                <Plus className="h-4 w-4 me-1" />{L('إضافة أو إزالة ورشة فرعية', 'Add or remove sub-courses')}
+                            </Button>
+                            <SubCourseManager isOpen={showSubCourses} onClose={() => setShowSubCourses(false)} courseType={courseType} />
+                        </div>
+                    )}
                     <div data-missing={err('facilitators') ? 'true' : undefined}>
                         <FieldError show={err('facilitators')}>{L('عيّن ميسراً واحداً على الأقل', 'Assign at least one facilitator')}</FieldError>
                     </div>
@@ -3556,7 +3550,7 @@ export function CourseForm({
                                 <h4 className="text-sm font-bold mb-3 text-indigo-700 bg-indigo-50 inline-block px-3 py-1 rounded-lg border border-indigo-200">{groupName}</h4>
                                 {facilitatorGroups[groupName]?.map((assignment, index) => (
                                     <div key={index} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-3 items-end pb-3 border-b border-gray-50 last:border-0">
-                                        <FormGroup label={<ReqLabel text={L('اسم الميسر', 'Facilitator')} required={!isInfectionControl && !isSmallAndSick} />} className={(isIccm || isCpcm) ? "lg:col-span-2" : ""}>
+                                        <FormGroup label={<ReqLabel text={L('اسم الميسر', 'Facilitator')} required={!isInfectionControl && !isSmallAndSick} />} className={isSingleSubCourse ? "lg:col-span-2" : ""}>
                                             <SearchableSelect
                                                 disabled={isSaving}
                                                 value={assignment.name}
@@ -3569,23 +3563,16 @@ export function CourseForm({
                                                 <p className="text-xs font-semibold text-amber-700">⚠ {L('هذا الميسر مضاف أكثر من مرة في هذه الدورة', 'This facilitator is listed more than once in this course')}</p>
                                             )}
                                         </FormGroup>
-                                        {!(isIccm || isCpcm) && (
+                                        {!isSingleSubCourse && (
                                             <FormGroup label={L('اسم الورشة الفرعية', 'Sub-course')}>
                                                 <Select
                                                     disabled={isSaving}
-                                                    value={assignment.imci_sub_type || ''}
+                                                    value={facilitatorSubCourse(assignment)}
                                                     onChange={(e) => updateFacilitatorAssignment(groupName, index, 'imci_sub_type', e.target.value)}
                                                     className="w-full"
                                                 >
                                                     <option value="">{L('— اختر الورشة الفرعية —', '— Choose sub-course —')}</option>
-                                                    {(isImnci ? IMNCI_SUBCOURSE_TYPES :
-                                                      isInfectionControl ? INFECTION_CONTROL_SUBCOURSE_TYPES :
-                                                      isSmallAndSick ? SMALL_AND_SICK_SUBCOURSE_TYPES :
-                                                      isEmonc ? EMONC_SUBCOURSE_TYPES :
-                                                      isEtat ? ETAT_SUBCOURSE_TYPES :
-                                                      isProgramManagement ? PROGRAM_MANAGEMENT_SUBCOURSE_TYPES :
-                                                      []
-                                                    ).map(type => (
+                                                    {withSavedSubCourse(subCourseTypes, facilitatorSubCourse(assignment)).map(type => (
                                                         <option key={type} value={type}>{type}</option>
                                                     ))}
                                                 </Select>

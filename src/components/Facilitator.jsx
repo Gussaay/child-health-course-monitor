@@ -21,7 +21,7 @@ import {
     getFacilitatorApplicationSettings,
     deleteFile
 } from '../data';
-import { COURSE_TYPES_FACILITATOR, STATE_LOCALITIES, IMNCI_SUBCOURSE_TYPES } from './constants.js';
+import { COURSE_TYPES_FACILITATOR, STATE_LOCALITIES } from './constants.js';
 import { auth, db } from '../firebase';
 import { collection, query, where, getDocs, updateDoc, doc, serverTimestamp } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -1424,13 +1424,13 @@ export function FacilitatorReportView({ facilitator, allCourses, onBack, isShare
         
         let finalImciSubcourseData = null;
         if (Object.keys(imciCounts).length > 0) {
-            const backgroundColors = IMNCI_SUBCOURSE_TYPES.map((_, index) => {
+            const backgroundColors = Object.keys(imciCounts).map((_, index) => {
                 return CHART_COLORS[index % CHART_COLORS.length];
             });
 
             finalImciSubcourseData = {
                 labels: Object.keys(imciCounts),
-                datasets: [{ data: Object.values(imciCounts), backgroundColor: backgroundColors.slice(0, Object.keys(imciCounts).length) }]
+                datasets: [{ data: Object.values(imciCounts), backgroundColor: backgroundColors }]
             };
         }
         

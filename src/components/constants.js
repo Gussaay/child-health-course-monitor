@@ -1074,18 +1074,14 @@ export const compareMentorToStandard = (scores, scenario, storedStandard = null)
 };
 
 // ============================================================================
-// BLOCK S — Sub-course registry (built-in catalogue + custom, user-added)
+// BLOCK S — Standard sub-courses of each package
 // ============================================================================
 //
-// Sub-course lists used to live as local `const` arrays inside CourseForm in
-// Course.jsx, which meant nothing outside that one component could read them —
-// the filter dropdown, the copy tool and the reports view each had to guess.
-// They live here now so every view reads one catalogue.
-//
-// Two sources feed the picker:
-//   1. BUILTIN_SUBCOURSE_TYPES  — shipped with the app, cannot be removed.
-//   2. Firestore `course_sub_types` — added at runtime by a federal manager or
-//      super user. Fetched by Course.jsx and merged in via mergeSubCourseTypes.
+// The STANDARD list of each package. The lists people pick from live in Firestore
+// (`course_sub_types`) and are changed in the app by federal managers and super
+// users. These standard ones are only the starting point: what a package shows
+// until its list is first changed, and when the database cannot be reached.
+// Screens must not read them directly: use hooks/useSubCourses.js.
 
 export const COURSE_SUB_TYPES_COLLECTION = 'course_sub_types';
 
@@ -1144,31 +1140,6 @@ export const BUILTIN_SUBCOURSE_TYPES = {
 
 export const getBuiltinSubCourseTypes = (courseType) =>
     BUILTIN_SUBCOURSE_TYPES[courseType] || [];
-
-// Built-ins first, then custom entries in the order they were added. Comparison
-// is trimmed and case-insensitive so 'ETAT TOT' typed as 'etat tot' does not
-// produce a duplicate row in the dropdown.
-export const mergeSubCourseTypes = (courseType, customSubCourses = []) => {
-    const builtin = getBuiltinSubCourseTypes(courseType);
-    const seen = new Set(builtin.map(t => t.trim().toLowerCase()));
-    const custom = [];
-
-    (customSubCourses || []).forEach(entry => {
-        const name = typeof entry === 'string' ? entry : entry?.name;
-        const owner = typeof entry === 'string' ? courseType : entry?.course_type;
-        if (!name || owner !== courseType) return;
-        const key = name.trim().toLowerCase();
-        if (seen.has(key)) return;
-        seen.add(key);
-        custom.push(name.trim());
-    });
-
-    return [...builtin, ...custom];
-};
-
-export const isBuiltinSubCourse = (courseType, name) =>
-    getBuiltinSubCourseTypes(courseType)
-        .some(t => t.trim().toLowerCase() === String(name || '').trim().toLowerCase());
 
 // --- TOT detection ----------------------------------------------------------
 // Sits alongside isMentorshipSubCourse. A TOT course trains future facilitators,

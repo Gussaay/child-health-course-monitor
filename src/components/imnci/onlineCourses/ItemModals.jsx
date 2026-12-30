@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Button, Modal, Input, Select, Textarea } from '../../CommonComponents';
 import { notify } from '../../dialogs';
 import { upsertOnlineCourse, upsertOnlineCourseItem } from '../../../data';
-import { COURSE_CATEGORIES, categoryOf, subcategoriesFor } from './categories';
+import { COURSE_CATEGORIES, categoryOf } from './categories';
+import { useSubCourses } from '../../../hooks/useSubCourses';
 import { courseSavePayload } from './courseForm';
 
 // =============================================================================
@@ -20,7 +21,7 @@ export function CourseModal({ isOpen, onClose, course, onSaved }) {
     const [saving, setSaving] = useState(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(() => { if (isOpen) setForm(withCategory(course)); }, [isOpen, course]);
-    const subOptions = subcategoriesFor(form.category);
+    const subOptions = useSubCourses()(form.category);
 
     const persist = async (payload, doneMessage) => {
         setSaving(true);

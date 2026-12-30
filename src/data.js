@@ -47,6 +47,7 @@ import {
     recordOperation, takePending, restorePending, hasPending, monthlyPayload, monthKey,
 } from './utils/usageLedger';
 import { courseStateText, courseLocalityText } from './utils/coursePlaceText.js';
+import { COURSE_SUB_TYPES_COLLECTION } from './components/constants.js';
 
 // The collection a reference or query touches, for the usage ledger.
 const collectionOf = (ref) => {
@@ -1376,6 +1377,22 @@ export async function listFunders(sourceOptions = {}, lastSync = 0) {
 export async function deleteFunder(funderId) {
     await updateDoc(doc(db, "funders", funderId), { isDeleted: true, lastUpdatedAt: serverTimestamp() });
     return true;
+}
+
+// --- SUB-COURSES OF EACH PACKAGE (see utils/subCourseCatalogue.js) ---
+export async function listSubCourseTypes(sourceOptions = {}) {
+    const snapshot = await getData(collection(db, COURSE_SUB_TYPES_COLLECTION), sourceOptions);
+    return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+// Everything in one batch: a package's list is never left half copied.
+// firestore.rules accepts exactly these fields.
+export async function writeSubCourseTypes(create, removeIds, author = {}) {
+    const batch = writeBatch(db);
+    create.forEach(({ id, course_type, name }) => batch.set(doc(db, COURSE_SUB_TYPES_COLLECTION, id), {
+        course_type, name, createdByUid: author.uid || '', createdByRole: author.role || '', createdAt: serverTimestamp(),
+    }));
+    removeIds.forEach((id) => batch.delete(doc(db, COURSE_SUB_TYPES_COLLECTION, id)));
+    await batch.commit();
 }
 
 // --- FULLY UPDATED UPSERT COURSE ---

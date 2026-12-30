@@ -248,6 +248,18 @@ describe('existing restrictions are preserved', () => {
         await assertFails(setDoc(doc(as('plainUser'), 'course_sub_types', 'new3'), entry));
     });
 
+    it('accepts the batch the app writes for a package list, and refuses overwriting an entry', async () => {
+        const db = as('federalManager');
+        const entry = (name) => ({ course_type: 'ICCM', name, createdByUid: 'federalManager', createdByRole: 'federal_manager', createdAt: serverTimestamp() });
+        const batch = writeBatch(db);
+        batch.set(doc(db, 'course_sub_types', 'sub__ICCM__a%20b'), entry('A B'));
+        batch.set(doc(db, 'course_sub_types', 'sub__ICCM__c'), entry('C'));
+        await assertSucceeds(batch.commit());
+        await assertFails(setDoc(doc(db, 'course_sub_types', 'sub__ICCM__c'), entry('C')));
+        await assertSucceeds(deleteDoc(doc(db, 'course_sub_types', 'sub__ICCM__c')));
+        await assertFails(deleteDoc(doc(as('statesManager'), 'course_sub_types', 'sub__ICCM__a%20b')));
+    });
+
     it('rejects a sub-course entry carrying an unexpected field', async () => {
         await assertFails(setDoc(doc(as('federalManager'), 'course_sub_types', 'new4'), {
             course_type: 'ETAT', name: 'X', sortOrder: 1,

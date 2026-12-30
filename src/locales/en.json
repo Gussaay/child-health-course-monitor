@@ -1953,6 +1953,24 @@
     }
   },
   "course_page": {
+    "sub_courses": {
+      "add": "Add",
+      "added": "\"{{name}}\" added.",
+      "confirm_remove": "Remove \"{{name}}\" from the list? Courses already saved with it keep it.",
+      "denied": "Only federal managers and super users can change this list.",
+      "duplicate": "This sub-course is already in the list.",
+      "empty": "Enter the sub-course name.",
+      "failed": "The list was not changed: {{message}}",
+      "help": "These are the sub-courses offered when a course of this package is added or edited.",
+      "last": "A package must keep at least one sub-course.",
+      "manage": "Manage Sub-courses",
+      "new_name": "New sub-course name",
+      "offline": "Connect to the internet to change this list.",
+      "remove": "Remove {{name}}",
+      "removed": "\"{{name}}\" removed.",
+      "title": "Sub-courses: {{type}}",
+      "too_long": "The name is too long ({{max}} letters at most)."
+    },
     "approvals": {
       "help": "These courses have been created but require federal approval before they can become actively tracked and monitored.",
       "none": "No courses are currently pending federal approval.",

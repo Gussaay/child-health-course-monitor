@@ -14,7 +14,7 @@ import {
     Card, PageHeader, Button, FormGroup, Input, Select, Textarea, Table, EmptyState, Modal, Spinner, Toast, FilterPanel, PageActions, FormActions, FormSection, FieldError, StepForm, useFullPageForm
 } from "./CommonComponents";
 import {
-    STATE_LOCALITIES, IMNCI_SUBCOURSE_TYPES, JOB_TITLES_ETAT, JOB_TITLES_EMONC, JOB_TITLES_SSNC,
+    STATE_LOCALITIES, JOB_TITLES_ETAT, JOB_TITLES_EMONC, JOB_TITLES_SSNC,
     subCourseOfGroup, certificateApprovalState, staleCertificateParticipants, isWithinCoursePeriod,
     participantNameOnly, hasArabicScript,
     certificateApprovedFor, certificateSubCourseOf
@@ -37,6 +37,7 @@ import {
 import { ReaddRequestModal, DeletedParticipantsPanel } from './ParticipantReadd';
 import { useDataCache } from '../DataContext';
 import { useAuth } from '../hooks/useAuth'; 
+import { useSubCourses } from '../hooks/useSubCourses';
 
 // --- Import Certificate Generators ---
 import { startCertificateDownload, certificatePdfBase64, CertificateDesigner } from './CertificateGenerator';
@@ -639,6 +640,7 @@ const ParticipantDataCleanupModal = ({ isOpen, onClose, participants, facilities
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
     const [isUpdating, setIsUpdating] = useState(false);
+    const subCoursesOf = useSubCourses();
     const [selectedFieldKey, setSelectedFieldKey] = useState('');
     const [nonStandardValues, setNonStandardValues] = useState([]);
     const [mappings, setMappings] = useState({});
@@ -684,7 +686,7 @@ const ParticipantDataCleanupModal = ({ isOpen, onClose, participants, facilities
         if (courseType === 'IMNCI' || courseType === 'ICCM' || courseType === 'Comprehensive Package For Community Midwives') {
             config['imci_sub_type'] = {
                 label: t('participants_page.fields.course_sub_type', 'Course Sub-type'),
-                standardValues: courseType === 'IMNCI' ? IMNCI_SUBCOURSE_TYPES : courseType === 'ICCM' ? ['ICCM Community Module'] : ['CPCM Community Module'],
+                standardValues: subCoursesOf(courseType),
                 getOptionLabel: (opt) => opt
             };
             if (courseType === 'IMNCI') {
@@ -713,7 +715,7 @@ const ParticipantDataCleanupModal = ({ isOpen, onClose, participants, facilities
         }
 
         return config;
-    }, [jobTitleOptions, courseType, t]);
+    }, [jobTitleOptions, courseType, t, subCoursesOf]);
 
     useEffect(() => {
         if (!isOpen) setSelectedFieldKey('');
@@ -1066,6 +1068,7 @@ const BulkChangeModal = ({ isOpen, onClose, participants, facilitiesList, onSave
 
 const ExcelImportModal = ({ isOpen, onClose, onImport, course, participants, facilitiesList, setToast }) => {
     const { t } = useTranslation();
+    const subCoursesOf = useSubCourses();
     const [excelData, setExcelData] = useState([]);
     const [headers, setHeaders] = useState([]);
     const [fieldMappings, setFieldMappings] = useState({});
@@ -1207,7 +1210,7 @@ const ExcelImportModal = ({ isOpen, onClose, onImport, course, participants, fac
             job_title: { options: jobTitleOptions },
         };
         if (course.course_type === 'IMNCI') {
-            validationConfig.imci_sub_type = { options: IMNCI_SUBCOURSE_TYPES };
+            validationConfig.imci_sub_type = { options: subCoursesOf('IMNCI') };
         }
 
         const issues = {};
@@ -1277,9 +1280,9 @@ const ExcelImportModal = ({ isOpen, onClose, onImport, course, participants, fac
             }
 
             if (course.course_type === 'ICCM') {
-                 participant.imci_sub_type = 'ICCM Community Module';
+                 participant.imci_sub_type = subCourseOfGroup(course, participant.group) || 'ICCM Community Module';
             } else if (course.course_type === 'Comprehensive Package For Community Midwives') {
-                 participant.imci_sub_type = 'CPCM Community Module';
+                 participant.imci_sub_type = subCourseOfGroup(course, participant.group) || 'CPCM Community Module';
             }
             
             if (course.course_type === 'Program Management') {
@@ -3572,9 +3575,9 @@ export function ParticipantForm({ course, initialData, onCancel, onSave, carryOv
             const groupAssignment = course?.facilitatorAssignments?.find(a => a.group === group);
 
             if (isIccm) {
-                finalImciSubType = 'ICCM Community Module';
+                finalImciSubType = groupAssignment?.imci_sub_type || 'ICCM Community Module';
             } else if (isCpcm) {
-                finalImciSubType = 'CPCM Community Module';
+                finalImciSubType = groupAssignment?.imci_sub_type || 'CPCM Community Module';
             } else if (groupAssignment?.imci_sub_type) {
                 finalImciSubType = groupAssignment.imci_sub_type;
             } else if (isImnci && !finalImciSubType) {

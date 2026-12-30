@@ -13,8 +13,6 @@ export const OTHER_CATEGORY = 'Other';
 // The categories in the order they are listed.
 export const COURSE_CATEGORIES = [...Object.keys(BUILTIN_SUBCOURSE_TYPES), OTHER_CATEGORY];
 
-export const subcategoriesFor = (category) => BUILTIN_SUBCOURSE_TYPES[category] || [];
-
 /** A course's category: the one saved on it, or (for older courses) read from its title. */
 export function categoryOf(course) {
     const saved = String(course?.category || '').trim();

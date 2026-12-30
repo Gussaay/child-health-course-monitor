@@ -22,7 +22,6 @@ import {
     staleCertificateParticipants,
     certificateDirectorName,
     certificateDirectorSignature,
-    getBuiltinSubCourseTypes,
     CERT_LANGUAGES, ALL_SUB_COURSES, NO_SUB_COURSE,
     certificateApprovedFor, certificateApprovedLanguages, certificateFullyApproved,
     mergeCertificateApprovalScopes, participantNameIn
@@ -51,6 +50,7 @@ import {
     subscribeCertificateDownloads, cancelCertificateDownload, dismissCertificateDownload,
 } from '../utils/certificateDownloads';
 import { courseStateText, courseLocationText } from './constants';
+import { useSubCourses } from '../hooks/useSubCourses';
 export { subscribeCertificateDownloads, cancelCertificateDownload, dismissCertificateDownload };
 
 // -----------------------------------------------------------------------------
@@ -5412,10 +5412,11 @@ const CertificateTemplatesPanel = ({ templateDocs, courseTypes, activeType = nul
     const [newType, setNewType] = useState('');
     const [expandedTypes, setExpandedTypes] = useState({});
     const [newSubCourse, setNewSubCourse] = useState({});
+    const subCoursesOf = useSubCourses();
     const general = templateDocs[GENERAL_TEMPLATE_ID];
 
     const getSubCoursesForType = (type) => {
-        const set = new Set(getBuiltinSubCourseTypes(type) || []);
+        const set = new Set(subCoursesOf(type));
         (allCourses || []).forEach(c => {
             if (c.course_type === type) {
                 if (c.director_imci_sub_type) set.add(c.director_imci_sub_type);
