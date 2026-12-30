@@ -1962,7 +1962,7 @@ function CourseReportBody({
                         </div>
                     </div>
                 </Card>
-                {isOperationalGuideCourse(course) && <ExerciseKpiCard participants={reportParticipants} cases={allCases} />}
+                {isOperationalGuideCourse(course) && <ExerciseKpiCard course={course} participants={reportParticipants} cases={allCases} />}
 
                 {availableSubTypes.length > 1 && (
                     <Card>

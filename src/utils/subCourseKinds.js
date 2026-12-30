@@ -127,6 +127,24 @@ const namesOnCourse = (course) => [
 export const courseHasKind = (course, kind) =>
     namesOnCourse(course).some((n) => subCourseKindOf(n, course.course_type) === kind);
 
+/**
+ * Whether this participant learns the ETAT operational guide rather than the
+ * IMNCI one. A Program Management course can teach both, so their own
+ * sub-course decides, then their group's, then the course's. Without a
+ * participant it answers for the course as a whole.
+ */
+export function learnsEtatGuide(course, participant = null) {
+    if (course?.course_type !== 'Program Management') return false;
+    const groups = course.facilitatorAssignments || [];
+    const kinds = [
+        [participant?.imci_sub_type],
+        groups.filter((a) => participant?.group && a?.group === participant.group).map((a) => a.imci_sub_type),
+        namesOnCourse(course),
+    ].map((list) => list.filter(Boolean).map((n) => subCourseKindOf(n, course.course_type)))
+        .find((list) => list.some((k) => k === 'etat_operational_guide' || k === 'operational_guide')) || [];
+    return kinds.includes('etat_operational_guide') && !kinds.includes('operational_guide');
+}
+
 /** Which mentorship form a sub-course opens: IMNCI, EENC, ETAT, IPC or null. */
 export function mentorshipServiceOf(name, courseType) {
     if (subCourseKindOf(name, courseType) !== 'mentorship') return null;

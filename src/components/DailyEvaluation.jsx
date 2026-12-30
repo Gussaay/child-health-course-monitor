@@ -1,5 +1,5 @@
 // components/DailyEvaluation.jsx
-// Anonymous daily evaluation form for the IMCI operational guide training.
+// Anonymous daily evaluation form for the operational guide trainings, IMNCI and ETAT.
 // Staff set the day and the lectures / general items from the course Share
 // dialog; the set-up is saved in `dailyEvalForms/{courseId}_{date}` and the
 // public link /public/evaluation/{courseId}_{date} shows it to anyone, signed
@@ -14,22 +14,43 @@ import { getCourseById, getDailyEvalForm, listDailyEvalForms, listDailyEvalRespo
 import { Button, Card, CardBody, CardFooter, EmptyState, Input, Modal, PageSkeleton, Select, Spinner, Textarea } from './CommonComponents';
 import FormPdfButton from './FormPdfButton';
 import { courseStateText } from './constants';
+import { learnsEtatGuide } from '../utils/subCourseKinds.js';
 
 export const evalFormId = (courseId, date) => `${courseId}_${date}`;
 
 const L = (id, text) => ({ id, text });
 // Defaults come from the printed daily evaluation form of the operational guide workshop.
-export const DEFAULT_LECTURES = {
+const IMNCI_LECTURES = {
     1: ['لماذا العلاج المتكامل؟', 'مراضة ووفيات الأطفال والتدخلات الفعالة', 'الحوكمة والأدوار وآليات التنسيق', 'التخطيط لتنفيذ الاستراتيجية', 'المناصرة وحشد الموارد وبناء الشراكات'],
     2: ['مسارات التدريب وسجل الاحتياج التدريبي', 'التحضير للدورة والدورات القياسية والمجتمعية', 'منصة معلومات صحة الطفل وإضافة دورة جديدة', 'المتابعة بعد التدريب والإرشاد السريري', 'التدريب قبل الخدمة والمطبوعات والشهادات'],
     3: ['جاهزية المرفق والإشراف الداعم', 'مسار الطفل المتكامل والإحالة', 'الإمداد بالأدوية والمستلزمات'],
     4: ['إدارة الموارد المالية وحساب التكلفة', 'الدورة المستندية والتقارير وجودة البيانات', 'المؤشرات واستخدام البيانات والاجتماع الشهري', 'خطط المتابعة بعد التدريب لكل ولاية'],
 };
+// The lectures of the ETAT operational guide training, from its timetable.
+const ETAT_LECTURES = {
+    1: ['مدخل إلى الفرز والتقييم والمعالجة الطارئة', 'القيادة والحوكمة', 'القوى العاملة الصحية', 'تقديم الخدمة: من البوابة إلى الاستقرار'],
+    2: ['الإمداد والأجهزة الطبية', 'إدارة الموارد المالية', 'نظم المعلومات', 'نقاط الربط قبل الطوارئ وبعدها', 'خطة عمل لكل مستشفى أو ولاية'],
+};
+const EVAL_GUIDES = {
+    imnci: {
+        key: 'imnci', lectures: IMNCI_LECTURES, subject: 'العلاج المتكامل',
+        workshop: 'ورشة الدليل التشغيلي لتطبيق العلاج المتكامل',
+        title: 'ورشة التدريب على الدليل التشغيلي لتطبيق العلاج المتكامل لأمراض الطفولة وحديثي الولادة',
+        question: 'إلى أي مدى سيساعدك ما تعلمته اليوم في تطبيق العلاج المتكامل في ولايتك أو محليتك؟',
+    },
+    etat: {
+        key: 'etat', lectures: ETAT_LECTURES, subject: 'الفرز والمعالجة الطارئة',
+        workshop: 'ورشة الدليل التشغيلي للفرز والتقييم والمعالجة الطارئة للأطفال',
+        title: 'ورشة التدريب على الدليل التشغيلي للفرز والتقييم والمعالجة الطارئة للأطفال',
+        question: 'إلى أي مدى سيساعدك ما تعلمته اليوم في تطبيق الفرز والمعالجة الطارئة في مستشفاك أو محليتك أو ولايتك؟',
+    },
+};
+export const evalGuideOf = (course) => EVAL_GUIDES[learnsEtatGuide(course) ? 'etat' : 'imnci'];
 export const DEFAULT_GENERAL = ['القاعة (المساحة، الإضاءة، التهوية، الصوت)', 'الأكل والمشروبات', 'الزمن (الالتزام بالمواعيد وتوزيع الوقت)', 'الأمثلة', 'التمارين'];
 
-export const makeDefaultConfig = (courseId, date, dayNumber = 1) => ({
-    courseId, date, dayNumber,
-    lectures: (DEFAULT_LECTURES[dayNumber] || []).map((t, i) => L(`l${i + 1}`, t)),
+export const makeDefaultConfig = (course, date, dayNumber = 1) => ({
+    courseId: course.id, date, dayNumber,
+    lectures: (evalGuideOf(course).lectures[dayNumber] || []).map((t, i) => L(`l${i + 1}`, t)),
     general: DEFAULT_GENERAL.map((t, i) => L(`g${i + 1}`, t)),
 });
 
@@ -87,7 +108,7 @@ export const DailyEvaluationShare = ({ course, canEdit = true }) => {
     const [forms, setForms] = useState(null);
     const [counts, setCounts] = useState({});
     const [date, setDate] = useState(today());
-    const [cfg, setCfg] = useState(() => makeDefaultConfig(course.id, today(), 1));
+    const [cfg, setCfg] = useState(() => makeDefaultConfig(course, today(), 1));
     const [loading, setLoading] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
@@ -128,12 +149,12 @@ export const DailyEvaluationShare = ({ course, canEdit = true }) => {
         const used = new Set((forms || []).map(f => Number(f.dayNumber)));
         const nextDay = DAY_OPTIONS.find(n => !used.has(n)) || 1;
         const d = today();
-        setDate(d); setCfg(makeDefaultConfig(course.id, d, nextDay)); setError(''); setStep('edit');
+        setDate(d); setCfg(makeDefaultConfig(course, d, nextDay)); setError(''); setStep('edit');
     };
     const editForm = (f) => { setDate(f.date); setCfg({ ...f }); setError(''); setStep('edit'); };
     const showShare = (f) => setShared({ formId: f.id, dayNumber: f.dayNumber, date: f.date, url: linkFor(f.id) });
 
-    const setDay = (n) => setCfg(makeDefaultConfig(course.id, date, n));
+    const setDay = (n) => setCfg(makeDefaultConfig(course, date, n));
     const upd = (key) => (id, text) => setCfg(c => ({ ...c, [key]: c[key].map(x => x.id === id ? { ...x, text } : x) }));
     const del = (key) => (id) => setCfg(c => ({ ...c, [key]: c[key].filter(x => x.id !== id) }));
     const add = (key, p) => () => setCfg(c => ({ ...c, [key]: [...c[key], L(nextId(c[key], p), '')] }));
@@ -147,6 +168,8 @@ export const DailyEvaluationShare = ({ course, canEdit = true }) => {
                 lectures: cfg.lectures.filter(x => x.text.trim()).map(x => ({ id: x.id, text: x.text.trim() })),
                 general: cfg.general.filter(x => x.text.trim()).map(x => ({ id: x.id, text: x.text.trim() })),
                 courseType: course.course_type || '', state: course.state || '',
+                // The public form is worded by this: it may not be able to read the course.
+                guide: evalGuideOf(course).key,
             };
             await saveDailyEvalForm(formId, clean);
             setForms(fs => [{ id: formId, ...clean }, ...(fs || []).filter(f => f.id !== formId)].sort((a, b) => (b.date || '').localeCompare(a.date || '')));
@@ -157,7 +180,7 @@ export const DailyEvaluationShare = ({ course, canEdit = true }) => {
         } finally { setBusy(false); }
     };
 
-    const message = (s) => `*استمارة التقييم اليومي — اليوم ${s.dayNumber}*\nورشة الدليل التشغيلي لتطبيق العلاج المتكامل${courseStateText(course) ? ` - ${courseStateText(course)}` : ''}\n${s.date}\n\nلا تكتب اسمك، التقييم مجهول:\n${s.url}`;
+    const message = (s) => `*استمارة التقييم اليومي — اليوم ${s.dayNumber}*\n${evalGuideOf(course).workshop}${courseStateText(course) ? ` - ${courseStateText(course)}` : ''}\n${s.date}\n\nلا تكتب اسمك، التقييم مجهول:\n${s.url}`;
     const copy = async (text, note) => {
         try { await navigator.clipboard.writeText(text); notify(note); } catch { notify(t('course_page.share.copy_failed', 'Failed to copy link.')); }
     };
@@ -372,6 +395,8 @@ export const PublicDailyEvaluationView = ({ formId }) => {
     if (state.loading) return <PageSkeleton />;
     if (!cfg) return <Card><CardBody><EmptyState message="هذا النموذج غير متاح — This form is not available." /></CardBody></Card>;
 
+    const guide = EVAL_GUIDES[cfg.guide] || evalGuideOf(course);
+
     if (sent) return (
         <div className="max-w-xl mx-auto" dir="rtl">
             <Card><CardBody className="text-center space-y-3 py-10">
@@ -413,7 +438,7 @@ export const PublicDailyEvaluationView = ({ formId }) => {
                         <FormPdfButton formName={`Daily Evaluation Form - Day ${cfg.dayNumber}`} subtitle="استمارة التقييم اليومي" />
                     </div>
                     <h1 className="text-xl font-bold text-slate-800">استمارة التقييم اليومي</h1>
-                    <p className="text-sm text-slate-600">ورشة التدريب على الدليل التشغيلي لتطبيق العلاج المتكامل لأمراض الطفولة وحديثي الولادة</p>
+                    <p className="text-sm text-slate-600">{guide.title}</p>
                     <div className="flex flex-wrap gap-2 text-xs">
                         <span className="px-2 py-1 rounded-md bg-sky-100 text-sky-800 font-semibold">اليوم {cfg.dayNumber}</span>
                         <span className="px-2 py-1 rounded-md bg-slate-100 text-slate-700 tabular-nums">{cfg.date}</span>
@@ -455,8 +480,8 @@ export const PublicDailyEvaluationView = ({ formId }) => {
                 </Section>
             )}
 
-            <Section title="ثالثًا: الاستفادة في تطبيق العلاج المتكامل" done={meta.applyLevel ? 1 : 0} total={1}>
-                <Row label="إلى أي مدى سيساعدك ما تعلمته اليوم في تطبيق العلاج المتكامل في ولايتك أو محليتك؟">
+            <Section title={`ثالثًا: الاستفادة في تطبيق ${guide.subject}`} done={meta.applyLevel ? 1 : 0} total={1}>
+                <Row label={guide.question}>
                     <Segmented options={APPLY} value={meta.applyLevel} onChange={v => setMeta({ ...meta, applyLevel: v })} />
                 </Row>
                 <div className="p-3 sm:px-5">

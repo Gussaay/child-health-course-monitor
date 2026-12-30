@@ -49,7 +49,7 @@ describe('ETAT operational guide test', () => {
     it('belongs to its own sub-course and changes nothing for the others', () => {
         expect(subCourseKindOf(ETAT_GUIDE, PM)).toBe('etat_operational_guide');
         expect(subCourseKindOf(IMNCI_GUIDE, PM)).toBe('operational_guide');
-        expect(isOperationalGuideCourse(course(ETAT_GUIDE))).toBe(false);
+        expect(isOperationalGuideCourse(course(ETAT_GUIDE))).toBe(true);
         expect(m.sitsEtatGuideTest(course(ETAT_GUIDE))).toBe(true);
         for (const other of [course(), course(IMNCI_GUIDE), course(PLANNING), { ...course(ETAT_GUIDE), course_type: 'ETAT' }]) {
             expect(m.sitsEtatGuideTest(other)).toBe(false);

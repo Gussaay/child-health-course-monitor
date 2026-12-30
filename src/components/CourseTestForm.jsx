@@ -2,7 +2,7 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { questionSet, askedIn } from '../utils/courseForms.js';
 import { withCourseForms } from '../hooks/useCourseForms';
-import { isEencKind, subCourseKindOf, testModuleOf } from '../utils/subCourseKinds.js';
+import { isEencKind, learnsEtatGuide, testModuleOf } from '../utils/subCourseKinds.js';
 import { useSubCourseDocs } from '../hooks/useSubCourses';
 import {
     Card, PageHeader, Button, FormGroup, Select, Spinner, Input, Modal, CardBody, CardFooter, Table, EmptyState, FormActions
@@ -970,22 +970,15 @@ const asked = (id, standard) => {
 };
 
 /**
- * Does this participant sit the ETAT operational guide test? A Program
- * Management course can teach more than one guide, so the result they already
- * have decides first, then their own sub-course, their group's, the course's.
+ * Does this participant sit the ETAT operational guide test? A result they
+ * already have decides first: it keeps the questions it answered.
  */
 export const sitsEtatGuideTest = (course, participant, tests = []) => {
     if (course?.course_type !== 'Program Management') return false;
     const taken = participant && (tests || []).find((t) => t.participantId === participant.id
         && t.isDeleted !== true && t.isDeleted !== 'true' && Object.keys(t.answers || {}).length > 0);
     if (taken) return Object.keys(taken.answers).some((id) => ETAT_GUIDE_TEST_QUESTIONS.some((q) => q.id === id));
-    const groups = course.facilitatorAssignments || [];
-    const names = [
-        [participant?.imci_sub_type],
-        groups.filter((a) => participant?.group && a?.group === participant.group).map((a) => a.imci_sub_type),
-        [...groups.map((a) => a?.imci_sub_type), course.imci_sub_type, course.director_imci_sub_type],
-    ].map((list) => list.filter(Boolean)).find((list) => list.length) || [];
-    return names.length > 0 && names.every((n) => subCourseKindOf(n, course.course_type) === 'etat_operational_guide');
+    return learnsEtatGuide(course, participant);
 };
 
 const resolveTestConfig = (courseType, emoncSubCourse, ssnbSubCourse, etatGuide = false) => {

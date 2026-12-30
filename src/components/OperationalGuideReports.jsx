@@ -1,5 +1,5 @@
 // components/OperationalGuideReports.jsx
-// Reports for the IMCI implementation operational guide course (Program
+// Reports for the operational guide courses, IMNCI and ETAT (Program
 // Management): exercise KPIs for the course report, the exercise table for the
 // individual participant report, and the daily evaluation results dashboard.
 // Exercise results are the monitoring cases with setting 'EXERCISE' (see
@@ -13,8 +13,8 @@ import { CHART_COLORS } from './chartSetup';
 import { listDailyEvalForms, listDailyEvalResponses } from '../data.js';
 import { subscribeCourseRecords, subscribeDailyEvalForms } from '../hooks/liveCourseCore.js';
 import { Card, EmptyState, Select, SkeletonCard } from './CommonComponents';
-import { DAYS, EXERCISE_SETTING, OPERATIONAL_GUIDE_EXERCISES, TOTAL_MAX, exNo, pctClass, summarize } from './ExerciseMonitoring.jsx';
-import { DEFAULT_GENERAL } from './DailyEvaluation.jsx';
+import { EXERCISE_SETTING, exNo, exerciseGuideOf, participantsByGuide, pctClass, summarize } from './ExerciseMonitoring.jsx';
+import { DEFAULT_GENERAL, evalGuideOf } from './DailyEvaluation.jsx';
 
 const Kpi = ({ label, value, sub, tone = 'text-slate-800' }) => (
     <div className="rounded-lg border border-slate-200 bg-white p-3">
@@ -36,19 +36,24 @@ export const exerciseRecords = (cases = []) => {
 // ---------------------------------------------------------------------------
 // Course report: exercise KPIs
 // ---------------------------------------------------------------------------
-export function ExerciseKpiCard({ participants = [], cases = [] }) {
+export function ExerciseKpiCard({ course, participants = [], cases = [] }) {
+    return participantsByGuide(course, participants.filter(p => !p.isDeleted))
+        .map(g => <GuideKpiCard key={g.guide.key} guide={g.guide} active={g.participants} cases={cases} />);
+}
+
+function GuideKpiCard({ guide, active, cases }) {
+    const { exercises, totalMax } = guide;
     const kpiRef = useRef(null);
     const tableRef = useRef(null);
-    const active = participants.filter(p => !p.isDeleted);
     const records = useMemo(() => exerciseRecords(cases), [cases]);
-    const perParticipant = active.map(p => summarize(records[p.id]));
+    const perParticipant = active.map(p => summarize(records[p.id], guide));
     const n = active.length;
     const totalDone = perParticipant.reduce((s, x) => s + x.count, 0);
     const avgScorePct = n ? Math.round(perParticipant.reduce((s, x) => s + x.pct, 0) / n) : 0;
-    const allDone = perParticipant.filter(x => x.count === OPERATIONAL_GUIDE_EXERCISES.length).length;
-    const recorded = Object.values(records).reduce((s, r) => s + Object.keys(r).length, 0);
+    const allDone = perParticipant.filter(x => x.count === exercises.length).length;
+    const recorded = active.reduce((s, p) => s + Object.keys(records[p.id] || {}).length, 0);
 
-    const perExercise = OPERATIONAL_GUIDE_EXERCISES.map(ex => {
+    const perExercise = exercises.map(ex => {
         const recs = active.map(p => records[p.id]?.[ex.id]).filter(Boolean);
         const done = recs.filter(r => r.exercise_status === 'done');
         const scored = done.filter(r => r.exercise_score != null);
@@ -66,10 +71,10 @@ export function ExerciseKpiCard({ participants = [], cases = [] }) {
 
     return (
         <Card>
-            <div id="operational-guide-exercise-kpis" className="p-4 space-y-4">
+            <div id={`operational-guide-exercise-kpis${guide.key === 'imnci' ? '' : `-${guide.key}`}`} className="p-4 space-y-4">
                 <div className="flex items-center gap-2">
                     <ClipboardCheck className="w-5 h-5 text-sky-600" />
-                    <h3 className="text-xl font-bold">Exercise KPIs (operational guide)</h3>
+                    <h3 className="text-xl font-bold">Exercise KPIs ({guide.name})</h3>
                 </div>
                 {recorded === 0 ? (
                     <EmptyState message="No exercise has been recorded in course monitoring yet." />
@@ -77,13 +82,13 @@ export function ExerciseKpiCard({ participants = [], cases = [] }) {
                     <>
                         <div ref={kpiRef} className="space-y-4 bg-white">
                         <div className="flex items-center justify-between gap-2">
-                            <div className="export-only hidden text-sm font-bold text-slate-700">Exercise KPIs (operational guide)</div>
+                            <div className="export-only hidden text-sm font-bold text-slate-700">Exercise KPIs ({guide.name})</div>
                             <CopyImageButton target={kpiRef} fileName="exercise-kpis.png" label="Copy KPIs as image" title="Exercise KPIs" />
                         </div>
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                            <Kpi label="Exercises completed" value={`${pct(totalDone, n * OPERATIONAL_GUIDE_EXERCISES.length)}%`} sub={`${totalDone} of ${n * OPERATIONAL_GUIDE_EXERCISES.length}`} />
-                            <Kpi label="Average score" value={`${avgScorePct}%`} sub={`of ${TOTAL_MAX} marks`} tone={pctClass(avgScorePct, totalDone)} />
-                            <Kpi label="Completed all 14" value={allDone} sub={`of ${n} participants`} />
+                            <Kpi label="Exercises completed" value={`${pct(totalDone, n * exercises.length)}%`} sub={`${totalDone} of ${n * exercises.length}`} />
+                            <Kpi label="Average score" value={`${avgScorePct}%`} sub={`of ${totalMax} marks`} tone={pctClass(avgScorePct, totalDone)} />
+                            <Kpi label={`Completed all ${exercises.length}`} value={allDone} sub={`of ${n} participants`} />
                             <Kpi label="Records entered" value={recorded} sub="in course monitoring" />
                         </div>
                         <div className="h-64">
@@ -128,11 +133,17 @@ export function ExerciseKpiCard({ participants = [], cases = [] }) {
 // ---------------------------------------------------------------------------
 // Individual participant report: every participant x every exercise
 // ---------------------------------------------------------------------------
-export function ExerciseParticipantReport({ participants = [], allCases = [] }) {
+export function ExerciseParticipantReport({ course, participants = [], allCases = [] }) {
     const active = participants.filter(p => !p.isDeleted);
+    if (active.length === 0) return <EmptyState message="Add participants to this course first." />;
+    return participantsByGuide(course, active)
+        .map(g => <GuideParticipantTable key={g.guide.key} guide={g.guide} active={g.participants} allCases={allCases} />);
+}
+
+function GuideParticipantTable({ guide, active, allCases }) {
+    const { exercises, days, totalMax } = guide;
     const records = useMemo(() => exerciseRecords(allCases), [allCases]);
     const tableRef = useRef(null);
-    if (active.length === 0) return <EmptyState message="Add participants to this course first." />;
     const cell = (r) => !r ? <span className="text-slate-300">—</span>
         : r.exercise_status === 'not_done' ? <span className="text-red-600 font-semibold">✗</span>
         : <span className="text-green-700 font-semibold" dir="ltr">{r.exercise_max != null && r.exercise_score != null ? r.exercise_score : '✓'}</span>;
@@ -147,22 +158,22 @@ export function ExerciseParticipantReport({ participants = [], allCases = [] }) 
                     <thead className="bg-gray-100 text-gray-700">
                         <tr>
                             <th rowSpan={2} className="px-3 py-2 text-start font-semibold sticky-col bg-gray-100">المشارك</th>
-                            {DAYS.map(d => <th key={d} colSpan={OPERATIONAL_GUIDE_EXERCISES.filter(e => e.day === d).length} className="px-2 py-1 font-semibold border-s border-gray-200">اليوم {d}</th>)}
+                            {days.map(d => <th key={d} colSpan={exercises.filter(e => e.day === d).length} className="px-2 py-1 font-semibold border-s border-gray-200">اليوم {d}</th>)}
                             <th rowSpan={2} className="px-2 py-2 font-semibold border-s border-gray-200">المكتملة</th>
                             <th rowSpan={2} className="px-2 py-2 font-semibold">الدرجة</th>
                             <th rowSpan={2} className="px-2 py-2 font-semibold">%</th>
                         </tr>
                         <tr>
-                            {OPERATIONAL_GUIDE_EXERCISES.map(e => <th key={e.id} title={e.title} className="px-2 py-1 text-xs font-semibold whitespace-nowrap">{exNo(e.id)}{e.max != null && <span className="block text-xs font-normal text-slate-500" dir="ltr">/{e.max}</span>}</th>)}
+                            {exercises.map(e => <th key={e.id} title={e.title} className="px-2 py-1 text-xs font-semibold whitespace-nowrap">{exNo(e.id)}{e.max != null && <span className="block text-xs font-normal text-slate-500" dir="ltr">/{e.max}</span>}</th>)}
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200 bg-white">
-                        {active.map(p => { const s = summarize(records[p.id]); return (
+                        {active.map(p => { const s = summarize(records[p.id], guide); return (
                             <tr key={p.id}>
                                 <td className="px-3 py-2 text-gray-800 min-w-[9rem] sticky-col bg-white">{p.name}</td>
-                                {OPERATIONAL_GUIDE_EXERCISES.map(e => <td key={e.id} className="px-2 py-2 text-center tabular-nums">{cell(records[p.id]?.[e.id])}</td>)}
-                                <td className="px-2 py-2 text-center tabular-nums border-s border-gray-200" dir="ltr">{s.count}/{OPERATIONAL_GUIDE_EXERCISES.length}</td>
-                                <td className="px-2 py-2 text-center tabular-nums" dir="ltr">{s.score}/{TOTAL_MAX}</td>
+                                {exercises.map(e => <td key={e.id} className="px-2 py-2 text-center tabular-nums">{cell(records[p.id]?.[e.id])}</td>)}
+                                <td className="px-2 py-2 text-center tabular-nums border-s border-gray-200" dir="ltr">{s.count}/{exercises.length}</td>
+                                <td className="px-2 py-2 text-center tabular-nums" dir="ltr">{s.score}/{totalMax}</td>
                                 <td className={`px-2 py-2 text-center font-semibold tabular-nums ${pctClass(s.pct, s.count)}`} dir="ltr">{s.pct}%</td>
                             </tr>); })}
                     </tbody>
@@ -446,7 +457,7 @@ export function DailyEvaluationDashboard({ course }) {
                         </Card>
                         <Card>
                             <div className="p-4 space-y-3 bg-white rounded-xl" ref={applyRef}>
-                                <CardHead fileBase={fileBase} caption={caption} title="ثالثًا: الاستفادة في تطبيق العلاج المتكامل" target={applyRef} name="apply" />
+                                <CardHead fileBase={fileBase} caption={caption} title={`ثالثًا: الاستفادة في تطبيق ${evalGuideOf(course).subject}`} target={applyRef} name="apply" />
                                 <div className="space-y-2">
                                     {Object.entries(APPLY_LABELS).map(([k, label]) => (
                                         <div key={k} className="flex items-center gap-3">
@@ -491,23 +502,25 @@ export function DailyEvaluationDashboard({ course }) {
 // ---------------------------------------------------------------------------
 // One participant's report: KPIs + every exercise by day
 // ---------------------------------------------------------------------------
-export function ParticipantExerciseCard({ cases = [] }) {
+export function ParticipantExerciseCard({ course, participant, cases = [] }) {
+    const guide = exerciseGuideOf(course, participant);
+    const { exercises, days, totalMax } = guide;
     const byEx = useMemo(() => {
         const m = {};
         cases.filter(c => c.setting === EXERCISE_SETTING && c.isDeleted !== true).forEach(c => { m[c.exercise_id] = c; });
         return m;
     }, [cases]);
-    const s = summarize(byEx);
+    const s = summarize(byEx, guide);
     const cardRef = useRef(null);
     return (
         <div ref={cardRef} className="space-y-3 bg-white" dir="rtl">
             <div className="flex items-center justify-between gap-2">
-                <h3 className="text-lg font-bold text-slate-800">التمارين (الدليل التشغيلي)</h3>
+                <h3 className="text-lg font-bold text-slate-800">التمارين ({guide.nameAr})</h3>
                 <CopyImageButton target={cardRef} fileName="participant-exercises.png" label="نسخ كصورة" title="التمارين" />
             </div>
             <div className="grid grid-cols-3 gap-3">
-                <Kpi label="التمارين المكتملة" value={`${s.count} / ${OPERATIONAL_GUIDE_EXERCISES.length}`} />
-                <Kpi label="الدرجة" value={`${s.score} / ${TOTAL_MAX}`} />
+                <Kpi label="التمارين المكتملة" value={`${s.count} / ${exercises.length}`} />
+                <Kpi label="الدرجة" value={`${s.score} / ${totalMax}`} />
                 <Kpi label="النسبة" value={`${s.pct}%`} tone={pctClass(s.pct, s.count)} />
             </div>
             <div className="overflow-x-auto border border-gray-200 rounded-lg">
@@ -515,10 +528,10 @@ export function ParticipantExerciseCard({ cases = [] }) {
                     <thead className="bg-gray-100 text-gray-700">
                         <tr><th className="px-3 py-2 text-start font-semibold">التمرين</th><th className="px-3 py-2 font-semibold">الحالة</th><th className="px-3 py-2 font-semibold">الدرجة</th><th className="px-3 py-2 text-start font-semibold">ملاحظات</th></tr>
                     </thead>
-                    {DAYS.map(d => (
+                    {days.map(d => (
                         <tbody key={d} className="divide-y divide-gray-200 bg-white">
                             <tr className="bg-sky-50"><td colSpan={4} className="px-3 py-1.5 text-sm font-bold text-slate-700">اليوم {d}</td></tr>
-                            {OPERATIONAL_GUIDE_EXERCISES.filter(e => e.day === d).map(e => { const r = byEx[e.id]; return (
+                            {exercises.filter(e => e.day === d).map(e => { const r = byEx[e.id]; return (
                                 <tr key={e.id}>
                                     <td className="px-3 py-2"><span className="text-xs font-bold text-sky-700 me-2">{exNo(e.id)}</span>{e.title}</td>
                                     <td className="px-3 py-2 text-center">{!r ? <span className="text-slate-400">—</span> : r.exercise_status === 'done' ? <span className="text-green-700 font-semibold">تم</span> : <span className="text-red-600 font-semibold">لم يتم</span>}</td>
