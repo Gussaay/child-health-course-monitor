@@ -1115,7 +1115,7 @@ export const ETAT_SUBCOURSE_TYPES = [
 
 export const PROGRAM_MANAGEMENT_SUBCOURSE_TYPES = [
     'IMNCI implementation operational Guide (الدليل التشغيلي لتطبيق العلاج المتكامل)',
-    'ETAT operational Guide (الدليل التشغيلي للفرز والتقييم والمعالجة الطارئة للأطفال)',
+    'ETAT implementation Operational Guide',
     'planning, Monitoring and evaluation (التخطيط والمتابعة والتقييم)',
 ];
 

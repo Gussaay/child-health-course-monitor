@@ -221,7 +221,7 @@ const subCourseLineAr = (name, courseType) => {
     if (isRenamedSubCourse(name, courseType)) return shown;
     if (courseType === 'Program Management') {
         if (name.includes('IMNCI implementation operational Guide')) return 'دورة تدريب المدريبين على الدليل التشغيلي لتطبيق العلاج المتكامل في مؤسسات الرعاية الصحية الأساسية';
-        if (name.includes('ETAT operational Guide')) return 'التدريب على الدليل التشغيلي للفرز والتقييم والمعالجة الطارئة للأطفال';
+        if (subCourseKindOf(name, courseType) === 'etat_operational_guide') return 'التدريب على الدليل التشغيلي للفرز والتقييم والمعالجة الطارئة للأطفال';
         if (name.includes('planning, Monitoring and evaluation')) return 'التخطيط والمتابعة والتقييم';
     }
     return FIXED_SUB_COURSE_AR[subCourseKey(name)] || shown;

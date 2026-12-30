@@ -14,8 +14,10 @@ vi.mock('../src/data', async (original) => Object.fromEntries(Object.keys(await 
 await import('../src/i18n.js').catch(() => import('../src/i18n'));
 const m = await import('../src/components/CourseTestForm.jsx');
 const { BUILTIN_SUBCOURSE_TYPES } = await import('../src/components/constants.js');
-const { subCourseKindOf } = await import('../src/utils/subCourseKinds.js');
+const { setSubCourseRegistry, subCourseKindOf } = await import('../src/utils/subCourseKinds.js');
 const { isOperationalGuideCourse } = await import('../src/components/ExerciseMonitoring.jsx');
+
+const { subCourseEntries } = await import('../src/utils/subCourseCatalogue.js');
 
 const PM = 'Program Management';
 const [IMNCI_GUIDE, ETAT_GUIDE, PLANNING] = BUILTIN_SUBCOURSE_TYPES[PM];
@@ -52,6 +54,14 @@ describe('ETAT operational guide test', () => {
         for (const other of [course(), course(IMNCI_GUIDE), course(PLANNING), { ...course(ETAT_GUIDE), course_type: 'ETAT' }]) {
             expect(m.sitsEtatGuideTest(other)).toBe(false);
         }
+    });
+
+    it('works for the live entry, saved as general before this kind existed', () => {
+        const live = { id: 'x', course_type: PM, name: 'ETAT implementation Operational Guide', kind: 'general' };
+        setSubCourseRegistry([live]);
+        expect(m.sitsEtatGuideTest(course(live.name))).toBe(true);
+        expect(subCourseEntries(PM, [live]).filter((e) => /ETAT/.test(e.name)).map((e) => e.kind)).toEqual(['etat_operational_guide']);
+        setSubCourseRegistry([]);
     });
 
     it('is chosen per participant when a course teaches both guides', () => {

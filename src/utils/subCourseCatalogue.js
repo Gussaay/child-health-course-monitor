@@ -20,7 +20,7 @@
 // list" can be read from the ids alone. An entry with any other id was added by
 // hand before this existed; it is shown on top of the list.
 import { getBuiltinSubCourseTypes } from '../components/constants.js';
-import { kindFromName, kindsFor, subCourseKey, tidySubCourseName } from './subCourseKinds.js';
+import { kindFromName, kindsFor, savedKind, subCourseKey, tidySubCourseName } from './subCourseKinds.js';
 
 export { tidySubCourseName };
 
@@ -66,7 +66,7 @@ export function subCourseEntries(courseType, docs) {
         const key = subCourseKey(d.name);
         if (!out.has(key)) {
             const name = tidySubCourseName(d.name);
-            out.set(key, { name, shown: d.label || name, kind: d.kind || kindFromName(name, courseType), hidden: d.hidden === true, ids: [] });
+            out.set(key, { name, shown: d.label || name, kind: savedKind(d) || kindFromName(name, courseType), hidden: d.hidden === true, ids: [] });
         }
         if (d.id) out.get(key).ids.push(d.id);
     });

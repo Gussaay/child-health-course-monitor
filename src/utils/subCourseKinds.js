@@ -51,7 +51,7 @@ export function kindFromName(name, courseType) {
     if (key.includes('mentorship')) return 'mentorship';
     if (key === 'online imci course') return 'online';
     if (key.includes('imnci implementation operational guide')) return 'operational_guide';
-    if (pkg === 'Program Management' && (key.includes('etat operational guide') || key.includes('الدليل التشغيلي للفرز'))) return 'etat_operational_guide';
+    if (pkg === 'Program Management' && (/^etat (implementation )?operational guide/.test(key) || key.includes('الدليل التشغيلي للفرز'))) return 'etat_operational_guide';
     if (KIND_BY_MODULE[key]) return KIND_BY_MODULE[key];
     if (/^eenc\b/.test(key)) {
         if (key === 'eenc orientation') return 'eenc_orientation';
@@ -87,8 +87,14 @@ const entryOf = (name, courseType) => {
     const key = subCourseKey(name);
     return courseType ? byPackage.get(`${packageOf(courseType)}|${key}`) : byName.get(key);
 };
+/**
+ * The kind saved with an entry. The ETAT guide was added to the live list as
+ * 'general' before it had a kind of its own, so there its name decides.
+ */
+export const savedKind = (entry) => (entry?.kind === 'general'
+    && kindFromName(entry.name, entry.course_type) === 'etat_operational_guide' ? 'etat_operational_guide' : entry?.kind);
 const storedKindOf = (name, courseType) => {
-    const kind = entryOf(name, courseType)?.kind;
+    const kind = savedKind(entryOf(name, courseType));
     return kind && Object.values(KINDS_BY_PACKAGE).some((list) => list.includes(kind)) ? kind : null;
 };
 
