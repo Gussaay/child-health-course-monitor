@@ -3,7 +3,7 @@
 import {
     EENC_TEST_QUESTIONS, EMONC_NEONATAL_QUESTIONS, EMONC_MATERNAL_QUESTIONS, ICCM_TEST_QUESTIONS,
     SSNB_WARMER_TEST_QUESTIONS, SSNB_SEPSIS_TEST_QUESTIONS, SSNB_CPAP_TEST_QUESTIONS, IMNCI_TEST_QUESTIONS,
-    ETAT_TEST_QUESTIONS, PROGRAM_MANAGEMENT_TEST_QUESTIONS, CPCM_TEST_QUESTIONS,
+    ETAT_TEST_QUESTIONS, PROGRAM_MANAGEMENT_TEST_QUESTIONS, ETAT_GUIDE_TEST_QUESTIONS, CPCM_TEST_QUESTIONS,
 } from '../components/CourseTestForm.jsx';
 import { NEONATAL_CHECKLISTS } from '../components/EmONC/NeonatalEmergencyMonitoring.jsx';
 import { MATERNAL_CHECKLISTS } from '../components/EmONC/MaternalEmergencyMonitoring.jsx';
@@ -31,6 +31,7 @@ export const COURSE_FORMS = [
     test('SSNB_SEPSIS', 'Small & Sick Newborn', 'Sepsis', SSNB_SEPSIS_TEST_QUESTIONS, 'sep_'),
     test('CPCM', 'Community Midwives', 'Community Midwives', CPCM_TEST_QUESTIONS),
     test('PROGRAM_MANAGEMENT', 'Program Management', 'Program Management', PROGRAM_MANAGEMENT_TEST_QUESTIONS),
+    test('ETAT_GUIDE', 'Program Management', 'ETAT operational guide', ETAT_GUIDE_TEST_QUESTIONS, 'etat_og_'),
 
     list('IMNCI_GE2M_LE5Y', 'IMNCI', 'IMNCI: 2–59 months'),
     list('IMNCI_LT2M', 'IMNCI', 'IMNCI: 0–59 days'),

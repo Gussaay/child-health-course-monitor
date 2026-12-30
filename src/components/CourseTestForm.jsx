@@ -2,7 +2,7 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { questionSet, askedIn } from '../utils/courseForms.js';
 import { withCourseForms } from '../hooks/useCourseForms';
-import { isEencKind, testModuleOf } from '../utils/subCourseKinds.js';
+import { isEencKind, subCourseKindOf, testModuleOf } from '../utils/subCourseKinds.js';
 import { useSubCourseDocs } from '../hooks/useSubCourses';
 import {
     Card, PageHeader, Button, FormGroup, Select, Spinner, Input, Modal, CardBody, CardFooter, Table, EmptyState, FormActions
@@ -368,6 +368,27 @@ export const PROGRAM_MANAGEMENT_TEST_QUESTIONS = [
     { id: 'q10', text: '10. عند الاعتماد على "نظام الاستهلاك الفعلي" في طلب الأدوية، ما هي النسبة المئوية التي تُضاف للكمية المستهلكة لتمثل توقع الاستهلاك الإضافي (مخزون الأمان)؟', type: 'mc', options: [{ id: 'a', text: '5%.' }, { id: 'b', text: '10%.' }, { id: 'c', text: '20%.' }, { id: 'd', text: '30%.' }], correctAnswer: 'd' },
     { id: 'q11', text: '11. ما هو الهدف العالمي الذي تسعى استراتيجية العلاج المتكامل لأمراض الطفولة (IMNCI) للمساهمة في تحقيقه بحلول عام عام 2030 فيما يخص وفيات الأطفال دون سن الخامسة؟', type: 'mc', options: [{ id: 'a', text: 'خفض معدل الوفيات إلى 50 حالة وفاة لكل 1000 ولادة حية.' }, { id: 'b', text: 'خفض معدل الوفيات إلى 25 حالة وفاة (أو أقل) لكل 1000 ولادة حية.' }, { id: 'c', text: 'خفض معدل الوفيات إلى 10 حالات وفاة لكل 1000 ولادة حية.' }, { id: 'd', text: 'الوصول بمعدل وفيات الأطفال إلى الصفر مطلقاً في جميع الدول.' }], correctAnswer: 'b' },
     { id: 'q12', text: '12. ما هو الدور الأساسي لمنسق صحة الطفل على مستوى المحلية في إنجاح برنامج الإرشاد السريري التدريبي الداعم (Clinical Mentorship)؟', type: 'mc', options: [{ id: 'a', text: 'وضع السياسات والمعايير الوطنية واعتماد قائمة المشرفين وتدريبهم مركزياً.' }, { id: 'b', text: 'التنسيق اللوجستي وجدولة زيارات المشرفين (4 زيارات للمركز)، وتوفير وسائل الحركة، وتذليل العقبات والاستجابة للتوصيات (مثل توفير الاستمارات وتنظيم تدفق المرضى).' }, { id: 'c', text: 'الإشراف الفني الشامل ومراقبة الأداء الميداني لجميع المحليات على مستوى الولاية.' }, { id: 'd', text: 'التفرغ التام للتعلم المباشر من المشرف وتنفيذ خطة العمل السريرية المتفق عليها داخل العيادة.' }], correctAnswer: 'b' }
+];
+
+// The operational guide for ETAT: a Program Management sub-course with a test of
+// its own. The ids differ from the test above so a saved result says which of
+// the two it answered.
+export const ETAT_GUIDE_TEST_QUESTIONS = [
+    { id: 'etat_og_q1', text: '1. بأي ترتيب يُعاين الأطفال في نظام الفرز؟', type: 'mc', options: [{ id: 'a', text: 'من يصل أولاً يُعاين أولاً' }, { id: 'b', text: 'حسب رقم الإيصال والملف' }, { id: 'c', text: 'حسب درجة الخطورة' }, { id: 'd', text: 'حسب علو صوت البكاء' }], correctAnswer: 'c' },
+    { id: 'etat_og_q2', text: '2. وصل طفل يتشنج إلى المستشفى. متى يُستكمل تسجيله؟', type: 'mc', options: [{ id: 'a', text: 'بعد الفرز وبدء العلاج الطارئ' }, { id: 'b', text: 'قبل الفرز، حتى يُفتح له ملف' }, { id: 'c', text: 'بعد سداد الرسوم مباشرة' }, { id: 'd', text: 'بعد أن يجد موظف الشباك «الفكة»' }], correctAnswer: 'a' },
+    { id: 'etat_og_q3', text: '3. أي قرار يختصر زمن أول علاج دون ميزانية جديدة؟', type: 'mc', options: [{ id: 'a', text: 'شراء جهاز تنفس صناعي لكل سرير' }, { id: 'b', text: 'انتظار تعيين كوادر جديدة' }, { id: 'c', text: 'تعليق لافتة كبيرة: «الصبر مفتاح الفرج»' }, { id: 'd', text: 'نقل نقطة الفرز إلى المدخل' }], correctAnswer: 'd' },
+    { id: 'etat_og_q4', text: '4. أي العبارات الآتية مستهدف ذكي؟', type: 'mc', options: [{ id: 'a', text: '«تحسين الفرز بالمستشفى في أقرب وقت ممكن»' }, { id: 'b', text: '«فرز 95% من الأطفال بنهاية 2027 حسب السجل»' }, { id: 'c', text: '«تقوية الفرز مع كل الشركاء وبكل السبل المتاحة»' }, { id: 'd', text: '«أن نصبح أفضل مستشفى في المجرة»' }], correctAnswer: 'b' },
+    { id: 'etat_og_q5', text: '5. من الشريك الاتحادي المعني بالإسعاف وتنسيق الإحالة؟', type: 'mc', options: [{ id: 'a', text: 'البرنامج القومي للتغذية' }, { id: 'b', text: 'إدارة المعلومات الصحية' }, { id: 'c', text: 'الوكالة القومية للطوارئ' }, { id: 'd', text: 'أقرب سائق ركشة متفرغ' }], correctAnswer: 'c' },
+    { id: 'etat_og_q6', text: '6. ما هو التدريب التنويري على الفرز؟', type: 'mc', options: [{ id: 'a', text: 'يوم واحد لكل الكوادر على مهارات الفرز' }, { id: 'b', text: 'أربعة أيام للأطباء على مهارات المعالجة' }, { id: 'c', text: 'يومان للميسرين على الإرشاد السريري' }, { id: 'd', text: 'جلسة تصوير جماعي مع الشهادات' }], correctAnswer: 'a' },
+    { id: 'etat_og_q7', text: '7. أي رقم يطمئنك على طفل يصل الساعة 2 صباحاً؟', type: 'mc', options: [{ id: 'a', text: 'عدد الشهادات المعلقة على جدار المكتب' }, { id: 'b', text: 'عدد الدورات التي نُفذت خلال العام' }, { id: 'c', text: 'نسبة المدرَّبين في مناوبة الصباح' }, { id: 'd', text: 'نسبة المناوبات التي بها كادر مدرَّب' }], correctAnswer: 'd' },
+    { id: 'etat_og_q8', text: '8. متى تكون أول زيارة متابعة بعد الدورة القياسية؟', type: 'mc', options: [{ id: 'a', text: 'بعد عام كامل من نهاية الدورة' }, { id: 'b', text: 'خلال 4 أسابيع من نهاية الدورة' }, { id: 'c', text: 'بعد 6 أشهر من نهاية الدورة' }, { id: 'd', text: 'عندما يسأل عنا المانح' }], correctAnswer: 'b' },
+    { id: 'etat_og_q9', text: '9. خلال كم من الوصول يجب أن يبدأ علاج الحالة الحمراء؟', type: 'mc', options: [{ id: 'a', text: '60 دقيقة' }, { id: 'b', text: '30 دقيقة' }, { id: 'c', text: '15 دقيقة' }, { id: 'd', text: 'بعد شاي الصباح' }], correctAnswer: 'c' },
+    { id: 'etat_og_q10', text: '10. ما الهدف من مراجعة وفاة طفل خلال أول 24 ساعة؟', type: 'mc', options: [{ id: 'a', text: 'تحديد الكادر المخطئ ومعاقبته' }, { id: 'b', text: 'استكمال أوراق الملف قبل حفظه' }, { id: 'c', text: 'إثبات أن السبب هو المناوبة السابقة كالعادة' }, { id: 'd', text: 'إيجاد سبب قابل للتغيير وإجراء واحد' }], correctAnswer: 'd' },
+    { id: 'etat_og_q11', text: '11. أين تُحفظ أدوية الجرعة الأولى للطوارئ؟', type: 'mc', options: [{ id: 'a', text: 'في عربة الطوارئ بقفل مرقم سهل الكسر' }, { id: 'b', text: 'في الصيدلية الرئيسية تحت إشراف الصيدلي' }, { id: 'c', text: 'في مخزن الولاية حتى يصل الطلب العاجل' }, { id: 'd', text: 'في درج مقفول، ومفتاحه مع زميل في إجازة' }], correctAnswer: 'a' },
+    { id: 'etat_og_q12', text: '12. على أي أساس يُحسب عدد مكثفات الأكسجين؟', type: 'mc', options: [{ id: 'a', text: 'عدد الأطفال المترددين في الربع' }, { id: 'b', text: 'عدد أسرّة الإنعاش' }, { id: 'c', text: 'عدد سكان المحلية' }, { id: 'd', text: 'عدد المقابس الكهربائية الفاضية' }], correctAnswer: 'b' },
+    { id: 'etat_og_q13', text: '13. الميزانية ناقصة. أي بند لا يجوز خفضه؟', type: 'mc', options: [{ id: 'a', text: 'الإقامة، بالتدريب داخل المستشفى' }, { id: 'b', text: 'الترحيل، بدمج الزيارات في يوم واحد' }, { id: 'c', text: 'المتابعة بعد التدريب' }, { id: 'd', text: 'عدد أصناف الحلوى في الاستراحة' }], correctAnswer: 'c' },
+    { id: 'etat_og_q14', text: '14. هبط مؤشر العلاج خلال 15 دقيقة من 80% إلى 50%. ما أول خطوة؟', type: 'mc', options: [{ id: 'a', text: 'طلب دورة تدريبية جديدة فوراً' }, { id: 'b', text: 'توجيه إنذار لكل المناوبات' }, { id: 'c', text: 'تلوين العمود بالأخضر حتى يبدو أفضل' }, { id: 'd', text: 'تحديد أين ومتى ولماذا حدث الهبوط' }], correctAnswer: 'd' },
+    { id: 'etat_og_q15', text: '15. وصل طفل بإحالة عاجلة من المركز الصحي. ماذا نفعل؟', type: 'mc', options: [{ id: 'a', text: 'ينتظر دوره مثل بقية الأطفال' }, { id: 'b', text: 'يُقدَّم فوراً ويُعاد فرزه' }, { id: 'c', text: 'يعود إلى المركز لاستكمال الختم' }, { id: 'd', text: 'نشكره على الزيارة ونرحب به غداً' }], correctAnswer: 'b' },
 ];
 
 export const CPCM_TEST_QUESTIONS = [
@@ -948,7 +969,26 @@ const asked = (id, standard) => {
     return { testQuestions: visible, allQuestions: all };
 };
 
-const resolveTestConfig = (courseType, emoncSubCourse, ssnbSubCourse) => {
+/**
+ * Does this participant sit the ETAT operational guide test? A Program
+ * Management course can teach more than one guide, so the result they already
+ * have decides first, then their own sub-course, their group's, the course's.
+ */
+export const sitsEtatGuideTest = (course, participant, tests = []) => {
+    if (course?.course_type !== 'Program Management') return false;
+    const taken = participant && (tests || []).find((t) => t.participantId === participant.id
+        && t.isDeleted !== true && t.isDeleted !== 'true' && Object.keys(t.answers || {}).length > 0);
+    if (taken) return Object.keys(taken.answers).some((id) => ETAT_GUIDE_TEST_QUESTIONS.some((q) => q.id === id));
+    const groups = course.facilitatorAssignments || [];
+    const names = [
+        [participant?.imci_sub_type],
+        groups.filter((a) => participant?.group && a?.group === participant.group).map((a) => a.imci_sub_type),
+        [...groups.map((a) => a?.imci_sub_type), course.imci_sub_type, course.director_imci_sub_type],
+    ].map((list) => list.filter(Boolean)).find((list) => list.length) || [];
+    return names.length > 0 && names.every((n) => subCourseKindOf(n, course.course_type) === 'etat_operational_guide');
+};
+
+const resolveTestConfig = (courseType, emoncSubCourse, ssnbSubCourse, etatGuide = false) => {
     let titles = [];
 
     if (courseType === 'ETAT') {
@@ -963,6 +1003,7 @@ const resolveTestConfig = (courseType, emoncSubCourse, ssnbSubCourse) => {
 
     if (courseType === 'Program Management') {
         titles = ["Manager", "Coordinator", "Doctor", "Medical Assistant", "Nursing Officer", "Health Assistant", "Support Staff"];
+        if (etatGuide) return { ...asked('test_ETAT_GUIDE', ETAT_GUIDE_TEST_QUESTIONS), testTitle: 'ETAT Operational Guide Test', jobTitleOptions: titles, isIccm: false };
         return { ...asked('test_PROGRAM_MANAGEMENT', PROGRAM_MANAGEMENT_TEST_QUESTIONS), testTitle: 'Program Management (Operational Guide) Test', jobTitleOptions: titles, isIccm: false };
     }
 
@@ -1782,13 +1823,16 @@ function CourseTestFormBody({
         }
     }, [autoSubCourse, isPublicView, courseType, lockedModule]);
 
+    const [selectedParticipantId, setSelectedParticipantId] = useState(initialParticipantId);
+    const [localParticipants, setLocalParticipants] = useState(participants);
+    const etatGuide = sitsEtatGuideTest(course, localParticipants?.find((p) => p.id === selectedParticipantId), participantTests);
+
     // Enforce left-to-right alignment across all test views and course types
     const { testQuestions: currentQuestions, allQuestions, testTitle, jobTitleOptions, isIccm, testSections = null } = useMemo(
-        () => resolveTestConfig(courseType, activeEmoncModule, ssnbSubCourse),
-        [courseType, activeEmoncModule, ssnbSubCourse]
+        () => resolveTestConfig(courseType, activeEmoncModule, ssnbSubCourse, etatGuide),
+        [courseType, activeEmoncModule, ssnbSubCourse, etatGuide]
     );
 
-    const [selectedParticipantId, setSelectedParticipantId] = useState(initialParticipantId);
     const [testType, setTestType] = useState(() => presetTestType || 'pre-test'); 
     // True when the test type was decided before the setup screen (shared link, prop, or dashboard column).
     const [isTestTypePresetByFlow, setIsTestTypePresetByFlow] = useState(false);
@@ -1804,7 +1848,6 @@ function CourseTestFormBody({
     const [selectedSetupGroup, setSelectedSetupGroup] = useState(''); 
     const [isEditing, setIsEditing] = useState(false);
     const [isNewParticipantModalOpen, setIsNewParticipantModalOpen] = useState(false);
-    const [localParticipants, setLocalParticipants] = useState(participants);
 
     const [isFacilitySelectorOpen, setIsFacilitySelectorOpen] = useState(false);
     const [showParticipantSuccessModal, setShowParticipantSuccessModal] = useState(false);

@@ -28,7 +28,7 @@ export const KINDS_BY_PACKAGE = {
     IPC: ['general', 'mentorship'],
     EmONC: ['general', 'newborn', 'maternal', 'eenc', 'eenc_orientation', 'eenc_tot', 'mentorship'],
     'Small & Sick Newborn': ['general', 'warmer', 'cpap', 'kmc', 'sepsis'],
-    'Program Management': ['general', 'operational_guide'],
+    'Program Management': ['general', 'operational_guide', 'etat_operational_guide'],
 };
 export const kindsFor = (courseType) => KINDS_BY_PACKAGE[packageOf(courseType)] || ['general'];
 
@@ -51,6 +51,7 @@ export function kindFromName(name, courseType) {
     if (key.includes('mentorship')) return 'mentorship';
     if (key === 'online imci course') return 'online';
     if (key.includes('imnci implementation operational guide')) return 'operational_guide';
+    if (pkg === 'Program Management' && (key.includes('etat operational guide') || key.includes('الدليل التشغيلي للفرز'))) return 'etat_operational_guide';
     if (KIND_BY_MODULE[key]) return KIND_BY_MODULE[key];
     if (/^eenc\b/.test(key)) {
         if (key === 'eenc orientation') return 'eenc_orientation';

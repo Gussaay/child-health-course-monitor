@@ -951,7 +951,8 @@ service cloud.firestore {
     function subCourseKinds() {
       return ['general', 'full', 'refresher', 'online', 'mentorship',
               'newborn', 'maternal', 'eenc', 'eenc_orientation', 'eenc_tot',
-              'warmer', 'cpap', 'kmc', 'sepsis', 'operational_guide'];
+              'warmer', 'cpap', 'kmc', 'sepsis', 'operational_guide',
+              'etat_operational_guide'];
     }
     function validSubCourseSettings(d) {
       return d.get('kind', 'general') in subCourseKinds()

@@ -37,6 +37,7 @@ const kindLabel = (kind, t) => ({
     kmc: t('course_page.sub_courses.kinds.kmc', 'Kangaroo mother care (its test)'),
     sepsis: t('course_page.sub_courses.kinds.sepsis', 'Sepsis (its test)'),
     operational_guide: t('course_page.sub_courses.kinds.operational_guide', 'Operational guide (its exercises)'),
+    etat_operational_guide: t('course_page.sub_courses.kinds.etat_operational_guide', 'ETAT operational guide (its test)'),
 }[kind] || kind);
 
 function KindSelect({ courseType, value, onChange, disabled }) {

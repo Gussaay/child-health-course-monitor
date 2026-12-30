@@ -272,6 +272,7 @@ describe('existing restrictions are preserved', () => {
         await assertSucceeds(batch.commit());
         await assertFails(setDoc(doc(db, 'course_sub_types', 'sub__ICCM__c'), entry('C')));
         await assertFails(setDoc(doc(db, 'course_sub_types', 'sub__ICCM__d'), entry('D', { kind: 'made_up' })));
+        await assertSucceeds(setDoc(doc(db, 'course_sub_types', 'sub__ICCM__e'), entry('E', { kind: 'etat_operational_guide' })));
     });
 
     it('lets a federal manager rename, retype and hide a sub-course, and nothing else', async () => {
